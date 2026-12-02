@@ -26,6 +26,10 @@ docs/
 
   published/                The finished, shareable deliverables (.docx / .pdf).
                             This is what you hand to a user.
+    archive/                Dated snapshots of past versions (archive/<date>/),
+                            with VERSIONS.md logging each. Made by
+                            scripts/archive-docs.sh. Git also keeps full history;
+                            this is the easy-to-open copy.
 
   internal/                 Engineering docs end users don't need to see.
     audit/                    AUDIT_METHODS.md and audit findings ledgers.

@@ -267,6 +267,19 @@ Findings: the "control invisible until interaction" symptom is a real, filed ups
 Avalonia issue (AvaloniaUI/Avalonia#20726), explicitly reported as new to the 12.x line.
 DECISION: stay on 12.x. Working, tested fixes exist for all known rendering bugs.
 Revisit only if a new, genuinely unexplainable rendering bug appears.
+## .NET Version Decision (researched and decided 2026-12-02 — do not revisit without new evidence)
+This project stays on .NET 10 (LTS) for now; the next planned move is straight to .NET 12
+(LTS, expected Nov 2027), skipping .NET 11. Researched against Microsoft's support policy and
+the .NET 11 release (shipped 2026-11-10). FINDINGS: .NET 11 is an STS release whose support
+ends Nov 14, 2028 — the SAME month .NET 10 LTS support ends (24-month STS policy), so moving to
+11 buys newer features (C# 15, etc.) but NO longer support runway. DECISION: remain on .NET 10
+LTS; it is current and supported to ~Nov 2028. A framework bump is not free here (retarget all
+projects net10.0->netX.0, re-run the full test suite, re-verify the Avalonia 12 rendering
+workarounds, bump CI `release.yml`/`ci.yml` which pin `10.0.x`, and re-test packaging on all four
+platforms), for little gain today. BEFORE any future bump: confirm Avalonia 12.x officially
+supports the target .NET, then do it on a branch that retargets + passes all tests + updates CI
+and the installer scripts. Revisit only if a specific .NET 11 / C# 15 feature or a dependency
+starts requiring it, or when .NET 12 LTS is out and we plan the LTS->LTS jump.
 ## Architecture Layers (never mix concerns across layers)
 Layer 1 — CivEngine: Raw CI-V framing, serial port I/O, BCD encode/decode, plus Phase 10's
 AX.25/APRS/AFSK protocol layer. No UI, no radio model.

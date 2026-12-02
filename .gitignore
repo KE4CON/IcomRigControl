@@ -18,8 +18,10 @@ __pycache__/
 # OS files
 .DS_Store
 
-# Microsoft Office temporary lock/owner files (created while a .docx is open)
+# Microsoft Office temporary lock/owner/scratch files (created while a .docx is open)
 ~$*
+~WRL*.tmp
+~*.tmp
 
 # Rider/VS Code
 .idea/

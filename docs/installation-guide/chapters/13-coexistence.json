@@ -9,6 +9,7 @@
     "Problem 2 — sharing the one serial port",
     "Sharing the port on Windows (com0com + hub4com)",
     "The IC-7300MK2's two ports",
+    "Running three programs at once",
     "Troubleshooting"
   ],
   "blocks": [
@@ -59,9 +60,22 @@
     {"h1": "The IC-7300MK2's Two Ports"},
     {"p": "The **IC-7300MK2** is a special case: it presents **two** USB serial ports instead of one. That means you can give one program the first port and the other program the second port directly, with no com0com or hub needed. The original IC-7300 and the IC-705 have a single port, so they still need the sharing recipe above when two programs must share them."},
 
+    {"h1": "Running Three Programs at Once"},
+    {"p": "A common wish is to run **IcomRigControl, Ham Radio Deluxe (HRD), and a digital/contest program (WSJT-X or N1MM) all together** on the one radio — HRD as your logbook, WSJT-X for FT8, and IcomRigControl for the scope, waterfall, and monitoring. This works, using the same method above; three programs is just more demanding than two, so there are three things to manage and one shortcut worth knowing."},
+    {"callout": {"kind": "tip", "label": "In a nutshell (recommended three-program setup).", "text": "On Windows: run **hub4com** to split the radio's one COM port into virtual ports; let **HRD** own the radio's CAT; set **WSJT-X** to use 'Ham Radio Deluxe' as its radio (so it rides on HRD instead of being a third CAT client); and run **IcomRigControl in Receive-Only** for the scope/waterfall and monitoring. That runs all three happily together."}},
+    {"h2": "1. Control (CAT): split the one port"},
+    {"p": "hub4com isn't limited to two outputs — it fans the radio's single real COM port out to several virtual ports, so each program can have its own. The IC-7300MK2's two native ports help but are not enough for three programs on their own; you would still use hub4com to split further. (Hamlib `rigctld` is the alternative: one program holds the real port and serves the others.)"},
+    {"callout": {"kind": "tip", "label": "The shortcut: let WSJT-X ride on HRD.", "text": "WSJT-X can be set (Settings → Radio → Rig) to use **'Ham Radio Deluxe'** as its radio. Then HRD owns the CAT port and WSJT-X controls the rig *through* HRD — so you have only **two** real CAT clients to split (HRD and IcomRigControl), not three. Fewer programs polling the one CI-V bus means fewer glitches. (N1MM has similar rig-interfacing options.)"}},
+    {"h2": "2. Transmit: only one program keys the radio"},
+    {"p": "This is the safety rule, and it matters more with three programs that can all transmit. Pick your transmitter for the session — usually WSJT-X for FT8 — and put **IcomRigControl in Receive-Only** so it watches, logs, and shows the scope but can never key up. IcomRigControl simply follows the radio as WSJT-X changes bands. Never let two programs transmit at once."},
+    {"h2": "3. Audio: Windows shares it, the Pi usually doesn't"},
+    {"p": "HRD needs no audio. WSJT-X and IcomRigControl both want the radio's USB sound device. On **Windows**, shared-mode audio lets both capture the received audio at the same time, so that is fine. On a **Raspberry Pi / Linux**, the audio device is usually exclusive (ALSA hands it to one program), so you generally cannot have WSJT-X and IcomRigControl's audio features both open there at once — run the audio-using features in one program at a time on the Pi."},
+    {"callout": {"kind": "note", "label": "Build up to it.", "text": "Three programs sharing one radio is an advanced setup. Get **two** working first (say HRD + IcomRigControl), confirm it is stable, then add the third. Match the baud rate end to end (the radio, hub4com, and every program all at `115200`), and if control gets flaky, slow the programs' polling rates or use the WSJT-X-through-HRD shortcut to cut a CAT client."}},
+
     {"h1": "Troubleshooting"},
     {"bullets": [
       "**\"The second program says the COM port is already in use.\"** Two programs are both trying to open the one real port. Set up a CAT-sharing hub (above) and give each program its own virtual port.",
+      "**\"With three programs, control is glitchy or times out.\"** Too much traffic on the one CI-V bus from several programs polling at once. Set WSJT-X to rig = 'Ham Radio Deluxe' (so it rides on HRD, one fewer CAT client), slow the poll rates, and confirm the baud rate matches end to end.",
       "**\"Both programs tried to transmit and the radio got confused.\"** Use IcomRigControl's **Receive-Only** switch so only one program ever keys the radio.",
       "**\"IcomRigControl connects through the hub but control is laggy or drops.\"** CI-V hubs add a little overhead and some are more robust than others; make sure only one hub owns the real port, and that the baud rates line up end to end (the radio and the hub both at `115200`).",
       "**\"I have the MK2 — do I still need com0com?\"** No — use its two native ports, one per program."

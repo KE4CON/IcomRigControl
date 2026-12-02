@@ -1,0 +1,95 @@
+{
+  "order": 4,
+  "title": "Tuning — Frequency, Modes, and FT8 Setup",
+  "subtitle": "The three ways to set your frequency, how to change mode, and the one-touch FT8 preset.",
+  "in_this_chapter": [
+    "Three ways to tune",
+    "Typing a frequency (in hertz)",
+    "The big frequency and mode display",
+    "The five mode buttons",
+    "Modes beyond the five buttons",
+    "FT8 Setup",
+    "Watching the radio tune itself",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Tune three ways: click on the waterfall, type a frequency in hertz and click **Set Freq**, or turn the radio's own dial. Change mode with the row of mode buttons (**LSB, USB, AM, CW, FM**). For FT8, press **FT8 Setup** once to put the radio in the right mode and filter — then run WSJT-X to actually decode."}},
+
+    {"h1": "Three Ways to Tune"},
+    {"p": "IcomRigControl gives you three ways to change frequency, and you can mix them freely:"},
+    {"bullets": [
+      "**Click the waterfall** — the quickest way. Click a signal on the spectrum scope and the radio jumps there. Covered fully in the next chapter.",
+      "**Type a frequency** — exact to the hertz, using the entry box and **Set Freq**. Best when you know the precise frequency you want.",
+      "**Turn the radio's dial** — the old-fashioned way still works, and the on-screen display follows along."
+    ]},
+
+    {"h1": "Typing a Frequency (in Hertz)"},
+    {"p": "The dashboard has a frequency entry box near the top, with a **Set Freq** button beside it."},
+    {"steps": [
+      "Click the box. It shows a faint example, `14074000`, to remind you of the format.",
+      "Type the frequency you want **in hertz** — the plain number of cycles per second, with no dots or commas.",
+      "Click **Set Freq**. The radio tunes there instantly and the big display updates."
+    ]},
+    {"p": "Hertz means you write a megahertz (MHz) frequency as its full number. Some common examples:"},
+    {"table": {
+      "headers": ["You want", "Type this (hertz)"],
+      "widths": [3.0, 3.5],
+      "rows": [
+        ["14.074 MHz (the 20-meter FT8 frequency)", "`14074000`"],
+        ["7.200 MHz (40-meter phone)", "`7200000`"],
+        ["3.573 MHz (80-meter FT8)", "`3573000`"],
+        ["28.400 MHz (10-meter phone)", "`28400000`"],
+        ["146.520 MHz (2-meter calling — IC-705)", "`146520000`"]
+      ]
+    }},
+    {"callout": {"kind": "note", "label": "Why hertz, not megahertz?", "text": "Typing the exact number of hertz removes any doubt about where the decimal point goes. 14.074 MHz is 14,074,000 Hz, so you type `14074000`. If precise typing feels fussy, remember you can just click the waterfall instead — it's usually faster."}},
+
+    {"h1": "The Big Frequency and Mode Display"},
+    {"p": "The black centerpiece panel shows your current frequency in large green digits, with the current **mode** beneath it in blue. This is the authoritative 'where am I' readout — it always reflects what the radio is actually set to, whether you tuned by clicking, typing, or turning the dial."},
+
+    {"h1": "The Five Mode Buttons"},
+    {"p": "Under the frequency display is a row of five mode buttons. Click one to switch the radio's mode:"},
+    {"table": {
+      "headers": ["Button", "Mode", "Typically used for"],
+      "widths": [1.0, 2.4, 3.1],
+      "rows": [
+        ["LSB", "Lower Sideband", "Voice on 160, 80, and 40 meters (below 10 MHz)."],
+        ["USB", "Upper Sideband", "Voice on 20 meters and up, and most data modes."],
+        ["AM", "Amplitude Modulation", "AM voice and listening to broadcast-style signals."],
+        ["CW", "Continuous Wave (Morse)", "Morse code operating."],
+        ["FM", "Frequency Modulation", "FM voice, repeaters (especially on the IC-705's VHF/UHF)."]
+      ]
+    }},
+    {"callout": {"kind": "note", "label": "LSB below 10 MHz, USB above — the convention.", "text": "By long-standing habit, hams use lower sideband (LSB) on the lower bands (160/80/40 m) and upper sideband (USB) on 20 m and higher. IcomRigControl doesn't force this — you can pick either — but the buttons make the usual choice one click away."}},
+
+    {"h1": "Modes Beyond the Five Buttons"},
+    {"p": "The radio supports a few more modes than the five quick buttons, and IcomRigControl reaches them where they're actually needed rather than cluttering the dashboard:"},
+    {"bullets": [
+      "**USB-D (USB Data)** — the data variant of USB used for FT8 and other sound-card digital modes. The **FT8 Setup** button selects it for you (see below).",
+      "**CW-R (CW Reverse)** — the reverse-sideband variant of CW. The CW Decode window has a Reverse control for zero-beating on either sideband (see the CW Decode chapter).",
+      "**RTTY and RTTY-R** — radioteletype and its reverse. These are handled in the RTTY Decode window, which has its own Reverse control (see the RTTY chapter)."
+    ]},
+
+    {"h1": "FT8 Setup"},
+    {"p": "FT8 is a very popular weak-signal digital mode. Getting the radio ready for it normally means choosing the right data mode and opening up the filter — fiddly to do by hand each time. The **FT8 Setup** button, just below the mode buttons, does it in one press: it sets the radio to USB-Data with a wide filter, matching the radio's own FT8 preset."},
+    {"steps": [
+      "Tune to an FT8 frequency (for example `14074000` on 20 meters).",
+      "Click **FT8 Setup**. The radio switches to USB-Data with a wide filter.",
+      "Switch to **WSJT-X** (the separate program that decodes and transmits FT8) to actually work the mode."
+    ]},
+    {"callout": {"kind": "important", "label": "FT8 Setup prepares the radio; WSJT-X does the mode.", "text": "The button only configures the radio. The decoding and transmitting of FT8 is done by WSJT-X. Also, as the button's tooltip notes, turn the radio's noise blanker, noise reduction, and automatic gain control (AGC) off yourself for best FT8 results — those aren't part of the one-touch preset."}},
+
+    {"h1": "Watching the Radio Tune Itself"},
+    {"p": "If someone (or something — a scheduled action, a click on a DX spot) changes the frequency, the big display follows along, because the radio continuously reports its state back to the program. Turning the front-panel dial updates the screen the same way. This is the 'CI-V Transceive' feature doing its job; if the screen ever stops following the dial, that radio setting has been turned off (see the Getting Connected chapter)."},
+
+    {"h1": "Troubleshooting"},
+    {"bullets": [
+      "**\"Set Freq didn't move the radio.\"** Make sure you typed the frequency in hertz (e.g. `14074000`, not `14.074`), clicked **Set Freq**, and are connected to a real radio rather than in Demo mode.",
+      "**\"The radio won't go to a frequency I typed.\"** The radio only tunes within the bands it's built for; a frequency outside its range, or outside a band it can transmit on, may be refused or show as receive-only on the radio itself.",
+      "**\"A mode button didn't seem to change anything.\"** Watch the blue mode line under the frequency — it should change. On some bands the radio may constrain which modes are sensible.",
+      "**\"FT8 Setup didn't decode anything.\"** FT8 Setup only prepares the radio; you still need WSJT-X running to decode. Confirm the mode line now reads a USB-Data mode and that WSJT-X is set to the same radio.",
+      "**\"The display won't follow my dial.\"** Turn on 'CI-V Transceive' at the radio (Installation Guide). Setting frequency from the program still works regardless."
+    ]},
+    {"p": "The next chapter covers the most powerful way to tune and to see the whole band at once: the spectrum scope and waterfall."}
+  ]
+}

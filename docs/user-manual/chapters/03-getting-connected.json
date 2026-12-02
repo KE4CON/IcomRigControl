@@ -1,0 +1,68 @@
+{
+  "order": 3,
+  "title": "Getting Connected",
+  "subtitle": "Making sure IcomRigControl is really talking to your radio — or exploring safely in Demo mode.",
+  "in_this_chapter": [
+    "The three connection modes",
+    "Exploring in Demo mode",
+    "How to tell you're connected",
+    "A two-way control test",
+    "Changing the radio or mode needs a restart",
+    "Where first-time setup lives",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "IcomRigControl connects one of three ways, chosen in Settings: **Demo** (no radio, a safe simulator), **Serial** (a radio on this computer's USB), or **Remote** (a radio on another computer over the network). You'll know it's working when the big frequency readout shows your radio's real frequency and follows the dial. First-time cabling and setup are in the Installation Guide; this chapter is about confirming the connection and finding your way around it."}},
+
+    {"h1": "The Three Connection Modes"},
+    {"p": "How IcomRigControl reaches the radio is set once, in **Settings → Radio Connection**, by the **Connection Mode** dropdown. There are three choices:"},
+    {"table": {
+      "headers": ["Mode", "What it means", "When to use it"],
+      "widths": [1.1, 2.9, 2.5],
+      "rows": [
+        ["Demo", "A built-in simulator — no radio, no cable.", "Learning the program; following this manual before your radio is set up."],
+        ["Serial", "A radio connected to this computer by USB cable.", "The normal case: your radio is plugged into this computer."],
+        ["Remote", "A radio on another computer, reached over the network.", "Operating a radio that lives elsewhere (e.g. a Raspberry Pi at the antenna)."]
+      ]
+    }},
+    {"callout": {"kind": "note", "label": "This manual works the same in any mode.", "text": "Every feature behaves identically whether the radio is local (Serial) or remote (Remote) — the program hides the difference. Demo mode behaves the same too, except the readings are invented and nothing goes on the air."}},
+
+    {"h1": "Exploring in Demo Mode"},
+    {"p": "Out of the box, IcomRigControl is in **Demo** mode. It invents a frequency, meters, and a moving waterfall so you can click through every window and learn the layout with no radio attached. Nothing in Demo mode touches real hardware or transmits. It is the ideal companion while you read this manual."},
+    {"p": "If you just installed the program and haven't connected a radio yet, you're almost certainly in Demo mode right now — open a few feature windows and get comfortable. When you're ready for the real radio, the Installation Guide walks through the cable and settings, and the next section tells you how to confirm it's working."},
+
+    {"h1": "How to Tell You're Connected"},
+    {"p": "Once a real radio is set up (Serial or Remote) and you restart the program, it connects automatically — there is no 'Connect' button to press. You can tell it worked by four signs on the dashboard:"},
+    {"bullets": [
+      "**The frequency readout shows a real, sensible frequency** — your radio's actual frequency, not a made-up Demo value.",
+      "**Turning the radio's tuning dial moves the on-screen number.** This proves the radio is reporting to the program.",
+      "**The meters move** when signals come and go — the S-meter in particular.",
+      "**The status line confirms it** — a message such as 'Connected'. If something is wrong, it reads 'Connection failed' instead."
+    ]},
+
+    {"h1": "A Two-Way Control Test"},
+    {"p": "To be completely sure control works both directions, do this quick test:"},
+    {"steps": [
+      "Turn the radio's dial by hand and watch the on-screen frequency follow it. That confirms radio → program.",
+      "On the dashboard, type a nearby frequency into the box in hertz (for example `14074000`) and click **Set Freq**. The radio should jump to it. That confirms program → radio.",
+      "If both work, you have full two-way control and you're ready to operate."
+    ]},
+    {"callout": {"kind": "note", "label": "If the dial doesn't move the screen.", "text": "If setting a frequency works but turning the dial doesn't update the screen, the radio's 'CI-V Transceive' menu setting is off. Turn it on at the radio (the Installation Guide's radio-menu chapter covers it). Everything else still works; you just won't see front-panel tuning reflected."}},
+
+    {"h1": "Changing the Radio or Mode Needs a Restart"},
+    {"callout": {"kind": "important", "label": "Restart after changing Radio Model or Connection Mode.", "text": "IcomRigControl builds its link to the radio when it starts up. So if you change the **Radio Model** or the **Connection Mode** in Settings, you must fully close and reopen the program for the change to take effect. Clicking Save alone is not enough. (Changing most other settings takes effect right away — it's specifically the radio model and connection mode that need the restart.)"}},
+
+    {"h1": "Where First-Time Setup Lives"},
+    {"p": "This manual assumes the radio is already connected. If it isn't yet, the separate **Installation Guide** covers every first-time step in detail: which USB cable and where it plugs in, the exact settings to change on the radio itself (its CI-V address, baud rate, and so on), picking your radio model and serial port in the program, and setting up remote/network operation. Come back here once the dashboard shows your radio's real frequency."},
+
+    {"h1": "Troubleshooting"},
+    {"bullets": [
+      "**\"The frequency is a made-up number and the dial does nothing.\"** You're in Demo mode. Open **Settings → Radio Connection**, set **Connection Mode** to **Serial** (or **Remote**), choose your port, Save, and restart.",
+      "**\"The status line says Connection failed.\"** The program can't reach the radio. Confirm the right **Serial Port** and **Radio Model** are chosen, the radio is on, and (for a real radio) its CI-V settings match — see the Installation Guide.",
+      "**\"I changed the radio model but nothing changed.\"** Close and reopen the program; the model only takes effect on restart.",
+      "**\"It connected yesterday but not today.\"** On Windows a different USB socket can change the port name; reopen Settings, re-pick the port, Save, and restart. Using the same socket each time keeps it stable.",
+      "**\"Everything reads zero on a remote radio.\"** Confirm the remote server is running and the host, port, and token match — see the Installation Guide's network chapter."
+    ]},
+    {"p": "With the radio talking, the next chapter covers the most basic operating skill: tuning — setting your frequency and mode."}
+  ]
+}

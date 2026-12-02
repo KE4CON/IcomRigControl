@@ -280,7 +280,7 @@ You control the radio with a single USB cable between the radio and the computer
 
 On the **back** of the IC-7300 (and IC-7300MK2), find the small squarish socket labeled **[USB]**. It is a USB type-B connector, the same shape as the socket on the back of a typical printer. Push the USB-B end of your cable firmly into it, and the other end into a USB socket on your computer.
 
-> _[Figure: Diagram or photo of the rear panel of the IC-7300 and IC-7300MK2 (the rear [USB] socket is in the same place on both), with the square [USB] type-B socket clearly circled and labeled and the USB-B cable plugged into it]_
+![The rear panel of the IC-7300 / IC-7300MK2 (the [USB] socket is in the same place on both): the square [USB] type-B socket with the USB-B cable plugged in.](images/ic7300-usb-rear.jpg)
 
 > **This is not the microphone jack or the ACC jack.** — Use the rear **[USB]** socket only. Do not use the front microphone connector or the round **[ACC]** accessory socket for computer control — those are for other things. The single rear USB port carries both the control link and the audio you need.
 
@@ -289,7 +289,7 @@ On the **back** of the IC-7300 (and IC-7300MK2), find the small squarish socket 
 
 On the **side** of the IC-705, behind the rubber cover, find the small **micro-USB** socket labeled **[USB]** (it sits among the DC-power, microphone, and headphone jacks). Plug the micro-USB end of your cable in there, and the other end into your computer. The micro-USB plug only goes in one way — the wider side of the little plug faces down; do not force it.
 
-> _[Figure: Diagram or photo of the left side of the IC-705 with the rubber port cover open, the micro-USB [USB] socket circled and labeled, and a micro-USB cable plugged in]_
+![The left side of the IC-705 with the rubber port cover open: the micro-USB [USB] socket with a micro-USB cable plugged in.](images/ic705-usb-side.jpg)
 
 > **The IC-705 also charges over this port.** — The micro-USB port can also power and charge the radio. For steady control and operating, run the IC-705 from its own DC power or a well-charged battery — do not rely on the computer's USB port alone to keep it running while you operate.
 

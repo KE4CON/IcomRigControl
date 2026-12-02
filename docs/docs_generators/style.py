@@ -12,6 +12,7 @@ AFTER every chapter's text is complete — until then, regenerating is safe.
 Once screenshots are in, do NOT regenerate; make further changes in Word, and
 ship future changes as dated amendment supplements (see the amendment model).
 """
+import os
 import re
 from docx import Document
 from docx.shared import Pt, Inches, RGBColor
@@ -239,6 +240,20 @@ def screenshot(doc, caption):
     r2 = p2.add_run(caption); r2.italic = True; r2.font.color.rgb = MUTED; r2.font.size = Pt(10)
     doc.add_paragraph().paragraph_format.space_after = Pt(4)
 
+def image(doc, path, caption):
+    """Embed a real image (e.g. a photo), centered, with an italic caption beneath.
+    Falls back to the dashed screenshot placeholder if the file can't be embedded."""
+    try:
+        doc.add_picture(path, width=Inches(4.6))
+        doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
+    except Exception:
+        screenshot(doc, caption)
+        return
+    if caption:
+        cap = doc.add_paragraph(); cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        cap.paragraph_format.space_after = Pt(6)
+        r = cap.add_run(caption); r.italic = True; r.font.color.rgb = MUTED; r.font.size = Pt(9.5)
+
 def page_break(doc):
     p = doc.add_paragraph(); p.add_run().add_break(WD_BREAK.PAGE)
 
@@ -445,8 +460,10 @@ def parse_inline(text):
 
 _CALLOUT_KINDS = {'note', 'tip', 'important', 'warning'}
 
-def render_chapter(doc, ch, number):
-    """Render one chapter dict (title, subtitle, in_this_chapter, blocks[]) into the document."""
+def render_chapter(doc, ch, number, image_base=None):
+    """Render one chapter dict (title, subtitle, in_this_chapter, blocks[]) into the document.
+    image_base is the folder that an {image: {path}} block's path is resolved against; if the
+    image file isn't present yet, the block renders as a screenshot placeholder instead."""
     chapter_open(doc, number, ch.get('title', 'Untitled'), ch.get('subtitle', ''), ch.get('in_this_chapter'))
     for blk in ch.get('blocks', []):
         if not isinstance(blk, dict):
@@ -469,6 +486,15 @@ def render_chapter(doc, ch, number):
             callout(doc, kind, str(c.get('label', kind.upper())), parse_inline(c.get('text', '')))
         elif 'screenshot' in blk:
             screenshot(doc, str(blk['screenshot']))
+        elif 'image' in blk:
+            img = blk['image'] if isinstance(blk['image'], dict) else {}
+            rel = str(img.get('path', ''))
+            cap = str(img.get('caption', ''))
+            full = os.path.join(image_base, rel) if (image_base and rel) else rel
+            if rel and os.path.isfile(full):
+                image(doc, full, cap)
+            else:
+                screenshot(doc, cap)  # graceful placeholder until the photo is added
         elif 'code' in blk:
             code_block(doc, blk['code'])
         elif 'table' in blk:

@@ -61,6 +61,10 @@ def _md_blocks(blocks):
             lines.append(f"> **{label}** — {_md_inline(c.get('text', ''))}\n")
         elif "screenshot" in blk:
             lines.append(f"> _[Figure: {blk['screenshot']}]_\n")
+        elif "image" in blk:
+            img = blk["image"] if isinstance(blk["image"], dict) else {}
+            path, cap = img.get("path", ""), img.get("caption", "")
+            lines.append(f"![{cap}]({path})\n" if path else f"> _[Figure: {cap}]_\n")
         elif "code" in blk:
             code = blk["code"]
             code = "\n".join(code) if isinstance(code, list) else str(code)
@@ -113,7 +117,7 @@ def build_docx(chapters):
     S.section_title(doc, "Contents")
     S.toc(doc)
     for number, (_order, ch) in enumerate(chapters, 1):
-        S.render_chapter(doc, ch, number)
+        S.render_chapter(doc, ch, number, image_base=HERE)
     out = os.environ.get("INSTALL_OUT") or os.path.join(
         HERE, "..", "published", "IcomRigControl_Installation_Guide.docx")
     out = os.path.abspath(out)

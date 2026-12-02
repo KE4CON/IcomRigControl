@@ -1,0 +1,88 @@
+{
+  "order": 6,
+  "title": "Operating Over the Network",
+  "subtitle": "Put the radio in one place (even a Raspberry Pi at the antenna) and control it from another computer.",
+  "in_this_chapter": [
+    "What this is for",
+    "The two pieces: a server and a client",
+    "Step 1 — set up the server (the computer at the radio)",
+    "The headless Raspberry Pi server",
+    "Step 2 — connect the client (your operating computer)",
+    "Choosing a port and a token",
+    "Confirming the link",
+    "Important: web mode vs. raw relay",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "On the computer that is physically connected to the radio, run IcomRigControl as a **server** (a small background program, no screen needed — great on a Raspberry Pi). On your operating computer, open IcomRigControl, go to **Settings → Radio Connection**, set **Connection Mode** to **Remote**, type the server's address, port, and a shared secret **token**, click **Save Settings**, and restart. You are now controlling the radio across the network."}},
+
+    {"h1": "What This Is For"},
+    {"p": "Network mode lets the radio live in one place and you operate it from another. The classic setup: a small, silent **Raspberry Pi** sits at the antenna with the radio plugged into it, and you operate from a laptop in the house — or anywhere you can reach that Pi over your network or a Virtual Private Network (VPN). It is the same idea as Icom's own RS-BA1 remote software, built in."},
+    {"callout": {"kind": "note", "label": "You need the radio connected somewhere first.", "text": "Network mode does not replace the USB connection — it relays it. The **server** computer still connects to the radio by USB exactly as in the 'Connecting Your Radio Over USB' and 'Setting Up Your Radio's CI-V Menu' chapters. Network mode just carries that connection to a second computer."}},
+
+    {"h1": "The Two Pieces: a Server and a Client"},
+    {"p": "Two copies of IcomRigControl work together:"},
+    {"bullets": [
+      "**The server** runs on the computer that is physically wired to the radio. It opens the radio's serial port and relays the control link out over the network.",
+      "**The client** is the IcomRigControl you operate from. Instead of opening a serial port, it connects to the server over the network and behaves just like a locally-connected radio."
+    ]},
+    {"callout": {"kind": "important", "label": "Both sides must agree on a port and a token.", "text": "The network **port number** and the secret **token** you set on the server must be typed identically on the client, or the two will not connect. Pick them once and use the same values on both sides."}},
+
+    {"h1": "Step 1 — Set Up the Server (the Computer at the Radio)"},
+    {"p": "If the computer at the radio has a screen, the simplest server is just a second copy of IcomRigControl — but the dedicated, lightweight way (and the only way with no screen) is the **headless server**, below. The headless server is a command you run in a terminal; it opens the radio's serial port and relays it, with no window."},
+
+    {"h1": "The Headless Raspberry Pi Server"},
+    {"p": "On the Pi (or any computer) at the radio, open a terminal and run IcomRigControl with the **`--headless-server`** option plus the radio's serial port, a network port, and a token. If you installed the Linux package, the command is `icomrigcontrol`; if you are running from a build, it is the `IcomRigControl.UI` program."},
+    {"p": "The exact form of the command (copied from the program's own help) is:"},
+    {"code": "IcomRigControl.UI --headless-server --port <comport> --tcpport <port> --token <authtoken> [--model IC7300|IC7300MK2|IC705]"},
+    {"p": "A real example on a Raspberry Pi, with the radio on `/dev/ttyUSB0`, using network port `7300` and the secret word `mysecret123`:"},
+    {"code": "icomrigcontrol --headless-server --port /dev/ttyUSB0 --tcpport 7300 --token mysecret123 --model IC7300"},
+    {"p": "Here is what each part means. Substitute your own values — do not type the angle brackets."},
+    {"table": {
+      "headers": ["Part of the command", "What to put", "Notes"],
+      "widths": [1.9, 2.0, 2.6],
+      "rows": [
+        ["`--headless-server`", "(nothing — just include it)", "Runs with no window, as a server."],
+        ["`--port`", "the radio's serial port", "`/dev/ttyUSB0` on a Pi; `COM3` on Windows. Same name you found in the USB chapter. **Required.**"],
+        ["`--tcpport`", "a network port number", "Any free port, e.g. `7300`. The client must use the same number. **Required.**"],
+        ["`--token`", "a secret word you choose", "Must match the client's token. **Required** — a blank token is refused."],
+        ["`--model`", "`IC7300`, `IC7300MK2`, or `IC705`", "Your radio. Optional; defaults to `IC7300`."]
+      ]
+    }},
+    {"callout": {"kind": "note", "label": "What you'll see.", "text": "When the server starts correctly it prints a short line saying it is listening and waiting for a client. Leave the terminal running — the server stops if you close it. (To keep it running after you log out of the Pi, start it under a service manager such as `systemd` or `screen`/`tmux`; that is an optional refinement, not required to try it.)"}},
+    {"callout": {"kind": "important", "label": "The token is a real password — don't put it in a shared file.", "text": "The token is what stops a stranger on your network from keying your transmitter. Choose something not easy to guess, and never commit it to a shared or public file. Over the open internet, run this inside a VPN rather than exposing the port directly."}},
+
+    {"h1": "Step 2 — Connect the Client (Your Operating Computer)"},
+    {"p": "On the computer you operate from, open IcomRigControl and go to **Settings** (the **Radio Connection (Phase 9)** section). Set it up to reach the server:"},
+    {"steps": [
+      "Set **Connection Mode** to **`Remote`**.",
+      "In **Remote Host (Remote mode)**, type the server computer's address — its network name or its IP address, for example `192.168.1.50`. (The box hints `44.xx.xx.xx or hostname`; the `44.x` hint is for AMPRNet/44Net users — a normal home IP like `192.168.1.50` is fine.)",
+      "In **Remote Port**, type the same number you gave the server's `--tcpport` — for example `7300`.",
+      "In **Remote Auth Token**, type the exact same secret you gave the server's `--token` — for example `mysecret123`. (It shows as dots for privacy.)",
+      "Click **Save Settings**, then **close and reopen IcomRigControl** so it connects in Remote mode."
+    ]},
+    {"screenshot": "The Settings window Radio Connection section in Remote mode, with Connection Mode = Remote, Remote Host, Remote Port 7300, and a masked Remote Auth Token filled in"},
+    {"callout": {"kind": "important", "label": "Use a concrete address, not a placeholder.", "text": "Type the server's real address — for example `192.168.1.50` or `raspberrypi.local`. Do not type the word 'hostname' literally. To find a Raspberry Pi's address, run `hostname -I` on the Pi."}},
+
+    {"h1": "Confirming the Link"},
+    {"p": "When the client reopens, it connects to the server automatically — the same auto-connect as a local radio, just over the network. You know it worked when the client's **frequency readout shows the radio's real frequency**, the meters move, and typing a frequency and clicking **Set Freq** moves the actual radio at the far end. If the token or port is wrong, the client shows **Connection failed**."},
+
+    {"h1": "Important: Web Mode vs. Raw Relay"},
+    {"p": "The headless server has two jobs it can do, and it is worth knowing they do not share the serial port at the same time:"},
+    {"bullets": [
+      "**Raw CI-V relay** (`--tcpport` + `--token`) — what this chapter set up: it relays the control link to the IcomRigControl **client** app.",
+      "**Web UI** (`--webport`) — covered in the next chapter: it serves a web page to a **phone or tablet browser**."
+    ]},
+    {"callout": {"kind": "important", "label": "One serial port, one mode at a time.", "text": "Because both modes need to own the radio's single serial port, one headless server runs **either** the raw relay (`--tcpport`) **or** the web UI (`--webport`), not both on the same run. Pick the one you need. Running both at once would require a CI-V multiplexer, which is a future refinement."}},
+
+    {"h1": "Troubleshooting"},
+    {"bullets": [
+      "**\"The client says Connection failed.\"** Check that the server is still running, that the **Remote Port** matches the server's `--tcpport`, and that the **Remote Auth Token** matches the server's `--token` exactly (they are case-sensitive). Confirm you can reach the server computer at all (try `ping 192.168.1.50`).",
+      "**\"The server exits immediately with a usage message.\"** It is missing a required option. Raw-relay mode needs **all** of `--port`, `--tcpport`, and `--token`. Re-run with all three.",
+      "**\"It worked locally but not from outside the house.\"** Home routers block incoming connections by default. Do not forward the port to the open internet — instead connect both computers to the same VPN and use the server's VPN address. This keeps your transmitter behind a password *and* encryption.",
+      "**\"The Pi can't open the serial port.\"** Add the Pi user to the `dialout` group (`sudo usermod -aG dialout $USER`, then log out and back in), and confirm the `--port` name with `ls /dev/ttyUSB*`.",
+      "**\"I want the phone web page instead.\"** That is `--webport`, not `--tcpport` — see the next chapter."
+    ]},
+    {"p": "With network control working, the next chapter turns the same server into a page you can open on a phone or tablet — no app to install."}
+  ]
+}

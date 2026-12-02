@@ -1,0 +1,85 @@
+{
+  "order": 10,
+  "title": "Sharing Contacts with N1MM Logger+ and WSJT-X",
+  "subtitle": "Two one-way UDP links: pull contacts logged elsewhere into IcomRigControl, and push your rig's frequency out.",
+  "in_this_chapter": [
+    "What connects to what",
+    "The golden rule: the port numbers must match",
+    "Flow 1 — receive contacts from N1MM / WSJT-X",
+    "Setting the matching port in N1MM Logger+",
+    "Setting the matching port in WSJT-X",
+    "Flow 2 — send your rig's frequency out (optional)",
+    "A note on addresses and safety",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "To have contacts you log in **N1MM Logger+** or **WSJT-X** also land in IcomRigControl, open **Settings → N1MM / WSJT-X Integration**, turn **N1MM Receive** to **ON**, and note the **Listen Port** (default `12070`). Then in N1MM (or WSJT-X) point its contact broadcast at this computer's address and that **same** port number. The two ports must match — that is the whole trick."}},
+
+    {"h1": "What Connects to What"},
+    {"p": "User Datagram Protocol (UDP) is a simple one-way way for programs to send small messages to each other over a network. IcomRigControl uses two independent UDP links with N1MM Logger+ and WSJT-X, and they go in opposite directions:"},
+    {"table": {
+      "headers": ["Flow", "Direction", "Carries", "IcomRigControl setting"],
+      "widths": [1.0, 2.1, 1.7, 1.7],
+      "rows": [
+        ["Flow 1 (main)", "N1MM / WSJT-X → IcomRigControl", "Each contact you log, so it's copied into IcomRigControl", "**N1MM Receive** + **Listen Port**"],
+        ["Flow 2 (optional)", "IcomRigControl → N1MM / WSJT-X", "Your rig's live frequency / mode / transmit state", "**N1MM Send** + **Destination (IP:Port)**"]
+      ]
+    }},
+    {"p": "Most people only need **Flow 1** (so contacts logged in a contest program or in WSJT-X are also kept in IcomRigControl's own log). Flow 2 is optional and only useful if another program can display your rig's state."},
+
+    {"h1": "The Golden Rule: the Port Numbers Must Match"},
+    {"callout": {"kind": "important", "label": "Both programs must use the same port number.", "text": "A UDP link works only when the **sender** and the **listener** use the same port number and the right address. If IcomRigControl listens on `12070`, the other program must broadcast to `12070`. If the numbers differ, nothing arrives and nothing breaks visibly — it just silently does nothing. Whenever a flow 'isn't working,' check the port numbers match first."}},
+
+    {"h1": "Flow 1 — Receive Contacts from N1MM / WSJT-X"},
+    {"steps": [
+      "In IcomRigControl, open **Settings** and scroll to **N1MM / WSJT-X Integration (Phase 8f)**.",
+      "Click the **N1MM Receive** toggle so it reads **N1MM Receive: ON**.",
+      "Look at the **Listen Port** box. The default is **`12070`**. You can leave it, or change it — just remember the number; you will enter the same one in the other program.",
+      "Click **Save Settings**."
+    ]},
+    {"screenshot": "The Settings window N1MM / WSJT-X Integration section with 'N1MM Receive: ON' and the Listen Port showing 12070"},
+    {"p": "IcomRigControl is now listening on that port for 'contact' messages. Next, tell N1MM or WSJT-X to send them there."},
+
+    {"h1": "Setting the Matching Port in N1MM Logger+"},
+    {"p": "In N1MM Logger+, contact broadcasting is set under its ports configuration. The exact wording shifts between versions, but the steps are:"},
+    {"steps": [
+      "In N1MM, open the **Config** menu → **Configure Ports, Mode Control, Audio, Other…**.",
+      "Go to the **Broadcast Data** tab.",
+      "Make sure **Contacts** (sometimes labeled 'contact') is checked.",
+      "In the address box for broadcasts, enter **this computer's address and the matching port** — if IcomRigControl is on the same computer, that is `127.0.0.1:12070`; if it is on another computer, use that computer's IP, e.g. `192.168.1.50:12070`.",
+      "Click **OK**. N1MM now sends each logged contact to IcomRigControl."
+    ]},
+    {"callout": {"kind": "note", "label": "N1MM's own default is 12060.", "text": "N1MM Logger+ broadcasts to port `12060` by default. You have two easy choices: either set IcomRigControl's **Listen Port** to `12060` to match N1MM's default, or leave IcomRigControl on `12070` and point N1MM at `12070`. Either works — just make the two equal."}},
+
+    {"h1": "Setting the Matching Port in WSJT-X"},
+    {"p": "WSJT-X can broadcast its logged contacts in the same N1MM-style format. In WSJT-X:"},
+    {"steps": [
+      "Open **File → Settings** and go to the **Reporting** tab.",
+      "Find the **secondary / N1MM Logger+ broadcast** option (worded like 'Enable logged contact broadcast' or 'N1MM Logger+ Server'), and turn it on.",
+      "Set the **server name** to this computer's address (`127.0.0.1` if same computer, or its LAN IP) and the **port** to the **same number** as IcomRigControl's **Listen Port** (e.g. `12070`).",
+      "Click **OK**. Each QSO you complete in WSJT-X is now also sent to IcomRigControl."
+    ]},
+    {"callout": {"kind": "note", "label": "WSJT-X has two UDP outputs — use the N1MM one.", "text": "WSJT-X's main 'UDP Server' (default port 2237) speaks its own protocol, which IcomRigControl does not read. The one you want is the **N1MM-style** contact broadcast on the Reporting tab — that sends the 'contact' message IcomRigControl understands."}},
+
+    {"h1": "Flow 2 — Send Your Rig's Frequency Out (Optional)"},
+    {"p": "IcomRigControl can also broadcast its own live frequency, mode, and transmit state so another program can follow the rig. This is optional — WSJT-X, for instance, gets the radio through its own CAT link and does not need it."},
+    {"steps": [
+      "In the same **N1MM / WSJT-X Integration** settings, enter a target in **Destination (IP:Port)** — for the same computer that is `127.0.0.1:12060` (the box hints exactly this).",
+      "Click the **N1MM Send** toggle so it reads **N1MM Send: ON**.",
+      "Click **Save Settings**. In the receiving program, point its radio-data/receive port at the same number."
+    ]},
+
+    {"h1": "A Note on Addresses and Safety"},
+    {"callout": {"kind": "important", "label": "Stay on 127.0.0.1 unless you mean to cross the network.", "text": "If both programs run on the **same computer**, always use `127.0.0.1` (that means 'this computer') — it is simplest and never leaves the machine. Only use a real LAN IP like `192.168.1.50` when the two programs are deliberately on different computers on your own trusted network. IcomRigControl is built to send this traffic only to `127.0.0.1` or an address you explicitly type — never anywhere else."}},
+
+    {"h1": "Troubleshooting"},
+    {"bullets": [
+      "**\"Contacts logged in N1MM/WSJT-X don't show up in IcomRigControl.\"** The ports don't match. Confirm **N1MM Receive** is **ON**, note IcomRigControl's **Listen Port**, and make the other program broadcast to **that exact port** at the right address (`127.0.0.1` if same machine).",
+      "**\"They're on different computers and it still doesn't work.\"** Use the receiving computer's real LAN IP (not `127.0.0.1`) in the sender, and make sure a firewall isn't blocking that UDP port.",
+      "**\"I set N1MM to 12060 but IcomRigControl listens on 12070.\"** That mismatch is the problem — set them to the same number (either change IcomRigControl's Listen Port to 12060, or point N1MM at 12070).",
+      "**\"WSJT-X sends to port 2237 but nothing arrives.\"** 2237 is WSJT-X's own protocol, which IcomRigControl doesn't read. Use the **N1MM-style** broadcast on WSJT-X's Reporting tab instead.",
+      "**\"Will a missed UDP message lose my contact?\"** No. These links are extras. Every contact is always written to IcomRigControl's own log independently; UDP sharing only copies it to or from other programs."
+    ]},
+    {"p": "Next: uploading your contacts to ARRL's Logbook of the World."}
+  ]
+}

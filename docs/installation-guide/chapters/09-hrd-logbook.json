@@ -1,0 +1,62 @@
+{
+  "order": 9,
+  "title": "Logging to Ham Radio Deluxe (HRD)",
+  "subtitle": "Let IcomRigControl read your HRD Logbook (for awards and DX alerts) and add contacts to it.",
+  "in_this_chapter": [
+    "What the HRD bridge does",
+    "Your own log is always the real record",
+    "Step 1 — find your HRD Logbook database file",
+    "Step 2 — turn on the bridge in IcomRigControl",
+    "What you'll see once it's working",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Find the file path of your **Ham Radio Deluxe (HRD) Logbook** database, then in IcomRigControl open **Settings → Ham Radio Deluxe**, paste that path into **HRD Logbook database path**, and turn the **HRD Bridge** toggle to **ON**. IcomRigControl will read your HRD log (to know which countries and bands you've worked) and add new contacts to it as a bonus."}},
+
+    {"h1": "What the HRD Bridge Does"},
+    {"p": "Ham Radio Deluxe (HRD) is a popular logging suite. The bridge connects IcomRigControl to HRD's **Logbook** database two ways:"},
+    {"bullets": [
+      "**Reads** your worked history — which callsigns, bands, grid squares, and US states you've logged. IcomRigControl uses this to light up the **Awards** window and to flag a DX cluster spot as a **'new one!'** (a country or band you still need).",
+      "**Writes** each contact you make in IcomRigControl into HRD's logbook too, as a convenience so both logs stay in step."
+    ]},
+
+    {"h1": "Your Own Log Is Always the Real Record"},
+    {"callout": {"kind": "important", "label": "HRD is a bonus, never a dependency.", "text": "IcomRigControl keeps its own permanent log of every contact, on your computer, no matter what. The HRD bridge is a one-way, best-effort **addition** on top of that. If HRD is closed, missing, or its database can't be opened, your contacts are still safely logged in IcomRigControl — nothing is ever lost because an external program wasn't available. This is deliberate (it mirrors emergency-communications 'always have a backup' discipline)."}},
+
+    {"h1": "Step 1 — Find Your HRD Logbook Database File"},
+    {"p": "IcomRigControl needs the full path to HRD Logbook's database **file**. You get this from inside Ham Radio Deluxe itself, because only you know where your logbook lives."},
+    {"steps": [
+      "Open **HRD Logbook**.",
+      "Open its database configuration (in current HRD this is under the **Tools → Configure** area, where the logbook's database connection is shown).",
+      "Note the **full path to the database file** it is using — for example something under `C:\\Users\\<you>\\AppData\\Roaming\\Simon Brown, HB9DRV\\HRD Logbook\\`.",
+      "Copy that full path; you'll paste it into IcomRigControl next."
+    ]},
+    {"callout": {"kind": "note", "label": "If HRD uses a server database instead of a file.", "text": "IcomRigControl's bridge reads a **local database file** (SQLite). If your HRD Logbook is configured to use a networked MySQL/MariaDB server rather than a local file, this file-path bridge does not apply — and you can simply skip HRD here and rely on IcomRigControl's own log plus ADIF export / Logbook of the World (next chapters)."}},
+
+    {"h1": "Step 2 — Turn On the Bridge in IcomRigControl"},
+    {"steps": [
+      "In IcomRigControl, open **Settings** and scroll to the **Ham Radio Deluxe (Phase 8e)** section.",
+      "Click into **HRD Logbook database path** and paste the full file path you copied. (The box shows an example path as a hint.)",
+      "Click the **HRD Bridge** toggle so it reads **HRD Bridge: ON**.",
+      "Scroll down and click **Save Settings**."
+    ]},
+    {"screenshot": "The Settings window Ham Radio Deluxe section: the 'HRD Logbook database path' box filled with a real path and the toggle reading 'HRD Bridge: ON'"},
+    {"callout": {"kind": "note", "label": "What the toggle says.", "text": "The toggle plainly reads **HRD Bridge: ON** or **HRD Bridge: OFF** so you always know its state at a glance."}},
+
+    {"h1": "What You'll See Once It's Working"},
+    {"bullets": [
+      "Open the **Awards** window (the **Awards** dashboard button): your DXCC-entity count, grid squares, and US states now reflect your HRD history plus this session's contacts.",
+      "In the **DX Cluster** window, spots for a country you haven't worked are flagged with a gold ★ and counted as 'new' — drawn from your HRD log.",
+      "New contacts you log in IcomRigControl are added into HRD's logbook as well."
+    ]},
+
+    {"h1": "Troubleshooting"},
+    {"bullets": [
+      "**\"Awards and 'new one' flags look empty.\"** Confirm the **HRD Logbook database path** points to the real database file (not its folder), that the **HRD Bridge** toggle is **ON**, and that you clicked **Save Settings**. If HRD is open and locking the file, try again with HRD closed.",
+      "**\"It can't open the database.\"** Double-check the path is exact and the file exists. If your HRD uses a MySQL/MariaDB server instead of a local file, the file bridge doesn't apply (see the note above).",
+      "**\"A contact didn't appear in HRD.\"** The write is best-effort; it never blocks your own log. Confirm the bridge is ON and the path is writable. Your contact is still safely in IcomRigControl's own log regardless.",
+      "**\"I switched logging programs.\"** Just turn **HRD Bridge: OFF** and Save. IcomRigControl keeps logging to its own file as always."
+    ]},
+    {"p": "The next chapter connects IcomRigControl to N1MM Logger+ and WSJT-X over the network."}
+  ]
+}

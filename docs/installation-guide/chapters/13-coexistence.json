@@ -1,0 +1,70 @@
+{
+  "order": 13,
+  "title": "Running Two Programs on One Radio",
+  "subtitle": "Share the radio with another program (like APRS or a logger) without the two fighting over it.",
+  "in_this_chapter": [
+    "The two problems to solve",
+    "Problem 1 — who is allowed to transmit",
+    "Using Receive-Only to hand transmit to the other program",
+    "Problem 2 — sharing the one serial port",
+    "Sharing the port on Windows (com0com + a CI-V hub)",
+    "The IC-7300MK2's two ports",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Two programs sharing one radio face two issues: **who transmits** and **who owns the USB serial port**. For transmit, use IcomRigControl's master **Receive-Only** switch so only the other program keys the radio. For the serial port, use an external CAT-sharing tool (on Windows, a `com0com` virtual port pair plus a CI-V hub) — the radio has only one USB control channel, so something has to split it."}},
+
+    {"h1": "The Two Problems to Solve"},
+    {"p": "Say you want IcomRigControl running at the same time as another program — for example a VHF APRS client, a digital-mode program, or a second logger — both using the one radio. Two things can collide:"},
+    {"bullets": [
+      "**Transmit:** two programs must never both key the radio at once.",
+      "**The serial port:** the radio presents a **single** USB control (serial) port, and normally only one program can open it at a time."
+    ]},
+    {"p": "IcomRigControl solves the first directly. The second is solved with a small external helper, because splitting one serial port among programs is an operating-system job, not something any single radio program should pretend to own."},
+
+    {"h1": "Problem 1 — Who Is Allowed to Transmit"},
+    {"p": "IcomRigControl has a master **Receive-Only** switch (also called TX-Inhibit) on the main dashboard. When it is on, a red banner reads **TRANSMIT INHIBITED — RECEIVE ONLY**, and **no** part of IcomRigControl can key the radio — not PTT, not a beacon, not the keyer, not the remote, not the phone. Un-keying and stopping are always allowed; only new transmissions are blocked."},
+
+    {"h1": "Using Receive-Only to Hand Transmit to the Other Program"},
+    {"steps": [
+      "Decide which program will do the transmitting (for example, let the APRS program transmit while IcomRigControl is your scope/monitor/logger).",
+      "In IcomRigControl, turn **Receive-Only** on — the red **TRANSMIT INHIBITED — RECEIVE ONLY** banner appears.",
+      "Now only the other program can key the radio; IcomRigControl will watch, tune, and log but never transmit, so the two can't cross-key.",
+      "When you want IcomRigControl to transmit again, turn Receive-Only off (and make sure the other program isn't also about to transmit)."
+    ]},
+    {"screenshot": "The dashboard with Receive-Only on: the red 'TRANSMIT INHIBITED — RECEIVE ONLY' banner across the top and the toggle that controls it"},
+    {"callout": {"kind": "note", "label": "Why this is the clean solution.", "text": "The Receive-Only switch is completely self-contained — it knows nothing about the other program. That's the point: it's a coupling-free way to guarantee IcomRigControl stays off the air, no matter what the other program is doing. The setting is remembered between sessions."}},
+
+    {"h1": "Problem 2 — Sharing the One Serial Port"},
+    {"p": "The radio's USB connection provides a single serial (CI-V) control port. By default, whichever program opens it first has it, and the second program gets an 'in use' error. To let two programs talk to the radio at once, you insert a **CAT-sharing** layer between them and the port. This is standard ham-radio practice and is handled by free external tools — it is intentionally **not** built into IcomRigControl, so IcomRigControl stays a well-behaved single client of whatever port you give it."},
+
+    {"h1": "Sharing the Port on Windows (com0com + a CI-V Hub)"},
+    {"p": "The common Windows recipe has two parts:"},
+    {"bullets": [
+      "**com0com** — a free virtual serial-port driver that creates linked pairs of fake COM ports (for example COM10 ↔ COM11). A program opening COM10 is really talking to whatever is on COM11.",
+      "**A CI-V hub / router** — a small program that opens the radio's **real** COM port once, then relays that single connection to several virtual ports, so each program gets its own port while the hub owns the hardware."
+    ]},
+    {"p": "The general arrangement:"},
+    {"steps": [
+      "Install com0com and create one or more virtual port pairs.",
+      "Run a CI-V hub/splitter pointed at the radio's **real** COM port (the `COM3`-type port from the USB chapter), with virtual ports as its outputs.",
+      "In IcomRigControl's **Settings → Serial Port**, choose the **virtual** port the hub assigned to it (not the real hardware port).",
+      "Point the other program at its **own** virtual port from the hub.",
+      "Both programs now talk to the radio through the hub, which owns the one real port."
+    ]},
+    {"callout": {"kind": "important", "label": "Give IcomRigControl the virtual port, not the real one.", "text": "When a CAT-sharing hub is in use, IcomRigControl must be set to the **virtual** COM port the hub provides — never the radio's real hardware port, because the hub already holds that. Point each program at its own virtual port."}},
+    {"callout": {"kind": "note", "label": "macOS and Linux.", "text": "The same idea exists on macOS and Linux using virtual tty pairs and a shared CAT server (for example a rig-control daemon that several clients connect to). The principle is identical: one helper owns the real port and hands each program its own virtual port."}},
+
+    {"h1": "The IC-7300MK2's Two Ports"},
+    {"p": "The **IC-7300MK2** is a special case: it presents **two** USB serial ports instead of one. That means you can give one program the first port and the other program the second port directly, with no com0com or hub needed. The original IC-7300 and the IC-705 have a single port, so they still need the sharing recipe above when two programs must share them."},
+
+    {"h1": "Troubleshooting"},
+    {"bullets": [
+      "**\"The second program says the COM port is already in use.\"** Two programs are both trying to open the one real port. Set up a CAT-sharing hub (above) and give each program its own virtual port.",
+      "**\"Both programs tried to transmit and the radio got confused.\"** Use IcomRigControl's **Receive-Only** switch so only one program ever keys the radio.",
+      "**\"IcomRigControl connects through the hub but control is laggy or drops.\"** CI-V hubs add a little overhead and some are more robust than others; make sure only one hub owns the real port, and that the baud rates line up end to end (the radio and the hub both at `115200`).",
+      "**\"I have the MK2 — do I still need com0com?\"** No — use its two native ports, one per program."
+    ]},
+    {"p": "The final chapter covers general troubleshooting, where your files live, and keeping everything running."}
+  ]
+}

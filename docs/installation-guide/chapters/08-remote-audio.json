@@ -1,0 +1,72 @@
+{
+  "order": 8,
+  "title": "Remote Audio — Listen and Talk",
+  "subtitle": "Hear the radio and speak back over the network, paired with Remote (network) mode.",
+  "in_this_chapter": [
+    "What this adds",
+    "Turn it on at the server",
+    "Connect the client's Remote Audio window",
+    "Listening",
+    "Transmitting (push to talk)",
+    "Picking the right audio devices",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "On the server at the radio, add **`--audioport 7301`** to the headless command. On the client, click **Remote Audio**, enter the **Server host** and the same **Audio UDP port**, pick your **Microphone**, and click **Connect**. You now hear the radio live; hold the **Transmit** toggle to speak back."}},
+
+    {"h1": "What This Adds"},
+    {"p": "The network (Remote) mode in the earlier chapter carries **control** — frequency, mode, meters, PTT. Remote Audio adds the **sound**: a live, low-latency stream of the received audio to your operating computer, and your microphone back to the radio's transmit input. Together they give you full remote operation, the same category of capability as Icom's RS-BA1. The audio travels as compressed Opus over UDP and works on Windows, macOS, Linux, and the Raspberry Pi."},
+    {"callout": {"kind": "note", "label": "Remote Audio rides alongside Remote control.", "text": "Remote Audio pairs with the **raw CI-V relay** server (the `--tcpport` server from the 'Operating Over the Network' chapter). You run both on the same headless server at once: `--tcpport` for control and `--audioport` for sound. (This is different from the phone web remote, which carries its own audio inside the browser page.)"}},
+
+    {"h1": "Turn It On at the Server"},
+    {"p": "On the computer at the radio, add the **`--audioport`** option to the same headless command that runs the control relay. For example, control on `7300` and audio on `7301`:"},
+    {"code": "icomrigcontrol --headless-server --port /dev/ttyUSB0 --tcpport 7300 --token mysecret123 --audioport 7301"},
+    {"p": "If the radio's receive audio and transmit audio are on specific sound devices (common on a Pi), name them with `--audiocapture` (the radio's RX audio into the Pi) and `--audioout` (your transmit audio out to the radio):"},
+    {"code": "icomrigcontrol --headless-server --port /dev/ttyUSB0 --tcpport 7300 --token mysecret123 --audioport 7301 --audiocapture plughw:1,0 --audioout plughw:1,0"},
+    {"table": {
+      "headers": ["Option", "Meaning", "Default"],
+      "widths": [1.7, 3.3, 1.5],
+      "rows": [
+        ["`--audioport`", "UDP port for the audio stream. Enables Remote Audio.", "(off unless given)"],
+        ["`--audiocapture`", "The sound device that carries the radio's received audio.", "`default`"],
+        ["`--audioout`", "The sound device wired to the radio's transmit audio input.", "`default`"]
+      ]
+    }},
+    {"callout": {"kind": "note", "label": "What are those plughw names?", "text": "On Linux/Pi, sound devices have ALSA names like `plughw:1,0` (card 1, device 0). List them with `arecord -l` (capture) and `aplay -l` (playback). The radio's USB audio is usually card 1 once a USB radio is attached. On Windows and Mac you can usually leave these off and use the system default."}},
+
+    {"h1": "Connect the Client's Remote Audio Window"},
+    {"p": "On your operating computer (the one already set to **Remote** mode from the network chapter), click the **Remote Audio** button on the dashboard. A window titled **Remote Audio** opens."},
+    {"steps": [
+      "In **Server host**, enter the same address as your Remote host — the computer at the radio (e.g. `192.168.1.50`). It is pre-filled from your remote settings.",
+      "In **Audio UDP port**, enter the same number you gave the server's `--audioport` — for example **`7301`** (the default).",
+      "In **Microphone (for transmit)**, pick the microphone you will talk into (for transmitting). You can leave it for now if you only want to listen.",
+      "Click **Connect**. The status reads **Connected … Listening.** and you should hear the radio."
+    ]},
+    {"screenshot": "The Remote Audio window with Server host, Audio UDP port 7301, a Microphone selected, the Connect button, and a 'Connected … Listening.' status"},
+
+    {"h1": "Listening"},
+    {"p": "As soon as you connect, the received audio plays on your computer — the window's own note says 'RX audio always plays.' There is nothing else to switch on to listen. A short delay (latency) is normal; it is the price of sending audio across a network."},
+
+    {"h1": "Transmitting (Push to Talk)"},
+    {"p": "To talk back, use the **Transmit** toggle in the Remote Audio window. While it is engaged, your microphone streams to the radio and the radio is keyed; the status reads **TRANSMITTING — mic streaming to the radio.** Release it to go back to receive."},
+    {"callout": {"kind": "warning", "label": "This keys the real transmitter.", "text": "The Transmit toggle keys the radio for real, and it honors the master **Receive-Only** switch — if Receive-Only is on at the radio, transmit is blocked. The link always releases PTT when you disconnect or close the window, so the radio is never left keyed."}},
+
+    {"h1": "Picking the Right Audio Devices"},
+    {"p": "There are two ends to get right:"},
+    {"bullets": [
+      "**At the server (radio end):** `--audiocapture` must be the device that actually carries the radio's **received** audio (its USB audio codec, or a soundcard wired to the radio's audio-out), and `--audioout` must be the device wired to the radio's **transmit audio input**. For most IC-7300/IC-705 USB setups these are the same USB audio device.",
+      "**At the client (your end):** the **Microphone (for transmit)** box is simply the mic you talk into on your operating computer. Receive audio plays through your computer's normal default output."
+    ]},
+    {"callout": {"kind": "important", "label": "The radio must be set to take USB transmit audio.", "text": "For your voice to actually modulate the transmitter, the radio must be configured to take its transmit audio from USB (typically a USB/DATA mode with the modulation input set to USB). That is a radio-operating setting covered in the User Manual; without it you will key the transmitter but send no audio."}},
+
+    {"h1": "Troubleshooting"},
+    {"bullets": [
+      "**\"Connected, but I hear nothing.\"** Check that the server was started **with** `--audioport`, that the client's **Audio UDP port** matches it, and that `--audiocapture` at the server points at the device carrying the radio's receive audio. Confirm your computer's speaker volume and output device.",
+      "**\"Audio is choppy or badly delayed.\"** Network congestion or Wi-Fi is the usual cause. Use a wired connection where you can, and keep both ends on a solid link. Some latency is unavoidable over a network; real-hardware latency tuning is ongoing.",
+      "**\"Transmit does nothing / no audio goes out.\"** Confirm Receive-Only is **off** at the radio, that the radio is set to take **USB transmit audio** (USB/DATA mode, modulation input USB), and that `--audioout` points at the device wired to the radio's transmit input.",
+      "**\"The Pi says the audio device is busy.\"** On a Pi, several features (Remote Audio, CW/RTTY decode, the Band DVR, the web remote) each open the radio's single audio device, and ALSA may refuse a second opener. Run one audio feature at a time until a shared capture path is added.",
+      "**\"Connect failed.\"** Make sure the **Server host** is reachable and the headless server (with `--audioport`) is running. Over the internet, use a VPN rather than exposing the UDP port."
+    ]},
+    {"p": "That completes remote operation. The next chapters set up the logging-program integrations — starting with Ham Radio Deluxe."}
+  ]
+}

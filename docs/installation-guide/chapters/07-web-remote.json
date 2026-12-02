@@ -1,0 +1,90 @@
+{
+  "order": 7,
+  "title": "The Phone / Tablet Web Remote",
+  "subtitle": "Operate the radio from any phone or tablet browser — nothing to install on the phone.",
+  "in_this_chapter": [
+    "What this is",
+    "On a desktop: start the web remote",
+    "The Port and Access Token",
+    "Opening it on your phone",
+    "Listening and talking (the HTTPS requirement)",
+    "On a headless Raspberry Pi",
+    "A word on security",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "On the computer at the radio, click the **Phone / Tablet** button, set an **Access token**, turn on **Use HTTPS**, and click **Start**. On your phone's browser (same Wi-Fi), open one of the addresses it lists, accept the certificate warning, enter the token, and you have the radio's frequency, waterfall, Listen, and Hold-to-Talk on your phone — with no app to install."}},
+
+    {"h1": "What This Is"},
+    {"p": "The web remote turns IcomRigControl into a tiny web server that serves a control page to any phone or tablet **browser** on your network. You tune, watch the **waterfall** (the live picture of the band), **Listen** to the received audio, and **Hold to Talk** — all from the phone, with nothing installed on it. This goes beyond Icom's RS-BA1, which needs its own software on the client device."},
+
+    {"h1": "On a Desktop: Start the Web Remote"},
+    {"steps": [
+      "On the computer connected to the radio, click the **Phone / Tablet** button on the dashboard. A window titled **Phone / Tablet Remote** opens.",
+      "In the **Port:** box, leave the default **`8080`** unless that port is in use.",
+      "In **Access token (optional):**, type a secret word (strongly recommended — see below). The box hints `leave blank = none`.",
+      "Turn on the **Use HTTPS (needed to Talk from a phone)** toggle if you want to use the microphone from the phone (almost always yes).",
+      "Click **Start**. The window then lists one or more addresses under **Open one of these on your phone/tablet:**."
+    ]},
+    {"screenshot": "The 'Phone / Tablet Remote' window after Start: Port 8080, an access token filled in, Use HTTPS toggled on, and a list of https:// addresses to open on a phone"},
+    {"callout": {"kind": "important", "label": "Keep this window open.", "text": "The window itself is the server. As its own note says, 'Keep this window open while operating remotely — closing it stops the server.' Minimize it if you like, but do not close it while using the phone."}},
+
+    {"h1": "The Port and Access Token"},
+    {"p": "Two settings control access:"},
+    {"table": {
+      "headers": ["Setting", "What it does", "Recommendation"],
+      "widths": [1.5, 3.0, 2.0],
+      "rows": [
+        ["Port", "The network port the page is served on.", "Leave at `8080` unless it clashes."],
+        ["Access token", "A secret the phone must enter before it can control anything.", "**Set one.** Without a token the phone gets monitoring/tuning only — transmit is disabled on purpose."]
+      ]
+    }},
+    {"callout": {"kind": "important", "label": "No token means no transmit — by design.", "text": "If you leave the token blank, the page runs in a safe, look-and-tune-only mode: the window's status even says 'No token set — monitoring/tuning only; transmit is disabled until you set a token.' To key the radio from the phone, you must set a token. This stops anyone who merely finds the address from transmitting on your license."}},
+
+    {"h1": "Opening It on Your Phone"},
+    {"steps": [
+      "Make sure the phone is on the **same Wi-Fi** as the computer running the server.",
+      "In the phone's browser, type one of the addresses the window listed — for example `https://192.168.1.50:8080`. (The addresses are real; the window fills in this computer's actual IP.)",
+      "If you turned on HTTPS, the browser shows a one-time certificate warning (the certificate is self-signed). Tap **Advanced**, then **proceed / continue** — this is expected and safe on your own network.",
+      "When prompted, enter the **access token** you set. The control page loads: frequency, mode, meters, the waterfall, and the Listen and Talk buttons."
+    ]},
+    {"callout": {"kind": "note", "label": "Why the certificate warning?", "text": "To use the phone's microphone, browsers require a secure (HTTPS) connection. IcomRigControl makes its own certificate on the spot rather than buying one, so the browser cannot vouch for who issued it and shows a warning. The connection is still encrypted. Accept it once per device."}},
+
+    {"h1": "Listening and Talking (the HTTPS Requirement)"},
+    {"bullets": [
+      "**Tap-to-tune:** tap on the waterfall to jump the radio to that frequency.",
+      "**Listen:** tap the **Listen** button to hear the received audio through the phone (the first tap is required by the phone's autoplay rules).",
+      "**Hold to Talk:** press and hold to transmit your voice from the phone's microphone; release to stop. This needs **HTTPS** and a **token** — over a plain `http://` link the browser blocks the microphone, and the page will tell you so. Control, waterfall, and Listen still work over plain HTTP; only the microphone needs HTTPS."
+    ]},
+    {"callout": {"kind": "warning", "label": "Hold to Talk puts you on the air.", "text": "The Hold-to-Talk button keys the transmitter for real. It still respects the master **Receive-Only** switch — if Receive-Only is on at the radio, the phone cannot transmit. Identify and operate legally just as you would at the radio."}},
+
+    {"h1": "On a Headless Raspberry Pi"},
+    {"p": "If the computer at the radio has no screen, start the web remote from the terminal with the headless server's **`--webport`** option instead of the desktop window:"},
+    {"code": "icomrigcontrol --headless-server --port /dev/ttyUSB0 --webport 8080 --webtoken mysecret123"},
+    {"p": "Add **`--webhttps`** to serve over HTTPS (so Talk works from a phone):"},
+    {"code": "icomrigcontrol --headless-server --port /dev/ttyUSB0 --webport 8080 --webtoken mysecret123 --webhttps"},
+    {"table": {
+      "headers": ["Option", "Meaning"],
+      "widths": [1.8, 4.7],
+      "rows": [
+        ["`--webport`", "The port to serve the phone page on (e.g. `8080`). Its presence selects web mode."],
+        ["`--webtoken`", "The access token the phone must enter. Strongly recommended."],
+        ["`--webhttps`", "Serve over self-signed HTTPS, so Hold-to-Talk (the mic) works on a phone."]
+      ]
+    }},
+    {"callout": {"kind": "important", "label": "Web mode takes over the serial port.", "text": "As noted in the previous chapter, a headless server does the web UI (`--webport`) **or** the raw relay (`--tcpport`), not both at once, because each needs the radio's single serial port. If you want the IcomRigControl desktop client instead of a phone browser, use `--tcpport` (previous chapter)."}},
+
+    {"h1": "A Word on Security"},
+    {"p": "The token is in the web address behind the scenes, so treat these links as sensitive. Plain **HTTP** is unencrypted — the window warns: 'Use it only on a network you trust or over a VPN, and set an access token.' **HTTPS** encrypts the link but uses a self-signed certificate (your browser trusts it only after you accept the warning). Over the open internet, use a **VPN** rather than exposing the port to the world."},
+
+    {"h1": "Troubleshooting"},
+    {"bullets": [
+      "**\"The phone can't open the address.\"** Confirm the phone is on the same Wi-Fi, that the server window is still open (or the headless server still running), and that you typed the exact address it listed, including the `:8080` port. Some networks block device-to-device traffic ('client isolation' / guest Wi-Fi) — use your main network.",
+      "**\"Hold to Talk is greyed out or says the mic is blocked.\"** You are on a plain `http://` link. Turn on **Use HTTPS** (or add `--webhttps`), reopen the `https://` address, and accept the certificate warning. A token must also be set.",
+      "**\"It only lets me look and tune, not transmit.\"** No token is set. Set an **Access token**, restart the server, and enter the token on the phone.",
+      "**\"The browser keeps warning about the certificate.\"** That is normal for a self-signed certificate; accept it once per device. It does not mean the link is insecure — it is still encrypted.",
+      "**\"The address list is empty / shows <this computer's IP>.\"** The server couldn't detect a LAN address. Find the computer's IP yourself (`ipconfig` on Windows, `hostname -I` on the Pi) and open `https://<that-ip>:8080`."
+    ]},
+    {"p": "The next chapter covers hearing the radio and talking back with the dedicated **Remote Audio** link, which pairs with network (Remote) mode for full desktop-to-desktop remote operation."}
+  ]
+}

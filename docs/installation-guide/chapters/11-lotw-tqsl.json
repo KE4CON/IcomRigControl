@@ -1,0 +1,65 @@
+{
+  "order": 11,
+  "title": "Uploading to Logbook of the World (LoTW)",
+  "subtitle": "Point IcomRigControl at ARRL's TQSL program so it can sign and upload your contacts.",
+  "in_this_chapter": [
+    "What this does",
+    "Step 1 — install and set up TQSL (done in TQSL, once)",
+    "Step 2 — find the TQSL program's path",
+    "Step 3 — tell IcomRigControl where TQSL is",
+    "How signing and uploading work",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Install **TQSL** from ARRL and set up your callsign certificate and station location inside it (once). Then in IcomRigControl open **Settings → Logbook of the World**, and put the full path to the **TQSL program** in the **TQSL executable path** box. IcomRigControl then uses TQSL to sign and upload your contacts to Logbook of the World (LoTW)."}},
+
+    {"h1": "What This Does"},
+    {"p": "Logbook of the World (LoTW) is ARRL's free system for confirming contacts electronically, used for awards like DXCC and Worked All States. Uploading to LoTW requires that each contact be digitally **signed** with your personal certificate. ARRL provides a free program called **TQSL** (Trusted QSL) that does the signing. IcomRigControl does not reinvent any of that — it simply **hands your contacts to TQSL**, which signs and uploads them."},
+    {"callout": {"kind": "important", "label": "IcomRigControl never handles your LoTW certificate itself.", "text": "Signing and your private certificate stay entirely inside ARRL's own TQSL program, exactly as ARRL intends. IcomRigControl only tells TQSL which contacts to send. That is why you set TQSL up first, and why IcomRigControl just needs to know where the TQSL program lives."}},
+
+    {"h1": "Step 1 — Install and Set Up TQSL (Done in TQSL, Once)"},
+    {"p": "Before IcomRigControl can use it, TQSL must be installed and set up with your identity. You do this in TQSL and on the LoTW website, following ARRL's instructions:"},
+    {"steps": [
+      "Download and install **TQSL** from ARRL's LoTW site (`lotw.arrl.org`).",
+      "In TQSL, request a **Callsign Certificate** for your callsign and complete ARRL's verification, then load the certificate they send back.",
+      "In TQSL, create a **Station Location** (your grid, state, county, etc.).",
+      "Confirm you can sign and upload a test contact from within TQSL itself. Once TQSL works on its own, IcomRigControl can drive it."
+    ]},
+    {"callout": {"kind": "note", "label": "This is a one-time ARRL setup.", "text": "Getting a LoTW certificate involves ARRL verifying your identity, which can take a little time. This is ARRL's process, not IcomRigControl's — but it only has to be done once, and afterward uploading is instant."}},
+
+    {"h1": "Step 2 — Find the TQSL Program's Path"},
+    {"p": "IcomRigControl needs the full path to the TQSL **program file**. The usual locations are:"},
+    {"table": {
+      "headers": ["Your computer", "Typical TQSL program path"],
+      "widths": [1.6, 4.9],
+      "rows": [
+        ["Windows", "`C:\\Program Files (x86)\\TrustedQSL\\tqsl.exe`"],
+        ["macOS", "`/Applications/TrustedQSL/tqsl.app/Contents/MacOS/tqsl`"],
+        ["Linux", "`/usr/bin/tqsl` (or wherever your package installed it)"]
+      ]
+    }},
+    {"callout": {"kind": "note", "label": "If it isn't in the usual place.", "text": "On Windows you can confirm the path by right-clicking the TQSL Start-menu shortcut → **Open file location** → right-click the program → **Properties**, and reading the **Target**. Use the real path you find, not the example above."}},
+
+    {"h1": "Step 3 — Tell IcomRigControl Where TQSL Is"},
+    {"steps": [
+      "In IcomRigControl, open **Settings** and scroll to **Logbook of the World (Phase 8d)**.",
+      "Click into the **TQSL executable path** box (its label notes 'requires TQSL already installed via ARRL').",
+      "Type or paste the full path to the TQSL program — for example `C:\\Program Files (x86)\\TrustedQSL\\tqsl.exe`. The box shows this exact example as a hint.",
+      "Click **Save Settings**."
+    ]},
+    {"screenshot": "The Settings window Logbook of the World section with the full TQSL executable path filled into the box"},
+
+    {"h1": "How Signing and Uploading Work"},
+    {"p": "Once the path is set, when you upload from IcomRigControl it writes your contacts to a standard log file, hands that file to TQSL to **sign** (producing a signed `.tq8` file), and TQSL sends it to LoTW. You can also fetch your confirmations back. All of the cryptographic signing is TQSL's doing; IcomRigControl just starts it with the right file."},
+    {"callout": {"kind": "note", "label": "Your own log is still the master.", "text": "As with every integration, LoTW upload is a one-way bonus. Your contacts live in IcomRigControl's own log first; uploading to LoTW never changes or risks that local record."}},
+
+    {"h1": "Troubleshooting"},
+    {"bullets": [
+      "**\"Nothing happens / it can't find TQSL.\"** The **TQSL executable path** is wrong or TQSL isn't installed. Re-check the exact path to the program file (not its folder), and confirm TQSL opens on its own.",
+      "**\"TQSL opens but the upload is rejected.\"** Your TQSL setup isn't complete — the callsign certificate or station location is missing or expired. Fix it inside TQSL (sign a test contact there), then try again from IcomRigControl.",
+      "**\"My contacts aren't confirmed yet.\"** Confirmation depends on the other station also uploading their log to LoTW; that is outside IcomRigControl and TQSL. Fetching confirmations later will show matches as they arrive.",
+      "**\"I'm on macOS/Linux and the path looks different.\"** Use the real program path for your system (see the table above); the box accepts any valid path."
+    ]},
+    {"p": "The next chapter sets up automatic callsign look-ups (name, grid, and more) from QRZ, HamQTH, or Callook."}
+  ]
+}

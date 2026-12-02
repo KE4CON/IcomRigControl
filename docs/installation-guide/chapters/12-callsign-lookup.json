@@ -1,0 +1,70 @@
+{
+  "order": 12,
+  "title": "Callsign Lookup (QRZ, HamQTH, Callook)",
+  "subtitle": "Automatically fill in a station's name, grid, and location when you log them.",
+  "in_this_chapter": [
+    "What this does",
+    "The three sources at a glance",
+    "Callook — free, no account (US only)",
+    "HamQTH — free, worldwide",
+    "QRZ.com — paid, worldwide",
+    "Choosing your source in Settings",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "In **Settings → Callsign Lookup**, pick a **Lookup Source**. **Callook** needs no account (US callsigns). **HamQTH** is free worldwide — make a free account and enter your username and password. **QRZ.com** is worldwide but needs a paid subscription. Enter the matching username/password for whichever you pick, then **Save Settings**."}},
+
+    {"h1": "What This Does"},
+    {"p": "When you enter a callsign in the logger, IcomRigControl can look it up online and fill in the operator's name, grid square, and location for you. You choose which online directory it uses. The lookup is purely a convenience — if it's off, unavailable, or the call isn't found, you simply type the details yourself and logging is unaffected."},
+
+    {"h1": "The Three Sources at a Glance"},
+    {"table": {
+      "headers": ["Source", "Cost", "Coverage", "Account needed?"],
+      "widths": [1.3, 1.5, 1.9, 1.8],
+      "rows": [
+        ["Callook", "Free", "US callsigns only", "No — nothing to set up"],
+        ["HamQTH", "Free", "Worldwide", "Yes — free registration"],
+        ["QRZ.com", "Paid", "Worldwide", "Yes — paid XML subscription"]
+      ]
+    }},
+
+    {"h1": "Callook — Free, No Account (US Only)"},
+    {"p": "**Callook** (callook.info) looks up US callsigns and needs no account, no username, and no password. If you operate mostly in the US and want zero setup, choose Callook and you are done — there is nothing else to enter."},
+
+    {"h1": "HamQTH — Free, Worldwide"},
+    {"steps": [
+      "Go to `hamqth.com` and create a **free** account (the Settings label notes 'free, requires registration').",
+      "In IcomRigControl Settings, set **Lookup Source** to **HamQTH**.",
+      "Enter your HamQTH login in **HamQTH.com Username** and **HamQTH.com Password**.",
+      "Click **Save Settings**."
+    ]},
+
+    {"h1": "QRZ.com — Paid, Worldwide"},
+    {"p": "QRZ.com offers the most complete worldwide data, but automatic look-ups through its data feed require a **paid XML subscription** (the Settings label says so: 'requires paid subscription'). A free QRZ web account is not enough for this."},
+    {"steps": [
+      "Make sure you have a QRZ.com account **with the paid XML / data subscription**.",
+      "In IcomRigControl Settings, set **Lookup Source** to **QRZ**.",
+      "Enter your QRZ login in **QRZ.com Username** and **QRZ.com Password**.",
+      "Click **Save Settings**."
+    ]},
+
+    {"h1": "Choosing Your Source in Settings"},
+    {"steps": [
+      "Open **Settings** and scroll to **Callsign Lookup (Phase 8c)**.",
+      "Click the **Lookup Source** dropdown and choose **Callook**, **QRZ**, or **HamQTH**.",
+      "Fill in the username and password boxes for the source you picked (Callook needs none). Passwords show as dots.",
+      "Click **Save Settings**."
+    ]},
+    {"screenshot": "The Settings window Callsign Lookup section with the Lookup Source dropdown and the QRZ/HamQTH username and (masked) password boxes"},
+    {"callout": {"kind": "important", "label": "Your passwords stay on your computer.", "text": "These credentials are saved only in IcomRigControl's own settings file on your computer, which is kept out of any shared/source-controlled location. They are used solely to sign in to the lookup service you chose."}},
+
+    {"h1": "Troubleshooting"},
+    {"bullets": [
+      "**\"Lookups aren't filling anything in.\"** Confirm you picked the right **Lookup Source** and entered the matching username/password, then **Save Settings**. Check your internet connection.",
+      "**\"QRZ isn't returning data.\"** QRZ automatic look-ups need the **paid XML subscription**, not just a free web account. Verify your subscription, and that the username/password are correct.",
+      "**\"A non-US call isn't found.\"** Callook is **US-only**. For worldwide look-ups, switch to HamQTH (free) or QRZ (paid).",
+      "**\"A lookup failed — did it mess up my log?\"** No. Look-ups never interrupt logging; if one fails you just enter the details by hand, and the contact logs normally."
+    ]},
+    {"p": "The next chapter covers running IcomRigControl alongside another program that also uses the radio."}
+  ]
+}

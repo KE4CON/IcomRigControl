@@ -1,0 +1,75 @@
+{
+  "order": 14,
+  "title": "Troubleshooting, Files, and Keeping It Running",
+  "subtitle": "A quick problem-to-fix table, where your files live, how to back them up, and keeping a Pi server running.",
+  "in_this_chapter": [
+    "Quick troubleshooting table",
+    "Where your files live",
+    "Backing up (and the one file with secrets)",
+    "Keeping a headless Pi server running",
+    "Updating IcomRigControl",
+    "Getting more help"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Most problems are one of three things: the radio's **CI-V menu** settings, the **port/model** picked in the app, or a **port number that doesn't match** between two programs. Your logs and recordings live under **Documents → IcomRigControl**; back up that whole folder. Keep the one file that holds passwords (`settings.json`) private."}},
+
+    {"h1": "Quick Troubleshooting Table"},
+    {"p": "Find your symptom; the fix points to the chapter with the full steps."},
+    {"table": {
+      "headers": ["Symptom", "Most likely fix"],
+      "widths": [2.7, 3.8],
+      "rows": [
+        ["App shows 'Connection failed' on a local radio", "Check the **Serial Port** and **Radio Model** in Settings, and that the radio's **CI-V Address** matches the model and **CI-V USB Baud Rate** is 115200/Auto (chapters 4–5)."],
+        ["The radio's port isn't in the list", "The computer isn't seeing the radio — cable, power, or (Windows) the CP210x driver (chapter 3)."],
+        ["Frequency doesn't follow the dial", "Turn **CI-V Transceive** ON on the radio (chapter 4)."],
+        ["Remote client can't connect", "**Remote Port** and **Remote Auth Token** must match the server's `--tcpport` and `--token` (chapter 6)."],
+        ["Phone can't open the web page", "Same Wi-Fi, server window open, exact address incl. `:8080` (chapter 7)."],
+        ["Phone 'Hold to Talk' is blocked", "Turn on **Use HTTPS** and set a **token**; reopen the https:// address (chapter 7)."],
+        ["No remote audio", "Server started with `--audioport`; client **Audio UDP port** matches it (chapter 8)."],
+        ["Contacts from N1MM/WSJT-X don't arrive", "The **Listen Port** and the other program's broadcast port must be the same number (chapter 10)."],
+        ["Awards / 'new one' flags are empty", "HRD bridge path + toggle, or the source log isn't readable (chapter 9)."],
+        ["LoTW upload does nothing", "Wrong **TQSL executable path**, or TQSL isn't set up with your certificate (chapter 11)."],
+        ["Second program says 'COM port in use'", "Set up CAT sharing; give each program its own virtual port (chapter 13)."],
+        ["Control drops out only when transmitting", "Radio-frequency interference on the USB cable — shorter cable + a ferrite choke (chapter 3)."]
+      ]
+    }},
+
+    {"h1": "Where Your Files Live"},
+    {"p": "IcomRigControl keeps everything under one folder in your **Documents**: a folder named **IcomRigControl**. Inside it:"},
+    {"table": {
+      "headers": ["What", "Where (inside Documents\\IcomRigControl)"],
+      "widths": [2.3, 4.2],
+      "rows": [
+        ["Your settings (incl. passwords/tokens)", "`settings.json`"],
+        ["Your contact log", "the log files IcomRigControl writes here"],
+        ["Band DVR recordings", "`Recordings\\`"],
+        ["Per-contact audio clips", "`QsoAudio\\`"],
+        ["Saved CW / RTTY decoded text", "`Decoded\\`"]
+      ]
+    }},
+    {"callout": {"kind": "important", "label": "Your Documents may be in the cloud.", "text": "On many Windows PCs, **Documents** is redirected into **OneDrive**, and on a Mac it may be in **iCloud Drive**. That is fine — but it means your logs and the settings file may be syncing to the cloud. If you don't want that (especially for the settings file, which holds passwords), move the IcomRigControl folder out of the synced location, or exclude it from syncing."}},
+
+    {"h1": "Backing Up (and the One File with Secrets)"},
+    {"bullets": [
+      "**To back up everything, copy the whole `Documents\\IcomRigControl` folder** to another drive or backup. That captures your log, recordings, and settings in one step.",
+      "**`settings.json` contains secrets** — your QRZ/HamQTH passwords, the remote **auth token**, and the web-remote token. Treat it like a password file: don't post it, don't put it in a shared or public folder, and don't commit it to any code repository.",
+      "**Your contact log is the master record.** Everything else (HRD, LoTW, N1MM) is a bonus copy. As long as you have this folder backed up, your log is safe even if every other program is gone."
+    ]},
+
+    {"h1": "Keeping a Headless Pi Server Running"},
+    {"p": "The headless server (chapters 6–8) runs in a terminal and stops when that terminal closes or you log out. To keep it running unattended on a Raspberry Pi, run it under something that survives your logout:"},
+    {"bullets": [
+      "**`screen` or `tmux`** — start the server inside a detachable terminal session, then detach; it keeps running. The simplest first step.",
+      "**A `systemd` service** — the robust choice: it starts the server automatically at boot and restarts it if it stops. Create a small service unit that runs the same `icomrigcontrol --headless-server …` command. This is the recommended setup for a permanent remote station."
+    ]},
+    {"callout": {"kind": "note", "label": "Give the Pi a fixed address.", "text": "So your client and phone always find it, give the Pi a static IP or a DHCP reservation on your router. Then the **Remote Host** / web address never changes."}},
+
+    {"h1": "Updating IcomRigControl"},
+    {"p": "To update, download the newest release from the releases page and install it over the top (on Windows, run the new Setup; on macOS, replace the app; on Linux/Pi, install the new package). Your **Documents\\IcomRigControl** folder — settings, log, recordings — is kept across updates, because it lives separately from the program."},
+    {"code": "https://github.com/KE4CON/IcomRigControl/releases"},
+
+    {"h1": "Getting More Help"},
+    {"p": "This guide covers installing and connecting. For how to **operate** each feature — the scope and waterfall, the logger, the keyer, CW/RTTY decode, the Band DVR, APRS, the Awards and Propagation windows, and more — see the **User Manual**, which walks through every window in detail. If something here didn't work, re-check the matching chapter's own Troubleshooting section; most issues come down to a mismatched setting between the radio, the app, and any program you're pairing with."},
+    {"callout": {"kind": "tip", "label": "The three things to check first, always.", "text": "1) The radio's **CI-V** settings (address matches the model; baud 115200/Auto; Transceive ON). 2) The **port and model** picked in the app. 3) For any two programs sharing data, the **port numbers match**. The large majority of setup problems are one of these three."}}
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "order": 6,
+  "title": "The Meters and SWR Protection",
+  "subtitle": "Reading the six live meters, and the automatic high-SWR cut-out that protects your radio.",
+  "in_this_chapter": [
+    "The meters panel",
+    "S-Meter (receive)",
+    "Power, SWR, and ALC (transmit)",
+    "Supply Voltage and Current Draw",
+    "SWR protection (the rig-saver)",
+    "Turning on SWR protection",
+    "What happens when it trips",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "The meters panel shows six live readings: S-Meter (received signal strength), Power, SWR, and ALC (all about transmitting), plus Supply Voltage and Current Draw. The one to respect is **SWR** — if it's high while you transmit, power isn't reaching the antenna. Turn on **SWR protection** in Settings and the program will automatically stop transmitting if SWR crosses a limit you set, protecting your radio's finals."}},
+
+    {"h1": "The Meters Panel"},
+    {"p": "Below the transmit row, a black panel shows six readings in big green numbers, arranged in a grid. They update live from the radio. Three concern receiving and your power supply; three concern transmitting. Here is the whole panel at a glance:"},
+    {"table": {
+      "headers": ["Meter", "Shown as", "Meaning"],
+      "widths": [1.5, 1.4, 3.6],
+      "rows": [
+        ["S-Meter", "e.g. 'S9' or 'S9+20'", "How strong the station you're hearing is (receive)."],
+        ["Power", "a percentage", "Transmit power output, as a percentage of full."],
+        ["SWR", "e.g. '1.5:1'", "Standing Wave Ratio while transmitting — how well power reaches the antenna."],
+        ["ALC", "a percentage", "Automatic Level Control — a measure of transmit drive."],
+        ["Supply Voltage", "e.g. '13.8V'", "The radio's DC supply voltage."],
+        ["Current Draw", "e.g. '2.0A'", "The current the radio is drawing, in amperes."]
+      ]
+    }},
+    {"screenshot": "The meters panel showing the six readings in a 2-by-3 grid of large green numbers: S-Meter, Power, SWR, ALC, Supply Voltage, and Current Draw"},
+
+    {"h1": "S-Meter (Receive)"},
+    {"p": "The **S-Meter** (signal-strength meter) shows how strong the station you're currently receiving is. Hams read it in 'S-units', where S9 is a strong signal and values like 'S9+20' mean 20 decibels stronger than S9. It only reads while receiving, and it responds to whatever you're tuned to — so it falls to the noise floor on a quiet frequency and jumps up when a signal arrives. It's the meter you watch most in day-to-day listening, and it pairs naturally with the waterfall: a bright streak there shows as a high S-meter reading here when you tune to it."},
+
+    {"h1": "Power, SWR, and ALC (Transmit)"},
+    {"p": "These three come alive only while you're transmitting:"},
+    {"bullets": [
+      "**Power** — your transmit output as a percentage of the radio's full power. Useful for confirming you're putting out what you intend (for example, running reduced power on a mode that needs it).",
+      "**SWR (Standing Wave Ratio)** — the single most important transmit meter. It measures how well your transmitted power is actually getting into the antenna. **1.0:1 is perfect**; up to about **1.5:1 is fine**; **above roughly 2:1 to 3:1** means a lot of power is being reflected back instead of radiated, which stresses the radio. A sudden high SWR usually means an antenna problem (a bad connection, the wrong band, a fault).",
+      "**ALC (Automatic Level Control)** — a rough measure of how hard you're driving the transmitter. On digital modes especially, you generally want ALC low; high ALC can mean you're over-driving and distorting your signal."
+    ]},
+    {"callout": {"kind": "important", "label": "Watch SWR before you lean on the transmitter.", "text": "If SWR reads high the instant you key up, stop and check your antenna and band before transmitting at full power — high SWR is the classic way to stress or damage a radio's output stage. The next section sets up an automatic guard so you don't have to catch it by eye every time."}},
+
+    {"h1": "Supply Voltage and Current Draw"},
+    {"p": "The bottom two readings watch your power supply. **Supply Voltage** should sit near 13.8 volts for a typical station supply; if it sags badly on transmit, your supply or wiring may be undersized. **Current Draw** shows how much current the radio is pulling — low on receive, rising on transmit in step with your power. Together they're a quick health check on the DC side of the station, handy for spotting a weak battery (especially on a portable IC-705) or an overloaded supply."},
+
+    {"h1": "SWR Protection (the Rig-Saver)"},
+    {"p": "IcomRigControl can watch the SWR for you and automatically cut transmit if it crosses a limit — a 'rig-saver' that protects the radio's output transistors (the 'finals') from a bad antenna match. It's off by default; you turn it on in Settings and choose the limit."},
+
+    {"h1": "Turning On SWR Protection"},
+    {"steps": [
+      "Open **Settings** (the Settings button on the dashboard).",
+      "In the **Radio Connection** section, find **SWR protection (rig-saver)**.",
+      "Click the **Auto-inhibit TX above** toggle to turn the guard on.",
+      "Set the number beside it — the SWR limit — to your chosen threshold. The default is **3.0**, read as '3.0:1 SWR'.",
+      "Click **Save Settings**."
+    ]},
+    {"screenshot": "The Settings window SWR protection row: the 'Auto-inhibit TX above' toggle on, a number box set to 3.0, and the ':1 SWR' label beside it"},
+    {"callout": {"kind": "note", "label": "Choosing a threshold.", "text": "3.0 is a sensible, forgiving default. Set it lower (say 2.0) to be more protective, or a little higher if you knowingly run an antenna that sits above 2:1. The guard only acts while you're actually transmitting and the SWR meets or exceeds your limit."}},
+
+    {"h1": "What Happens When It Trips"},
+    {"p": "If the SWR reaches your limit while you're transmitting, the guard does two things at once, immediately:"},
+    {"bullets": [
+      "**It unkeys the transmitter** — stops transmitting right away to protect the radio.",
+      "**It engages Receive-Only** — the master TX-Inhibit turns on (the red **TRANSMIT INHIBITED — RECEIVE ONLY** banner appears), so nothing can key up again until you've dealt with the problem. The status line tells you the guard tripped."
+    ]},
+    {"p": "This is deliberate: after a high-SWR event you should *fix the cause* (check the antenna, the connector, the band) before transmitting again. Once you've sorted it, turn the **Receive-Only** switch back off to re-enable transmit."},
+    {"callout": {"kind": "warning", "label": "A trip means something is wrong — don't just override it.", "text": "When the rig-saver trips, treat it as a real warning, not a nuisance. Clearing Receive-Only and keying straight back up into the same high SWR is exactly what the guard is trying to prevent. Find and fix the antenna problem first."}},
+
+    {"h1": "Troubleshooting"},
+    {"bullets": [
+      "**\"The transmit meters (Power/SWR/ALC) read zero.\"** They only read while you're actually transmitting. On receive they sit at zero — that's normal.",
+      "**\"SWR protection never trips even with a bad antenna.\"** Confirm the **Auto-inhibit TX above** toggle is on and you clicked **Save Settings**, and that your threshold isn't set higher than the SWR you're seeing.",
+      "**\"It tripped and now I can't transmit at all.\"** That's the guard holding transmit off via Receive-Only. Fix the antenna issue, then turn the **Receive-Only** switch off on the dashboard.",
+      "**\"Supply voltage sags a lot on transmit.\"** Your power supply or DC wiring may be undersized for the current the radio draws at full power — check the Current Draw reading against your supply's rating.",
+      "**\"The S-meter seems stuck.\"** It follows what you're tuned to; on a dead-quiet frequency it rests at the noise floor. Tune to a known signal (or watch the waterfall) to confirm it responds."
+    ]},
+    {"p": "The next chapter covers transmitting itself — push-to-talk, powering the radio on and off remotely, and the master Receive-Only switch that all of this safety depends on."}
+  ]
+}

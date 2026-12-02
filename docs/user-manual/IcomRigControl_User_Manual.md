@@ -407,3 +407,158 @@ If someone (or something — a scheduled action, a click on a DX spot) changes t
 - **"The display won't follow my dial."** Turn on 'CI-V Transceive' at the radio (Installation Guide). Setting frequency from the program still works regardless.
 
 The next chapter covers the most powerful way to tune and to see the whole band at once: the spectrum scope and waterfall.
+
+
+# 5. The Spectrum Scope & Waterfall
+
+*See the whole band at a glance, and tune by clicking the signal you want.*
+
+> **In a nutshell** — The black panel labeled **Spectrum Scope (click to tune)** shows a live picture of activity across a slice of the band. Signals appear as bright vertical streaks; the brighter the streak, the stronger the signal. The blue numbers across the top are the frequencies. Click anywhere on it and the radio tunes straight to that spot — the fastest way to work a signal you can see.
+
+
+## What the Scope Shows
+
+The **spectrum scope** is the headline feature of these radios, and IcomRigControl shows it full-size. It is a real-time view of a slice of the band around your frequency: instead of hunting blindly with the dial, you can *see* where the signals are and go straight to them. The display has two parts stacked together — a thin strip of frequency labels along the top, and a tall **waterfall** beneath it.
+
+The label just above it reads **Spectrum Scope (click to tune)**, which is also the one thing to remember about it: whatever you see, you can click to reach.
+
+> _[Figure: The spectrum scope panel: the blue frequency-label strip across the top and the waterfall below it, with several signals showing as bright vertical streaks against the dark background]_
+
+
+## The Frequency Axis
+
+Across the top of the scope is a row of blue numbers, evenly spaced. These are the frequencies the scope is currently showing, from the low end on the left to the high end on the right, with your center frequency in the middle. They tell you, at a glance, what part of the band you're looking at — so when you see a streak sitting under a particular number, you know roughly where it is before you even click.
+
+> **The span is set on the radio.** — How wide a slice the scope shows — the 'span' — is chosen on the radio itself (its own scope menu), and IcomRigControl displays whatever the radio is set to. A narrow span zooms in on a few kilohertz; a wide span shows a big stretch of the band. The frequency labels update to match whatever span the radio is using.
+
+
+## Reading the Waterfall
+
+The **waterfall** is the tall area below the labels. It works like a paper chart rolling off a machine: the newest moment is drawn at the top, and as time passes each line scrolls downward, so you're always looking at the last several seconds of the band with history flowing down the screen.
+
+- **A vertical streak** is a signal holding steady on one frequency — the longer the streak, the longer that signal has been on.
+- **Brightness means strength** — a bright, bold streak is a strong signal; a faint one is weak. The coloring adjusts automatically so both strong and weak signals stay visible.
+- **A blank, dark column** is a quiet frequency — nobody there right now.
+- **Where a streak sits left-to-right** tells you its frequency; line it up with the blue labels across the top.
+
+
+## Click to Tune
+
+This is the scope's most useful trick. See a signal you want to hear? Click it.
+
+1. Find a streak on the waterfall you want to listen to.
+2. Click directly on it (left-to-right position is what matters — that's the frequency).
+3. The radio tunes to that frequency immediately, and the big frequency readout updates to match.
+
+Click position maps across the displayed span: clicking at the far left tunes to the low end of what's shown, the middle tunes to your center frequency, and the far right tunes to the high end. Because the radio follows instantly, you can 'walk' across a busy band by clicking from streak to streak.
+
+> **Click near the streak, then fine-tune.** — A click gets you right onto the signal in one move. If you land a little off, nudge with the radio's dial, or click again slightly left or right. On a narrow span each click is a very fine step; on a wide span each click moves you farther.
+
+
+## Where the Picture Comes From
+
+The waterfall isn't computed by your computer from audio — it's the **radio's own spectrum scope data**, sent over the control link and drawn on screen. That's why it shows the whole span (not just the one signal you're tuned to) and why it matches what you'd see on the radio's own screen. It also means the same live waterfall is available in the phone/tablet web remote and can be rewound in the Band DVR (both covered in their own chapters).
+
+
+## Tips for Using It Well
+
+- **Widen the span to survey, narrow it to work.** A wide span on the radio lets you scan a whole band for activity; a narrow span helps you place yourself precisely on a signal.
+- **Watch for patterns.** Steady carriers, the dits-and-dahs of CW, the two-tone look of RTTY, and the structured blocks of FT8 all have recognizable shapes once you've watched a while.
+- **Pair it with the DX Cluster.** When a spot comes in, you can often see the station appear on the waterfall and click straight onto it.
+- **Use the Band DVR's rewind.** If something interesting scrolls past before you catch it, the Band DVR can replay recent waterfall history (see its chapter).
+
+
+## Troubleshooting
+
+- **"The waterfall is blank or frozen."** The radio's scope may not be running, or you may be between signals on a quiet band. On a real radio, make sure its scope is on; in Demo mode the waterfall is simulated and always moving.
+- **"Clicking doesn't tune the radio."** Confirm you're connected to a real radio (not just watching a Demo waterfall), and that the red **TRANSMIT INHIBITED** banner isn't masking a connection problem. Clicking changes receive frequency only; it never transmits.
+- **"My click landed on the wrong frequency."** On a wide span each click covers more frequency, so a small sideways error is bigger. Switch the radio to a narrower span for fine placement, or nudge with the dial after clicking.
+- **"The frequency labels don't match where signals really are."** The labels follow the radio's span and center; if you just changed span on the radio, give it a moment to update, and re-check your center frequency.
+- **"It's laggy over the network or on a phone."** The waterfall is live data over the link; a slow network adds delay. See the Remote Audio and Web Remote chapters for what to expect remotely.
+
+The next chapter reads the other half of the dashboard's live data — the meters — and covers the SWR safety cut-out that protects your radio while transmitting.
+
+
+# 6. The Meters and SWR Protection
+
+*Reading the six live meters, and the automatic high-SWR cut-out that protects your radio.*
+
+> **In a nutshell** — The meters panel shows six live readings: S-Meter (received signal strength), Power, SWR, and ALC (all about transmitting), plus Supply Voltage and Current Draw. The one to respect is **SWR** — if it's high while you transmit, power isn't reaching the antenna. Turn on **SWR protection** in Settings and the program will automatically stop transmitting if SWR crosses a limit you set, protecting your radio's finals.
+
+
+## The Meters Panel
+
+Below the transmit row, a black panel shows six readings in big green numbers, arranged in a grid. They update live from the radio. Three concern receiving and your power supply; three concern transmitting. Here is the whole panel at a glance:
+
+| Meter | Shown as | Meaning |
+| --- | --- | --- |
+| S-Meter | e.g. 'S9' or 'S9+20' | How strong the station you're hearing is (receive). |
+| Power | a percentage | Transmit power output, as a percentage of full. |
+| SWR | e.g. '1.5:1' | Standing Wave Ratio while transmitting — how well power reaches the antenna. |
+| ALC | a percentage | Automatic Level Control — a measure of transmit drive. |
+| Supply Voltage | e.g. '13.8V' | The radio's DC supply voltage. |
+| Current Draw | e.g. '2.0A' | The current the radio is drawing, in amperes. |
+
+> _[Figure: The meters panel showing the six readings in a 2-by-3 grid of large green numbers: S-Meter, Power, SWR, ALC, Supply Voltage, and Current Draw]_
+
+
+## S-Meter (Receive)
+
+The **S-Meter** (signal-strength meter) shows how strong the station you're currently receiving is. Hams read it in 'S-units', where S9 is a strong signal and values like 'S9+20' mean 20 decibels stronger than S9. It only reads while receiving, and it responds to whatever you're tuned to — so it falls to the noise floor on a quiet frequency and jumps up when a signal arrives. It's the meter you watch most in day-to-day listening, and it pairs naturally with the waterfall: a bright streak there shows as a high S-meter reading here when you tune to it.
+
+
+## Power, SWR, and ALC (Transmit)
+
+These three come alive only while you're transmitting:
+
+- **Power** — your transmit output as a percentage of the radio's full power. Useful for confirming you're putting out what you intend (for example, running reduced power on a mode that needs it).
+- **SWR (Standing Wave Ratio)** — the single most important transmit meter. It measures how well your transmitted power is actually getting into the antenna. **1.0:1 is perfect**; up to about **1.5:1 is fine**; **above roughly 2:1 to 3:1** means a lot of power is being reflected back instead of radiated, which stresses the radio. A sudden high SWR usually means an antenna problem (a bad connection, the wrong band, a fault).
+- **ALC (Automatic Level Control)** — a rough measure of how hard you're driving the transmitter. On digital modes especially, you generally want ALC low; high ALC can mean you're over-driving and distorting your signal.
+
+> **Watch SWR before you lean on the transmitter.** — If SWR reads high the instant you key up, stop and check your antenna and band before transmitting at full power — high SWR is the classic way to stress or damage a radio's output stage. The next section sets up an automatic guard so you don't have to catch it by eye every time.
+
+
+## Supply Voltage and Current Draw
+
+The bottom two readings watch your power supply. **Supply Voltage** should sit near 13.8 volts for a typical station supply; if it sags badly on transmit, your supply or wiring may be undersized. **Current Draw** shows how much current the radio is pulling — low on receive, rising on transmit in step with your power. Together they're a quick health check on the DC side of the station, handy for spotting a weak battery (especially on a portable IC-705) or an overloaded supply.
+
+
+## SWR Protection (the Rig-Saver)
+
+IcomRigControl can watch the SWR for you and automatically cut transmit if it crosses a limit — a 'rig-saver' that protects the radio's output transistors (the 'finals') from a bad antenna match. It's off by default; you turn it on in Settings and choose the limit.
+
+
+## Turning On SWR Protection
+
+1. Open **Settings** (the Settings button on the dashboard).
+2. In the **Radio Connection** section, find **SWR protection (rig-saver)**.
+3. Click the **Auto-inhibit TX above** toggle to turn the guard on.
+4. Set the number beside it — the SWR limit — to your chosen threshold. The default is **3.0**, read as '3.0:1 SWR'.
+5. Click **Save Settings**.
+
+> _[Figure: The Settings window SWR protection row: the 'Auto-inhibit TX above' toggle on, a number box set to 3.0, and the ':1 SWR' label beside it]_
+
+> **Choosing a threshold.** — 3.0 is a sensible, forgiving default. Set it lower (say 2.0) to be more protective, or a little higher if you knowingly run an antenna that sits above 2:1. The guard only acts while you're actually transmitting and the SWR meets or exceeds your limit.
+
+
+## What Happens When It Trips
+
+If the SWR reaches your limit while you're transmitting, the guard does two things at once, immediately:
+
+- **It unkeys the transmitter** — stops transmitting right away to protect the radio.
+- **It engages Receive-Only** — the master TX-Inhibit turns on (the red **TRANSMIT INHIBITED — RECEIVE ONLY** banner appears), so nothing can key up again until you've dealt with the problem. The status line tells you the guard tripped.
+
+This is deliberate: after a high-SWR event you should *fix the cause* (check the antenna, the connector, the band) before transmitting again. Once you've sorted it, turn the **Receive-Only** switch back off to re-enable transmit.
+
+> **A trip means something is wrong — don't just override it.** — When the rig-saver trips, treat it as a real warning, not a nuisance. Clearing Receive-Only and keying straight back up into the same high SWR is exactly what the guard is trying to prevent. Find and fix the antenna problem first.
+
+
+## Troubleshooting
+
+- **"The transmit meters (Power/SWR/ALC) read zero."** They only read while you're actually transmitting. On receive they sit at zero — that's normal.
+- **"SWR protection never trips even with a bad antenna."** Confirm the **Auto-inhibit TX above** toggle is on and you clicked **Save Settings**, and that your threshold isn't set higher than the SWR you're seeing.
+- **"It tripped and now I can't transmit at all."** That's the guard holding transmit off via Receive-Only. Fix the antenna issue, then turn the **Receive-Only** switch off on the dashboard.
+- **"Supply voltage sags a lot on transmit."** Your power supply or DC wiring may be undersized for the current the radio draws at full power — check the Current Draw reading against your supply's rating.
+- **"The S-meter seems stuck."** It follows what you're tuned to; on a dead-quiet frequency it rests at the noise floor. Tune to a known signal (or watch the waterfall) to confirm it responds.
+
+The next chapter covers transmitting itself — push-to-talk, powering the radio on and off remotely, and the master Receive-Only switch that all of this safety depends on.

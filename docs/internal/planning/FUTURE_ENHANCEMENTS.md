@@ -15,6 +15,7 @@ Bigger "light years ahead" ideas you deliberately moved to a version 2. Do not b
 - **NCDXF beacon monitor** — automatically follow the 18-beacon international network's deterministic 3-minute schedule (20/17/15/12/10 m) and show real-time propagation by region using the app's own tune + signal read.
 - **Logbook analytics dashboard** — QSOs over time, band/mode breakdown, active hours, DXCC growth, and a worked-world heatmap. Pure computation over the local + HRD log (testable, no hardware).
 - **Full cty.dat DXCC import** — replace the curated ~150-entity prefix table with ARRL's exhaustive, exception-accurate country file, for full/exact DXCC resolution.
+- **Hamlib `rigctld` server (share the radio / replace HRD's rig control)** — add a Hamlib NET rigctl–compatible TCP server to IcomRigControl, built on the existing `Transceiver` (frequency/mode/PTT/meters). Then WSJT-X, JTDX, fldigi, N1MM and most ham software can use IcomRigControl **as their radio** — they point their rig at IcomRigControl's host:port, exactly as they point at Ham Radio Deluxe today. This makes IcomRigControl a **free replacement for HRD's paid rig-control module**, and makes it the single owner/arbiter of the CI-V port (removing the bus contention of running several programs through a splitter). Mostly a protocol adapter — the rig model already exists; `rigctld`'s text protocol is small and well documented. Surfaced by the user 2026-12-02 while comparing against the WSJT-X↔HRD setup.
 
 ## 2. Parked backlog (not scheduled — needs an explicit go)
 

@@ -691,6 +691,15 @@ These are the bigger "light years" ideas explicitly deferred to a version 2. Do 
 - LOGBOOK ANALYTICS DASHBOARD: QSOs over time, band/mode breakdown, active hours, DXCC growth, worked-
   world heatmap — pure computation over HRD + local log (testable, no hardware).
 - cty.dat IMPORT for full/exact DXCC (the DxccResolver is a curated ~150-entity subset in v1).
+- HAMLIB rigctld SERVER (share the radio / replace HRD's paid rig control): add a Hamlib NET
+  rigctl-compatible TCP server on top of the existing Transceiver (freq/mode/PTT/meters), so
+  WSJT-X, JTDX, fldigi, N1MM and most ham software can use IcomRigControl AS their radio
+  (point their rig at IcomRigControl's host:port — exactly how they point at "Ham Radio Deluxe"
+  today). Makes IcomRigControl a FREE replacement for HRD's rig-control module and the single
+  owner/arbiter of the CI-V port (no splitter/bus-contention). Mostly a protocol adapter; the
+  rig model already exists. NOTE: this is distinct from the existing Phase 9 CivTcpServer, which
+  is a PROPRIETARY auth+raw-CI-V relay for another IcomRigControl client only — WSJT-X/N1MM
+  cannot use it. Surfaced by the user 2026-12-02 (WSJT-X-through-HRD comparison).
 
 ## Possible Future Features (backlog — NOT scheduled, do not build without an explicit go)
 - ROTATOR CONTROL: antenna rotator az/el control (Yaesu GS-232 / Hy-Gain protocol over serial, or

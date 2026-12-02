@@ -4,16 +4,16 @@
   "subtitle": "Getting the program onto your computer — Windows, macOS, Linux, or a Raspberry Pi.",
   "in_this_chapter": [
     "Where to download",
+    "Signed vs. unsigned: what you'll see",
     "Installer or portable — which to pick",
     "Windows",
     "macOS",
     "Linux",
     "Raspberry Pi",
-    "Signed vs. unsigned: what you'll see",
     "Building from source (optional)"
   ],
   "blocks": [
-    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Go to the official releases page, download the file for your computer, and run it. On Windows that is a Setup program; on macOS a disk image you drag into Applications; on Linux and the Raspberry Pi a package you install with one command. If your computer shows a one-time security caution, that is expected for now — this chapter tells you the exact clicks to get past it."}},
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Go to the official releases page, download the file for your computer, and run it. On Windows that is a Setup program; on macOS a disk image you drag into Applications; on Linux and the Raspberry Pi a package you install with one command. Current builds are code-signed on Windows and macOS, so they usually just install. If you ever see a one-time security caution, that is nothing to worry about — this chapter tells you the exact clicks to get past it."}},
 
     {"h1": "Where to Download"},
     {"p": "Always download IcomRigControl from its official releases page. Do not get it from anywhere else."},
@@ -34,6 +34,20 @@
     }},
     {"callout": {"kind": "note", "label": "Not sure whether your Mac is Apple Silicon or Intel?", "text": "Click the Apple menu at the top-left of the screen and choose **About This Mac**. If it says **Chip: Apple M1** (or M2, M3, M4), download the **arm64** file. If it says **Processor: Intel**, download the **x64** file."}},
 
+    {"h1": "Signed vs. Unsigned: What You'll See"},
+    {"p": "Before you install, it helps to understand the one security message your computer might show — so read this first. 'Code signing' is a digital seal that tells your computer who made a program and proves it has not been altered. When a program is **signed**, Windows and macOS trust it and open it normally, showing the author's name. When a program is **unsigned**, they show a one-time caution the first time you run it — not because anything is wrong, but because they cannot confirm the author automatically."},
+    {"callout": {"kind": "note", "label": "Right now, both Windows and macOS builds are signed.", "text": "The signing/registration fees for both the Windows and macOS versions are currently paid, so most downloads install and open normally (the macOS builds are also notarized by Apple). Because IcomRigControl is **free** software, there is no guarantee those yearly fees will always be paid — so a future build could ship **unsigned**. If that ever happens, nothing is wrong with the program; you simply use the one-time steps in the 'unsigned' column below to open it. Linux and the Raspberry Pi never show this kind of message either way."}},
+    {"p": "Here is exactly what to expect, and what to do, in both cases. Either way it is the identical program."},
+    {"table": {
+      "headers": ["Your computer", "If the copy is signed (the usual case now)", "If the copy is unsigned — and what to do"],
+      "widths": [1.2, 2.65, 2.65],
+      "rows": [
+        ["Windows", "Installs normally; a User Account Control box may show a verified publisher — click Yes.", "A 'Windows protected your PC' box appears. Click **More info**, then **Run anyway**. Safe — it only means this copy is not signed."],
+        ["macOS", "Opens with a normal double-click; you may get a one-time 'downloaded from the Internet — open?' — click Open.", "macOS says it 'cannot be opened because Apple cannot check it.' **Right-click** (or Control-click) the app → **Open** → **Open**."],
+        ["Linux / Raspberry Pi", "No warning — Linux does not gate apps this way.", "No warning either; install and run normally."]
+      ]
+    }},
+
     {"h1": "Installer or Portable — Which to Pick"},
     {"p": "Most downloads come in two forms, and you only need one:"},
     {"bullets": [
@@ -46,7 +60,7 @@
     {"steps": [
       "Download **`IcomRigControl-windows-x64-Setup.exe`** from the releases page.",
       "Double-click it to run.",
-      "You may see one of two things — both are fine. If the build is **signed**, a **User Account Control** box may appear showing a verified publisher; click **Yes**. If instead you see **\"Windows protected your PC,\"** this copy is unsigned — click **More info**, then **Run anyway** (this is safe; see 'Signed vs. Unsigned' below).",
+      "You may see one of two things — both are fine. If the build is **signed** (the usual case), a **User Account Control** box may appear showing a verified publisher; click **Yes**. If instead you see **\"Windows protected your PC,\"** this copy is unsigned — click **More info**, then **Run anyway** (this is safe; see 'Signed vs. Unsigned' above).",
       "The setup window opens. Click **Next** through the Welcome and License pages, leave the install folder at its default (`C:\\Program Files\\IcomRigControl`), and click **Install**.",
       "When it finishes, click **Finish**. You now have an **IcomRigControl** shortcut on your Desktop and in the Start menu."
     ]},
@@ -64,9 +78,9 @@
       "Download the disk image for your Mac — the **arm64** `.dmg` for Apple Silicon, or the **x64** `.dmg` for an Intel Mac.",
       "Double-click the `.dmg` to open it. A window appears showing the **IcomRigControl** app and a shortcut to your **Applications** folder.",
       "Drag **IcomRigControl** onto the **Applications** folder.",
-      "Open **Applications** and start IcomRigControl. If the build is **signed and notarized**, it opens normally (you may get a one-time 'downloaded from the Internet — are you sure you want to open it?' — click **Open**). If instead macOS says it **\"cannot be opened because Apple cannot check it,\"** this copy is unsigned — **right-click** (or Control-click) the app, choose **Open**, then click **Open** again. macOS remembers your choice and it opens normally afterward."
+      "Open **Applications** and start IcomRigControl. Because the macOS builds are **signed and notarized**, it opens normally — you may get a one-time 'downloaded from the Internet — are you sure you want to open it?' message; click **Open**."
     ]},
-    {"callout": {"kind": "note", "label": "The right-click step is only for an unsigned copy.", "text": "A signed, notarized build opens with a normal double-click. The right-click → Open step is the standard one-time approval macOS asks for when a program is not signed. Apple signing for IcomRigControl is being set up; until it is finished, the Mac downloads are unsigned and you use the right-click → Open step once."}},
+    {"callout": {"kind": "note", "label": "If you ever have an unsigned Mac build.", "text": "Signed, notarized builds (the current norm) open with a normal double-click. Only if a future build is **unsigned** (see 'Signed vs. Unsigned' above) will macOS say it 'cannot be opened because Apple cannot check it' — then **right-click** (or Control-click) the app, choose **Open**, and click **Open** again. macOS remembers your choice and opens it normally afterward."}},
     {"h2": "Portable (.zip)"},
     {"p": "Unzip the archive. Then open **Terminal**, type `xattr -cr ` (with a trailing space), drag the unzipped folder into the Terminal window so its path fills in, and press **Return** — this clears the download-quarantine flag. Then run the `IcomRigControl.UI` program inside that folder."},
 
@@ -97,20 +111,7 @@
       "Download the **arm64** `.deb` and install it: `sudo dpkg -i icomrigcontrol_1.0.0_arm64.deb`.",
       "Launch it from the application menu, or by running **`icomrigcontrol`** in a terminal."
     ]},
-    {"callout": {"kind": "note", "label": "Headless (no-screen) Pi.", "text": "You can also run the Pi with no monitor as a server sitting at the radio, controlled from your laptop or phone over the network. That uses the same `icomrigcontrol` command with extra options and is covered in the 'Remote / Network Mode' chapter."}},
-
-    {"h1": "Signed vs. Unsigned: What You'll See"},
-    {"p": "'Code signing' is a digital seal that tells your computer who made a program and proves it has not been altered. When a program is signed, Windows and macOS trust it and show the author's name. When it is not, they show a one-time caution the first time you run it — not because anything is wrong, but because they cannot confirm the author automatically."},
-    {"p": "IcomRigControl's Windows builds are set up for code signing; macOS signing is being finished. Depending on the build and the date, a download may be **signed** or **unsigned**. Either way it is the identical program. Here is exactly what to expect and what to do."},
-    {"table": {
-      "headers": ["Your computer", "If the copy is signed", "If the copy is unsigned — and what to do"],
-      "widths": [1.2, 2.65, 2.65],
-      "rows": [
-        ["Windows", "Installs normally; a User Account Control box may show a verified publisher — click Yes.", "A 'Windows protected your PC' box appears. Click **More info**, then **Run anyway**. Safe — it only means this copy is not signed."],
-        ["macOS", "Opens with a normal double-click; you may get a one-time 'downloaded from the Internet — open?' — click Open.", "macOS says it 'cannot be opened because Apple cannot check it.' **Right-click** (or Control-click) the app → **Open** → **Open**."],
-        ["Linux / Raspberry Pi", "No warning — Linux does not gate apps this way.", "No warning either; install and run normally."]
-      ]
-    }},
+    {"callout": {"kind": "note", "label": "Headless (no-screen) Pi.", "text": "You can also run the Pi with no monitor as a server sitting at the radio, controlled from your laptop or phone over the network. That uses the same `icomrigcontrol` command with extra options and is covered in the 'Operating Over the Network (Remote Operation)' chapter."}},
 
     {"h1": "Building from Source (Optional)"},
     {"p": "If you would rather build the program yourself — for example to run the very latest changes before a release is posted — install the **.NET 10 SDK** from Microsoft, then run:"},

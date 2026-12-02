@@ -1,6 +1,6 @@
 {
   "order": 6,
-  "title": "Operating Over the Network",
+  "title": "Operating Over the Network (Remote Operation)",
   "subtitle": "Put the radio in one place (even a Raspberry Pi at the antenna) and control it from another computer.",
   "in_this_chapter": [
     "What this is for",

@@ -96,7 +96,7 @@ Dashed boxes marked **SCREENSHOT** show where a picture of the screen will appea
 
 *Getting the program onto your computer — Windows, macOS, Linux, or a Raspberry Pi.*
 
-> **In a nutshell** — Go to the official releases page, download the file for your computer, and run it. On Windows that is a Setup program; on macOS a disk image you drag into Applications; on Linux and the Raspberry Pi a package you install with one command. If your computer shows a one-time security caution, that is expected for now — this chapter tells you the exact clicks to get past it.
+> **In a nutshell** — Go to the official releases page, download the file for your computer, and run it. On Windows that is a Setup program; on macOS a disk image you drag into Applications; on Linux and the Raspberry Pi a package you install with one command. Current builds are code-signed on Windows and macOS, so they usually just install. If you ever see a one-time security caution, that is nothing to worry about — this chapter tells you the exact clicks to get past it.
 
 
 ## Where to Download
@@ -122,6 +122,21 @@ On that page, open the most recent release and look under **Assets** for the lis
 > **Not sure whether your Mac is Apple Silicon or Intel?** — Click the Apple menu at the top-left of the screen and choose **About This Mac**. If it says **Chip: Apple M1** (or M2, M3, M4), download the **arm64** file. If it says **Processor: Intel**, download the **x64** file.
 
 
+## Signed vs. Unsigned: What You'll See
+
+Before you install, it helps to understand the one security message your computer might show — so read this first. 'Code signing' is a digital seal that tells your computer who made a program and proves it has not been altered. When a program is **signed**, Windows and macOS trust it and open it normally, showing the author's name. When a program is **unsigned**, they show a one-time caution the first time you run it — not because anything is wrong, but because they cannot confirm the author automatically.
+
+> **Right now, both Windows and macOS builds are signed.** — The signing/registration fees for both the Windows and macOS versions are currently paid, so most downloads install and open normally (the macOS builds are also notarized by Apple). Because IcomRigControl is **free** software, there is no guarantee those yearly fees will always be paid — so a future build could ship **unsigned**. If that ever happens, nothing is wrong with the program; you simply use the one-time steps in the 'unsigned' column below to open it. Linux and the Raspberry Pi never show this kind of message either way.
+
+Here is exactly what to expect, and what to do, in both cases. Either way it is the identical program.
+
+| Your computer | If the copy is signed (the usual case now) | If the copy is unsigned — and what to do |
+| --- | --- | --- |
+| Windows | Installs normally; a User Account Control box may show a verified publisher — click Yes. | A 'Windows protected your PC' box appears. Click **More info**, then **Run anyway**. Safe — it only means this copy is not signed. |
+| macOS | Opens with a normal double-click; you may get a one-time 'downloaded from the Internet — open?' — click Open. | macOS says it 'cannot be opened because Apple cannot check it.' **Right-click** (or Control-click) the app → **Open** → **Open**. |
+| Linux / Raspberry Pi | No warning — Linux does not gate apps this way. | No warning either; install and run normally. |
+
+
 ## Installer or Portable — Which to Pick
 
 Most downloads come in two forms, and you only need one:
@@ -137,7 +152,7 @@ Most downloads come in two forms, and you only need one:
 
 1. Download **`IcomRigControl-windows-x64-Setup.exe`** from the releases page.
 2. Double-click it to run.
-3. You may see one of two things — both are fine. If the build is **signed**, a **User Account Control** box may appear showing a verified publisher; click **Yes**. If instead you see **"Windows protected your PC,"** this copy is unsigned — click **More info**, then **Run anyway** (this is safe; see 'Signed vs. Unsigned' below).
+3. You may see one of two things — both are fine. If the build is **signed** (the usual case), a **User Account Control** box may appear showing a verified publisher; click **Yes**. If instead you see **"Windows protected your PC,"** this copy is unsigned — click **More info**, then **Run anyway** (this is safe; see 'Signed vs. Unsigned' above).
 4. The setup window opens. Click **Next** through the Welcome and License pages, leave the install folder at its default (`C:\Program Files\IcomRigControl`), and click **Install**.
 5. When it finishes, click **Finish**. You now have an **IcomRigControl** shortcut on your Desktop and in the Start menu.
 
@@ -160,9 +175,9 @@ To remove it later: **Settings → Apps → IcomRigControl → Uninstall**, or u
 1. Download the disk image for your Mac — the **arm64** `.dmg` for Apple Silicon, or the **x64** `.dmg` for an Intel Mac.
 2. Double-click the `.dmg` to open it. A window appears showing the **IcomRigControl** app and a shortcut to your **Applications** folder.
 3. Drag **IcomRigControl** onto the **Applications** folder.
-4. Open **Applications** and start IcomRigControl. If the build is **signed and notarized**, it opens normally (you may get a one-time 'downloaded from the Internet — are you sure you want to open it?' — click **Open**). If instead macOS says it **"cannot be opened because Apple cannot check it,"** this copy is unsigned — **right-click** (or Control-click) the app, choose **Open**, then click **Open** again. macOS remembers your choice and it opens normally afterward.
+4. Open **Applications** and start IcomRigControl. Because the macOS builds are **signed and notarized**, it opens normally — you may get a one-time 'downloaded from the Internet — are you sure you want to open it?' message; click **Open**.
 
-> **The right-click step is only for an unsigned copy.** — A signed, notarized build opens with a normal double-click. The right-click → Open step is the standard one-time approval macOS asks for when a program is not signed. Apple signing for IcomRigControl is being set up; until it is finished, the Mac downloads are unsigned and you use the right-click → Open step once.
+> **If you ever have an unsigned Mac build.** — Signed, notarized builds (the current norm) open with a normal double-click. Only if a future build is **unsigned** (see 'Signed vs. Unsigned' above) will macOS say it 'cannot be opened because Apple cannot check it' — then **right-click** (or Control-click) the app, choose **Open**, and click **Open** again. macOS remembers your choice and opens it normally afterward.
 
 
 ### Portable (.zip)
@@ -222,20 +237,7 @@ An installed package puts the program at **`/opt/icomrigcontrol/`**, adds an **`
 2. Download the **arm64** `.deb` and install it: `sudo dpkg -i icomrigcontrol_1.0.0_arm64.deb`.
 3. Launch it from the application menu, or by running **`icomrigcontrol`** in a terminal.
 
-> **Headless (no-screen) Pi.** — You can also run the Pi with no monitor as a server sitting at the radio, controlled from your laptop or phone over the network. That uses the same `icomrigcontrol` command with extra options and is covered in the 'Remote / Network Mode' chapter.
-
-
-## Signed vs. Unsigned: What You'll See
-
-'Code signing' is a digital seal that tells your computer who made a program and proves it has not been altered. When a program is signed, Windows and macOS trust it and show the author's name. When it is not, they show a one-time caution the first time you run it — not because anything is wrong, but because they cannot confirm the author automatically.
-
-IcomRigControl's Windows builds are set up for code signing; macOS signing is being finished. Depending on the build and the date, a download may be **signed** or **unsigned**. Either way it is the identical program. Here is exactly what to expect and what to do.
-
-| Your computer | If the copy is signed | If the copy is unsigned — and what to do |
-| --- | --- | --- |
-| Windows | Installs normally; a User Account Control box may show a verified publisher — click Yes. | A 'Windows protected your PC' box appears. Click **More info**, then **Run anyway**. Safe — it only means this copy is not signed. |
-| macOS | Opens with a normal double-click; you may get a one-time 'downloaded from the Internet — open?' — click Open. | macOS says it 'cannot be opened because Apple cannot check it.' **Right-click** (or Control-click) the app → **Open** → **Open**. |
-| Linux / Raspberry Pi | No warning — Linux does not gate apps this way. | No warning either; install and run normally. |
+> **Headless (no-screen) Pi.** — You can also run the Pi with no monitor as a server sitting at the radio, controlled from your laptop or phone over the network. That uses the same `icomrigcontrol` command with extra options and is covered in the 'Operating Over the Network (Remote Operation)' chapter.
 
 
 ## Building from Source (Optional)
@@ -278,7 +280,7 @@ You control the radio with a single USB cable between the radio and the computer
 
 On the **back** of the IC-7300 (and IC-7300MK2), find the small squarish socket labeled **[USB]**. It is a USB type-B connector, the same shape as the socket on the back of a typical printer. Push the USB-B end of your cable firmly into it, and the other end into a USB socket on your computer.
 
-> _[Figure: The rear panel of the IC-7300 with the square [USB] type-B socket clearly circled and labeled, and the USB-B cable plugged into it]_
+> _[Figure: Diagram or photo of the rear panel of the IC-7300 and IC-7300MK2 (the rear [USB] socket is in the same place on both), with the square [USB] type-B socket clearly circled and labeled and the USB-B cable plugged into it]_
 
 > **This is not the microphone jack or the ACC jack.** — Use the rear **[USB]** socket only. Do not use the front microphone connector or the round **[ACC]** accessory socket for computer control — those are for other things. The single rear USB port carries both the control link and the audio you need.
 
@@ -287,7 +289,7 @@ On the **back** of the IC-7300 (and IC-7300MK2), find the small squarish socket 
 
 On the **side** of the IC-705, behind the rubber cover, find the small **micro-USB** socket labeled **[USB]** (it sits among the DC-power, microphone, and headphone jacks). Plug the micro-USB end of your cable in there, and the other end into your computer. The micro-USB plug only goes in one way — the wider side of the little plug faces down; do not force it.
 
-> _[Figure: The side of the IC-705 with the rubber port cover open, the micro-USB [USB] socket circled and labeled, and a micro-USB cable plugged in]_
+> _[Figure: Diagram or photo of the left side of the IC-705 with the rubber port cover open, the micro-USB [USB] socket circled and labeled, and a micro-USB cable plugged in]_
 
 > **The IC-705 also charges over this port.** — The micro-USB port can also power and charge the radio. For steady control and operating, run the IC-705 from its own DC power or a well-charged battery — do not rely on the computer's USB port alone to keep it running while you operate.
 
@@ -590,7 +592,7 @@ When the app reopens, it connects to the radio automatically — there is no sep
 Your radio is connected. If you only wanted local control, you are finished — the User Manual covers operating every feature. The remaining chapters set up the extras: operating over the network, from a phone, and alongside your other logging programs.
 
 
-# 6. Operating Over the Network
+# 6. Operating Over the Network (Remote Operation)
 
 *Put the radio in one place (even a Raspberry Pi at the antenna) and control it from another computer.*
 
@@ -730,12 +732,38 @@ Two settings control access:
 
 ## Opening It on Your Phone
 
+You don't have to work out any addresses yourself — when you click **Start**, the **Phone / Tablet Remote** window lists the exact web address(es) to open, already filled in with your computer's real network address and the port, under **Open one of these on your phone/tablet:**. You just read one off that list and type it into your phone. An address looks like this:
+
+| Part of the address | What it is | Example |
+| --- | --- | --- |
+| `http://` or `https://` | Plain or secure — `https://` if you turned on **Use HTTPS**. | `https://` |
+| the computer's IP address | Your computer's address on your home network (the window fills this in). | `192.168.1.50` |
+| `:` then the port | The port number from the window (default 8080). | `:8080` |
+
+Put together, that example address is **`https://192.168.1.50:8080`** — but use the one your own window shows, not this example, because your computer's IP address is almost certainly different.
+
 1. Make sure the phone is on the **same Wi-Fi** as the computer running the server.
-2. In the phone's browser, type one of the addresses the window listed — for example `https://192.168.1.50:8080`. (The addresses are real; the window fills in this computer's actual IP.)
-3. If you turned on HTTPS, the browser shows a one-time certificate warning (the certificate is self-signed). Tap **Advanced**, then **proceed / continue** — this is expected and safe on your own network.
-4. When prompted, enter the **access token** you set. The control page loads: frequency, mode, meters, the waterfall, and the Listen and Talk buttons.
+2. Look at the **Phone / Tablet Remote** window on the computer and read one of the addresses it lists under **Open one of these on your phone/tablet:**.
+3. Type that exact address into your phone's browser — all of it, including the `https://` (or `http://`) at the front and the `:8080` at the end.
+4. If you turned on HTTPS, the browser shows a one-time certificate warning (the certificate is self-signed). Tap **Advanced**, then **proceed / continue** — this is expected and safe on your own network.
+5. When prompted, enter the **access token** you set. The control page loads: frequency, mode, meters, the waterfall, and the Listen and Talk buttons.
 
 > **Why the certificate warning?** — To use the phone's microphone, browsers require a secure (HTTPS) connection. IcomRigControl makes its own certificate on the spot rather than buying one, so the browser cannot vouch for who issued it and shows a warning. The connection is still encrypted. Accept it once per device.
+
+
+### If You Need to Find the Address Yourself
+
+The window lists the address for you, so you normally don't need this. But if the list is empty, or you want to double-check your computer's network (IP) address, here is how to read it off each kind of computer. You want the **IPv4 address** on your local network — it usually starts with `192.168.` or `10.`.
+
+| Computer | How to find its IP address |
+| --- | --- |
+| Windows | Press the **Windows key**, type `cmd`, press **Enter**, type `ipconfig`, and press **Enter**. Read the **IPv4 Address** line (e.g. `192.168.1.50`). |
+| macOS | **Apple menu → System Settings → Wi-Fi → Details…** and read the **IP Address**. (Or in Terminal: `ipconfig getifaddr en0`.) |
+| Linux / Raspberry Pi | In a terminal run `hostname -I` and use the first address it prints. |
+
+Then build the address as shown above: the scheme (`http://` or `https://`), that IP address, a colon, and the port — for example `https://192.168.1.50:8080`. Type the whole thing into the phone's browser.
+
+> **Give the computer a steady address.** — A home network can hand your computer a different IP address after a reboot, which would change the web-remote address. If you use the phone remote often, set a **static IP** or a **DHCP reservation** for the computer on your router — then the address never changes and you can bookmark it on your phone.
 
 
 ## Listening and Talking (the HTTPS Requirement)

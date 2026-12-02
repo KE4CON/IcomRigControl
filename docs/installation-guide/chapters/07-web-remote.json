@@ -42,13 +42,39 @@
     {"callout": {"kind": "important", "label": "No token means no transmit — by design.", "text": "If you leave the token blank, the page runs in a safe, look-and-tune-only mode: the window's status even says 'No token set — monitoring/tuning only; transmit is disabled until you set a token.' To key the radio from the phone, you must set a token. This stops anyone who merely finds the address from transmitting on your license."}},
 
     {"h1": "Opening It on Your Phone"},
+    {"p": "You don't have to work out any addresses yourself — when you click **Start**, the **Phone / Tablet Remote** window lists the exact web address(es) to open, already filled in with your computer's real network address and the port, under **Open one of these on your phone/tablet:**. You just read one off that list and type it into your phone. An address looks like this:"},
+    {"table": {
+      "headers": ["Part of the address", "What it is", "Example"],
+      "widths": [1.6, 3.1, 1.8],
+      "rows": [
+        ["`http://` or `https://`", "Plain or secure — `https://` if you turned on **Use HTTPS**.", "`https://`"],
+        ["the computer's IP address", "Your computer's address on your home network (the window fills this in).", "`192.168.1.50`"],
+        ["`:` then the port", "The port number from the window (default 8080).", "`:8080`"]
+      ]
+    }},
+    {"p": "Put together, that example address is **`https://192.168.1.50:8080`** — but use the one your own window shows, not this example, because your computer's IP address is almost certainly different."},
     {"steps": [
       "Make sure the phone is on the **same Wi-Fi** as the computer running the server.",
-      "In the phone's browser, type one of the addresses the window listed — for example `https://192.168.1.50:8080`. (The addresses are real; the window fills in this computer's actual IP.)",
+      "Look at the **Phone / Tablet Remote** window on the computer and read one of the addresses it lists under **Open one of these on your phone/tablet:**.",
+      "Type that exact address into your phone's browser — all of it, including the `https://` (or `http://`) at the front and the `:8080` at the end.",
       "If you turned on HTTPS, the browser shows a one-time certificate warning (the certificate is self-signed). Tap **Advanced**, then **proceed / continue** — this is expected and safe on your own network.",
       "When prompted, enter the **access token** you set. The control page loads: frequency, mode, meters, the waterfall, and the Listen and Talk buttons."
     ]},
     {"callout": {"kind": "note", "label": "Why the certificate warning?", "text": "To use the phone's microphone, browsers require a secure (HTTPS) connection. IcomRigControl makes its own certificate on the spot rather than buying one, so the browser cannot vouch for who issued it and shows a warning. The connection is still encrypted. Accept it once per device."}},
+
+    {"h2": "If You Need to Find the Address Yourself"},
+    {"p": "The window lists the address for you, so you normally don't need this. But if the list is empty, or you want to double-check your computer's network (IP) address, here is how to read it off each kind of computer. You want the **IPv4 address** on your local network — it usually starts with `192.168.` or `10.`."},
+    {"table": {
+      "headers": ["Computer", "How to find its IP address"],
+      "widths": [1.5, 5.0],
+      "rows": [
+        ["Windows", "Press the **Windows key**, type `cmd`, press **Enter**, type `ipconfig`, and press **Enter**. Read the **IPv4 Address** line (e.g. `192.168.1.50`)."],
+        ["macOS", "**Apple menu → System Settings → Wi-Fi → Details…** and read the **IP Address**. (Or in Terminal: `ipconfig getifaddr en0`.)"],
+        ["Linux / Raspberry Pi", "In a terminal run `hostname -I` and use the first address it prints."]
+      ]
+    }},
+    {"p": "Then build the address as shown above: the scheme (`http://` or `https://`), that IP address, a colon, and the port — for example `https://192.168.1.50:8080`. Type the whole thing into the phone's browser."},
+    {"callout": {"kind": "note", "label": "Give the computer a steady address.", "text": "A home network can hand your computer a different IP address after a reboot, which would change the web-remote address. If you use the phone remote often, set a **static IP** or a **DHCP reservation** for the computer on your router — then the address never changes and you can bookmark it on your phone."}},
 
     {"h1": "Listening and Talking (the HTTPS Requirement)"},
     {"bullets": [

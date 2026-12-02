@@ -42,7 +42,7 @@ CALLOUTS = {
     "important": ("FFF4CC", "E0A800", RGBColor(0x8A, 0x6D, 0x00)),
     "note":      ("E7F0FA", "2E6DA4", ACCENT),
     "tip":       ("E8F5E9", "43A047", RGBColor(0x2E, 0x7D, 0x32)),
-    "warning":   ("FDECEA", "D9534F", RGBColor(0xA3, 0x2A, 0x2A)),
+    "warning":   ("F5B7B1", "B00020", RGBColor(0x7A, 0x00, 0x12)),
 }
 SHOT_FILL, SHOT_BORDER = "F1F5F9", "94A3B8"
 

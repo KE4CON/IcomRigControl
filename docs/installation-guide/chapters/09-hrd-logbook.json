@@ -36,7 +36,7 @@
 
     {"h1": "Step 2 — Turn On the Bridge in IcomRigControl"},
     {"steps": [
-      "In IcomRigControl, open **Settings** and scroll to the **Ham Radio Deluxe (Phase 8e)** section.",
+      "In IcomRigControl, open **Settings** and scroll to the **Ham Radio Deluxe** section.",
       "Click into **HRD Logbook database path** and paste the full file path you copied. (The box shows an example path as a hint.)",
       "Click the **HRD Bridge** toggle so it reads **HRD Bridge: ON**.",
       "Scroll down and click **Save Settings**."

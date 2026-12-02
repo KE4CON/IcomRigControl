@@ -50,7 +50,7 @@
 
     {"h1": "Choosing Your Source in Settings"},
     {"steps": [
-      "Open **Settings** and scroll to **Callsign Lookup (Phase 8c)**.",
+      "Open **Settings** and scroll to **Callsign Lookup**.",
       "Click the **Lookup Source** dropdown and choose **Callook**, **QRZ**, or **HamQTH**.",
       "Fill in the username and password boxes for the source you picked (Callook needs none). Passwords show as dots.",
       "Click **Save Settings**."

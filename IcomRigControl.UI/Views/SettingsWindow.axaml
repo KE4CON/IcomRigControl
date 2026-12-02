@@ -13,7 +13,7 @@
     <ScrollViewer>
     <StackPanel Margin="20" Spacing="16">
 
-        <TextBlock Text="Radio Connection (Phase 9)" Foreground="#88ccff" FontSize="14" FontWeight="Bold"/>
+        <TextBlock Text="Radio Connection" Foreground="#88ccff" FontSize="14" FontWeight="Bold"/>
         <Border Background="#0d0d0d" CornerRadius="6" Padding="12">
             <StackPanel Spacing="8">
                 <TextBlock Text="Radio Model" Foreground="Gray" FontSize="11"/>
@@ -95,7 +95,7 @@
             </StackPanel>
         </Border>
 
-        <TextBlock Text="APRS Beacon (Phase 10)" Foreground="#88ccff" FontSize="14" FontWeight="Bold"/>
+        <TextBlock Text="APRS Beacon" Foreground="#88ccff" FontSize="14" FontWeight="Bold"/>
         <Border Background="#0d0d0d" CornerRadius="6" Padding="12">
             <StackPanel Spacing="8">
                 <TextBlock Text="Callsign" Foreground="Gray" FontSize="11"/>
@@ -123,7 +123,7 @@
             </StackPanel>
         </Border>
 
-        <TextBlock Text="Callsign Lookup (Phase 8c)" Foreground="#88ccff" FontSize="14" FontWeight="Bold"/>
+        <TextBlock Text="Callsign Lookup" Foreground="#88ccff" FontSize="14" FontWeight="Bold"/>
         <Border Background="#0d0d0d" CornerRadius="6" Padding="12">
             <StackPanel Spacing="8">
                 <TextBlock Text="Lookup Source" Foreground="Gray" FontSize="11"/>
@@ -141,7 +141,7 @@
             </StackPanel>
         </Border>
 
-        <TextBlock Text="Logbook of the World (Phase 8d)" Foreground="#88ccff" FontSize="14" FontWeight="Bold"/>
+        <TextBlock Text="Logbook of the World" Foreground="#88ccff" FontSize="14" FontWeight="Bold"/>
         <Border Background="#0d0d0d" CornerRadius="6" Padding="12">
             <StackPanel Spacing="8">
                 <TextBlock Text="TQSL executable path (requires TQSL already installed via ARRL)" Foreground="Gray" FontSize="11"/>
@@ -150,7 +150,7 @@
             </StackPanel>
         </Border>
 
-        <TextBlock Text="Ham Radio Deluxe (Phase 8e)" Foreground="#88ccff" FontSize="14" FontWeight="Bold"/>
+        <TextBlock Text="Ham Radio Deluxe" Foreground="#88ccff" FontSize="14" FontWeight="Bold"/>
         <Border Background="#0d0d0d" CornerRadius="6" Padding="12">
             <StackPanel Spacing="8">
                 <ToggleButton Content="{Binding HrdBridgeEnabled, Converter={x:Static vm:HrdBridgeButtonTextConverter.Instance}}"
@@ -178,7 +178,7 @@
             </StackPanel>
         </Border>
 
-        <TextBlock Text="N1MM / WSJT-X Integration (Phase 8f)" Foreground="#88ccff" FontSize="14" FontWeight="Bold"/>
+        <TextBlock Text="N1MM / WSJT-X Integration" Foreground="#88ccff" FontSize="14" FontWeight="Bold"/>
         <Border Background="#0d0d0d" CornerRadius="6" Padding="12">
             <StackPanel Spacing="8">
                 <ToggleButton Content="{Binding N1mmSendEnabled, Converter={x:Static vm:N1mmSendButtonTextConverter.Instance}}"

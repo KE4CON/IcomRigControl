@@ -27,9 +27,9 @@
     {"h1": "Opening Settings"},
     {"steps": [
       "On the dashboard, find and click the **Settings** button.",
-      "The **Settings** window opens. The very first section at the top is **Radio Connection (Phase 9)** — that is the only section you need for now."
+      "The **Settings** window opens. The very first section at the top is **Radio Connection** — that is the only section you need for now."
     ]},
-    {"screenshot": "The Settings window open, scrolled to the top, with the 'Radio Connection (Phase 9)' section and its Radio Model, Connection Mode, and Serial Port controls visible"},
+    {"screenshot": "The Settings window open, scrolled to the top, with the 'Radio Connection' section and its Radio Model, Connection Mode, and Serial Port controls visible"},
 
     {"h1": "The Radio Connection Settings"},
     {"p": "This section has three controls that matter for connecting, in this order: **Radio Model**, **Connection Mode**, and **Serial Port**. Set them top to bottom."},

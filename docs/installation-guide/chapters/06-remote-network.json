@@ -53,7 +53,7 @@
     {"callout": {"kind": "important", "label": "The token is a real password — don't put it in a shared file.", "text": "The token is what stops a stranger on your network from keying your transmitter. Choose something not easy to guess, and never commit it to a shared or public file. Over the open internet, run this inside a VPN rather than exposing the port directly."}},
 
     {"h1": "Step 2 — Connect the Client (Your Operating Computer)"},
-    {"p": "On the computer you operate from, open IcomRigControl and go to **Settings** (the **Radio Connection (Phase 9)** section). Set it up to reach the server:"},
+    {"p": "On the computer you operate from, open IcomRigControl and go to **Settings** (the **Radio Connection** section). Set it up to reach the server:"},
     {"steps": [
       "Set **Connection Mode** to **`Remote`**.",
       "In **Remote Host (Remote mode)**, type the server computer's address — its network name or its IP address, for example `192.168.1.50`. (The box hints `44.xx.xx.xx or hostname`; the `44.x` hint is for AMPRNet/44Net users — a normal home IP like `192.168.1.50` is fine.)",

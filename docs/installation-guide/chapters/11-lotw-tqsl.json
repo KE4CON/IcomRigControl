@@ -42,7 +42,7 @@
 
     {"h1": "Step 3 — Tell IcomRigControl Where TQSL Is"},
     {"steps": [
-      "In IcomRigControl, open **Settings** and scroll to **Logbook of the World (Phase 8d)**.",
+      "In IcomRigControl, open **Settings** and scroll to **Logbook of the World**.",
       "Click into the **TQSL executable path** box (its label notes 'requires TQSL already installed via ARRL').",
       "Type or paste the full path to the TQSL program — for example `C:\\Program Files (x86)\\TrustedQSL\\tqsl.exe`. The box shows this exact example as a hint.",
       "Click **Save Settings**."

@@ -521,9 +521,9 @@ Out of the box, IcomRigControl starts in **Demo** mode. Demo needs no radio and 
 ## Opening Settings
 
 1. On the dashboard, find and click the **Settings** button.
-2. The **Settings** window opens. The very first section at the top is **Radio Connection (Phase 9)** — that is the only section you need for now.
+2. The **Settings** window opens. The very first section at the top is **Radio Connection** — that is the only section you need for now.
 
-> _[Figure: The Settings window open, scrolled to the top, with the 'Radio Connection (Phase 9)' section and its Radio Model, Connection Mode, and Serial Port controls visible]_
+> _[Figure: The Settings window open, scrolled to the top, with the 'Radio Connection' section and its Radio Model, Connection Mode, and Serial Port controls visible]_
 
 
 ## The Radio Connection Settings
@@ -654,7 +654,7 @@ Here is what each part means. Substitute your own values — do not type the ang
 
 ## Step 2 — Connect the Client (Your Operating Computer)
 
-On the computer you operate from, open IcomRigControl and go to **Settings** (the **Radio Connection (Phase 9)** section). Set it up to reach the server:
+On the computer you operate from, open IcomRigControl and go to **Settings** (the **Radio Connection** section). Set it up to reach the server:
 
 1. Set **Connection Mode** to **`Remote`**.
 2. In **Remote Host (Remote mode)**, type the server computer's address — its network name or its IP address, for example `192.168.1.50`. (The box hints `44.xx.xx.xx or hostname`; the `44.x` hint is for AMPRNet/44Net users — a normal home IP like `192.168.1.50` is fine.)
@@ -932,7 +932,7 @@ IcomRigControl needs the full path to HRD Logbook's database **file**. On curren
 
 ## Step 2 — Turn On the Bridge in IcomRigControl
 
-1. In IcomRigControl, open **Settings** and scroll to the **Ham Radio Deluxe (Phase 8e)** section.
+1. In IcomRigControl, open **Settings** and scroll to the **Ham Radio Deluxe** section.
 2. Click into **HRD Logbook database path** and paste the full file path you copied. (The box shows an example path as a hint.)
 3. Click the **HRD Bridge** toggle so it reads **HRD Bridge: ON**.
 4. Scroll down and click **Save Settings**.
@@ -977,7 +977,7 @@ User Datagram Protocol (UDP) is a simple one-way way for programs to send small 
 
 Most people only need **Flow 1** (so contacts logged in a contest program or in WSJT-X are also kept in IcomRigControl's own log). Flow 2 is optional and only useful if another program can display your rig's state.
 
-> **Can N1MM or WSJT-X change my frequency and mode through IcomRigControl?** — **No — this UDP link cannot control IcomRigControl.** It is one-way logging and status only: Flow 1 copies logged contacts *into* IcomRigControl's log (it never retunes the radio), and Flow 2 only *broadcasts* your rig's state outward for another program to display. Nothing N1MM or WSJT-X sends here changes IcomRigControl's frequency or mode. The way those programs change bands is by controlling the **radio directly** over a CAT (computer-aided transceiver) connection — not through IcomRigControl. If you set that up so the programs share the one radio with IcomRigControl (see 'Running Two Programs on One Radio'), then when WSJT-X or N1MM changes the band, the **radio** changes and IcomRigControl simply **follows along and shows the new frequency and mode** (because it reads the radio). That is IcomRigControl reflecting the radio, not being controlled by the other program.
+> **Can N1MM or WSJT-X change my frequency and mode through IcomRigControl?** — **No — this UDP link cannot control IcomRigControl.** It is one-way logging and status only: Flow 1 copies logged contacts *into* IcomRigControl's log (it never retunes the radio), and Flow 2 only *broadcasts* your rig's state outward for another program to display. Nothing N1MM or WSJT-X sends here changes IcomRigControl's frequency or mode. The way those programs change bands is by controlling the **radio directly** over a CAT (computer-aided transceiver) connection — not through IcomRigControl. If you set that up so the programs share the one radio with IcomRigControl, then when WSJT-X or N1MM changes the band, the **radio** changes and IcomRigControl simply **follows along and shows the new frequency and mode** (because it reads the radio). That is IcomRigControl reflecting the radio, not being controlled by the other program. **Chapter 13, 'Running Two Programs on One Radio,' shows exactly how to set up this shared-radio arrangement so everything works together.**
 
 
 ## The Golden Rule: the Port Numbers Must Match
@@ -987,7 +987,7 @@ Most people only need **Flow 1** (so contacts logged in a contest program or in 
 
 ## Flow 1 — Receive Contacts from N1MM / WSJT-X
 
-1. In IcomRigControl, open **Settings** and scroll to **N1MM / WSJT-X Integration (Phase 8f)**.
+1. In IcomRigControl, open **Settings** and scroll to **N1MM / WSJT-X Integration**.
 2. Click the **N1MM Receive** toggle so it reads **N1MM Receive: ON**.
 3. Look at the **Listen Port** box. The default is **`12070`**. You can leave it, or change it — just remember the number; you will enter the same one in the other program.
 4. Click **Save Settings**.
@@ -1088,7 +1088,7 @@ IcomRigControl needs the full path to the TQSL **program file**. The usual locat
 
 ## Step 3 — Tell IcomRigControl Where TQSL Is
 
-1. In IcomRigControl, open **Settings** and scroll to **Logbook of the World (Phase 8d)**.
+1. In IcomRigControl, open **Settings** and scroll to **Logbook of the World**.
 2. Click into the **TQSL executable path** box (its label notes 'requires TQSL already installed via ARRL').
 3. Type or paste the full path to the TQSL program — for example `C:\Program Files (x86)\TrustedQSL\tqsl.exe`. The box shows this exact example as a hint.
 4. Click **Save Settings**.
@@ -1159,7 +1159,7 @@ QRZ.com offers the most complete worldwide data, but automatic look-ups through 
 
 ## Choosing Your Source in Settings
 
-1. Open **Settings** and scroll to **Callsign Lookup (Phase 8c)**.
+1. Open **Settings** and scroll to **Callsign Lookup**.
 2. Click the **Lookup Source** dropdown and choose **Callook**, **QRZ**, or **HamQTH**.
 3. Fill in the username and password boxes for the source you picked (Callook needs none). Passwords show as dots.
 4. Click **Save Settings**.
@@ -1183,7 +1183,7 @@ The next chapter covers running IcomRigControl alongside another program that al
 
 *Share the radio with another program (like APRS or a logger) without the two fighting over it.*
 
-> **In a nutshell** — Two programs sharing one radio face two issues: **who transmits** and **who owns the USB serial port**. For transmit, use IcomRigControl's master **Receive-Only** switch so only the other program keys the radio. For the serial port, use an external CAT-sharing tool (on Windows, a `com0com` virtual port pair plus a CI-V hub) — the radio has only one USB control channel, so something has to split it.
+> **In a nutshell** — Two programs sharing one radio face two issues: **who transmits** and **who owns the USB serial port**. For transmit, use IcomRigControl's master **Receive-Only** switch so only the other program keys the radio. For the serial port, use an external CAT-sharing tool (on Windows, the free `com0com` virtual port pair plus its companion `hub4com`) — the radio has only one USB control channel, so something has to split it.
 
 
 ## The Two Problems to Solve
@@ -1218,20 +1218,22 @@ IcomRigControl has a master **Receive-Only** switch (also called TX-Inhibit) on 
 The radio's USB connection provides a single serial (CI-V) control port. By default, whichever program opens it first has it, and the second program gets an 'in use' error. To let two programs talk to the radio at once, you insert a **CAT-sharing** layer between them and the port. This is standard ham-radio practice and is handled by free external tools — it is intentionally **not** built into IcomRigControl, so IcomRigControl stays a well-behaved single client of whatever port you give it.
 
 
-## Sharing the Port on Windows (com0com + a CI-V Hub)
+## Sharing the Port on Windows (com0com + hub4com)
 
-The common Windows recipe has two parts:
+The common Windows recipe uses two free tools that come together in a single download:
 
-- **com0com** — a free virtual serial-port driver that creates linked pairs of fake COM ports (for example COM10 ↔ COM11). A program opening COM10 is really talking to whatever is on COM11.
-- **A CI-V hub / router** — a small program that opens the radio's **real** COM port once, then relays that single connection to several virtual ports, so each program gets its own port while the hub owns the hardware.
+- **com0com** — a free, open-source virtual serial-port driver that creates linked pairs of fake COM ports (for example COM10 ↔ COM11). A program opening COM10 is really talking to whatever is on COM11.
+- **hub4com** — the companion 'CI-V hub' program, **included in the same com0com download**. It opens the radio's **real** COM port once and relays that single connection out to several virtual ports, so each program gets its own port while hub4com owns the hardware.
+
+> **Where to get these — both free.** — **com0com and hub4com** are one free, open-source (GPL) download from the official project page: `https://sourceforge.net/projects/com0com/` — com0com is the virtual-port driver, and hub4com (the splitter/hub) is included with it. A good free alternative to this whole recipe is **Hamlib's rigctld** (`https://hamlib.github.io`): instead of virtual ports, one program holds the radio's real port and acts as a shared server the other programs connect to. Both are free — pick whichever suits your setup.
 
 The general arrangement:
 
 1. Install com0com and create one or more virtual port pairs.
-2. Run a CI-V hub/splitter pointed at the radio's **real** COM port (the `COM3`-type port from the USB chapter), with virtual ports as its outputs.
-3. In IcomRigControl's **Settings → Serial Port**, choose the **virtual** port the hub assigned to it (not the real hardware port).
-4. Point the other program at its **own** virtual port from the hub.
-5. Both programs now talk to the radio through the hub, which owns the one real port.
+2. Run **hub4com** pointed at the radio's **real** COM port (the `COM3`-type port from the USB chapter), with the virtual ports as its outputs.
+3. In IcomRigControl's **Settings → Serial Port**, choose the **virtual** port hub4com assigned to it (not the real hardware port).
+4. Point the other program at its **own** virtual port from hub4com.
+5. Both programs now talk to the radio through hub4com, which owns the one real port.
 
 > **Give IcomRigControl the virtual port, not the real one.** — When a CAT-sharing hub is in use, IcomRigControl must be set to the **virtual** COM port the hub provides — never the radio's real hardware port, because the hub already holds that. Point each program at its own virtual port.
 

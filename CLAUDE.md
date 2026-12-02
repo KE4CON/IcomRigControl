@@ -343,7 +343,14 @@ UserManual.md MUST be updated in the same commit.
   specific child element, not just the parent UserControl.
 - Never reproduce copyrighted product photography as an asset in this project.
 - HRD Logbook's SQLite schema is reverse-engineered — HrdSqliteBridge is defensive and
-  purely a bonus layer. COMPLETE — see Phase 8e.
+  purely a bonus layer. COMPLETE — see Phase 8e. SCHEMA CHANGES ACROSS HRD VERSIONS: the
+  v6.9/6.10 Logbook rewrite renamed the contacts table TABLE_HRD_CONTACTS_V01 -> _V07,
+  uppercased the columns (col_call -> COL_CALL; harmless — SQLite identifiers are
+  case-insensitive, so the lowercase col_* queries still match), and changed the file
+  extension to .hrdsql. FIX 2026-12-02: HrdSqliteBridge now DISCOVERS the contacts table at
+  runtime (newest TABLE_HRD_CONTACTS_Vnn, else any %CONTACT% table) instead of hardcoding a
+  version, so it survives future HRD version bumps. Verified against a real v6.10 .hrdsql
+  (table was V07); 2 regression tests (CreateV07HrdDatabase). The user runs HRD v6.10.
 - N1MM/WSJT-X/HRD UDP integration COMPLETE — see Phase 8f.
 - ICallsignLookupSource implementations must NEVER throw. COMPLETE — see Phase 8c.
 - LoTW signing MUST be delegated to ARRL's own TQSL tool via ITqslProcessRunner.

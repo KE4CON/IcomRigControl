@@ -872,7 +872,7 @@ That completes remote operation. The next chapters set up the logging-program in
 
 *Let IcomRigControl read your HRD Logbook (for awards and DX alerts) and add contacts to it.*
 
-> **In a nutshell** — Find the file path of your **Ham Radio Deluxe (HRD) Logbook** database, then in IcomRigControl open **Settings → Ham Radio Deluxe**, paste that path into **HRD Logbook database path**, and turn the **HRD Bridge** toggle to **ON**. IcomRigControl will read your HRD log (to know which countries and bands you've worked) and add new contacts to it as a bonus.
+> **In a nutshell** — Find your **Ham Radio Deluxe (HRD) Logbook** database file (a `.hrdsql` file on current HRD), then in IcomRigControl open **Settings → Ham Radio Deluxe**, paste that path into **HRD Logbook database path**, and turn the **HRD Bridge** toggle to **ON**. IcomRigControl will read your HRD log (to know which countries and bands you've worked) and add new contacts to it as a bonus. It works with current HRD (v6.10) and older versions alike.
 
 
 ## What the HRD Bridge Does
@@ -890,14 +890,16 @@ Ham Radio Deluxe (HRD) is a popular logging suite. The bridge connects IcomRigCo
 
 ## Step 1 — Find Your HRD Logbook Database File
 
-IcomRigControl needs the full path to HRD Logbook's database **file**. You get this from inside Ham Radio Deluxe itself, because only you know where your logbook lives.
+IcomRigControl needs the full path to HRD Logbook's database **file**. On current HRD (the v6.9/6.10 Logbook) this is a file ending in **`.hrdsql`** — HRD's own SQLite database. You get the path from inside Ham Radio Deluxe itself, because only you know where your logbook lives.
 
 1. Open **HRD Logbook**.
-2. Open its database configuration (in current HRD this is under the **Tools → Configure** area, where the logbook's database connection is shown).
-3. Note the **full path to the database file** it is using — for example something under `C:\Users\<you>\AppData\Roaming\Simon Brown, HB9DRV\HRD Logbook\`.
+2. Open its database configuration (**Tools → Configure → Databases**), where the logbook's active database file is shown.
+3. Note the **full path to the `.hrdsql` file** it is using. A typical location is under your Documents folder, for example `C:\Users\<you>\Documents\Ham Radio Deluxe\HRD Logbook\<YourCall>.hrdsql` (it may be inside OneDrive if your Documents are synced there).
 4. Copy that full path; you'll paste it into IcomRigControl next.
 
-> **If HRD uses a server database instead of a file.** — IcomRigControl's bridge reads a **local database file** (SQLite). If your HRD Logbook is configured to use a networked MySQL/MariaDB server rather than a local file, this file-path bridge does not apply — and you can simply skip HRD here and rely on IcomRigControl's own log plus ADIF export / Logbook of the World (next chapters).
+> **Works with current and older HRD.** — HRD's v6.9/6.10 rewrite renamed things inside the database, but IcomRigControl finds the right contacts table automatically, so the bridge works with current HRD (v6.10) as well as older versions. You just point it at the `.hrdsql` file — nothing else to configure.
+
+> **If HRD uses a server database instead of a file.** — IcomRigControl's bridge reads a **local database file** (the `.hrdsql` SQLite file). If your HRD Logbook is instead configured to use a networked MySQL/MariaDB server, this file-path bridge does not apply — and you can simply skip HRD here and rely on IcomRigControl's own log plus ADIF export / Logbook of the World (next chapters).
 
 
 ## Step 2 — Turn On the Bridge in IcomRigControl
@@ -921,7 +923,7 @@ IcomRigControl needs the full path to HRD Logbook's database **file**. You get t
 
 ## Troubleshooting
 
-- **"Awards and 'new one' flags look empty."** Confirm the **HRD Logbook database path** points to the real database file (not its folder), that the **HRD Bridge** toggle is **ON**, and that you clicked **Save Settings**. If HRD is open and locking the file, try again with HRD closed.
+- **"Awards and 'new one' flags look empty."** Confirm the **HRD Logbook database path** points to the real `.hrdsql` file (not its folder), that the **HRD Bridge** toggle is **ON**, and that you clicked **Save Settings**. If HRD is open and locking the file, try again with HRD closed.
 - **"It can't open the database."** Double-check the path is exact and the file exists. If your HRD uses a MySQL/MariaDB server instead of a local file, the file bridge doesn't apply (see the note above).
 - **"A contact didn't appear in HRD."** The write is best-effort; it never blocks your own log. Confirm the bridge is ON and the path is writable. Your contact is still safely in IcomRigControl's own log regardless.
 - **"I switched logging programs."** Just turn **HRD Bridge: OFF** and Save. IcomRigControl keeps logging to its own file as always.

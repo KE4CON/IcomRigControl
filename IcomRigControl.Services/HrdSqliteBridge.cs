@@ -3,19 +3,23 @@ using Microsoft.Data.Sqlite;
 namespace IcomRigControl.Services;
 
 /// <summary>
-/// Best-effort direct write into HRD Logbook's SQLite database, so QSOs
-/// logged in IcomRigControl appear in HRD Logbook without a manual ADIF
-/// export/import step. This is a bonus convenience layer on top of the
-/// always-reliable ADIF export path (Phase 8e Layer 2) — never a
-/// replacement for it. HRD's schema (table TABLE_HRD_CONTACTS_V01) is
-/// reverse-engineered from community sources, not officially documented,
-/// so every operation defensively checks the schema exists before writing
-/// and never throws or corrupts HRD's live database. See CLAUDE.md Phase 8e.
+/// Best-effort direct read/write of HRD Logbook's SQLite database, so QSOs logged in
+/// IcomRigControl appear in HRD Logbook, and HRD's worked history feeds award tracking
+/// and "new one!" spot alerts — without a manual ADIF export/import step. This is a bonus
+/// convenience layer on top of the always-reliable ADIF export path (Phase 8e) — never a
+/// replacement for it, and it must never throw or corrupt HRD's live database.
+///
+/// HRD's schema is reverse-engineered, not officially documented, and it CHANGES between
+/// versions: the v6.9/6.10 Logbook rewrite renamed the contacts table from
+/// TABLE_HRD_CONTACTS_V01 to TABLE_HRD_CONTACTS_V07, uppercased the column names
+/// (col_call -> COL_CALL), and changed the file extension to .hrdsql. So this bridge
+/// DISCOVERS the versioned contacts table at runtime (newest TABLE_HRD_CONTACTS_Vnn) rather
+/// than hardcoding a version, which keeps it working across HRD schema-version bumps. SQLite
+/// identifiers are case-insensitive, so the lowercase col_* names in the queries below match
+/// both the old lowercase and the new uppercase HRD columns. See CLAUDE.md Phase 8e.
 /// </summary>
 public class HrdSqliteBridge
 {
-    private const string ExpectedTableName = "TABLE_HRD_CONTACTS_V01";
-
     private readonly string _databasePath;
 
     public HrdSqliteBridge(string databasePath)
@@ -23,9 +27,28 @@ public class HrdSqliteBridge
         _databasePath = databasePath;
     }
 
-    /// Checks whether the HRD database file exists and contains the
-    /// expected contacts table, without writing anything. Used to decide
-    /// whether to offer this bridge as an option at all.
+    /// Finds HRD's contacts table in an open connection, or null if none is present.
+    /// HRD versions the table (TABLE_HRD_CONTACTS_V01 .. _V07 .. and likely higher in future
+    /// releases), so we take the newest versioned table; failing that, any table whose name
+    /// contains CONTACT. The name comes from the database's own schema (sqlite_master), never
+    /// from user input, so interpolating it into a query is safe.
+    private static string? FindContactsTable(SqliteConnection connection)
+    {
+        var versioned = connection.CreateCommand();
+        versioned.CommandText =
+            "SELECT name FROM sqlite_master WHERE type='table' " +
+            "AND upper(name) LIKE 'TABLE_HRD_CONTACTS_V%' ORDER BY name DESC LIMIT 1";
+        if (versioned.ExecuteScalar() is string v && !string.IsNullOrWhiteSpace(v)) return v;
+
+        var anyContacts = connection.CreateCommand();
+        anyContacts.CommandText =
+            "SELECT name FROM sqlite_master WHERE type='table' " +
+            "AND upper(name) LIKE '%CONTACT%' ORDER BY name DESC LIMIT 1";
+        return anyContacts.ExecuteScalar() as string;
+    }
+
+    /// Checks whether the HRD database file exists and contains a recognizable contacts
+    /// table, without writing anything. Used to decide whether to offer this bridge at all.
     public bool IsAvailable()
     {
         try
@@ -34,13 +57,7 @@ public class HrdSqliteBridge
 
             using var connection = new SqliteConnection($"Data Source={_databasePath};Mode=ReadOnly");
             connection.Open();
-
-            var cmd = connection.CreateCommand();
-            cmd.CommandText = "SELECT name FROM sqlite_master WHERE type='table' AND name=@tableName";
-            cmd.Parameters.AddWithValue("@tableName", ExpectedTableName);
-
-            var result = cmd.ExecuteScalar();
-            return result != null;
+            return FindContactsTable(connection) != null;
         }
         catch
         {
@@ -50,30 +67,29 @@ public class HrdSqliteBridge
         }
     }
 
-    /// Writes a single QSO into HRD's database. Returns false (never
-    /// throws) if the database or expected schema isn't found, or if
-    /// the write fails for any reason — this bridge must never be the
-    /// reason a QSO goes unrecorded (the local QsoLogger already has it
-    /// per the Core Design Principle; this is purely a bonus convenience).
-    /// Reads the worked contacts (call, band, grid) from HRD's log — used by award
+    /// Reads the worked contacts (call, band, grid, state) from HRD's log — used by award
     /// tracking and "new one!" spot alerts so they reflect the whole HRD history.
     /// Defensive: any schema/lock/read error yields an empty list, never a throw.
     public async Task<List<WorkedContact>> ReadWorkedAsync()
     {
         var result = new List<WorkedContact>();
-        if (!IsAvailable()) return result;
 
         try
         {
-            using var connection = new SqliteConnection($"Data Source={_databasePath}");
+            if (!File.Exists(_databasePath)) return result;
+
+            using var connection = new SqliteConnection($"Data Source={_databasePath};Mode=ReadOnly");
             await connection.OpenAsync();
+
+            string? table = FindContactsTable(connection);
+            if (table is null) return result;
 
             // Prefer including grid + state; fall back progressively if columns are absent.
             foreach (string sql in new[]
             {
-                $"SELECT col_call, col_band, col_gridsquare, col_state FROM {ExpectedTableName}",
-                $"SELECT col_call, col_band, col_gridsquare FROM {ExpectedTableName}",
-                $"SELECT col_call, col_band FROM {ExpectedTableName}",
+                $"SELECT col_call, col_band, col_gridsquare, col_state FROM {table}",
+                $"SELECT col_call, col_band, col_gridsquare FROM {table}",
+                $"SELECT col_call, col_band FROM {table}",
             })
             {
                 try
@@ -100,18 +116,25 @@ public class HrdSqliteBridge
         return result;
     }
 
+    /// Writes a single QSO into HRD's database. Returns false (never throws) if the database
+    /// or a contacts table isn't found, or if the write fails for any reason — this bridge
+    /// must never be the reason a QSO goes unrecorded (the local QsoLogger already has it per
+    /// the Core Design Principle; this is purely a bonus convenience).
     public async Task<bool> WriteQsoAsync(QsoRecord qso)
     {
-        if (!IsAvailable()) return false;
-
         try
         {
+            if (!File.Exists(_databasePath)) return false;
+
             using var connection = new SqliteConnection($"Data Source={_databasePath}");
             await connection.OpenAsync();
 
+            string? table = FindContactsTable(connection);
+            if (table is null) return false;
+
             var cmd = connection.CreateCommand();
             cmd.CommandText = $@"
-                INSERT INTO {ExpectedTableName}
+                INSERT INTO {table}
                     (col_call, col_time_on, col_qso_date, col_mode, col_band, col_freq)
                 VALUES
                     (@call, @time_on, @qso_date, @mode, @band, @freq)";

@@ -977,6 +977,8 @@ User Datagram Protocol (UDP) is a simple one-way way for programs to send small 
 
 Most people only need **Flow 1** (so contacts logged in a contest program or in WSJT-X are also kept in IcomRigControl's own log). Flow 2 is optional and only useful if another program can display your rig's state.
 
+> **Can N1MM or WSJT-X change my frequency and mode through IcomRigControl?** — **No — this UDP link cannot control IcomRigControl.** It is one-way logging and status only: Flow 1 copies logged contacts *into* IcomRigControl's log (it never retunes the radio), and Flow 2 only *broadcasts* your rig's state outward for another program to display. Nothing N1MM or WSJT-X sends here changes IcomRigControl's frequency or mode. The way those programs change bands is by controlling the **radio directly** over a CAT (computer-aided transceiver) connection — not through IcomRigControl. If you set that up so the programs share the one radio with IcomRigControl (see 'Running Two Programs on One Radio'), then when WSJT-X or N1MM changes the band, the **radio** changes and IcomRigControl simply **follows along and shows the new frequency and mode** (because it reads the radio). That is IcomRigControl reflecting the radio, not being controlled by the other program.
+
 
 ## The Golden Rule: the Port Numbers Must Match
 

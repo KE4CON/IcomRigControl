@@ -2781,6 +2781,39 @@ If you've used VHF APRS, a few differences are worth understanding so your expec
 - **One frequency at a time.** Because all the action is on the single calling frequency you're monitoring, there's no per-station 'tune to it' — everyone's already on your frequency. (That's also why this window, unlike the DX Cluster, has no Tune buttons.)
 
 
+## VHF/UHF APRS and the IC-705 (Use APRS-Command)
+
+IcomRigControl's APRS is deliberately **HF-only** — the 300-baud position beacon and receive monitor for the HF bands described in this chapter and the next. The IC-7300 and IC-7300MK2 are HF and 6-meter radios, so HF APRS is all they could do anyway. The **IC-705 is different**: it also transmits and receives on the **2-meter (144 MHz)** and **70-centimeter (430/440 MHz)** VHF/UHF bands — and VHF/UHF is where the familiar, fast **1200-baud APRS** lives: the local trackers, the digipeater network, and the dense APRS map coverage most hams picture when they hear the word 'APRS.'
+
+> **IcomRigControl does not do VHF/UHF APRS — for that, use APRS-Command.** — By deliberate design, IcomRigControl handles HF APRS only. It does not beacon, receive, digipeat, or igate on 2 meters or 70 centimeters. If you want to run VHF or UHF APRS with your IC-705, use a program built for it. The companion application **APRS-Command** is made for exactly that — it is the VHF/UHF half of the picture, where IcomRigControl is the HF half.
+
+**APRS-Command** is a free, open-source, cross-platform APRS client written by the same author as IcomRigControl (KE4CON). Like IcomRigControl it runs on Windows, macOS, Linux, and the Raspberry Pi from one code base. Where IcomRigControl is a radio-control program that happens to include HF APRS, APRS-Command is a full VHF/UHF APRS **situational-awareness** client in the tradition of the classic UI-View32 — a live map and the complete APRS network picture. The two are companions, not competitors: each does the APRS job the other deliberately leaves alone.
+
+Here is what APRS-Command gives you on 2 meters and 70 centimeters that IcomRigControl's HF APRS window does not:
+
+| APRS-Command feature | What it does for you |
+| --- | --- |
+| Live map | OpenStreetMap, topographic, and satellite-imagery tile layers, cached for offline field use, with every heard station plotted and a click-to-center station list. |
+| APRS-IS | Connects to the worldwide internet APRS backbone so you can see and send traffic globally, with configurable server, port, and filter. |
+| iGate | Gateways packets heard on the radio up to the internet (APRS-IS), so your local VHF/UHF stations appear on the global network. |
+| Digipeater | Fill-in or full digipeating — relays other stations' packets to extend coverage. |
+| Messages & objects | A full APRS messaging inbox and composer with toast and sound alerts, plus create-and-transmit APRS objects with a visual symbol picker. |
+| Alert rules | Sound and visual alerts triggered by a specific callsign being heard, a weather threshold, an APRS-IS disconnect, and more. |
+| Exercise mode | Hard-blocks all transmit for drills, with a red TX badge — the same emergency-communications discipline as IcomRigControl's own transmit-inhibit guard. |
+
+> **Why the HF-here, VHF/UHF-there split?** — This is a deliberate division of labor, not a missing feature. VHF/UHF APRS needs a map, digipeating, igating, and an APRS-IS connection — a large, specialized program in its own right. Building a second one inside IcomRigControl would just duplicate APRS-Command for no benefit. So IcomRigControl owns **HF** APRS, which APRS-Command does not do, and APRS-Command owns **VHF/UHF** APRS, which IcomRigControl does not do. Between the two, your IC-705 is covered on every band it can reach.
+
+
+### How to Get APRS-Command
+
+1. APRS-Command lives on the author's GitHub page at **github.com/KE4CON/APRS-Command** (type that address into your web browser, substituting nothing — that is the real, complete address).
+2. It is released under the **GNU General Public License v3** — free and open source, so you may download it, run it, and even modify it.
+3. Build it from source using the free **.NET 10 SDK** — the repository's README gives the exact `git clone` and `dotnet build` commands — or download a packaged release from that GitHub page when one is posted there.
+4. Install and start it the same way you start IcomRigControl. Connect it to your IC-705, set the radio to 2 meters or 70 centimeters, and you have full VHF/UHF APRS.
+
+> **Running both programs on one IC-705.** — IcomRigControl and APRS-Command can share the same radio. Use IcomRigControl's **Receive-Only / Transmit-Inhibit** guard (the red-banner master switch covered in the Settings and coexistence sections) to hand transmit control to whichever program should own the air at a given moment, and share the radio's CAT control port with an external CI-V splitter (or, on the MK2, its second COM port). IcomRigControl's HF APRS and APRS-Command's VHF/UHF APRS then run side by side without fighting over the radio.
+
+
 ## Troubleshooting
 
 - **"No stations ever appear."** First confirm the radio is on an HF APRS frequency (10.1476 or 14.1000 MHz) in **USB**, and that receive audio is reaching the computer. Then remember HF APRS is sparse — even when everything is right, you may wait a while for a packet. Leave it running.
@@ -2791,6 +2824,7 @@ If you've used VHF APRS, a few differences are worth understanding so your expec
 - **"I'm not getting ACKs back when I message someone."** The other station has to be running software that auto-ACKs (or ACK manually); not everyone does. Your own Auto-ACK only governs replies *you* send.
 - **"Decoding seems to stop after a while."** Propagation on the band may have faded, or the radio drifted off frequency. Re-check the dashboard frequency and mode; HF conditions change through the day (see the Propagation and Grey-Line chapters).
 - **"Can I transmit a position from here?"** This window sends text messages; your position beacon is sent from the dashboard's APRS beacon controls — the next chapter covers it.
+- **"Can I do 2-meter or 70-centimeter APRS on my IC-705 from this window?"** No — this window and IcomRigControl's beacon are HF-only by design. For VHF/UHF APRS on the IC-705, use the companion program APRS-Command (see 'VHF/UHF APRS and the IC-705' above).
 
 The next chapter covers the APRS beacon — sending your own position out over HF, manually or automatically.
 

@@ -585,7 +585,17 @@ ICS-205 IMPORT (memory channels) — IMPLEMENTED 2026-12-02 (user-requested; ext
   import-report panel (count + warnings). 44 importer tests. HONEST LIMITATION (documented to the user
   and in the manual): the app's CI-V memory WRITE (Transceiver.WriteMemoryChannelAsync) still applies RX
   frequency + mode only — TX freq + tones are STORED and SHOWN in the plan but NOT yet written to the
-  radio (writing split/tone over CI-V needs real-hardware verification; that's the documented next step).
+  radio. CI-V CAPABILITY CONFIRMED 2026-12-02 (verified against the official IC-705 CI-V Reference Guide
+  PDF — extracted the real command tables, did NOT assume): the IC-705 fully supports tones/split over
+  CI-V, so this is an IMPLEMENTATION GAP, NOT a radio/protocol limit. The exact command (1A 00, "memory
+  contents") that WriteMemoryChannelAsync ALREADY uses carries, per channel: byte 14 = duplex direction +
+  tone mode (0=OFF,1=TONE,2=TSQL,3=DTCS), bytes 16-21 = repeater-tone + tone-squelch frequencies,
+  bytes 22-24 = DTCS code, bytes 26-28 = duplex offset. (Live, non-memory equivalents also exist: 1B 00 =
+  repeater tone freq, 1B 01 = TSQL freq, 1B 02 = DTCS; 16 42/43/56 = TONE/TSQL/DTCS on-off; 0C/0D =
+  duplex offset.) So writing tone+split is a BOUNDED code change — fill in bytes 14 & 16-28 of the 1A 00
+  record with BCD-encoded tone frequencies + the duplex enum — gated ONLY on confirming the exact byte
+  encoding/positions against the real IC-705 (the documented next step; matters mainly on the 705, which
+  does 2m/70cm FM repeater work needing CTCSS + offsets — the 7300/MK2 are HF/6m where tones rarely apply).
   CSV template at samples/ICS-205-template.csv. PDF path is best-effort across agency templates (field
   names vary) — tune against a real sample if a user's form doesn't map; falls back with a clear
   "use CSV" warning when no usable form fields are found. See NuGet (PdfPig) above.
@@ -735,17 +745,18 @@ These are the bigger "light years" ideas explicitly deferred to a version 2. Do 
 - (ICS-205 import into memory channels — now IMPLEMENTED 2026-12-02; see "ICS-205 IMPORT
   (memory channels)" in the feature entries above. Remaining future step: writing TX
   frequency + CTCSS tones to the radio over CI-V, which needs real-hardware verification.)
-- VHF/UHF APRS ON THE IC-705 (REVISIT A SCOPE DECISION): the IC-705 covers 2m (144 MHz)
-  and 70cm (430/440 MHz), so it could do VHF/UHF APRS, not just HF. Surfaced by the user
-  2026-12-02. Technically small: the APRS RX/TX pipeline is baud-parameterized (AfskProfile
-  .Hf300Baud exists), so a Vhf1200Baud (Bell 202) profile would let the existing beacon/
-  receive/messaging code work on 2m/70cm with the 705. BUT this reopens the DELIBERATE Phase
-  10 band-split (HF APRS here; VHF/UHF full APRS -> APRS-Command). That split was chosen
-  because APRS-Command couldn't do HF, NOT because VHF couldn't be done here. DECISION NEEDED
-  before any build: do VHF/UHF APRS here (at least beacon + monitor + messaging for the 705,
-  duplicating some of APRS-Command), or keep the band-split? Do not build without resolving
-  this with the user. Only the IC-705 has VHF/UHF; the IC-7300/MK2 are HF/6m, so this is a
-  705-only capability.
+- VHF/UHF APRS ON THE IC-705 — DECIDED 2026-12-02: DO NOT BUILD HERE; keep the band-split.
+  The IC-705 covers 2m (144 MHz) and 70cm (430/440 MHz), so it COULD do VHF/UHF APRS, and
+  the user surfaced that 2026-12-02 (the APRS RX/TX pipeline is baud-parameterized — AfskProfile
+  .Hf300Baud exists — so a Vhf1200Baud/Bell-202 profile would technically let the existing
+  beacon/receive/messaging code work on 2m/70cm). The user CONFIRMED the decision: VHF/UHF APRS
+  stays with APRS-Command (KE4CON's companion VHF/UHF APRS client), IcomRigControl stays HF-only.
+  This preserves the deliberate Phase 10 band-split (HF APRS here; VHF/UHF full APRS ->
+  APRS-Command) and avoids duplicating APRS-Command's map/igate/digipeat/APRS-IS for no benefit.
+  DOCUMENTED for the user in User Manual chapter 24 ("VHF/UHF APRS and the IC-705 (Use
+  APRS-Command)" section: what APRS-Command does, GPL v3, how to obtain it at
+  github.com/KE4CON/APRS-Command, and coexistence on one 705 via TX-inhibit + a CI-V splitter).
+  Do NOT re-propose building VHF/UHF APRS here without a new, deliberate reversal by the user.
 - (add other parked ideas here as they come up, with a one-line rationale.)
 ## NuGet Packages (list here BEFORE adding — see "What NOT to do")
 - Avalonia 12.x (UI), CommunityToolkit.Mvvm (MVVM).

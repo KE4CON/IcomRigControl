@@ -6,6 +6,8 @@
     "The clock row",
     "Local time and UTC",
     "Checking your PC clock against internet time",
+    "Keeping your clock accurate",
+    "Time zones, UTC, and daylight saving",
     "The 10-minute ID timer",
     "Turning the ID timer on",
     "The 'identify now' banner",
@@ -37,6 +39,23 @@
     {"callout": {"kind": "note", "label": "It checks, it doesn't change your clock.", "text": "The ⟳ button only *reports* the difference; it does not set your computer's clock. If it shows your clock is off by more than about a second, fix it in your operating system's date/time settings (turn on 'set time automatically', or sync manually). The check needs internet access; with none, it simply reports that it couldn't reach a time server."}},
     {"callout": {"kind": "tip", "label": "For FT8 and other digital modes.", "text": "Weak-signal digital modes decode by precise timing, so keep your clock within a second. A quick ⟳ check before a digital session confirms you're good; if not, enable automatic time sync in your operating system."}},
 
+    {"h2": "Keeping your clock accurate"},
+    {"p": "The surest fix is to let your operating system keep the clock set automatically from the internet. Here's where that lives:"},
+    {"table": {
+      "headers": ["System", "Turn on automatic time"],
+      "widths": [1.5, 5.0],
+      "rows": [
+        ["Windows", "**Settings → Time & language → Date & time** → turn on **Set time automatically**, then click **Sync now**."],
+        ["macOS", "**System Settings → General → Date & Time** → turn on **Set time and date automatically**."],
+        ["Linux / Raspberry Pi", "Time is usually synced automatically; if not, enable NTP (for example `sudo timedatectl set-ntp true`)."]
+      ]
+    }},
+    {"callout": {"kind": "note", "label": "How far off is too far?", "text": "For voice and CW, a few seconds doesn't matter. For FT8 and other timed digital modes, aim to stay within about **one second** — beyond that, decoding falls off quickly. The ⟳ check tells you where you stand; automatic sync keeps you there."}},
+
+    {"h1": "Time Zones, UTC, and Daylight Saving"},
+    {"p": "The two clocks can look confusing until you remember what each is for. **Local time** is your wall-clock time — it shifts with your time zone and with daylight saving. **UTC** never shifts: it is the same instant worldwide, all year round. That's exactly why hams log in UTC — it sidesteps every time-zone and daylight-saving mix-up, so your log lines up with the other station's and with the awards databases."},
+    {"callout": {"kind": "important", "label": "If your times look an hour or several hours off.", "text": "That's almost always a **time-zone or daylight-saving** setting on the computer, or confusing local time with UTC — not a bug. Confirm your computer's time zone is set correctly (automatic time, above, usually gets the zone right too). Remember the QSO Logger records contact times in **UTC**, which will differ from your local clock by your zone's offset."}},
+
     {"h1": "The 10-Minute ID Timer"},
     {"p": "Amateur rules require you to identify your station (give your callsign) at least every ten minutes during a contact and at the end. It's easy to lose track of time in a long rag-chew or net, so IcomRigControl offers a countdown reminder."},
     {"p": "When the **ID timer** is on, a countdown appears next to the toggle, ticking down from ten minutes. It doesn't transmit anything or identify for you — it simply reminds you when it's time to say your call."},
@@ -67,7 +86,10 @@
       "**\"The orange banner won't go away.\"** That's by design — it stays until you click **Identified**. Give your call on the air, then click Identified to clear it and restart the ten minutes.",
       "**\"The ⟳ time check says it couldn't reach a server.\"** The check needs internet access and an open path to a time server. On a network that blocks it, the check simply reports failure; your clock is unaffected. Set your clock via your operating system instead.",
       "**\"My logged times look an hour off.\"** That's usually a time-zone or daylight-saving issue on your computer, or confusing local time with UTC. Logs are kept in UTC; confirm your computer's time zone is set correctly.",
-      "**\"Does clicking Identified transmit my callsign?\"** No. It only resets the reminder. You still identify on the air yourself."
+      "**\"Does clicking Identified transmit my callsign?\"** No. It only resets the reminder. You still identify on the air yourself.",
+      "**\"The ⟳ check says my clock is several seconds off and won't fix.\"** The button only reports the offset. Fix the clock in your operating system (turn on automatic time, shown above) — then re-check. If auto-sync is on but the clock is still off, your firewall or network may be blocking the time service; allow it, or set the time manually.",
+      "**\"My digital-mode decodes dropped off suddenly.\"** A drifting clock is a common cause. Run a ⟳ check; if you're more than about a second off, re-sync. A battery-backed real-time clock can drift on a Raspberry Pi that's been offline, so let it sync after it comes back online.",
+      "**\"I set the ID timer but there's no banner after ten minutes.\"** Confirm the toggle is actually on (the countdown should be visible and decreasing). If the countdown is running, the orange banner appears the moment it reaches zero and stays until you click Identified."
     ]},
     {"p": "That completes the everyday operating controls. The next part of the manual moves into logging — starting with the QSO Logger, where your contacts are recorded."}
   ]

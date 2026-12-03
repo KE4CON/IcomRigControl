@@ -75,6 +75,8 @@
     {"callout": {"kind": "note", "label": "NOTE", "text": "A helpful clarification, or a plain-words explanation of a term."}},
     {"callout": {"kind": "tip", "label": "TIP", "text": "A shortcut or a better way once you're comfortable."}},
     {"callout": {"kind": "warning", "label": "WARNING", "text": "An action that can put a signal on the air, or otherwise have a real-world consequence."}},
-    {"p": "Dashed boxes marked **SCREENSHOT** show where a picture of the screen will appear in the finished manual; each describes exactly what it shows, so you can follow along even before the images are added. With the introductions done, the next chapter gives you a guided tour of the dashboard — naming every part of the main screen you'll use."}
+    {"p": "Dashed boxes marked **SCREENSHOT** show where a picture of the screen will appear in the finished manual; each describes exactly what it shows, so you can follow along even before the images are added."},
+    {"callout": {"kind": "note", "label": "Who this manual is for.", "text": "It assumes you're a licensed amateur who knows the basics of operating a radio, but it does **not** assume you know this program or anything about computers beyond clicking buttons and typing in boxes. Brand-new operators can read it front to back; experienced hams can jump straight to the chapter for the feature they want. Either way, nothing is left unexplained — if a button, field, or reading is on the screen, there's a plain-language explanation of it somewhere in here."}},
+    {"p": "With the introductions done, the next chapter gives you a guided tour of the dashboard — naming every part of the main screen you'll use."}
   ]
 }

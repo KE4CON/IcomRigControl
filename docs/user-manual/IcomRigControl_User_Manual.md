@@ -99,7 +99,11 @@ Along the way you'll see four kinds of colored boxes:
 
 > **WARNING** — An action that can put a signal on the air, or otherwise have a real-world consequence.
 
-Dashed boxes marked **SCREENSHOT** show where a picture of the screen will appear in the finished manual; each describes exactly what it shows, so you can follow along even before the images are added. With the introductions done, the next chapter gives you a guided tour of the dashboard — naming every part of the main screen you'll use.
+Dashed boxes marked **SCREENSHOT** show where a picture of the screen will appear in the finished manual; each describes exactly what it shows, so you can follow along even before the images are added.
+
+> **Who this manual is for.** — It assumes you're a licensed amateur who knows the basics of operating a radio, but it does **not** assume you know this program or anything about computers beyond clicking buttons and typing in boxes. Brand-new operators can read it front to back; experienced hams can jump straight to the chapter for the feature they want. Either way, nothing is left unexplained — if a button, field, or reading is on the screen, there's a plain-language explanation of it somewhere in here.
+
+With the introductions done, the next chapter gives you a guided tour of the dashboard — naming every part of the main screen you'll use.
 
 
 # 2. The Main Dashboard — A Guided Tour
@@ -267,11 +271,32 @@ How IcomRigControl reaches the radio is set once, in **Settings → Radio Connec
 > **This manual works the same in any mode.** — Every feature behaves identically whether the radio is local (Serial) or remote (Remote) — the program hides the difference. Demo mode behaves the same too, except the readings are invented and nothing goes on the air.
 
 
+### Serial mode — a radio on this computer
+
+**Serial** is the everyday case: your radio is plugged into this computer with a USB cable. In this mode you also tell IcomRigControl which **Serial Port** the radio appears on (a name like `COM3` on Windows or `/dev/tty.usbserial-XXXX` on a Mac) and which **Radio Model** you have (IC-7300, IC-7300MK2, or IC-705). The program then opens that port at startup and controls the radio directly. This is the mode to use whenever the radio and the computer are in the same place.
+
+
+### Remote mode — a radio somewhere else
+
+**Remote** is for operating a radio that lives on a *different* computer — classically a small Raspberry Pi sitting at the antenna, which you reach over your home network or a Virtual Private Network (VPN). In this mode you give IcomRigControl the server's **Remote Host** (its address), **Remote Port**, and a shared **Remote Auth Token** (a password), instead of a serial port. Everything you do then travels over the network to the radio. Setting up the server end is covered in the Installation Guide; once it's running, Remote mode operates exactly like a local radio, just with a little network delay.
+
+> **Demo needs nothing; Serial needs a port; Remote needs an address.** — The three modes differ only in *what* IcomRigControl opens at startup: Demo opens nothing (it simulates), Serial opens a COM/tty port, and Remote opens a network connection. Everything above that — the dashboard, logging, the scope, the decoders — is identical.
+
+
 ## Exploring in Demo Mode
 
 Out of the box, IcomRigControl is in **Demo** mode. It invents a frequency, meters, and a moving waterfall so you can click through every window and learn the layout with no radio attached. Nothing in Demo mode touches real hardware or transmits. It is the ideal companion while you read this manual.
 
 If you just installed the program and haven't connected a radio yet, you're almost certainly in Demo mode right now — open a few feature windows and get comfortable. When you're ready for the real radio, the Installation Guide walks through the cable and settings, and the next section tells you how to confirm it's working.
+
+
+### What Demo mode can and can't do
+
+- **It does** show a believable frequency, moving meters, and a scrolling waterfall, and it lets you open and explore every window, change frequency and mode, and practice logging.
+- **It doesn't** touch any real radio, read real signals, or put anything on the air — the numbers are invented and transmit is meaningless.
+- **It's safe to leave in** while you learn — you cannot cause any real-world effect from Demo mode.
+
+> **Keep Demo mode as a practice room.** — Even after your radio is set up, you can switch back to Demo any time (Settings → Connection Mode → Demo, then restart) to practice a feature or follow this manual without tying up the radio. Switch back to Serial or Remote when you want the real thing.
 
 
 ## How to Tell You're Connected
@@ -295,6 +320,19 @@ To be completely sure control works both directions, do this quick test:
 > **If the dial doesn't move the screen.** — If setting a frequency works but turning the dial doesn't update the screen, the radio's 'CI-V Transceive' menu setting is off. Turn it on at the radio (the Installation Guide's radio-menu chapter covers it). Everything else still works; you just won't see front-panel tuning reflected.
 
 
+## Reading the Status Line
+
+A single line of gray text near the top of the dashboard is your connection narrator — it reports what the program just did, including the result of connecting. Glance at it whenever you want to know the current state:
+
+| Status shows | What it means | What to do |
+| --- | --- | --- |
+| Connected | The program reached the radio successfully. | Nothing — you're ready to operate. |
+| Connection failed | It could not reach the radio (wrong port, radio off, wrong settings, or an unreachable remote server). | Work through the Troubleshooting list below. |
+| A settings or action message | Confirmation of something you just did (saved a setting, started a feature). | Informational — no action needed. |
+
+> **No news is good news on a steady connection.** — Once connected, the status line mostly stays quiet, updating only when something happens. The live proof you're connected is the frequency readout and moving meters, not a constant status message.
+
+
 ## Changing the Radio or Mode Needs a Restart
 
 > **Restart after changing Radio Model or Connection Mode.** — IcomRigControl builds its link to the radio when it starts up. So if you change the **Radio Model** or the **Connection Mode** in Settings, you must fully close and reopen the program for the change to take effect. Clicking Save alone is not enough. (Changing most other settings takes effect right away — it's specifically the radio model and connection mode that need the restart.)
@@ -312,6 +350,9 @@ This manual assumes the radio is already connected. If it isn't yet, the separat
 - **"I changed the radio model but nothing changed."** Close and reopen the program; the model only takes effect on restart.
 - **"It connected yesterday but not today."** On Windows a different USB socket can change the port name; reopen Settings, re-pick the port, Save, and restart. Using the same socket each time keeps it stable.
 - **"Everything reads zero on a remote radio."** Confirm the remote server is running and the host, port, and token match — see the Installation Guide's network chapter.
+- **"The frequency connects but the mode is wrong or won't change."** Confirm you picked the correct **Radio Model** — a mismatched model can misread the radio. Restart after changing it.
+- **"On Linux/macOS it says permission denied opening the port."** Your user isn't allowed to open serial ports yet. Add yourself to the `dialout` group (Linux) and log out and back in — the Installation Guide's USB chapter has the exact command.
+- **"I'm connected but there's a lag between the dial and the screen (Remote mode)."** A small delay is normal over a network; it isn't a fault. If it's severe, check your network/VPN — see the Installation Guide's Remote Audio and network chapters.
 
 With the radio talking, the next chapter covers the most basic operating skill: tuning — setting your frequency and mode.
 
@@ -353,9 +394,38 @@ Hertz means you write a megahertz (MHz) frequency as its full number. Some commo
 > **Why hertz, not megahertz?** — Typing the exact number of hertz removes any doubt about where the decimal point goes. 14.074 MHz is 14,074,000 Hz, so you type `14074000`. If precise typing feels fussy, remember you can just click the waterfall instead — it's usually faster.
 
 
+### A quick band reference
+
+If you're not sure where a band lives, here are the common amateur HF bands with their rough limits and a popular activity frequency to start from. (These are typical US allocations; always operate within your own license privileges and country's band plan.)
+
+| Band | Approximate range | A popular spot (hertz) |
+| --- | --- | --- |
+| 80 m | 3.500–4.000 MHz | `3573000` (FT8), `3985000` (phone) |
+| 40 m | 7.000–7.300 MHz | `7074000` (FT8), `7200000` (phone) |
+| 30 m | 10.100–10.150 MHz | `10136000` (FT8) — no phone here |
+| 20 m | 14.000–14.350 MHz | `14074000` (FT8), `14200000` (phone) |
+| 17 m | 18.068–18.168 MHz | `18100000` (FT8) |
+| 15 m | 21.000–21.450 MHz | `21074000` (FT8), `21300000` (phone) |
+| 10 m | 28.000–29.700 MHz | `28074000` (FT8), `28400000` (phone) |
+| 2 m (IC-705) | 144–148 MHz | `146520000` (FM calling) |
+
+> **Stay inside your privileges.** — The ranges above are the full band edges; your license class and country permit only part of each band, and phone/data/CW have their own sub-bands. IcomRigControl will send the radio wherever you tell it — getting the frequency and your privileges right is the operator's responsibility.
+
+
 ## The Big Frequency and Mode Display
 
 The black centerpiece panel shows your current frequency in large green digits, with the current **mode** beneath it in blue. This is the authoritative 'where am I' readout — it always reflects what the radio is actually set to, whether you tuned by clicking, typing, or turning the dial.
+
+
+### Which tuning method, and how precise
+
+The three methods suit different needs:
+
+- **Typing + Set Freq** is exact — you land on the precise hertz you entered. Best when you know the frequency (a net, a calling frequency, a spot).
+- **Clicking the waterfall** is fast and visual — you land near what you clicked. How fine each click is depends on the scope's span (a narrow span means each click is a very small step; see the next chapter). Great for pouncing on a signal you can see.
+- **The radio's dial** gives you smooth, fine control for zeroing in, and the screen follows along. Ideal for the last little nudge onto a station.
+
+> **Combine them.** — A common rhythm: click the waterfall to jump roughly onto a signal, then use the radio's dial to fine-tune, or type an exact frequency to go straight to a known spot. All three keep the big readout in sync.
 
 
 ## The Five Mode Buttons
@@ -405,6 +475,8 @@ If someone (or something — a scheduled action, a click on a DX spot) changes t
 - **"A mode button didn't seem to change anything."** Watch the blue mode line under the frequency — it should change. On some bands the radio may constrain which modes are sensible.
 - **"FT8 Setup didn't decode anything."** FT8 Setup only prepares the radio; you still need WSJT-X running to decode. Confirm the mode line now reads a USB-Data mode and that WSJT-X is set to the same radio.
 - **"The display won't follow my dial."** Turn on 'CI-V Transceive' at the radio (Installation Guide). Setting frequency from the program still works regardless.
+- **"I typed a frequency with dots and it went to the wrong place."** Enter the plain number of hertz with no dots or commas — `14074000`, not `14.074` or `14,074,000`. When in doubt, click the waterfall instead.
+- **"The mode keeps changing back when I switch bands."** Some radios remember a preferred mode per band and apply it when you change frequency across a band edge; set the mode again after you land, and it will stick while you stay on that band.
 
 The next chapter covers the most powerful way to tune and to see the whole band at once: the spectrum scope and waterfall.
 
@@ -432,6 +504,15 @@ Across the top of the scope is a row of blue numbers, evenly spaced. These are t
 > **The span is set on the radio.** — How wide a slice the scope shows — the 'span' — is chosen on the radio itself (its own scope menu), and IcomRigControl displays whatever the radio is set to. A narrow span zooms in on a few kilohertz; a wide span shows a big stretch of the band. The frequency labels update to match whatever span the radio is using.
 
 
+### Center frequency and span, in plain terms
+
+Two ideas describe what the scope is showing: the **center frequency** (the middle of the display, normally your operating frequency) and the **span** (how many kilohertz wide the whole picture is). Together they decide what you see and how fine a click is:
+
+- **A wide span** (say ±25 kHz or more) shows a lot of the band at once — great for surveying activity — but each click covers more frequency, so a click lands you approximately on a signal.
+- **A narrow span** (a few kHz) zooms in — fewer signals shown, but each click is a very fine step, so you can place yourself precisely.
+- **The center** follows your frequency, so as you tune, the whole display re-centers around where you are.
+
+
 ## Reading the Waterfall
 
 The **waterfall** is the tall area below the labels. It works like a paper chart rolling off a machine: the newest moment is drawn at the top, and as time passes each line scrolls downward, so you're always looking at the last several seconds of the band with history flowing down the screen.
@@ -440,6 +521,22 @@ The **waterfall** is the tall area below the labels. It works like a paper chart
 - **Brightness means strength** — a bright, bold streak is a strong signal; a faint one is weak. The coloring adjusts automatically so both strong and weak signals stay visible.
 - **A blank, dark column** is a quiet frequency — nobody there right now.
 - **Where a streak sits left-to-right** tells you its frequency; line it up with the blue labels across the top.
+
+
+### Recognizing what you're looking at
+
+With a little practice the shapes on the waterfall tell you what *kind* of signal each one is, before you even listen:
+
+| Looks like | Probably is |
+| --- | --- |
+| A thin streak that blinks on and off in short/long pulses | CW (Morse) — the dits and dahs show as breaks in the line. |
+| Two closely-spaced parallel lines flickering | RTTY — the mark and space tones sit side by side. |
+| Regular, evenly-spaced short blocks on a cycle | FT8 or another structured digital mode (transmit/receive periods). |
+| A fuzzy, flickering band a couple of kHz wide | SSB voice — energy spread across the voice bandwidth. |
+| A steady solid vertical line that doesn't blink | An unmodulated carrier (a tuning signal, a beacon, or interference). |
+| A dark, empty column | A clear frequency — nobody there. |
+
+> **The waterfall is a band-finder.** — Use the shapes to decide where to go: a row of evenly-spaced FT8 blocks tells you the digital watering hole is busy; scattered voice smears show an active phone band; a dead-dark scope says the band is closed. You can size up conditions in seconds without turning the dial.
 
 
 ## Click to Tune
@@ -467,6 +564,13 @@ The waterfall isn't computed by your computer from audio — it's the **radio's 
 - **Pair it with the DX Cluster.** When a spot comes in, you can often see the station appear on the waterfall and click straight onto it.
 - **Use the Band DVR's rewind.** If something interesting scrolls past before you catch it, the Band DVR can replay recent waterfall history (see its chapter).
 
+> **The scope only receives — it never transmits.** — Watching the waterfall and clicking to tune are receive-side actions; they change only what you're listening to. Nothing about the scope puts a signal on the air, so you can explore the band freely, even with Receive-Only on.
+
+
+## A Note on Brightness and the Reference Level
+
+How bright signals appear — and how much of the faint background 'grass' you see — depends partly on IcomRigControl's automatic coloring (which keeps both strong and weak signals visible) and partly on the radio's own scope **reference level** and sensitivity settings. If the whole waterfall looks washed out and bright, or so dark that you can't see weak signals, adjust the reference level on the radio's scope menu; IcomRigControl then draws whatever the radio sends. There's nothing to set for this inside IcomRigControl itself — the picture is the radio's, shown faithfully.
+
 
 ## Troubleshooting
 
@@ -475,6 +579,8 @@ The waterfall isn't computed by your computer from audio — it's the **radio's 
 - **"My click landed on the wrong frequency."** On a wide span each click covers more frequency, so a small sideways error is bigger. Switch the radio to a narrower span for fine placement, or nudge with the dial after clicking.
 - **"The frequency labels don't match where signals really are."** The labels follow the radio's span and center; if you just changed span on the radio, give it a moment to update, and re-check your center frequency.
 - **"It's laggy over the network or on a phone."** The waterfall is live data over the link; a slow network adds delay. See the Remote Audio and Web Remote chapters for what to expect remotely.
+- **"The whole band looks solid bright / all noise."** You may have a very strong local signal or high noise, or the radio's reference level/span is set wide. Adjust the scope's reference level and span on the radio; the display shows whatever the radio produces.
+- **"I can't see weak signals next to a strong one."** Narrow the span on the radio to zoom in, which spreads the signals out and makes weak ones easier to spot and click.
 
 The next chapter reads the other half of the dashboard's live data — the meters — and covers the SWR safety cut-out that protects your radio while transmitting.
 
@@ -506,6 +612,17 @@ Below the transmit row, a black panel shows six readings in big green numbers, a
 
 The **S-Meter** (signal-strength meter) shows how strong the station you're currently receiving is. Hams read it in 'S-units', where S9 is a strong signal and values like 'S9+20' mean 20 decibels stronger than S9. It only reads while receiving, and it responds to whatever you're tuned to — so it falls to the noise floor on a quiet frequency and jumps up when a signal arrives. It's the meter you watch most in day-to-day listening, and it pairs naturally with the waterfall: a bright streak there shows as a high S-meter reading here when you tune to it.
 
+As a rough guide to what the readings mean when you give a signal report:
+
+| S-meter reads | In words | You'd report |
+| --- | --- | --- |
+| S1–S3 | Weak — down near the noise. | Readability depends; e.g. `3 3` |
+| S4–S6 | Moderate — easy copy. | `5 5` / `5 6` |
+| S7–S9 | Strong. | `5 7` to `5 9` |
+| S9+ (e.g. S9+20) | Very strong — well above S9. | `5 9` plus the 'plus' (e.g. '59 plus 20') |
+
+> **The S-meter and your signal report.** — The signal-strength half of an RST report (the 'S' digit, 1–9) comes straight from what the S-meter shows. A reading of S9 is a '9'; readings above S9 are reported as '9 plus' (for example 'five nine plus twenty'). You enter the report you give in the QSO Logger's RST Sent box.
+
 
 ## Power, SWR, and ALC (Transmit)
 
@@ -514,6 +631,8 @@ These three come alive only while you're transmitting:
 - **Power** — your transmit output as a percentage of the radio's full power. Useful for confirming you're putting out what you intend (for example, running reduced power on a mode that needs it).
 - **SWR (Standing Wave Ratio)** — the single most important transmit meter. It measures how well your transmitted power is actually getting into the antenna. **1.0:1 is perfect**; up to about **1.5:1 is fine**; **above roughly 2:1 to 3:1** means a lot of power is being reflected back instead of radiated, which stresses the radio. A sudden high SWR usually means an antenna problem (a bad connection, the wrong band, a fault).
 - **ALC (Automatic Level Control)** — a rough measure of how hard you're driving the transmitter. On digital modes especially, you generally want ALC low; high ALC can mean you're over-driving and distorting your signal.
+
+> **Reading Power and ALC together.** — On voice, aim for the power you intend with ALC just flickering — that's clean drive. On digital modes (FT8, RTTY) keep ALC near zero and set your level with the computer's audio output, not by pushing drive; low ALC there is correct, not a problem. If power is low and ALC is pinned, you're over-driving — back off the audio/mic gain.
 
 > **Watch SWR before you lean on the transmitter.** — If SWR reads high the instant you key up, stop and check your antenna and band before transmitting at full power — high SWR is the classic way to stress or damage a radio's output stage. The next section sets up an automatic guard so you don't have to catch it by eye every time.
 
@@ -551,6 +670,13 @@ If the SWR reaches your limit while you're transmitting, the guard does two thin
 This is deliberate: after a high-SWR event you should *fix the cause* (check the antenna, the connector, the band) before transmitting again. Once you've sorted it, turn the **Receive-Only** switch back off to re-enable transmit.
 
 > **A trip means something is wrong — don't just override it.** — When the rig-saver trips, treat it as a real warning, not a nuisance. Clearing Receive-Only and keying straight back up into the same high SWR is exactly what the guard is trying to prevent. Find and fix the antenna problem first.
+
+
+## Watching Power on Battery (Especially the IC-705)
+
+The Supply Voltage and Current Draw readings are most useful when you're running from a battery — classic for the portable IC-705. A healthy 12-volt battery sits around 12.6–13.8 V at rest; under transmit it will sag, and how far it sags tells you how the battery and wiring are holding up. If the voltage dips sharply on transmit or drops toward ~11 V, the battery is getting low or the wiring is undersized, and the radio may cut its power output to protect itself.
+
+> **A quick field health check.** — On battery power, glance at Supply Voltage between transmissions (rested voltage) and during a transmission (loaded voltage). A small dip is normal; a big dip means a tired battery or thin/long power leads. Current Draw rising with your power setting confirms the radio is actually drawing what you'd expect.
 
 
 ## Troubleshooting
@@ -646,6 +772,22 @@ There is also one setting on the radio that makes remote power-on possible at al
 - **Let the SWR guard protect you** — enable it (previous chapter) so a bad antenna match cuts transmit automatically.
 
 
+## Every Way the Program Can Transmit
+
+It's worth knowing all the ways IcomRigControl can key the radio, because every one of them obeys the Receive-Only switch. If Receive-Only is on, none of these can go on the air:
+
+| Transmit path | What it does | Where it's covered |
+| --- | --- | --- |
+| Toggle PTT | Keys the transmitter directly. | This chapter |
+| The CW keyer | Sends CW macros / voice memories. | The CW Keyer |
+| RTTY transmit | Sends typed RTTY. | RTTY Decode & Transmit |
+| The APRS beacon | Beacons your position / messages. | The APRS Beacon; HF APRS |
+| Remote audio / phone Talk | Your voice over the network or phone. | Remote Audio; The Web Remote |
+| The Scheduler | A timed beacon or transmit action. | The Station Scheduler |
+
+> **One switch covers them all.** — You don't have to disable each feature individually to be sure you're off the air — the single Receive-Only switch blocks every path at once. That's what makes it a trustworthy master safety control.
+
+
 ## Troubleshooting
 
 - **"Nothing I do will transmit — PTT, beacon, keyer, all dead."** Receive-Only is on. Look for the red **TRANSMIT INHIBITED — RECEIVE ONLY** banner and click the toggle so it reads **TX Inhibit: OFF**.
@@ -694,6 +836,26 @@ An accurate clock matters for digital modes (FT8 in particular needs your clock 
 > **For FT8 and other digital modes.** — Weak-signal digital modes decode by precise timing, so keep your clock within a second. A quick ⟳ check before a digital session confirms you're good; if not, enable automatic time sync in your operating system.
 
 
+### Keeping your clock accurate
+
+The surest fix is to let your operating system keep the clock set automatically from the internet. Here's where that lives:
+
+| System | Turn on automatic time |
+| --- | --- |
+| Windows | **Settings → Time & language → Date & time** → turn on **Set time automatically**, then click **Sync now**. |
+| macOS | **System Settings → General → Date & Time** → turn on **Set time and date automatically**. |
+| Linux / Raspberry Pi | Time is usually synced automatically; if not, enable NTP (for example `sudo timedatectl set-ntp true`). |
+
+> **How far off is too far?** — For voice and CW, a few seconds doesn't matter. For FT8 and other timed digital modes, aim to stay within about **one second** — beyond that, decoding falls off quickly. The ⟳ check tells you where you stand; automatic sync keeps you there.
+
+
+## Time Zones, UTC, and Daylight Saving
+
+The two clocks can look confusing until you remember what each is for. **Local time** is your wall-clock time — it shifts with your time zone and with daylight saving. **UTC** never shifts: it is the same instant worldwide, all year round. That's exactly why hams log in UTC — it sidesteps every time-zone and daylight-saving mix-up, so your log lines up with the other station's and with the awards databases.
+
+> **If your times look an hour or several hours off.** — That's almost always a **time-zone or daylight-saving** setting on the computer, or confusing local time with UTC — not a bug. Confirm your computer's time zone is set correctly (automatic time, above, usually gets the zone right too). Remember the QSO Logger records contact times in **UTC**, which will differ from your local clock by your zone's offset.
+
+
 ## The 10-Minute ID Timer
 
 Amateur rules require you to identify your station (give your callsign) at least every ten minutes during a contact and at the end. It's easy to lose track of time in a long rag-chew or net, so IcomRigControl offers a countdown reminder.
@@ -734,6 +896,9 @@ In the United States, FCC rule §97.119 requires you to transmit your station id
 - **"The ⟳ time check says it couldn't reach a server."** The check needs internet access and an open path to a time server. On a network that blocks it, the check simply reports failure; your clock is unaffected. Set your clock via your operating system instead.
 - **"My logged times look an hour off."** That's usually a time-zone or daylight-saving issue on your computer, or confusing local time with UTC. Logs are kept in UTC; confirm your computer's time zone is set correctly.
 - **"Does clicking Identified transmit my callsign?"** No. It only resets the reminder. You still identify on the air yourself.
+- **"The ⟳ check says my clock is several seconds off and won't fix."** The button only reports the offset. Fix the clock in your operating system (turn on automatic time, shown above) — then re-check. If auto-sync is on but the clock is still off, your firewall or network may be blocking the time service; allow it, or set the time manually.
+- **"My digital-mode decodes dropped off suddenly."** A drifting clock is a common cause. Run a ⟳ check; if you're more than about a second off, re-sync. A battery-backed real-time clock can drift on a Raspberry Pi that's been offline, so let it sync after it comes back online.
+- **"I set the ID timer but there's no banner after ten minutes."** Confirm the toggle is actually on (the countdown should be visible and decreasing). If the countdown is running, the orange banner appears the moment it reaches zero and stays until you click Identified.
 
 That completes the everyday operating controls. The next part of the manual moves into logging — starting with the QSO Logger, where your contacts are recorded.
 

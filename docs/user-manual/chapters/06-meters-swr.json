@@ -4,9 +4,10 @@
   "subtitle": "Reading the six live meters, and the automatic high-SWR cut-out that protects your radio.",
   "in_this_chapter": [
     "The meters panel",
-    "S-Meter (receive)",
+    "S-Meter (receive) and signal reports",
     "Power, SWR, and ALC (transmit)",
     "Supply Voltage and Current Draw",
+    "Watching power on battery (IC-705)",
     "SWR protection (the rig-saver)",
     "Turning on SWR protection",
     "What happens when it trips",
@@ -33,6 +34,18 @@
 
     {"h1": "S-Meter (Receive)"},
     {"p": "The **S-Meter** (signal-strength meter) shows how strong the station you're currently receiving is. Hams read it in 'S-units', where S9 is a strong signal and values like 'S9+20' mean 20 decibels stronger than S9. It only reads while receiving, and it responds to whatever you're tuned to — so it falls to the noise floor on a quiet frequency and jumps up when a signal arrives. It's the meter you watch most in day-to-day listening, and it pairs naturally with the waterfall: a bright streak there shows as a high S-meter reading here when you tune to it."},
+    {"p": "As a rough guide to what the readings mean when you give a signal report:"},
+    {"table": {
+      "headers": ["S-meter reads", "In words", "You'd report"],
+      "widths": [1.5, 3.0, 2.0],
+      "rows": [
+        ["S1–S3", "Weak — down near the noise.", "Readability depends; e.g. `3 3`"],
+        ["S4–S6", "Moderate — easy copy.", "`5 5` / `5 6`"],
+        ["S7–S9", "Strong.", "`5 7` to `5 9`"],
+        ["S9+ (e.g. S9+20)", "Very strong — well above S9.", "`5 9` plus the 'plus' (e.g. '59 plus 20')"]
+      ]
+    }},
+    {"callout": {"kind": "note", "label": "The S-meter and your signal report.", "text": "The signal-strength half of an RST report (the 'S' digit, 1–9) comes straight from what the S-meter shows. A reading of S9 is a '9'; readings above S9 are reported as '9 plus' (for example 'five nine plus twenty'). You enter the report you give in the QSO Logger's RST Sent box."}},
 
     {"h1": "Power, SWR, and ALC (Transmit)"},
     {"p": "These three come alive only while you're transmitting:"},
@@ -41,6 +54,7 @@
       "**SWR (Standing Wave Ratio)** — the single most important transmit meter. It measures how well your transmitted power is actually getting into the antenna. **1.0:1 is perfect**; up to about **1.5:1 is fine**; **above roughly 2:1 to 3:1** means a lot of power is being reflected back instead of radiated, which stresses the radio. A sudden high SWR usually means an antenna problem (a bad connection, the wrong band, a fault).",
       "**ALC (Automatic Level Control)** — a rough measure of how hard you're driving the transmitter. On digital modes especially, you generally want ALC low; high ALC can mean you're over-driving and distorting your signal."
     ]},
+    {"callout": {"kind": "tip", "label": "Reading Power and ALC together.", "text": "On voice, aim for the power you intend with ALC just flickering — that's clean drive. On digital modes (FT8, RTTY) keep ALC near zero and set your level with the computer's audio output, not by pushing drive; low ALC there is correct, not a problem. If power is low and ALC is pinned, you're over-driving — back off the audio/mic gain."}},
     {"callout": {"kind": "important", "label": "Watch SWR before you lean on the transmitter.", "text": "If SWR reads high the instant you key up, stop and check your antenna and band before transmitting at full power — high SWR is the classic way to stress or damage a radio's output stage. The next section sets up an automatic guard so you don't have to catch it by eye every time."}},
 
     {"h1": "Supply Voltage and Current Draw"},
@@ -68,6 +82,10 @@
     ]},
     {"p": "This is deliberate: after a high-SWR event you should *fix the cause* (check the antenna, the connector, the band) before transmitting again. Once you've sorted it, turn the **Receive-Only** switch back off to re-enable transmit."},
     {"callout": {"kind": "warning", "label": "A trip means something is wrong — don't just override it.", "text": "When the rig-saver trips, treat it as a real warning, not a nuisance. Clearing Receive-Only and keying straight back up into the same high SWR is exactly what the guard is trying to prevent. Find and fix the antenna problem first."}},
+
+    {"h1": "Watching Power on Battery (Especially the IC-705)"},
+    {"p": "The Supply Voltage and Current Draw readings are most useful when you're running from a battery — classic for the portable IC-705. A healthy 12-volt battery sits around 12.6–13.8 V at rest; under transmit it will sag, and how far it sags tells you how the battery and wiring are holding up. If the voltage dips sharply on transmit or drops toward ~11 V, the battery is getting low or the wiring is undersized, and the radio may cut its power output to protect itself."},
+    {"callout": {"kind": "tip", "label": "A quick field health check.", "text": "On battery power, glance at Supply Voltage between transmissions (rested voltage) and during a transmission (loaded voltage). A small dip is normal; a big dip means a tired battery or thin/long power leads. Current Draw rising with your power setting confirms the radio is actually drawing what you'd expect."}},
 
     {"h1": "Troubleshooting"},
     {"bullets": [

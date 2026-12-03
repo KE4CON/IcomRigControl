@@ -10,6 +10,7 @@
     "Power On and Power Off",
     "The limits of remote power",
     "Everyday safe-operating habits",
+    "Every way the program can transmit",
     "Troubleshooting"
   ],
   "blocks": [
@@ -69,6 +70,22 @@
       "**Identify at least every ten minutes** — use the ID timer (next chapter) so you don't forget.",
       "**Let the SWR guard protect you** — enable it (previous chapter) so a bad antenna match cuts transmit automatically."
     ]},
+
+    {"h1": "Every Way the Program Can Transmit"},
+    {"p": "It's worth knowing all the ways IcomRigControl can key the radio, because every one of them obeys the Receive-Only switch. If Receive-Only is on, none of these can go on the air:"},
+    {"table": {
+      "headers": ["Transmit path", "What it does", "Where it's covered"],
+      "widths": [1.7, 2.9, 1.9],
+      "rows": [
+        ["Toggle PTT", "Keys the transmitter directly.", "This chapter"],
+        ["The CW keyer", "Sends CW macros / voice memories.", "The CW Keyer"],
+        ["RTTY transmit", "Sends typed RTTY.", "RTTY Decode & Transmit"],
+        ["The APRS beacon", "Beacons your position / messages.", "The APRS Beacon; HF APRS"],
+        ["Remote audio / phone Talk", "Your voice over the network or phone.", "Remote Audio; The Web Remote"],
+        ["The Scheduler", "A timed beacon or transmit action.", "The Station Scheduler"]
+      ]
+    }},
+    {"callout": {"kind": "note", "label": "One switch covers them all.", "text": "You don't have to disable each feature individually to be sure you're off the air — the single Receive-Only switch blocks every path at once. That's what makes it a trustworthy master safety control."}},
 
     {"h1": "Troubleshooting"},
     {"bullets": [

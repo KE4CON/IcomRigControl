@@ -5,7 +5,9 @@
   "in_this_chapter": [
     "Three ways to tune",
     "Typing a frequency (in hertz)",
+    "A quick band reference",
     "The big frequency and mode display",
+    "Which tuning method, and how precise",
     "The five mode buttons",
     "Modes beyond the five buttons",
     "FT8 Setup",
@@ -44,8 +46,34 @@
     }},
     {"callout": {"kind": "note", "label": "Why hertz, not megahertz?", "text": "Typing the exact number of hertz removes any doubt about where the decimal point goes. 14.074 MHz is 14,074,000 Hz, so you type `14074000`. If precise typing feels fussy, remember you can just click the waterfall instead — it's usually faster."}},
 
+    {"h2": "A quick band reference"},
+    {"p": "If you're not sure where a band lives, here are the common amateur HF bands with their rough limits and a popular activity frequency to start from. (These are typical US allocations; always operate within your own license privileges and country's band plan.)"},
+    {"table": {
+      "headers": ["Band", "Approximate range", "A popular spot (hertz)"],
+      "widths": [0.9, 2.6, 3.0],
+      "rows": [
+        ["80 m", "3.500–4.000 MHz", "`3573000` (FT8), `3985000` (phone)"],
+        ["40 m", "7.000–7.300 MHz", "`7074000` (FT8), `7200000` (phone)"],
+        ["30 m", "10.100–10.150 MHz", "`10136000` (FT8) — no phone here"],
+        ["20 m", "14.000–14.350 MHz", "`14074000` (FT8), `14200000` (phone)"],
+        ["17 m", "18.068–18.168 MHz", "`18100000` (FT8)"],
+        ["15 m", "21.000–21.450 MHz", "`21074000` (FT8), `21300000` (phone)"],
+        ["10 m", "28.000–29.700 MHz", "`28074000` (FT8), `28400000` (phone)"],
+        ["2 m (IC-705)", "144–148 MHz", "`146520000` (FM calling)"]
+      ]
+    }},
+    {"callout": {"kind": "warning", "label": "Stay inside your privileges.", "text": "The ranges above are the full band edges; your license class and country permit only part of each band, and phone/data/CW have their own sub-bands. IcomRigControl will send the radio wherever you tell it — getting the frequency and your privileges right is the operator's responsibility."}},
+
     {"h1": "The Big Frequency and Mode Display"},
     {"p": "The black centerpiece panel shows your current frequency in large green digits, with the current **mode** beneath it in blue. This is the authoritative 'where am I' readout — it always reflects what the radio is actually set to, whether you tuned by clicking, typing, or turning the dial."},
+    {"h2": "Which tuning method, and how precise"},
+    {"p": "The three methods suit different needs:"},
+    {"bullets": [
+      "**Typing + Set Freq** is exact — you land on the precise hertz you entered. Best when you know the frequency (a net, a calling frequency, a spot).",
+      "**Clicking the waterfall** is fast and visual — you land near what you clicked. How fine each click is depends on the scope's span (a narrow span means each click is a very small step; see the next chapter). Great for pouncing on a signal you can see.",
+      "**The radio's dial** gives you smooth, fine control for zeroing in, and the screen follows along. Ideal for the last little nudge onto a station."
+    ]},
+    {"callout": {"kind": "tip", "label": "Combine them.", "text": "A common rhythm: click the waterfall to jump roughly onto a signal, then use the radio's dial to fine-tune, or type an exact frequency to go straight to a known spot. All three keep the big readout in sync."}},
 
     {"h1": "The Five Mode Buttons"},
     {"p": "Under the frequency display is a row of five mode buttons. Click one to switch the radio's mode:"},
@@ -88,7 +116,9 @@
       "**\"The radio won't go to a frequency I typed.\"** The radio only tunes within the bands it's built for; a frequency outside its range, or outside a band it can transmit on, may be refused or show as receive-only on the radio itself.",
       "**\"A mode button didn't seem to change anything.\"** Watch the blue mode line under the frequency — it should change. On some bands the radio may constrain which modes are sensible.",
       "**\"FT8 Setup didn't decode anything.\"** FT8 Setup only prepares the radio; you still need WSJT-X running to decode. Confirm the mode line now reads a USB-Data mode and that WSJT-X is set to the same radio.",
-      "**\"The display won't follow my dial.\"** Turn on 'CI-V Transceive' at the radio (Installation Guide). Setting frequency from the program still works regardless."
+      "**\"The display won't follow my dial.\"** Turn on 'CI-V Transceive' at the radio (Installation Guide). Setting frequency from the program still works regardless.",
+      "**\"I typed a frequency with dots and it went to the wrong place.\"** Enter the plain number of hertz with no dots or commas — `14074000`, not `14.074` or `14,074,000`. When in doubt, click the waterfall instead.",
+      "**\"The mode keeps changing back when I switch bands.\"** Some radios remember a preferred mode per band and apply it when you change frequency across a band edge; set the mode again after you land, and it will stick while you stay on that band."
     ]},
     {"p": "The next chapter covers the most powerful way to tune and to see the whole band at once: the spectrum scope and waterfall."}
   ]

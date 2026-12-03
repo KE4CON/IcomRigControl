@@ -1632,3 +1632,449 @@ This chapter is about what the integrations do once they're running. The step-by
 - **"I stopped using one of these programs."** Just turn its toggle off in Settings and Save. IcomRigControl keeps logging to its own file as always.
 
 That completes Part III. The next part covers the digital modes — the CW keyer, CW and RTTY decode, and saving decoded text.
+
+
+# 15. The CW Keyer
+
+*Sending Morse-code messages and voice memories at the click of a button, using the radio's own keyer.*
+
+> **In a nutshell** — Open the **Keyer** window, type your standard CW messages into the memory slots (your CQ call, a signal report, '73', and so on), put the radio in a **CW mode**, and click **Send** next to a message to have the radio send it in Morse. The same window also fires the radio's **voice memories (T1-T8)** you recorded on the radio. **Stop CW** / **Stop Voice** halt sending. Each CW message holds up to 30 characters.
+
+
+## What the Keyer Is
+
+In CW (Morse-code) operating, you send the same things over and over — your call in a CQ, a signal report, 'thanks, 73'. A **keyer memory** stores those once so you can send them perfectly, at the right speed, with a single click, instead of tapping them out by hand each time. IcomRigControl's **Keyer** window gives you a set of these CW memories, plus buttons to play back the voice messages your radio has stored.
+
+It's a real time-saver for calling CQ, running a pileup, or just resting your hand during a long session — and because the radio sends the Morse, it's clean and exactly timed every time.
+
+
+## The Radio Does the Sending
+
+When you click Send, IcomRigControl doesn't generate Morse audio itself — it tells the **radio's own keyer** to send the text, over the control link. That means the Morse is as clean and well-timed as the radio can make it, at the radio's set keyer speed. Two things follow from this:
+
+- **The radio must be in a CW mode** (CW or CW-Reverse) for a CW message to go out — the keyer sends Morse on the CW carrier, not as audio.
+- **The keyer speed is the radio's** — set your words-per-minute on the radio (or its menu) as usual; the memories play at that speed.
+
+> **Why that's a good thing.** — Letting the radio key itself means your sent CW is machine-perfect and uses the radio's own keying shaping — no computer-audio artifacts, no extra latency. It's the cleanest way to send canned CW.
+
+
+## Opening the Keyer
+
+On the dashboard, click **Keyer**. A window titled **Keyer Memories** opens. Its note at the top reminds you of the essentials: CW macros are sent as Morse via the radio (it must be in a CW mode), voice memories must have been recorded on the radio first, and each CW message is capped at 30 characters. The window has two sections — **CW Keyer** and **Voice TX Memory** — and a status line.
+
+> _[Figure: The Keyer Memories window: the CW Keyer section with memory slots M1-M8 (each a text box and a Send button), Save Messages and Stop CW, and below it the Voice TX Memory section with T1-T8 buttons and Stop Voice]_
+
+
+## A Tour of the Window
+
+The window is split into the two kinds of memory:
+
+| Section | What it sends | How |
+| --- | --- | --- |
+| CW Keyer | Morse-code text messages you type (M1-M8). | The radio keys the Morse (CI-V command 17). |
+| Voice TX Memory | Spoken messages you recorded on the radio (T1-T8). | The radio plays back its stored voice memory (CI-V command 28). |
+
+
+## The CW Memories
+
+The **CW Keyer** section has a row of memory slots labeled **M1** through **M8**. Each slot is a text box holding one message, with a **Send** button beside it. You type your message into the box, and clicking **Send** keys the radio and sends that text in Morse.
+
+> **30 characters per message.** — Each CW memory holds up to 30 characters — plenty for a CQ call, a report, or a sign-off. Keep them short and standard; that's exactly what memories are for.
+
+
+## Editing Your CW Messages
+
+The memories come pre-filled with common messages that use a placeholder callsign. Make them yours:
+
+1. Click in a memory's text box (M1, M2, …).
+2. Type your message, substituting your own callsign where a placeholder like `MYCALL` appears (for example, change `CQ CQ CQ DE MYCALL MYCALL K` to use your call).
+3. Click **Save Messages** to keep your edits so they're there next time.
+
+> **Replace MYCALL with your callsign.** — The default messages contain `MYCALL` as a stand-in. Edit each one to use your real callsign before you send it — otherwise you'll transmit the literal word 'MYCALL' in Morse. Click **Save Messages** after editing so you only have to do it once.
+
+
+## Sending and Stopping CW
+
+1. Make sure the radio is in a **CW mode** (use the dashboard's CW mode button).
+2. Click **Send** next to the message you want. The radio keys up and sends it in Morse at your keyer speed.
+3. To stop partway through — for example if someone comes back to your CQ — click **Stop CW**.
+
+> **Running a CQ.** — Put your CQ call in M1 and a short 'thanks/73' in another slot. Click M1 to call; when someone answers, stop if needed, work them, then fire the 73 memory. It turns repetitive sending into single clicks and keeps your fist fresh.
+
+
+## The Default Messages
+
+Out of the box the first few memories are filled with typical CW messages to get you started (you'll edit the callsign in each):
+
+| Slot | Default message | Use |
+| --- | --- | --- |
+| M1 | `CQ CQ CQ DE MYCALL MYCALL K` | Calling CQ |
+| M2 | `MYCALL` | Just your call (answering, tail-ending) |
+| M3 | `R TU 73 GL` | Roger, thanks, 73, good luck — a sign-off |
+| M4 | `QRZ? DE MYCALL` | 'Who's calling me?' after a CQ |
+
+The remaining slots start empty for you to fill with whatever you send often — a contest exchange, a name/QTH macro, or a 'please copy' message. Edit them all to use your callsign and click **Save Messages**.
+
+
+## Voice Memories (T1-T8)
+
+The **Voice TX Memory** section plays back the spoken messages stored in the radio — a recorded CQ or 'please copy', for phone operating. The buttons are labeled **T1** through **T8**, matching the radio's voice-memory slots. Click one to play it (the radio transmits it); click **Stop Voice** to halt.
+
+> **Record voice memories on the radio first.** — IcomRigControl can *trigger* the radio's voice memories, but it cannot record them — you record T1-T8 on the radio itself (using its microphone and menu), as its manual describes. Once they're recorded, the T1-T8 buttons here fire them. A button for a slot you never recorded will simply send nothing.
+
+
+## Putting the Memories to Work
+
+A little thought about what you put in each slot turns the keyer into a genuine operating aid. A few common setups:
+
+- **Calling CQ.** Put your full CQ in M1. Click it, listen, click it again if no one answers — you can call for ages without tiring, and every call is identical and clean.
+- **Running stations.** Keep a short 'TU 73' or 'TU DE MYCALL' in one slot to sign off each contact, and 'QRZ?' in another to ask who's next in a pileup. Working a run becomes a rhythm of clicks.
+- **Contesting.** Store your exchange (for example a signal report and serial or section) so you send it the same way every time, quickly, without fumbling under pressure.
+- **Casual chatting.** A 'name/QTH' macro ('OP JIM QTH GA') saves re-sending the basics in every ragchew.
+- **Answering.** Just your callsign in a slot lets you tail-end or answer a CQ with one click.
+
+Because the radio sends the Morse at your set speed, everything above comes out crisp and consistent — which is easier for the other operator to copy than hand-sent CW, especially at speed. Spend a few minutes filling the slots the way you like to operate, click **Save Messages**, and they're ready every time you open the keyer.
+
+
+## Receive-Only Still Applies
+
+> **The keyer transmits — and Receive-Only blocks it.** — Both CW memories and voice memories key the transmitter, so they obey the master **Receive-Only** switch. If Receive-Only is on (the red 'TRANSMIT INHIBITED' banner), Send does nothing — turn it off to send. As always, you are responsible for identifying and operating legally.
+
+
+## Troubleshooting
+
+- **"I clicked Send but no CW went out."** The radio must be in a **CW mode** — set it with the dashboard's CW button. Also confirm **Receive-Only** is off (no red banner).
+- **"It sent the word 'MYCALL' in Morse."** You didn't edit the default message. Change `MYCALL` to your real callsign in the memory box and click **Save Messages**.
+- **"The CW is too fast or too slow."** Speed is the radio's keyer speed, not a program setting — adjust words-per-minute on the radio.
+- **"A voice memory button does nothing."** That slot hasn't been recorded on the radio. Record T1-T8 on the radio itself first; then the buttons play them.
+- **"My edited messages were gone next time."** Click **Save Messages** after editing so they persist.
+- **"How do I stop a long message mid-send?"** Click **Stop CW** (for Morse) or **Stop Voice** (for a voice memory). Turning on Receive-Only also halts transmit immediately.
+
+The next chapter covers decoding CW you receive — reading Morse on the screen, and the Zero Beat and CW Auto tuning aids.
+
+
+# 16. CW Decode & Zero Beat
+
+*Reading Morse code on the screen, and letting the program tune you exactly onto a signal.*
+
+> **In a nutshell** — Open the **CW Decode** window, tune in a Morse signal, and click **Start** — the decoded letters scroll across the screen. Set **Pitch (Hz)** to the tone you like to listen to (600 is typical); the **WPM** readout shows the sending speed. **Zero Beat** nudges the radio so the signal lands exactly on your pitch; **CW Auto** does that *and* narrows the filter. Use **Save…** to keep the text. Decoding is from the received audio, so it copies clean CW well and struggles with poor sending or heavy noise.
+
+
+## What CW Decode Is
+
+CW (Continuous Wave) is Morse code. CW Decode listens to the Morse you're receiving and prints the letters on the screen in real time, so you can read a contact even if your own Morse copying is rusty. It also measures the sending speed and helps you tune precisely onto the signal.
+
+The decoding is done from the **received audio** — IcomRigControl listens to the tone the radio produces, the same tone you hear, and turns the dits and dahs into text. (The radio doesn't send its own decoded text over the control link, so decoding from audio is the only way — and it's how every software CW reader works.)
+
+
+## An Honest Word on Software CW Readers
+
+> **A good ear still beats the software.** — Software CW readers copy **clean, machine-sent CW** (like a keyer or a computer) very well. They **degrade on poor sending** — an uneven 'fist', bad spacing — and on **QSB** (fading) and **QRM** (interference). Expect excellent copy on strong, well-sent signals and imperfect copy on weak or sloppy ones. Treat the decoded text as a helpful aid, not gospel; your ears, with practice, still outperform it on difficult signals. This is inherent to the problem, not a limitation unique to IcomRigControl.
+
+
+## Opening the Window
+
+On the dashboard, click **CW Decode**. A window titled **CW Decode** opens. Across the top are its controls — **Start**, **Stop**, **Clear**, **Save…**, a **Pitch (Hz)** box, the **WPM** readout, **Zero Beat**, **CW Auto** (with a **Filter** box), a **Reverse** toggle, and a tuning hint. Below is the scrolling decoded-text area, with a status line at the bottom.
+
+> _[Figure: The CW Decode window: Start/Stop/Clear/Save controls, the Pitch (Hz) box and WPM readout, the Zero Beat and CW Auto buttons with the Filter box, the Reverse toggle, and the scrolling decoded text]_
+
+
+## Starting and Stopping Decode
+
+1. Tune in a CW signal (the radio should be in a CW mode, and you should hear the Morse tone).
+2. Click **Start**. The program begins listening and decoded letters start appearing in the text area.
+3. Click **Stop** to pause decoding, **Clear** to empty the text area, and **Save…** to write the text to a file (see the Saving chapter).
+
+> **Decode uses the radio's audio.** — For decode to work, the program needs the radio's received audio (its USB sound device). On Windows this shares with other audio features; on a Raspberry Pi the audio device may be exclusive, so run one audio feature at a time there. See the Installation Guide if decode never shows anything on a Pi.
+
+
+## Setting the Pitch
+
+The **Pitch (Hz)** box is the tone you prefer to hear a CW signal at — most operators use something around **600 Hz**. It matters for two reasons: it's the tone the decoder expects to find, and it's the target the Zero Beat function tunes the signal onto. Set it to the CW pitch (sometimes called 'CW tone' or 'sidetone') you've set on your radio, so the decoder and the radio agree.
+
+> **Match the pitch to your radio.** — Whatever CW pitch your radio is set to (often 600 Hz by default), enter the same number here. Then a signal you've tuned to sound 'right' to your ear is also where the decoder and Zero Beat expect it — everything lines up.
+
+
+## The Speed (WPM) Readout
+
+As it decodes, the window shows the sending speed in **WPM** (words per minute) — for example '22 WPM'. It tracks the speed of whatever you're copying and adapts as it changes. It's handy for knowing whether a station is sending faster than you can comfortably copy by ear, and for matching your own sending speed to theirs.
+
+
+## Zero Beat — Tune Me Onto the Signal
+
+Getting exactly onto a CW signal by ear takes practice — too high or too low and you're off frequency, which matters for a clean contact. **Zero Beat** does it for you: it measures the tone you're actually receiving, compares it to your **Pitch** setting, and nudges the radio's frequency so the signal lands precisely on your pitch.
+
+1. Tune roughly onto the CW signal so you can hear it.
+2. Click **Zero Beat**. The program measures the received tone and retunes the radio to put it exactly on your set pitch.
+3. The signal is now zero-beat — on your intended frequency — ready to answer.
+
+> **The tuning hint helps too.** — A small tuning hint near the buttons shows how far off you are (which way to nudge), so even without clicking Zero Beat you can fine-tune by hand. Zero Beat just does that last step automatically.
+
+
+## CW Auto — Zero Beat Plus Filter
+
+**CW Auto** goes one step further than Zero Beat: it tunes you onto the signal *and* narrows the radio's receive **filter** to cut interference and noise around it, in a single click — handy on a crowded band. Next to it is a **Filter** box where you choose which of the radio's filter settings (1, 2, or 3) CW Auto selects; the default is 2.
+
+1. Set the **Filter** number to the radio filter you want CW Auto to use (1, 2, or 3).
+2. Tune roughly onto the signal, then click **CW Auto**.
+3. The program zero-beats the signal onto your pitch and switches the radio to that filter — leaving you tuned in and filtered in one move.
+
+> **Zero Beat vs CW Auto.** — Use **Zero Beat** when you only want to tune onto the signal and leave your filter as it is; use **CW Auto** when you also want the narrower filter applied automatically. Zero Beat never changes your filter; CW Auto does.
+
+
+## The Reverse Toggle
+
+The **Reverse** toggle handles CW-Reverse operation (listening on the opposite sideband of the CW signal). It flips the direction Zero Beat tunes, so that zero-beating works correctly whether you're in normal CW or CW-Reverse. If Zero Beat ever seems to tune you the *wrong* way, toggling Reverse corrects it.
+
+> **The one thing to confirm on your radio.** — Which way is 'normal' depends on your radio's CW setup. If a Zero Beat moves the signal away from your pitch instead of onto it, flip the **Reverse** toggle — that matches the program to your radio's CW sideband. Once it's right for your setup, leave it.
+
+
+## Reading and Saving the Text
+
+Decoded letters scroll through the main text area as they're copied. Use **Clear** to start fresh (for a new contact, say), and **Save…** to write the decoded text to a file you can keep or print — covered in the 'Saving & Printing Decoded Text' chapter. The text is yours to copy out of the window as well.
+
+> **Use it as a safety net, not a crutch.** — The best way to use CW decode is alongside your own copying: read by ear, and glance at the decoded text to catch a callsign you missed or confirm a number. That pairing — ears plus screen — gives you the best of both, and it steadily improves your own copying because you can check yourself against the decode on the signals it handles well. On a difficult signal where the decode falters, trust your ears; on a clean one, let the screen carry the routine parts.
+
+
+## Troubleshooting
+
+- **"Nothing is decoding."** Click **Start**; confirm the radio is in a CW mode, you can hear the Morse, and the program has the radio's audio (on a Pi, run only one audio feature at a time).
+- **"The text is garbage."** The signal may be weak, fading, in noise, or poorly sent — software readers struggle with those. Try Zero Beat/CW Auto to center and filter it, and check the **Pitch** matches your radio's CW tone.
+- **"Zero Beat tunes the wrong way."** Flip the **Reverse** toggle to match your radio's CW sideband.
+- **"CW Auto didn't narrow the filter."** Set the **Filter** box to a valid filter number (1, 2, or 3) your radio supports, then try again. Zero Beat alone never changes the filter — that's CW Auto's job.
+- **"The WPM looks wrong."** It adapts to what's being sent; on garbled or very weak copy the speed estimate wanders. It settles on clean, steady signals.
+- **"Decode works on Windows but not on my Pi."** ALSA often gives the audio device to one program at a time; close other audio features (web remote, Band DVR, RTTY) and try again.
+
+The next chapter covers RTTY — decoding radioteletype and transmitting it from the keyboard.
+
+
+# 17. RTTY Decode & Transmit
+
+*Reading radioteletype, auto-measuring a signal's shift and speed, and typing RTTY on the air.*
+
+> **In a nutshell** — Open the **RTTY Decode** window and click **Start** to read radioteletype on the screen. If a signal won't resolve, click **Reverse** (mark/space swapped) or **Auto** (measures the signal's shift and speed and sets the profile for you). To transmit, type in the box and click **Send**, or turn on **Live TX** to key the radio and type live like a teleprinter. RTTY is a rigid machine standard, so it copies more reliably than CW — the usual gotchas are tuning and mark/space reversal.
+
+
+## What RTTY Is
+
+RTTY (radioteletype) is one of the oldest keyboard-to-keyboard digital modes — teleprinters sending text as two alternating tones (a 'mark' and a 'space'). It uses the Baudot/ITA2 code at a standard 45.45 bauds with a 170 Hz shift between the tones. IcomRigControl decodes it from the received audio and can also transmit it, turning the RTTY window into a full send-and-receive terminal.
+
+Because RTTY follows a rigid machine standard (fixed speed and tone spacing), it generally copies **more reliably than CW** — there's no 'fist' to vary. The two things that trip people up are **tuning** (getting the two tones landed right) and **mark/space reversal** (hearing the tones swapped), both of which the window has a control for.
+
+
+## Opening the Window
+
+On the dashboard, click **RTTY Decode**. A window titled **RTTY Decode** opens. Across the top: **Start**, **Stop**, **Clear**, **Save…**, a **Reverse** toggle, and an **Auto** button, with a **profile line** showing the current speed and shift. The middle is the scrolling decoded text. Near the bottom is a **send box** with a **Send** button and a **Live TX** toggle, and a status line.
+
+> _[Figure: The RTTY Decode window: Start/Stop/Clear/Save, the Reverse toggle and Auto button, the profile line, the scrolling decoded text, and the send box with Send and the Live TX toggle]_
+
+
+## Starting and Stopping Decode
+
+1. Tune in a RTTY signal (you'll hear the characteristic two-tone 'diddle').
+2. Click **Start**. Decoded text begins scrolling across the window.
+3. Use **Stop** to pause, **Clear** to empty the text, and **Save…** to write it to a file (see the Saving chapter).
+
+> **Decode uses the radio's audio.** — Like CW decode, RTTY decode listens to the radio's received audio (its USB sound device). On Windows it shares with other audio features; on a Raspberry Pi the device may be exclusive, so run one audio feature at a time there.
+
+
+## The Reverse Toggle
+
+RTTY's two tones can be received the right way round or swapped, depending on sideband and how the other station is set up. If a signal sounds like RTTY but decodes as gibberish, the mark and space are probably reversed. Click the **Reverse** toggle to swap them; the text should snap into readable words. Reverse can be flipped live while decoding, so just try it if copy looks wrong.
+
+> **Gibberish? Try Reverse first.** — Reversed mark/space is the single most common RTTY snag. Before assuming a signal is too weak, toggle **Reverse** — a huge fraction of 'it won't decode' cases are simply the tones swapped.
+
+
+## Auto — Measure Shift and Speed
+
+Most RTTY is 45.45 baud / 170 Hz shift, but not all — some stations use other speeds (50, 75 baud) or shifts (425, 850 Hz). The **Auto** button measures the signal you're receiving: it finds the two tones actually present (giving the shift) and times the bits (giving the baud), then switches the decoder to match.
+
+1. Tune in the RTTY signal and let it run for a second or two.
+2. Click **Auto**. The program listens briefly, measures the shift and speed, and switches the decoder's profile to fit.
+3. The profile line updates to show what it found, and decoding continues on the new settings.
+
+> **What Auto is good for.** — If a station won't resolve at the standard settings — maybe it's a wide-shift or faster RTTY — Auto adapts the decoder to it without you knowing the exact numbers. For ordinary 45.45/170 RTTY you rarely need it, but it's there for the odd one out.
+
+
+## The Profile Line
+
+A line near the top shows the **current RTTY profile** — the speed and shift the decoder is using, for example '45.45 baud · 170 Hz shift'. It updates live when **Auto** changes the settings, so you can always see exactly what the decoder is set to. If it doesn't match the signal, that's your cue to run Auto (or check Reverse).
+
+
+## Reading and Saving the Text
+
+Decoded text scrolls through the main area. **Clear** starts a fresh page; **Save…** writes the decoded text to a file you can keep or print (see the 'Saving & Printing Decoded Text' chapter). You can also select and copy text straight out of the window.
+
+
+## Transmitting RTTY
+
+The RTTY window is a full terminal — you can send as well as receive. There's a **send box** (it hints 'Type to transmit (RTTY)') with a **Send** button, plus a **Live TX** toggle for a continuous keyboard mode.
+
+1. Make sure the radio is set up to transmit RTTY (typically a data mode with USB audio as the transmit source).
+2. Type your text in the send box.
+3. Click **Send** to transmit the whole line at once, or use **Live TX** (below) to type live.
+
+> **What you send is echoed.** — Text you transmit is echoed into the window (marked so you can tell your sent text from received text), so the window reads like a true back-and-forth teleprinter conversation.
+
+
+## Send Versus Live TX
+
+There are two ways to transmit, for two styles of operating:
+
+| Control | How it works | Best for |
+| --- | --- | --- |
+| Send | Transmits the whole line you typed, then returns to receive. | Prepared overs — type it, check it, send it. |
+| Live TX (toggle) | Keys the radio and keeps it keyed, sending each character as you type it (like a real teleprinter), with idle tone between. | A live, conversational ragchew. |
+
+> **Turn Live TX off to stop transmitting.** — With **Live TX** on, the radio stays keyed so your typing goes out immediately. When you're done sending, turn Live TX off to drop back to receive. For a one-shot over, **Send** keys only for the length of the message and unkeys itself.
+
+
+## Receive-Only Still Applies
+
+> **RTTY transmit obeys Receive-Only.** — Both **Send** and **Live TX** key the transmitter, so they respect the master **Receive-Only** switch. If Receive-Only is on (the red 'TRANSMIT INHIBITED' banner), nothing transmits — turn it off to send. Live TX also always drops the key when you turn it off or close the window, so the radio is never left keyed.
+
+
+## Tuning Tips
+
+- **Watch the waterfall.** RTTY shows as two close parallel lines; center them in the radio's RTTY passband for best copy.
+- **If it's gibberish, toggle Reverse** before anything else — swapped tones are the usual cause.
+- **If the speed/shift look unusual, click Auto** to match a non-standard signal.
+- **Keep your transmit level clean** — set RTTY transmit audio so the radio's ALC stays low (see the Meters chapter), which keeps your signal readable at the other end.
+
+> **Where to find RTTY.** — RTTY clusters in well-known parts of each band — commonly the lower end of the digital segments (for example around 14.080-14.100 MHz on 20 meters), and it's very active during the big RTTY contests (like the ARRL RTTY Roundup, which IcomRigControl's logger has a contest mode for). The waterfall makes RTTY easy to spot — look for the pair of close parallel lines — so sweep the digital sub-bands, watch for that signature, and click onto one to start copying.
+
+
+## Troubleshooting
+
+- **"It won't decode / it's gibberish."** Toggle **Reverse** first (swapped mark/space is the usual cause). If still wrong, click **Auto** to match the signal's shift and speed, and make sure you're tuned so both tones are in the passband.
+- **"Nothing decodes at all."** Click **Start**, confirm you can hear the RTTY, and that the program has the radio's audio (on a Pi, run only one audio feature at a time).
+- **"Send does nothing."** Confirm **Receive-Only** is off, and that the radio is set to transmit RTTY audio (a data mode with USB as the modulation source).
+- **"My RTTY sounds distorted to others."** Transmit audio level is too high — lower it so the radio's ALC barely moves (Meters chapter).
+- **"Live TX left the radio keyed."** Turn the **Live TX** toggle off (or turn on Receive-Only) to unkey; it also unkeys automatically when you close the window.
+- **"The profile line says 45.45/170 but this signal is different."** Click **Auto** while the signal is coming in to measure and switch to its actual shift and speed.
+- **"Letters are fine but numbers/punctuation come out as letters (or vice-versa)."** RTTY switches between a 'letters' and a 'figures' character set with shift codes; if a shift code is missed in noise, the text can land in the wrong set until the next shift. Copy usually re-syncs within a word or two — a brief, normal artifact of weak RTTY, not a setting you need to change.
+- **"There's a gap, then my receive text resumes mid-word after I transmit."** That's expected: while you transmit you aren't decoding. Finish your over, drop back to receive, and copy continues.
+
+The next chapter covers saving and printing the decoded CW and RTTY text you've captured.
+
+
+# 18. Saving & Printing Decoded Text
+
+*Keeping a copy of the CW and RTTY you've decoded — and getting it onto paper.*
+
+> **In a nutshell** — Both the CW Decode and RTTY Decode windows have a **Save…** button that writes everything in the text area to a plain-text file under **Documents → IcomRigControl → Decoded**, named for the mode and the time. To print, open that file in any text editor (Notepad, TextEdit, and so on) and use its **Print** command. There's no direct 'Print' button in the program, because plain-text files print cleanly from any editor on any system.
+
+
+## What the Save Button Does
+
+As you decode CW or RTTY, the text builds up in the window's text area. The **Save…** button (in both the CW Decode and RTTY Decode windows) takes whatever is currently shown and writes it to a file on your computer, so you have a permanent copy you can reopen, keep, email, or print. It's the answer to 'I decoded that — can I keep it?' and 'can the RTTY messages be printed out?'.
+
+Saving doesn't stop or clear the decode — it just captures the current contents to a file. You can keep decoding and Save again later to capture more.
+
+
+## Where the Files Are Saved
+
+Saved decode files go in a tidy, predictable place: your **Documents** folder, in an **IcomRigControl** folder, in a **Decoded** sub-folder:
+
+```
+Documents\IcomRigControl\Decoded\
+```
+
+The program creates that folder for you the first time you save. Because it's under your own Documents, it's easy to find, back up, and reach from any other program (a text editor, your email, a word processor).
+
+> **Your Documents may be in the cloud.** — On many Windows PCs Documents lives in OneDrive, and on a Mac it can be in iCloud Drive. That's fine — your saved decode files just sync along with the rest of your Documents. If you don't want them in the cloud, move or exclude the folder, as covered in the Installation Guide's files-and-backups chapter.
+
+
+## How the Files Are Named
+
+Each save gets a name that tells you the mode and when it was made, so files never overwrite each other and are easy to sort:
+
+| Decoded from | File name looks like |
+| --- | --- |
+| CW Decode | `CW_<timestamp>.txt` — for example `CW_2026-12-02_1830.txt` |
+| RTTY Decode | `RTTY_<timestamp>.txt` — for example `RTTY_2026-12-02_1830.txt` |
+
+The **CW_** or **RTTY_** prefix tells you which mode it came from at a glance, and the timestamp (date and time) keeps every save as its own file in chronological order.
+
+
+## The File Format
+
+The files are **plain text** (`.txt`) — just the decoded characters, nothing else. Plain text is the most universal, future-proof format there is: every computer can open it, it never goes out of date, it's tiny, and it prints cleanly from any program. There's no special reader needed and nothing proprietary about it.
+
+
+## Opening a Saved File
+
+Open a saved file the way you'd open any text file:
+
+| System | How to open it |
+| --- | --- |
+| Windows | Double-click the file (it opens in Notepad), or open it from within Notepad / WordPad / any editor. |
+| macOS | Double-click it (it opens in TextEdit), or open it from within TextEdit. |
+| Linux / Raspberry Pi | Open it in your text editor (gedit, Mousepad, nano, and so on). |
+
+You can also browse to the **Documents\IcomRigControl\Decoded** folder directly in your file manager and open any save from there.
+
+
+## Printing It
+
+To get a decode onto paper, open the saved file and print from the editor:
+
+1. Open the `.txt` file in any text editor (see the table above).
+2. Use the editor's **File → Print** command (or press **Ctrl+P** on Windows/Linux, **Command+P** on a Mac).
+3. Choose your printer and print as you would any document.
+
+> **Printing a net or message log.** — Decoding a net's check-ins or a formal message and need a paper copy for the record? Save it, open the file, and print — you get a clean, dated transcript on paper. Because it's plain text, it prints exactly what was decoded, with no formatting surprises.
+
+
+## Why There's No Direct Print Button
+
+> **Save-then-print is deliberate.** — IcomRigControl runs on Windows, macOS, Linux, and the Raspberry Pi, and printing works very differently on each — there's no single, reliable way to print directly from the program on all of them. Saving to a plain-text file sidesteps that entirely: every one of those systems already has a dependable way to open and print a `.txt` file. So 'Save… then print from your editor' is the cross-platform answer, and it also leaves you a permanent copy, not just a one-off printout.
+
+
+## Clear Versus Save
+
+The two buttons do opposite things, so it's worth being clear:
+
+- **Save…** writes the current text to a file — a copy you keep. The on-screen text stays where it is.
+- **Clear** empties the on-screen text area to start fresh — it does **not** save anything first.
+
+> **Save before you Clear.** — If you want to keep what's on screen, click **Save…** first, then **Clear**. Clearing discards the on-screen text and can't be undone — but any files you already saved are untouched. A good habit is to Save at the end of a contact or net, then Clear for the next one.
+
+
+## What Exactly Gets Saved
+
+A save captures the **decoded characters currently in the window** — the running text you've been reading — exactly as decoded. A few things worth knowing about what that includes:
+
+- **It's what's on screen now.** If you Cleared earlier, only the text since then is saved; if you've been decoding a long while, the whole scrollback is saved.
+- **It's the decode, warts and all.** If a weak or sloppy signal produced garbled letters, those are saved too — the file is a faithful copy of what was decoded, not a cleaned-up version.
+- **For RTTY, your transmitted text is part of the conversation.** Because the RTTY window echoes what you send into the same text area, a save of a two-way RTTY contact captures both sides as they appeared.
+
+If you want a tidy file, decode the part you care about, Save it, and edit out any garble afterward in your text editor — it's plain text, so it's easy to trim. And since each Save is a fresh timestamped file, you can save repeatedly through a session without ever losing an earlier capture.
+
+
+## Good Uses for Saved Text
+
+- **A record of a contact** — keep the decoded exchange from an interesting CW or RTTY QSO.
+- **Formal messages** — save and print a decoded message for the paper trail, handy in traffic handling and emergency communications.
+- **Net logs** — capture a net's check-ins or bulletins and print them for the net control's records.
+- **Practice and review** — save a decode and compare it against your own copying to improve your CW.
+- **Troubleshooting a signal** — keep a sample of a troublesome decode to study tuning or Reverse settings later.
+
+
+## Keeping the Folder Tidy
+
+Because every Save makes a new, timestamped file, the Decoded folder gradually fills up — which is fine (the files are tiny), but you may want to prune it now and then. Just open **Documents\IcomRigControl\Decoded** in your file manager and delete the files you no longer need, the same as any other files. There's nothing special about them, so housekeeping is ordinary file management. Backing up your **Documents\IcomRigControl** folder (Installation Guide) captures these along with your log.
+
+
+## Troubleshooting
+
+- **"Save… didn't seem to do anything."** It writes silently to the Decoded folder and the status line notes it. Open **Documents\IcomRigControl\Decoded** to find the newest `CW_` or `RTTY_` file.
+- **"I can't find the file."** It's under **Documents → IcomRigControl → Decoded**. Remember Documents may be redirected into OneDrive (Windows) or iCloud (Mac) — look there if your Documents sync to the cloud.
+- **"The file is empty."** You saved when the text area was empty (or just after Clear). Decode some text first, then Save.
+- **"There's no Print button in the window."** By design — Save the file, open it in a text editor, and print from there (see above).
+- **"I cleared the window and lost the text."** Clear doesn't save first. If you hadn't saved, that on-screen text is gone; make a habit of Save-before-Clear. Previously-saved files are unaffected.
+- **"Can I edit a saved file?"** Yes — it's plain text. Open it in any editor, change or annotate it, and save it like any document.
+- **"Which time is in the file name?"** The timestamp uses your computer's local time at the moment you saved — so files sort in the order you made them. (The contact times inside your QSO log, by contrast, are in UTC.)
+- **"The text runs together with odd line breaks in an old editor."** Very old editors can mishandle line endings; open the file in a current editor (Notepad, TextEdit, or any modern one) and it displays correctly.
+
+That completes Part IV. The next part moves into chasing DX — the DX Cluster, spot alerts, propagation, grey-line timing, and push alerts.

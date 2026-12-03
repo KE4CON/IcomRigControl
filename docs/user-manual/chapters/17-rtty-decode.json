@@ -1,0 +1,104 @@
+{
+  "order": 17,
+  "title": "RTTY Decode & Transmit",
+  "subtitle": "Reading radioteletype, auto-measuring a signal's shift and speed, and typing RTTY on the air.",
+  "in_this_chapter": [
+    "What RTTY is",
+    "Opening the window",
+    "Starting and stopping decode",
+    "The Reverse toggle",
+    "Auto — measure shift and speed",
+    "The profile line",
+    "Reading and saving the text",
+    "Transmitting RTTY",
+    "Send versus Live TX",
+    "Receive-Only still applies",
+    "Tuning tips",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Open the **RTTY Decode** window and click **Start** to read radioteletype on the screen. If a signal won't resolve, click **Reverse** (mark/space swapped) or **Auto** (measures the signal's shift and speed and sets the profile for you). To transmit, type in the box and click **Send**, or turn on **Live TX** to key the radio and type live like a teleprinter. RTTY is a rigid machine standard, so it copies more reliably than CW — the usual gotchas are tuning and mark/space reversal."}},
+
+    {"h1": "What RTTY Is"},
+    {"p": "RTTY (radioteletype) is one of the oldest keyboard-to-keyboard digital modes — teleprinters sending text as two alternating tones (a 'mark' and a 'space'). It uses the Baudot/ITA2 code at a standard 45.45 bauds with a 170 Hz shift between the tones. IcomRigControl decodes it from the received audio and can also transmit it, turning the RTTY window into a full send-and-receive terminal."},
+    {"p": "Because RTTY follows a rigid machine standard (fixed speed and tone spacing), it generally copies **more reliably than CW** — there's no 'fist' to vary. The two things that trip people up are **tuning** (getting the two tones landed right) and **mark/space reversal** (hearing the tones swapped), both of which the window has a control for."},
+
+    {"h1": "Opening the Window"},
+    {"p": "On the dashboard, click **RTTY Decode**. A window titled **RTTY Decode** opens. Across the top: **Start**, **Stop**, **Clear**, **Save…**, a **Reverse** toggle, and an **Auto** button, with a **profile line** showing the current speed and shift. The middle is the scrolling decoded text. Near the bottom is a **send box** with a **Send** button and a **Live TX** toggle, and a status line."},
+    {"screenshot": "The RTTY Decode window: Start/Stop/Clear/Save, the Reverse toggle and Auto button, the profile line, the scrolling decoded text, and the send box with Send and the Live TX toggle"},
+
+    {"h1": "Starting and Stopping Decode"},
+    {"steps": [
+      "Tune in a RTTY signal (you'll hear the characteristic two-tone 'diddle').",
+      "Click **Start**. Decoded text begins scrolling across the window.",
+      "Use **Stop** to pause, **Clear** to empty the text, and **Save…** to write it to a file (see the Saving chapter)."
+    ]},
+    {"callout": {"kind": "note", "label": "Decode uses the radio's audio.", "text": "Like CW decode, RTTY decode listens to the radio's received audio (its USB sound device). On Windows it shares with other audio features; on a Raspberry Pi the device may be exclusive, so run one audio feature at a time there."}},
+
+    {"h1": "The Reverse Toggle"},
+    {"p": "RTTY's two tones can be received the right way round or swapped, depending on sideband and how the other station is set up. If a signal sounds like RTTY but decodes as gibberish, the mark and space are probably reversed. Click the **Reverse** toggle to swap them; the text should snap into readable words. Reverse can be flipped live while decoding, so just try it if copy looks wrong."},
+    {"callout": {"kind": "important", "label": "Gibberish? Try Reverse first.", "text": "Reversed mark/space is the single most common RTTY snag. Before assuming a signal is too weak, toggle **Reverse** — a huge fraction of 'it won't decode' cases are simply the tones swapped."}},
+
+    {"h1": "Auto — Measure Shift and Speed"},
+    {"p": "Most RTTY is 45.45 baud / 170 Hz shift, but not all — some stations use other speeds (50, 75 baud) or shifts (425, 850 Hz). The **Auto** button measures the signal you're receiving: it finds the two tones actually present (giving the shift) and times the bits (giving the baud), then switches the decoder to match."},
+    {"steps": [
+      "Tune in the RTTY signal and let it run for a second or two.",
+      "Click **Auto**. The program listens briefly, measures the shift and speed, and switches the decoder's profile to fit.",
+      "The profile line updates to show what it found, and decoding continues on the new settings."
+    ]},
+    {"callout": {"kind": "note", "label": "What Auto is good for.", "text": "If a station won't resolve at the standard settings — maybe it's a wide-shift or faster RTTY — Auto adapts the decoder to it without you knowing the exact numbers. For ordinary 45.45/170 RTTY you rarely need it, but it's there for the odd one out."}},
+
+    {"h1": "The Profile Line"},
+    {"p": "A line near the top shows the **current RTTY profile** — the speed and shift the decoder is using, for example '45.45 baud · 170 Hz shift'. It updates live when **Auto** changes the settings, so you can always see exactly what the decoder is set to. If it doesn't match the signal, that's your cue to run Auto (or check Reverse)."},
+
+    {"h1": "Reading and Saving the Text"},
+    {"p": "Decoded text scrolls through the main area. **Clear** starts a fresh page; **Save…** writes the decoded text to a file you can keep or print (see the 'Saving & Printing Decoded Text' chapter). You can also select and copy text straight out of the window."},
+
+    {"h1": "Transmitting RTTY"},
+    {"p": "The RTTY window is a full terminal — you can send as well as receive. There's a **send box** (it hints 'Type to transmit (RTTY)') with a **Send** button, plus a **Live TX** toggle for a continuous keyboard mode."},
+    {"steps": [
+      "Make sure the radio is set up to transmit RTTY (typically a data mode with USB audio as the transmit source).",
+      "Type your text in the send box.",
+      "Click **Send** to transmit the whole line at once, or use **Live TX** (below) to type live."
+    ]},
+    {"callout": {"kind": "note", "label": "What you send is echoed.", "text": "Text you transmit is echoed into the window (marked so you can tell your sent text from received text), so the window reads like a true back-and-forth teleprinter conversation."}},
+
+    {"h1": "Send Versus Live TX"},
+    {"p": "There are two ways to transmit, for two styles of operating:"},
+    {"table": {
+      "headers": ["Control", "How it works", "Best for"],
+      "widths": [1.2, 3.3, 2.0],
+      "rows": [
+        ["Send", "Transmits the whole line you typed, then returns to receive.", "Prepared overs — type it, check it, send it."],
+        ["Live TX (toggle)", "Keys the radio and keeps it keyed, sending each character as you type it (like a real teleprinter), with idle tone between.", "A live, conversational ragchew."]
+      ]
+    }},
+    {"callout": {"kind": "tip", "label": "Turn Live TX off to stop transmitting.", "text": "With **Live TX** on, the radio stays keyed so your typing goes out immediately. When you're done sending, turn Live TX off to drop back to receive. For a one-shot over, **Send** keys only for the length of the message and unkeys itself."}},
+
+    {"h1": "Receive-Only Still Applies"},
+    {"callout": {"kind": "warning", "label": "RTTY transmit obeys Receive-Only.", "text": "Both **Send** and **Live TX** key the transmitter, so they respect the master **Receive-Only** switch. If Receive-Only is on (the red 'TRANSMIT INHIBITED' banner), nothing transmits — turn it off to send. Live TX also always drops the key when you turn it off or close the window, so the radio is never left keyed."}},
+
+    {"h1": "Tuning Tips"},
+    {"bullets": [
+      "**Watch the waterfall.** RTTY shows as two close parallel lines; center them in the radio's RTTY passband for best copy.",
+      "**If it's gibberish, toggle Reverse** before anything else — swapped tones are the usual cause.",
+      "**If the speed/shift look unusual, click Auto** to match a non-standard signal.",
+      "**Keep your transmit level clean** — set RTTY transmit audio so the radio's ALC stays low (see the Meters chapter), which keeps your signal readable at the other end."
+    ]},
+
+    {"callout": {"kind": "tip", "label": "Where to find RTTY.", "text": "RTTY clusters in well-known parts of each band — commonly the lower end of the digital segments (for example around 14.080-14.100 MHz on 20 meters), and it's very active during the big RTTY contests (like the ARRL RTTY Roundup, which IcomRigControl's logger has a contest mode for). The waterfall makes RTTY easy to spot — look for the pair of close parallel lines — so sweep the digital sub-bands, watch for that signature, and click onto one to start copying."}},
+
+    {"h1": "Troubleshooting"},
+    {"bullets": [
+      "**\"It won't decode / it's gibberish.\"** Toggle **Reverse** first (swapped mark/space is the usual cause). If still wrong, click **Auto** to match the signal's shift and speed, and make sure you're tuned so both tones are in the passband.",
+      "**\"Nothing decodes at all.\"** Click **Start**, confirm you can hear the RTTY, and that the program has the radio's audio (on a Pi, run only one audio feature at a time).",
+      "**\"Send does nothing.\"** Confirm **Receive-Only** is off, and that the radio is set to transmit RTTY audio (a data mode with USB as the modulation source).",
+      "**\"My RTTY sounds distorted to others.\"** Transmit audio level is too high — lower it so the radio's ALC barely moves (Meters chapter).",
+      "**\"Live TX left the radio keyed.\"** Turn the **Live TX** toggle off (or turn on Receive-Only) to unkey; it also unkeys automatically when you close the window.",
+      "**\"The profile line says 45.45/170 but this signal is different.\"** Click **Auto** while the signal is coming in to measure and switch to its actual shift and speed.",
+      "**\"Letters are fine but numbers/punctuation come out as letters (or vice-versa).\"** RTTY switches between a 'letters' and a 'figures' character set with shift codes; if a shift code is missed in noise, the text can land in the wrong set until the next shift. Copy usually re-syncs within a word or two — a brief, normal artifact of weak RTTY, not a setting you need to change.",
+      "**\"There's a gap, then my receive text resumes mid-word after I transmit.\"** That's expected: while you transmit you aren't decoding. Finish your over, drop back to receive, and copy continues."
+    ]},
+    {"p": "The next chapter covers saving and printing the decoded CW and RTTY text you've captured."}
+  ]
+}

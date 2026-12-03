@@ -208,9 +208,11 @@ public static class ThemeManager
                     ? new Pal("#1b2029", "#1b2029", "#00000000", "#e7ecf4", "#9aa6b6", "#6d7888",
                         "#222834", "#2b3340", "#d6deea", "#171c24", "#f2f6fb", 20, 1, false,
                         "7 7 16 0 #11151b, -7 -7 16 0 #252d39")
-                    : new Pal("#e9edf4", "#e9edf4", "#00000000", "#28303d", "#5d6b7e", "#8795a6",
-                        "#eef2f9", "#d7dde9", "#30394a", "#dfe4ee", "#1b2534", 20, 1, false,
-                        "7 7 16 0 #c6ccd6, -7 -7 16 0 #ffffff");
+                    // Light = warm "sand" (not cool gray), which reads better over
+                    // a large full-screen expanse.
+                    : new Pal("#e9e1d1", "#e9e1d1", "#00000000", "#3a342a", "#6c6353", "#938a76",
+                        "#f0e9db", "#d8cebb", "#3a342a", "#ddd4c2", "#2e2a20", 20, 1, false,
+                        "7 7 16 0 #c9c0ab, -7 -7 16 0 #fffdf5");
         }
     }
 

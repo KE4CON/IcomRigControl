@@ -1055,3 +1055,580 @@ Your contacts are saved on your own computer, under your **Documents** folder in
 - **"Will closing the program lose my log?"** No. Every contact is written to your permanent local log as you log it; the 'this session' count just resets to zero next time you open the window.
 
 The next chapter covers setting up callsign look-ups — Callook, HamQTH, and QRZ — so the Lookup button can fill in names and grids for you.
+
+
+# 10. Callsign Lookup
+
+*Filling in a station's name, grid, and location automatically from an online directory.*
+
+> **In a nutshell** — Callsign lookup fills in the other operator's **name** and **grid square** for you when you log a contact, by querying an online directory. In **Settings → Callsign Lookup**, pick a **Lookup Source** — **Callook** (free, US, no account), **HamQTH** (free worldwide, free account), or **QRZ.com** (worldwide, needs a paid subscription) — and enter the username/password for the one you chose. Then the **Lookup** button in the QSO Logger does the rest. It's purely a convenience; if it's off or a call isn't found, you just type the details yourself.
+
+
+## What Callsign Lookup Does
+
+When you work a station, their name, location, and grid square aren't something the radio can tell you — traditionally you'd ask on the air or look them up by hand. Callsign lookup automates that: IcomRigControl asks an online **callsign directory** for the details behind a callsign and drops them straight into your log entry. It saves typing, reduces mistakes, and means your log carries the grid square that awards like VUCC and the grid maps rely on.
+
+You choose which directory it uses. Three are built in, differing in cost, coverage, and whether they need an account — the rest of this chapter walks through each and how to set it up.
+
+
+## Where You Use It
+
+Lookup lives in the **QSO Logger** (its own chapter covers the full logging workflow). Next to the **Callsign** box there is a **Lookup** button and a small status line. You type a callsign, click **Lookup**, and the result fills the logger's **Name** and **Grid** fields; the status line beside the button reports what happened ('found', 'not found', and so on).
+
+> _[Figure: The QSO Logger's Callsign box with the Lookup button beside it and the lookup status line, with Name and Grid filled in after a successful lookup]_
+
+
+## What It Fills In
+
+A successful lookup typically fills:
+
+- **Name** — the operator's name.
+- **Grid** — their Maidenhead grid square (for example `FN31`), used for grid/VUCC awards and distance.
+- Other location details the directory returns may be used to help classify the contact.
+
+> **Lookup fills fields — you stay in control.** — Whatever lookup returns lands in the entry boxes, where you can still edit it before you click Log QSO. If the operator tells you a different name or grid than the directory has, just type over it. Lookup is a starting point, not the last word.
+
+
+## The Three Sources at a Glance
+
+| Source | Cost | Coverage | Account needed? |
+| --- | --- | --- | --- |
+| Callook | Free | US callsigns only | No — nothing to set up |
+| HamQTH | Free | Worldwide | Yes — free registration |
+| QRZ.com | Paid | Worldwide | Yes — paid XML subscription |
+
+Pick the one that matches how you operate: Callook if you work mostly US stations and want zero setup; HamQTH for free worldwide data; QRZ if you already pay for its data feed and want the most complete worldwide coverage.
+
+
+## Callook — Free, US, No Account
+
+**Callook** (callook.info) looks up **US** callsigns from public FCC data. It needs no account, no username, and no password — choose it and you're done. It's the simplest option and a great default for US operators, but it only knows US calls; a DX station won't be found.
+
+> **The zero-effort choice.** — If you mostly work US stations, set the Lookup Source to Callook and forget about it — there's nothing to sign up for or maintain. Switch to HamQTH or QRZ only when you want worldwide coverage.
+
+
+## HamQTH — Free, Worldwide
+
+**HamQTH** (hamqth.com) is a free, worldwide callsign directory. It covers DX as well as US stations. It does require a **free account** so the service knows who's asking.
+
+1. Go to `hamqth.com` and create a **free** account (the Settings field notes 'free, requires registration').
+2. In IcomRigControl, set **Lookup Source** to **HamQTH**.
+3. Enter your HamQTH login in **HamQTH.com Username** and **HamQTH.com Password**.
+4. Click **Save Settings**.
+
+> **Why an account for a free service?** — HamQTH uses your free login to issue a session for your look-ups. You set it up once; after that, look-ups are automatic. There's no cost — just the one-time registration.
+
+
+## QRZ.com — Paid, Worldwide
+
+**QRZ.com** has the most complete worldwide data, but automatic look-ups through its data feed require a **paid XML subscription** — a free QRZ web account is not enough for this.
+
+1. Make sure your QRZ.com account has the **paid XML / data subscription**.
+2. In IcomRigControl, set **Lookup Source** to **QRZ**.
+3. Enter your QRZ login in **QRZ.com Username** and **QRZ.com Password**.
+4. Click **Save Settings**.
+
+> **QRZ look-ups need the paid XML subscription.** — This is the single most common QRZ snag: a free QRZ web login works on the website but **not** for the automatic data feed IcomRigControl uses. If QRZ look-ups fail with your credentials, check that the XML/data subscription is active on your account.
+
+
+## Choosing Your Source in Settings
+
+1. On the dashboard, click **Settings** and scroll to the **Callsign Lookup** section.
+2. Click the **Lookup Source** dropdown and choose **Callook**, **QRZ**, or **HamQTH**.
+3. Fill in the username and password boxes for the source you picked (Callook needs none). Passwords display as dots.
+4. Click **Save Settings**. Lookup is ready immediately — no restart needed.
+
+| Settings field | For which source | What to enter |
+| --- | --- | --- |
+| Lookup Source | all | Callook, QRZ, or HamQTH |
+| QRZ.com Username / Password | QRZ | Your QRZ login (paid XML sub) |
+| HamQTH.com Username / Password | HamQTH | Your free HamQTH login |
+
+> **You can switch sources anytime.** — Your Lookup Source isn't a one-time decision — change it in Settings whenever you like, and it takes effect right away (no restart). Some operators keep Callook for a quick US-only session with no login, then switch to HamQTH or QRZ when chasing DX. If you've entered credentials for more than one service, switching the source is all it takes to change which one is used.
+
+
+## Using Lookup While You Log
+
+In practice, lookup folds right into logging:
+
+1. In the QSO Logger, type the station's callsign in the **Callsign** box.
+2. Click **Lookup**. The **Name** and **Grid** fill in (if the call is found), and the status line confirms it.
+3. Finish the entry — reports, notes — and click **Log QSO**.
+
+> **Let it do the typing.** — For a quick contact you can often just enter the callsign, click Lookup, add the signal reports, and log — name and grid come in on their own. On a DX station not in your chosen directory, type what you need; logging works the same either way.
+
+
+## Your Credentials Stay on Your Computer
+
+> **Your passwords are kept locally.** — The QRZ and HamQTH usernames and passwords you enter are saved only in IcomRigControl's own settings file on your computer, which is deliberately kept out of any shared or source-controlled location. They are used solely to sign in to the look-up service you chose, and never sent anywhere else. (If your Documents folder syncs to a cloud service, see the Installation Guide's note about keeping that settings file private.)
+
+
+## When Lookup Can't Find a Call
+
+Look-ups never get in the way of logging. If lookup is turned off, you have no internet, your account isn't set up, or the callsign simply isn't listed, the lookup quietly reports that and nothing else happens — you type the name and grid yourself and log the contact exactly as normal. A failed lookup can never block, delay, or lose a contact.
+
+> **Common 'not found' reasons.** — A call may be missing because the directory doesn't cover that country (Callook is US-only), because the operator hasn't filled in their directory entry, or because a special-event or portable call isn't listed. None of these are errors in IcomRigControl — just gaps in the directory. Enter the details by hand.
+
+
+## Troubleshooting
+
+- **"Lookup fills in nothing."** Confirm you chose a **Lookup Source** and entered the matching username/password, clicked **Save Settings**, and have an internet connection.
+- **"QRZ isn't returning data even though my login works on the website."** QRZ automatic look-ups need the **paid XML/data subscription**, not just a free web account. Verify the subscription is active.
+- **"A DX (non-US) station isn't found."** Callook is **US-only**. Switch the Lookup Source to **HamQTH** (free) or **QRZ** (paid) for worldwide coverage.
+- **"HamQTH says my login is wrong."** Re-enter your HamQTH username and password exactly (they're case-sensitive) and confirm your free account is active at hamqth.com.
+- **"Lookup worked earlier, now it doesn't."** The service may be briefly unavailable, or your internet dropped. It will resume on its own; meanwhile type details by hand.
+- **"A lookup failed — did it ruin my log entry?"** No. Lookups never interrupt logging; the entry is untouched and you can finish and log it normally.
+- **"The name or grid that came in looks wrong."** Directories can hold outdated or incomplete entries. Trust what the operator tells you on the air over the directory, and just type over the field before you log — lookup only pre-fills it.
+
+The next chapter covers the Memory Channel Editor — reading, editing, and writing your radio's stored memory channels in bulk.
+
+
+# 11. Memory Channels — The Bulk Editor
+
+*Read your radio's stored channels onto the computer, edit them all at once, and write them back.*
+
+> **In a nutshell** — Open the **Memory Channel Editor**, click **Read All Channels** to pull your radio's stored channels onto the computer, edit the **Frequency (Hz)**, **Mode**, and **Name** right in the table (and **Add Channel** for new ones), then click **Write All Channels** to send them back to the radio. Reading first is also a handy way to back up what's in your radio before you change anything.
+
+
+## What Memory Channels Are
+
+Your radio can store a list of **memory channels** — preset frequencies, each with a mode and a short name — so you can recall a favorite repeater, net frequency, or calling frequency without dialing it in. On the radio's own front panel, editing these one at a time is slow and fiddly. The Memory Channel Editor lets you work with the whole list at once, on a big screen, with a proper keyboard.
+
+Each channel holds three things you'll edit here: a **frequency**, a **mode**, and a **name** (a label like 'W1AW' or '2m Call'). The editor shows them in a table, one row per channel.
+
+
+## Why Edit Them on the Computer
+
+- **Speed** — type a dozen channels in the time it takes to thumb in one on the radio.
+- **Clarity** — see all your channels together, spot duplicates, and keep them tidy.
+- **Backup** — reading the channels onto the computer gives you a copy of what's in the radio before you change anything.
+- **Bulk changes** — add a batch of net or contest frequencies at once, then write them all back together.
+
+
+## Opening the Editor
+
+On the dashboard, click **Open Memory Editor**. A window titled **Memory Channel Editor** opens. It has a row of buttons across the top, a progress line, the channel table in the middle, and a channel count at the bottom. It stays open alongside the dashboard.
+
+> _[Figure: The Memory Channel Editor window: the Read All Channels / Write All Channels / Add Channel / Cancel buttons across the top, the progress line, and the channel table with Ch, Frequency (Hz), Mode, and Name columns]_
+
+
+## A Tour of the Window
+
+The window is deliberately simple: buttons to move channels between the radio and the computer, a table you edit, and a count. The next two sections name every button and column.
+
+
+## The Buttons
+
+| Button | What it does |
+| --- | --- |
+| Read All Channels | Pulls every stored channel from the radio into the table. Do this first. A progress line shows how it's going. |
+| Write All Channels | Sends the channels in the table back to the radio, overwriting the radio's memories with what's shown here. |
+| Add Channel | Adds a new, empty row to the table for you to fill in. |
+| Cancel | Stops a Read (or Write) that's in progress — useful if you started it by mistake or it's taking too long. |
+
+The **progress line** (just below the buttons) reports what's happening during a read or write — for example how many channels have transferred so far.
+
+
+## The Channel Table
+
+Each row is one memory channel. The columns are:
+
+| Column | What it is | How to set it |
+| --- | --- | --- |
+| Ch | The channel number. | Identifies the memory slot; read from the radio. |
+| Frequency (Hz) | The channel's frequency, in hertz. | Type the full number of hertz — e.g. `146520000` for 146.520 MHz. |
+| Mode | The mode stored for that channel. | Set it to the mode you want for that frequency (USB, FM, CW, and so on). |
+| Name | A short label for the channel. | A name that helps you recognize it — '2m Call', 'W1AW', 'FT8 20m'. |
+
+> **Frequency is in hertz here too.** — Like the dashboard's frequency box, the Frequency (Hz) column takes the plain number of hertz — no dots or commas. 146.520 MHz is `146520000`; 14.074 MHz is `14074000`. This keeps the value exact.
+
+The count at the very bottom shows how many channels are loaded — for example '**40 channels loaded**' — so you can see the list filled in after a read.
+
+
+## Reading Your Radio's Channels
+
+1. Click **Read All Channels**.
+2. Watch the progress line as the channels transfer from the radio into the table. A radio with many memories takes a few moments.
+3. When it finishes, the table is filled and the count shows how many channels loaded.
+
+> **Read first — it's your backup.** — Always Read before you edit. It both fills the table with your real channels (so you edit the truth, not a blank slate) and gives you a copy of what the radio currently holds, in case you want to put it back.
+
+
+## Editing a Channel
+
+Once the table is filled, edit any channel right in place:
+
+1. Click the cell you want to change — **Frequency (Hz)**, **Mode**, or **Name**.
+2. Type the new value (remember frequency is in hertz).
+3. Move to the next cell or channel and repeat. Your edits stay in the table until you write them back — the radio isn't changed yet.
+
+> **Editing the table doesn't change the radio — yet.** — Changes you make in the table live only on the computer until you click **Write All Channels**. That means you can edit freely, review the whole list, and only commit when you're happy. It also means closing the window without writing discards your edits (but not the radio's actual memories, which are untouched until a write).
+
+
+## Adding a Channel
+
+1. Click **Add Channel**. A new empty row appears in the table.
+2. Fill in its **Frequency (Hz)**, **Mode**, and **Name**.
+3. Add as many as you like, then write them all back together.
+
+
+## Writing Your Changes Back
+
+When the table looks right, click **Write All Channels** to send everything to the radio. The progress line shows it transferring.
+
+> **Write All Channels overwrites the radio's memories.** — Writing replaces the radio's stored channels with what's in the table. If you deleted or changed rows, those changes take effect on the radio. This is exactly why you **Read first** — so the table starts as a faithful copy and you only change what you mean to. If in doubt, Read, make one small change, Write, and confirm on the radio before doing a big batch.
+
+
+## What People Store in Memories
+
+Memory channels shine for anything you return to often, so you can jump straight there instead of remembering and dialing a frequency. Common uses:
+
+- **Repeaters** — especially on the IC-705's VHF/UHF, where a channel can hold the output frequency, mode (FM), and a name like 'W1AW 2m'.
+- **Nets** — the weekly net frequencies you check into, each named so you recognize it at a glance.
+- **Calling frequencies** — the FT8 watering holes, the SSB calling frequencies, the QRP calling frequencies you like to monitor.
+- **Contest or special-event frequencies** — a batch you load before an event and clear afterward.
+- **Beacons or reference signals** — WWV and standard-frequency stations, or a local beacon you use to gauge propagation.
+
+Because the editor lets you work the whole list at once, it's easy to keep a tidy, well-named set of memories — and to re-load a different set for a different activity — far faster than editing them one by one on the radio's front panel. Naming each channel clearly is the secret to a memory list you'll actually use: 'FT8 20m' tells you far more at a glance than a bare frequency does.
+
+
+## A Safe Way to Work
+
+- **Read first**, always — so the table reflects the radio and you have a copy.
+- **Make your edits** in the table and review the whole list.
+- **Write** when you're satisfied — and remember it overwrites the radio's memories with the table.
+- **Verify** a change or two on the radio's own front panel after the first write, so you're confident before doing more.
+- **Use Cancel** if a read or write was started by mistake or seems stuck.
+
+
+## Troubleshooting
+
+- **"The table is empty."** You haven't read yet (or you're in Demo mode with no real radio). Click **Read All Channels**; on a real radio the channels fill in.
+- **"Read or Write seems stuck."** Click **Cancel**, confirm the radio is connected and on, and try again. A flaky USB connection or a busy CI-V bus (several programs sharing the radio) can slow transfers.
+- **"My edits didn't appear on the radio."** You must click **Write All Channels** — editing the table alone doesn't change the radio.
+- **"A channel went to the wrong frequency."** Check the Frequency (Hz) value is the full number of hertz with no dots (e.g. `146520000`, not `146.520`).
+- **"I overwrote channels I wanted to keep."** If you had Read earlier and didn't close the window, the earlier values may still be in the table's history on screen; otherwise re-enter them. This is why reading first (your backup) matters before a big write.
+- **"Nothing happens in Demo mode."** Demo has no real memories to read or write; connect a real radio (Serial or Remote) to use the editor for real.
+
+The next chapter covers the Awards window — tracking your DXCC entities, grid squares, and Worked All States progress.
+
+
+# 12. Awards Tracking
+
+*See your progress toward DXCC, Worked All States, and grid-square totals — from your own log and HRD.*
+
+> **In a nutshell** — Click the **Awards** button to see three live tiles — **DXCC entities**, **US states**, and **grid squares** — plus goal lines for DXCC (100 entities) and Worked All States (50 states), and a list of the entities you've worked. The totals come from your own IcomRigControl log, and from Ham Radio Deluxe too if you've enabled the HRD bridge. Click **Refresh** to recount after logging.
+
+
+## What These Awards Are
+
+Chasing awards is a big part of the hobby. IcomRigControl tracks progress toward the common ones:
+
+- **DXCC** (DX Century Club) — work 100 different **DXCC entities** (countries/territories, by the ARRL's list). The classic HF achievement.
+- **WAS** (Worked All States) — work all **50 US states**.
+- **Grid squares** — the count of distinct Maidenhead grid squares you've worked, the basis of VHF/UHF grid awards like VUCC and a fun number to watch grow.
+
+The Awards window doesn't apply for awards for you or replace the official confirmation process (that's LoTW and the awarding body) — it tells you where you stand, so you know what you still need and which new ones to chase.
+
+
+## Opening the Awards Window
+
+On the dashboard, click **Awards**. A window titled **Awards** opens, headed **Award progress**. At the top are three big number tiles, below them two goal lines, then a **Refresh** button and a scrolling list of the entities you've worked, with a status line at the bottom.
+
+> _[Figure: The Awards window: three tiles (DXCC entities, US states, grid squares) across the top, the DXCC and WAS goal lines below, a Refresh button, and the worked-entities list]_
+
+
+## The Three Progress Tiles
+
+Each tile is a big green number with a label:
+
+| Tile | Counts | Toward |
+| --- | --- | --- |
+| DXCC entities | How many distinct DXCC entities (countries) you've worked. | DXCC (goal 100) |
+| US states | How many of the 50 US states you've worked. | Worked All States (goal 50) |
+| grid squares | How many distinct Maidenhead grid squares you've worked. | Grid awards (VUCC, etc.) |
+
+
+## The DXCC and WAS Goal Lines
+
+Just below the tiles, two gold status lines turn the raw counts into plain progress against the goals:
+
+- **DXCC** — reads like **'72 / 100 entities for DXCC (28 to go)'** while you're working toward it, and **'100 / 100 entities — DXCC achieved! 🎉'** once you reach 100.
+- **WAS** — reads like **'38 / 50 states for WAS (12 to go)'**, and **'50 / 50 states — WAS achieved! 🎉'** when you complete all fifty.
+
+> **The 'to go' number is your shopping list.** — The '(N to go)' tells you exactly how many more entities or states you need — a handy nudge when you're deciding whether to chase a particular station on the DX cluster. The 'new one!' highlighting in the DX Cluster window is the live companion to these totals.
+
+
+## The Worked-Entities List
+
+Below the goal lines is a scrolling list of the DXCC entities you've already worked. It's your at-a-glance record of what's in the bag — scan it to see whether you still need a particular country before you spend time chasing a spot for it.
+
+
+## Where the Numbers Come From
+
+The totals are computed from your logged contacts — specifically from each contact's callsign (which gives the DXCC entity), its grid square, and its US state. Two sources feed in:
+
+- **IcomRigControl's own log** — every contact you've logged here.
+- **Ham Radio Deluxe (HRD)** — your HRD logbook history too, **if** you've turned on the HRD bridge in Settings.
+
+The status line at the bottom tells you which sources were counted — for example 'From 1,240 contacts (this app + 1,100 from HRD).' If the HRD bridge is off, it says so and invites you to enable it to include your HRD history.
+
+
+## Including Your HRD History
+
+If most of your operating history lives in Ham Radio Deluxe, enable the **HRD bridge** so the Awards window counts those contacts too — otherwise it only sees contacts logged in IcomRigControl. Turn it on in **Settings → Ham Radio Deluxe** (set the HRD Bridge toggle on and point it at your HRD logbook file); the Installation Guide's HRD chapter walks through it. Then your Awards totals reflect your whole operating life, not just contacts made in this program.
+
+> **Your own log always counts; HRD is a bonus.** — IcomRigControl's own log is always included. Adding HRD simply folds in your HRD history on top. If HRD is off, unavailable, or its database can't be read, the Awards window still works — it just counts this app's contacts only.
+
+
+## How a Contact Earns Credit
+
+For a contact to count toward each award, the relevant detail has to be in the log:
+
+- **DXCC entity** is worked out from the **callsign's prefix**, so every logged contact contributes automatically.
+- **Grid square** counts only if the contact has a **grid** logged — so fill in the Grid field (callsign lookup does this for you) when you log.
+- **US state** counts toward WAS only if the contact has a **state** logged — use the logger's two-letter **St** field for US contacts.
+
+> **Log the grid and state to get the credit.** — The DXCC count takes care of itself from callsigns, but grids and states only count if you record them. Let callsign lookup fill in the grid, and type the two-letter state for US stations, and your WAS and grid totals will climb as they should.
+
+
+## Refreshing
+
+The **Refresh** button recounts everything from the current log(s). Click it after logging new contacts (or after enabling the HRD bridge) to bring the tiles, goal lines, and list up to date. The window loads your worked history when it opens, and Refresh re-reads it on demand.
+
+
+## A Little About DXCC, WAS, and Grids
+
+**DXCC** — the DX Century Club — is amateur radio's best-known operating award: contact 100 different 'DXCC entities' and you've earned it. An entity is usually a country, but the list also counts certain islands, territories, and other separately-recognized places, so it's a bit larger and more particular than a simple country count. Working the first hundred is a milestone many operators chase for years; after that, people pursue DXCC 'Honor Roll' by working nearly all of the roughly 340 entities.
+
+**Worked All States (WAS)** is exactly what it sounds like: confirm contacts with all 50 US states. It's a popular, achievable goal on HF — and a satisfying first award for many operators — because every state is active, so it's more about patience and band conditions than chasing rare DX.
+
+**Grid squares** come from the Maidenhead locator system, which carves the world into lettered-and-numbered squares (like `FN31`). On VHF and UHF especially, working many grids is its own pursuit — the VUCC award counts them — and even on HF the running total is a fun measure of your reach. This is why logging the grid for each contact matters: it's the raw material for these totals.
+
+> **Use the window to plan, not just to admire.** — Before a contest or a band opening, glance at the goal lines and the worked-entities list to see what you still need. Then the DX cluster's 'new one!' highlighting points you straight at spots that would advance a total — the Awards window and the cluster are designed to work hand in hand.
+
+
+## A Note on the Entity List
+
+> **The DXCC country list is a curated set.** — IcomRigControl identifies DXCC entities from a built-in prefix table covering the common entities — not yet the full, exception-perfect official list. For everyday tracking this matches what you'd expect, but a few unusual prefixes or special cases may resolve differently than the official DXCC list. Treat the count as an excellent running guide; the official award still comes from the awarding body's confirmation. (A full country-file import is on the future list.)
+
+
+## Troubleshooting
+
+- **"The numbers look low / don't include my old contacts."** Those contacts are probably in HRD, not IcomRigControl's log. Enable the **HRD bridge** (Settings → Ham Radio Deluxe) and click **Refresh**; the status line will then show the HRD count.
+- **"My grid or state total isn't going up."** Grids and states only count when logged. Fill in the **Grid** (lookup does this) and the two-letter **St** field when you log, then **Refresh**.
+- **"I just logged a new one but the tile didn't change."** Click **Refresh** to recount.
+- **"A country I worked isn't shown / an entity looks wrong."** The entity list is a curated set (see the note above); unusual prefixes can resolve differently. The official award relies on LoTW/awarding-body confirmation regardless.
+- **"The status line says it couldn't read HRD."** Check the HRD Logbook database path and that the bridge is on — see the Installation Guide's HRD chapter. Your own log still counts in the meantime.
+- **"My worked total is higher than my confirmed total elsewhere."** That's normal and expected: this window counts what you've **worked** from your log, while confirmations (for the official award) come from LoTW once the other station uploads too. Use this window to see what you've worked; use LoTW to turn those into confirmed credit.
+
+The next chapter covers uploading your contacts to ARRL's Logbook of the World for award confirmation.
+
+
+# 13. Logbook of the World (LoTW)
+
+*Signing and uploading your contacts to ARRL's confirmation system, and seeing which are confirmed.*
+
+> **In a nutshell** — **Logbook of the World (LoTW)** is ARRL's free system for confirming contacts electronically. Once you've installed ARRL's **TQSL** program and pointed IcomRigControl at it (Settings → Logbook of the World), the QSO Logger's **Upload Log** button signs and sends your contacts, and **Check Confirmations** marks the ones the other stations have confirmed with a ✓. Setting up TQSL is a one-time job covered in the Installation Guide.
+
+
+## What LoTW Is
+
+**Logbook of the World (LoTW)** is a free service run by the ARRL (the US national amateur-radio association) where operators upload their logs and the system finds matching contacts — a 'confirmation' when both stations agree they worked each other. Those confirmations count toward awards like DXCC and Worked All States without mailing paper cards. To stop anyone uploading contacts in your name, every upload must be digitally **signed** with your personal certificate.
+
+ARRL provides a free program called **TQSL** (Trusted QSL) that holds your certificate and does the signing. IcomRigControl doesn't reinvent any of that — it simply hands your contacts to TQSL to sign and upload, and later asks LoTW which ones were confirmed.
+
+
+## The One-Time TQSL Setup
+
+Before any of this works, TQSL has to be installed and set up with your identity — a one-time process you do in TQSL and on the LoTW website:
+
+1. Install **TQSL** from ARRL's LoTW site and request a **Callsign Certificate** for your call (ARRL verifies your identity).
+2. In TQSL, load the certificate they issue and create a **Station Location** (your grid, state, and so on).
+3. In IcomRigControl, open **Settings → Logbook of the World** and set the **TQSL executable path** to where TQSL is installed (for example `C:\Program Files (x86)\TrustedQSL\tqsl.exe`), then **Save Settings**.
+
+> **The full walkthrough is in the Installation Guide.** — Getting the LoTW certificate and setting the TQSL path are covered step by step in the Installation Guide's 'Uploading to Logbook of the World' chapter. This chapter is about *using* LoTW from the logger once that setup is done. If the Upload/Check buttons report that TQSL isn't configured, finish that setup first.
+
+
+## Where the Controls Are
+
+The LoTW controls live in the **QSO Logger** window, in a section headed **Logbook of the World**. There are two buttons — **Upload Log** and **Check Confirmations** — and a status line that reports progress. The logger's contacts table also has a **LoTW** column where confirmations are marked.
+
+> _[Figure: The QSO Logger's Logbook of the World section: the Upload Log and Check Confirmations buttons with the LoTW status line, and the LoTW column in the contacts table]_
+
+
+## Uploading Your Log
+
+**Upload Log** sends your contacts to LoTW for matching:
+
+1. Click **Upload Log** in the QSO Logger.
+2. IcomRigControl writes your contacts to a file and hands it to **TQSL**, which **signs** it with your certificate (producing a signed file) and sends it to LoTW.
+3. The status line reports the result (for example, how many contacts were uploaded).
+
+> **TQSL does the signing — you may see it work.** — Because the actual signing and sending is TQSL's job, TQSL may briefly appear or run in the background when you upload. That's expected. All the cryptography and your private certificate stay inside TQSL; IcomRigControl only starts it with the right file.
+
+
+## Checking Confirmations
+
+**Check Confirmations** asks LoTW which of your contacts have been confirmed by the other station, and marks them in your log:
+
+1. Click **Check Confirmations**.
+2. IcomRigControl fetches your confirmed-contact records from LoTW and matches them against your log.
+3. Each confirmed contact gets a check mark (✓) in the **LoTW** column, and the status line summarizes what came back.
+
+> **A confirmation needs both stations.** — A contact is only confirmed when the **other** operator has also uploaded their log to LoTW and it matches yours. So a fresh contact may show no ✓ until the other station uploads — sometimes minutes, sometimes weeks later. Re-run Check Confirmations now and then to pick up new matches. A missing ✓ doesn't mean you did anything wrong.
+
+
+## The LoTW Column in Your Log
+
+In the logged-contacts table, the **LoTW** column shows a ✓ for each contact LoTW has confirmed (after you've run Check Confirmations). It's an at-a-glance view of which contacts are 'in the books' for award credit and which are still waiting on the other station. Contacts with no mark simply aren't confirmed yet.
+
+
+## How It Ties to Awards
+
+LoTW confirmations are what the awarding body counts toward DXCC, WAS, and the rest. The Awards window (previous chapter) shows your *worked* totals from your log; LoTW is how those worked contacts become *confirmed* and therefore credited. The two work together: the Awards window tells you what you've worked and still need; LoTW turns the worked ones into confirmed credit.
+
+
+## What IcomRigControl Does and Doesn't Do
+
+- **It does** hand your contacts to TQSL to sign and upload, and fetch confirmations to mark your log.
+- **It doesn't** hold your certificate or do the signing itself — that's entirely TQSL's, exactly as ARRL intends.
+- **It doesn't** change your local log based on LoTW — uploading and checking are one-way bonuses; your own log is the record and is never altered or risked by LoTW activity.
+
+
+## LoTW, Paper Cards, and Why It's Worth It
+
+Traditionally, confirming a contact meant mailing a paper **QSL card** to the other operator and waiting for theirs to come back — often months later, sometimes never, and at real cost in postage for DX. Awards like DXCC then required you to collect and submit those physical cards. Logbook of the World replaces that whole slow, expensive loop with an electronic match: both operators upload their logs, LoTW notices the contact appears in both, and the confirmation is instant and free. For a DX chaser working toward DXCC, that's the difference between years of card-chasing and same-week credit.
+
+LoTW doesn't make paper cards pointless — many operators still enjoy collecting them, and some awards or stations are paper-only — but for the major ARRL awards it is the fast, no-cost path, and it's why uploading your log regularly pays off. Every contact you upload sits ready to match the moment the other operator uploads theirs, so the more diligently you upload, the more confirmations quietly accumulate in your favor without any further effort.
+
+Because the matching happens on ARRL's servers, nothing about it touches your radio or your local log — it's purely a records service. IcomRigControl's role is just to make the upload and the confirmation-check one click each, so you never have to wrestle with files or the website by hand once TQSL is set up.
+
+
+## Good Habits
+
+- **Upload regularly** — after a session or at least now and then — so your contacts are in LoTW waiting to match the other stations'.
+- **Check Confirmations periodically** — confirmations trickle in as others upload, so a weekly check keeps your ✓ marks current.
+- **Keep TQSL current** — if your certificate expires, renew it in TQSL; IcomRigControl just calls TQSL, so a valid certificate there keeps uploads working.
+- **Remember your own log is the master** — LoTW is for credit, not for safekeeping; back up your Documents\IcomRigControl folder for that.
+
+
+## Troubleshooting
+
+- **"Upload Log does nothing / says TQSL isn't configured."** The **TQSL executable path** in Settings is wrong or TQSL isn't installed. Set the exact path to the TQSL program and confirm TQSL opens on its own. See the Installation Guide's LoTW chapter.
+- **"TQSL opens but the upload is rejected."** Your TQSL setup is incomplete or expired — the callsign certificate or station location is missing. Fix it inside TQSL (sign a test contact there), then upload again.
+- **"No contacts are showing ✓ after Check Confirmations."** Confirmations require the other station to have uploaded too. Give it time and re-check; also confirm your upload actually succeeded.
+- **"My certificate expired."** Renew it in TQSL (ARRL's process). IcomRigControl will work again as soon as TQSL has a valid certificate.
+- **"Did LoTW change my log?"** No. LoTW upload and confirmation-checking never alter your local log; Check Confirmations only adds the ✓ marks.
+- **"I uploaded the same contacts twice — is that a problem?"** No. LoTW ignores duplicates, matching each real contact once, so re-uploading an overlapping batch is harmless. When in doubt, upload again; you cannot create double confirmations.
+- **"Some old contacts never confirm no matter how long I wait."** The other operator may simply not use LoTW, or may have uploaded under a slightly different callsign, date, or band than you logged. That's outside IcomRigControl and TQSL; those contacts stay unconfirmed here, which doesn't affect your own log at all.
+- **"Can I still use paper QSL cards?"** Absolutely — LoTW and paper cards are independent. Use LoTW for fast, free electronic credit toward ARRL awards, and collect paper cards too if you enjoy them.
+
+The next chapter covers the other logging integrations — Ham Radio Deluxe, N1MM Logger+, and WSJT-X.
+
+
+# 14. Ham Radio Deluxe, N1MM & WSJT-X
+
+*Sharing your log with other popular programs — reading HRD, and exchanging contacts over the network.*
+
+> **In a nutshell** — IcomRigControl can share your log with three popular programs. The **Ham Radio Deluxe (HRD)** bridge reads your HRD logbook (feeding Awards and 'new one!' alerts) and writes new contacts into it. The **N1MM / WSJT-X** links use the network: one copies contacts those programs log *into* IcomRigControl's log, the other broadcasts your rig's frequency/mode out. All are one-way bonuses on top of your own local log, and you switch each on in Settings. Full setup is in the Installation Guide; this chapter is what they do day to day.
+
+
+## What These Integrations Do
+
+Most operators already use a logging or digital-mode program. Rather than replace them, IcomRigControl plays nicely alongside them, sharing contact data so you don't have to keep two logs by hand:
+
+- **Ham Radio Deluxe (HRD)** — a popular logging suite. IcomRigControl reads your HRD logbook (to know what you've worked) and adds new contacts to it.
+- **N1MM Logger+** — a widely-used contest logger. Contacts you make in N1MM can be copied into IcomRigControl's log.
+- **WSJT-X** — the standard FT8/digital program. QSOs you complete in WSJT-X can likewise be copied into IcomRigControl's log.
+
+
+## Your Own Log Is Always the Record
+
+> **Every contact is kept locally, no matter what.** — IcomRigControl's own log is the reliable record of your contacts, independent of HRD, N1MM, or WSJT-X. These integrations are one-way, best-effort **additions** — reading from or copying to the other program. If one is closed, unreachable, or misconfigured, your own log is unaffected and nothing is lost. None of them is ever something your log depends on.
+
+
+## Ham Radio Deluxe — the Logbook Bridge
+
+The HRD bridge connects to Ham Radio Deluxe's **Logbook** database two ways. It **reads** your worked history — the callsigns, bands, grids, and states you've logged in HRD — which feeds the **Awards** window and the DX cluster's **'new one!'** highlighting so they reflect your whole operating life, not just contacts made here. And it **writes** each contact you log in IcomRigControl into HRD too, so both logs stay in step.
+
+> **It reads a local HRD database file.** — The bridge reads HRD Logbook's local database file (a `.hrdsql` file on current HRD). It works with current HRD (v6.x) and older versions — IcomRigControl finds the right data automatically. If your HRD uses a networked server database instead of a local file, the bridge doesn't apply, and you simply rely on IcomRigControl's own log plus ADIF/LoTW.
+
+
+## Turning the HRD Bridge On
+
+1. Open **Settings → Ham Radio Deluxe**.
+2. Put the full path to your HRD Logbook database file in **HRD Logbook database path** (find it in HRD under Tools → Configure → Databases).
+3. Click the **HRD Bridge** toggle so it reads **HRD Bridge: ON**.
+4. Click **Save Settings**.
+
+The Installation Guide's 'Logging to Ham Radio Deluxe' chapter walks through finding the database path in detail.
+
+
+## What the HRD Bridge Gives You
+
+- **Awards reflect your HRD history** — open the Awards window and your DXCC/grid/state totals include your HRD contacts (the status line shows the HRD count).
+- **'New one!' is smarter** — the DX cluster flags a spot as new against your whole HRD history, not just this session.
+- **New contacts flow into HRD** — a contact logged here is added to your HRD logbook as a bonus, so you don't double-enter.
+
+
+## N1MM and WSJT-X — the Two UDP Links
+
+N1MM and WSJT-X exchange data with IcomRigControl over the network using UDP (a simple one-way messaging method). There are two independent links, in opposite directions:
+
+| Link | Direction | What it carries |
+| --- | --- | --- |
+| Receive (main) | N1MM / WSJT-X → IcomRigControl | Each contact you log there is copied into IcomRigControl's log. |
+| Send (optional) | IcomRigControl → N1MM / WSJT-X | Your rig's live frequency, mode, and transmit state, for another program to display. |
+
+Most people only need the **Receive** link, so that contacts logged in a contest (N1MM) or a digital session (WSJT-X) also land in IcomRigControl's own log. The **Send** link is optional and only useful if another program can display your rig's state.
+
+
+## Turning the N1MM/WSJT-X Links On
+
+1. Open **Settings → N1MM / WSJT-X Integration**.
+2. To receive contacts, turn **N1MM Receive** on and note the **Listen Port** (default `12070`).
+3. In N1MM (or WSJT-X), point its contact broadcast at this computer and that **same** port number — the ports must match, which is the whole trick.
+4. Optionally, to broadcast your rig state outward, enter a **Destination (IP:Port)** and turn **N1MM Send** on.
+5. Click **Save Settings**.
+
+> **The port numbers must match.** — A UDP link only works when both programs use the same port number and the right address (use `127.0.0.1` when they're on the same computer). If IcomRigControl listens on 12070, the other program must broadcast to 12070. The Installation Guide's 'Sharing Contacts with N1MM Logger+ and WSJT-X' chapter has the exact settings on each program's side.
+
+
+## They Share Data, They Don't Control the Radio
+
+> **These links can't change IcomRigControl's frequency or mode.** — The N1MM/WSJT-X UDP links are logging and status only — nothing they send changes IcomRigControl's frequency or mode. Those programs change bands by controlling the **radio directly** over a CAT connection, not through IcomRigControl. If you run them sharing the one radio (see the Installation Guide's 'Running Two Programs on One Radio'), IcomRigControl simply follows the radio and shows the new frequency — it reflects the radio, it isn't controlled by the other program.
+
+
+## Which Integration Should You Use?
+
+You don't need all of them — pick what matches how you operate:
+
+- **If Ham Radio Deluxe is your main logbook**, turn on the **HRD bridge** so IcomRigControl sees your whole history (Awards and 'new one!' become accurate) and adds new contacts to HRD. This is the most common choice for HRD users.
+- **If you run contests in N1MM**, turn on the **Receive** link so those contacts also land in IcomRigControl's log — a safety net in case anything happens to the contest log.
+- **If you run FT8/digital in WSJT-X**, turn on the **Receive** link the same way, so your FT8 contacts are captured here too.
+- **If you use none of these**, that's fine — IcomRigControl's own logger stands completely on its own.
+
+You can combine them freely: HRD for your master logbook while N1MM or WSJT-X feeds in session contacts, for instance. Each is an independent toggle in Settings.
+
+
+## Why Keep a Separate Local Log At All?
+
+If you already log in HRD or N1MM, it's fair to ask why IcomRigControl keeps its own log too. The reason is resilience, borrowed from emergency-communications practice: always have a backup that doesn't depend on anything else. External programs crash, get closed, have database problems, or aren't running when you make a quick contact. IcomRigControl's own log is written the instant you click Log QSO, on your own disk, with no dependency on any other program being healthy or even present. The integrations then layer convenience on top — but if every one of them failed at once, you would still have a complete, trustworthy log. That's a deliberate safety-first design, and it's why none of these integrations can ever be a point of failure for recording a contact.
+
+
+## Where Setup Lives
+
+This chapter is about what the integrations do once they're running. The step-by-step setup — finding the HRD database file, the exact N1MM and WSJT-X settings, matching the ports, and running everything alongside IcomRigControl — is in the **Installation Guide**: the 'Logging to Ham Radio Deluxe' and 'Sharing Contacts with N1MM Logger+ and WSJT-X' chapters, plus 'Running Two Programs on One Radio' for sharing the rig.
+
+
+## Troubleshooting
+
+- **"Awards and 'new one!' don't include my HRD contacts."** Turn the **HRD Bridge** on and set the correct **HRD Logbook database path** (Settings → Ham Radio Deluxe), then Refresh the Awards window.
+- **"Contacts logged in N1MM/WSJT-X don't appear in IcomRigControl."** The ports don't match. Confirm **N1MM Receive** is on, note the **Listen Port**, and point the other program's broadcast at that exact port (and the right address — `127.0.0.1` if same computer).
+- **"WSJT-X is sending on port 2237 but nothing arrives."** 2237 is WSJT-X's own protocol, which IcomRigControl doesn't read. Use WSJT-X's N1MM-style contact broadcast on its Reporting tab instead (Installation Guide).
+- **"Can N1MM/WSJT-X change my radio through IcomRigControl?"** No — the links are data-only (see the note above). To change bands from those programs, share the radio's CAT per the Installation Guide.
+- **"A contact didn't copy to HRD."** The write is best-effort and never blocks your own log. Confirm the HRD bridge is on and the database path is writable; your contact is safely in IcomRigControl's log regardless.
+- **"I stopped using one of these programs."** Just turn its toggle off in Settings and Save. IcomRigControl keeps logging to its own file as always.
+
+That completes Part III. The next part covers the digital modes — the CW keyer, CW and RTTY decode, and saving decoded text.

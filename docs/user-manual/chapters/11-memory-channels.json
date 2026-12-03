@@ -1,0 +1,129 @@
+{
+  "order": 11,
+  "title": "Memory Channels — The Bulk Editor",
+  "subtitle": "Read your radio's stored channels onto the computer, edit them all at once, and write them back.",
+  "in_this_chapter": [
+    "What memory channels are",
+    "Why edit them on the computer",
+    "Opening the editor",
+    "A tour of the window",
+    "The buttons",
+    "The channel table",
+    "Reading your radio's channels",
+    "Editing a channel",
+    "Adding a channel",
+    "Writing your changes back",
+    "What people store in memories",
+    "A safe way to work",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Open the **Memory Channel Editor**, click **Read All Channels** to pull your radio's stored channels onto the computer, edit the **Frequency (Hz)**, **Mode**, and **Name** right in the table (and **Add Channel** for new ones), then click **Write All Channels** to send them back to the radio. Reading first is also a handy way to back up what's in your radio before you change anything."}},
+
+    {"h1": "What Memory Channels Are"},
+    {"p": "Your radio can store a list of **memory channels** — preset frequencies, each with a mode and a short name — so you can recall a favorite repeater, net frequency, or calling frequency without dialing it in. On the radio's own front panel, editing these one at a time is slow and fiddly. The Memory Channel Editor lets you work with the whole list at once, on a big screen, with a proper keyboard."},
+    {"p": "Each channel holds three things you'll edit here: a **frequency**, a **mode**, and a **name** (a label like 'W1AW' or '2m Call'). The editor shows them in a table, one row per channel."},
+
+    {"h1": "Why Edit Them on the Computer"},
+    {"bullets": [
+      "**Speed** — type a dozen channels in the time it takes to thumb in one on the radio.",
+      "**Clarity** — see all your channels together, spot duplicates, and keep them tidy.",
+      "**Backup** — reading the channels onto the computer gives you a copy of what's in the radio before you change anything.",
+      "**Bulk changes** — add a batch of net or contest frequencies at once, then write them all back together."
+    ]},
+
+    {"h1": "Opening the Editor"},
+    {"p": "On the dashboard, click **Open Memory Editor**. A window titled **Memory Channel Editor** opens. It has a row of buttons across the top, a progress line, the channel table in the middle, and a channel count at the bottom. It stays open alongside the dashboard."},
+    {"screenshot": "The Memory Channel Editor window: the Read All Channels / Write All Channels / Add Channel / Cancel buttons across the top, the progress line, and the channel table with Ch, Frequency (Hz), Mode, and Name columns"},
+
+    {"h1": "A Tour of the Window"},
+    {"p": "The window is deliberately simple: buttons to move channels between the radio and the computer, a table you edit, and a count. The next two sections name every button and column."},
+
+    {"h1": "The Buttons"},
+    {"table": {
+      "headers": ["Button", "What it does"],
+      "widths": [1.9, 4.6],
+      "rows": [
+        ["Read All Channels", "Pulls every stored channel from the radio into the table. Do this first. A progress line shows how it's going."],
+        ["Write All Channels", "Sends the channels in the table back to the radio, overwriting the radio's memories with what's shown here."],
+        ["Add Channel", "Adds a new, empty row to the table for you to fill in."],
+        ["Cancel", "Stops a Read (or Write) that's in progress — useful if you started it by mistake or it's taking too long."]
+      ]
+    }},
+    {"p": "The **progress line** (just below the buttons) reports what's happening during a read or write — for example how many channels have transferred so far."},
+
+    {"h1": "The Channel Table"},
+    {"p": "Each row is one memory channel. The columns are:"},
+    {"table": {
+      "headers": ["Column", "What it is", "How to set it"],
+      "widths": [1.3, 2.4, 2.8],
+      "rows": [
+        ["Ch", "The channel number.", "Identifies the memory slot; read from the radio."],
+        ["Frequency (Hz)", "The channel's frequency, in hertz.", "Type the full number of hertz — e.g. `146520000` for 146.520 MHz."],
+        ["Mode", "The mode stored for that channel.", "Set it to the mode you want for that frequency (USB, FM, CW, and so on)."],
+        ["Name", "A short label for the channel.", "A name that helps you recognize it — '2m Call', 'W1AW', 'FT8 20m'."]
+      ]
+    }},
+    {"callout": {"kind": "note", "label": "Frequency is in hertz here too.", "text": "Like the dashboard's frequency box, the Frequency (Hz) column takes the plain number of hertz — no dots or commas. 146.520 MHz is `146520000`; 14.074 MHz is `14074000`. This keeps the value exact."}},
+    {"p": "The count at the very bottom shows how many channels are loaded — for example '**40 channels loaded**' — so you can see the list filled in after a read."},
+
+    {"h1": "Reading Your Radio's Channels"},
+    {"steps": [
+      "Click **Read All Channels**.",
+      "Watch the progress line as the channels transfer from the radio into the table. A radio with many memories takes a few moments.",
+      "When it finishes, the table is filled and the count shows how many channels loaded."
+    ]},
+    {"callout": {"kind": "tip", "label": "Read first — it's your backup.", "text": "Always Read before you edit. It both fills the table with your real channels (so you edit the truth, not a blank slate) and gives you a copy of what the radio currently holds, in case you want to put it back."}},
+
+    {"h1": "Editing a Channel"},
+    {"p": "Once the table is filled, edit any channel right in place:"},
+    {"steps": [
+      "Click the cell you want to change — **Frequency (Hz)**, **Mode**, or **Name**.",
+      "Type the new value (remember frequency is in hertz).",
+      "Move to the next cell or channel and repeat. Your edits stay in the table until you write them back — the radio isn't changed yet."
+    ]},
+    {"callout": {"kind": "important", "label": "Editing the table doesn't change the radio — yet.", "text": "Changes you make in the table live only on the computer until you click **Write All Channels**. That means you can edit freely, review the whole list, and only commit when you're happy. It also means closing the window without writing discards your edits (but not the radio's actual memories, which are untouched until a write)."}},
+
+    {"h1": "Adding a Channel"},
+    {"steps": [
+      "Click **Add Channel**. A new empty row appears in the table.",
+      "Fill in its **Frequency (Hz)**, **Mode**, and **Name**.",
+      "Add as many as you like, then write them all back together."
+    ]},
+
+    {"h1": "Writing Your Changes Back"},
+    {"p": "When the table looks right, click **Write All Channels** to send everything to the radio. The progress line shows it transferring."},
+    {"callout": {"kind": "warning", "label": "Write All Channels overwrites the radio's memories.", "text": "Writing replaces the radio's stored channels with what's in the table. If you deleted or changed rows, those changes take effect on the radio. This is exactly why you **Read first** — so the table starts as a faithful copy and you only change what you mean to. If in doubt, Read, make one small change, Write, and confirm on the radio before doing a big batch."}},
+
+    {"h1": "What People Store in Memories"},
+    {"p": "Memory channels shine for anything you return to often, so you can jump straight there instead of remembering and dialing a frequency. Common uses:"},
+    {"bullets": [
+      "**Repeaters** — especially on the IC-705's VHF/UHF, where a channel can hold the output frequency, mode (FM), and a name like 'W1AW 2m'.",
+      "**Nets** — the weekly net frequencies you check into, each named so you recognize it at a glance.",
+      "**Calling frequencies** — the FT8 watering holes, the SSB calling frequencies, the QRP calling frequencies you like to monitor.",
+      "**Contest or special-event frequencies** — a batch you load before an event and clear afterward.",
+      "**Beacons or reference signals** — WWV and standard-frequency stations, or a local beacon you use to gauge propagation."
+    ]},
+    {"p": "Because the editor lets you work the whole list at once, it's easy to keep a tidy, well-named set of memories — and to re-load a different set for a different activity — far faster than editing them one by one on the radio's front panel. Naming each channel clearly is the secret to a memory list you'll actually use: 'FT8 20m' tells you far more at a glance than a bare frequency does."},
+
+    {"h1": "A Safe Way to Work"},
+    {"bullets": [
+      "**Read first**, always — so the table reflects the radio and you have a copy.",
+      "**Make your edits** in the table and review the whole list.",
+      "**Write** when you're satisfied — and remember it overwrites the radio's memories with the table.",
+      "**Verify** a change or two on the radio's own front panel after the first write, so you're confident before doing more.",
+      "**Use Cancel** if a read or write was started by mistake or seems stuck."
+    ]},
+
+    {"h1": "Troubleshooting"},
+    {"bullets": [
+      "**\"The table is empty.\"** You haven't read yet (or you're in Demo mode with no real radio). Click **Read All Channels**; on a real radio the channels fill in.",
+      "**\"Read or Write seems stuck.\"** Click **Cancel**, confirm the radio is connected and on, and try again. A flaky USB connection or a busy CI-V bus (several programs sharing the radio) can slow transfers.",
+      "**\"My edits didn't appear on the radio.\"** You must click **Write All Channels** — editing the table alone doesn't change the radio.",
+      "**\"A channel went to the wrong frequency.\"** Check the Frequency (Hz) value is the full number of hertz with no dots (e.g. `146520000`, not `146.520`).",
+      "**\"I overwrote channels I wanted to keep.\"** If you had Read earlier and didn't close the window, the earlier values may still be in the table's history on screen; otherwise re-enter them. This is why reading first (your backup) matters before a big write.",
+      "**\"Nothing happens in Demo mode.\"** Demo has no real memories to read or write; connect a real radio (Serial or Remote) to use the editor for real."
+    ]},
+    {"p": "The next chapter covers the Awards window — tracking your DXCC entities, grid squares, and Worked All States progress."}
+  ]
+}

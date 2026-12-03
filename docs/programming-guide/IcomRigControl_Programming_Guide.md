@@ -2,7 +2,7 @@
 
 *How and why the code works — a developer and maintainer's code book, grounded in the real source.*
 
-*Generated December 02, 2026 · Markdown is the living source of truth.*
+*Generated December 03, 2026 · Markdown is the living source of truth.*
 
 
 ---
@@ -343,3 +343,298 @@ The exact-bytes theory is the one that catches a layout mistake, because its exp
 > **Design takeaways** — BCD keeps the bytes legible — hex matches digits. Frequencies are five bytes least-significant-first; CTCSS tones are three bytes in a fixed digit order that must be read from the manual, not guessed. Encoders are pure functions, so both directions are pinned by tiny tests, and the exact-bytes tests double as a record of the verified layout.
 
 > **Maintainer's rule** — Before you write any byte layout into `BcdCodec` — or any command byte, coordinate, or protocol constant anywhere — extract it from the definitive source (the radio's CI-V reference, a datasheet, the real file), then add an exact-value test whose expected bytes come from that source. 'It looked right' and 'the build passed' are not verification. 'Checked against the manual, and here is the test' is.
+
+
+# 4. The Transport Seam
+
+*The one small interface that stands between the whole program and the physical radio — and is the reason the entire stack can be tested with no hardware attached.*
+
+> **What this is / What it's for** — Every byte to or from the radio passes through one tiny interface, `ICivTransport`. This chapter explains that interface, the four things that implement it (real serial, network, demo, and test fake), and the two details of the real serial version that matter most: how it serializes concurrent writers and how it delivers received bytes.
+
+> **In one sentence** — `ICivTransport` abstracts 'the connection to the radio' down to open, close, write, and a data-received event, so nothing above it depends on `System.IO.Ports` — and a fake transport can stand in for the radio in every test.
+
+
+## What the Transport Is
+
+The frame builder from Chapter 2 produces `byte[]` frames but never sends them anywhere — it has no I/O. Something has to actually carry those bytes down a wire to the radio and carry the radio's reply back. That something is the **transport**. It is the single point of contact between the program and the physical world, and it is deliberately tiny: four methods and one event.
+
+> **Jargon, in plain words** — A **transport** is the layer that moves bytes over a physical or network link, without understanding what they mean. A **seam** (a testing term) is a place where you can substitute one implementation for another without changing the code around it. `ICivTransport` is both: the transport, and the seam the tests exploit.
+
+
+## The Interface
+
+The whole contract lives in `IcomRigControl.CivEngine/ICivTransport.cs`:
+
+```
+public interface ICivTransport : IAsyncDisposable
+{
+    bool IsOpen { get; }
+
+    event EventHandler<byte[]>? DataReceived;
+
+    Task OpenAsync(CancellationToken ct = default);
+    Task CloseAsync();
+    Task WriteAsync(byte[] data, CancellationToken ct = default);
+}
+```
+
+That is the entire surface. You open the connection, you write frames to it, you subscribe to `DataReceived` to get bytes back, and you close (or dispose) it when done. Notice what is absent: there is no 'read a frame' method, no notion of a command or a reply, nothing about CI-V at all. The transport moves raw bytes; understanding them is the layer above's job. The interface's own XML summary states the purpose plainly — it exists 'so CivEngine and RigModel never depend on `System.IO.Ports` directly' and is 'what allows unit testing without real hardware attached.'
+
+
+## Why It Is an Interface
+
+A radio connection could have been a concrete class that opens a serial port directly. Making it an interface buys two things the project depends on heavily. First, **independence from the physical layer**: the radio might be reached over USB serial today and over a TCP network link tomorrow (Phase 9's remote mode), and neither CivEngine nor the Transceiver needs to know which — they hold an `ICivTransport` and call `WriteAsync`. Second, and more important, **testability**: because the seam is an interface, a test supplies a fake transport that records what was written and plays back canned replies, and the entire stack above — frame building, the Transceiver's read loop, the Services — runs exactly as it would against a real radio, at full speed, with nothing plugged in.
+
+> **Why it matters** — This one seam is why the project can carry hundreds of tests. Every test of the Transceiver, the loggers, the APRS beacon, and the network relay runs against a fake transport. Without the interface, testing any of that would require a radio on the bench and a human watching it. The seam converts 'manually verify on hardware' into 'assert the exact bytes in a unit test.'
+
+
+## The Four Implementations
+
+Four classes implement `ICivTransport`, each for a different context:
+
+| Implementation | Project | Role |
+| --- | --- | --- |
+| SerialCivTransport | CivEngine | The real thing: a USB/serial CI-V connection via System.IO.Ports. |
+| TcpCivTransport | RigModel | The Phase 9 network client — the radio reached over a TCP link instead of a local cable (its own chapter covers the protocol). |
+| DemoCivTransport | UI/Demo | A canned-data stand-in used to demonstrate and screenshot the app with no radio. |
+| FakeCivTransport | Tests | The test double: records written frames and lets a test inject incoming bytes. |
+
+That the network client is just another transport is the quiet payoff of the design: remote operation did not require reworking the command layer, only a new implementation of this one interface. Everything above `ICivTransport` is identical whether the radio is on the desk or across the internet.
+
+
+## The Serial Transport
+
+`SerialCivTransport` wraps `System.IO.Ports.SerialPort`. Opening configures the port to CI-V's defaults and starts a background read loop:
+
+```
+_port = new SerialPort(_portName, _baudRate)
+{
+    DataBits = 8,
+    Parity = Parity.None,
+    StopBits = StopBits.One,
+    Handshake = Handshake.None,
+    ReadTimeout = 500,
+    WriteTimeout = 500
+};
+_port.Open();
+
+_readCts = new CancellationTokenSource();
+_readTask = Task.Run(() => ReadLoopAsync(_readCts.Token), CancellationToken.None);
+```
+
+The default baud rate is 115200, and the framing is 8-N-1 (eight data bits, no parity, one stop bit) with no hardware handshake — the Icom CI-V defaults. The background `ReadLoopAsync` runs for the life of the connection, reading bytes as they arrive and raising them to subscribers; `CloseAsync` cancels that loop, closes and disposes the port, and tears down the cancellation source cleanly.
+
+
+## The Write Gate
+
+One detail in `SerialCivTransport` is worth its own section because it is a real concurrency hazard, caught and commented in the code. Several parts of the program write to the radio independently and asynchronously — the meter poll loop, the spectrum-scope sweep loop, and user commands from the UI all call `WriteAsync` on their own schedules. `SerialPort.Write` is not safe for concurrent callers, so two frames written at once would interleave their bytes into a corrupt CI-V frame. A semaphore serializes them:
+
+```
+// SerialPort.Write is not safe for concurrent writers. The meter poll loop,
+// the scope sweep loop, and UI commands all write independently, so their
+// frames must be serialized or the bytes interleave into corrupt CI-V frames.
+private readonly SemaphoreSlim _writeGate = new(1, 1);
+
+public async Task WriteAsync(byte[] data, CancellationToken ct = default)
+{
+    if (_port is not { IsOpen: true })
+        throw new InvalidOperationException("Transport is not open.");
+
+    await _writeGate.WaitAsync(ct);
+    try
+    {
+        _port.Write(data, 0, data.Length);
+    }
+    finally
+    {
+        _writeGate.Release();
+    }
+}
+```
+
+The `SemaphoreSlim(1, 1)` admits exactly one writer at a time; everyone else awaits their turn. The `try/finally` guarantees the gate is released even if the write throws, so one failed write can never deadlock every future one. This is the sort of bug that is invisible until the radio is busy — meters polling while the scope sweeps while the operator tunes — and then produces mysterious, intermittent corruption. Naming it in a comment at the gate keeps the next maintainer from 'simplifying' the semaphore away.
+
+> **Jargon, in plain words** — A **semaphore** is a gate that admits a fixed number of users at once; `(1, 1)` means one — a mutual-exclusion lock, held across an `await`. Serializing means the writes happen one after another, never overlapping, so each CI-V frame reaches the port whole.
+
+
+## The Receive Model
+
+The transport does not return replies from `WriteAsync`; instead it pushes received bytes to anyone listening on `DataReceived`. This event-based model fits CI-V's reality: the radio also sends unsolicited frames (it echoes commands on the shared bus, and it streams scope waveform data continuously), so a request/response return value would not capture everything that arrives. The Transceiver subscribes to `DataReceived`, accumulates bytes, splits them into complete `FE FE … FD` frames, and dispatches each — which is the subject of the next chapter.
+
+> **Design takeaways** — The transport is a four-method interface that moves raw bytes and nothing more. Keeping it that small is what lets serial, network, demo, and fake all satisfy it, and lets every layer above be tested against the fake. The serial implementation adds exactly two responsibilities of its own — a write gate so independent writers cannot corrupt a frame, and a background read loop that raises bytes as an event.
+
+> **Maintainer's rule** — Never let a layer above reach around the transport to touch `System.IO.Ports`, a socket, or any real device directly, and never add protocol meaning to the transport — it moves bytes, it does not know what they are. Keep `ICivTransport` tiny; every method you add is a method all four implementations (including the test fake) must honor, and the test fake is the whole point.
+
+
+# 5. Reading the Radio: the Transceiver
+
+*The one class the rest of the program talks to — turning CI-V frames into clean C# properties and events, polling the meters, and guaranteeing it will never key a radio it has been told to keep quiet.*
+
+> **What this is / What it's for** — `Transceiver` is the top of the RigModel layer and the single class Services and the UI are allowed to talk to. This chapter shows how it presents the radio as ordinary C# — properties like `FrequencyHz` and events like `MeterUpdated` — while underneath it builds frames, polls meters on a background loop, correlates replies to requests over an event-based transport, and enforces the central 'won't transmit' guarantee.
+
+> **In one sentence** — The Transceiver is the façade over CI-V: it owns the transport, the frame builder, and the frame parser, and it converts 'the radio' into properties you read, methods you call, and events you subscribe to — with a hard guard that refuses to key the radio whenever transmit is inhibited.
+
+
+## The Facade
+
+Everything below the Transceiver — frames, BCD, the transport — exists to serve this class, and everything above it (Services, UI) goes through it. Its own summary says so: 'This is the only class that Services and UI should ever talk to directly.' It owns the three CivEngine pieces and wires itself to the transport's receive event in its constructor:
+
+```
+public Transceiver(ICivTransport transport, RadioModel model)
+{
+    _transport = transport;
+    _radioAddress = model switch
+    {
+        RadioModel.IC7300MK2 => CivCommands.Addr7300Mk2,
+        RadioModel.IC705 => CivCommands.Addr705,
+        _ => CivCommands.Addr7300
+    };
+    _builder = new CivFrameBuilder(_radioAddress);
+    _parser = new CivFrameParser();
+
+    _transport.DataReceived += OnDataReceived;
+}
+```
+
+This is the exact place the three-radio design pays off: the `RadioModel` enum maps to one of the three CI-V addresses, that address configures the builder, and nothing else in the class — or anywhere above it — mentions a specific radio again. Swap the enum value and the same code drives a different radio.
+
+> **Jargon, in plain words** — A **facade** is a single simple class that hides a more complicated subsystem behind it. A **property** is a value you read or set as if it were a field (`tx.FrequencyHz`). An **event** is something a class raises that others subscribe to, so they are notified when it happens (`tx.MeterUpdated += …`).
+
+
+## Properties and Events
+
+The radio's state is exposed as properties with private setters — readable by anyone, writable only from inside the Transceiver, which keeps them a faithful mirror of the radio rather than something a caller can desync. Change notifications go out as events. The main ones:
+
+| Reads as a property | Announces via an event |
+| --- | --- |
+| FrequencyHz, Mode, PttActive | FrequencyChanged, ModeChanged, PttChanged |
+| SMeterDbm / SMeterS, RfPowerPercent, SwrRatio, AlcLevel, SupplyVoltage, CurrentDraw | MeterUpdated (a single MeterSnapshot carrying all meters at once) |
+| IsScopeRunning, CurrentSpanHz, LastWaveform | WaveformUpdated (the latest decoded sweep) |
+| IsConnected, TransmitInhibited | — (polled / set directly) |
+
+A consumer can either read a property on demand (the headless web server polls `FrequencyHz`) or subscribe to an event and react (the dashboard redraws meters on every `MeterUpdated`). Bundling all meters into one `MeterSnapshot` per poll, rather than firing six separate events, gives subscribers a single coherent picture of the radio at one instant.
+
+
+## Writing: the Optimistic Update
+
+A write method follows one shape: build the frame, send it, update the mirrored property, raise the change event. Setting the frequency is the template:
+
+```
+public async Task SetFrequencyAsync(long hz, CancellationToken ct = default)
+{
+    var frame = _builder.SetFrequency(hz);
+    await _transport.WriteAsync(frame, ct);
+    FrequencyHz = hz;
+    FrequencyChanged?.Invoke(this, hz);
+}
+```
+
+This is an *optimistic* update: the property is set to the value just sent, on the assumption the radio accepted it, rather than waiting to read it back. That keeps the UI instant and the code simple. If the radio's own front panel changes the frequency instead, the periodic `RefreshFrequencyAndModeAsync` read brings the property back in line — so the optimistic value is a prediction that a later read confirms or corrects, never a permanent source of truth.
+
+
+## The Transmit-Inhibit Guard
+
+The most safety-critical property is `TransmitInhibited`. When it is true, the Transceiver refuses to key the radio through any path — PTT, the CW keyer, voice memory, and therefore the APRS beacon and remote-audio transmit, which all key through these methods. Un-keying and stop commands are always allowed. The guard is a single early return at the top of every keying method:
+
+```
+public async Task SetPttAsync(bool transmit, CancellationToken ct = default)
+{
+    // Receive-only guard: refuse to KEY (always allow un-key, for safety).
+    if (transmit && TransmitInhibited) return;
+
+    var frame = _builder.SetPtt(transmit);
+    await _transport.WriteAsync(frame, ct);
+    PttActive = transmit;
+    PttChanged?.Invoke(this, transmit);
+}
+```
+
+`SendCwMessageAsync` and `SendVoiceMemoryAsync` carry the same `if (TransmitInhibited) return;` guard; the stop/abort and un-key paths deliberately do not, so the radio can always be silenced. Because every transmit path in the whole program is ultimately one of these Transceiver methods, this one property is a provable, central 'this program will not transmit' guarantee — the mechanism that lets IcomRigControl share a radio with another program (such as APRS-Command) by cleanly handing over who owns the air.
+
+> **Why it matters** — Transmit safety cannot be spread across the UI and every feature that keys the radio — each of those would be a place to forget the check. Routing all keying through the Transceiver and guarding it there makes the guarantee auditable: to prove the program can be silenced, you inspect these few methods, not the whole code base. Any new transmit feature MUST key through a guarded Transceiver method, never build its own PTT frame.
+
+
+## Reading: Correlating a Reply to a Request
+
+Reading is harder than writing because the transport is event-based: replies arrive later, on the receive event, not as a return value from the read. To offer a clean `await`-able read, the Transceiver parks a `TaskCompletionSource` for the reply it expects, sends the read, and waits with a timeout:
+
+```
+_pendingFreqResponse = new TaskCompletionSource<long>();
+await _transport.WriteAsync(_builder.ReadFrequency(), ct);
+var (freqOk, capturedFreq) = await WaitWithTimeout(_pendingFreqResponse.Task, 500, ct);
+_pendingFreqResponse = null;
+
+if (!freqOk)
+{
+    return null;   // no reply in 500 ms -> treat the channel as empty
+}
+```
+
+When the matching reply frame arrives, the receive path calls `_pendingFreqResponse?.TrySetResult(...)`, completing the awaited task. `WaitWithTimeout` races the reply against a `Task.Delay`, so a channel that never answers yields `null` after 500 ms rather than hanging. This is how `ReadMemoryChannelAsync` decides an empty memory channel from a programmed one — silence is the answer — and how `ReadAllMemoriesAsync` walks channels 1–99, keeping only those that respond.
+
+> **Jargon, in plain words** — A **TaskCompletionSource** is a promise you hold one end of: code can `await` its `.Task`, and some other code completes it later with `TrySetResult`. It is the standard way to turn an event-driven callback ('a reply arrived') into something you can `await` in a straight line.
+
+
+## The Polling Loop and Resilience
+
+Meters are not pushed by the radio; they must be asked for. `StartPolling(interval)` launches a background loop that, each tick, requests all six meters and raises one `MeterSnapshot`:
+
+```
+private async Task PollOnceAsync(CancellationToken ct)
+{
+    await _transport.WriteAsync(_builder.ReadSMeter(), ct);
+    await _transport.WriteAsync(_builder.ReadPower(), ct);
+    await _transport.WriteAsync(_builder.ReadSwr(), ct);
+    await _transport.WriteAsync(_builder.ReadAlc(), ct);
+    await _transport.WriteAsync(_builder.ReadVoltage(), ct);
+    await _transport.WriteAsync(_builder.ReadCurrent(), ct);
+    // … build MeterSnapshot from the latest decoded values, then:
+    MeterUpdated?.Invoke(this, snapshot);
+}
+```
+
+The loop that drives it is deliberately unkillable by a transient fault. A failed poll — a momentary USB hiccup, a malformed reply — is swallowed so the loop keeps running:
+
+```
+catch (OperationCanceledException)
+{
+    break;
+}
+catch
+{
+    // Swallow transient poll errors (per CLAUDE.md: log, don't crash the loop).
+}
+```
+
+This is the backup-of-record principle from Chapter 1 reaching into the meter loop: a service polling the radio must never throw back in a way that kills reception. Only cancellation breaks the loop; everything else is tolerated and retried on the next tick. The spectrum-scope loop (`ScopeLoopAsync`) follows the identical pattern.
+
+
+## Receiving: ApplyFrame and the Echo Bug
+
+Incoming bytes flow from the transport's `DataReceived` event into `OnDataReceived`, which feeds them to the parser to split into complete frames, then hands each to `ApplyFrame`. `ApplyFrame` is a switch on the command byte that decodes the payload, updates the right property, raises the right event, and completes any pending read. Two defensive details in it earned their comments the hard way.
+
+First, **echo suppression**. On the IC-7300's CI-V bus — including over USB — every byte the controller sends is echoed back. An echoed request (say, our own `ReadFrequency`) comes back carrying the controller's address in its From field and no data. Acting on it is wrong, and for an echoed `ReadFrequency` it was once fatal:
+
+```
+// Genuine radio replies always come From the radio.
+if (frame.From == CivCommands.AddrController)
+    return;
+```
+
+The comment records the incident: an echoed `ReadFrequency` with empty data used to crash `BcdCodec.DecodeFrequency` with an index-out-of-range that escaped the read loop and killed all further reception. Second, and belt-and-suspenders to the same end, the frequency case guards the payload length before decoding (`if (frame.Data.Length >= 5)`), and the mode and PTT cases check for a non-empty payload, so a short or malformed reply can never crash the receive path.
+
+> **Why it matters** — A crash on the receive thread does not just drop one reply — it kills the loop that receives everything, silently, and the radio appears to go dead. The two guards here encode a rule the whole receive path lives by: a frame from the wire is untrusted input; validate its origin and its length before you act on it, because the cost of not doing so is total, quiet loss of reception.
+
+
+## Threading
+
+The polling and scope loops run on background threads (`Task.Run`), and the receive path runs on the transport's read thread. The Transceiver therefore raises its events on whatever background thread did the work, and — importantly — it never references any UI type to do so. That is the layer rule in Chapter 1 made physical: RigModel cannot reach for a dispatcher because it does not depend on the UI framework. Marshaling an event onto the UI thread before touching a control is the view-model's job, covered in the UI chapter. Keeping that concern out of the Transceiver is exactly what lets the class be tested with no UI present.
+
+
+## Clean Shutdown
+
+`DisposeAsync` stops the loops, then *awaits* them so shutdown does not leave fire-and-forget tasks running against a transport that is about to be disposed, unsubscribes from the receive event, and disposes the transport. A cancellation exception while awaiting the stopped loops is expected and swallowed. The result is a radio model that starts cleanly, tolerates faults while running, and tears down without leaks.
+
+> **Design takeaways** — The Transceiver is the façade: the one class above CivEngine that Services and UI use. Writes are optimistic and event-announced; reads are correlated to requests with a TaskCompletionSource and a timeout; meters come from a resilient background poll that only cancellation can stop; incoming frames are validated for origin and length before use. All keying funnels through guarded methods so `TransmitInhibited` is a provable silence guarantee, and no UI type is ever referenced, so the whole class tests against a fake transport.
+
+> **Maintainer's rule** — Every new transmit path keys through a guarded Transceiver method — never build a PTT or keyer frame elsewhere. Every background loop catches its own transient errors and breaks only on cancellation. Every handler of a frame from the wire checks the frame's origin and payload length before acting. Break any of these and you lose, respectively, the transmit guarantee, the meter loop, or the entire receive path.

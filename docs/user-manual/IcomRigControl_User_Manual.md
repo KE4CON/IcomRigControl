@@ -2078,3 +2078,541 @@ Because every Save makes a new, timestamped file, the Decoded folder gradually f
 - **"The text runs together with odd line breaks in an old editor."** Very old editors can mishandle line endings; open the file in a current editor (Notepad, TextEdit, or any modern one) and it displays correctly.
 
 That completes Part IV. The next part moves into chasing DX — the DX Cluster, spot alerts, propagation, grey-line timing, and push alerts.
+
+
+# 19. The DX Cluster
+
+*A live feed of who's on the air where — with one-click tuning, 'new one!' highlighting, and spot posting.*
+
+> **In a nutshell** — A **DX cluster** is a shared, live list of stations other operators are hearing right now. Open the **DX Cluster** window, enter a cluster **Host** and your **Login call**, click **Connect**, and spots stream in. Click **Tune** on any spot to jump the radio straight to it. A gold **★** marks spots that would be a 'new one' for you, and you can post your own spots with the **Spot It** button.
+
+
+## What a DX Cluster Is
+
+A DX cluster is a worldwide network where operators post 'spots' — short reports saying 'I'm hearing this station on this frequency right now.' Connect to one and you get a live stream of what's active across the bands, contributed by hams everywhere. It's the fastest way to find rare DX, see which bands are open, and pounce on a station the moment someone hears it — without endlessly tuning around yourself.
+
+IcomRigControl connects to a cluster over the internet, shows the spots in a table, lets you click straight onto any of them, highlights the ones you still need, and lets you contribute spots back to the network.
+
+
+## Opening the Window
+
+On the dashboard, click **DX Cluster**. A window titled **DX Cluster** opens. Along the top are the connection controls; below them a 'report a spot' row; then the live spots table; and a spot count at the bottom. It stays open beside the dashboard so you can watch the waterfall and your meters while spots roll in.
+
+> _[Figure: The DX Cluster window: the Host/Port/Login call connection row with Connect, the ★ New only filter and new count, the 'Report a spot' row, and the spots table with UTC/kHz/DX/Comment/Spotter columns and Tune buttons]_
+
+
+## Connecting to a Cluster
+
+1. In the **Host** box, enter a cluster address (for example `dxc.nc7j.com`), and set the **Port** if needed.
+2. In **Login call**, enter your callsign — clusters identify you by your call.
+3. Click **Connect**. Spots begin appearing in the table as they come in.
+4. Click **Disconnect** when you're done.
+
+> **Your cluster settings are remembered.** — The host, port, and login call are saved, so next time you just click Connect. You can also set them ahead of time in Settings. If you don't have a favorite cluster, a public one like the example host is a fine place to start.
+
+
+## The Connection Fields
+
+| Field | What to enter |
+| --- | --- |
+| Host | The cluster's internet address (e.g. `dxc.nc7j.com`). This is the server you connect to. |
+| Port | The cluster's port number (clusters use a telnet port; the default is filled in for you). |
+| Login call | Your callsign — the cluster uses it to log you in and attribute any spots you post. |
+
+
+## The Spots Table
+
+Each row is one spot — someone, somewhere, reporting a station they're hearing. The columns are:
+
+| Column | Shows |
+| --- | --- |
+| UTC | The time the spot was posted (in UTC). |
+| kHz | The frequency the spotted station is on, in kilohertz. |
+| DX | The callsign of the station being spotted — with a gold ★ in front if it's a 'new one' for you. |
+| Comment | The spotter's note (mode, signal, split info, and so on). |
+| Spotter | The callsign of the operator who posted the spot. |
+| Tune | A button that jumps your radio to this spot's frequency. |
+
+Spots scroll in newest-first as they arrive, so the top of the table is always the latest activity.
+
+
+## Reading a Spot
+
+The **Comment** field is where spotters pack useful detail in shorthand. Learning to read it saves you time and tells you *how* to work the station, not just where:
+
+- **A mode** — 'FT8', 'CW', 'SSB', 'RTTY' — tells you what you'll need to be set up for before you tune there.
+- **'UP' or 'up 2' / 'QSX 5'** means the DX is working **split** — listening higher than their transmit frequency. You'd transmit up by that amount, not on their frequency. (Rare DX almost always runs split to manage the pileup.)
+- **A signal note** — '599', 'loud', 'weak', 'building' — hints at whether it's workable from your area.
+- **'NOW', 'QRT', 'gone'** — whether it's active this moment or has stopped.
+- **The Spotter's call and location** hint at whether the station is reaching your part of the world — a spotter near you hearing it is encouraging.
+
+> **Split operation, in brief.** — If a comment says 'UP', don't call on the DX's frequency — they're listening higher up. Set your radio to split and transmit in their listening range. Working split correctly is the key to cracking a big pileup; a spot's comment is often how you learn they're running it.
+
+
+## Click Tune to Jump to a Spot
+
+The window's reminder says it all: **'Click Tune on any spot to QSY the radio to it.'** ('QSY' is ham shorthand for 'change frequency.') When a spot looks interesting, click its **Tune** button and the radio jumps straight to that station's frequency — no typing, no dialing. It's the fastest path from 'someone's hearing a rare one' to 'I'm listening to it too.'
+
+1. Spot a station you want in the table.
+2. Click its **Tune** button.
+3. The radio QSYs to that frequency; check the big readout and start listening. Fine-tune by ear or with Zero Beat (for CW) as needed.
+
+> **Tune, then look at the waterfall.** — After clicking Tune, glance at the spectrum waterfall — you'll often see the spotted station right there, and can nudge exactly onto it. The cluster tells you where to look; the waterfall confirms it.
+
+
+## The ★ 'New One!' Markers
+
+A gold **★** in front of a spot's callsign means working that station would be a **'new one'** for you — a DXCC entity you haven't worked yet, based on your own log (and your Ham Radio Deluxe history if the HRD bridge is on). It turns the firehose of spots into a focused list: the ★ spots are the ones worth chasing for award progress. The next chapter, 'Smart DX Spot Alerts,' explains this detection in detail.
+
+
+## Filtering to New Ones Only
+
+When you're hunting new countries, you don't want to wade through spots for entities you already have. The **★ New only** toggle hides everything except the new ones, so the table shows just what would advance your DXCC. A live count, **'★ N new'**, tells you how many new ones are currently spotted.
+
+1. Click the **★ New only** toggle to show only new-one spots.
+2. Watch the **★ N new** count to see how many are up right now.
+3. Click the toggle again to go back to all spots.
+
+
+## Reporting a Spot of Your Own
+
+When you hear something worth sharing, post it to the cluster so others can find it. The 'Report a spot' row has everything you need:
+
+1. Enter the station's **Call** (for example `JA1XYZ`).
+2. Enter the frequency in **kHz** — or click **Use radio** to fill it in from your current frequency.
+3. Add a short **Comment** if you like (mode, signal — 'FT8, nice sig').
+4. Click **Spot It**. Your spot goes out to the cluster, attributed to your login call, and everyone connected can see it.
+
+> **Use radio fills the frequency for you.** — If you're listening to the station you want to spot, just click **Use radio** and the kHz box fills with exactly where you're tuned — no need to read and type the frequency. Then add the call and click Spot It.
+
+
+## Clearing and the Spot Count
+
+The spots table fills up over a session. **Clear** empties it to start fresh — handy after a band change or when the list gets long. A count at the bottom shows how many spots are currently listed (for example '**120 spots**'), so you can see activity at a glance.
+
+
+## Troubleshooting
+
+- **"No spots are appearing."** Confirm you clicked **Connect**, the **Host** address is correct and reachable, and your **Login call** is filled in. A wrong host or no internet means nothing arrives.
+- **"It connected but then stopped."** Clusters occasionally drop connections. Click **Disconnect** then **Connect** again; if one host is flaky, try another cluster address.
+- **"Clicking Tune didn't move the radio."** Make sure you're connected to a real radio (not Demo mode), and that the spot's frequency is within the radio's range.
+- **"No ★ markers at all."** Either you've worked everything spotted (unlikely on a busy band) or your worked history isn't loaded — enable the HRD bridge to include your full log (see the next chapter and the Awards chapter).
+- **"My Spot It didn't seem to post."** Confirm you're connected and your Login call is set; some clusters restrict posting to logged-in users. Check the station call and frequency are valid.
+- **"The table is overwhelming."** Turn on **★ New only** to focus on new ones, and use **Clear** to reset the list.
+- **"I tuned to a spot but can't work the station."** Check the comment for **split** operation ('UP') — if they're listening off their transmit frequency, calling on top of them won't be heard. Also, a spotted station may have moved on, or there may be a big pileup between you and them.
+
+The next chapter goes deeper into the 'new one!' detection — how IcomRigControl decides what's new, and the phone alerts it can send when one appears.
+
+
+# 20. Smart DX Spot Alerts & "New One!" Detection
+
+*How IcomRigControl decides a spot is worth chasing — and tells you the moment one appears.*
+
+> **In a nutshell** — IcomRigControl compares every incoming DX cluster spot against the countries (DXCC entities) you've already worked — from your own log plus your Ham Radio Deluxe history — and flags the ones you still need with a gold **★**. You can filter to just those, see a live count, and get a **phone alert** when a genuinely new country is spotted. It turns a flood of spots into a short list of the ones that advance your DXCC.
+
+
+## What 'a New One' Means
+
+In DX chasing, 'a new one' is a station whose **DXCC entity** (country/territory) you haven't worked before — the contact that moves your DXCC total up by one. Among hundreds of spots, only a few are new ones for any given operator, and they're the ones you don't want to miss. IcomRigControl's job here is to pick those out automatically so you don't have to remember which of the ~340 entities you still need.
+
+
+## How the Detection Works
+
+For each spot that arrives on the DX cluster, IcomRigControl:
+
+1. Reads the spotted station's **callsign** and works out its **DXCC entity** from the callsign's prefix.
+2. Checks that entity against the set of entities you've **already worked**, built from your logs.
+3. If you haven't worked that entity, it flags the spot as new — the gold **★** — and counts it.
+
+All of this happens live, as spots stream in, so the ★ marks and the 'new' count always reflect your current standing.
+
+
+## Why It Checks the DXCC Entity
+
+The detection is **entity-based**, not just callsign-based — and that's deliberate. For DXCC, what matters isn't whether you've worked that exact operator, but whether you've worked that **country**. If you need, say, Mongolia, then *any* Mongolian station spotted is a new one for you, even one you've never seen before; and a station in a country you already have isn't new even if the specific call is unfamiliar. Flagging by entity matches how the award actually works, so the ★ points at genuine DXCC progress.
+
+> **Prefix to country.** — IcomRigControl maps a callsign's prefix to its DXCC entity using a built-in table of the common entities. That's how a spot for 'JA1XYZ' is recognized as Japan, or 'ZL...' as New Zealand, and compared against what you've worked. See 'the honest limits' below for the edges of that table.
+
+
+## Where Your Worked History Comes From
+
+The 'entities you've already worked' set is built from your logs, so the more complete your logged history, the more accurate the flagging. Two sources feed it:
+
+- **IcomRigControl's own log** — every contact you've logged here counts immediately.
+- **Ham Radio Deluxe** — your whole HRD logbook history, **if** the HRD bridge is enabled in Settings.
+
+
+## Including Your HRD History
+
+> **Enable the HRD bridge for accurate 'new one' flags.** — If most of your DXCC history lives in Ham Radio Deluxe but the HRD bridge is off, IcomRigControl only knows about contacts logged in this program — so it may flag countries you've actually already worked (in HRD) as 'new'. Turn on the HRD bridge (Settings → Ham Radio Deluxe) so the detection sees your real history and the ★ marks are trustworthy. The Awards chapter and the Installation Guide's HRD chapter cover the setup.
+
+
+## The ★ Marker, Filter, and Count
+
+The detection surfaces in the DX Cluster window three ways (also described in the previous chapter):
+
+| Element | What it tells you |
+| --- | --- |
+| Gold ★ on a spot | This spot is a new DXCC entity for you — worth chasing. |
+| ★ New only toggle | Hides everything except the new ones, so you see only what advances your DXCC. |
+| ★ N new count | How many new-one spots are currently up, at a glance. |
+
+
+## It Updates as You Operate
+
+The detection recalculates as you go, so working a new one takes it off the 'need' list right away. Log a contact with that country, and subsequent spots for it stop being flagged — the count and the ★ marks reflect what you still need *now*, not what you needed when you opened the window. This keeps the list honest during an active session, so you're never chasing something you just worked.
+
+
+## Phone Alerts for New Ones
+
+You don't have to be staring at the cluster window to catch a new one. If you enable **phone push alerts**, IcomRigControl sends a notification to your phone when a genuinely new DXCC entity is spotted — something like 'New one! <country> — <call> on <kHz>'. So you can be across the room or in another app and still get the tap on the shoulder that a needed country is on the air.
+
+> **One alert per entity per session.** — To avoid a buzzing phone, the alert fires once per new entity per session — you get told the first time a given country shows up, not for every repeat spot of it. Setting up push alerts (the free ntfy app and a topic) is covered in the 'Phone Push Alerts' chapter.
+
+
+## A Typical New-One Workflow
+
+Here's how the pieces come together in real operating, from alert to logged contact:
+
+1. You're doing something else; your phone buzzes — 'New one! …' — because a needed country was spotted.
+2. You open (or glance at) the DX Cluster window, optionally flip on **★ New only** to cut to the chase, and find the ★ spot.
+3. You click **Tune** to QSY straight to it, and confirm it on the waterfall.
+4. You work the station, then log it in the QSO Logger (callsign lookup fills the name/grid).
+5. The ★ for that country disappears from new spots, your Awards DXCC count ticks up, and later you upload to LoTW to turn the contact into confirmed credit.
+
+That loop — alert, tune, work, log — is the whole point of the smart detection: it compresses 'is this worth my time?' into a glance at a gold star, so your attention goes to the contacts that actually grow your totals. On a big DXpedition day, when the cluster is a blur, the ★ and the 'new only' filter are what keep you focused on the handful of spots that matter to *you*.
+
+
+## Worked Here, Confirmed at LoTW
+
+It's worth keeping two ideas separate. 'New one' here means a country you haven't **worked** — it's about deciding what to chase. Getting official DXCC *credit* is a separate step: the contact has to be **confirmed**, which happens through Logbook of the World (or cards). So the ★ helps you work new ones; LoTW (its own chapter) turns those worked contacts into confirmed credit. The Awards window shows your worked totals; the ★ shows which spots would add to them.
+
+
+## Same Country, Different Band
+
+One subtlety worth understanding: DXCC is counted per entity overall, but many operators also chase each entity on *each band* (a '5-band DXCC', for example). The 'new one!' detection here flags a spot when the **entity** is one you haven't worked at all — it's aimed at the core DXCC chase. So a country you've worked on 20 meters won't be flagged when it's spotted on 40, even though it might be a new *band-country* for you. If per-band tracking matters to you, use the logger and Awards totals to see what you've worked where; the ★ is tuned to 'a country I still need,' which is the most common daily goal.
+
+
+## The Honest Limits
+
+> **A curated country table, and 'worked' not 'confirmed'.** — The prefix-to-entity table covers the common DXCC entities but isn't yet the full, exception-perfect official list, so a few unusual prefixes or special cases may be classified differently than the official DXCC list. And 'new one' is based on what you've *worked* in your logs, not on official *confirmations*. Treat the ★ as an excellent, practical guide to what to chase — not as a substitute for the awarding body's records. (A full country-file import is on the future list.)
+
+
+## Troubleshooting
+
+- **"Countries I've already worked are flagged as new."** Your worked history isn't complete in IcomRigControl. Enable the **HRD bridge** so your HRD contacts count, and the flags will correct themselves.
+- **"Nothing is ever flagged."** On a quiet band there may be no new ones up; or your logged history already covers what's spotted. Toggle **★ New only** to confirm, and check the HRD bridge is feeding in your history.
+- **"A rare prefix wasn't recognized as new."** The entity table is a curated set (see the limits above); an unusual prefix may classify differently. You can still work and log it — the official award relies on confirmations regardless.
+- **"I worked a new one but it's still flagged."** Log the contact (and Refresh the Awards window); the detection updates from your log. If it was logged only in another program not bridged in, IcomRigControl won't know yet.
+- **"I'm not getting phone alerts for new ones."** Push alerts must be set up and enabled — see the 'Phone Push Alerts' chapter. The ★ marks in the window work regardless.
+
+The next chapter covers the Propagation window — the solar and band-condition data that tells you which bands are likely open.
+
+
+# 21. Propagation & Band Conditions
+
+*The solar numbers and band outlook that tell you which bands are likely open right now.*
+
+> **In a nutshell** — Click **Propagation** to see the current solar numbers — **SFI** (solar flux), **Sunspots**, **A index**, and **K index** — and a per-band day/night conditions list. In short: higher solar flux and sunspots mean the higher bands are more likely open, while high A/K numbers (geomagnetic disturbance) hurt propagation, especially on the low bands and near the poles. Click **Refresh** to pull the latest. The data comes from a public solar-data service over the internet.
+
+
+## What This Tells You
+
+Which bands are 'open' — usable for long-distance contacts — depends heavily on the Sun. Solar activity energizes the ionosphere, the upper-atmosphere layer that reflects HF signals back to Earth. The Propagation window gathers the key solar numbers and a band-by-band outlook so you can decide where to operate before you spend time tuning around: if 10 meters is wide open, that's where the DX is; if conditions are disturbed, you might drop to a lower band.
+
+It's an at-a-glance operating assistant that pairs naturally with the DX cluster (what's being heard) and the grey-line window (when the low bands peak).
+
+
+## Opening the Window
+
+On the dashboard, click **Propagation**. A window titled **Propagation** opens, headed **Band conditions & solar data**. At the top are four big solar-number tiles; below them a list of bands with their conditions; and at the bottom a **Refresh** button and a status line.
+
+> _[Figure: The Propagation window: the SFI, Sunspots, A index, and K index tiles across the top, the per-band conditions list below, and the Refresh button with its status line]_
+
+
+## The Four Solar Numbers
+
+| Tile | Full name | What it measures |
+| --- | --- | --- |
+| SFI | Solar Flux Index | Overall solar radio energy — the headline 'how good are the high bands' number. |
+| Sunspots | Sunspot number | How many sunspots — more sunspots generally means better HF, especially up high. |
+| A index | Geomagnetic A index | A daily measure of geomagnetic disturbance (averaged) — lower is calmer. |
+| K index | Geomagnetic K index | A near-real-time measure of geomagnetic disturbance — lower is calmer. |
+
+
+## Reading the Solar Numbers
+
+You don't need to be a space-weather scientist — a few rules of thumb cover most operating:
+
+- **Higher SFI is better for the high bands.** Roughly: below ~70 the upper bands (15/12/10 m) are often poor; around 100+ they come alive; 150+ is excellent.
+- **More sunspots, better HF** — they go hand in hand with solar flux and signal an active Sun.
+- **Lower A and K is better.** A and K measure how *disturbed* the Earth's magnetic field is. Calm (low) numbers mean steady propagation; high numbers (K of 5+ / A in the tens) mean a geomagnetic storm — noisy bands, weak or fluttery signals, and especially poor paths over the poles and on the low bands.
+- **Put together:** high SFI/sunspots with low A/K is the best combination — open high bands and quiet conditions.
+
+> **Conditions change through the day.** — Even with fixed solar numbers, which bands are open shifts with the clock — high bands favor daytime, low bands favor night. That's why the per-band list below distinguishes day and night, and why the grey-line window (next chapter) matters for the low bands.
+
+
+## The Band-Conditions List
+
+Below the tiles is a list that turns the raw solar numbers into a plain outlook per band. Each row shows:
+
+| Column | Shows |
+| --- | --- |
+| Band | The band or band group (e.g. 80-40m, 30-20m, 17-15m, 12-10m). |
+| Time of day | Whether the outlook is for day or night — bands behave very differently between them. |
+| Condition | A plain rating (such as Poor / Fair / Good) of how that band is expected to perform. |
+
+Scan it to pick a band: a 'Good' daytime rating on the higher bands says go chase DX up high; 'Good' night ratings on the low bands say that's where to be after dark.
+
+
+## Where the Data Comes From
+
+The solar numbers and band outlook are fetched over the internet from a public ham-radio solar-data service (the same kind of data behind the familiar solar-conditions banners). IcomRigControl reads it and lays it out in tiles and a list. Because it's fetched live, it reflects current space weather — and because it's an internet fetch, it needs a connection (see 'If no data appears').
+
+
+## Refreshing
+
+Solar conditions change through the day, so click **Refresh** to pull the latest numbers whenever you want an update — at the start of a session, or when a band suddenly seems better or worse than the window last said. The status line reports the fetch (and tells you if it couldn't reach the service).
+
+
+## Putting the Numbers to Use
+
+Here's how operators actually turn these numbers into a decision about where to call:
+
+- **High flux, quiet field (SFI 150+, low A/K):** the upper bands (10, 12, 15 m) should be alive in the daytime — chase DX up high, where signals are strong and the bands are wide open to distant stations.
+- **Moderate flux (SFI ~90-120):** 20 and 17 m are usually the workhorses by day; the very high bands may open to favored paths but be patchy.
+- **Low flux (SFI below ~80):** the high bands are often dead; drop to 40 and 80 m, especially around dawn and dusk, and lean on the grey line (next chapter).
+- **Disturbed field (K of 4-5+, A in the tens):** expect weak, fluttery signals, noise, and poor paths over and near the poles — polar DX suffers most. Low bands get noisy; try paths that avoid high latitudes, or wait a day for the field to settle.
+- **Calm after a storm:** right after a disturbance passes (K dropping back to 0-2), conditions can be excellent — worth watching for.
+
+None of this is a guarantee — real openings can beat the forecast — but it tells you where to point your attention first, instead of tuning every band blindly. Check the numbers at the start of a session and again if a band suddenly changes character.
+
+> **Season matters as much as the Sun.** — The solar numbers set the ceiling, but the time of year shapes which bands deliver: the low bands (160/80/40 m) are at their best in the long, cool nights of winter, while the high bands reward the long daylight of summer and the peak years of the ~11-year solar cycle. So read these numbers together with the season — great flux in midsummer still won't make 160 m behave like a January night. The band-conditions list already splits day and night for exactly this reason.
+
+
+## Using It with the Cluster and Grey Line
+
+Propagation data is most powerful alongside the other tools. Use it to **choose a band**, the DX cluster to **find who's on it**, and the waterfall to **see and work them**. For the low bands especially, pair it with the **grey-line** window (next chapter): grey-line timing tells you *when* the low-band path peaks, while the solar numbers tell you how disturbed conditions are. Together they answer 'where, when, and how good?'
+
+
+## If No Data Appears
+
+> **It needs the internet, and fails gracefully.** — The solar data is fetched online, so with no internet (or if the service is briefly down) the window simply shows no data and the status line says it couldn't fetch — nothing breaks, and the rest of the program is unaffected. Try **Refresh** again later, or check your connection. Everything else in IcomRigControl works offline; only this live data needs a connection.
+
+
+## Troubleshooting
+
+- **"The tiles are blank or the list is empty."** The data hasn't been fetched yet or couldn't be reached. Click **Refresh**; if it still fails, check your internet connection — this window needs one.
+- **"The numbers look old."** Click **Refresh** to pull current data. Solar numbers update periodically at the source, not every second.
+- **"A band says Poor but I'm working stations on it."** The outlook is a general model, not a guarantee — real openings (sporadic-E, a brief enhancement) can beat the forecast. Trust the cluster and the waterfall for what's actually happening; use the outlook as a guide.
+- **"The status line reports a fetch error."** The solar-data service may be momentarily unavailable or your connection is down. Wait and Refresh; the rest of the app is unaffected.
+- **"What's a 'good' SFI?"** As a rough guide, 100+ is good for the high bands and 150+ is excellent; below ~70 the upper bands are often poor. Pair it with low A/K for the best conditions.
+- **"The band list disagrees with what I'm hearing."** The list is a broad model; local effects, time of day, and short-lived openings (like summer sporadic-E on 10/6 m) can beat it in either direction. Treat it as a starting point and let the cluster and waterfall show you what's truly open.
+- **"High SFI but the bands still seem dead."** Check the A and K numbers — a geomagnetic storm (high A/K) can flatten propagation even when the solar flux is high. Give the field a day to settle, and favor paths that avoid high latitudes meanwhile.
+
+The next chapter covers grey-line timing — using sunrise and sunset to catch the enhanced low-band DX window.
+
+
+# 22. Grey-Line DX Timing
+
+*Catching the enhanced propagation window along the sunrise/sunset line.*
+
+> **In a nutshell** — The **grey line** is the band of twilight that circles the Earth at sunrise and sunset, where low-band (160/80/40 m) propagation is briefly enhanced and DX can be worked that's impossible at other times. The **Grey Line** window shows your sunrise and sunset, tells you whether a grey-line window is **active now** (or how long until the next one), and reminds you the low bands are the place to be. It uses your location from Settings, so set your latitude and longitude there first.
+
+
+## What the Grey Line Is
+
+As the Earth turns, there's always a line where day meets night — the **terminator**, or 'grey line'. Right along that twilight band, the ionosphere is in a special state: the layer that absorbs low-band signals by day (the D layer) fades just as the reflecting layers are still up, so for a window of roughly half an hour around your sunrise and sunset, signals on 160, 80, and 40 meters can travel enormous distances with little loss.
+
+The practical upshot: at your sunrise or sunset you can often work low-band DX — especially stations whose own sunrise/sunset lines up with yours — that simply isn't reachable in full daylight or the dead of night. The grey line is a favorite trick of low-band DX chasers, and this window tells you when yours is happening.
+
+
+## Opening the Window
+
+On the dashboard, click **Grey Line**. A window titled **Grey Line**, headed **Grey-line DX timing**, opens. It shows your location, your sunrise and sunset times, a live status line, a low-band note, and a **Refresh** button.
+
+> _[Figure: The Grey Line window: your location, the Sunrise and Sunset times, the gold live-status line (grey line now, or next in …), and the low-band DX note]_
+
+
+## Your Location
+
+At the top the window shows **'Your location: …'** — the latitude and longitude it's using to compute your sunrise and sunset. These come from the position you set in Settings (the same latitude and longitude used for the APRS beacon). Sunrise and sunset are location-specific, so the times are only right if your location is set correctly.
+
+> **Set your location first.** — If your location shows as zero/zero or an obviously wrong place, the sunrise and sunset times will be wrong too. Set your latitude and longitude in Settings (see 'Setting your location' below) so the grey-line times match where you actually are.
+
+
+## Sunrise and Sunset
+
+The window lists your **Sunrise** and **Sunset** times, computed for your location. These are the centers of your two daily grey-line windows — the enhanced propagation runs for roughly half an hour on either side of each. Times are shown so you can plan: if sunset is coming up, that's your cue to be on a low band shortly before and after.
+
+> **Times are about the clock, not the calendar of DX.** — Sunrise and sunset shift through the year, so your best low-band DX times move with the seasons. The window always shows today's, computed fresh — no need to look them up.
+
+
+## The Live Grey-Line Status
+
+A gold status line tells you, right now, where you stand relative to the grey line:
+
+- **During a window**, it reads that the grey line is active (and how much of the window is left) — your signal to get on a low band immediately.
+- **Between windows**, it counts down to the next one — for example 'next in 3h 20m' — so you know how long until the next opening.
+
+Because it's live, you can glance at the window any time to know whether now is a grey-line moment or when the next will be — without doing any sunrise/sunset math yourself.
+
+
+## The Low-Band Note
+
+A short note in the window reminds you that the grey line most benefits the **low bands** (160, 80, and 40 meters). That's the practical takeaway: when a window is active, drop to a low band to take advantage of it. On the higher bands the grey line matters far less, because their propagation is driven more by the daytime Sun than by the twilight transition.
+
+
+## Why the Grey Line Works
+
+It helps to know what's happening up above. The ionosphere has several layers; two matter here. The **D layer**, low down, *absorbs* low-band (160/80/40 m) signals during the day — it's why those bands are short-range in daylight. The higher **F layer** is what *reflects* signals back to Earth for long-distance work. The D layer depends on direct sunlight and fades quickly after sunset (and hasn't yet built up before sunrise), while the F layer lingers.
+
+So in the twilight window around your sunrise and sunset, you get a brief, favorable overlap: the absorbing D layer is weak or gone, but the reflecting F layer is still up. Low-band signals that would be soaked up at midday can suddenly travel thousands of miles with little loss. The effect sweeps around the planet with the terminator, which is why it's called the grey line — and why timing it matters: miss the window and the D layer is back (daytime) or the F layer has thinned (deep night).
+
+> **Short-lived by nature.** — The enhancement is a transition effect, so it doesn't last — roughly half an hour either side of sunrise/sunset is the rule of thumb. That's why the live status and the countdown are useful: the window is real but brief, and being on the band *when* it's open is the whole game.
+
+
+## How to Work the Grey Line
+
+1. Open the Grey Line window and note whether a window is active now or coming soon.
+2. A little before your sunrise or sunset, go to a **low band** (40, 80, or 160 m).
+3. Listen and call toward areas that are also near their own sunrise/sunset — long-path and 'both-ends-grey' openings can be remarkable.
+4. Watch the live status; when it says the window is closing, the enhancement is fading.
+5. Pair it with the DX cluster to see who's being heard on the low bands during your window, and the Propagation window to gauge how disturbed conditions are.
+
+> **Both ends grey is magic.** — The strongest grey-line contacts often happen when both you and the other station are near your respective sunrise/sunset at the same time. If you know a region you want is at its sunrise as you hit sunset (or vice-versa), aim there — that's when the low-band path can really open up.
+
+
+## Setting Your Location
+
+The grey-line times depend entirely on your latitude and longitude, which you set once in Settings:
+
+1. Open **Settings** and find the **APRS Beacon** section (it holds your station's latitude and longitude).
+2. Enter your **Latitude** and **Longitude** in decimal degrees (negative for South latitude and West longitude).
+3. Click **Save Settings**, then open (or Refresh) the Grey Line window — your location and times update.
+
+> **It shares your beacon location.** — The grey-line window uses the same latitude and longitude as the APRS beacon, so if you've already set those for beaconing, the grey line is ready to go. If not, setting them here benefits both features at once.
+
+
+## Refreshing
+
+Click **Refresh** to recompute — for example after you set or change your location, or if you've left the window open across a grey-line boundary and want the status updated. The times and status recalculate for your current location and the current time.
+
+
+## Troubleshooting
+
+- **"The sunrise/sunset times are clearly wrong."** Your location isn't set correctly. Enter your real latitude and longitude in Settings (APRS Beacon section), Save, and Refresh.
+- **"Location shows zero/zero."** No location has been set. Set your latitude and longitude in Settings as above.
+- **"The status didn't update as time passed."** Click **Refresh** to recompute the live status; it reflects the moment it was calculated.
+- **"I'm on a low band at my grey line but hear nothing special."** The grey line enhances the path, but there still has to be someone on the other end and overall conditions matter — check the Propagation window (high A/K can spoil it) and the DX cluster for who's active.
+- **"Negative numbers for latitude/longitude?"** Yes — use negative values for South latitudes and West longitudes (most of the Americas are negative longitude). The window needs the correct sign to place you.
+- **"Does the grey line help on 20 m and up?"** Much less — the higher bands are driven by the daytime Sun, not the twilight transition, so grey-line timing is really a low-band (160/80/40 m) tool. Use the Propagation window for the high bands.
+- **"The window shows no window active and a long countdown."** That just means you're in the middle of the day or night, well away from a terminator crossing. The countdown tells you when your next sunrise or sunset window arrives.
+
+The next chapter covers phone push alerts — getting a notification on your phone when something you care about happens, like a new one being spotted.
+
+
+# 23. Phone Push Alerts
+
+*Getting a notification on your phone when a needed country is spotted — even when you're away from the radio.*
+
+> **In a nutshell** — IcomRigControl can send a notification to your phone when a **new one** (a DXCC country you still need) is spotted on the DX cluster. Install the free **ntfy** app on your phone, subscribe it to a **topic** (a secret name you choose), then in **Settings** turn on **Push 'new one!' alerts** and enter that same topic. Now your phone buzzes when a needed country shows up — no account, no fees, nothing to run on the phone but the free app.
+
+
+## What Push Alerts Are
+
+A push alert is a notification that pops up on your phone — the same kind of pop-up you get from any phone app. IcomRigControl can send these so you don't have to sit watching the DX cluster: when something worth knowing happens at the radio, your phone lets you know, wherever you are in the house (or beyond, if your phone has internet).
+
+It works through a free, no-signup service called **ntfy** (pronounced 'notify'). IcomRigControl sends a short message to ntfy; the ntfy app on your phone, subscribed to your chosen topic, shows it. There's no account to create and nothing to pay.
+
+
+## What Triggers an Alert
+
+The alert is tied to the DX cluster's 'new one!' detection (see the Smart DX Spot Alerts chapter). When a **genuinely new DXCC entity** — a country you haven't worked — is spotted while you're connected to the cluster, IcomRigControl sends a push alert so you can go chase it.
+
+> **One alert per new country, per session.** — So your phone doesn't buzz nonstop, the alert fires once per new entity per session — you're told the first time a needed country appears, not on every repeat spot of it. (The alerting service is general-purpose, so other kinds of alerts may be added over time; today it's the 'new one!' notification.)
+
+
+## How the Pieces Fit
+
+Three things work together, and you set each up once:
+
+| Piece | Its job |
+| --- | --- |
+| IcomRigControl | Sends a short message to ntfy when a new one is spotted. |
+| A topic name | A private channel name you choose; the message is sent to this topic. |
+| The ntfy phone app | Subscribed to that same topic, it receives the message and shows the notification. |
+
+The topic name is the link between them: IcomRigControl sends to it, your phone listens to it. They must match exactly.
+
+
+## Step 1 — Install ntfy on Your Phone
+
+1. On your phone, install the free **ntfy** app from your app store (it's open-source and available for both major phone platforms).
+2. Open it. You don't need to create an account or sign in for basic use.
+
+
+## Step 2 — Pick a Topic and Subscribe
+
+1. Think of a **topic name** — a unique, hard-to-guess word or phrase (see 'Choosing a safe topic name' below).
+2. In the ntfy app, **subscribe** to that topic (there's an 'add/subscribe' button; type the topic name).
+3. The app will now receive any message sent to that topic.
+
+
+## Step 3 — Turn It On in Settings
+
+1. In IcomRigControl, open **Settings** and find the push-alerts controls (the **Push 'new one!' alerts** toggle and a topic box).
+2. Enter the **same topic name** you subscribed to on the phone (the box hints 'a secret topic name').
+3. Turn the **Push 'new one!' alerts** toggle on.
+4. Click **Save Settings**.
+
+> **The topic must match exactly.** — The topic you type in Settings must be identical to the one you subscribed to in the ntfy app — same spelling, same capitalization. If they differ, IcomRigControl sends to one channel and your phone listens to another, and no alert arrives. This mismatch is the most common reason alerts don't show up.
+
+
+## What You'll Receive
+
+When a new one is spotted, your phone shows a notification along the lines of **'New one! <country> — <call> on <kHz>'** — telling you which country, which station, and where on the band. That's enough to decide whether to head to the radio, and where to tune when you get there (the DX Cluster window will have the spot, ★-marked, ready to click Tune).
+
+
+## Choosing a Safe Topic Name
+
+> **A topic name is like a password — keep it private.** — ntfy topics aren't protected by an account; anyone who knows your topic name can receive its messages (and could send to it). So **don't** use something guessable like your callsign or 'dxalerts'. Use a long, random-ish phrase — for example 'ke4con-newones-7h3k9x' — and don't share it publicly. The messages themselves only say what country was spotted, so the privacy risk is small, but a unique topic keeps your alerts yours.
+
+
+## Why ntfy
+
+IcomRigControl uses ntfy because it fits this project's spirit: it's **free**, needs **no account or sign-up**, is **open-source**, and works on any phone. There's nothing to buy, no login to manage, and no personal information required — just a topic name and the free app. It's the simplest way to get a phone notification out of a desktop program without tying you to a paid push service.
+
+
+## Getting the Most from Alerts
+
+The real value of push alerts is that they free you from watching the cluster. A few ways operators use them:
+
+- **Leave the shack, stay in the chase.** Start the program, connect to the cluster, and go about your day — mow the lawn, cook dinner — knowing your phone will buzz if a country you need pops up. You come back only when it's worth it.
+- **Overnight low-band DX.** Leave it running overnight on a low band during a DX season; a new-one alert can get you to the radio for an opening you'd otherwise sleep through.
+- **Unattended / remote stations.** If your radio runs on a Raspberry Pi at a remote site (see the remote chapters), alerts are how you keep a finger on the pulse without sitting at the screen.
+
+Because ntfy is just a topic, you can subscribe **more than one device** — your phone and a tablet, say — to the same topic, and all of them get the alert. You can also leave the ntfy app running on a second phone as a dedicated 'DX pager'. There's no limit imposed by IcomRigControl; it simply sends to the topic, and whatever is subscribed receives it.
+
+
+## Testing It
+
+1. With the ntfy app subscribed and Settings configured, connect to the DX cluster.
+2. Wait for a new-one spot to appear (or temporarily operating so that a country you haven't logged gets spotted) — when one does, your phone should get the notification.
+3. If nothing arrives, re-check that the topic matches exactly on both ends and that your phone has internet and notifications enabled for the ntfy app.
+
+> **A quick way to confirm the phone side.** — The ntfy app (and the ntfy website) let you send a test message to a topic yourself. Send one to your topic to confirm your phone receives it — that proves the app/topic/notification chain works, so anything missing after that is on the IcomRigControl side (topic spelling or the toggle).
+
+
+## Troubleshooting
+
+- **"No alerts ever arrive."** The usual cause is a **topic mismatch** — the name in Settings must exactly match the one you subscribed to in the ntfy app (spelling and case). Fix that first.
+- **"The topic matches but still nothing."** Confirm the **Push 'new one!' alerts** toggle is on and you clicked Save; that your phone has internet and that notifications are allowed for the ntfy app; and that you're actually connected to the DX cluster (alerts come from spots).
+- **"I get too many / repeat alerts."** You shouldn't — it's one per new entity per session. If you restart the program, the 'already alerted this session' memory resets, so you may hear about the same country again in a new session; that's expected.
+- **"Can other people see my alerts?"** Anyone who knows your topic name can. Use a long, private topic name and don't post it publicly (see 'Choosing a safe topic name').
+- **"I want alerts for things other than new ones."** Today the push alert is the 'new one!' notification; the underlying service is general-purpose, so other alert types may be added in future versions.
+- **"The phone test message worked but IcomRigControl's don't."** That isolates it to the IcomRigControl side — re-check the topic spelling in Settings and that the toggle is on and saved.
+- **"Alerts arrive slowly or only when I open the app."** That's the phone's battery optimization holding back background notifications, not IcomRigControl. In your phone's settings, allow the ntfy app to run in the background and send notifications without restriction.
+- **"Do I need to keep IcomRigControl running to get alerts?"** Yes — alerts come from the running program watching the DX cluster. Leave it connected (a headless Pi is ideal for this); the phone only needs the ntfy app and internet.
+
+That completes Part V. The next part covers recording and remote operation — the Band DVR, remote audio, the phone/tablet web remote, operating over the network, and the scheduler.

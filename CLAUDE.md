@@ -582,20 +582,28 @@ ICS-205 IMPORT (memory channels) — IMPLEMENTED 2026-12-02 (user-requested; ext
   warnings. MemoryChannel (RigModel) EXTENDED with optional TxFrequencyHz/RxToneHz/TxToneHz (+ HasSplit/
   HasTone/display helpers); existing 4-arg construction sites unaffected (optional params). UI: "Import
   ICS-205…" button + file picker in the Memory editor, new TX Freq / Tone columns, and a scrollable
-  import-report panel (count + warnings). 44 importer tests. HONEST LIMITATION (documented to the user
-  and in the manual): the app's CI-V memory WRITE (Transceiver.WriteMemoryChannelAsync) still applies RX
-  frequency + mode only — TX freq + tones are STORED and SHOWN in the plan but NOT yet written to the
-  radio. CI-V CAPABILITY CONFIRMED 2026-12-02 (verified against the official IC-705 CI-V Reference Guide
-  PDF — extracted the real command tables, did NOT assume): the IC-705 fully supports tones/split over
-  CI-V, so this is an IMPLEMENTATION GAP, NOT a radio/protocol limit. The exact command (1A 00, "memory
-  contents") that WriteMemoryChannelAsync ALREADY uses carries, per channel: byte 14 = duplex direction +
-  tone mode (0=OFF,1=TONE,2=TSQL,3=DTCS), bytes 16-21 = repeater-tone + tone-squelch frequencies,
-  bytes 22-24 = DTCS code, bytes 26-28 = duplex offset. (Live, non-memory equivalents also exist: 1B 00 =
-  repeater tone freq, 1B 01 = TSQL freq, 1B 02 = DTCS; 16 42/43/56 = TONE/TSQL/DTCS on-off; 0C/0D =
-  duplex offset.) So writing tone+split is a BOUNDED code change — fill in bytes 14 & 16-28 of the 1A 00
-  record with BCD-encoded tone frequencies + the duplex enum — gated ONLY on confirming the exact byte
-  encoding/positions against the real IC-705 (the documented next step; matters mainly on the 705, which
-  does 2m/70cm FM repeater work needing CTCSS + offsets — the 7300/MK2 are HF/6m where tones rarely apply).
+  import-report panel (count + warnings). 44 importer tests. TONE + SPLIT WRITE — IMPLEMENTED 2026-12-02
+  (user: "implement the tone + split memory write now"). WriteMemoryChannelAsync (RigModel) now, after
+  selecting the channel and setting RX freq + mode (the existing select-08 + live-05 + live-06 mechanism,
+  NOT a 1A 00 bulk write), ALSO sends, per channel, only when the plan carries them: the repeater (PL) TX
+  tone via 1B 00 + enable 16 42 (MemoryChannel.TxToneHz), the RX tone squelch via 1B 01 + enable 16 43
+  (RxToneHz), and the split via 0F 01 + the TX frequency on the unselected VFO via 25 01 (HasSplit /
+  TxFrequencyHz). Plain simplex/HF channels (no tone, no split) send nothing extra, so the radio's FM-only
+  tone functions are never poked on an SSB/CW channel. New CivFrameBuilder methods SetRepeaterToneFrequency/
+  SetToneSquelchFrequency/SetRepeaterTone/SetToneSquelch/SetSplit/SetUnselectedVfoFrequency; new BcdCodec
+  .EncodeCtcssTone/DecodeCtcssTone. ALL command bytes + the 3-byte CTCSS tone BCD (byte0=00, byte1=100/10Hz
+  digits, byte2=1/0.1Hz digits; 88.5->00 08 85, 156.7->00 15 67) were VERIFIED against the official IC-705
+  CI-V Reference Guide PDF — extracted the real command tables, did NOT assume (standing rule). DTCS/DCS NOT
+  written (the importer drops DCS/NAC as CTCSS-only; 1B 02 + 16 56 exist if ever needed). +19 tests (tone
+  BCD theory + round-trip; each builder frame; repeater-channel write sends tone+split, simplex sends
+  neither). HONEST LIMITATION (documented in UI import report + manual ch.11): the tone/split frames are
+  SENT and byte-correct per the reference, but WHETHER THESE LIVE EDITS PERSIST INTO THE SELECTED MEMORY
+  CHANNEL IS NOT YET CONFIRMED ON REAL HARDWARE — same verification gate as the pre-existing freq/mode
+  write. REMAINING: on a real IC-705, write one known repeater channel and confirm the offset + PL tone land
+  correctly (matters mainly on the 705 — 2m/70cm FM repeater work; the 7300/MK2 are HF/6m where tones rarely
+  apply). If live-edit doesn't persist, the fallback is the 1A 00 "memory contents" bulk write (its record
+  carries byte 14 duplex+tone mode, 16-21 tone freqs, 22-24 DTCS, 26-28 offset — but its layout differs
+  7300 vs 705 re: DV fields, so it needs its own hardware verification).
   CSV template at samples/ICS-205-template.csv. PDF path is best-effort across agency templates (field
   names vary) — tune against a real sample if a user's form doesn't map; falls back with a clear
   "use CSV" warning when no usable form fields are found. See NuGet (PdfPig) above.
@@ -743,8 +751,10 @@ These are the bigger "light years" ideas explicitly deferred to a version 2. Do 
   serial-port PICKER (AutoCompleteBox over SerialPorts.List() + Refresh) that came out of this stays —
   it's a general USB port-selection UX win, not a Bluetooth feature.
 - (ICS-205 import into memory channels — now IMPLEMENTED 2026-12-02; see "ICS-205 IMPORT
-  (memory channels)" in the feature entries above. Remaining future step: writing TX
-  frequency + CTCSS tones to the radio over CI-V, which needs real-hardware verification.)
+  (memory channels)" in the feature entries above. TX frequency + CTCSS tone writing is now
+  IMPLEMENTED 2026-12-02 (1B 00/01 tones, 16 42/43 on-off, 0F split, 25 01 TX VFO — bytes
+  verified against the IC-705 CI-V PDF); remaining: confirm these live edits persist into the
+  memory on a real IC-705.)
 - VHF/UHF APRS ON THE IC-705 — DECIDED 2026-12-02: DO NOT BUILD HERE; keep the band-split.
   The IC-705 covers 2m (144 MHz) and 70cm (430/440 MHz), so it COULD do VHF/UHF APRS, and
   the user surfaced that 2026-12-02 (the APRS RX/TX pipeline is baud-parameterized — AfskProfile

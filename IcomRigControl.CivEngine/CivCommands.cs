@@ -61,4 +61,20 @@ public static class CivCommands
     public const byte MeterComp      = 0x14;
     public const byte MeterVd        = 0x15;
     public const byte MeterId        = 0x16;
+
+    // Command 0F (split) data bytes
+    public const byte SplitOff         = 0x00;
+    public const byte SplitOn          = 0x01;
+    // Command 16 (set/read function) sub-commands — repeater tone / tone squelch on-off
+    public const byte FuncRepeaterTone = 0x42;
+    public const byte FuncToneSquelch  = 0x43;
+    // Command 1B (tone frequency) sub-commands
+    public const byte ToneRepeater     = 0x00; // repeater (TX) tone frequency
+    public const byte ToneSquelch      = 0x01; // tone squelch (RX) frequency
+    // Command 25 (selected/unselected VFO frequency) sub-commands
+    public const byte VfoSelected      = 0x00;
+    public const byte VfoUnselected    = 0x01; // the transmit VFO when split is on
+    // Generic function on/off data bytes
+    public const byte FuncOff          = 0x00;
+    public const byte FuncOn           = 0x01;
 }

@@ -1,3 +1,4 @@
+using System.Linq;
 using IcomRigControl.CivEngine;
 using IcomRigControl.RigModel;
 using Xunit;
@@ -63,6 +64,56 @@ public class TransceiverMemoryTests
 
         // First frame should be the channel select (command 08h)
         Assert.Equal(CivCommands.SelectMemory, transport.WrittenFrames[0][4]);
+    }
+
+    [Fact]
+    public async Task WriteMemoryChannelAsync_RepeaterWithToneAndSplit_SendsToneAndSplitFrames()
+    {
+        var transport = new FakeCivTransport();
+        var tx = new Transceiver(transport, RadioModel.IC705);
+        await tx.ConnectAsync();
+
+        // 2m repeater: RX 147.150, TX 147.750 (+600 kHz), transmit PL 156.7 Hz, no RX tone
+        var channel = new MemoryChannel(2, 147_150_000, "FM", "TAC 2",
+            TxFrequencyHz: 147_750_000, RxToneHz: null, TxToneHz: 156.7);
+        await tx.WriteMemoryChannelAsync(channel);
+
+        var frames = transport.WrittenFrames;
+
+        // Repeater tone frequency (1B 00) carrying 156.7 Hz -> 00 15 67
+        var toneFreq = frames.First(f => f[4] == CivCommands.ToneFrequency && f[5] == CivCommands.ToneRepeater);
+        Assert.Equal(new byte[] { 0x00, 0x15, 0x67 }, new[] { toneFreq[6], toneFreq[7], toneFreq[8] });
+
+        // Repeater tone function ON (16 42 01)
+        Assert.Contains(frames, f => f[4] == CivCommands.SetReadFunction
+            && f[5] == CivCommands.FuncRepeaterTone && f[6] == CivCommands.FuncOn);
+
+        // Split ON (0F 01) plus the unselected-VFO transmit frequency (25 01 -> 147.750)
+        Assert.Contains(frames, f => f[4] == CivCommands.SplitControl && f[5] == CivCommands.SplitOn);
+        var txFreq = frames.First(f => f[4] == CivCommands.UnselVfoFreq && f[5] == CivCommands.VfoUnselected);
+        Assert.Equal(147_750_000,
+            BcdCodec.DecodeFrequency(new[] { txFreq[6], txFreq[7], txFreq[8], txFreq[9], txFreq[10] }));
+
+        // No tone-squelch function frame, because there was no RX tone
+        Assert.DoesNotContain(frames, f => f[4] == CivCommands.SetReadFunction
+            && f[5] == CivCommands.FuncToneSquelch);
+    }
+
+    [Fact]
+    public async Task WriteMemoryChannelAsync_SimplexNoTone_SendsNoToneOrSplitFrames()
+    {
+        var transport = new FakeCivTransport();
+        var tx = new Transceiver(transport, RadioModel.IC705);
+        await tx.ConnectAsync();
+
+        var channel = new MemoryChannel(1, 146_520_000, "FM", "CMD 1"); // simplex, no tone/split
+        await tx.WriteMemoryChannelAsync(channel);
+
+        var frames = transport.WrittenFrames;
+        Assert.DoesNotContain(frames, f => f[4] == CivCommands.ToneFrequency);
+        Assert.DoesNotContain(frames, f => f[4] == CivCommands.SplitControl);
+        Assert.DoesNotContain(frames, f => f[4] == CivCommands.SetReadFunction
+            && (f[5] == CivCommands.FuncRepeaterTone || f[5] == CivCommands.FuncToneSquelch));
     }
 
     [Fact]

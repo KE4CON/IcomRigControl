@@ -42,7 +42,8 @@ public partial class MemoryEditorViewModel : ViewModelBase
     /// Imports an ICS-205 communications plan (CSV or fillable PDF, chosen by
     /// file extension) and appends the resulting channels to the list. Never
     /// throws — any problem is surfaced in the import report. The operator then
-    /// uses "Write All Channels" to send RX frequency + mode to the radio.
+    /// uses "Write All Channels" to send each channel (RX frequency + mode, plus
+    /// repeater PL tones and split/offset where the plan has them) to the radio.
     public void ImportIcs205(string filePath)
     {
         Ics205ImportResult result;
@@ -63,8 +64,10 @@ public partial class MemoryEditorViewModel : ViewModelBase
         var sb = new StringBuilder();
         sb.AppendLine($"Imported {result.Channels.Count} channel(s) from {Path.GetFileName(filePath)}.");
         if (result.Channels.Count > 0)
-            sb.AppendLine("Note: \"Write All Channels\" sends RX frequency + mode to the radio. " +
-                          "TX frequency and tones are stored in the plan and shown here, but are not yet written to the radio.");
+            sb.AppendLine("Note: \"Write All Channels\" sends each channel's RX frequency + mode, " +
+                          "and — for channels that have them — the repeater PL tone(s) and the TX " +
+                          "frequency as a split. Tone and split writing is new; confirm it on your " +
+                          "radio against a known repeater channel before relying on it in the field.");
         foreach (var w in result.Warnings)
             sb.AppendLine("• " + w);
         ImportReport = sb.ToString().TrimEnd();

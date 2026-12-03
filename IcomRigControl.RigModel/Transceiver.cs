@@ -222,6 +222,43 @@ public class Transceiver : IAsyncDisposable
 
         await SetModeAsync(channel.Mode, ct);
         await Task.Delay(50, ct);
+
+        // Repeater tone / tone squelch and split (FM repeater channels — e.g. an
+        // ICS-205 import). The plan's TX tone is the repeater (PL) tone sent to
+        // open the repeater (1B 00 / 16 42); its RX tone is tone squelch on
+        // receive (1B 01 / 16 43). Each is written and enabled only when the
+        // channel actually carries it, so plain simplex/HF channels (no tone, no
+        // split) send nothing extra and the radio's FM-only tone functions are
+        // never poked on an SSB/CW channel. Behavior on real hardware (that these
+        // live edits persist into the selected memory) is pending confirmation on
+        // a real IC-705 — the same verification gate as the frequency/mode write
+        // above; see CLAUDE.md "ICS-205 IMPORT".
+        if (channel.TxToneHz is > 0)
+        {
+            await _transport.WriteAsync(_builder.SetRepeaterToneFrequency(channel.TxToneHz.Value), ct);
+            await Task.Delay(50, ct);
+            await _transport.WriteAsync(_builder.SetRepeaterTone(true), ct);
+            await Task.Delay(50, ct);
+        }
+
+        if (channel.RxToneHz is > 0)
+        {
+            await _transport.WriteAsync(_builder.SetToneSquelchFrequency(channel.RxToneHz.Value), ct);
+            await Task.Delay(50, ct);
+            await _transport.WriteAsync(_builder.SetToneSquelch(true), ct);
+            await Task.Delay(50, ct);
+        }
+
+        // Split (repeater offset). The ICS-205 plan carries an explicit transmit
+        // frequency, so a split with an independent TX frequency is the general
+        // representation — it covers standard ± offsets and odd splits alike.
+        if (channel.HasSplit)
+        {
+            await _transport.WriteAsync(_builder.SetSplit(true), ct);
+            await Task.Delay(50, ct);
+            await _transport.WriteAsync(_builder.SetUnselectedVfoFrequency(channel.TxFrequencyHz!.Value), ct);
+            await Task.Delay(50, ct);
+        }
     }
 
     public async Task SetModeAsync(string mode, CancellationToken ct = default)

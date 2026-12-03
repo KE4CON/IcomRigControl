@@ -164,6 +164,42 @@ public class CivFrameBuilder
         return new byte[] { (byte)((hi << 4) | lo) };
     }
 
+    // ── Repeater tone / tone squelch / split (FM repeater channels) ──────────
+    // All command bytes below were verified against the official IC-705 CI-V
+    // Reference Guide (the repeater-tone, TSQL, split, and unselected-VFO command
+    // formats), not assumed. Used by Transceiver.WriteMemoryChannelAsync to carry
+    // an ICS-205 plan's PL tones and repeater offsets onto an FM memory channel.
+
+    /// Set the repeater (CTCSS/PL) tone frequency sent on TRANSMIT to open a
+    /// repeater (command 1B 00 + 3-byte BCD tone — see BcdCodec.EncodeCtcssTone).
+    public byte[] SetRepeaterToneFrequency(double toneHz) =>
+        Build(CivCommands.ToneFrequency, CivCommands.ToneRepeater, BcdCodec.EncodeCtcssTone(toneHz));
+
+    /// Set the tone-squelch (TSQL) frequency used on RECEIVE (command 1B 01 +
+    /// 3-byte BCD tone).
+    public byte[] SetToneSquelchFrequency(double toneHz) =>
+        Build(CivCommands.ToneFrequency, CivCommands.ToneSquelch, BcdCodec.EncodeCtcssTone(toneHz));
+
+    /// Turn the repeater tone (TONE) function on or off (command 16 42 + 00/01).
+    public byte[] SetRepeaterTone(bool on) =>
+        Build(CivCommands.SetReadFunction, CivCommands.FuncRepeaterTone,
+              new[] { on ? CivCommands.FuncOn : CivCommands.FuncOff });
+
+    /// Turn the tone-squelch (TSQL) function on or off (command 16 43 + 00/01).
+    public byte[] SetToneSquelch(bool on) =>
+        Build(CivCommands.SetReadFunction, CivCommands.FuncToneSquelch,
+              new[] { on ? CivCommands.FuncOn : CivCommands.FuncOff });
+
+    /// Turn the split function on or off (command 0F 00/01). With split on, the
+    /// unselected VFO carries the transmit frequency.
+    public byte[] SetSplit(bool on) =>
+        Build(CivCommands.SplitControl, on ? CivCommands.SplitOn : CivCommands.SplitOff);
+
+    /// Set the UNSELECTED VFO's frequency (command 25 01 + 5-byte BCD) — the
+    /// transmit frequency when split is on.
+    public byte[] SetUnselectedVfoFrequency(long frequencyHz) =>
+        Build(CivCommands.UnselVfoFreq, CivCommands.VfoUnselected, BcdCodec.EncodeFrequency(frequencyHz));
+
     // ── Spectrum Scope ──────────────────────────────────────────────────────
 
     /// Turn the spectrum scope on or off (command 27h 10h).

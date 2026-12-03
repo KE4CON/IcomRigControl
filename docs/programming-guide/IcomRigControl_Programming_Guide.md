@@ -1621,3 +1621,223 @@ Step back and the three integrations tell one story. Callsign lookup returns nul
 > **Design takeaways** — Three integrations, one discipline: never throw into logging, never gate a contact on an external service, and delegate anything authoritative (ARRL's signing) to its real owner. Lookup sources hide behind one non-throwing interface; LoTW isolates the TQSL process behind a seam so the orchestration is testable; the HRD bridge discovers its schema at runtime, opens read-only, and swallows every failure as 'not available.' All sit strictly on top of the backup-of-record log.
 
 > **Maintainer's rule** — Keep every integration non-throwing and best-effort — a new lookup source still returns null on failure, a new upload path still returns a result object. Never reimplement ARRL's signing; keep it behind `ITqslProcessRunner`. For HRD, keep discovering the table from `sqlite_master`, keep read paths `Mode=ReadOnly`, and never let a write throw or corrupt the live file. If an integration ever becomes something logging waits on, the backup-of-record principle is broken.
+
+
+# 14. Transmit Safety
+
+*One provable 'won't transmit' guarantee enforced at a single choke point, a transmit primitive that always unkeys, and an automatic rig-saver — the three layers that make keying a licensed transmitter from software safe.*
+
+> **What this is / What it's for** — Keying a transmitter is the one thing this program does that has legal and physical consequences — an unintended transmission can violate the operator's license or damage the radio. This chapter covers the three layers of transmit safety: the single central guard (`TransmitInhibited`) that can block all keying provably, the `AudioTransmitter` primitive that can never leave the radio stuck keyed, and `SwrProtection`, which trips automatically to save the finals from a bad antenna.
+
+> **In one sentence** — All keying funnels through `Transceiver.SetPttAsync`, which refuses to key when `TransmitInhibited` is set but always allows un-keying; `AudioTransmitter` guarantees an unkey via try/finally; and `SwrProtection` watches the SWR meter and trips the inhibit automatically on a fault.
+
+
+## Why Transmit Is Special
+
+Everything else in this program reads, decodes, logs, or displays — none of it has a consequence worse than a wrong number on screen. Transmitting is different. The operator is legally the control operator responsible for every emission, a stuck transmitter can interfere with others and overheat the radio, and a high standing-wave ratio into a bad antenna can destroy the final amplifier. So transmit is not treated as just another command. It has its own guarantee, its own primitive, and its own automatic protection, and this chapter is about all three.
+
+> **Jargon, in plain words** — **Keying** / **PTT** (push-to-talk) means switching the radio from receive to transmit. **The finals** are the radio's final power-amplifier stage — the expensive part that a bad antenna match can destroy. **SWR** (standing-wave ratio) measures how well power is getting into the antenna; a high SWR means power is reflecting back into the radio. **Un-keying** is returning to receive.
+
+
+## The One Choke Point: SetPttAsync
+
+The foundation of transmit safety is that there is exactly one method that puts the radio into transmit, and everything that keys goes through it. `Transceiver.SetPttAsync` is that choke point, and the `TransmitInhibited` property is the guard it checks:
+
+```
+public async Task SetPttAsync(bool transmit, CancellationToken ct = default)
+{
+    // Receive-only guard: refuse to KEY (always allow un-key, for safety).
+    if (transmit && TransmitInhibited) return;
+    var frame = _builder.SetPtt(transmit);
+    await _transport.WriteAsync(frame, ct);
+    PttActive = transmit;
+    PttChanged?.Invoke(this, transmit);
+}
+```
+
+The property's own comment states the guarantee in the strongest terms: when `TransmitInhibited` is true, 'this Transceiver refuses to KEY the radio through ANY path... This is the central, provable "won't transmit" guarantee.' The word that matters is *provable*. Because there is a single method that keys, and it checks one flag, 'the radio will not transmit' is not a hope spread across the codebase — it is one conditional in one place. An unmissable red banner on the dashboard shows when the inhibit is engaged, so the state is never hidden from the operator.
+
+
+## Key-blocked, Un-key Always Allowed
+
+The guard is deliberately asymmetric, and the asymmetry is a safety property, not an oversight. The condition is `if (transmit && TransmitInhibited) return;` — it blocks only the *key* direction. A request to un-key (`transmit == false`) sails straight through even when the inhibit is engaged. This is the correct direction for a fail-safe: the dangerous action (start transmitting) is what gets blocked, and the safe action (stop transmitting) is never obstructed, so turning on the inhibit can never trap the radio in a keyed state. It is the same principle as Chapter 11's 'keying requires auth, un-keying always allowed,' here at the lowest level.
+
+> **Why it matters** — A guard that blocked un-keying too would be worse than no guard — it could leave the transmitter stuck on at the exact moment you most want it off. By blocking only the key direction, engaging the inhibit is always safe to do, from any state, instantly. The safe operation is never gated; only the consequential one is.
+
+
+## Every Keying Path Honors the Guard
+
+A single choke point only works if nothing keys around it, and the `Transceiver` is written so every transmit-capable command checks the guard. PTT, the CW keyer, and voice-memory playback each test `TransmitInhibited` before emitting:
+
+```
+public Task SendCwMessageAsync(string text, ...)
+{
+    if (TransmitInhibited) return Task.CompletedTask; // receive-only
+    /* ...build and send CW command 17... */
+}
+
+public Task SendVoiceMemoryAsync(int slot, ...) =>
+    TransmitInhibited ? Task.CompletedTask // receive-only
+                      : _transport.WriteAsync(_builder.SendVoiceMemory(slot), ct);
+```
+
+And the features that key *indirectly* inherit the guard for free, because they transmit by calling `SetPttAsync` rather than talking to the transport themselves: the APRS beacon, RTTY audio transmit, remote-audio TX, and the web remote's PTT all key through the one guarded method. The comment on `TransmitInhibited` names them precisely — 'the beacon and remote-audio TX, which key via SetPttAsync.' This is why CLAUDE.md's rule is phrased as it is: new TX-causing code must route through the guarded `Transceiver` methods. Follow that rule and the new feature is safe automatically; break it and you have cut a hole in the one guarantee.
+
+
+## The Transmit Primitive That Always Unkeys
+
+The second layer addresses a different hazard: not 'should we key?' but 'what if we key and then something throws before we unkey?' Any feature that transmits generated audio (RTTY, the APRS beacon) uses `AudioTransmitter`, whose entire reason to exist is that it can never leave the radio keyed:
+
+```
+try
+{
+    await _transceiver.SetPttAsync(true); // no-op if TransmitInhibited
+    await Task.Delay(pttSettleMilliseconds);
+    await _player.PlayAsync(audio, sampleRateHz, audioDeviceName);
+}
+finally
+{
+    await _transceiver.SetPttAsync(false); // always release
+}
+```
+
+The discipline is key-first, settle, play, and then *always* unkey via `finally` — so even if playback throws, the radio returns to receive. Its summary names the real hazard plainly: 'leaving the transmitter stuck on is the real hazard this class exists to prevent.' It also acquires a gate so two transmissions cannot overlap (returning false rather than keying on top of an in-progress send), and because it keys through `SetPttAsync`, the inhibit still applies — the comment notes the key is a 'no-op if TransmitInhibited.' Two safety layers compose here: the primitive guarantees an unkey, and the choke point guarantees the key was allowed in the first place.
+
+
+## SwrProtection: the Automatic Rig-Saver
+
+The third layer acts without the operator. `SwrProtection` subscribes to the meter stream and, if SWR climbs past a threshold *while transmitting*, instantly unkeys and engages the inhibit to protect the finals:
+
+```
+private void OnMeter(object? sender, MeterSnapshot m)
+{
+    if (!ShouldTrip(Enabled, _rig.PttActive, m.SwrRatio, Threshold)) return;
+    _ = _rig.SetPttAsync(false);      // unkey immediately
+    _rig.TransmitInhibited = true;    // block further TX until the op clears it
+    Tripped?.Invoke(m.SwrRatio);
+}
+```
+
+Notice how it uses the first two layers rather than inventing its own mechanism: it unkeys through `SetPttAsync` and then *sets the very same `TransmitInhibited` flag* the operator's banner controls. After a trip, the radio is not just unkeyed — it is latched into receive-only until the operator fixes the antenna or tuner and clears the inhibit from the dashboard. A momentary high-SWR blip during a fault cannot be re-keyed into repeatedly; the fault stops transmission and keeps it stopped. The default threshold is 3:1, a sane protect-the-radio value, and the whole thing is off unless enabled.
+
+
+## A Pure Decision, Separately Tested
+
+The trip logic is factored into a pure static method so it can be tested exhaustively without a radio or a meter event:
+
+```
+public static bool ShouldTrip(bool enabled, bool transmitting, double swr, double threshold) =>
+    enabled && transmitting && threshold > 0 && swr >= threshold;
+```
+
+Every condition is a guard against a false trip: it only fires when the feature is enabled, when the radio is actually transmitting (a high SWR reading while receiving is meaningless and must be ignored), when the threshold is a sane positive number, and when SWR has reached it. Pulling this into a pure function means the four-way decision is unit-tested directly — the same split-the-pure-logic-out pattern as the CW and RTTY decoders in Chapter 7 — while the event wiring around it stays trivially thin. A rig-saver that tripped spuriously would be worse than none (it would abort legitimate transmissions), so the exactness of this condition is itself a safety feature.
+
+
+## Coexistence Without Coupling
+
+`TransmitInhibited` has one more role worth understanding: it is how IcomRigControl shares a radio with another program (such as the companion APRS-Command) without any code coupling between them. When the other program should own transmit, the operator engages the inhibit; IcomRigControl then physically cannot key, by the guarantee above, while still receiving, showing meters, and logging. The guard 'knows nothing about APRS-Command,' as the design notes put it — it is a self-contained master switch, which is exactly what makes it a clean coexistence mechanism rather than a brittle inter-program handshake. One flag, one choke point, serves safety, licensing discipline, automatic fault protection, and multi-program coexistence all at once.
+
+> **Design takeaways** — Transmit safety is three composed layers. `TransmitInhibited` is a single, provable 'won't key' guard checked at the one method that keys, blocking only the key direction so un-key is always safe. Every direct keying path checks it and every indirect one inherits it by routing through `SetPttAsync`. `AudioTransmitter` guarantees an unkey via try/finally. `SwrProtection` trips automatically on a fault, reusing the same unkey and the same inhibit flag, with its decision factored into a separately tested pure function.
+
+> **Maintainer's rule** — Never key the radio except through `SetPttAsync` (or a method that does) — a direct transport write would bypass the one provable transmit guard. Keep the guard asymmetric: block keying, never block un-keying. Any new transmit feature keys through the guarded `Transceiver` and, if it plays audio, through `AudioTransmitter`'s always-unkey pattern. And keep `ShouldTrip` pure and exact — a rig-saver that trips on a receive-time reading or a bad threshold aborts real transmissions.
+
+
+# 15. The UI Layer: MVVM & Avalonia Realities
+
+*View-models that consume only Services and RigModel, every radio event marshaled to the UI thread, and a hard-won set of workarounds for real Avalonia 12 rendering bugs — written down so nobody rediscovers them the hard way.*
+
+> **What this is / What it's for** — The UI is Avalonia (a cross-platform XAML framework) in the MVVM pattern. This chapter covers how the view layer is kept strictly on top of the Services and RigModel layers, how live radio events reach the screen safely across threads, and — most valuably for a maintainer — the specific Avalonia 12 rendering bugs this project hit and the exact workarounds now encoded as house rules, so they are never rediscovered by accident.
+
+> **In one sentence** — View-models consume only Services and the `Transceiver`, every radio event is marshaled onto the UI thread via `Dispatcher.UIThread.Post`, and a documented set of Avalonia 12 workarounds (ToggleButton over CheckBox, the full three-selector style set, dedicated converters, double `InvalidateVisual`) is treated as non-negotiable because each one fixes a real rendering bug.
+
+
+## Layer 4, and What It May Touch
+
+The UI is Layer 4 of the architecture from Chapter 1, and its boundary is strict: it consumes Services and RigModel, and it never touches CivEngine directly. A view-model may hold a `Transceiver` and call Services; it may not build a CI-V frame or open a serial port. This keeps every testable concern below the UI, where it can be exercised without a window, and leaves the view layer doing only view-layer work — binding properties, dispatching commands, drawing. The payoff shows throughout this book: nearly every class discussed so far was testable precisely because it lives below this line.
+
+
+## View-models With the MVVM Toolkit
+
+View-models use CommunityToolkit.Mvvm, whose source generators remove most of the MVVM boilerplate. A field annotated `[ObservableProperty]` generates a full change-notifying property; a method annotated `[RelayCommand]` generates an `ICommand`. `MainWindowViewModel` is the hub — it owns the `Transceiver`, builds its audio through the `AudioDevices` factory (Chapter 9), and exposes the observable properties the dashboard binds to:
+
+```
+public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
+{
+    private readonly Transceiver _transceiver;
+    private readonly IAudioPlayer _audioPlayer = AudioDevices.CreatePlayer();
+    [ObservableProperty] private string _mode = string.Empty;
+    // ...many more observable properties the dashboard binds to
+}
+```
+
+The `partial` keyword is required because the generator emits the other half of the class. Using the toolkit rather than hand-written `INotifyPropertyChanged` keeps the view-models short and focused on behavior, and it means a new bound value is one attributed field, not a dozen lines of property plumbing.
+
+> **Jargon, in plain words** — **MVVM** (Model-View-ViewModel) separates what is shown (View, the XAML) from the state and logic behind it (ViewModel). **Binding** connects a control to a view-model property so the two stay in sync. **CommunityToolkit.Mvvm** is a library whose code generators write the repetitive MVVM glue for you. The **UI thread** is the one thread allowed to touch on-screen controls.
+
+
+## The UI-thread Rule
+
+The radio's events fire on a background thread — the transport's read loop — but UI controls may only be touched from the UI thread. Every event handler that updates a bound property therefore marshals the update with `Dispatcher.UIThread.Post`, and the code says exactly why:
+
+```
+// Dispatcher.UIThread.Post or Avalonia throws "Call from invalid thread"...
+_transceiver.FrequencyChanged += (_, hz) =>
+    Dispatcher.UIThread.Post(() => { /* update bound properties */ });
+_transceiver.ModeChanged += (_, mode) =>
+    Dispatcher.UIThread.Post(() => Mode = mode);
+```
+
+Skip the marshaling and Avalonia throws 'Call from invalid thread' — a crash that appears only when a real radio pushes an update from its read loop, never in a quiet UI test. This is the view-layer counterpart to the backup-of-record and transmit guards: a rule that is easy to forget in one new handler and that fails in a way local testing will not reveal, so it is written into the code's comments and applied uniformly. The same pattern marshals the waterfall: the `WaveformUpdated` handler posts `Waterfall.PushSweep(waveform)` onto the UI thread.
+
+
+## The Avalonia 12 Rendering Bugs
+
+The hardest-won knowledge in the UI layer is a set of Avalonia 12 rendering bugs this project hit and diagnosed. They matter because they share a nasty signature: a control renders *wrong* or *invisible* rather than throwing, so nothing tells you it is broken except looking at the running app. The project investigated far enough to tie the 'control invisible until interaction' symptom to a filed upstream issue (AvaloniaUI/Avalonia#20726), and the decision — recorded in CLAUDE.md — was to stay on Avalonia 12 with known, tested workarounds rather than chase versions. Those workarounds are now coding standards, and the next sections are the important ones.
+
+> **Why it matters** — A rendering bug that throws is a nuisance; a rendering bug that silently draws nothing is a trap, because every automated check can pass while the user sees a blank control. The only reliable detector is a human looking at the real app on the real platform — the same lesson as the macOS audio crash in Chapter 9. That is why these fixes were promoted from 'things we tried' to written rules: so they are applied by default and never have to be rediscovered by staring at an empty panel.
+
+
+## ToggleButton Instead of CheckBox
+
+The bluntest rule: do not use Avalonia's `CheckBox` — use a `ToggleButton`. The `CheckBox` was the third confirmed instance of the 'invisible until interaction' rendering bug (after the `DataGrid` and the waterfall image), and rather than fight it, the project swapped every checkbox for a `ToggleButton`, which renders reliably. There is a parallel rule for tabular data — prefer `ItemsControl` + `DataTemplate` over Avalonia's `DataGrid`, for the same reason. These are not stylistic preferences; they are 'this control has a rendering bug on our version, use the one that works' substitutions, and the CLAUDE.md 'what not to do' list names them explicitly.
+
+
+## The Three-Selector Style Set
+
+A `ToggleButton` only looks right if it is styled for *all three* of its visual states, and the house rule is that every one needs the complete set copied in full — the checked state, the hover state, and the checked-and-hovered state together:
+
+```
+<Style Selector="ToggleButton:checked /template/ ContentPresenter"> ... </Style>
+<Style Selector="ToggleButton:pointerover /template/ ContentPresenter"> ... </Style>
+<Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter"> ... </Style>
+```
+
+Omit the `:checked:pointerover` combined selector and the button reverts to an unstyled look the moment the pointer hovers over it while checked — a jarring flicker that looks like a bug because it is one, just in the styling rather than the framework. Each toggle gets the full trio, copied completely, every time. It is repetitive, and the rule deliberately forbids trying to be clever about sharing it, because a partial style set is exactly the kind of thing that looks fine until a specific state is reached.
+
+
+## Dedicated Converters, Not Shared Ones
+
+Where a toggle's label depends on its state, the project uses a small `IValueConverter` — and the rule is that each toggle gets its *own* dedicated converter, not a reused one. `LoggingButtonTextConverter` is the pattern:
+
+```
+bool logging = value is bool b && b;
+return logging ? "Stop Logging" : "Start Logging";
+```
+
+It is trivial, and that is the point: a converter that encodes one button's two labels is obvious, correct, and impossible to break by changing another button. The temptation to build one parameterized text converter for every toggle is explicitly rejected in the coding standards, because a shared converter couples unrelated buttons and invites a change for one to quietly alter another. There are related rules for the harder binding cases — use an `IMultiValueConverter` with a `MultiBinding` for a per-row lookup against a view-model collection, and set a `ToggleButton`'s `IsChecked` binding to `OneWay` when a `Command` also drives the same property — each a specific fix for a specific misbehavior.
+
+
+## The Double-InvalidateVisual Waterfall Fix
+
+The waterfall is a custom-drawn control backed by a `WriteableBitmap`, and it exposed a subtle repaint bug: invalidating the parent control alone did not reliably refresh the rendered image. The fix is to invalidate *both* the child image element and the control itself:
+
+```
+WaterfallImage.InvalidateVisual();
+InvalidateVisual();
+```
+
+That double call, at the end of `PushSweep`, is the encoded form of a CLAUDE.md coding standard: 'Custom-drawn UI controls sometimes need an explicit InvalidateVisual() call on the specific child element, not just the parent UserControl.' On its own the second line looks redundant; it is not — without the `WaterfallImage.InvalidateVisual()` the freshly written bitmap pixels did not always appear. It is the most concrete possible example of this chapter's theme: a one-line workaround that is meaningless without the story behind it, which is why the story is written down beside it.
+
+> **Design takeaways** — The UI is a thin Layer 4 that touches only Services and RigModel, built with CommunityToolkit.Mvvm to keep view-models short. Every background radio event is marshaled to the UI thread or Avalonia throws. And a set of real Avalonia 12 rendering-bug workarounds — ToggleButton over CheckBox, ItemsControl over DataGrid, the full three-selector style set, dedicated per-toggle converters, double `InvalidateVisual` — are coding standards precisely because they fix silent, look-at-it-to-find-it defects.
+
+> **Maintainer's rule** — Keep the UI above CivEngine — a view-model that builds a CI-V frame has broken the layering. Marshal every radio-event handler onto the UI thread. And treat the Avalonia workarounds as rules, not suggestions: no `CheckBox`, no `DataGrid`, the complete three-selector style on every toggle, a dedicated converter per toggle, and both `InvalidateVisual` calls on custom-drawn controls. Each exists because something rendered silently wrong — verify UI changes by running the real app, not just by compiling.

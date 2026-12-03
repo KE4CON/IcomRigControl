@@ -562,3 +562,177 @@ This is deliberate: after a high-SWR event you should *fix the cause* (check the
 - **"The S-meter seems stuck."** It follows what you're tuned to; on a dead-quiet frequency it rests at the noise floor. Tune to a known signal (or watch the waterfall) to confirm it responds.
 
 The next chapter covers transmitting itself — push-to-talk, powering the radio on and off remotely, and the master Receive-Only switch that all of this safety depends on.
+
+
+# 7. Transmitting Safely — PTT, Power, and Receive-Only
+
+*Keying the transmitter, powering the radio on and off, and the master switch that blocks all transmit.*
+
+> **In a nutshell** — The transmit row on the dashboard has a PTT indicator, a **Toggle PTT** button, **Power On** / **Power Off**, and the master **Receive-Only** switch. Receive-Only is your safety switch: turn it on and nothing in the program can key the radio, and a red **TRANSMIT INHIBITED — RECEIVE ONLY** banner appears. Leave it on whenever you just want to listen, or when another program is doing the transmitting.
+
+
+## The Transmit Row
+
+One panel on the dashboard gathers everything that can put you on the air, plus powering the radio. From left to right it has: a round **indicator lamp** with a **PTT:** label, the **Toggle PTT** button, **Power On**, **Power Off**, and the **Receive-Only** toggle. This chapter covers each, and the safety discipline that ties them together.
+
+> _[Figure: The dashboard transmit row: the PTT indicator lamp and 'PTT:' label, then the Toggle PTT, Power On, Power Off buttons, and the Receive-Only toggle]_
+
+
+## The PTT Indicator and Toggle PTT
+
+**PTT** stands for **push-to-talk** — keying the transmitter so it goes on the air. The round lamp and the **PTT:** label show your current state at a glance: dark/again when receiving, lit when the transmitter is keyed.
+
+The **Toggle PTT** button keys and unkeys the transmitter. Click it once to key (go to transmit); click again to unkey (return to receive). It is a toggle, not a hold-down button — so you are responsible for unkeying when you're done.
+
+> **Toggle PTT puts a real signal on the air.** — This keys your actual transmitter. Make sure you are on a frequency and mode you intend, your antenna is connected, and you are ready to transmit before you click it. And remember it toggles — click it again to stop transmitting.
+
+> **How IcomRigControl keys the radio.** — Keying is sent over the control link (the CI-V command the radio uses for transmit), so you do not need any extra wiring or a separate push-to-talk cable for the program to key the rig. Every transmit path in the program — PTT, the keyer, a beacon, the remote — keys this same way and obeys the Receive-Only switch below.
+
+
+## The Master Receive-Only Switch
+
+The **Receive-Only** toggle (also called TX-Inhibit) is the single most important safety control in the program. When it is **on**, the whole program is locked to receive — nothing can key the radio. You'll know it's on three ways: the button reads **RX ONLY (transmit blocked)**, a big red **TRANSMIT INHIBITED — RECEIVE ONLY** banner sits across the top of the dashboard, and the status bar shows transmit disabled. When it is off, the button reads **TX Inhibit: OFF** and normal transmitting is allowed.
+
+1. To lock out all transmit: click the toggle so it reads **RX ONLY (transmit blocked)** and the red banner appears.
+2. To allow transmitting again: click it so it reads **TX Inhibit: OFF** and the red banner disappears.
+
+> _[Figure: The red 'TRANSMIT INHIBITED — RECEIVE ONLY' banner across the top of the dashboard, with the Receive-Only toggle reading 'RX ONLY (transmit blocked)']_
+
+> **Your setting is remembered.** — Receive-Only stays as you left it between sessions. If you closed the program with it on, it comes back on — a deliberate safety choice. If you ever find you 'can't transmit,' this is the first thing to check (see Troubleshooting).
+
+
+## What Receive-Only Blocks (and Doesn't)
+
+When Receive-Only is on, it blocks **every** way the program could key the radio:
+
+- **Toggle PTT** — does nothing.
+- **The APRS beacon** — Send Beacon and auto-beacon are blocked.
+- **The CW keyer** — sending CW macros is blocked.
+- **Voice-memory playback** — blocked.
+- **RTTY transmit** — blocked.
+- **Remote-audio transmit** and the **phone 'Hold to Talk'** — blocked.
+- **The scheduler's beacon/transmit actions** — blocked.
+
+What it never blocks is anything that makes you *safer*: un-keying and stopping are always allowed, so turning on Receive-Only while you happen to be transmitting simply drops you back to receive. Tuning, reading meters, logging, and every receive feature keep working normally — you lose only the ability to transmit.
+
+> **Use it to share the radio.** — Receive-Only is also how you let another program (for example a digital-mode or APRS program) own transmit while IcomRigControl watches and logs. Turn it on, and IcomRigControl can't cross-key the other program. This is covered in the Installation Guide's 'Running Two Programs on One Radio' chapter.
+
+
+## Power On and Power Off
+
+The **Power Off** and **Power On** buttons turn the radio off and on over the control link — handy for a remote or unattended station.
+
+- **Power Off** turns the radio off (it sends the radio's power-off command). This always works while you are connected.
+- **Power On** wakes the radio back up. Because the radio has to be listening to hear the wake-up, Power On only works when the radio is in a low-power **standby** — not when it is fully switched off (see the limits below).
+
+> _[Figure: The Power On and Power Off buttons in the transmit row, with the tooltip explaining Power On wakes the radio from CI-V standby]_
+
+
+## The Limits of Remote Power
+
+> **Power On can only wake a radio that's in standby.** — Powering the radio ON over the link works only if the radio was left in a low-power standby with its control brain still awake. It cannot power on a radio that is fully switched off at the front panel, unplugged, or whose USB connection has dropped. This is the same limitation Icom's own remote software has — it's physics, not a shortcoming of IcomRigControl.
+
+There is also one setting on the radio that makes remote power-on possible at all. In the radio's own menu, the **Power OFF Setting (for Remote Control)** must be set to allow **Standby** (often shown as 'Standby/Shutdown') rather than 'Shutdown only'. With that set, a remote Power Off leaves the radio in standby, so a later Power On can wake it. The Installation Guide's radio-menu chapter walks through this.
+
+> **For an unattended or remote station.** — If you operate the radio remotely, leave it in standby (not fully off) when you step away, and set the radio's remote power-off menu to allow Standby. Then you can power it down and back up from your operating position or the Scheduler.
+
+
+## Everyday Safe-Operating Habits
+
+- **Glance at the top of the dashboard before transmitting.** No red banner means transmit is allowed; a red banner means you're locked to receive.
+- **Turn on Receive-Only while setting up** — a new antenna, a new band, or testing — so nothing goes out before you're ready.
+- **Confirm frequency and mode first.** Transmitting on the wrong frequency or out of band is the operator's responsibility.
+- **Identify at least every ten minutes** — use the ID timer (next chapter) so you don't forget.
+- **Let the SWR guard protect you** — enable it (previous chapter) so a bad antenna match cuts transmit automatically.
+
+
+## Troubleshooting
+
+- **"Nothing I do will transmit — PTT, beacon, keyer, all dead."** Receive-Only is on. Look for the red **TRANSMIT INHIBITED — RECEIVE ONLY** banner and click the toggle so it reads **TX Inhibit: OFF**.
+- **"I can't transmit and I didn't turn Receive-Only on."** It may have tripped automatically — the SWR guard engages Receive-Only after a high-SWR event (previous chapter). Fix the antenna issue, then turn Receive-Only off.
+- **"The radio won't Power On from the program."** It must have been in standby (not fully off), and the radio's remote power-off menu must allow Standby. A fully-off or unplugged radio cannot be woken.
+- **"I keyed with Toggle PTT and it stayed transmitting."** Toggle PTT latches — click it again to unkey. (Turning on Receive-Only also drops you back to receive immediately.)
+- **"The PTT lamp shows transmit but no power is going out."** Check that you're not in Receive-Only, that the mode and audio source are right for what you're sending, and your antenna/SWR.
+
+The next chapter covers the dashboard clock and the 10-minute identification timer that keeps your operating legal.
+
+
+# 8. The Station Clock & FCC 10-Minute ID Timer
+
+*Local and UTC time, a one-click internet time check, and a reminder to identify your station.*
+
+> **In a nutshell** — The top of the dashboard shows your **local time** (green) and **UTC** (blue), with a **⟳** button to check your computer's clock against internet time. The **ID timer** toggle starts a 10-minute countdown; when it reaches zero, an orange banner reminds you to identify your station, and you click **Identified** to reset it. It helps you meet the FCC's requirement to identify at least every ten minutes.
+
+
+## The Clock Row
+
+Across the top of the dashboard, just below any warning banners, is the clock row. On the left it shows the time (local and UTC) with a time-check button; on the right it shows the identification timer and its on/off toggle. Both are always visible while you operate.
+
+> _[Figure: The dashboard clock row: green local time, blue UTC time, the ⟳ time-check button and its status, and on the right the ID countdown and the 'ID timer' toggle]_
+
+
+## Local Time and UTC
+
+Two clocks tick once a second:
+
+- **Local time** (in green) — your computer's local time, in your own time zone.
+- **UTC** (in blue, labeled 'UTC') — Coordinated Universal Time, the single worldwide standard time. Hams log contacts in UTC so that everyone, everywhere, records the same moment regardless of time zone.
+
+> **Why UTC?** — Coordinated Universal Time (UTC) is the same all over the world — it doesn't shift with time zones or daylight saving. Logging in UTC means your log matches the other station's log and the awards databases. The QSO Logger records times in UTC automatically; this display just keeps it in front of you.
+
+
+## Checking Your PC Clock Against Internet Time
+
+An accurate clock matters for digital modes (FT8 in particular needs your clock within about a second) and for correct log times. The small **⟳** button next to the clock checks how far off your computer's clock is from internet time.
+
+1. Click the **⟳** button.
+2. IcomRigControl asks an internet time server for the exact time and compares it to your computer's clock.
+3. The result appears next to it — for example 'PC clock is 0.4s behind' — so you know whether your clock is good enough.
+
+> **It checks, it doesn't change your clock.** — The ⟳ button only *reports* the difference; it does not set your computer's clock. If it shows your clock is off by more than about a second, fix it in your operating system's date/time settings (turn on 'set time automatically', or sync manually). The check needs internet access; with none, it simply reports that it couldn't reach a time server.
+
+> **For FT8 and other digital modes.** — Weak-signal digital modes decode by precise timing, so keep your clock within a second. A quick ⟳ check before a digital session confirms you're good; if not, enable automatic time sync in your operating system.
+
+
+## The 10-Minute ID Timer
+
+Amateur rules require you to identify your station (give your callsign) at least every ten minutes during a contact and at the end. It's easy to lose track of time in a long rag-chew or net, so IcomRigControl offers a countdown reminder.
+
+When the **ID timer** is on, a countdown appears next to the toggle, ticking down from ten minutes. It doesn't transmit anything or identify for you — it simply reminds you when it's time to say your call.
+
+
+## Turning the ID Timer On
+
+1. Find the **ID timer** toggle at the top-right of the dashboard.
+2. Click it so it's on. A countdown (minutes and seconds) appears beside it and begins counting down from 10:00.
+3. Click it again to turn the reminder off.
+
+> **Ten minutes is the default.** — The reminder is set to ten minutes to match the identification rule. Your on/off choice is remembered between sessions, so if you like the reminder it's there every time you start up.
+
+
+## The 'Identify Now' Banner
+
+When the countdown reaches zero, IcomRigControl makes it impossible to miss: an orange banner appears across the dashboard reading **📢 IDENTIFY YOUR STATION — 10-minute FCC ID is due**, with an **Identified** button.
+
+1. When the orange banner appears, **give your callsign on the air** (by voice, CW, or however you're operating).
+2. Click **Identified**. The banner clears and the countdown restarts for another ten minutes.
+
+> _[Figure: The orange 'IDENTIFY YOUR STATION — 10-minute FCC ID is due' banner with the Identified button]_
+
+> **The banner stays until you acknowledge it.** — The reminder latches on when it's due — it won't quietly disappear. It stays until you click **Identified**, so a glance at the dashboard always tells you whether you still owe an identification. Clicking Identified is your 'done, restart the clock' step; it does not transmit your call for you.
+
+
+## Why This Matters
+
+In the United States, FCC rule §97.119 requires you to transmit your station identification at least once every ten minutes during a communication, and at its end. Other countries have equivalent rules. Identifying is a basic, legally-required courtesy that lets others know who is on frequency. The timer is a safety net so a long conversation or a busy net never causes you to drift past the ten-minute mark by accident — but the responsibility to actually identify is always yours.
+
+
+## Troubleshooting
+
+- **"The countdown isn't showing."** The ID timer is off. Click the **ID timer** toggle so it's on; the countdown appears beside it.
+- **"The orange banner won't go away."** That's by design — it stays until you click **Identified**. Give your call on the air, then click Identified to clear it and restart the ten minutes.
+- **"The ⟳ time check says it couldn't reach a server."** The check needs internet access and an open path to a time server. On a network that blocks it, the check simply reports failure; your clock is unaffected. Set your clock via your operating system instead.
+- **"My logged times look an hour off."** That's usually a time-zone or daylight-saving issue on your computer, or confusing local time with UTC. Logs are kept in UTC; confirm your computer's time zone is set correctly.
+- **"Does clicking Identified transmit my callsign?"** No. It only resets the reminder. You still identify on the air yourself.
+
+That completes the everyday operating controls. The next part of the manual moves into logging — starting with the QSO Logger, where your contacts are recorded.

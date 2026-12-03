@@ -1,0 +1,116 @@
+{
+  "order": 32,
+  "title": "Troubleshooting & FAQ",
+  "subtitle": "The whole program's common problems and questions, gathered in one place.",
+  "in_this_chapter": [
+    "How to use this chapter",
+    "Connecting to the radio",
+    "Frequency, mode, and tuning",
+    "Meters and the waterfall",
+    "Transmitting",
+    "Audio — decode, record, remote",
+    "Logging and awards",
+    "Integrations (HRD, N1MM, WSJT-X, LoTW)",
+    "Remote and web operation",
+    "Internet-based features",
+    "General FAQ",
+    "If all else fails"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "This chapter collects the most common problems and questions across the whole program, grouped by area. Each feature chapter has its own detailed Troubleshooting section too; this is the quick, one-stop place to scan. Start with the area that matches your symptom. The single most common fixes are: confirm the radio is connected and on the right frequency/mode, confirm transmit isn't inhibited, and for internet features confirm you're online."}},
+
+    {"h1": "How to Use This Chapter"},
+    {"p": "Find the area your problem falls under and scan its entries — each is a symptom followed by what to do. If you don't find it here, the individual feature chapter covers its own quirks in more depth. Two habits solve a surprising share of issues: read the **status line** in whatever window you're using (it usually names the reason), and check the main dashboard for the red **transmit-inhibit** banner whenever anything refuses to transmit."},
+
+    {"h1": "Connecting to the Radio"},
+    {"bullets": [
+      "**\"The app won't connect to my radio.\"** Confirm Connection Mode is **Serial** and the right **Serial Port** is selected (click Refresh, then pick it). Make sure the radio is on and its USB cable is seated. On Windows, the USB driver must be installed — see the Installation Guide.",
+      "**\"I don't know which COM port / device it is.\"** Unplug the radio, click Refresh and note the ports; plug it back in, Refresh again — the new one is your radio. On macOS/Linux it looks like /dev/tty.usbserial-… or /dev/ttyUSB0.",
+      "**\"It connected but the radio doesn't respond.\"** Check the **Radio Model** matches your actual radio (so the CI-V address is right), and that the radio's CI-V is enabled and set to the expected address and baud (115200). The Installation Guide's CI-V menu chapter walks through this.",
+      "**\"I just want to try the app without a radio.\"** Set Connection Mode to **Demo** — a simulated radio, no hardware needed, nothing transmitted."
+    ]},
+
+    {"h1": "Frequency, Mode, and Tuning"},
+    {"bullets": [
+      "**\"Typing a frequency did nothing.\"** Enter it in **hertz** (14074000 for 14.074 MHz) and click Set Freq. Make sure you're connected to a real (or Demo) radio.",
+      "**\"The displayed frequency doesn't match the radio's dial.\"** They should track each other. If they drift apart, the connection may have dropped — reconnect. On the headless web/remote paths a brief refresh delay is normal.",
+      "**\"Click-to-tune on the waterfall isn't working.\"** You must be connected to a radio (not viewing a static display), and the target must be within range. Tap directly on the signal trace."
+    ]},
+
+    {"h1": "Meters and the Waterfall"},
+    {"bullets": [
+      "**\"The meters aren't moving.\"** Confirm the radio is connected and the meter polling is running. In Demo mode the meters show simulated values.",
+      "**\"The waterfall is blank.\"** The spectrum scope must be started/running and the radio on a band with signals. Give it a moment to begin streaming frames.",
+      "**\"A control is invisible until I interact with it.\"** This is a known Avalonia display quirk the program works around; if you ever hit a lingering case, resizing or revisiting the window refreshes it."
+    ]},
+
+    {"h1": "Transmitting"},
+    {"bullets": [
+      "**\"Nothing will transmit — beacon, PTT, CW, anything.\"** Check the dashboard for the red **transmit-inhibit** banner. When Receive-Only / TX-Inhibit is on, every transmit path is blocked by design. Turn it off to transmit.",
+      "**\"Transmit stopped by itself and inhibit turned on.\"** The **SWR protection** likely tripped — your SWR went above the threshold while transmitting. Fix the antenna/feedline, then clear the inhibit. See Transmitting Safely.",
+      "**\"The APRS beacon won't send.\"** You need a valid callsign set in Settings and transmit not inhibited. The beacon status line names the reason.",
+      "**\"The radio stayed keyed / I'm worried it will.\"** It won't — every transmit path releases PTT via a guaranteed finally step, including on disconnect and window close. Leaving the radio keyed is specifically prevented."
+    ]},
+
+    {"h1": "Audio — Decode, Record, Remote"},
+    {"bullets": [
+      "**\"CW/RTTY won't decode.\"** Tune precisely onto the signal in the right mode, set the correct pitch (CW) or try Reverse (RTTY), and make sure the radio's receive audio is reaching the computer. Software readers copy clean signals best.",
+      "**\"A feature says the audio device is busy.\"** Several features capture the radio's audio. On Windows they can share; on a Raspberry Pi (ALSA) only one at a time may capture — stop one (CW/RTTY decode, HF APRS, Band DVR, web/remote audio) before starting another.",
+      "**\"My transmit audio (RTTY/APRS/remote) is distorted.\"** Check levels aren't overdriving the radio; set the correct **Audio Output Device** in Settings. Live-hardware level tuning is normal for any sound-card mode.",
+      "**\"Band DVR replay is silent / grayed out.\"** You must be monitoring for the buffer to fill; start the monitor first."
+    ]},
+
+    {"h1": "Logging and Awards"},
+    {"bullets": [
+      "**\"Will a crash or a down integration lose my contacts?\"** No. Every QSO is written to IcomRigControl's own local log first; integrations are one-way extras that can never block or lose a log entry.",
+      "**\"My awards totals look low.\"** Enable the **HRD bridge** so your full HRD history counts, and Refresh the Awards window. Totals come from your own log plus HRD.",
+      "**\"'New one' stars mark countries I've already worked.\"** Same cause — turn on the HRD bridge so your real history is known. See Smart DX Spot Alerts.",
+      "**\"Where are my log files?\"** In Documents → IcomRigControl → Logs (ADIF session files). See Files, Folders & Backups."
+    ]},
+
+    {"h1": "Integrations (HRD, N1MM, WSJT-X, LoTW)"},
+    {"bullets": [
+      "**\"HRD stopped working after an HRD update.\"** The bridge adapts to HRD version changes automatically. Confirm the **HRD Logbook database path** is correct and the bridge is on; the v6.9/6.10 rewrite (new table name and .hrdsql extension) is handled.",
+      "**\"N1MM/WSJT-X contacts aren't appearing.\"** Turn on **N1MM Receive** and set the **Listen Port** to match what the other program sends to. Only 127.0.0.1 or a LAN address you set is used.",
+      "**\"Can N1MM or WSJT-X change my frequency here?\"** No — those links are logging only, not control. For CAT sharing see the Operating Over the Network and HRD/N1MM/WSJT-X chapters.",
+      "**\"LoTW upload failed.\"** Set the correct **TQSL executable path** in Settings, and make sure TQSL is installed and your certificate loaded in TQSL (IcomRigControl delegates signing to TQSL). See the LoTW chapter."
+    ]},
+
+    {"h1": "Remote and Web Operation"},
+    {"bullets": [
+      "**\"The remote client won't connect.\"** Host, port, and token must all match the running headless server, and the network/firewall must allow the port. A refusal is almost always a token mismatch.",
+      "**\"The phone page won't load.\"** Same network as the radio's computer, exact address (with http/https and port), server Started, firewall open. The window lists the exact URLs.",
+      "**\"'Hold to Talk' is blocked on my phone.\"** Phones require HTTPS for the microphone — start the web remote with **Use HTTPS** on and accept the one-time certificate warning.",
+      "**\"Can I run the web remote and the raw remote-control relay on one Pi?\"** Not on the same radio — each wants the serial port. Choose one. Control + audio together is fine."
+    ]},
+
+    {"h1": "Internet-Based Features"},
+    {"bullets": [
+      "**\"Propagation / solar data is blank.\"** It's fetched online — click Refresh and check your connection. Everything else works offline.",
+      "**\"No phone push alerts.\"** The topic in Settings must exactly match the one you subscribed to in the ntfy app; the toggle must be on; the phone needs internet and notifications allowed.",
+      "**\"The aprs.fi button did nothing.\"** It opens your browser to the internet; check you're online and have a default browser. Decoding itself works offline.",
+      "**\"Callsign lookups return nothing.\"** Check your lookup source and (for QRZ/HamQTH) your credentials, and that you're online. The logger still works without lookups."
+    ]},
+
+    {"h1": "General FAQ"},
+    {"bullets": [
+      "**\"Which radios are supported?\"** The IC-7300, IC-7300MK2, and IC-705 — only radios that can be properly tested against real hardware. Other Icom models are deliberately out of scope.",
+      "**\"Does it run on a Mac / Linux / Raspberry Pi?\"** Yes — Windows, macOS, Linux desktop, and Raspberry Pi are all supported. The headless server is designed for the Pi.",
+      "**\"Is it free?\"** Yes, and open-source and self-extensible.",
+      "**\"Do I need the internet to use it?\"** No for core operation (control, scope, decode, logging, APRS). Only the internet-based extras (callsign lookup, LoTW, DX cluster, propagation, push alerts, the aprs.fi map link) need a connection.",
+      "**\"Does it replace my logger (HRD)?\"** It keeps its own complete local log as the backup of record, and bridges to HRD. You can keep using HRD as your primary logger; IcomRigControl never depends on it.",
+      "**\"Can several programs share one radio?\"** Yes, with care — see the coexistence guidance in the Installation Guide and the transmit-inhibit guard for letting another program own transmit."
+    ]},
+
+    {"h1": "If All Else Fails"},
+    {"bullets": [
+      "**Restart the program.** The session checklist even recommends confirming a clean start; many transient issues clear with a restart.",
+      "**Check the status line** in the window you're using — it usually states the exact reason for a refusal or failure.",
+      "**Confirm the basics:** radio on and connected, right frequency/mode, transmit not inhibited, and (for online features) internet present.",
+      "**Try Demo mode** to isolate whether a problem is the radio/connection or the app itself.",
+      "**Consult the specific feature chapter** — each ends with a Troubleshooting section tailored to that feature.",
+      "**Keep a backup** of your Documents → IcomRigControl folder so your log, recordings, and settings are safe regardless (see Files, Folders & Backups)."
+    ]},
+    {"p": "The next chapter is a glossary of the ham-radio and program terms used throughout this manual."}
+  ]
+}

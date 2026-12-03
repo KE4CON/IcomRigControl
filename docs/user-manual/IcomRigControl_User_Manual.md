@@ -3515,3 +3515,633 @@ The scheduler shines on a station you're not sitting at. Combined with remote po
 - **"Can I schedule something every few minutes?"** Not here — tasks are once-per-day. For interval beaconing, use the Auto-Beacon interval in the APRS Beacon settings.
 
 That completes Part VII. The final part is the reference section — the full Settings reference, troubleshooting and FAQ, a glossary, keyboard reference, files and backups, and licenses.
+
+
+# 31. Settings Reference
+
+*Every setting in the Settings window, what it does, and what to enter — in one place.*
+
+> **In a nutshell** — The **Settings** window (the **Settings** button on the dashboard) holds the station's configuration in labeled sections: **Radio Connection**, **APRS Beacon**, **Callsign Lookup**, **Logbook of the World**, **Ham Radio Deluxe**, and **N1MM / WSJT-X Integration**, plus **SWR protection** and **Phone push alerts**. Change what you need and click **Save Settings** — one button at the bottom saves everything. This chapter lists every field. Some features (CW pitch, RTTY reverse, web-remote port, and so on) keep their settings in their own windows, listed near the end.
+
+
+## Opening Settings and Saving
+
+Click **Settings** on the dashboard. The window is one long scrolling list of sections. Scroll to find what you want, make your changes, then click the single **Save Settings** button at the bottom. A status line there confirms the save. Some settings (the radio model, for one) take effect only after you restart the program; those say so in their note.
+
+> **Save preserves your other windows' settings too.** — Saving here keeps the settings owned by other windows (CW pitch, RTTY reverse, web-remote port, and the rest) intact — it loads the full configuration, changes only the fields on this page, and writes it all back. You won't lose a setting made elsewhere by opening and saving this window.
+
+
+## Radio Connection
+
+| Setting | What it does / what to enter |
+| --- | --- |
+| Radio Model | IC-7300, IC-7300MK2, or IC-705 — picks the correct CI-V address (0x94, 0xB6, 0xA4). Takes effect after an app restart. |
+| Connection Mode | Demo (no hardware), Serial (local USB radio), or Remote (connect over the network to a headless server). |
+| Serial Port | For Serial mode: the radio's port. Pick from the list or type it (COM3 on Windows, /dev/tty.usbserial-… on macOS/Linux). Refresh re-scans. |
+| Remote Host | For Remote mode: the server's address — an IP (e.g. 192.168.1.50), a hostname, or a 44.x.x.x (44Net) address. |
+| Remote Port | For Remote mode: the server's control port (e.g. 7300). Must match the server. |
+| Remote Auth Token | For Remote mode: the shared secret, shown masked. Must match the server's token exactly. |
+
+The Serial Port field is an autocomplete box backed by **Refresh** — click Refresh after plugging in the radio and the box lists the available ports so you can pick the right one instead of guessing. Connection modes and the remote fields are covered in depth in the Getting Connected and Operating Over the Network chapters.
+
+
+## SWR Protection
+
+| Setting | What it does / what to enter |
+| --- | --- |
+| Auto-inhibit TX above | A toggle: when on, the program automatically blocks transmit if the SWR goes above the threshold while you're transmitting — protecting the radio's finals. |
+| Threshold (:1 SWR) | The SWR value that trips the guard (default 3.0). Set between 1.5 and 10 in half-steps. |
+
+When the guard trips, it unkeys the radio and turns on the transmit-inhibit; you clear the inhibit once the antenna problem is fixed. Full details are in the Transmitting Safely chapter.
+
+
+## Phone Push Alerts
+
+| Setting | What it does / what to enter |
+| --- | --- |
+| Push 'new one!' alerts | A toggle: when on, sends a phone notification (via ntfy.sh) when a needed DXCC country is spotted, and when an APRS message addressed to you arrives. |
+| Topic | A secret topic name — type the same name you subscribe to in the free ntfy phone app. |
+
+Setup is covered fully in the Phone Push Alerts chapter. The topic is like a password; choose a long, private one.
+
+
+## APRS Beacon
+
+| Setting | What it does / what to enter |
+| --- | --- |
+| Callsign | Your amateur callsign (required to beacon or send APRS messages). |
+| SSID | 0-15, a suffix distinguishing your stations; 9 is conventional for mobile/HF APRS. |
+| Symbol Table | Usually '/' (one character) — selects the map-symbol set. |
+| Symbol Code | The symbol itself (one character); '>' is a car/mobile. |
+| Comment | Optional free text sent with your position. |
+| Latitude | Decimal degrees; negative for the Southern Hemisphere. |
+| Longitude | Decimal degrees; negative for the Western Hemisphere. |
+| Audio Output Device | The sound device wired to the radio (its USB audio, or a soundcard on the mic/data port) — used for all AFSK transmit (beacon, APRS messages, RTTY). |
+| Auto-Beacon Interval | Minutes between automatic beacons; 0 means manual only. |
+
+The latitude/longitude here also feed the Grey-Line window. The APRS Beacon and HF APRS Station chapters cover the beacon and messaging in full.
+
+
+## Callsign Lookup
+
+| Setting | What it does / what to enter |
+| --- | --- |
+| Lookup Source | Which service to look callsigns up from (for example QRZ.com, HamQTH, or a free source). |
+| QRZ.com Username / Password | Your QRZ.com login (QRZ's detailed data requires a paid subscription). Password shown masked. |
+| HamQTH.com Username / Password | Your HamQTH login (free, but requires registration). Password shown masked. |
+
+> **Credentials stay local.** — Your QRZ/HamQTH passwords (and the remote auth token) are stored only in your local settings file, which is deliberately kept out of any shared/source-controlled location. They never leave your computer except to log in to the service you chose. The Callsign Lookup chapter explains the sources.
+
+
+## Logbook of the World
+
+| Setting | What it does / what to enter |
+| --- | --- |
+| TQSL executable path | The full path to ARRL's TQSL program, which you install separately (e.g. C:\Program Files (x86)\TrustedQSL\tqsl.exe). IcomRigControl uses TQSL to sign uploads — it never handles your certificate itself. |
+
+The LoTW chapter covers signing and uploading. IcomRigControl deliberately delegates all certificate handling to ARRL's own TQSL tool.
+
+
+## Ham Radio Deluxe
+
+| Setting | What it does / what to enter |
+| --- | --- |
+| HRD Bridge: ON / OFF | A toggle enabling the read/write bridge to HRD's logbook database — feeds your HRD history into awards and 'new one' detection, and can write QSOs to HRD. |
+| HRD Logbook database path | The full path to your HRD Logbook database file. |
+
+> **The bridge adapts to HRD versions.** — The HRD bridge discovers the right contacts table at runtime, so it keeps working across HRD version changes (such as the v6.9/6.10 rewrite that renamed the table and the file extension). The HRD / N1MM / WSJT-X chapter and the Installation Guide cover finding your database path.
+
+
+## N1MM / WSJT-X Integration
+
+| Setting | What it does / what to enter |
+| --- | --- |
+| N1MM Send: ON / OFF | A toggle: when on, IcomRigControl sends your logged contacts out as N1MM-style UDP broadcasts. |
+| Destination (IP:Port) | Where to send them (default 127.0.0.1:12060 — the local machine). Only send to 127.0.0.1 or a LAN address you set on purpose. |
+| N1MM Receive: ON / OFF | A toggle: when on, IcomRigControl listens for logged-contact broadcasts from N1MM / WSJT-X and records them in its own log. |
+| Listen Port | The UDP port to listen on (default 12070). |
+
+> **This is logging only, not control.** — These UDP links share logged contacts — they do not let N1MM or WSJT-X change IcomRigControl's frequency or mode, and IcomRigControl's own log always records contacts regardless of whether these links are on. See the HRD / N1MM / WSJT-X chapter.
+
+
+## Settings Owned by Other Windows
+
+Not every setting lives in the Settings window. Several features keep their own preferences in their own windows (and those are remembered between sessions just the same). The main ones:
+
+| Setting | Where you set it |
+| --- | --- |
+| CW pitch, Zero-Beat reverse, CW Auto filter | CW Decode window |
+| RTTY reverse, RTTY profile (Auto) | RTTY Decode window |
+| APRS Auto-ACK | HF APRS window |
+| Web remote port, token, HTTPS | Phone / Tablet Remote window |
+| Remote audio port, capture device | Remote Audio window |
+| ID timer on/off and minutes | Dashboard (clock area) |
+| Auto-beacon running state | Dashboard (beacon row) |
+| DX cluster host, port, login call | DX Cluster window (also pre-settable) |
+| Scheduled tasks | Scheduler window |
+
+> **They all persist together safely.** — All of these are saved to the same configuration and survive restarts. Because the Settings window loads-then-modifies (rather than rebuilding from scratch), opening and saving Settings never wipes a value you set in one of these other windows.
+
+
+## Where Settings Are Stored
+
+All settings are kept in a single file, **settings.json**, in **Documents → IcomRigControl**. You normally never touch it — the app reads and writes it — but knowing where it is helps for backups (see the Files, Folders & Backups chapter). If the file is missing or damaged, the program simply falls back to sensible defaults rather than failing, so a lost settings file costs you your preferences, not the ability to run.
+
+
+## Troubleshooting
+
+- **"I changed the radio model but nothing happened."** The radio model takes effect after restarting the program — its note says so. Restart IcomRigControl.
+- **"My settings reset to defaults."** The settings file may have been deleted or corrupted (the app falls back to defaults in that case). Re-enter them and Save; keep a backup copy of settings.json if you've invested a lot of configuration.
+- **"I can't see the Serial Port in the list."** Plug the radio in, then click Refresh. If it still doesn't appear, the USB driver may not be installed (see the Installation Guide).
+- **"The Save button didn't seem to do anything."** Watch the status line under the button — it confirms the save. All sections save at once from that one button.
+- **"A password shows as asterisks — did it save?"** Yes; password fields are masked on screen but stored. Re-type it if you're unsure and Save again.
+- **"Changing a setting in another window and then saving Settings lost it."** This shouldn't happen — Settings preserves other windows' values. If you ever see it, report it; the program is specifically built to load-then-modify to prevent exactly that.
+- **"Where do I set the CW pitch / web port / RTTY reverse?"** In those features' own windows, not here — see the table above.
+
+The next chapter is a consolidated Troubleshooting & FAQ covering the whole program.
+
+
+# 32. Troubleshooting & FAQ
+
+*The whole program's common problems and questions, gathered in one place.*
+
+> **In a nutshell** — This chapter collects the most common problems and questions across the whole program, grouped by area. Each feature chapter has its own detailed Troubleshooting section too; this is the quick, one-stop place to scan. Start with the area that matches your symptom. The single most common fixes are: confirm the radio is connected and on the right frequency/mode, confirm transmit isn't inhibited, and for internet features confirm you're online.
+
+
+## How to Use This Chapter
+
+Find the area your problem falls under and scan its entries — each is a symptom followed by what to do. If you don't find it here, the individual feature chapter covers its own quirks in more depth. Two habits solve a surprising share of issues: read the **status line** in whatever window you're using (it usually names the reason), and check the main dashboard for the red **transmit-inhibit** banner whenever anything refuses to transmit.
+
+
+## Connecting to the Radio
+
+- **"The app won't connect to my radio."** Confirm Connection Mode is **Serial** and the right **Serial Port** is selected (click Refresh, then pick it). Make sure the radio is on and its USB cable is seated. On Windows, the USB driver must be installed — see the Installation Guide.
+- **"I don't know which COM port / device it is."** Unplug the radio, click Refresh and note the ports; plug it back in, Refresh again — the new one is your radio. On macOS/Linux it looks like /dev/tty.usbserial-… or /dev/ttyUSB0.
+- **"It connected but the radio doesn't respond."** Check the **Radio Model** matches your actual radio (so the CI-V address is right), and that the radio's CI-V is enabled and set to the expected address and baud (115200). The Installation Guide's CI-V menu chapter walks through this.
+- **"I just want to try the app without a radio."** Set Connection Mode to **Demo** — a simulated radio, no hardware needed, nothing transmitted.
+
+
+## Frequency, Mode, and Tuning
+
+- **"Typing a frequency did nothing."** Enter it in **hertz** (14074000 for 14.074 MHz) and click Set Freq. Make sure you're connected to a real (or Demo) radio.
+- **"The displayed frequency doesn't match the radio's dial."** They should track each other. If they drift apart, the connection may have dropped — reconnect. On the headless web/remote paths a brief refresh delay is normal.
+- **"Click-to-tune on the waterfall isn't working."** You must be connected to a radio (not viewing a static display), and the target must be within range. Tap directly on the signal trace.
+
+
+## Meters and the Waterfall
+
+- **"The meters aren't moving."** Confirm the radio is connected and the meter polling is running. In Demo mode the meters show simulated values.
+- **"The waterfall is blank."** The spectrum scope must be started/running and the radio on a band with signals. Give it a moment to begin streaming frames.
+- **"A control is invisible until I interact with it."** This is a known Avalonia display quirk the program works around; if you ever hit a lingering case, resizing or revisiting the window refreshes it.
+
+
+## Transmitting
+
+- **"Nothing will transmit — beacon, PTT, CW, anything."** Check the dashboard for the red **transmit-inhibit** banner. When Receive-Only / TX-Inhibit is on, every transmit path is blocked by design. Turn it off to transmit.
+- **"Transmit stopped by itself and inhibit turned on."** The **SWR protection** likely tripped — your SWR went above the threshold while transmitting. Fix the antenna/feedline, then clear the inhibit. See Transmitting Safely.
+- **"The APRS beacon won't send."** You need a valid callsign set in Settings and transmit not inhibited. The beacon status line names the reason.
+- **"The radio stayed keyed / I'm worried it will."** It won't — every transmit path releases PTT via a guaranteed finally step, including on disconnect and window close. Leaving the radio keyed is specifically prevented.
+
+
+## Audio — Decode, Record, Remote
+
+- **"CW/RTTY won't decode."** Tune precisely onto the signal in the right mode, set the correct pitch (CW) or try Reverse (RTTY), and make sure the radio's receive audio is reaching the computer. Software readers copy clean signals best.
+- **"A feature says the audio device is busy."** Several features capture the radio's audio. On Windows they can share; on a Raspberry Pi (ALSA) only one at a time may capture — stop one (CW/RTTY decode, HF APRS, Band DVR, web/remote audio) before starting another.
+- **"My transmit audio (RTTY/APRS/remote) is distorted."** Check levels aren't overdriving the radio; set the correct **Audio Output Device** in Settings. Live-hardware level tuning is normal for any sound-card mode.
+- **"Band DVR replay is silent / grayed out."** You must be monitoring for the buffer to fill; start the monitor first.
+
+
+## Logging and Awards
+
+- **"Will a crash or a down integration lose my contacts?"** No. Every QSO is written to IcomRigControl's own local log first; integrations are one-way extras that can never block or lose a log entry.
+- **"My awards totals look low."** Enable the **HRD bridge** so your full HRD history counts, and Refresh the Awards window. Totals come from your own log plus HRD.
+- **"'New one' stars mark countries I've already worked."** Same cause — turn on the HRD bridge so your real history is known. See Smart DX Spot Alerts.
+- **"Where are my log files?"** In Documents → IcomRigControl → Logs (ADIF session files). See Files, Folders & Backups.
+
+
+## Integrations (HRD, N1MM, WSJT-X, LoTW)
+
+- **"HRD stopped working after an HRD update."** The bridge adapts to HRD version changes automatically. Confirm the **HRD Logbook database path** is correct and the bridge is on; the v6.9/6.10 rewrite (new table name and .hrdsql extension) is handled.
+- **"N1MM/WSJT-X contacts aren't appearing."** Turn on **N1MM Receive** and set the **Listen Port** to match what the other program sends to. Only 127.0.0.1 or a LAN address you set is used.
+- **"Can N1MM or WSJT-X change my frequency here?"** No — those links are logging only, not control. For CAT sharing see the Operating Over the Network and HRD/N1MM/WSJT-X chapters.
+- **"LoTW upload failed."** Set the correct **TQSL executable path** in Settings, and make sure TQSL is installed and your certificate loaded in TQSL (IcomRigControl delegates signing to TQSL). See the LoTW chapter.
+
+
+## Remote and Web Operation
+
+- **"The remote client won't connect."** Host, port, and token must all match the running headless server, and the network/firewall must allow the port. A refusal is almost always a token mismatch.
+- **"The phone page won't load."** Same network as the radio's computer, exact address (with http/https and port), server Started, firewall open. The window lists the exact URLs.
+- **"'Hold to Talk' is blocked on my phone."** Phones require HTTPS for the microphone — start the web remote with **Use HTTPS** on and accept the one-time certificate warning.
+- **"Can I run the web remote and the raw remote-control relay on one Pi?"** Not on the same radio — each wants the serial port. Choose one. Control + audio together is fine.
+
+
+## Internet-Based Features
+
+- **"Propagation / solar data is blank."** It's fetched online — click Refresh and check your connection. Everything else works offline.
+- **"No phone push alerts."** The topic in Settings must exactly match the one you subscribed to in the ntfy app; the toggle must be on; the phone needs internet and notifications allowed.
+- **"The aprs.fi button did nothing."** It opens your browser to the internet; check you're online and have a default browser. Decoding itself works offline.
+- **"Callsign lookups return nothing."** Check your lookup source and (for QRZ/HamQTH) your credentials, and that you're online. The logger still works without lookups.
+
+
+## General FAQ
+
+- **"Which radios are supported?"** The IC-7300, IC-7300MK2, and IC-705 — only radios that can be properly tested against real hardware. Other Icom models are deliberately out of scope.
+- **"Does it run on a Mac / Linux / Raspberry Pi?"** Yes — Windows, macOS, Linux desktop, and Raspberry Pi are all supported. The headless server is designed for the Pi.
+- **"Is it free?"** Yes, and open-source and self-extensible.
+- **"Do I need the internet to use it?"** No for core operation (control, scope, decode, logging, APRS). Only the internet-based extras (callsign lookup, LoTW, DX cluster, propagation, push alerts, the aprs.fi map link) need a connection.
+- **"Does it replace my logger (HRD)?"** It keeps its own complete local log as the backup of record, and bridges to HRD. You can keep using HRD as your primary logger; IcomRigControl never depends on it.
+- **"Can several programs share one radio?"** Yes, with care — see the coexistence guidance in the Installation Guide and the transmit-inhibit guard for letting another program own transmit.
+
+
+## If All Else Fails
+
+- **Restart the program.** The session checklist even recommends confirming a clean start; many transient issues clear with a restart.
+- **Check the status line** in the window you're using — it usually states the exact reason for a refusal or failure.
+- **Confirm the basics:** radio on and connected, right frequency/mode, transmit not inhibited, and (for online features) internet present.
+- **Try Demo mode** to isolate whether a problem is the radio/connection or the app itself.
+- **Consult the specific feature chapter** — each ends with a Troubleshooting section tailored to that feature.
+- **Keep a backup** of your Documents → IcomRigControl folder so your log, recordings, and settings are safe regardless (see Files, Folders & Backups).
+
+The next chapter is a glossary of the ham-radio and program terms used throughout this manual.
+
+
+# 33. Glossary
+
+*Plain-language definitions of the ham-radio and program terms used in this manual.*
+
+> **In a nutshell** — This is a quick reference for the terms and abbreviations used throughout the manual, written in plain language. Terms are grouped by topic. If you meet an unfamiliar word in another chapter, look it up here.
+
+
+## How to Use the Glossary
+
+The entries are grouped by subject so related terms sit together. Each definition is written for a newcomer — no prior jargon assumed. Where a term has its own chapter, the definition points you there for the full story.
+
+
+## Radio and Operating Terms
+
+| Term | Meaning |
+| --- | --- |
+| HF (High Frequency) | The shortwave bands, roughly 3-30 MHz, where signals bounce off the ionosphere for long-distance contacts. |
+| VHF/UHF | Very/Ultra High Frequency — higher bands (above 30 MHz) that are mostly line-of-sight and local. |
+| Band | A range of frequencies set aside for a purpose (e.g. the 20-meter band around 14 MHz). |
+| Mode | How the signal carries information: USB/LSB (voice sidebands), CW (Morse), FM, AM, and data modes. |
+| USB / LSB | Upper / Lower Sideband — the two single-sideband voice modes. HF digital modes use USB. |
+| CW (Continuous Wave) | Morse code sent by switching a carrier on and off. |
+| VFO (Variable Frequency Oscillator) | The radio's main tuning — the frequency you're listening to or transmitting on. |
+| PTT (Push To Talk) | The control that keys the transmitter. In this app, PTT is sent to the radio over CI-V. |
+| SWR (Standing Wave Ratio) | A measure of how well the antenna matches the radio; high SWR can damage the transmitter. |
+| S-meter | The meter showing received signal strength, in S-units and often dBm. |
+| QSY | Ham shorthand for 'change frequency.' |
+| Split | Transmitting on a different frequency than you receive on — common for working rare DX pileups. |
+| Grey line | The twilight band circling the Earth at sunrise/sunset, where low-band propagation is briefly enhanced. See the Grey-Line chapter. |
+
+
+## Digital-Mode and Decoding Terms
+
+| Term | Meaning |
+| --- | --- |
+| AFSK (Audio Frequency-Shift Keying) | Sending data as audio tones through the radio's microphone/data input — how this app does APRS and RTTY. |
+| RTTY (Radioteletype) | A classic text mode using two shifting tones (mark and space). See the RTTY chapters. |
+| Baudot / ITA2 | The 5-bit code RTTY uses for letters and figures. |
+| Baud | Symbols per second — RTTY is typically 45.45 baud; HF APRS is 300 baud. |
+| Mark / Space | The two RTTY tones. 'Reverse' swaps which is which when a signal is tuned on the wrong sideband. |
+| Shift | The frequency gap between mark and space (170 Hz is standard RTTY). |
+| Zero beat | Tuning so your transmit frequency exactly matches another station's — important in CW. See CW Decode. |
+| Pitch | The audio tone (in Hz) at which you hear a CW signal; the decoder listens at this pitch. |
+| WPM (Words Per Minute) | CW sending speed. The decoder tracks it automatically. |
+| FT8 | A popular weak-signal digital mode handled by WSJT-X, not decoded in-app (see the Digital-modes note). |
+| Waterfall | A scrolling display of the spectrum over time, showing signals as colored streaks. See the Scope & Waterfall chapter. |
+
+
+## APRS Terms
+
+| Term | Meaning |
+| --- | --- |
+| APRS (Automatic Packet Reporting System) | A mode for sending position, status, and short messages as data packets. |
+| Beacon | A short transmission announcing your position/status. See the APRS Beacon chapter. |
+| SSID | A number 0-15 after a callsign distinguishing a station's roles (e.g. KE4CON-9). |
+| Symbol | The icon you appear as on APRS maps, set by a symbol table + code (e.g. a car). |
+| AX.25 | The packet protocol frame that carries APRS data. |
+| igate | An internet gateway that relays received APRS packets onto the internet (so they reach aprs.fi). |
+| aprs.fi | A public website that maps APRS stations; the app links to it per station instead of a built-in map. |
+| ACK (acknowledgement) | A reply confirming a numbered APRS message was received. See Auto-ACK in the HF APRS chapter. |
+
+
+## Logging and Awards Terms
+
+| Term | Meaning |
+| --- | --- |
+| QSO | A two-way contact between stations — the thing you log. |
+| RST | A signal report: Readability, Strength, Tone (e.g. 599). |
+| ADIF (Amateur Data Interchange Format) | The standard file format for exchanging logs between programs. |
+| Grid square | A Maidenhead locator (e.g. EM85) giving a station's approximate location. |
+| DXCC (DX Century Club) | The award for contacting 100+ 'entities' (countries/territories). See the Awards chapter. |
+| Entity | A DXCC country/territory. 'A new one' means an entity you haven't worked. |
+| WAS (Worked All States) | The award for contacting all 50 US states. |
+| LoTW (Logbook of The World) | ARRL's online system for confirming contacts toward awards. See the LoTW chapter. |
+| TQSL | ARRL's program that digitally signs log uploads for LoTW; the app delegates signing to it. |
+| DX cluster | A live network of 'spots' reporting stations heard on the air. See the DX Cluster chapter. |
+| Spot | A posted report that a station is active on a frequency. |
+| Contest exchange | The required information swapped in a contest QSO (varies by contest). |
+
+
+## Network and Remote Terms
+
+| Term | Meaning |
+| --- | --- |
+| CI-V | Icom's Communication Interface-V — the serial command protocol this app uses to control the radio. |
+| Serial / COM port | The connection a USB radio appears as on the computer (COM3 on Windows, /dev/tty… on macOS/Linux). |
+| Headless server | The app run with --headless-server (no window), sharing the radio over the network — ideal on a Raspberry Pi. |
+| Client | The computer running the full UI against a remote radio. |
+| Auth token | The shared secret that protects the remote-control link; required and must match on both ends. |
+| TCP / UDP | Network protocols — control uses TCP; audio uses UDP. |
+| Latency | The delay between something happening and you hearing/seeing it over a network link. |
+| Jitter buffer | A small buffer that smooths out network timing so remote audio plays without breaking up. |
+| Opus | The audio-compression codec used for remote audio. |
+| 44Net / AMPRNet | The amateur-radio IP network (44.x.x.x addresses), a natural fit for remote links. |
+| HTTPS / self-signed certificate | Encrypted web access; the app makes its own certificate, so browsers show a one-time warning. Needed for phone-microphone transmit. |
+| VPN (Virtual Private Network) | A secure tunnel into your home network — the recommended way to operate remotely over the internet. |
+| ntfy | A free, no-signup push-notification service used for phone alerts. See Phone Push Alerts. |
+
+
+## Program-Specific Terms
+
+| Term | Meaning |
+| --- | --- |
+| Backup of record | The program's principle that its own local log always captures every QSO, independent of any external program. |
+| Transmit-inhibit / Receive-Only (TX-Inhibit) | A master safety toggle that blocks every transmit path; shown as a red dashboard banner. See Transmitting Safely. |
+| SWR protection (rig-saver) | The feature that auto-inhibits transmit if SWR exceeds a threshold while transmitting. |
+| Demo mode | A simulated radio for trying the app with no hardware. |
+| Memory channel | A saved frequency/mode/name entry in the Memory bulk editor — the program's 'memory.' |
+| Band DVR | The record-and-rewind feature for the radio's receive audio and waterfall. |
+| Per-QSO clip | A short audio recording automatically attached to a logged contact when the Band DVR is monitoring. |
+| Web remote | The phone/tablet browser control page the app serves. See the Web Remote chapter. |
+| ID timer | The FCC §97.119 identification reminder on the dashboard clock. |
+
+The next chapter covers keyboard and navigation — how to get around the program by keyboard and mouse.
+
+
+# 34. Keyboard & Navigation Reference
+
+*How to get around the program — honestly, what the keyboard does and doesn't do.*
+
+> **In a nutshell** — IcomRigControl is driven mainly by **mouse or touch** — you click buttons and toggles rather than pressing hotkeys. There are **no custom app-wide keyboard shortcuts** at this time. The standard operating-system keys you'd expect in any program still work: Tab to move between controls, Space or Enter to activate the focused one, and the usual text-editing keys (copy, paste, select-all) inside text boxes. This chapter is deliberately honest about that, so you don't go hunting for shortcuts that aren't there.
+
+
+## The Short Version
+
+If you're looking for a table of hotkeys like F5 to send a beacon or Ctrl+L to log — there isn't one. The program is operated by clicking its on-screen controls. What the keyboard gives you is the standard behavior your operating system provides to every application: focus movement with Tab, activation of a focused button, and normal typing and editing inside text fields. This chapter lists exactly those, so you know what you can rely on.
+
+
+## A Mouse- and Touch-First Design
+
+Every action in IcomRigControl is a visible, labeled control — a button, a toggle, a dropdown, a text box, or the clickable waterfall. The design goal is that nothing is hidden behind a key combination you'd have to memorize: you can see everything you can do. That makes the program easy to learn and equally usable with a mouse on a desktop or a finger on a touchscreen, including the phone/tablet web remote.
+
+> **Why no hotkeys?** — Keyboard shortcuts are convenient once memorized but add a hidden layer to learn, and they interact awkwardly with the many text fields here (a callsign box, a frequency box, message boxes) where almost every key is legitimate input. A click-driven interface keeps the program approachable, which fits its plain, learn-as-you-go spirit. Custom shortcuts may be added later (see 'What there isn't yet').
+
+
+## Standard Keys That Work Everywhere
+
+These come from your operating system and the UI framework, and behave as they do in other programs:
+
+| Key | What it does |
+| --- | --- |
+| Tab | Move focus to the next control. |
+| Shift+Tab | Move focus to the previous control. |
+| Space | Activate the focused button, or toggle the focused toggle/checkbox-style control. |
+| Enter | Activate the focused (default) button. |
+| Arrow keys | Move within a control — e.g. through a dropdown's items or a number spinner. |
+| Esc | Dismiss a dropdown or, in many windows, cancel the current pop-up. |
+
+
+## Editing Text in a Field
+
+Inside any text box (callsign, frequency, message, host/port, and so on) the standard text-editing keys work, using your platform's usual modifier (Ctrl on Windows/Linux, Command on macOS):
+
+| Action | Keys |
+| --- | --- |
+| Select all | Ctrl+A (Command+A on macOS) |
+| Copy / Cut / Paste | Ctrl+C / Ctrl+X / Ctrl+V (Command on macOS) |
+| Undo in the field | Ctrl+Z (Command+Z on macOS) |
+| Move / select by word | Ctrl+Arrow, add Shift to select |
+| Home / End | Jump to the start or end of the text |
+| Backspace / Delete | Delete left / right of the cursor |
+
+> **Paste a frequency or callsign.** — Because normal paste works, you can copy a frequency from a spot, a web page, or another program and paste it straight into the frequency box — handy for jumping to a posted DX frequency. The same goes for pasting a callsign into the logger or a lookup.
+
+
+## Moving Between Controls
+
+If you prefer to keep your hands on the keyboard for a sequence of fields — say filling in the APRS beacon settings, or a logger entry — use **Tab** to step from one field to the next and **Shift+Tab** to step back. When focus lands on a button, **Space** or **Enter** activates it. This lets you work through a form without reaching for the mouse on every field, even though there are no app-specific shortcuts.
+
+
+## Entering a Frequency Quickly
+
+1. Click (or Tab to) the frequency box on the dashboard.
+2. Type the frequency in hertz (for example 14074000), or paste it.
+3. Click **Set Freq** — or, if the button has focus, press Enter/Space.
+4. The big readout updates to the new frequency.
+
+> **There's no global 'tune' hotkey.** — Setting a frequency is a type-then-click action; there isn't a single keystroke that tunes from anywhere. The fastest routes to a frequency are the frequency box, clicking a DX cluster spot's Tune button, or tapping the waterfall.
+
+
+## Navigating Between the Program's Windows
+
+Most of what you do beyond basic tuning happens in a feature window — the QSO Logger, DX Cluster, CW Decode, Band DVR, and so on — and the way you get around the program is worth understanding, since it's the real 'navigation':
+
+- **The dashboard is the hub.** Every feature window is opened from a labeled button on the main dashboard (Settings, QSO Logger, DX Cluster, HF APRS, Band DVR, Remote Audio, Phone / Tablet, Scheduler, Awards, Propagation, Grey Line, and the rest). There's no menu bar to hunt through — the buttons are the map.
+- **Windows are non-modal and stay open.** Opening a feature window doesn't lock the dashboard. The main window — with its frequency readout, meters, PTT, and the red transmit-inhibit banner — stays visible and usable alongside whatever you've opened, so you keep sight of the radio's state at all times.
+- **You can have several open at once.** Watch the DX Cluster while the QSO Logger and the Band DVR are also open, for instance. Arrange them with your operating system's normal window controls (move, resize, minimize); the program doesn't tile them for you.
+- **Closing a feature window just closes that feature** — with two exceptions worth knowing: closing the Phone / Tablet web-remote window stops its server, and the Band DVR keeps monitoring in the background even after you close its window (so per-QSO clips keep saving).
+
+> **Keep the dashboard where you can see it.** — Because the safety indicators you most need — the transmit-inhibit banner, the SWR reading, the TX light, the ID-timer reminder — all live on the dashboard, position your feature windows so the dashboard stays at least partly visible. That way a problem is never hidden behind another window while you transmit.
+
+
+## On a Phone or Tablet
+
+The web remote (phone/tablet) is touch-first by nature: you tap buttons, tap the waterfall to tune, tap Listen, and hold the Talk button. Your phone's on-screen keyboard appears when you tap into a text field. There are no special gestures to learn beyond tap and hold — the same see-everything philosophy as the desktop.
+
+
+## What There Isn't (Yet)
+
+> **Custom shortcuts are a possible future addition.** — As of this version there are no program-defined hotkeys (no 'press B to beacon,' no function-key bank). If dedicated shortcuts for common actions would help your operating — for example a key to send a beacon, log a QSO, or toggle transmit-inhibit — that's a reasonable future enhancement. For now, this chapter reflects the program exactly as it is: click-and-touch driven, with standard system keys for navigation and text editing.
+
+
+## Accessibility Note
+
+Because the program uses standard UI controls, it inherits your operating system's accessibility support: focus moves with Tab so the interface is navigable without a mouse, and controls are standard types that assistive technologies can recognize. If you rely on larger text or a screen reader, use your operating system's accessibility settings; the program's windows scroll and resize to accommodate larger system text.
+
+The next chapter covers where the program keeps its files, and how to back them up.
+
+
+# 35. Files, Folders & Backups
+
+*Where the program keeps everything, and how to keep it safe.*
+
+> **In a nutshell** — Everything IcomRigControl saves lives in one place: **Documents → IcomRigControl**. Inside are your settings file, your logs, your recordings, and your decoded text, in clearly named subfolders. To back the program up completely, copy that one folder somewhere safe. Your contacts (the log) are the most important thing in it — this program treats its own log as the backup of record, so guarding that folder guards your logging.
+
+
+## The One Folder That Holds It All
+
+IcomRigControl keeps all of its data under a single folder in your Documents: **Documents → IcomRigControl**. There's nothing scattered across the system — no registry entries to worry about, no hidden application-data caches you need to know about. If you can find that one folder, you can see, copy, and back up everything the program has saved.
+
+> **How to open it quickly.** — Several windows have an Open folder button that jumps straight to the relevant location — the Band DVR's recordings manager is one. You can also open your Documents folder in your file browser and look for the IcomRigControl folder inside it.
+
+
+## What's in Each Folder
+
+| Item | What it is |
+| --- | --- |
+| settings.json | Your entire configuration — every setting from the Settings window and the other windows. |
+| Logs\ | Your QSO logs (ADIF files) and the CSV activity log. |
+| Recordings\ | Continuous Band DVR recordings (WAV). |
+| QsoAudio\ | Short per-QSO audio clips attached to logged contacts (WAV). |
+| Decoded\ | Saved CW and RTTY decoded-text files (TXT). |
+
+Folders are created as needed — if you've never used the Band DVR, for example, you may not have a Recordings folder yet. That's normal.
+
+
+## settings.json — Your Configuration
+
+This single file holds everything you've configured: radio model and connection, APRS beacon details, callsign-lookup credentials, LoTW and HRD paths, N1MM/WSJT-X settings, and the preferences owned by other windows (CW pitch, web-remote port, scheduled tasks, and so on). The program reads it at startup and writes it when you save.
+
+> **It contains secrets — handle it accordingly.** — settings.json includes your QRZ/HamQTH passwords and your remote auth token in order to use them. It's stored only on your computer and is deliberately kept out of any shared location, but if you copy it for a backup, treat that copy as sensitive — don't post it publicly or email it around. If it's ever lost or corrupted, the program simply starts with defaults; you lose your settings, not the ability to run.
+
+
+## The Logs Folder — Your Contacts
+
+This is the most valuable folder. Each session creates a timestamped **ADIF** log file (named like qsolog_YYYYMMDD_HHMMSS.adi) containing the contacts from that session, written through as you log so nothing is held only in memory. ADIF is the universal log format, so these files import into any other logging program, LoTW, or an online logbook. The CSV activity log here is a plain, spreadsheet-friendly record as well.
+
+> **This is the backup of record.** — The whole program is built around the idea that this local log always captures every QSO, no matter what any external program (HRD, N1MM, LoTW) is doing. That means these files are your authoritative record. Of everything in the IcomRigControl folder, the Logs folder is the one to be most sure you're backing up.
+
+
+## Recordings and QSO Audio
+
+The **Recordings** folder holds the continuous Band DVR recordings you made with Record to file, and the **QsoAudio** folder holds the short clips automatically saved for logged contacts (when the DVR was monitoring). Both are standard WAV files any media player opens. They're stored at a reduced sample rate to keep them compact (about 1.3 MB per minute), but recordings still add up over time — the Band DVR's recordings manager lets you review, play, and delete them, and shows the total size.
+
+These are the one part of the folder that can grow large. If disk space is a concern, prune old recordings periodically (or leave continuous recording off and rely on instant replay, which uses no disk).
+
+
+## Decoded Text
+
+When you click Save in the CW Decode or RTTY Decode window, the decoded text is written here as a timestamped TXT file (for example CW_… or RTTY_…). These are plain text you can open, print, or paste elsewhere — the cross-platform way to keep a copy of what you copied off the air.
+
+
+## Cloud-Sync Folders (OneDrive / iCloud)
+
+> **Your Documents folder may already be in the cloud.** — On Windows, Documents is often redirected into OneDrive; on a Mac it may be in iCloud Drive. That means your IcomRigControl folder — logs, recordings, settings — may be syncing to the cloud automatically. This can be a convenient free backup, but be aware of two things: (1) your recordings (which can be large) will upload, and (2) your settings.json, which holds passwords, will too. If you'd rather keep recordings or secrets off the cloud, check where the folder actually lives (the Open folder buttons show you) and adjust your cloud-sync settings.
+
+There's a related, purely practical point: because the real location can be a cloud-redirected path, if you're ever hunting for a file by hand, use the in-app Open folder buttons rather than assuming a fixed path — they take you to exactly where the files are on your system.
+
+
+## Backing Up
+
+A complete backup is simple: copy the whole **Documents → IcomRigControl** folder to another drive, a USB stick, or a cloud location you control. That single copy preserves your logs, recordings, decoded text, and settings together.
+
+1. Close IcomRigControl (so files aren't being written during the copy).
+2. Open your Documents folder and find the **IcomRigControl** folder.
+3. Copy it to your backup location (external drive, USB stick, or a cloud folder).
+4. For logs specifically, you can also back up just the **Logs** folder more often — it's small and it's the thing that matters most.
+5. Do this on a schedule that matches how active you are — after a big contest or a busy week, at least.
+
+> **Export to LoTW/other logs is a backup too.** — Uploading your contacts to LoTW, or importing the ADIF files into another logger, effectively creates additional off-machine copies of your log. That doesn't replace a folder backup, but it means your contacts exist in more than one place — exactly the resilience this program is built to encourage.
+
+
+## Restoring and Moving to a New Computer
+
+1. Install IcomRigControl on the new computer (see the Installation Guide).
+2. Run it once and close it, so it creates the Documents → IcomRigControl folder.
+3. Copy your backed-up folder's contents into that folder, replacing what's there (especially Logs and settings.json).
+4. Start the program — your settings, logs, and recordings are now present.
+5. Re-check the Serial Port setting (port names differ between computers) and any absolute paths like the TQSL or HRD paths, which may be different on the new machine.
+
+> **Paths may need a quick re-check.** — Most settings carry over verbatim, but a few point to locations on the specific machine — the radio's serial port, the TQSL executable path, and the HRD database path. After restoring, open Settings and confirm those three match the new computer.
+
+
+## Troubleshooting
+
+- **"I can't find the IcomRigControl folder."** Use an in-app Open folder button (e.g. in the Band DVR), or search your computer for 'IcomRigControl'. On Windows it may be under OneDrive\Documents; on a Mac under iCloud Drive.
+- **"My settings disappeared."** settings.json was likely deleted or corrupted; the app falls back to defaults. Restore it from a backup, or re-enter and Save.
+- **"My log files aren't where I expected."** They're in the Logs subfolder of the IcomRigControl folder — which may be a cloud-redirected Documents path. Let an Open folder button take you there.
+- **"Recordings are filling my disk (and my cloud)."** Prune them in the Band DVR recordings manager, and consider turning off continuous recording. Remember a cloud-synced Documents folder uploads them automatically.
+- **"I restored a backup but the radio won't connect / TQSL won't run."** Re-check the machine-specific paths (Serial Port, TQSL path, HRD database path) in Settings on the new computer.
+- **"Is it safe to copy settings.json to another machine?"** Yes, but it contains your passwords and auth token — treat the copy as sensitive and don't share it.
+
+The final chapter lists the open-source components the program is built on, and the credits.
+
+
+# 36. Licenses & Credits
+
+*The open-source components the program is built on, the services it uses, and the acknowledgments.*
+
+> **In a nutshell** — IcomRigControl is free and open-source. It's built on a small set of well-regarded open-source libraries — Avalonia (the cross-platform user interface), the CommunityToolkit MVVM helpers, NAudio (Windows audio), Microsoft.Data.Sqlite with SQLitePCLRaw (for the Ham Radio Deluxe bridge), and Concentus (a pure-C# Opus audio codec for remote audio). It also uses a few free online services (solar data, aprs.fi, ntfy) and works alongside ARRL's TQSL. The authoritative license text for each component ships with it; this chapter credits them.
+
+
+## About the Program Itself
+
+IcomRigControl is free to use and open-source, written by Jim, KE4CON. Being open-source means the source code is available to read, learn from, and extend — in the author's words, if you want it to do something more, you (or anyone) can add it. The program costs nothing and carries no subscription.
+
+
+## Open-Source Components
+
+The program stands on the shoulders of these open-source libraries. Each is the property of its respective authors and is used under its own license:
+
+| Component | What it provides | License |
+| --- | --- | --- |
+| Avalonia | The cross-platform user interface framework — the same app runs on Windows, macOS, Linux, and Raspberry Pi. | MIT |
+| CommunityToolkit.Mvvm | Helpers for the app's Model-View-ViewModel structure. | MIT |
+| NAudio | Windows audio capture and playback. | MIT |
+| Microsoft.Data.Sqlite | Reading and writing SQLite databases (used for the Ham Radio Deluxe logbook bridge). | MIT |
+| SQLitePCLRaw | The native SQLite engine that Microsoft.Data.Sqlite builds on. | Apache-2.0 |
+| Concentus | A fully-managed (pure C#) implementation of the Opus audio codec, used for remote audio — chosen because it needs no native library, so it runs on every platform including the Raspberry Pi. | Opus/BSD-style |
+
+
+## A Note on the Licenses
+
+The licenses listed above are the standard terms these widely-used components are distributed under. The MIT and Apache-2.0 licenses are permissive open-source licenses that allow the software to be used freely, including in a program given away for free like this one. Concentus is a C# port of the Opus codec and carries Opus's permissive, BSD-style license (with copyright held by the Xiph.Org Foundation, Skype Limited, and the Opus contributors).
+
+> **The shipped license file is authoritative.** — License terms can change between versions, and the definitive text for each component is the license file distributed with that component (and in its source repository). If you need the exact, current terms — for example to redistribute the program yourself — read the license files that accompany these libraries rather than relying on the summary here.
+
+
+## Online Services the Program Uses
+
+Several optional features reach out to free online services. None is required for core operation (control, scope, decode, logging work offline), and each is used only when you enable or invoke the feature:
+
+| Service | Used for |
+| --- | --- |
+| A public ham solar-data feed | The Propagation window's solar numbers and band outlook. |
+| aprs.fi | The per-station map link in the HF APRS window (opened in your browser). |
+| ntfy.sh | Free, no-signup phone push notifications (new-one alerts, APRS messages). |
+| QRZ.com / HamQTH / callsign sources | Callsign lookups (with your own account where the source requires one). |
+| DX cluster servers | The live DX spot feed (you choose which cluster). |
+
+> **Your data stays yours.** — These services receive only what each feature needs — a callsign to look up, a topic to notify, a cluster login. The program doesn't send your personal details anywhere beyond what the feature you chose requires. Credentials you enter (QRZ, HamQTH) are stored locally and used only to log in to the service you picked.
+
+
+## External Tools It Works With
+
+IcomRigControl cooperates with other programs rather than reimplementing them. It credits and relies on:
+
+- **TQSL (Trusted QSL)** — ARRL's own program for digitally signing Logbook of the World uploads. IcomRigControl delegates all certificate handling to TQSL and never touches your LoTW certificate itself. TQSL is provided by the ARRL.
+- **Ham Radio Deluxe** — the popular logging suite. IcomRigControl reads from (and can write to) its logbook database as a one-way, best-effort bonus, never a dependency. HRD is a separate commercial product.
+- **N1MM Logger+ and WSJT-X** — IcomRigControl exchanges logged-contact information with these over their standard UDP messages.
+- **Direwolf / APRS-Command** — related projects in the author's ecosystem (APRS-Command handles VHF APRS; IcomRigControl handles self-contained HF APRS).
+
+
+## Standards and Specifications
+
+The program implements several open amateur-radio standards, with thanks to the organizations that publish them:
+
+- **Icom CI-V** — the radio-control protocol, per Icom's published CI-V reference guides for the IC-7300, IC-7300MK2, and IC-705.
+- **ADIF (Amateur Data Interchange Format)** — the log file format, per the ADIF specification.
+- **APRS** — the Automatic Packet Reporting System specification, and the AX.25 packet protocol beneath it.
+- **Baudot/ITA2** — the RTTY character code.
+- **ARRL contest and award rules** — ARRL Field Day and RTTY Roundup contest support follows the official ARRL rules; DXCC and WAS follow ARRL award definitions.
+- **RFC 6455 (WebSocket)** — used by the phone/tablet web remote.
+
+
+## Thanks
+
+Thanks to the authors and maintainers of every open-source component above, to the amateur-radio organizations that publish the open standards the program relies on, and to the operators whose feedback shapes it. Above all, IcomRigControl exists in the spirit of amateur radio's long tradition of building, sharing, and helping — a free tool, openly built, for the community that inspired it. 73.
+
+> **This completes the manual.** — You've reached the end of the IcomRigControl User Manual. From here, the best teacher is operating: connect the radio, watch the waterfall, make a contact, and let the features reveal their value in use. Keep this manual handy for the details, and refer to the Installation Guide for setup and the Programming Guide if you want to understand (or extend) how it all works. 73 and good DX.

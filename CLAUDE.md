@@ -713,6 +713,15 @@ These are the bigger "light years" ideas explicitly deferred to a version 2. Do 
   and also carries scope+audio. Do NOT re-propose without a new, deliberate reason. NOTE: the Settings
   serial-port PICKER (AutoCompleteBox over SerialPorts.List() + Refresh) that came out of this stays —
   it's a general USB port-selection UX win, not a Bluetooth feature.
+- ICS-205 IMPORT INTO MEMORY CHANNELS: upload an ICS-205 (Incident Radio Communications
+  Plan) and load each row as a memory channel (function/name -> channel name, RX/TX
+  frequency, tone, mode). Surfaced by the user 2026-12-02. Strong EMCOMM fit (matches the
+  backup-of-record discipline). Preferred path: CSV matching the ICS-205 columns, or parsing
+  FEMA's fillable ICS-205 PDF form fields (a scanned/printed PDF is unreliable). Tones/CTCSS
+  and VHF/UHF simplex-repeater rows apply mainly to the IC-705; the IC-7300 is HF/6m, so
+  some rows wouldn't be tunable there but would still import. Not scheduled — awaiting an
+  explicit go and a decision on whether it extends the Memory bulk editor (Phase 4) or adds
+  a dedicated comms-plan importer.
 - (add other parked ideas here as they come up, with a one-line rationale.)
 ## NuGet Packages (list here BEFORE adding — see "What NOT to do")
 - Avalonia 12.x (UI), CommunityToolkit.Mvvm (MVVM).

@@ -49,7 +49,37 @@
                 <ComboBox ItemsSource="{Binding AvailableAccentColors}"
                           SelectedItem="{Binding SelectedAccentColor}"
                           HorizontalAlignment="Stretch"/>
-                <TextBlock Text="Choose how the whole app looks. Applies when you click Save Settings. Note: &quot;Night (red)&quot; stays dim red on black and ignores the mode and accent, to protect your night vision."
+
+                <!-- Custom LIGHT-mode background: a color wheel. Only affects the
+                     page background, and only in Light mode. Off = the style's own
+                     light background (warm sand for Soft raised). -->
+                <TextBlock Text="Custom light-mode background" Foreground="Gray" FontSize="11" Margin="0,8,0,0"/>
+                <ToggleButton IsChecked="{Binding UseCustomLightBackground}"
+                              Content="Use my own background color (Light mode)"
+                              HorizontalAlignment="Left">
+                    <ToggleButton.Styles>
+                        <Style Selector="ToggleButton">
+                            <Setter Property="Background" Value="#2a2a2a"/><Setter Property="Foreground" Value="White"/><Setter Property="Padding" Value="8,6"/>
+                        </Style>
+                        <Style Selector="ToggleButton:checked /template/ ContentPresenter">
+                            <Setter Property="Background" Value="#00ff88"/><Setter Property="TextBlock.Foreground" Value="Black"/>
+                        </Style>
+                        <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
+                            <Setter Property="Background" Value="#3a3a3a"/>
+                        </Style>
+                        <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
+                            <Setter Property="Background" Value="#33ffa2"/><Setter Property="TextBlock.Foreground" Value="Black"/>
+                        </Style>
+                    </ToggleButton.Styles>
+                </ToggleButton>
+                <ColorView Color="{Binding CustomLightBackgroundColor, Mode=TwoWay}"
+                           IsEnabled="{Binding UseCustomLightBackground}"
+                           ColorSpectrumShape="Ring"
+                           IsAlphaEnabled="False"
+                           IsColorPaletteVisible="False"
+                           HorizontalAlignment="Left"/>
+
+                <TextBlock Text="Choose how the whole app looks. Applies when you click Save Settings. Turn on &quot;Use my own background color&quot; and pick a shade from the wheel to set your own Light-mode page background; it is saved as your default. Note: &quot;Night (red)&quot; stays dim red on black and ignores the mode, accent, and custom background, to protect your night vision."
                            Foreground="Gray" FontSize="10" TextWrapping="Wrap"/>
             </StackPanel>
         </Border>

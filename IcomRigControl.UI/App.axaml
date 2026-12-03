@@ -13,18 +13,19 @@
         <!-- Fallback/design-time values (Soft · Light · Amber). ThemeManager
              overwrites every Theme* key at startup and whenever the user changes
              the theme in Settings, so the whole app re-skins live. -->
-        <SolidColorBrush x:Key="ThemeBg" Color="#e9edf4"/>
-        <SolidColorBrush x:Key="ThemePanel" Color="#e9edf4"/>
+        <SolidColorBrush x:Key="ThemeBg" Color="#e1d4b7"/>
+        <SolidColorBrush x:Key="ThemePanel" Color="#efe8d6"/>
         <SolidColorBrush x:Key="ThemePanelBorder" Color="#00000000"/>
-        <SolidColorBrush x:Key="ThemeText" Color="#28303d"/>
-        <SolidColorBrush x:Key="ThemeSubtext" Color="#5d6b7e"/>
-        <SolidColorBrush x:Key="ThemeMuted" Color="#8795a6"/>
-        <SolidColorBrush x:Key="ThemeButton" Color="#eef2f9"/>
-        <SolidColorBrush x:Key="ThemeButtonBorder" Color="#d7dde9"/>
-        <SolidColorBrush x:Key="ThemeButtonText" Color="#30394a"/>
-        <SolidColorBrush x:Key="ThemeLcd" Color="#dfe4ee"/>
-        <SolidColorBrush x:Key="ThemeFreq" Color="#1b2534"/>
+        <SolidColorBrush x:Key="ThemeText" Color="#3a3324"/>
+        <SolidColorBrush x:Key="ThemeSubtext" Color="#6e6448"/>
+        <SolidColorBrush x:Key="ThemeMuted" Color="#978a68"/>
+        <SolidColorBrush x:Key="ThemeButton" Color="#f3ecdb"/>
+        <SolidColorBrush x:Key="ThemeButtonBorder" Color="#d6c9a6"/>
+        <SolidColorBrush x:Key="ThemeButtonText" Color="#3a3324"/>
+        <SolidColorBrush x:Key="ThemeLcd" Color="#ddd0b4"/>
+        <SolidColorBrush x:Key="ThemeFreq" Color="#2c2718"/>
         <SolidColorBrush x:Key="ThemeAccent" Color="#f5b324"/>
+        <SolidColorBrush x:Key="ThemeAccentText" Color="#7f5c0e"/>
         <SolidColorBrush x:Key="ThemeOnAccent" Color="#0a0f16"/>
         <SolidColorBrush x:Key="ThemeDanger" Color="#cc0000"/>
         <SolidColorBrush x:Key="ThemeWarning" Color="#d97706"/>

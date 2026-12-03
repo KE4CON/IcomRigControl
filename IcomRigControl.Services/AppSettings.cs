@@ -32,6 +32,12 @@ public class AppSettings
     public string ThemeStyle { get; set; } = "Soft";
     public string ThemeMode { get; set; } = "Light";
     public string AccentColor { get; set; } = "Amber";
+    // Optional custom page background for LIGHT mode, chosen from the color wheel
+    // in Settings. Stored as a "#RRGGBB" hex string; empty means "use the chosen
+    // style's own light background" (the warm sand default for Soft). Ignored in
+    // Dark mode and by the Night style. When set, it overrides only the page
+    // background — panels, text, and accents stay the style's values.
+    public string CustomLightBackground { get; set; } = "";
 
     // ── Phase 9: Radio connection mode ──────────────────────────────────
     /// "Demo" (default, no hardware needed), "Serial" (local USB-connected

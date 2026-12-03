@@ -98,8 +98,8 @@
         <!-- Clock (local + UTC) and the FCC 10-minute station-ID reminder -->
         <Grid ColumnDefinitions="*,Auto">
             <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-                <TextBlock Text="{Binding Clock.LocalTime}" Foreground="{DynamicResource ThemeAccent}" FontFamily="Courier New" FontSize="14"/>
-                <TextBlock Text="{Binding Clock.UtcTime, StringFormat='UTC {0}'}" Foreground="{DynamicResource ThemeSubtext}" FontFamily="Courier New" FontSize="14"/>
+                <TextBlock Text="{Binding Clock.LocalTime}" Foreground="{DynamicResource ThemeAccentText}" FontFamily="Courier New" FontSize="14" FontWeight="Bold"/>
+                <TextBlock Text="{Binding Clock.UtcTime, StringFormat='UTC {0}'}" Foreground="{DynamicResource ThemeSubtext}" FontFamily="Courier New" FontSize="14" FontWeight="Bold"/>
                 <Button Classes="tool" Content="⟳" Command="{Binding Clock.CheckTimeCommand}" Padding="6,0"
                         ToolTip.Tip="Check the PC clock against internet time"/>
                 <TextBlock Text="{Binding Clock.TimeSyncStatus}" Foreground="{DynamicResource ThemeMuted}" FontSize="11" VerticalAlignment="Center"/>
@@ -153,7 +153,7 @@
                            FontFamily="{DynamicResource ThemeFreqFont}"
                            HorizontalAlignment="Center"/>
                 <TextBlock Text="{Binding Mode}"
-                           FontSize="18" Foreground="{DynamicResource ThemeAccent}"
+                           FontSize="18" Foreground="{DynamicResource ThemeAccentText}"
                            HorizontalAlignment="Center"/>
 
                 <ItemsControl ItemsSource="{Binding AvailableModes}" Margin="0,8,0,0">
@@ -192,7 +192,7 @@
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding Text}" Foreground="{DynamicResource ThemeAccent}" FontSize="9" HorizontalAlignment="Center"/>
+                            <TextBlock Text="{Binding Text}" Foreground="{DynamicResource ThemeAccentText}" FontSize="9" HorizontalAlignment="Center"/>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
@@ -259,29 +259,29 @@
             <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" >
                 <StackPanel Grid.Row="0" Grid.Column="0" Spacing="2" Margin="0,0,0,10">
                     <TextBlock Text="S-Meter" Foreground="{DynamicResource ThemeMuted}" FontSize="11"/>
-                    <TextBlock Text="{Binding SMeterDisplay}" Foreground="{DynamicResource ThemeAccent}" FontSize="20" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding SMeterDisplay}" Foreground="{DynamicResource ThemeAccentText}" FontSize="20" FontWeight="Bold"/>
                 </StackPanel>
                 <StackPanel Grid.Row="0" Grid.Column="1" Spacing="2" Margin="0,0,0,10">
                     <TextBlock Text="Power" Foreground="{DynamicResource ThemeMuted}" FontSize="11"/>
-                    <TextBlock Text="{Binding RfPowerPercent, StringFormat='{}{0:F0}%'}" Foreground="{DynamicResource ThemeAccent}" FontSize="20" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding RfPowerPercent, StringFormat='{}{0:F0}%'}" Foreground="{DynamicResource ThemeAccentText}" FontSize="20" FontWeight="Bold"/>
                 </StackPanel>
 
                 <StackPanel Grid.Row="1" Grid.Column="0" Spacing="2" Margin="0,0,0,10">
                     <TextBlock Text="SWR" Foreground="{DynamicResource ThemeMuted}" FontSize="11"/>
-                    <TextBlock Text="{Binding SwrRatio, StringFormat='{}{0:F1}:1'}" Foreground="{DynamicResource ThemeAccent}" FontSize="20" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding SwrRatio, StringFormat='{}{0:F1}:1'}" Foreground="{DynamicResource ThemeAccentText}" FontSize="20" FontWeight="Bold"/>
                 </StackPanel>
                 <StackPanel Grid.Row="1" Grid.Column="1" Spacing="2" Margin="0,0,0,10">
                     <TextBlock Text="ALC" Foreground="{DynamicResource ThemeMuted}" FontSize="11"/>
-                    <TextBlock Text="{Binding AlcLevel, StringFormat='{}{0:F0}%'}" Foreground="{DynamicResource ThemeAccent}" FontSize="20" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding AlcLevel, StringFormat='{}{0:F0}%'}" Foreground="{DynamicResource ThemeAccentText}" FontSize="20" FontWeight="Bold"/>
                 </StackPanel>
 
                 <StackPanel Grid.Row="2" Grid.Column="0" Spacing="2">
                     <TextBlock Text="Supply Voltage" Foreground="{DynamicResource ThemeMuted}" FontSize="11"/>
-                    <TextBlock Text="{Binding SupplyVoltage, StringFormat='{}{0:F1}V'}" Foreground="{DynamicResource ThemeAccent}" FontSize="20" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding SupplyVoltage, StringFormat='{}{0:F1}V'}" Foreground="{DynamicResource ThemeAccentText}" FontSize="20" FontWeight="Bold"/>
                 </StackPanel>
                 <StackPanel Grid.Row="2" Grid.Column="1" Spacing="2">
                     <TextBlock Text="Current Draw" Foreground="{DynamicResource ThemeMuted}" FontSize="11"/>
-                    <TextBlock Text="{Binding CurrentDraw, StringFormat='{}{0:F1}A'}" Foreground="{DynamicResource ThemeAccent}" FontSize="20" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding CurrentDraw, StringFormat='{}{0:F1}A'}" Foreground="{DynamicResource ThemeAccentText}" FontSize="20" FontWeight="Bold"/>
                 </StackPanel>
             </Grid>
         </Border>

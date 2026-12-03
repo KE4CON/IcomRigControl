@@ -66,9 +66,10 @@ public static class ThemeManager
     }
 
     /// Apply the theme described by the given settings to the running app.
-    public static void Apply(AppSettings s) => Apply(s.ThemeStyle, s.ThemeMode, s.AccentColor);
+    public static void Apply(AppSettings s)
+        => Apply(s.ThemeStyle, s.ThemeMode, s.AccentColor, s.CustomLightBackground);
 
-    public static void Apply(string style, string mode, string accentName)
+    public static void Apply(string style, string mode, string accentName, string? customLightBg = null)
     {
         var app = Application.Current;
         if (app is null) return;
@@ -83,7 +84,19 @@ public static class ThemeManager
             accent = "#ff5a4d";
         }
 
+        // Accent-colored TEXT needs to stay legible: a bright accent reads fine
+        // on a dark panel but washes out on a light one, so darken it for light
+        // modes. Accent FILLS keep the bright accent (with OnAccent text on top).
+        string accentText = dark ? accent : Darken(accent, 0.52);
+
         var p = Build(style, dark, accent);
+
+        // Light mode only: if the user picked a custom page background from the
+        // color wheel, it overrides just the page background (ThemeBg). Panels,
+        // text, and accents stay the style's values. A malformed/empty hex is
+        // ignored, so a bad value can never blank the background.
+        if (!dark && !string.IsNullOrWhiteSpace(customLightBg) && IsValidColor(customLightBg))
+            p = p with { Bg = customLightBg };
 
         var r = app.Resources;
         r["ThemeBg"]           = Brush(p.Bg);
@@ -98,6 +111,7 @@ public static class ThemeManager
         r["ThemeLcd"]          = Brush(p.Lcd);
         r["ThemeFreq"]         = Brush(p.Freq);
         r["ThemeAccent"]       = Brush(accent);
+        r["ThemeAccentText"]   = Brush(accentText);
         r["ThemeOnAccent"]     = Brush(OnAccent(accent));
 
         // Semantic colors stay constant across themes so their meaning never
@@ -121,8 +135,30 @@ public static class ThemeManager
 
     private static SolidColorBrush Brush(string hex) => new(Color.Parse(hex));
 
-    private static BoxShadows Shadow(string? spec) =>
-        string.IsNullOrWhiteSpace(spec) ? default : BoxShadows.Parse(spec);
+    /// True if the string parses as a color (e.g. "#RRGGBB"), so a bad custom
+    /// value is ignored rather than throwing out of Apply().
+    public static bool IsValidColor(string hex)
+    {
+        try { Color.Parse(hex); return true; }
+        catch { return false; }
+    }
+
+    // A malformed shadow spec must never blank the whole theme — fall back to
+    // no shadow rather than throwing out of Apply().
+    private static BoxShadows Shadow(string? spec)
+    {
+        if (string.IsNullOrWhiteSpace(spec)) return default;
+        try { return BoxShadows.Parse(spec); }
+        catch { return default; }
+    }
+
+    // Multiply the accent toward black so accent-colored text reads on a light
+    // background (e.g. amber → deep gold).
+    private static string Darken(string hex, double f)
+    {
+        var c = Color.Parse(hex);
+        return $"#{(byte)(c.R * f):X2}{(byte)(c.G * f):X2}{(byte)(c.B * f):X2}";
+    }
 
     /// Pick black or white text to sit legibly on the accent fill.
     private static string OnAccent(string hex)
@@ -208,11 +244,12 @@ public static class ThemeManager
                     ? new Pal("#1b2029", "#1b2029", "#00000000", "#e7ecf4", "#9aa6b6", "#6d7888",
                         "#222834", "#2b3340", "#d6deea", "#171c24", "#f2f6fb", 20, 1, false,
                         "7 7 16 0 #11151b, -7 -7 16 0 #252d39")
-                    // Light = warm "sand" (not cool gray), which reads better over
-                    // a large full-screen expanse.
-                    : new Pal("#e9e1d1", "#e9e1d1", "#00000000", "#3a342a", "#6c6353", "#938a76",
-                        "#f0e9db", "#d8cebb", "#3a342a", "#ddd4c2", "#2e2a20", 20, 1, false,
-                        "7 7 16 0 #c9c0ab, -7 -7 16 0 #fffdf5");
+                    // Light = warm "sand" (not cool gray). The page is a deeper
+                    // sand, cards a lighter warm tone, so panels clearly read as
+                    // raised over a large full-screen expanse.
+                    : new Pal("#e1d4b7", "#efe8d6", "#00000000", "#3a3324", "#6e6448", "#978a68",
+                        "#f3ecdb", "#d6c9a6", "#3a3324", "#ddd0b4", "#2c2718", 20, 1, false,
+                        "6 6 14 0 #cabd9c, -6 -6 14 0 #fffdf6");
         }
     }
 

@@ -22,17 +22,25 @@ public partial class App : Application
     {
         // Apply the saved theme (style / mode / accent) before any window is
         // created, so the first paint is already in the chosen look.
+        var docsFolder = System.IO.Path.Combine(
+            System.Environment.GetFolderPath(System.Environment.SpecialFolder.MyDocuments), "IcomRigControl");
         try
         {
-            var docsFolder = System.IO.Path.Combine(
-                System.Environment.GetFolderPath(System.Environment.SpecialFolder.MyDocuments), "IcomRigControl");
             var settings = new SettingsService(System.IO.Path.Combine(docsFolder, "settings.json")).Load();
             ThemeManager.Apply(settings);
         }
-        catch
+        catch (System.Exception ex)
         {
             // Never let a theme problem stop the app from starting — fall back
-            // to the built-in resource defaults.
+            // to the built-in resource defaults — but log it (don't swallow).
+            try
+            {
+                System.IO.Directory.CreateDirectory(docsFolder);
+                System.IO.File.WriteAllText(
+                    System.IO.Path.Combine(docsFolder, "theme-error.log"),
+                    System.DateTime.Now + "\n" + ex);
+            }
+            catch { }
         }
 
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)

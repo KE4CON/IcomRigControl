@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using IcomRigControl.Services;
@@ -41,6 +42,15 @@ public partial class SettingsViewModel : ViewModelBase
 
     [ObservableProperty]
     private string _selectedAccentColor = "Amber";
+
+    // Custom LIGHT-mode page background, chosen from the color wheel below. When
+    // the toggle is off the style's own light background (warm sand for Soft) is
+    // used. Only meaningful in Light mode; Dark mode and the Night style ignore it.
+    [ObservableProperty]
+    private bool _useCustomLightBackground;
+
+    [ObservableProperty]
+    private Color _customLightBackgroundColor = Color.Parse("#e1d4b7"); // warm sand default
 
     private static string StyleKeyFromLabel(string label)
     {
@@ -196,6 +206,11 @@ public partial class SettingsViewModel : ViewModelBase
         SelectedThemeStyle = StyleLabelFromKey(settings.ThemeStyle);
         SelectedAccentColor = AvailableAccentColors.Contains(settings.AccentColor) ? settings.AccentColor : "Amber";
 
+        UseCustomLightBackground = !string.IsNullOrWhiteSpace(settings.CustomLightBackground)
+            && ThemeManager.IsValidColor(settings.CustomLightBackground);
+        if (UseCustomLightBackground)
+            CustomLightBackgroundColor = Color.Parse(settings.CustomLightBackground);
+
         ConnectionMode = settings.ConnectionMode;
         SerialPortName = settings.SerialPortName;
         RemoteHost = settings.RemoteHost;
@@ -260,6 +275,9 @@ public partial class SettingsViewModel : ViewModelBase
             settings.ThemeMode = SelectedThemeMode;
             settings.ThemeStyle = StyleKeyFromLabel(SelectedThemeStyle);
             settings.AccentColor = SelectedAccentColor;
+            settings.CustomLightBackground = UseCustomLightBackground
+                ? $"#{CustomLightBackgroundColor.R:X2}{CustomLightBackgroundColor.G:X2}{CustomLightBackgroundColor.B:X2}"
+                : "";
 
             settings.ConnectionMode = ConnectionMode;
             settings.SerialPortName = SerialPortName;

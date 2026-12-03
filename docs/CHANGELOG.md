@@ -8,6 +8,29 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-03
 
+### Appearance — pick your own Light-mode background color from a color wheel
+
+**Requested by the owner:** in Light mode, let the user choose the page
+background color they want from a color wheel, and save it as their default.
+
+- **New "Custom light-mode background" control in Settings → Appearance.** A
+  color wheel (Avalonia's `ColorView`, ring style) plus a **"Use my own
+  background color (Light mode)"** on/off toggle. Turn the toggle on, drag around
+  the wheel to pick any shade, and click **Save Settings** — the whole app
+  re-skins to that background immediately, and the choice is saved as your
+  default so it comes back every time you open the app.
+- **Scope is deliberately just the page background.** Panels, text, buttons, and
+  the accent color stay the chosen style's values, so your pick can't make text
+  unreadable against its own panel. A bad/blank value is ignored (falls back to
+  the style's own light background — warm sand for *Soft raised*).
+- **Light mode only.** The custom color is ignored in Dark mode, and the
+  *Night (red)* style ignores it entirely (same as it ignores mode and accent),
+  to protect night vision.
+- Stored as `CustomLightBackground` (a `#RRGGBB` string) in `settings.json`;
+  empty means "use the style's default." Uses the `Avalonia.Controls.ColorPicker`
+  package (part of Avalonia itself, same 12.1.0 pin — no new third-party
+  dependency). All 527 tests still pass.
+
 ### User interface — reach the Settings button on any screen
 
 **Problem reported:** on the running app there was no visible way to get to

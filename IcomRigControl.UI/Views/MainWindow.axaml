@@ -314,7 +314,14 @@
         <TextBlock Text="{Binding IntegrationsStatus}" Foreground="#88ccff" FontSize="11"
                    HorizontalAlignment="Center" TextWrapping="Wrap" Margin="0,4,0,0"/>
 
-        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10" Margin="0,4,0,0">
+        <WrapPanel HorizontalAlignment="Center" Margin="0,4,0,0">
+            <WrapPanel.Styles>
+                <!-- WrapPanel has no Spacing; give every button a uniform margin so
+                     the tool buttons wrap into neat rows and none is ever clipped. -->
+                <Style Selector="Button">
+                    <Setter Property="Margin" Value="5"/>
+                </Style>
+            </WrapPanel.Styles>
             <Button Content="Open Memory Editor" Command="{Binding OpenMemoryEditorCommand}"
                     Background="#2a2a2a" Foreground="White" Padding="10,6">
                 <Button.Styles>
@@ -464,7 +471,7 @@
                     </Style>
                 </Button.Styles>
             </Button>
-        </StackPanel>
+        </WrapPanel>
 
     </StackPanel>
     </ScrollViewer>

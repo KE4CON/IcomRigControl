@@ -1,0 +1,76 @@
+{
+  "order": 6,
+  "title": "The AFSK / AX.25 / APRS Pipeline",
+  "subtitle": "How a position report becomes a string of audio tones the radio transmits — and how the same chain run backwards turns received audio into a decoded packet, proven by a round-trip test with no radio in sight.",
+  "in_this_chapter": [
+    "The layered stack",
+    "The AFSK profile (and the HF tone choice)",
+    "Building the AX.25 frame",
+    "The frame check sequence",
+    "Modulating: stuff, NRZI, tones",
+    "Demodulating: Goertzel per bit",
+    "Deframing: flags, destuff, FCS",
+    "The round-trip test",
+    "The missing-FCS bug"
+  ],
+  "blocks": [
+    {"callout": {"kind": "note", "label": "What this is / What it's for", "text": "Neither the IC-7300 nor the MK2 has a built-in packet modem, so IcomRigControl builds APRS entirely in software: it turns a packet into audio tones to transmit, and turns received audio back into a packet. This chapter walks the full stack in both directions, and shows the single test that proves the whole thing works without a radio: modulate a packet to audio, demodulate it back, and assert you got the same packet."}},
+    {"callout": {"kind": "tip", "label": "In one sentence", "text": "APRS is a stack — APRS text inside an AX.25 frame, protected by a checksum, wrapped in HDLC flags, bit-stuffed, NRZI-encoded, and finally turned into mark/space audio tones — and IcomRigControl implements every layer in CivEngine, with a modulate→demodulate round-trip test as the proof."}},
+
+    {"h1": "The Layered Stack"},
+    {"p": "APRS does not ride on the radio directly; it rides on a stack of protocols, each wrapping the one above. From the top down:"},
+    {"table": {
+      "headers": ["Layer", "What it is", "Class"],
+      "widths": [1.5, 3.2, 1.8],
+      "rows": [
+        ["APRS", "The application text — a position, a message, a status.", "AprsParser / AprsPositionFormatter"],
+        ["AX.25", "A UI (Unnumbered Information) frame with addresses, control, and PID.", "Ax25FrameBuilder / Ax25Decoder"],
+        ["FCS", "A 2-byte checksum appended to the frame.", "Ax25Fcs"],
+        ["HDLC", "Frame boundaries (flags), plus bit-stuffing.", "in AfskModulator / HdlcDeframer"],
+        ["AFSK", "The physical layer: bits become mark/space audio tones.", "AfskModulator / AfskDemodulator"]
+      ]
+    }},
+    {"p": "Transmitting walks the stack top to bottom; receiving walks it bottom to top. The two directions are deliberate mirrors — every class on the send side has a counterpart on the receive side — which is what makes the round-trip test at the end of this chapter possible."},
+    {"callout": {"kind": "note", "label": "Jargon, in plain words", "text": "**APRS** (Automatic Packet Reporting System) sends short position/message bursts over the air. **AX.25** is amateur radio's packet-link protocol. **AFSK** (Audio Frequency-Shift Keying) sends bits as two audio tones — a 'mark' tone and a 'space' tone. **HDLC** framing marks where a packet starts and ends with a flag byte (`01111110`). **NRZI** encodes bits as 'change the tone' / 'keep the tone' rather than as the tones themselves."}},
+
+    {"h1": "The AFSK Profile (and the HF Tone Choice)"},
+    {"p": "An `AfskProfile` is just the two tone frequencies and the baud rate. Two are defined, and the choice of HF tones is a researched decision, not a textbook default:"},
+    {"code": ["public static readonly AfskProfile Vhf1200Baud =", "    new(MarkFrequencyHz: 1200, SpaceFrequencyHz: 2200, BaudRate: 1200);", "public static readonly AfskProfile Hf300Baud =", "    new(MarkFrequencyHz: 1800, SpaceFrequencyHz: 1600, BaudRate: 300);"]},
+    {"p": "The HF profile uses 1600/1800 Hz at 300 baud — the tones real HF APRS software (such as DireWolf) actually uses — not the historical, literal Bell 103 telephone-modem frequencies. The class comment records why: true Bell 103 tones would not be decodable by the real HF APRS stations listening on the air. This is the never-guess discipline again, applied to a physical-layer constant: the value was chosen to match what is on the air, confirmed against real software, not copied from a standard that no longer describes practice. (The `Vhf1200Baud` profile exists but is not used in v1 — IcomRigControl's APRS is HF-only by design; VHF/UHF APRS is handled by the companion program APRS-Command.)"},
+
+    {"h1": "Building the AX.25 Frame"},
+    {"p": "`Ax25FrameBuilder` assembles a UI frame: a destination address, a source address, a control byte (`0x03` = UI), a PID byte (`0xF0` = no layer-3 protocol), and the raw APRS info bytes. The fiddly part is address encoding, which follows AX.25's exact bit layout:"},
+    {"code": ["// callsign: 6 chars, uppercased, each byte left-shifted 1 bit", "for (int i = 0; i < 6; i++)", "    result[i] = (byte)(padded[i] << 1);", "", "// SSID byte: C/R bit, two reserved 1s, the SSID, and the", "// HDLC address-extension bit (set only on the last address).", "byte ssidByte = (byte)(0b1110_0000 | (ssid << 1));", "if (isLastAddress) ssidByte |= 0x01;"]},
+    {"p": "Each callsign character is shifted left one bit because AX.25 reserves the low bit of every address byte for the address-extension flag, which is 1 only on the final address in the chain — that trailing 1 is how a receiver knows the address fields have ended and the control byte begins. Getting the shift or the extension bit wrong produces a frame no decoder will accept, so these bytes are pinned by tests (the APRS 1.0.1 spec's worked example `!4903.50N/07201.75W-` is matched exactly in the position-formatter tests)."},
+
+    {"h1": "The Frame Check Sequence"},
+    {"p": "Before the frame goes on the air it gets a 2-byte checksum — the Frame Check Sequence — so a receiver can reject anything corrupted in transit. AX.25 uses CRC-16/X-25, and the implementation is small enough to read whole:"},
+    {"code": ["public static ushort Compute(ReadOnlySpan<byte> data)", "{", "    ushort crc = 0xFFFF;", "    foreach (byte b in data)", "    {", "        crc ^= b;", "        for (int i = 0; i < 8; i++)", "            crc = (ushort)((crc & 1) != 0 ? (crc >> 1) ^ 0x8408 : crc >> 1);", "    }", "    return (ushort)(crc ^ 0xFFFF);", "}"]},
+    {"p": "The polynomial `0x8408` is the reflected form of the X.25 standard's `0x1021`; the CRC starts at `0xFFFF` and is XOR-ed with `0xFFFF` at the end. On air the two FCS bytes go low byte first, inside the HDLC flags. On receive, `Ax25Fcs.Check` recomputes the CRC over everything but the last two bytes and compares — the gate that keeps noise and corruption out of the decoded stream."},
+
+    {"h1": "Modulating: Stuff, NRZI, Tones"},
+    {"p": "`AfskModulator` turns frame bytes into audio in three steps. First, **bit-stuffing** inserts a 0 after any five consecutive 1 bits, so the data can never accidentally contain the flag pattern (six 1s) that marks frame boundaries:"},
+    {"code": ["foreach (bool bit in bits)", "{", "    result.Add(bit);", "    if (bit)", "    {", "        consecutiveOnes++;", "        if (consecutiveOnes == 5)", "        {", "            result.Add(false); // stuffed bit", "            consecutiveOnes = 0;", "        }", "    }", "    else consecutiveOnes = 0;", "}"]},
+    {"p": "Second, **NRZI encoding** turns the bit stream into a level sequence: a 1 keeps the current level, a 0 flips it. Third, each resulting level becomes one bit-period of the mark or space tone. The receive side must undo these in reverse, which is exactly what it does."},
+
+    {"h1": "Demodulating: Goertzel per Bit"},
+    {"p": "`AfskDemodulator` is the mirror. For each bit period it measures how much energy sits at the mark tone versus the space tone using the **Goertzel algorithm** — an efficient way to compute the strength of one specific frequency in a block of samples — and picks the stronger:"},
+    {"code": ["double mark  = Goertzel(audio, s, samplesPerBit, profile.MarkFrequencyHz,  sampleRateHz);", "double space = Goertzel(audio, s, samplesPerBit, profile.SpaceFrequencyHz, sampleRateHz);", "levels[i] = mark >= space; // true = mark tone"]},
+    {"p": "That recovers the level sequence; NRZI decoding then turns it back into bits (a level equal to the previous one is a 1, a changed level is a 0, starting from the modulator's known initial level). The demodulator slices bit periods from a fixed start sample — exact for the round-trip test and clean signals — and the comment is honest that off-air timing drift would want transition-tracking bit sync, which `AprsReceiver` approximates by sweeping the start phase across a bit period until a packet locks."},
+    {"callout": {"kind": "note", "label": "Jargon, in plain words", "text": "The **Goertzel algorithm** answers 'how strong is this one frequency in this chunk of audio?' far more cheaply than a full Fourier transform — ideal when you only care about two tones. **Bit-sync** is finding where each bit actually begins in a stream whose start you do not know; sweeping the start phase is the brute-force way to find it."}},
+
+    {"h1": "Deframing: Flags, Destuff, FCS"},
+    {"p": "`HdlcDeframer` turns the recovered bit stream into validated frames. It finds the HDLC flag pattern (`01111110`), takes the bits between two flags, removes the stuffed 0s, packs them into bytes least-significant-bit first, and keeps only frames whose FCS checks out — returning each frame with its two FCS bytes stripped:"},
+    {"code": ["var bytes = BitsToBytes(Destuff(region));", "if (bytes.Length >= 3 && Ax25Fcs.Check(bytes))", "    frames.Add(bytes[..^2]); // strip the 2 FCS bytes"]},
+    {"p": "Because bit-stuffing guarantees the flag pattern can never occur inside data, every flag match is a real frame boundary, so scanning for flags is a safe way to segment the stream. From here `Ax25Decoder` reads the address chain and info field, and `AprsParser` interprets the info — an uncompressed position (latitude, longitude, symbol, comment), a text message, or a status."},
+
+    {"h1": "The Round-Trip Test"},
+    {"p": "The whole stack is mirror-symmetric for one reason: it lets a single test prove the entire pipeline with no hardware. The test modulates a known packet all the way down to audio samples, feeds those samples straight back into the demodulator and deframer, and asserts the decoded packet equals the original — at both 44.1 kHz and 48 kHz sample rates. If any layer's encode and decode disagree by even a bit, the round-trip fails."},
+    {"callout": {"kind": "important", "label": "Why it matters", "text": "A packet-audio stack is impossible to eyeball: the bytes are stuffed, NRZI-ed, and smeared into tones. The round-trip test replaces 'transmit it and hope a distant station decodes it' with a deterministic, offline assertion. It is the same philosophy as the BCD exact-bytes test in Chapter 3 — make the thing you cannot see by eye into a thing a test can check — scaled up to an entire signal chain."}},
+
+    {"h1": "The Missing-FCS Bug"},
+    {"p": "The FCS and HDLC flags are not optional decoration, and the project learned this concretely. An earlier version of the transmit beacon built an AX.25 frame but sent it without the FCS and without the surrounding HDLC flags. It modulated to plausible-sounding audio — but no real APRS decoder would accept it, because a frame with no valid FCS is, by the protocol's rules, not a frame. The fix added the FCS and flags to the transmit path, and the class comment on `Ax25Fcs` preserves the lesson: 'without a valid FCS no real APRS decoder accepts the frame — which is why the original beacon (no FCS, no flags) would not decode.'"},
+    {"callout": {"kind": "important", "label": "Design takeaways", "text": "APRS is a stack, and IcomRigControl implements every layer in software because the radios have no modem. Each transmit layer has a mirror receive layer, so the pipeline proves itself with an offline modulate→demodulate round-trip. Physical-layer constants (the HF tones) are chosen to match what is actually on the air, not a textbook; the FCS and HDLC framing are load-bearing, not cosmetic."}},
+    {"callout": {"kind": "warning", "label": "Maintainer's rule", "text": "Never change one side of the stack without the other, and never let a round-trip test regress — it is the only cheap proof the chain still works end to end. If you add a transmit path, it carries the full framing (bit-stuffing, NRZI, FCS, flags); a frame that merely sounds right but lacks a valid FCS is not a frame, and nothing on the air will decode it."}}
+  ]
+}

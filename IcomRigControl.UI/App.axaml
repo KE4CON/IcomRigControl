@@ -39,6 +39,18 @@
             <Setter Property="theme:WindowFit.AutoFit" Value="True"/>
         </Style>
 
+        <!-- Center the text on every button and toggle button by default, so a
+             wider-than-the-label button (fixed Width, stretched columns) still
+             shows its text centered rather than pinned to the left edge. -->
+        <Style Selector="Button">
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="ToggleButton">
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
         <!-- A themed card/panel. Use Classes="panel" on a Border. -->
         <Style Selector="Border.panel">
             <Setter Property="Background" Value="{DynamicResource ThemePanel}"/>

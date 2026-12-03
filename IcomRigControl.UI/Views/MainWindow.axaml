@@ -8,7 +8,9 @@
         x:Class="IcomRigControl.UI.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
         Title="IcomRigControl"
-        Width="500" Height="980"
+        Width="520" Height="900"
+        MinWidth="360" MinHeight="400"
+        WindowStartupLocation="CenterScreen"
         Background="#1a1a1a">
 
     <Design.DataContext>

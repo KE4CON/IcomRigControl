@@ -570,6 +570,25 @@ Smart DX spot alerts — IMPLEMENTED 2026-08-15. Cross-references DX cluster spo
   analyzer is rebuilt per spot so contacts made during the session count immediately. 2 analyzer tests
   (new-call + new-on-band + case-insensitive). Entity/DXCC-level "new one" (prefix->entity) is a future
   refinement; this first version is per-callsign-per-band, which is the common daily need.
+ICS-205 IMPORT (memory channels) — IMPLEMENTED 2026-12-02 (user-requested; extends Phase 4 Memory bulk
+  editor). Loads an ICS-205 "Incident Radio Communications Plan" as memory channels for EMCOMM use.
+  Ics205Importer (Services): imports CSV (primary, zero-dependency, RFC-4180-ish parser, comma/tab
+  auto-detect, flexible header matching via normalized column names) and fillable PDF (Ics205PdfReader
+  via PdfPig 0.1.9 — reads AcroForm text fields, groups them into rows by a trailing row index in the
+  field name, then feeds the SAME MapRows mapping path as CSV). Mapping: RX freq (MHz->Hz) ->
+  FrequencyHz; TX freq -> TxFrequencyHz; CTCSS RX/TX tones -> RxToneHz/TxToneHz (DCS/NAC noted + dropped,
+  not CTCSS); mode A->FM, D->DV(D-STAR, 705 only), M->FM, named modes pass through; Channel Name/Function
+  -> Name; channel number from the plan or auto-assigned 1-99. Never throws — problems come back as
+  warnings. MemoryChannel (RigModel) EXTENDED with optional TxFrequencyHz/RxToneHz/TxToneHz (+ HasSplit/
+  HasTone/display helpers); existing 4-arg construction sites unaffected (optional params). UI: "Import
+  ICS-205…" button + file picker in the Memory editor, new TX Freq / Tone columns, and a scrollable
+  import-report panel (count + warnings). 44 importer tests. HONEST LIMITATION (documented to the user
+  and in the manual): the app's CI-V memory WRITE (Transceiver.WriteMemoryChannelAsync) still applies RX
+  frequency + mode only — TX freq + tones are STORED and SHOWN in the plan but NOT yet written to the
+  radio (writing split/tone over CI-V needs real-hardware verification; that's the documented next step).
+  CSV template at samples/ICS-205-template.csv. PDF path is best-effort across agency templates (field
+  names vary) — tune against a real sample if a user's form doesn't map; falls back with a clear
+  "use CSV" warning when no usable form fields are found. See NuGet (PdfPig) above.
 RTTY LIVE (keyboard) TRANSMIT — IMPLEMENTED 2026-08-15. LiveRttyTransmitter (Services): keeps the radio
   keyed and continuously streams RTTY via IAudioStreamOutput (back-pressured), sending characters as
   typed and idle rest-tone between; StartAsync honors TransmitInhibited (returns false), StopAsync
@@ -713,15 +732,20 @@ These are the bigger "light years" ideas explicitly deferred to a version 2. Do 
   and also carries scope+audio. Do NOT re-propose without a new, deliberate reason. NOTE: the Settings
   serial-port PICKER (AutoCompleteBox over SerialPorts.List() + Refresh) that came out of this stays —
   it's a general USB port-selection UX win, not a Bluetooth feature.
-- ICS-205 IMPORT INTO MEMORY CHANNELS: upload an ICS-205 (Incident Radio Communications
-  Plan) and load each row as a memory channel (function/name -> channel name, RX/TX
-  frequency, tone, mode). Surfaced by the user 2026-12-02. Strong EMCOMM fit (matches the
-  backup-of-record discipline). Preferred path: CSV matching the ICS-205 columns, or parsing
-  FEMA's fillable ICS-205 PDF form fields (a scanned/printed PDF is unreliable). Tones/CTCSS
-  and VHF/UHF simplex-repeater rows apply mainly to the IC-705; the IC-7300 is HF/6m, so
-  some rows wouldn't be tunable there but would still import. Not scheduled — awaiting an
-  explicit go and a decision on whether it extends the Memory bulk editor (Phase 4) or adds
-  a dedicated comms-plan importer.
+- (ICS-205 import into memory channels — now IMPLEMENTED 2026-12-02; see "ICS-205 IMPORT
+  (memory channels)" in the feature entries above. Remaining future step: writing TX
+  frequency + CTCSS tones to the radio over CI-V, which needs real-hardware verification.)
+- VHF/UHF APRS ON THE IC-705 (REVISIT A SCOPE DECISION): the IC-705 covers 2m (144 MHz)
+  and 70cm (430/440 MHz), so it could do VHF/UHF APRS, not just HF. Surfaced by the user
+  2026-12-02. Technically small: the APRS RX/TX pipeline is baud-parameterized (AfskProfile
+  .Hf300Baud exists), so a Vhf1200Baud (Bell 202) profile would let the existing beacon/
+  receive/messaging code work on 2m/70cm with the 705. BUT this reopens the DELIBERATE Phase
+  10 band-split (HF APRS here; VHF/UHF full APRS -> APRS-Command). That split was chosen
+  because APRS-Command couldn't do HF, NOT because VHF couldn't be done here. DECISION NEEDED
+  before any build: do VHF/UHF APRS here (at least beacon + monitor + messaging for the 705,
+  duplicating some of APRS-Command), or keep the band-split? Do not build without resolving
+  this with the user. Only the IC-705 has VHF/UHF; the IC-7300/MK2 are HF/6m, so this is a
+  705-only capability.
 - (add other parked ideas here as they come up, with a one-line rationale.)
 ## NuGet Packages (list here BEFORE adding — see "What NOT to do")
 - Avalonia 12.x (UI), CommunityToolkit.Mvvm (MVVM).
@@ -731,6 +755,9 @@ These are the bigger "light years" ideas explicitly deferred to a version 2. Do 
 - Concentus 1.1.7 (Services) — pure-C# Opus codec for Phase 12 remote audio. Chosen
   specifically because it is fully managed (no native library), so it works on Windows,
   macOS, Linux, AND the Raspberry Pi/ARM64. Added 2026-08-15.
+- PdfPig 0.1.9 (Services) — pure-managed (MIT) PDF reader, used by Ics205Importer to read a
+  fillable ICS-205 PDF's AcroForm fields. Fully managed like Concentus, so it runs on the Pi.
+  Added 2026-12-02 for the ICS-205 import feature.
 ## What NOT to do
 - Do not implement features out of phase order without explicit instruction
 - Do not add NuGet packages without listing them here first

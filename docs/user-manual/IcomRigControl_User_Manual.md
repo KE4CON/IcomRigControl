@@ -1187,7 +1187,7 @@ The next chapter covers the Memory Channel Editor — reading, editing, and writ
 
 *Read your radio's stored channels onto the computer, edit them all at once, and write them back.*
 
-> **In a nutshell** — Open the **Memory Channel Editor**, click **Read All Channels** to pull your radio's stored channels onto the computer, edit the **Frequency (Hz)**, **Mode**, and **Name** right in the table (and **Add Channel** for new ones), then click **Write All Channels** to send them back to the radio. Reading first is also a handy way to back up what's in your radio before you change anything.
+> **In a nutshell** — Open the **Memory Channel Editor**, click **Read All Channels** to pull your radio's stored channels onto the computer, edit the **Frequency (Hz)**, **Mode**, and **Name** right in the table (and **Add Channel** for new ones), then click **Write All Channels** to send them back to the radio. Reading first is also a handy way to back up what's in your radio before you change anything. For emergency communications, you can also **Import an ICS-205** radio communications plan (CSV or fillable PDF) straight into the channel list — see 'Importing an ICS-205 plan' below.
 
 
 ## What Memory Channels Are
@@ -1224,6 +1224,7 @@ The window is deliberately simple: buttons to move channels between the radio an
 | Read All Channels | Pulls every stored channel from the radio into the table. Do this first. A progress line shows how it's going. |
 | Write All Channels | Sends the channels in the table back to the radio, overwriting the radio's memories with what's shown here. |
 | Add Channel | Adds a new, empty row to the table for you to fill in. |
+| Import ICS-205… | Opens a file picker to load an ICS-205 Incident Radio Communications Plan (CSV or fillable PDF) as channels. See 'Importing an ICS-205 plan' below. |
 | Cancel | Stops a Read (or Write) that's in progress — useful if you started it by mistake or it's taking too long. |
 
 The **progress line** (just below the buttons) reports what's happening during a read or write — for example how many channels have transferred so far.
@@ -1236,9 +1237,11 @@ Each row is one memory channel. The columns are:
 | Column | What it is | How to set it |
 | --- | --- | --- |
 | Ch | The channel number. | Identifies the memory slot; read from the radio. |
-| Frequency (Hz) | The channel's frequency, in hertz. | Type the full number of hertz — e.g. `146520000` for 146.520 MHz. |
+| RX Freq (Hz) | The channel's receive frequency, in hertz. | Type the full number of hertz — e.g. `146520000` for 146.520 MHz. |
+| TX Freq (Hz) | The transmit frequency, if different (a split or repeater pair). Blank for simplex. | Filled in by an ICS-205 import; shown in amber. See the note below about writing it to the radio. |
 | Mode | The mode stored for that channel. | Set it to the mode you want for that frequency (USB, FM, CW, and so on). |
-| Name | A short label for the channel. | A name that helps you recognize it — '2m Call', 'W1AW', 'FT8 20m'. |
+| Tone | The CTCSS sub-audible tone, if any (e.g. 156.7). Blank for none. | Filled in by an ICS-205 import; shown in amber. |
+| Name | A short label for the channel. | A name that helps you recognize it — '2m Call', 'W1AW', 'TAC 2'. |
 
 > **Frequency is in hertz here too.** — Like the dashboard's frequency box, the Frequency (Hz) column takes the plain number of hertz — no dots or commas. 146.520 MHz is `146520000`; 14.074 MHz is `14074000`. This keeps the value exact.
 
@@ -1270,6 +1273,35 @@ Once the table is filled, edit any channel right in place:
 1. Click **Add Channel**. A new empty row appears in the table.
 2. Fill in its **Frequency (Hz)**, **Mode**, and **Name**.
 3. Add as many as you like, then write them all back together.
+
+
+## Importing an ICS-205 Plan (EMCOMM)
+
+If you take part in emergency or event communications, the net's channels usually arrive as an **ICS-205** — an **Incident Radio Communications Plan**, the standard form that lists every channel's function, frequencies, tones, and mode. Rather than key all that in by hand, you can import the ICS-205 straight into the channel list with the **Import ICS-205…** button.
+
+Each row of the plan becomes a channel: its receive frequency, transmit frequency (for repeaters), CTCSS tone, mode, and a name taken from the plan's channel name or function. This is the fast way to get an incident's whole channel set into the radio's memories.
+
+
+### What file to use
+
+- **CSV (recommended)** — a spreadsheet export of the ICS-205. This is the most reliable format. A ready-made template, `samples/ICS-205-template.csv`, ships with the program; fill it in (or match its columns) and import it. The columns are matched flexibly by name, so a plan exported from most tools works.
+- **Fillable ICS-205 PDF** — the program reads the form fields from a fillable FEMA-style ICS-205 PDF. Because different agencies use different form templates, this is best-effort: if the program can't recognize the fields, it tells you so and asks you to use CSV instead. A **scanned or printed** PDF has no form fields and can't be read — use CSV for those.
+
+
+### How to import
+
+1. Click **Import ICS-205…**. A file picker opens.
+2. Choose your ICS-205 file (a `.csv` or a fillable `.pdf`).
+3. The channels load into the table, and an **import report** appears below it: how many channels were loaded, and any notes (see below).
+4. Review the table, then click **Write All Channels** to send the channels to the radio (read the note just below about what gets written).
+
+> _[Figure: The Memory Channel Editor after an ICS-205 import: the table filled with channels showing RX Freq, TX Freq (amber), Mode, and Tone (amber) columns, and the import-report panel beneath listing the count and any notes]_
+
+> **What the radio actually receives.** — Writing channels to the radio sends each channel's **receive frequency and mode**. The **TX frequency and tones** imported from the ICS-205 are stored in the plan and shown in the table (in amber), but are **not yet written to the radio** — sending split frequencies and CTCSS tones over the radio's control link is a tested-on-hardware step planned for a future version. For now, import gives you the full plan on screen and loads the receive frequencies and modes into the radio; set any repeater offsets or tones on the radio itself if you need them keyed in. The import report reminds you of this each time.
+
+> **How the plan maps to channels.** — Frequencies in the plan (MHz) become hertz automatically. Mode 'A' (analog) becomes FM, 'D' (digital) becomes DV/D-STAR — which only the IC-705 supports — and 'M' (mixed) becomes FM; named modes (USB, CW, FM…) pass through. Only CTCSS tones are kept; DCS or P25 'NAC' codes are noted in the report and left off, since these radios don't use them. Channel numbers come from the plan, or are assigned automatically (1-99). Anything the importer couldn't map is listed in the import report so nothing is silently lost.
+
+> **VHF/UHF channels need the IC-705.** — Many ICS-205 plans use 2-meter and 70-centimeter FM repeaters and simplex channels. Those are tunable on the **IC-705** (which covers VHF/UHF); the IC-7300 and IC-7300MK2 are HF/6-meter radios, so VHF/UHF rows will import and display but can't be tuned there. HF rows (like a 40-meter voice net) work on any of the three radios.
 
 
 ## Writing Your Changes Back
@@ -1309,6 +1341,9 @@ Because the editor lets you work the whole list at once, it's easy to keep a tid
 - **"A channel went to the wrong frequency."** Check the Frequency (Hz) value is the full number of hertz with no dots (e.g. `146520000`, not `146.520`).
 - **"I overwrote channels I wanted to keep."** If you had Read earlier and didn't close the window, the earlier values may still be in the table's history on screen; otherwise re-enter them. This is why reading first (your backup) matters before a big write.
 - **"Nothing happens in Demo mode."** Demo has no real memories to read or write; connect a real radio (Serial or Remote) to use the editor for real.
+- **"My ICS-205 PDF imported nothing."** It may be a scanned or flattened PDF (no fillable form fields), or an agency template whose field names the importer doesn't recognize. The import report will say so — export the plan as CSV (use the `samples/ICS-205-template.csv` template) and import that instead.
+- **"The TX frequency / tone didn't reach the radio."** That's expected in this version — Write All Channels sends receive frequency and mode; imported TX frequencies and tones are shown in the table but not yet written to the radio. Set repeater offsets and tones on the radio itself for now.
+- **"An ICS-205 channel imported with the wrong mode."** Plans use A/D/M for analog/digital/mixed; the importer maps A and M to FM and D to DV (D-STAR). If a row needs a specific mode, edit the Mode cell after importing. The import report flags any mode it had to guess.
 
 The next chapter covers the Awards window — tracking your DXCC entities, grid squares, and Worked All States progress.
 

@@ -1,11 +1,14 @@
 using System;
 using System.Collections.ObjectModel;
+using System.IO;
+using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using IcomRigControl.RigModel;
+using IcomRigControl.Services;
 
 namespace IcomRigControl.UI.ViewModels;
 
@@ -25,9 +28,50 @@ public partial class MemoryEditorViewModel : ViewModelBase
     [ObservableProperty]
     private double _progressPercent;
 
+    /// A multi-line report of the last ICS-205 import: how many channels were
+    /// loaded, plus any warnings (unmapped tones, >99 channels, etc.). Empty
+    /// until an import happens.
+    [ObservableProperty]
+    private string _importReport = string.Empty;
+
     public MemoryEditorViewModel(Transceiver transceiver)
     {
         _transceiver = transceiver;
+    }
+
+    /// Imports an ICS-205 communications plan (CSV or fillable PDF, chosen by
+    /// file extension) and appends the resulting channels to the list. Never
+    /// throws — any problem is surfaced in the import report. The operator then
+    /// uses "Write All Channels" to send RX frequency + mode to the radio.
+    public void ImportIcs205(string filePath)
+    {
+        Ics205ImportResult result;
+        try
+        {
+            result = Ics205Importer.Import(filePath);
+        }
+        catch (Exception ex)
+        {
+            ImportReport = $"Import failed: {ex.Message}";
+            ProgressText = "Import failed.";
+            return;
+        }
+
+        foreach (var ch in result.Channels)
+            Channels.Add(ch);
+
+        var sb = new StringBuilder();
+        sb.AppendLine($"Imported {result.Channels.Count} channel(s) from {Path.GetFileName(filePath)}.");
+        if (result.Channels.Count > 0)
+            sb.AppendLine("Note: \"Write All Channels\" sends RX frequency + mode to the radio. " +
+                          "TX frequency and tones are stored in the plan and shown here, but are not yet written to the radio.");
+        foreach (var w in result.Warnings)
+            sb.AppendLine("• " + w);
+        ImportReport = sb.ToString().TrimEnd();
+
+        ProgressText = result.Warnings.Count > 0
+            ? $"Imported {result.Channels.Count} channel(s) — {result.Warnings.Count} note(s), see below."
+            : $"Imported {result.Channels.Count} channel(s).";
     }
 
     [RelayCommand]

@@ -2616,3 +2616,290 @@ Because ntfy is just a topic, you can subscribe **more than one device** — you
 - **"Do I need to keep IcomRigControl running to get alerts?"** Yes — alerts come from the running program watching the DX cluster. Leave it connected (a headless Pi is ideal for this); the phone only needs the ntfy app and internet.
 
 That completes Part V. The next part covers recording and remote operation — the Band DVR, remote audio, the phone/tablet web remote, operating over the network, and the scheduler.
+
+
+# 24. The HF APRS Station
+
+*Decoding HF APRS packets off the air, seeing who's beaconing, and exchanging short text messages — all from the radio's receive audio.*
+
+> **In a nutshell** — Put the radio on an HF APRS frequency in **USB** (for example **10.1476 MHz** on 30 meters or **14.1000 MHz** on 20 meters), open the **HF APRS** window, and click **Start Receive**. IcomRigControl listens to the radio's receive audio, decodes the 300-baud packets, and lists each station it hears — callsign, position, and comment. Click a station's **aprs.fi** button to see it on a map in your browser, and use the **Messages** panel to send and receive short text messages. It's a receive-and-message monitor; it has no radio controls of its own (the main dashboard still drives the radio).
+
+
+## What HF APRS Is
+
+APRS stands for **Automatic Packet Reporting System** — a ham-radio mode where stations send short digital bursts carrying their position, a symbol (car, home, weather station, and so on), and a brief comment, so everyone listening can see who's out there and where. On VHF it's the familiar '2-meter APRS' with its maps and trackers. On HF it works the same way but slower — **300 baud** instead of 1200 — so the weak, fluttery signals that HF delivers can still be decoded. HF APRS lets position reports travel hundreds or thousands of miles, far beyond VHF's local range, which is why it's valued for long-haul tracking and emergency communications.
+
+IcomRigControl includes a complete, self-contained HF APRS **receiver** and simple **messaging** terminal. It needs no external TNC (terminal node controller) or separate modem program — it decodes the packets itself from the radio's receive audio, using the same software modem that sends the APRS beacon (covered in the next chapter).
+
+
+## What This Window Does (and Doesn't)
+
+It helps to be clear up front about this window's role:
+
+- **It does** decode HF APRS packets off the air and list the stations it hears, show each station's position and comment, link each one to a map, and let you send and receive short APRS text messages.
+- **It doesn't** have any radio controls of its own — no tuning, no mode buttons, no meters. Those live on the main dashboard, which stays open beside this window and drives the same radio.
+- **It doesn't** include an in-app map, digipeating, an internet gateway (igate), or telemetry. On HF those aren't needed; the per-station **aprs.fi** link is the map, and the heavy APRS-network machinery belongs on VHF.
+
+> **It's a monitor you keep open alongside the dashboard.** — The window opens non-modal — the main dashboard (big frequency readout, meters, PTT, the red transmit-inhibit banner) stays fully visible and usable next to it. Tune and set the mode on the dashboard; watch and message here.
+
+
+## Setting the Radio Up First
+
+Because this window decodes the radio's **receive audio**, the radio has to be tuned to an HF APRS frequency and set to the right mode before anything will decode. Do this on the main dashboard:
+
+1. Tune to an HF APRS calling frequency. The window's own reminder lists the common ones: **30 m — 10.1476 MHz** and **20 m — 14.1000 MHz**. (30 meters is the busiest HF APRS band in much of the world.)
+2. Set the mode to **USB** (upper sideband). HF APRS uses USB, like most HF digital modes.
+3. Make sure the radio's receive audio is reaching the computer over the USB sound-card connection (the same connection the CW and RTTY decoders use).
+
+> **Right frequency, right mode, or nothing decodes.** — If the radio is on the wrong frequency, in the wrong mode (LSB, AM, CW instead of USB), or tuned even a little off, the packets won't decode and the station list stays empty — exactly as a human couldn't read a signal that isn't tuned in. Confirm **USB** and the exact APRS frequency on the dashboard first. HF APRS is also a quiet mode: you may wait a while between packets even when everything is set correctly.
+
+
+## Opening the Window
+
+On the dashboard, click **HF APRS**. A window titled **HF APRS** opens. Across the top are the **Start Receive** and **Stop** buttons with a frequency reminder; the large middle area is the live **station list**; below that is the **Messages** panel; and a status line runs along the bottom.
+
+> _[Figure: The HF APRS window: the Start Receive / Stop buttons with the frequency reminder, the station list (Heard / Station / Position / Info-Comment columns with an aprs.fi button per row), the Messages panel with the To/Message boxes, Send, and Auto-ACK, and the green status line at the bottom]_
+
+
+## Starting and Stopping Receive
+
+1. With the radio tuned and in USB, click **Start Receive**. The status line changes to **'Receiving HF APRS. Decoded stations appear below.'** and the button grays out (you're now receiving).
+2. Leave it running. As packets come in and decode, stations appear in the list and messages in the Messages panel.
+3. Click **Stop** when you're done; the status line reads **'Stopped.'** and Start Receive becomes available again.
+
+> **Before you start, the status line tells you what to do.** — Until you click Start Receive, the status reads: 'Not receiving. Put the radio on an HF APRS frequency (e.g. 10.1476 or 14.1000 MHz USB) and Start.' — a built-in reminder of the two things that have to be right (frequency and mode) for decoding to work.
+
+
+## The Station List
+
+The large table in the middle is the heart of the window: **one row per station**, updated in place each time that station is heard again (so the list doesn't fill with duplicates). Newly heard stations appear at the top. The columns are:
+
+| Column | Shows |
+| --- | --- |
+| Heard | The local time the station was last decoded (HH:MM:SS) — so you can tell who's active now versus heard a while ago. |
+| Station | The station's callsign, including its SSID if it has one (for example KE4CON-9). Shown in green. |
+| Position | The decoded latitude and longitude, if the packet carried a position (for example 35.1234, -84.5678). Blank for a station that sent only a message or status. |
+| Info / Comment | The station's comment text (for a position report) or the raw information field (for other packet types) — often a name, a note, or equipment info. |
+| aprs.fi | A button that opens that station on the aprs.fi map website in your browser (see below). |
+
+As a station beacons repeatedly, its row's **Heard** time ticks forward and its position and comment update, so the list always reflects the latest you've decoded from each one.
+
+
+## The aprs.fi Button — Your Map
+
+IcomRigControl deliberately has no built-in map. Instead, each station row has an **aprs.fi** button. Click it and your web browser opens **aprs.fi** — the popular public APRS map website — zoomed to that exact callsign, so you can see where the station is, its track, and its history on a real map.
+
+> **Why aprs.fi works for HF too.** — You might expect a website to only know about VHF APRS, but HF APRS stations are gatewayed onto the internet by the same igate stations that handle VHF — so aprs.fi genuinely shows HF stations. That's why the per-station link is a real, useful map substitute, not a compromise: it gives you a full world map, with zero map code to maintain in the app and nothing to load when you're offline in the field.
+
+1. Find the station you want in the list.
+2. Click its **aprs.fi** button.
+3. Your default browser opens aprs.fi focused on that callsign. (This needs an internet connection; the decoding itself does not.)
+
+
+## The Messages Panel
+
+Below the station list is the **Messages** panel — a simple two-way APRS text terminal. Incoming text messages appear in the list at the top of the panel, each showing the time, the sender's callsign, and the message text. Below the list are the controls for sending a message of your own.
+
+> **Which messages you see.** — If you've set your callsign in Settings, the panel shows messages **addressed to you**. If you haven't set a callsign yet, it shows all messages it decodes, so you can still watch the traffic. Setting your callsign (in the APRS Beacon section of Settings) is what lets the program know which messages are yours — and is required before you can send.
+
+
+## Sending a Message
+
+1. In the **To (call)** box, type the recipient's callsign (for example `W1AW`).
+2. In the **Message text** box, type your short message.
+3. Click **Send**. The message is built into a proper APRS message packet, modulated to audio, and transmitted (keying the radio's PTT automatically). The status line confirms **'Sent message to …'** and clears the text box.
+4. If the radio is momentarily busy transmitting something else, the status reads 'Busy transmitting — try again in a moment'; just send again.
+
+> **You must set your own callsign first — and transmit must be allowed.** — Sending requires a valid callsign set in Settings (APRS Beacon section); if it's missing, the status line says so and nothing is sent. And because sending transmits, it respects the **Receive-Only / TX-Inhibit** guard: if transmit is inhibited (the red banner is showing), the message won't go out. Turn the inhibit off when you actually want to transmit. Keep HF APRS messages short — it's a slow (300-baud) mode, so a long message takes a noticeably long time to send.
+
+
+## Auto-ACK
+
+APRS text messages can carry a line number, and the polite thing to do when you receive a numbered message is to send back an **acknowledgement** (an 'ACK') so the sender knows it arrived. The **Auto-ACK** toggle, next to the Send button, does this for you automatically: when someone sends you a numbered message addressed to you, IcomRigControl transmits an ACK back without you lifting a finger.
+
+| Auto-ACK | Behavior |
+| --- | --- |
+| On (default) | Automatically replies with an ACK to a numbered message addressed to you. Your setting is remembered between sessions. |
+| Off | No automatic ACKs — you'd acknowledge manually if you wanted to. |
+
+> **It won't create an ACK storm.** — The auto-ACK only fires for a numbered message actually addressed to you, and never in reply to an ACK itself (ACKs carry no line number), so there's no risk of two stations endlessly acknowledging each other. It also respects the transmit-inhibit guard — if transmit is blocked, no ACK goes out.
+
+
+## Phone Alerts for Messages
+
+If you've set up **phone push alerts** (the ntfy setup covered in the Phone Push Alerts chapter), an incoming APRS message addressed to you also sends a notification to your phone — 'APRS message from <call>' with the text. So you can leave the HF APRS window running and still know the moment someone messages you, even from another room. This uses the same free ntfy topic you configured for DX alerts.
+
+
+## The Status Line
+
+The green line along the bottom is your running feedback. It tells you whether you're receiving, confirms messages sent, reports auto-ACKs ('Auto-ACK sent to … (msg …)'), and surfaces any error (for example if receive couldn't start because the audio device is busy). Glance at it whenever you're unsure what the window just did.
+
+
+## Why HF APRS Is Different from VHF
+
+If you've used VHF APRS, a few differences are worth understanding so your expectations match reality:
+
+- **It's slow.** 300 baud is a quarter of VHF's 1200, so packets take longer to send and the band carries far fewer of them. Patience is normal — minutes can pass between decodes.
+- **It's long-range.** The payoff for the slow speed is distance: a 30-meter HF APRS packet can be heard across a continent, something VHF can't do without a chain of digipeaters.
+- **There's no local repeater network.** On HF everyone shares one calling frequency and hears each other directly (propagation permitting), so there's no digipeating to configure — which is exactly why this window has none.
+- **Tuning matters more.** HF signals drift and fade; being precisely on frequency and in USB is essential, where VHF FM is more forgiving.
+- **One frequency at a time.** Because all the action is on the single calling frequency you're monitoring, there's no per-station 'tune to it' — everyone's already on your frequency. (That's also why this window, unlike the DX Cluster, has no Tune buttons.)
+
+
+## Troubleshooting
+
+- **"No stations ever appear."** First confirm the radio is on an HF APRS frequency (10.1476 or 14.1000 MHz) in **USB**, and that receive audio is reaching the computer. Then remember HF APRS is sparse — even when everything is right, you may wait a while for a packet. Leave it running.
+- **"It won't start — 'Could not start receive'."** The audio capture device may be in use by another feature (CW/RTTY decode, the Band DVR, or the web remote can each open capture). On a Raspberry Pi especially, the sound device may report busy; stop the other audio feature and try again.
+- **"Stations show but no position."** That station sent a message or status packet, not a position report — the Position column is blank for those. It's normal.
+- **"The aprs.fi button did nothing."** That link needs an internet connection and a default browser. Check you're online; the decoding itself works offline, only the map link needs the internet.
+- **"My message won't send."** Confirm your callsign is set in Settings (APRS Beacon section) and that transmit isn't inhibited (no red banner). Check the status line — it names the reason (missing callsign, busy, or inhibited).
+- **"I'm not getting ACKs back when I message someone."** The other station has to be running software that auto-ACKs (or ACK manually); not everyone does. Your own Auto-ACK only governs replies *you* send.
+- **"Decoding seems to stop after a while."** Propagation on the band may have faded, or the radio drifted off frequency. Re-check the dashboard frequency and mode; HF conditions change through the day (see the Propagation and Grey-Line chapters).
+- **"Can I transmit a position from here?"** This window sends text messages; your position beacon is sent from the dashboard's APRS beacon controls — the next chapter covers it.
+
+The next chapter covers the APRS beacon — sending your own position out over HF, manually or automatically.
+
+
+# 25. The APRS Beacon
+
+*Sending your own position out over HF — once by hand, or automatically on a timer.*
+
+> **In a nutshell** — IcomRigControl can transmit your station's position as an HF APRS beacon. First fill in the **APRS Beacon** section of **Settings** — your callsign, SSID, map symbol, comment, and your latitude/longitude. Then, with the radio on an HF APRS frequency in USB, use the dashboard's **Send Beacon** button to transmit once, or the **Auto Beacon** toggle to send automatically every few minutes (the interval is set in Settings). The beacon keys the radio for you and always releases it afterward, and it respects the transmit-inhibit guard.
+
+
+## What a Beacon Is
+
+A beacon is a short APRS transmission that announces where you are. It carries your callsign, your latitude and longitude, a symbol (so you show up on maps as a car, a home station, a portable operation, and so on), and an optional comment. Other stations and internet gateways pick it up, and you appear on the APRS map — including aprs.fi, the same site the HF APRS window links to. On HF, a beacon can reach across a continent, which makes it genuinely useful for showing you're on the air from a field site, tracking a portable or mobile operation, or simply putting your station on the map.
+
+IcomRigControl builds and sends the beacon entirely in software — it generates the packet, turns it into audio, keys the radio, and sends it. No external TNC or modem is needed; it's the transmit counterpart to the HF APRS receiver in the previous chapter.
+
+
+## What You'll Set Up First
+
+Before you can beacon, two things have to be in place: your **beacon details** (filled in once, in Settings) and the **radio** (tuned to an HF APRS frequency in USB, exactly as for receiving). Get the Settings right once and from then on beaconing is a single click.
+
+> **Use your real callsign — this transmits over the air.** — A beacon is a real transmission under your license. You must enter your own valid amateur callsign in Settings; IcomRigControl checks it and refuses to transmit if it's missing or implausible. Never beacon with someone else's call or a made-up one. And identify according to your country's rules — on HF APRS your callsign is in every packet, which satisfies identification while you're beaconing.
+
+
+## The APRS Beacon Settings
+
+Open **Settings** and find the **APRS Beacon** section. These fields define what your beacon says:
+
+| Setting | What to enter |
+| --- | --- |
+| Callsign | Your amateur callsign (for example KE4CON). Required. |
+| SSID | A number 0-15 that distinguishes your stations. 9 is the conventional choice for a mobile/HF APRS station. Shown as, e.g., KE4CON-9. |
+| Symbol Table | Which symbol set to use — usually '/' (the primary table). One character. |
+| Symbol Code | The symbol itself — for example '>' for a car/mobile. One character. (See 'Choosing your symbol' below.) |
+| Comment | Optional free text that rides along with your position — a name, a note, 'portable at the lake,' and so on. |
+| Latitude | Your latitude in decimal degrees. Negative for the Southern Hemisphere (for example 35.1234, or -33.8688 for Sydney). |
+| Longitude | Your longitude in decimal degrees. Negative for the Western Hemisphere (for example -84.5678 for most of the USA). |
+| Auto-Beacon Interval | How often to beacon automatically, in minutes. 0 means manual only (the Auto Beacon toggle won't run until you set a number). |
+
+Click **Save Settings** when you're done. These values are remembered, and the grey-line window (an earlier chapter) uses the same latitude and longitude, so setting them here benefits both features at once.
+
+
+## Choosing Your Symbol
+
+The symbol is how you appear on the map. It's set by two one-character fields together — a **symbol table** and a **symbol code**. For most operators the primary table ('/') plus a code is all you need:
+
+- **'/' + '>'** — a car (the usual choice for a mobile or general portable station).
+- **'/' + '-'** — a house (a home/fixed station).
+- **'/' + '<'** — a motorcycle; **'/' + 'k'** — a truck; and many more.
+- The '>' for a car is the field's own suggested example, and a fine default if you're unsure.
+
+> **You don't have to memorize symbols.** — There are published APRS symbol charts listing every table/code pair and the icon it produces. Pick one that fits your operation; if you just want to show up cleanly, the car ('/' + '>') or house ('/' + '-') is perfectly good. The two fields always travel together — the table selects the chart, the code picks the icon on it.
+
+
+## Setting Your Position
+
+Your latitude and longitude place you on the map, so they need to be right. Enter them in **decimal degrees** — a single number each, not degrees-and-minutes. The signs matter:
+
+1. Find your latitude and longitude (your phone's map app, a GPS, or a site like a maidenhead/lat-lon lookup will give them in decimal degrees).
+2. Enter **Latitude** — positive for the Northern Hemisphere, negative for the Southern.
+3. Enter **Longitude** — positive for the Eastern Hemisphere, negative for the Western (most of the Americas are negative).
+4. Save Settings. A quick way to check: send one beacon, then open your own callsign on aprs.fi and confirm the pin is where you actually are.
+
+> **A wrong sign puts you in the wrong hemisphere.** — Forgetting the minus sign is the classic mistake — leave the '-' off a US longitude and you'll appear in central Asia instead of North America. If your beacon shows up in the wrong part of the world, check the signs on both numbers first.
+
+
+## The Dashboard Beacon Controls
+
+The beacon controls live on the main dashboard, in their own row, so they're always at hand while you operate. There are three things to see:
+
+| Control | What it does |
+| --- | --- |
+| Beacon status text | A live line reading the current state — 'APRS: ready (KE4CON-9)', 'APRS: sending beacon...', 'APRS: beacon sent at 14:32:05', or an error. It's your confirmation that a beacon went out. |
+| Send Beacon | Transmits one beacon right now, using your saved settings. Grays out briefly while sending. |
+| Auto Beacon: ON / OFF | A toggle that starts or stops automatic beaconing on the interval you set in Settings. The label shows the current state. |
+
+> _[Figure: The dashboard APRS beacon row: the blue status text, the Send Beacon button, and the Auto Beacon: ON/OFF toggle]_
+
+
+## Sending One Beacon by Hand
+
+1. Make sure the radio is **connected** and tuned to an HF APRS frequency in **USB** (10.1476 or 14.1000 MHz).
+2. Confirm your callsign and position are set in Settings.
+3. Click **Send Beacon**. The status reads 'APRS: sending beacon...', the radio keys automatically, the packet plays out as audio, and the radio unkeys.
+4. The status updates to 'APRS: beacon sent at <time>'. You're on the map.
+
+> **It tells you if something's not ready.** — If you click Send Beacon without a radio connected, the status says 'APRS: not connected to a radio — connect first.' If your callsign is missing or invalid, it says so and won't transmit. The status line is where to look whenever a beacon doesn't seem to go out.
+
+
+## Auto-Beaconing on a Timer
+
+For an unattended or long operation, let IcomRigControl beacon for you at a set interval:
+
+1. In Settings, set **Auto-Beacon Interval** to the number of minutes you want between beacons (for example 30), and Save.
+2. On the dashboard, click the **Auto Beacon: OFF** toggle so it reads **Auto Beacon: ON**. The status shows 'APRS: auto-beaconing every 30 min'.
+3. Leave it running — a beacon goes out on that schedule automatically.
+4. Click the toggle again to turn auto-beaconing off; the status returns to 'APRS: ready (…)'.
+
+> **Set an interval first, and don't beacon too often.** — If the interval is 0 (manual only), turning the toggle on just reports 'APRS: auto-beacon interval is 0 (set one in Settings)' and does nothing — set a real number first. And choose a sensible interval: HF APRS is a shared, slow channel, so beaconing every minute is poor manners and clutters the frequency. For a fixed station, every 20-30 minutes (or longer) is plenty; a moving station beacons a bit more often. When in doubt, beacon less.
+
+
+## The Frequency/Mode Note It Adds
+
+There's a thoughtful touch worth knowing about: when you beacon, IcomRigControl automatically **appends your current frequency and mode** to whatever comment you set. So a listener sees both your own note and what you're actually doing right now — for example your comment 'portable at the lake' followed by the live frequency and mode. Your configured comment isn't replaced; the activity note is added to it. You don't have to do anything to get this — it happens on every beacon.
+
+
+## Transmit Safety and the Inhibit Guard
+
+Beaconing transmits, so it goes through the same safety machinery as every other transmit path in the program:
+
+- **PTT is always released.** The beacon keys the radio, plays the audio, and unkeys — guaranteed, even if something goes wrong mid-send. A stuck transmitter is a real hazard, and the program is built specifically to never leave the radio keyed.
+- **It respects Receive-Only / TX-Inhibit.** If you've turned on the transmit-inhibit guard (the red dashboard banner — used, for example, when another program owns transmit), no beacon will go out. Turn the inhibit off when you genuinely want to transmit.
+- **It won't cross-key.** If a beacon is already in flight, a second one (from a fast double-click, or the auto timer overlapping a manual send) is skipped rather than keying the radio on top of itself.
+
+> **See also the Transmitting Safely chapter.** — The transmit-inhibit guard, the SWR protection cut-out, and the general discipline around keying the radio are covered in full in the 'Transmitting Safely' chapter. Everything there applies to the beacon too — the beacon is just one of the transmit paths those protections cover.
+
+
+## Where Your Beacon Shows Up
+
+Once a beacon goes out and is heard by an internet gateway, you appear on the public APRS map. The quickest way to confirm it worked end-to-end is to open your own callsign on **aprs.fi** (you can click any station's aprs.fi button in the HF APRS window, or just visit the site and search your call). If you see your pin in the right place, with your symbol and comment, your beacon is reaching the network. If nothing shows after a while, it may simply be that no gateway heard this particular packet — HF is propagation-dependent — so try again later or when the band is better.
+
+
+## A Sensible First Setup
+
+If you just want to get on HF APRS cleanly the first time, here's a safe starting point:
+
+1. Settings → APRS Beacon: enter your callsign, SSID 9, symbol table '/', symbol code '>', a short comment, and your real latitude/longitude (watch the signs). Set the interval to 0 for now. Save.
+2. On the dashboard, tune to 10.1476 MHz, mode USB, with the radio connected.
+3. Make sure transmit is not inhibited (no red banner).
+4. Click Send Beacon once. Check the status line says 'beacon sent'.
+5. Open your call on aprs.fi to confirm your position is right.
+6. Once you're happy, set an interval (say 30 minutes) in Settings and flip Auto Beacon on for hands-off operation.
+
+
+## Troubleshooting
+
+- **"Send Beacon does nothing / 'not connected'."** The radio isn't connected. Connect it on the dashboard first, then beacon.
+- **"'callsign missing or invalid'."** Enter your real amateur callsign in Settings (APRS Beacon section) and Save. The program won't transmit without a plausible call.
+- **"The beacon 'sent' but I don't appear on aprs.fi."** Being transmitted and being heard by a gateway are two things. HF is propagation-dependent — no igate may have copied that packet. Try again later, when the band is open, and double-check your position signs so that when you do appear, you're in the right place.
+- **"I appear in the wrong part of the world."** A latitude or longitude sign is wrong. Western longitudes and Southern latitudes must be negative. Fix and re-send.
+- **"Auto Beacon won't start."** The interval is probably 0. Set Auto-Beacon Interval to a number of minutes in Settings, Save, then toggle Auto Beacon on.
+- **"Nothing transmits at all, from any control."** Check the red **transmit-inhibit** banner — if it's showing, all transmit (including the beacon) is blocked by design. Turn the inhibit off to transmit.
+- **"Is my audio level right?"** As with any AFSK transmission, the audio feeding the radio shouldn't overdrive it. If beacons aren't decoding at the far end, check your transmit audio level and that you're not overdeviating — the live-hardware tuning this needs is the same as for any sound-card digital mode.
+- **"How often should I beacon?"** Rarely rather than often on HF. A fixed station every 20-30 minutes; a moving station somewhat more. Over-beaconing clogs the shared frequency.
+
+That completes Part VI. The next part covers recording and remote operation — the Band DVR, remote audio, the phone/tablet web remote, operating over the network, and the scheduler.

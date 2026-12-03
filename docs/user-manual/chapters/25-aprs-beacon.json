@@ -1,0 +1,140 @@
+{
+  "order": 25,
+  "title": "The APRS Beacon",
+  "subtitle": "Sending your own position out over HF — once by hand, or automatically on a timer.",
+  "in_this_chapter": [
+    "What a beacon is",
+    "What you'll set up first",
+    "The APRS Beacon settings",
+    "Choosing your symbol",
+    "Setting your position",
+    "The dashboard beacon controls",
+    "Sending one beacon by hand",
+    "Auto-beaconing on a timer",
+    "The frequency/mode note it adds",
+    "Transmit safety and the inhibit guard",
+    "Where your beacon shows up",
+    "A sensible first setup",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "IcomRigControl can transmit your station's position as an HF APRS beacon. First fill in the **APRS Beacon** section of **Settings** — your callsign, SSID, map symbol, comment, and your latitude/longitude. Then, with the radio on an HF APRS frequency in USB, use the dashboard's **Send Beacon** button to transmit once, or the **Auto Beacon** toggle to send automatically every few minutes (the interval is set in Settings). The beacon keys the radio for you and always releases it afterward, and it respects the transmit-inhibit guard."}},
+
+    {"h1": "What a Beacon Is"},
+    {"p": "A beacon is a short APRS transmission that announces where you are. It carries your callsign, your latitude and longitude, a symbol (so you show up on maps as a car, a home station, a portable operation, and so on), and an optional comment. Other stations and internet gateways pick it up, and you appear on the APRS map — including aprs.fi, the same site the HF APRS window links to. On HF, a beacon can reach across a continent, which makes it genuinely useful for showing you're on the air from a field site, tracking a portable or mobile operation, or simply putting your station on the map."},
+    {"p": "IcomRigControl builds and sends the beacon entirely in software — it generates the packet, turns it into audio, keys the radio, and sends it. No external TNC or modem is needed; it's the transmit counterpart to the HF APRS receiver in the previous chapter."},
+
+    {"h1": "What You'll Set Up First"},
+    {"p": "Before you can beacon, two things have to be in place: your **beacon details** (filled in once, in Settings) and the **radio** (tuned to an HF APRS frequency in USB, exactly as for receiving). Get the Settings right once and from then on beaconing is a single click."},
+    {"callout": {"kind": "important", "label": "Use your real callsign — this transmits over the air.", "text": "A beacon is a real transmission under your license. You must enter your own valid amateur callsign in Settings; IcomRigControl checks it and refuses to transmit if it's missing or implausible. Never beacon with someone else's call or a made-up one. And identify according to your country's rules — on HF APRS your callsign is in every packet, which satisfies identification while you're beaconing."}},
+
+    {"h1": "The APRS Beacon Settings"},
+    {"p": "Open **Settings** and find the **APRS Beacon** section. These fields define what your beacon says:"},
+    {"table": {
+      "headers": ["Setting", "What to enter"],
+      "widths": [1.9, 4.6],
+      "rows": [
+        ["Callsign", "Your amateur callsign (for example KE4CON). Required."],
+        ["SSID", "A number 0-15 that distinguishes your stations. 9 is the conventional choice for a mobile/HF APRS station. Shown as, e.g., KE4CON-9."],
+        ["Symbol Table", "Which symbol set to use — usually '/' (the primary table). One character."],
+        ["Symbol Code", "The symbol itself — for example '>' for a car/mobile. One character. (See 'Choosing your symbol' below.)"],
+        ["Comment", "Optional free text that rides along with your position — a name, a note, 'portable at the lake,' and so on."],
+        ["Latitude", "Your latitude in decimal degrees. Negative for the Southern Hemisphere (for example 35.1234, or -33.8688 for Sydney)."],
+        ["Longitude", "Your longitude in decimal degrees. Negative for the Western Hemisphere (for example -84.5678 for most of the USA)."],
+        ["Auto-Beacon Interval", "How often to beacon automatically, in minutes. 0 means manual only (the Auto Beacon toggle won't run until you set a number)."]
+      ]
+    }},
+    {"p": "Click **Save Settings** when you're done. These values are remembered, and the grey-line window (an earlier chapter) uses the same latitude and longitude, so setting them here benefits both features at once."},
+
+    {"h1": "Choosing Your Symbol"},
+    {"p": "The symbol is how you appear on the map. It's set by two one-character fields together — a **symbol table** and a **symbol code**. For most operators the primary table ('/') plus a code is all you need:"},
+    {"bullets": [
+      "**'/' + '>'** — a car (the usual choice for a mobile or general portable station).",
+      "**'/' + '-'** — a house (a home/fixed station).",
+      "**'/' + '<'** — a motorcycle; **'/' + 'k'** — a truck; and many more.",
+      "The '>' for a car is the field's own suggested example, and a fine default if you're unsure."
+    ]},
+    {"callout": {"kind": "note", "label": "You don't have to memorize symbols.", "text": "There are published APRS symbol charts listing every table/code pair and the icon it produces. Pick one that fits your operation; if you just want to show up cleanly, the car ('/' + '>') or house ('/' + '-') is perfectly good. The two fields always travel together — the table selects the chart, the code picks the icon on it."}},
+
+    {"h1": "Setting Your Position"},
+    {"p": "Your latitude and longitude place you on the map, so they need to be right. Enter them in **decimal degrees** — a single number each, not degrees-and-minutes. The signs matter:"},
+    {"steps": [
+      "Find your latitude and longitude (your phone's map app, a GPS, or a site like a maidenhead/lat-lon lookup will give them in decimal degrees).",
+      "Enter **Latitude** — positive for the Northern Hemisphere, negative for the Southern.",
+      "Enter **Longitude** — positive for the Eastern Hemisphere, negative for the Western (most of the Americas are negative).",
+      "Save Settings. A quick way to check: send one beacon, then open your own callsign on aprs.fi and confirm the pin is where you actually are."
+    ]},
+    {"callout": {"kind": "warning", "label": "A wrong sign puts you in the wrong hemisphere.", "text": "Forgetting the minus sign is the classic mistake — leave the '-' off a US longitude and you'll appear in central Asia instead of North America. If your beacon shows up in the wrong part of the world, check the signs on both numbers first."}},
+
+    {"h1": "The Dashboard Beacon Controls"},
+    {"p": "The beacon controls live on the main dashboard, in their own row, so they're always at hand while you operate. There are three things to see:"},
+    {"table": {
+      "headers": ["Control", "What it does"],
+      "widths": [1.9, 4.6],
+      "rows": [
+        ["Beacon status text", "A live line reading the current state — 'APRS: ready (KE4CON-9)', 'APRS: sending beacon...', 'APRS: beacon sent at 14:32:05', or an error. It's your confirmation that a beacon went out."],
+        ["Send Beacon", "Transmits one beacon right now, using your saved settings. Grays out briefly while sending."],
+        ["Auto Beacon: ON / OFF", "A toggle that starts or stops automatic beaconing on the interval you set in Settings. The label shows the current state."]
+      ]
+    }},
+    {"screenshot": "The dashboard APRS beacon row: the blue status text, the Send Beacon button, and the Auto Beacon: ON/OFF toggle"},
+
+    {"h1": "Sending One Beacon by Hand"},
+    {"steps": [
+      "Make sure the radio is **connected** and tuned to an HF APRS frequency in **USB** (10.1476 or 14.1000 MHz).",
+      "Confirm your callsign and position are set in Settings.",
+      "Click **Send Beacon**. The status reads 'APRS: sending beacon...', the radio keys automatically, the packet plays out as audio, and the radio unkeys.",
+      "The status updates to 'APRS: beacon sent at <time>'. You're on the map."
+    ]},
+    {"callout": {"kind": "note", "label": "It tells you if something's not ready.", "text": "If you click Send Beacon without a radio connected, the status says 'APRS: not connected to a radio — connect first.' If your callsign is missing or invalid, it says so and won't transmit. The status line is where to look whenever a beacon doesn't seem to go out."}},
+
+    {"h1": "Auto-Beaconing on a Timer"},
+    {"p": "For an unattended or long operation, let IcomRigControl beacon for you at a set interval:"},
+    {"steps": [
+      "In Settings, set **Auto-Beacon Interval** to the number of minutes you want between beacons (for example 30), and Save.",
+      "On the dashboard, click the **Auto Beacon: OFF** toggle so it reads **Auto Beacon: ON**. The status shows 'APRS: auto-beaconing every 30 min'.",
+      "Leave it running — a beacon goes out on that schedule automatically.",
+      "Click the toggle again to turn auto-beaconing off; the status returns to 'APRS: ready (…)'."
+    ]},
+    {"callout": {"kind": "important", "label": "Set an interval first, and don't beacon too often.", "text": "If the interval is 0 (manual only), turning the toggle on just reports 'APRS: auto-beacon interval is 0 (set one in Settings)' and does nothing — set a real number first. And choose a sensible interval: HF APRS is a shared, slow channel, so beaconing every minute is poor manners and clutters the frequency. For a fixed station, every 20-30 minutes (or longer) is plenty; a moving station beacons a bit more often. When in doubt, beacon less."}},
+
+    {"h1": "The Frequency/Mode Note It Adds"},
+    {"p": "There's a thoughtful touch worth knowing about: when you beacon, IcomRigControl automatically **appends your current frequency and mode** to whatever comment you set. So a listener sees both your own note and what you're actually doing right now — for example your comment 'portable at the lake' followed by the live frequency and mode. Your configured comment isn't replaced; the activity note is added to it. You don't have to do anything to get this — it happens on every beacon."},
+
+    {"h1": "Transmit Safety and the Inhibit Guard"},
+    {"p": "Beaconing transmits, so it goes through the same safety machinery as every other transmit path in the program:"},
+    {"bullets": [
+      "**PTT is always released.** The beacon keys the radio, plays the audio, and unkeys — guaranteed, even if something goes wrong mid-send. A stuck transmitter is a real hazard, and the program is built specifically to never leave the radio keyed.",
+      "**It respects Receive-Only / TX-Inhibit.** If you've turned on the transmit-inhibit guard (the red dashboard banner — used, for example, when another program owns transmit), no beacon will go out. Turn the inhibit off when you genuinely want to transmit.",
+      "**It won't cross-key.** If a beacon is already in flight, a second one (from a fast double-click, or the auto timer overlapping a manual send) is skipped rather than keying the radio on top of itself."
+    ]},
+    {"callout": {"kind": "note", "label": "See also the Transmitting Safely chapter.", "text": "The transmit-inhibit guard, the SWR protection cut-out, and the general discipline around keying the radio are covered in full in the 'Transmitting Safely' chapter. Everything there applies to the beacon too — the beacon is just one of the transmit paths those protections cover."}},
+
+    {"h1": "Where Your Beacon Shows Up"},
+    {"p": "Once a beacon goes out and is heard by an internet gateway, you appear on the public APRS map. The quickest way to confirm it worked end-to-end is to open your own callsign on **aprs.fi** (you can click any station's aprs.fi button in the HF APRS window, or just visit the site and search your call). If you see your pin in the right place, with your symbol and comment, your beacon is reaching the network. If nothing shows after a while, it may simply be that no gateway heard this particular packet — HF is propagation-dependent — so try again later or when the band is better."},
+
+    {"h1": "A Sensible First Setup"},
+    {"p": "If you just want to get on HF APRS cleanly the first time, here's a safe starting point:"},
+    {"steps": [
+      "Settings → APRS Beacon: enter your callsign, SSID 9, symbol table '/', symbol code '>', a short comment, and your real latitude/longitude (watch the signs). Set the interval to 0 for now. Save.",
+      "On the dashboard, tune to 10.1476 MHz, mode USB, with the radio connected.",
+      "Make sure transmit is not inhibited (no red banner).",
+      "Click Send Beacon once. Check the status line says 'beacon sent'.",
+      "Open your call on aprs.fi to confirm your position is right.",
+      "Once you're happy, set an interval (say 30 minutes) in Settings and flip Auto Beacon on for hands-off operation."
+    ]},
+
+    {"h1": "Troubleshooting"},
+    {"bullets": [
+      "**\"Send Beacon does nothing / 'not connected'.\"** The radio isn't connected. Connect it on the dashboard first, then beacon.",
+      "**\"'callsign missing or invalid'.\"** Enter your real amateur callsign in Settings (APRS Beacon section) and Save. The program won't transmit without a plausible call.",
+      "**\"The beacon 'sent' but I don't appear on aprs.fi.\"** Being transmitted and being heard by a gateway are two things. HF is propagation-dependent — no igate may have copied that packet. Try again later, when the band is open, and double-check your position signs so that when you do appear, you're in the right place.",
+      "**\"I appear in the wrong part of the world.\"** A latitude or longitude sign is wrong. Western longitudes and Southern latitudes must be negative. Fix and re-send.",
+      "**\"Auto Beacon won't start.\"** The interval is probably 0. Set Auto-Beacon Interval to a number of minutes in Settings, Save, then toggle Auto Beacon on.",
+      "**\"Nothing transmits at all, from any control.\"** Check the red **transmit-inhibit** banner — if it's showing, all transmit (including the beacon) is blocked by design. Turn the inhibit off to transmit.",
+      "**\"Is my audio level right?\"** As with any AFSK transmission, the audio feeding the radio shouldn't overdrive it. If beacons aren't decoding at the far end, check your transmit audio level and that you're not overdeviating — the live-hardware tuning this needs is the same as for any sound-card digital mode.",
+      "**\"How often should I beacon?\"** Rarely rather than often on HF. A fixed station every 20-30 minutes; a moving station somewhat more. Over-beaconing clogs the shared frequency."
+    ]},
+    {"p": "That completes Part VI. The next part covers recording and remote operation — the Band DVR, remote audio, the phone/tablet web remote, operating over the network, and the scheduler."}
+  ]
+}

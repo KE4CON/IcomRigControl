@@ -1401,3 +1401,223 @@ One operational constraint is worth a maintainer's attention. In headless web mo
 > **Design takeaways** — The web remote is a full control surface — state, waterfall, RX audio, mic TX — built on a bare `TcpListener` with zero web-framework dependencies so it runs on a field Pi and offline. The WebSocket accept-key is isolated and RFC-tested; the page is one self-contained file; audio is plain PCM over the socket. Transmit is the privileged act, fenced behind authentication on every path and routed through the guarded `Transceiver`; HTTPS exists to unlock the browser mic, with an in-process self-signed cert.
 
 > **Maintainer's rule** — Keep every radio path through the `Transceiver` — the layering is the transmit-safety guarantee; a direct serial write from here would silently bypass `TransmitInhibited`. Keep keying authenticated and un-keying always allowed. Keep the page dependency-free (no CDN) so field/offline use survives. And remember web mode owns the serial port: it and the Phase 9 relay cannot share one radio without a multiplexer.
+
+
+# 12. Logging & Backup-of-Record
+
+*The QsoLogger is the resilient backup of record for every contact — a durable file written before anything else, a strict never-lose-a-QSO commit order, and standard ADIF export, all independent of whether any external logging program is alive.*
+
+> **What this is / What it's for** — The `QsoLogger` is the single most philosophically important service in the program. In emergency communications, a logged contact must never be lost because some other program was down. This chapter shows how that principle — 'our own log is the backup of record' — is enforced concretely in code: a durable file created up front, a commit order that writes to disk before memory, and strict isolation from every external integration.
+
+> **In one sentence** — `QsoLogger` writes each contact to a durable timestamped ADIF file *before* adding it to the in-memory list, so a crash, a disk error, or a dead external program can never cost a logged QSO — the local log is the backup of record, and everything else is a best-effort addition on top of it.
+
+
+## The Principle Behind the Code
+
+CLAUDE.md states the design principle in capital letters: IcomRigControl's own `QsoLogger` is the resilient backup of record for all logged QSOs, independent of whether HRD Logbook, N1MM, or any other external program is running, reachable, or healthy. Integrations with those programs are one-way, best-effort additions — never a dependency the local log needs, and never a gate that could cause a QSO to go unrecorded if the external program is down. This mirrors the operator's EMCOMM discipline — always have a backup plan — applied to logging. The rest of this chapter is how that sentence becomes code, because a principle that lives only in a comment is not a guarantee.
+
+> **Jargon, in plain words** — A **QSO** is a two-way radio contact. **EMCOMM** is emergency communications — operating when normal infrastructure is down, where losing a record can have real consequences. **Backup of record** means the authoritative copy that survives everything else failing. **ADIF** (Amateur Data Interchange Format) is the standard text format every ham logging program can read and write.
+
+
+## Two Constructors, Two Guarantees
+
+The logger has two constructors, and the difference between them is the difference between a convenience and a guarantee. The in-memory-only constructor takes just the `Transceiver` and keeps the log in RAM — used by tests and callers that do not need persistence. The persistent constructor takes a log directory and does something decisive at the moment of construction:
+
+```
+public QsoLogger(Transceiver transceiver, string logDirectory)
+{
+    _transceiver = transceiver;
+    Directory.CreateDirectory(logDirectory);
+    var fileName = $"qsolog_{DateTime.Now:yyyyMMdd_HHmmss}.adi";
+    SessionFilePath = Path.Combine(logDirectory, fileName);
+    File.WriteAllText(SessionFilePath, AdifWriter.GenerateHeader());
+    _sessionFileHeaderWritten = true;
+}
+```
+
+The durable session file is created and its ADIF header written immediately, before a single QSO exists — not lazily on first log, and emphatically not on manual export. By the time the operator makes their first contact, the file is already there waiting. The running app uses this constructor, pointed at a folder under the user's Documents, so every real session is persistent from the first second. Writing the file up front means there is no 'the file didn't exist yet' failure mode at the moment a QSO needs saving.
+
+
+## The Commit Order That Cannot Lose a QSO
+
+The heart of the whole principle is a four-line method, and the order of its two writes is the entire point. `Commit` writes to the durable file *first*, and only if that succeeds does it add the QSO to the in-memory list:
+
+```
+private void Commit(QsoRecord qso)
+{
+    lock (_logLock)
+    {
+        if (SessionFilePath != null && _sessionFileHeaderWritten)
+            File.AppendAllText(SessionFilePath, AdifWriter.FormatQso(qso) + Environment.NewLine);
+        _qsos.Add(qso);
+    }
+}
+```
+
+The method's own comment explains why this order and not the other: 'the durable session file is the backup of record, so it is written FIRST; only if that append succeeds is the QSO added to the in-memory list. If the append throws (disk full, file locked by a cloud-sync client or antivirus), the exception surfaces to the caller and nothing is half-committed.' Think about the alternative order — memory first, then file. A disk error would then leave a QSO that exists only in RAM, shown in the UI as logged but absent from the file that survives a crash: a phantom the operator trusts but will lose. By writing the durable copy first, a failure fails loudly and atomically — the caller can retry, and the in-memory list and the file never disagree. The safe thing and the persistent thing are the same write, and it happens first.
+
+> **Why it matters** — This is the difference between a log that is 'usually saved' and one that is a backup of record. If memory were updated first, the dangerous outcome (a contact that looks logged but was never written to disk) would be the silent one. Writing disk-first makes the durable copy the source of truth and turns any persistence failure into a visible, retryable error instead of invisible data loss — exactly the right direction for EMCOMM.
+
+
+## Logging and Auto-fill
+
+`LogQso` is the normal entry point. The operator supplies the human parts of a contact — callsign, signal reports, name, grid, notes, contest exchange — and the logger fills the radio parts from the live `Transceiver` at the instant of the call, so the frequency, band, and mode are always exactly what the radio was on, never a stale typed value:
+
+```
+var qso = new QsoRecord(
+    Callsign: callsign.ToUpperInvariant(),
+    FrequencyMHz: _transceiver.FrequencyHz / 1_000_000.0,
+    Band: Bands.FromHz(_transceiver.FrequencyHz),
+    Mode: _transceiver.Mode,
+    DateTimeUtc: DateTime.UtcNow,
+    /* ...operator-supplied fields... */
+);
+```
+
+`QsoRecord` is an immutable record — a contact, once logged, is a fact that does not mutate. The band is derived through the shared `Bands.FromHz` helper, the same one the DX-spot analyzer uses, so a contact and a spot are always classified into bands identically. The timestamp is UTC, as all ham logging is, and the callsign is normalized to upper case so dupe checks and exports are consistent.
+
+
+## The Received-QSO Path
+
+There is a second way a QSO enters the log, and keeping it separate is important. When a contact arrives over UDP from N1MM, WSJT-X, or HRD (Chapter 13), it already carries its own correct frequency, mode, and timestamp — captured by whichever program made the contact — so it must *not* be re-stamped with this instance's live radio state:
+
+```
+public void LogReceivedQso(QsoRecord qso)
+{
+    Commit(qso);
+}
+```
+
+`LogReceivedQso` bypasses the auto-fill and commits the record as received. Crucially, it goes through the exact same `Commit` — so a QSO handed over by an external program gets the identical disk-first durability guarantee as one the operator typed. The external program is the *source* of that contact, but IcomRigControl's own file is still its backup of record. The integration adds to the local log; it never replaces or gates it.
+
+
+## The Snapshot Property and Concurrency
+
+Two threads can log at once — the UI thread when the operator saves a contact, and the UDP listener thread when an external program reports one. Every access to the list is therefore serialized by `_logLock`, and the public `Qsos` property hands out a *copy* taken under that lock rather than the live list:
+
+```
+public IReadOnlyList<QsoRecord> Qsos
+{
+    get { lock (_logLock) return _qsos.ToList(); }
+}
+```
+
+The comment states the hazard it prevents: callers (UI binding, dupe checks, ADIF export) 'can never enumerate the list while another thread — e.g. the UDP contact listener — is appending to it.' Returning a snapshot means a consumer iterating the log cannot throw a collection-modified exception mid-enumeration, and the file append inside `Commit` cannot interleave with another thread's append. The lock is small and the copy is cheap; the correctness it buys — no corruption, no torn reads, concurrent logging from two sources — is not.
+
+
+## ADIF: the Portable Format
+
+The durable file and the manual export are both ADIF, produced by `AdifWriter`, because ADIF is the lingua franca every ham logger reads. That choice is what makes the backup of record genuinely useful rather than a private silo: the session file the app wrote QSO-by-QSO can be imported directly into HRD, LoTW, or any other logger later, with no conversion. `ExportToAdif` writes the whole in-memory log on demand, also under the lock. The emphasis throughout is that the file is standard and self-contained — if IcomRigControl itself went away tomorrow, every logged contact would still be in a plain, universally readable text file.
+
+
+## Per-QSO Audio, Best-effort
+
+The logger can attach a short audio recording of each contact, via an injected `IQsoAudioSource` (the Band DVR implements it). This is a feature, and it is deliberately subordinate to the backup-of-record rule — an audio-save failure is never allowed to block the log write:
+
+```
+// Never let an audio-save failure block the log write (backup-of-record discipline).
+string? audioFile = null;
+try { audioFile = AudioSource?.SaveQsoAudio(callsign); } catch { }
+```
+
+The pattern is the general shape of every addition layered on top of the core log: wrapped in a try/catch, its failure swallowed into a null, never propagated to the commit. The contact is logged whether or not the audio clip was saved. This is the same relationship the external integrations have to the log, expressed in miniature — the nice-to-have can fail freely, the must-not-lose cannot.
+
+> **Design takeaways** — The backup-of-record principle is enforced by code, not just stated: the durable ADIF file is created at construction, written to before memory on every commit, and shared with the identical durability for both operator-typed and externally-received QSOs. Logging is concurrency-safe via a lock and snapshot copies; the format is portable ADIF so the log outlives the app; and every add-on (per-QSO audio, external integrations) is best-effort and can never block or lose a contact.
+
+> **Maintainer's rule** — Never reorder `Commit` to touch memory before the file — disk-first is the whole guarantee. Never make any external integration a precondition for logging, and never let an add-on's failure propagate into the commit (wrap it, swallow it to null). Keep every list access under `_logLock` and keep handing out snapshot copies. If you change the record or the ADIF output, keep it standard and keep the session file importable — the log must be useful even if this program disappears.
+
+
+# 13. External Integrations
+
+*Callsign lookup, LoTW via ARRL's own TQSL, and a reverse-engineered HRD Logbook bridge — three integrations that share one rule: they add to the local log, never gate it, and they never throw.*
+
+> **What this is / What it's for** — IcomRigControl talks to the outside ham-radio world: it looks up callsigns (QRZ, HamQTH, Callook), uploads to ARRL's Logbook of the World, and reads/writes Ham Radio Deluxe's log database. This chapter covers all three, and the single discipline they share — every one is a best-effort addition on top of the local backup-of-record log (Chapter 12), structurally unable to throw an exception back into logging or to make a contact depend on an external service.
+
+> **In one sentence** — Every external integration returns a result object instead of throwing, delegates anything that isn't ours to own (ARRL's signing goes to ARRL's TQSL), and sits strictly on top of the local log — so a dead network, a missing tool, or a changed third-party schema degrades a convenience, never the record of a contact.
+
+
+## The Shape Every Integration Shares
+
+Before the specifics, the pattern, because it is the same three times. Each integration (1) exposes a narrow interface or small class, (2) returns null or a result object on any failure rather than throwing, and (3) is a layer *on top of* the always-reliable local ADIF log, never a replacement or a precondition. This is the backup-of-record principle of Chapter 12 seen from the outside: the local log must function whether or not any of these services is reachable, so each is built so its worst case is 'this convenience did nothing,' never 'logging broke.'
+
+> **Jargon, in plain words** — **Callsign lookup** turns a call like W1AW into a name and location. **LoTW** (Logbook of the World) is ARRL's confirmation service — both operators upload a contact and it is confirmed for awards. **TQSL** is ARRL's official tool that cryptographically signs a log before upload. **HRD** (Ham Radio Deluxe) is a popular commercial logging program with a local SQLite database.
+
+
+## Callsign Lookup: an Interface That Cannot Throw
+
+Three different lookup services (QRZ.com, HamQTH, Callook.info) sit behind one interface, so the UI and logger consume them interchangeably. The interface's contract is unusual and deliberate — its implementations are *forbidden* to throw:
+
+```
+/// Looks up a callsign. Returns null if not found, on any network error,
+/// or if the response could not be parsed — never throws.
+Task<CallsignInfo?> LookupAsync(string callsign);
+```
+
+'Implementations must never throw — a failed or unavailable lookup returns null, never an exception, so a lookup failure never blocks manual QSO logging.' The reasoning is direct: callsign lookup is a convenience that pre-fills a name and grid. If a flaky QRZ connection could throw, a network hiccup during a contact could interrupt the one thing that must always work — writing the QSO down. By making null the only failure mode, the caller writes one simple branch (got info, or didn't) and logging is never at the mercy of a web service. The common `CallsignInfo` record gives all three sources one result shape, so swapping providers changes nothing upstream.
+
+
+## LoTW: Delegate the Part That Isn't Ours
+
+Uploading to Logbook of the World requires the log to be cryptographically signed with the operator's ARRL certificate. IcomRigControl does not do that signing — and the fact that it refuses to is a deliberate, stated boundary: 'this class never reimplements ARRL's certificate or signing logic.' Signing is delegated entirely to ARRL's own TQSL tool, and `LotwBridge` orchestrates sign-then-upload, returning a result at every step rather than throwing:
+
+```
+var signResult = await _tqslRunner.SignAdifFileAsync(adifFilePath, signedPath);
+if (!signResult.Success)
+    return new LotwUploadResult(false, signResult.Message ?? "TQSL signing failed.");
+// ...then HTTP-upload the signed .tq8 to LoTW
+```
+
+Reimplementing a security-sensitive signing scheme would be both error-prone and wrong — TQSL is the ARRL-sanctioned tool, and duplicating its certificate handling would risk producing invalid or insecure signatures. Delegating to it is the never-guess discipline applied at the level of a whole subsystem: use the authoritative implementation, do not re-derive it. `LotwBridge` 'never throws — failures at any step are returned as a non-success `LotwUploadResult` with an explanatory message,' so a signing or upload problem surfaces as a readable message, not a crash.
+
+
+## The TQSL Seam and Testability
+
+TQSL is launched through an interface, `ITqslProcessRunner`, for a practical reason stated in its summary: 'Isolated behind this interface so `LotwBridge` is testable without TQSL actually installed.' This is the same transport-seam idea as `ICivTransport` in Chapter 4, applied to an external process. CI machines do not have ARRL's TQSL installed and could not sign with a real certificate anyway; by putting the process launch behind an interface, a test substitutes a fake runner and exercises all of `LotwBridge`'s orchestration — the sign-failed branch, the file-not-found branch, the upload path — with no real tool present. The one piece that genuinely must shell out to an external binary is isolated to the single smallest class that does only that.
+
+> **Why it matters** — Two different hard-to-test things — a web service and an installed external tool — are both tamed the same way: put the untestable edge behind a narrow interface and make the logic above it return results, not throw. The result is that the orchestration (which branch runs when signing fails, when the file is missing, when upload errors) is fully covered by tests, while the genuinely external part is a thin, swappable shim.
+
+
+## The HRD Bridge: Reverse-Engineered and Defensive
+
+The most defensive integration by far is the Ham Radio Deluxe bridge, and for good reason: it reads and writes another commercial program's live SQLite database, whose schema is reverse-engineered and officially undocumented. Its summary states its station in the hierarchy plainly: it 'is a bonus convenience layer on top of the always-reliable ADIF export path — never a replacement for it, and it must never throw or corrupt HRD's live database.' Two things could go wrong — the schema could differ from what we expect, or we could damage a file the user's other program depends on — and the bridge is built to make both impossible to turn into a failure.
+
+
+## Discovering a Schema That Moves
+
+HRD's schema changes between versions. The v6.9/6.10 rewrite renamed the contacts table from `TABLE_HRD_CONTACTS_V01` to `_V07`, uppercased the column names, and changed the file extension. Hardcoding a table name would have broken the moment the user updated HRD. Instead the bridge *discovers* the table at runtime from the database's own catalog:
+
+```
+versioned.CommandText =
+    "SELECT name FROM sqlite_master WHERE type='table' " +
+    "AND upper(name) LIKE 'TABLE_HRD_CONTACTS_V%' ORDER BY name DESC LIMIT 1";
+// ...fallback: any table whose name contains CONTACT
+```
+
+It takes the newest versioned contacts table, and if none matches, falls back to any table whose name contains CONTACT — so it survives both the known version bump and a plausible future one. Two details show the care: the comment notes that SQLite identifiers are case-insensitive, so the lowercase `col_*` queries still match HRD's new uppercase columns without change; and the table name is taken from the database's own `sqlite_master`, never from user input, so interpolating it into a query is safe from injection. This is the never-guess rule again — read the real schema from the live database rather than assuming a version.
+
+
+## Read-only, and Never Corrupt
+
+Where the bridge only needs to read — feeding award tracking and 'new one!' spot alerts from HRD's worked history — it opens the database read-only and treats every possible failure as simply 'not available':
+
+```
+using var connection = new SqliteConnection($"Data Source={_databasePath};Mode=ReadOnly");
+// ...
+catch
+{
+    // Any failure (locked file, corrupt database, permissions,
+    // unexpected schema) means "not available" — never throw.
+    return false;
+}
+```
+
+`Mode=ReadOnly` is a guarantee at the connection level that a read path cannot alter HRD's file. `IsAvailable` exists precisely so the app can decide whether to even offer the bridge, by checking that the file exists and has a recognizable contacts table — without writing anything. And every method catches broadly: a locked file (HRD has it open), a corrupt database, a permissions problem, or an unrecognized schema all resolve to a quiet 'not available' or an empty result. The write path returns false rather than throwing on any trouble, so even writing a QSO into HRD can fail harmlessly.
+
+
+## Why None of This Can Break Logging
+
+Step back and the three integrations tell one story. Callsign lookup returns null on failure; LoTW returns a result object and delegates signing to TQSL; the HRD bridge returns false or empty and opens read-only. Not one of them can throw an exception into the logging path, and not one of them is a precondition for recording a contact. They are, exactly as CLAUDE.md requires, one-way best-effort additions — the local ADIF log is written first and always (Chapter 12), and everything in this chapter is something extra that happens, or harmlessly doesn't, afterward.
+
+> **Design takeaways** — Three integrations, one discipline: never throw into logging, never gate a contact on an external service, and delegate anything authoritative (ARRL's signing) to its real owner. Lookup sources hide behind one non-throwing interface; LoTW isolates the TQSL process behind a seam so the orchestration is testable; the HRD bridge discovers its schema at runtime, opens read-only, and swallows every failure as 'not available.' All sit strictly on top of the backup-of-record log.
+
+> **Maintainer's rule** — Keep every integration non-throwing and best-effort — a new lookup source still returns null on failure, a new upload path still returns a result object. Never reimplement ARRL's signing; keep it behind `ITqslProcessRunner`. For HRD, keep discovering the table from `sqlite_master`, keep read paths `Mode=ReadOnly`, and never let a write throw or corrupt the live file. If an integration ever becomes something logging waits on, the backup-of-record principle is broken.

@@ -638,3 +638,241 @@ The polling and scope loops run on background threads (`Task.Run`), and the rece
 > **Design takeaways** — The Transceiver is the façade: the one class above CivEngine that Services and UI use. Writes are optimistic and event-announced; reads are correlated to requests with a TaskCompletionSource and a timeout; meters come from a resilient background poll that only cancellation can stop; incoming frames are validated for origin and length before use. All keying funnels through guarded methods so `TransmitInhibited` is a provable silence guarantee, and no UI type is ever referenced, so the whole class tests against a fake transport.
 
 > **Maintainer's rule** — Every new transmit path keys through a guarded Transceiver method — never build a PTT or keyer frame elsewhere. Every background loop catches its own transient errors and breaks only on cancellation. Every handler of a frame from the wire checks the frame's origin and payload length before acting. Break any of these and you lose, respectively, the transmit guarantee, the meter loop, or the entire receive path.
+
+
+# 6. The AFSK / AX.25 / APRS Pipeline
+
+*How a position report becomes a string of audio tones the radio transmits — and how the same chain run backwards turns received audio into a decoded packet, proven by a round-trip test with no radio in sight.*
+
+> **What this is / What it's for** — Neither the IC-7300 nor the MK2 has a built-in packet modem, so IcomRigControl builds APRS entirely in software: it turns a packet into audio tones to transmit, and turns received audio back into a packet. This chapter walks the full stack in both directions, and shows the single test that proves the whole thing works without a radio: modulate a packet to audio, demodulate it back, and assert you got the same packet.
+
+> **In one sentence** — APRS is a stack — APRS text inside an AX.25 frame, protected by a checksum, wrapped in HDLC flags, bit-stuffed, NRZI-encoded, and finally turned into mark/space audio tones — and IcomRigControl implements every layer in CivEngine, with a modulate→demodulate round-trip test as the proof.
+
+
+## The Layered Stack
+
+APRS does not ride on the radio directly; it rides on a stack of protocols, each wrapping the one above. From the top down:
+
+| Layer | What it is | Class |
+| --- | --- | --- |
+| APRS | The application text — a position, a message, a status. | AprsParser / AprsPositionFormatter |
+| AX.25 | A UI (Unnumbered Information) frame with addresses, control, and PID. | Ax25FrameBuilder / Ax25Decoder |
+| FCS | A 2-byte checksum appended to the frame. | Ax25Fcs |
+| HDLC | Frame boundaries (flags), plus bit-stuffing. | in AfskModulator / HdlcDeframer |
+| AFSK | The physical layer: bits become mark/space audio tones. | AfskModulator / AfskDemodulator |
+
+Transmitting walks the stack top to bottom; receiving walks it bottom to top. The two directions are deliberate mirrors — every class on the send side has a counterpart on the receive side — which is what makes the round-trip test at the end of this chapter possible.
+
+> **Jargon, in plain words** — **APRS** (Automatic Packet Reporting System) sends short position/message bursts over the air. **AX.25** is amateur radio's packet-link protocol. **AFSK** (Audio Frequency-Shift Keying) sends bits as two audio tones — a 'mark' tone and a 'space' tone. **HDLC** framing marks where a packet starts and ends with a flag byte (`01111110`). **NRZI** encodes bits as 'change the tone' / 'keep the tone' rather than as the tones themselves.
+
+
+## The AFSK Profile (and the HF Tone Choice)
+
+An `AfskProfile` is just the two tone frequencies and the baud rate. Two are defined, and the choice of HF tones is a researched decision, not a textbook default:
+
+```
+public static readonly AfskProfile Vhf1200Baud =
+    new(MarkFrequencyHz: 1200, SpaceFrequencyHz: 2200, BaudRate: 1200);
+public static readonly AfskProfile Hf300Baud =
+    new(MarkFrequencyHz: 1800, SpaceFrequencyHz: 1600, BaudRate: 300);
+```
+
+The HF profile uses 1600/1800 Hz at 300 baud — the tones real HF APRS software (such as DireWolf) actually uses — not the historical, literal Bell 103 telephone-modem frequencies. The class comment records why: true Bell 103 tones would not be decodable by the real HF APRS stations listening on the air. This is the never-guess discipline again, applied to a physical-layer constant: the value was chosen to match what is on the air, confirmed against real software, not copied from a standard that no longer describes practice. (The `Vhf1200Baud` profile exists but is not used in v1 — IcomRigControl's APRS is HF-only by design; VHF/UHF APRS is handled by the companion program APRS-Command.)
+
+
+## Building the AX.25 Frame
+
+`Ax25FrameBuilder` assembles a UI frame: a destination address, a source address, a control byte (`0x03` = UI), a PID byte (`0xF0` = no layer-3 protocol), and the raw APRS info bytes. The fiddly part is address encoding, which follows AX.25's exact bit layout:
+
+```
+// callsign: 6 chars, uppercased, each byte left-shifted 1 bit
+for (int i = 0; i < 6; i++)
+    result[i] = (byte)(padded[i] << 1);
+
+// SSID byte: C/R bit, two reserved 1s, the SSID, and the
+// HDLC address-extension bit (set only on the last address).
+byte ssidByte = (byte)(0b1110_0000 | (ssid << 1));
+if (isLastAddress) ssidByte |= 0x01;
+```
+
+Each callsign character is shifted left one bit because AX.25 reserves the low bit of every address byte for the address-extension flag, which is 1 only on the final address in the chain — that trailing 1 is how a receiver knows the address fields have ended and the control byte begins. Getting the shift or the extension bit wrong produces a frame no decoder will accept, so these bytes are pinned by tests (the APRS 1.0.1 spec's worked example `!4903.50N/07201.75W-` is matched exactly in the position-formatter tests).
+
+
+## The Frame Check Sequence
+
+Before the frame goes on the air it gets a 2-byte checksum — the Frame Check Sequence — so a receiver can reject anything corrupted in transit. AX.25 uses CRC-16/X-25, and the implementation is small enough to read whole:
+
+```
+public static ushort Compute(ReadOnlySpan<byte> data)
+{
+    ushort crc = 0xFFFF;
+    foreach (byte b in data)
+    {
+        crc ^= b;
+        for (int i = 0; i < 8; i++)
+            crc = (ushort)((crc & 1) != 0 ? (crc >> 1) ^ 0x8408 : crc >> 1);
+    }
+    return (ushort)(crc ^ 0xFFFF);
+}
+```
+
+The polynomial `0x8408` is the reflected form of the X.25 standard's `0x1021`; the CRC starts at `0xFFFF` and is XOR-ed with `0xFFFF` at the end. On air the two FCS bytes go low byte first, inside the HDLC flags. On receive, `Ax25Fcs.Check` recomputes the CRC over everything but the last two bytes and compares — the gate that keeps noise and corruption out of the decoded stream.
+
+
+## Modulating: Stuff, NRZI, Tones
+
+`AfskModulator` turns frame bytes into audio in three steps. First, **bit-stuffing** inserts a 0 after any five consecutive 1 bits, so the data can never accidentally contain the flag pattern (six 1s) that marks frame boundaries:
+
+```
+foreach (bool bit in bits)
+{
+    result.Add(bit);
+    if (bit)
+    {
+        consecutiveOnes++;
+        if (consecutiveOnes == 5)
+        {
+            result.Add(false); // stuffed bit
+            consecutiveOnes = 0;
+        }
+    }
+    else consecutiveOnes = 0;
+}
+```
+
+Second, **NRZI encoding** turns the bit stream into a level sequence: a 1 keeps the current level, a 0 flips it. Third, each resulting level becomes one bit-period of the mark or space tone. The receive side must undo these in reverse, which is exactly what it does.
+
+
+## Demodulating: Goertzel per Bit
+
+`AfskDemodulator` is the mirror. For each bit period it measures how much energy sits at the mark tone versus the space tone using the **Goertzel algorithm** — an efficient way to compute the strength of one specific frequency in a block of samples — and picks the stronger:
+
+```
+double mark  = Goertzel(audio, s, samplesPerBit, profile.MarkFrequencyHz,  sampleRateHz);
+double space = Goertzel(audio, s, samplesPerBit, profile.SpaceFrequencyHz, sampleRateHz);
+levels[i] = mark >= space; // true = mark tone
+```
+
+That recovers the level sequence; NRZI decoding then turns it back into bits (a level equal to the previous one is a 1, a changed level is a 0, starting from the modulator's known initial level). The demodulator slices bit periods from a fixed start sample — exact for the round-trip test and clean signals — and the comment is honest that off-air timing drift would want transition-tracking bit sync, which `AprsReceiver` approximates by sweeping the start phase across a bit period until a packet locks.
+
+> **Jargon, in plain words** — The **Goertzel algorithm** answers 'how strong is this one frequency in this chunk of audio?' far more cheaply than a full Fourier transform — ideal when you only care about two tones. **Bit-sync** is finding where each bit actually begins in a stream whose start you do not know; sweeping the start phase is the brute-force way to find it.
+
+
+## Deframing: Flags, Destuff, FCS
+
+`HdlcDeframer` turns the recovered bit stream into validated frames. It finds the HDLC flag pattern (`01111110`), takes the bits between two flags, removes the stuffed 0s, packs them into bytes least-significant-bit first, and keeps only frames whose FCS checks out — returning each frame with its two FCS bytes stripped:
+
+```
+var bytes = BitsToBytes(Destuff(region));
+if (bytes.Length >= 3 && Ax25Fcs.Check(bytes))
+    frames.Add(bytes[..^2]); // strip the 2 FCS bytes
+```
+
+Because bit-stuffing guarantees the flag pattern can never occur inside data, every flag match is a real frame boundary, so scanning for flags is a safe way to segment the stream. From here `Ax25Decoder` reads the address chain and info field, and `AprsParser` interprets the info — an uncompressed position (latitude, longitude, symbol, comment), a text message, or a status.
+
+
+## The Round-Trip Test
+
+The whole stack is mirror-symmetric for one reason: it lets a single test prove the entire pipeline with no hardware. The test modulates a known packet all the way down to audio samples, feeds those samples straight back into the demodulator and deframer, and asserts the decoded packet equals the original — at both 44.1 kHz and 48 kHz sample rates. If any layer's encode and decode disagree by even a bit, the round-trip fails.
+
+> **Why it matters** — A packet-audio stack is impossible to eyeball: the bytes are stuffed, NRZI-ed, and smeared into tones. The round-trip test replaces 'transmit it and hope a distant station decodes it' with a deterministic, offline assertion. It is the same philosophy as the BCD exact-bytes test in Chapter 3 — make the thing you cannot see by eye into a thing a test can check — scaled up to an entire signal chain.
+
+
+## The Missing-FCS Bug
+
+The FCS and HDLC flags are not optional decoration, and the project learned this concretely. An earlier version of the transmit beacon built an AX.25 frame but sent it without the FCS and without the surrounding HDLC flags. It modulated to plausible-sounding audio — but no real APRS decoder would accept it, because a frame with no valid FCS is, by the protocol's rules, not a frame. The fix added the FCS and flags to the transmit path, and the class comment on `Ax25Fcs` preserves the lesson: 'without a valid FCS no real APRS decoder accepts the frame — which is why the original beacon (no FCS, no flags) would not decode.'
+
+> **Design takeaways** — APRS is a stack, and IcomRigControl implements every layer in software because the radios have no modem. Each transmit layer has a mirror receive layer, so the pipeline proves itself with an offline modulate→demodulate round-trip. Physical-layer constants (the HF tones) are chosen to match what is actually on the air, not a textbook; the FCS and HDLC framing are load-bearing, not cosmetic.
+
+> **Maintainer's rule** — Never change one side of the stack without the other, and never let a round-trip test regress — it is the only cheap proof the chain still works end to end. If you add a transmit path, it carries the full framing (bit-stuffing, NRZI, FCS, flags); a frame that merely sounds right but lacks a valid FCS is not a frame, and nothing on the air will decode it.
+
+
+# 7. Decoding Modes: CW & RTTY
+
+*Reading Morse and radioteletype from the radio's receive audio — because the radio won't hand you the decode — split into a DSP front end and a pure-logic back end so the hard part can be tested without a sound card.*
+
+> **What this is / What it's for** — IcomRigControl decodes CW (Morse) and RTTY (radioteletype) from the radio's receive audio. This chapter explains why it must decode from audio rather than ask the radio, the two-stage design shared by both modes (a DSP front end that finds tones, a pure-logic back end that turns timing or bits into text), and how that split makes the logic exhaustively testable.
+
+> **In one sentence** — Both decoders are a Goertzel-based tone front end feeding a pure, audio-free logic back end — Morse timing for CW, async start/stop framing for RTTY — so the tricky part (classifying dits and dahs, or framing characters) is plain data-in/text-out code a unit test can nail down exactly.
+
+
+## Why Decode From Audio at All
+
+A natural first question: why not just ask the radio for its decoded text over CI-V? Because it does not offer one — this was verified against the command set. The radio streams receive *audio* over the USB sound card, but it does not stream a Morse or RTTY decode over the control link. So the only path to on-screen text is to decode the audio ourselves. That single fact shapes both subsystems: they are DSP (digital signal processing) over the capture stream, not CI-V reads.
+
+> **Jargon, in plain words** — **CW** (continuous wave) is Morse code — a single tone keyed on and off. **RTTY** (radioteletype) sends text as two tones (FSK) in a fixed 5-bit code. **DSP** is doing math on the audio samples. The **Goertzel algorithm** (from Chapter 6) measures the strength of one specific frequency cheaply — the shared workhorse of both decoders.
+
+
+## The Two-Stage Shape
+
+Both modes use the same architecture, and it is the key design idea of this chapter: a stateful DSP front end that converts audio into something discrete, and a pure, audio-free back end that converts that into text.
+
+| Mode | Front end (DSP, stateful) | Back end (pure logic) |
+| --- | --- | --- |
+| CW | CwToneDetector — audio → keyed tone on/off segments | MorseDecoder — segments → characters |
+| RTTY | (Goertzel inside) RttyDecoder — audio → framed 5-bit codes | BaudotCode — codes → characters |
+
+The payoff is that the back end never touches audio. `MorseDecoder` is fed a sequence of on/off durations in seconds, not samples; `BaudotCode` is fed 5-bit codes, not tones. Audio-free logic is logic a test can drive directly — hand-build a timing sequence, assert the decoded text — with no sound card, no capture device, and no real-time constraints.
+
+
+## CW: the Tone Detector
+
+`CwToneDetector` is the CW front end. It measures energy at the CW pitch with a Goertzel filter over a short sliding window, and decides key-down versus key-up with an automatic-gain threshold that floats between a slowly tracked noise floor and signal peak, so it adapts to fading (QSB) without a manual level knob. Its output is a stream of segments:
+
+```
+/// A single keyed segment: the tone was On (or off) for this many seconds.
+public readonly record struct CwSegment(bool On, double Seconds);
+```
+
+Two details make it robust on real signals. **Hysteresis** — separate on and off thresholds — stops it chattering on a marginal signal that hovers at the decision point. And it is **stateful and streaming**: you feed it whatever chunk of audio arrived from the capture device, and it buffers the remainder between calls, so a dit split across two capture buffers is still measured as one dit. A `Flush` at the end emits the final in-progress segment.
+
+> **Jargon, in plain words** — **Hysteresis** means the threshold to turn on is higher than the threshold to turn off, so a wavering signal does not rapidly toggle. **QSB** is ham shorthand for signal fading. **Streaming/stateful** means the object remembers what it had seen so far, so arbitrary chunk sizes do not break a symbol that straddles two chunks.
+
+
+## CW: the Morse Decoder
+
+`MorseDecoder` takes those on/off segments and recovers characters using the Morse timing standard, measured in 'units' where a dit is one unit: a dit is 1, a dah is 3, the gap between elements is 1, between characters 3, between words 7. It classifies each element and gap by comparing against thresholds set at the midpoints. Critically, it tracks the sender's speed adaptively — the dit length is a running estimate (an exponential moving average) — so it follows a fist that speeds up or slows down:
+
+```
+private double _dotSec;
+// How fast the dot-length estimate chases the observed timing. Low enough to
+// ride out one bad element, high enough to track a real speed change.
+private const double Ema = 0.15;
+```
+
+The class comment states the design virtue plainly: 'Pure timing logic — no audio, no DSP. That makes it exhaustively unit-testable: feed it a hand-built timing sequence and assert the decoded text.' The Morse character mapping itself lives in `MorseCode` (the ITU table). The whole CW receive chain is therefore: audio → `CwToneDetector` → segments → `MorseDecoder` → text, with only the first stage touching samples.
+
+
+## RTTY: Async FSK Framing
+
+RTTY is two tones a fixed shift apart. `RttyDecoder` turns that FSK audio into text, and the interesting part is that RTTY is asynchronous — there is no continuous clock to recover. Each character re-synchronizes on its own start bit. For each hypothesized character the decoder locates a start bit (a drop from the idle mark tone to space), samples the five data bits at their centers by comparing mark-versus-space energy with Goertzel — the same tone discrimination the APRS demodulator uses — verifies a stop bit, and maps the five bits through `BaudotCode`.
+
+Because framing is per-character, idle gaps between characters are handled naturally: there is nothing to stay locked to between characters, so the next start bit simply starts the next character. A `Reverse` option swaps mark and space for the sideband case (USB versus LSB tuning), and the decoder is stateful and streaming like its CW counterpart, keeping the unprocessed audio tail between calls.
+
+> **Jargon, in plain words** — **FSK** (frequency-shift keying) sends bits as two tones. **Asynchronous** framing wraps each character in a start bit and a stop bit instead of relying on a shared clock. The **shift** is the gap between the two tones — standard HF RTTY is a 170 Hz shift at 45.45 baud, tones 2125/2295 Hz.
+
+
+## The Baudot Shift
+
+RTTY uses a five-bit code (Baudot/ITA2), and five bits can only name 32 symbols — not enough for letters, figures, and punctuation. The code solves this with two shift states: LETTERS and FIGURES, selected by special shift codes, so the same five bits mean 'A' or '-' depending on the current state. `RttyDecoder` tracks that running shift state, and turns on **unshift-on-space (USOS)** by default — dropping back to LETTERS after a space — which is how real decoders recover from a missed shift code, since a word break almost always precedes letters. `BaudotCode` holds the table and an encoder that inserts the shift codes when needed.
+
+
+## Round-Trip Tests
+
+Both modes get the Chapter 6 treatment: a modulator mirror so the decoder can be proven offline. `CwModulator` produces on/off-keyed tone audio and `RttyModulator` produces continuous-phase FSK audio, each purely so a test can modulate known text, decode it back, and assert a match — at multiple sample rates. There is also a `CwPitchMeter` (a Goertzel bank with parabolic interpolation) that measures the actual received tone, which the Zero-Beat feature uses to tune the radio onto the operator's pitch, and `CwDecoder` / offline helpers for convenience.
+
+> **Why it matters** — Decoders are among the easiest code to fool yourself about — a decoder that works on the one recording you tried can fail on everything else. A modulate→decode round-trip at several sample rates, plus hand-built timing cases for the pure back end, turns 'seems to copy' into 'provably inverts its own modulator and decodes these exact sequences.' The two-stage split is what makes the second half of that possible at all.
+
+
+## Auto-Detect
+
+`RttyAutoDetector` measures an unknown signal's shift and baud rate so the operator does not have to know them in advance. Its design is itself a cautionary tale worth knowing: a first attempt brute-forced the decoder across a grid of candidate (shift, baud) values and scored by how many characters came out — which was rejected, because it systematically rewarded faster, wrong baud rates (more framing attempts per second means more lucky matches on noise). The shipped version instead measures directly: a Goertzel sweep of the passband finds the two tones actually present (an FSK signal has energy at exactly two frequencies regardless of timing), and a second sweep over time finds the baud whose bit period divides the observed symbol runs most evenly. The lesson, recorded in the project history, is that a scoring function can reward the wrong answer; measuring a physical property beats scoring guesses.
+
+
+## The Honest Limitation
+
+The code does not oversell itself, and neither should this book. As `MorseDecoder`'s own comment says, like every CW reader the first character or two may be garbled until the speed estimate locks, and badly sent ('poor fist') CW degrades gracefully rather than decoding perfectly. Software CW readers copy clean, machine-sent code well and fall off on poor sending, QSB, and interference — an inherent property of the problem, not a defect to fix. RTTY, being a rigid machine standard, copies far more reliably; its real-world gotchas are tuning and mark/space reversal, which is exactly why the `Reverse` toggle exists. Documenting these limits honestly is itself part of the project's discipline.
+
+> **Design takeaways** — The radio won't decode for you, so both modes decode from audio. Each splits into a stateful Goertzel DSP front end and a pure, audio-free back end, and it is the back end's purity that makes the logic exhaustively testable. Modulator mirrors give offline round-trip proofs; adaptive tracking (CW speed, AGC/QSB; RTTY per-character re-sync) handles real signals; and the limits are stated plainly rather than papered over.
+
+> **Maintainer's rule** — Keep the back end audio-free. The moment `MorseDecoder` or the Baudot mapping starts touching samples, you lose the hand-built-case tests that keep them honest. Put all DSP in the front-end detector, keep the logic pure, and prove any decoder change with a round-trip against its own modulator — and when you score candidates (as auto-detect once did), check that your score cannot reward a wrong answer.

@@ -13,6 +13,26 @@
     <ScrollViewer>
     <StackPanel Margin="20" Spacing="16">
 
+        <TextBlock Text="Appearance" Foreground="#88ccff" FontSize="14" FontWeight="Bold"/>
+        <Border Background="#0d0d0d" CornerRadius="6" Padding="12">
+            <StackPanel Spacing="8">
+                <TextBlock Text="Theme Style" Foreground="Gray" FontSize="11"/>
+                <ComboBox ItemsSource="{Binding AvailableThemeStyles}"
+                          SelectedItem="{Binding SelectedThemeStyle}"
+                          HorizontalAlignment="Stretch"/>
+                <TextBlock Text="Mode" Foreground="Gray" FontSize="11" Margin="0,8,0,0"/>
+                <ComboBox ItemsSource="{Binding AvailableThemeModes}"
+                          SelectedItem="{Binding SelectedThemeMode}"
+                          HorizontalAlignment="Stretch"/>
+                <TextBlock Text="Accent Color" Foreground="Gray" FontSize="11" Margin="0,8,0,0"/>
+                <ComboBox ItemsSource="{Binding AvailableAccentColors}"
+                          SelectedItem="{Binding SelectedAccentColor}"
+                          HorizontalAlignment="Stretch"/>
+                <TextBlock Text="Choose how the whole app looks. Applies when you click Save Settings. Note: &quot;Night (red)&quot; stays dim red on black and ignores the mode and accent, to protect your night vision."
+                           Foreground="Gray" FontSize="10" TextWrapping="Wrap"/>
+            </StackPanel>
+        </Border>
+
         <TextBlock Text="Radio Connection" Foreground="#88ccff" FontSize="14" FontWeight="Bold"/>
         <Border Background="#0d0d0d" CornerRadius="6" Padding="12">
             <StackPanel Spacing="8">

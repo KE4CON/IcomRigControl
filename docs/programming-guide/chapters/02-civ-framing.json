@@ -1,0 +1,53 @@
+{
+  "order": 2,
+  "title": "CI-V Framing & the Frame Builder",
+  "subtitle": "How a C# method call becomes the exact string of bytes an Icom radio understands — and the one place every one of those bytes is defined.",
+  "in_this_chapter": [
+    "What a CI-V frame looks like",
+    "The Build() method",
+    "CivCommands: no magic numbers",
+    "Addresses",
+    "Reading vs. writing",
+    "Pass and Fail replies",
+    "Why a builder at all"
+  ],
+  "blocks": [
+    {"callout": {"kind": "note", "label": "What this is / What it's for", "text": "This chapter is the bottom of the stack: the code that turns an intent like 'set the frequency' into the precise bytes Icom's CI-V protocol requires. It covers the frame format, the single `Build()` method that assembles every frame, and `CivCommands`, the file where every command byte and address is named exactly once."}},
+    {"callout": {"kind": "tip", "label": "In one sentence", "text": "Every message to the radio is a short byte frame of the form `FE FE <radio> <controller> <command> [sub] [data…] FD`, and one small private method — `Build()` — assembles all of them from named constants, so no feature ever writes a raw command byte by hand."}},
+
+    {"h1": "What a CI-V Frame Looks Like"},
+    {"p": "A CI-V message is a short frame of bytes with a fixed shape. It begins with two **preamble** bytes (`0xFE 0xFE`) that mark the start of a frame, then the **destination address** (the radio), then the **source address** (the controller — the PC), then a **command** byte, then an optional **sub-command** byte, then zero or more **data** bytes, and finally a single **end-of-message** byte (`0xFD`)."},
+    {"code": ["FE FE   94   E0   08   00   05   FD", "│  │    │    │    │    │    │    └─ end of message (0xFD)", "│  │    │    │    │    │    └────── data: memory channel 5 (BCD)", "│  │    │    │    │    └─────────── sub-command (00)", "│  │    │    │    └──────────────── command (08 = select memory)", "│  │    │    └───────────────────── source: controller (0xE0)", "│  │    └────────────────────────── destination: IC-7300 (0x94)", "└──┴─────────────────────────────── preamble (0xFE 0xFE)"]},
+    {"p": "That real example is a 'select memory channel 5' frame for an IC-7300. Reply frames from the radio have the same shape with the two addresses swapped — the radio becomes the source and the controller the destination."},
+    {"callout": {"kind": "note", "label": "Jargon, in plain words", "text": "A **frame** is one complete message — everything from the opening `FE FE` to the closing `FD`. A **sub-command** narrows a command: command `0x15` means 'read a meter,' and the sub-command says which meter (S-meter, power, SWR…). **BCD** packs decimal digits so the hex matches the number; channel 5 is the single byte `0x05`, channel 42 is `0x42`. BCD gets its own chapter next."}},
+
+    {"h1": "The Build() Method"},
+    {"p": "Every frame in the program is assembled by one small private method in `CivFrameBuilder`. It is deliberately the only place that knows the frame's shape:"},
+    {"code": ["private byte[] Build(byte command, byte? subCommand = null, byte[]? data = null)", "{", "    var frame = new List<byte>", "    {", "        CivCommands.Preamble,      // 0xFE", "        CivCommands.Preamble,      // 0xFE", "        _radioAddress,             // destination", "        _controllerAddress,        // source", "        command", "    };", "    if (subCommand.HasValue) frame.Add(subCommand.Value);", "    if (data != null)        frame.AddRange(data);", "    frame.Add(CivCommands.EndOfMessage);   // 0xFD", "    return frame.ToArray();", "}"]},
+    {"p": "Every public builder method is a one-liner over `Build()`. Setting the frequency encodes the value as BCD and hands it over as the data payload; keying the transmitter is command `0x1C` sub-command `0x00` with a single on/off data byte:"},
+    {"code": ["public byte[] SetFrequency(long frequencyHz) =>", "    Build(CivCommands.SetFrequency, data: BcdCodec.EncodeFrequency(frequencyHz));", "", "public byte[] SetPtt(bool transmit) =>", "    Build(CivCommands.PttTunerStatus, CivCommands.PttRx,", "          new[] { transmit ? CivCommands.PttTx : CivCommands.PttRx });"]},
+    {"callout": {"kind": "note", "label": "Why it's built this way", "text": "Because the frame shape lives in exactly one method, every builder is both trivial to write and impossible to get structurally wrong — the preamble, address order, and terminator are never retyped. A builder method's whole job is to name a command and supply its data; the envelope is automatic. That is also why the builders are pure functions returning `byte[]` with no I/O: they are instantly unit-testable (feed in a value, assert the exact bytes), which the frame-builder tests do extensively."}},
+
+    {"h1": "CivCommands: No Magic Numbers"},
+    {"p": "Notice that `Build()` and the builders above never write a bare hex literal — they reference names like `CivCommands.Preamble`, `CivCommands.SetFrequency`, `CivCommands.PttTx`. `CivCommands` is a single static class that defines every protocol constant the program uses, exactly once:"},
+    {"code": ["public const byte Preamble       = 0xFE;", "public const byte EndOfMessage   = 0xFD;", "public const byte Pass           = 0xFB;", "public const byte Fail           = 0xFA;", "public const byte Addr7300       = 0x94;", "public const byte Addr7300Mk2    = 0xB6;", "public const byte Addr705        = 0xA4;", "public const byte AddrController = 0xE0;", "// … command bytes …", "public const byte SetFrequency   = 0x05;", "public const byte SetMode        = 0x06;", "public const byte SelectMemory   = 0x08;", "public const byte SplitControl   = 0x0F;", "public const byte SetReadFunction = 0x16;", "public const byte ToneFrequency  = 0x1B;", "public const byte PttTunerStatus = 0x1C;"]},
+    {"p": "This is the project's 'no magic numbers' rule made concrete: all CI-V command bytes are named constants in `CivCommands.cs`. When a new feature needs a command, its byte is added here with a descriptive name, and the builder references that name. The payoff is readability (a frame reads as `SetReadFunction, FuncRepeaterTone` rather than `0x16, 0x42`) and a single place to check a value against the radio's reference manual."},
+    {"callout": {"kind": "important", "label": "Why it matters", "text": "A protocol is a long list of numbers that each mean something precise. Centralizing them turns 'what does 0x1B do?' from a code-wide search into one glance at one file, and it makes the next discipline — verifying each byte against Icom's own reference, never guessing — tractable, because every byte to verify is in one place."}},
+
+    {"h1": "Addresses"},
+    {"p": "The builder is constructed with the radio's address and, optionally, the controller's:"},
+    {"code": ["public CivFrameBuilder(byte radioAddress, byte controllerAddress = CivCommands.AddrController)"]},
+    {"p": "The radio address is whichever of `0x94` (IC-7300), `0xB6` (IC-7300MK2), or `0xA4` (IC-705) matches the configured radio; the controller defaults to `0xE0`. Nothing downstream hardcodes an address — the chosen `RadioModel` maps to its address and the builder is constructed with it, which is what lets the same code drive any of the three radios. The MK2 is especially cheap to support precisely because it differs from the IC-7300 only in this one constructor argument."},
+
+    {"h1": "Reading vs. Writing"},
+    {"p": "Builders come in two flavors. A **write** frame carries data the radio should act on — `SetFrequency(14_074_000)` sends a new frequency. A **read** frame carries no data and asks the radio to reply — `ReadFrequency()` is simply command `0x03` with no payload, and the radio answers with a frame carrying the current frequency in BCD. The builder's job ends at producing the request bytes; interpreting the reply is the Transceiver's job (its chapter covers the read-and-decode loop)."},
+
+    {"h1": "Pass and Fail Replies"},
+    {"p": "When the controller sends a write frame, the radio acknowledges with a one-byte status in the data position: `0xFB` means **Pass** (accepted) and `0xFA` means **Fail** (rejected). Both are named in `CivCommands` (`Pass` and `Fail`). This matters for a subtle reason you will meet in the tone-and-split write: the radio rejects certain commands in states where they do not apply (for example setting the unselected VFO while a special mode is active), replying `0xFA`. Knowing that a Fail is a normal, expected answer — not a transport error — shapes how higher layers decide what to send and when."},
+
+    {"h1": "Why a Builder at All"},
+    {"p": "It would be possible to scatter byte-array literals through the code wherever a frame is needed. The builder exists so that does not happen. It concentrates three things that are easy to get wrong — the frame envelope, the command constants, and the data encoding — into one tested, named, hardware-agnostic place, and hands the rest of the program a vocabulary of intentions (`SetFrequency`, `SetPtt`, `ReadSMeter`) instead of a soup of hex. The next two chapters drill into the two remaining pieces: how data is encoded (BCD), and how the finished frame reaches the radio (the transport seam)."},
+    {"callout": {"kind": "important", "label": "Design takeaways", "text": "One frame shape, one assembly method, one constants file. The builders are pure `value → byte[]` functions, so the entire protocol surface is unit-testable with no radio attached. Reads ask and writes act; the radio answers writes with Pass (0xFB) or Fail (0xFA), and a Fail can be a legitimate 'not now,' not a fault."}},
+    {"callout": {"kind": "warning", "label": "Maintainer's rule", "text": "Never write a raw CI-V byte outside `CivCommands`, and never assemble a frame outside `Build()`. Add the command's byte as a named constant, add a one-line builder method over `Build()`, and add a test asserting its exact bytes. If you are typing `0xFE` anywhere but `CivCommands.cs`, stop."}}
+  ]
+}

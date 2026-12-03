@@ -1,0 +1,48 @@
+{
+  "order": 3,
+  "title": "BCD & the \"Never Guess a Value\" Discipline",
+  "subtitle": "How numbers are packed into CI-V bytes, and the rule that every one of those byte layouts is read from the radio's own manual — never assumed.",
+  "in_this_chapter": [
+    "What BCD is and why Icom uses it",
+    "Encoding a frequency",
+    "Decoding it back",
+    "The CTCSS tone format",
+    "The never-guess rule, worked",
+    "Testing both directions"
+  ],
+  "blocks": [
+    {"callout": {"kind": "note", "label": "What this is / What it's for", "text": "CI-V carries numbers — frequencies, tones, channel numbers — as binary-coded decimal. This chapter explains that encoding through the real `BcdCodec` class, and uses it to tell the single most important discipline in the whole project: never guess a technical value; read it from the definitive source and verify it a second way."}},
+    {"callout": {"kind": "tip", "label": "In one sentence", "text": "`BcdCodec` converts between C# numbers and the packed-decimal bytes Icom expects, and every byte layout it implements was extracted from Icom's official CI-V reference and pinned by round-trip tests — because a byte layout you assumed instead of checked is a bug you cannot see."}},
+
+    {"h1": "What BCD Is and Why Icom Uses It"},
+    {"p": "**Binary-Coded Decimal (BCD)** stores each decimal digit in four bits (a nibble), so one byte holds two digits and the hexadecimal you read matches the number you meant. The byte `0x42` in BCD is the digits '4' and '2' — decimal 42 — not decimal 66 as a plain binary byte would be. Icom chose BCD for CI-V because it maps cleanly onto the radio's digit-by-digit display and because it is unambiguous to read off a protocol trace: what you see in the bytes is what shows on the dial."},
+    {"callout": {"kind": "note", "label": "Jargon, in plain words", "text": "A **nibble** is half a byte — four bits — holding one decimal digit (0–9) in BCD. **Little-endian** here means the least-significant pair of digits comes first in the byte string, so the bytes read 'backwards' compared with how you write the number. **CTCSS** (Continuous Tone-Coded Squelch System), also called a PL tone, is a sub-audible tone a radio sends to open a repeater."}},
+
+    {"h1": "Encoding a Frequency"},
+    {"p": "A frequency in hertz becomes five BCD bytes, least-significant digit pair first. The whole encoder is this loop:"},
+    {"code": ["public static byte[] EncodeFrequency(long frequencyHz)", "{", "    var result = new byte[5];", "    long remaining = frequencyHz;", "    for (int i = 0; i < 5; i++)", "    {", "        int lo = (int)(remaining % 10); remaining /= 10;", "        int hi = (int)(remaining % 10); remaining /= 10;", "        result[i] = (byte)((hi << 4) | lo);", "    }", "    return result;", "}"]},
+    {"p": "Each pass peels off two decimal digits, packs them into a byte (high nibble = the tens of that pair, low nibble = the ones), and moves up. Worked for **7,200,000 Hz** (7.2 MHz), the result is `00 00 20 07 00`: `result[0]` holds the lowest two digits (both 0), `result[2]` holds `20`, `result[3]` holds `07`, and the rest are zero. That exact byte string appears in the Transceiver's memory tests as the frequency payload of a real read reply, which is how we know the encoder and the radio agree."},
+
+    {"h1": "Decoding It Back"},
+    {"p": "The reverse walks the bytes low-to-high, multiplying each nibble by its place value:"},
+    {"code": ["public static long DecodeFrequency(ReadOnlySpan<byte> bcd)", "{", "    long freq = 0;", "    long multiplier = 1;", "    for (int i = 0; i < 5; i++)", "    {", "        freq += (bcd[i] & 0x0F) * multiplier;", "        multiplier *= 10;", "        freq += ((bcd[i] >> 4) & 0x0F) * multiplier;", "        multiplier *= 10;", "    }", "    return freq;", "}"]},
+    {"p": "Encode and decode are exact inverses, which is the property the tests lean on: encode a frequency, decode the bytes, assert you got the same number. When the radio sends a frequency, `DecodeFrequency` turns its reply bytes back into a `long` the Transceiver can expose as a property."},
+
+    {"h1": "The CTCSS Tone Format"},
+    {"p": "Repeater tones use a different, smaller layout — three bytes — and it is a good illustration of why the layout cannot be guessed, because it is not the obvious one. A PL tone like 88.5 Hz does not pack as you might first assume; Icom's reference specifies: byte 0 is two fixed zero digits, byte 1 holds the 100 Hz and 10 Hz digits, and byte 2 holds the 1 Hz and 0.1 Hz digits. So 88.5 Hz is `00 08 85`, and 156.7 Hz is `00 15 67`. The encoder follows that layout exactly:"},
+    {"code": ["public static byte[] EncodeCtcssTone(double toneHz)", "{", "    int tenths = (int)Math.Round(toneHz * 10.0, MidpointRounding.AwayFromZero);", "    if (tenths < 0) tenths = 0;", "    int hundreds = (tenths / 1000) % 10; // 100 Hz digit", "    int tens     = (tenths / 100) % 10;  // 10 Hz digit", "    int ones     = (tenths / 10) % 10;   // 1 Hz digit", "    int dtenths  = tenths % 10;          // 0.1 Hz digit", "    return new byte[]", "    {", "        0x00,", "        (byte)((hundreds << 4) | tens),", "        (byte)((ones << 4) | dtenths),", "    };", "}"]},
+    {"p": "The tone is first turned into tenths of a hertz (88.5 → 885) so the arithmetic is integer and exact, then the four decimal digits are placed into the two live bytes in the order the manual dictates. The matching `DecodeCtcssTone` reads them back the same way."},
+
+    {"h1": "The Never-Guess Rule, Worked"},
+    {"p": "This tone encoder is the project's never-guess discipline made visible. The standing rule, recorded in `CLAUDE.md`, is blunt: never guess or assume a technical value — calculate it, measure it, or pull it from a definitive source, then verify the result independently. A byte layout is exactly such a value."},
+    {"p": "When the tone-and-split write was added, the byte positions above were not written from memory of 'how Icom tones usually encode.' The real IC-705 CI-V reference was fetched, its command tables extracted from the PDF, and the repeater-tone format (command `1B 00`, three bytes, the digit roles above) was read straight off the page — and the commit message says so. The same pass confirmed that the radio genuinely supports what the code was about to send, so the feature could be built knowing the protocol allowed it rather than hoping."},
+    {"callout": {"kind": "important", "label": "Why it matters", "text": "A wrong byte layout does not announce itself. The code compiles, the frame sends, the radio may even half-respond — and the value is silently wrong. The only defense is to treat every coordinate, pinout, command byte, and encoding as something you read from the source and then check a second way, not something you pattern-match from experience. `CLAUDE.md` records a sister project where an assumed-instead-of-read coordinate formula drew wires that looked connected but were not, and passed an automated check that had a blind spot for exactly that error. Same failure mode, different domain."}},
+
+    {"h1": "Testing Both Directions"},
+    {"p": "Because the encoders are pure functions, the tests nail them down cheaply and completely. For tones, a theory asserts the exact bytes for a spread of known values, and a second theory round-trips them:"},
+    {"code": ["[Theory]", "[InlineData(88.5, 0x00, 0x08, 0x85)]", "[InlineData(100.0, 0x00, 0x10, 0x00)]", "[InlineData(156.7, 0x00, 0x15, 0x67)]", "[InlineData(67.0, 0x00, 0x06, 0x70)]", "[InlineData(254.1, 0x00, 0x25, 0x41)]", "public void EncodeCtcssTone_MatchesIcomBcd(double hz, byte b0, byte b1, byte b2)", "{", "    var bytes = BcdCodec.EncodeCtcssTone(hz);", "    Assert.Equal(new byte[] { b0, b1, b2 }, bytes);", "}"]},
+    {"p": "The exact-bytes theory is the one that catches a layout mistake, because its expected values are the ones copied from Icom's reference; the round-trip theory catches an asymmetry between encode and decode. Together they turn 'I believe this is the right format' into 'this is the format, and here is the check.' That is the whole discipline in miniature: a value read from the source, then verified a second, independent way."},
+    {"callout": {"kind": "important", "label": "Design takeaways", "text": "BCD keeps the bytes legible — hex matches digits. Frequencies are five bytes least-significant-first; CTCSS tones are three bytes in a fixed digit order that must be read from the manual, not guessed. Encoders are pure functions, so both directions are pinned by tiny tests, and the exact-bytes tests double as a record of the verified layout."}},
+    {"callout": {"kind": "warning", "label": "Maintainer's rule", "text": "Before you write any byte layout into `BcdCodec` — or any command byte, coordinate, or protocol constant anywhere — extract it from the definitive source (the radio's CI-V reference, a datasheet, the real file), then add an exact-value test whose expected bytes come from that source. 'It looked right' and 'the build passed' are not verification. 'Checked against the manual, and here is the test' is."}}
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "order": 30,
+  "title": "The Station Scheduler",
+  "subtitle": "Having the radio carry out timed actions automatically — for nets, skeds, and unattended operation.",
+  "in_this_chapter": [
+    "What the scheduler is",
+    "Opening the window",
+    "How a scheduled task works",
+    "The actions you can schedule",
+    "Adding a task",
+    "The parameter field",
+    "The task list",
+    "Removing a task",
+    "Times are in UTC",
+    "Using it for nets and skeds",
+    "Unattended and remote operation",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "The **Scheduler** makes the radio do things at set times without you — tune to a frequency, change mode, send an APRS beacon, start or stop recording, or power the radio on or off. Open the **Scheduler** window, enter a time in **HH:MM (UTC)**, pick an **action**, add a **parameter** if the action needs one (like a frequency or mode), and click **Add**. Each task fires once per day at its time. It's built for nets, scheduled contacts, and unattended or remote stations."}},
+
+    {"h1": "What the Scheduler Is"},
+    {"p": "The scheduler runs station actions on a daily timer. Instead of remembering to be at the radio at the right minute, you set up a task — 'at 01:00 UTC, tune to the net frequency' or 'at 13:30 UTC, start recording' — and IcomRigControl carries it out. Tasks repeat every day at their appointed time, so a weekly net or a daily listening window can be set once and left."},
+    {"p": "It's especially valuable for an unattended or remote station: a Raspberry Pi at the radio can power the rig on, tune it, record a window, beacon your position, and power down again, all on schedule, with nobody present."},
+
+    {"h1": "Opening the Window"},
+    {"p": "On the dashboard, click **Scheduler**. A window titled **Scheduler** opens, headed **'Scheduled station actions (UTC, once per day)'**. Along the top is the row for adding a task (time, action, parameter, Add); the middle is the list of current tasks; and a status line runs along the bottom."},
+    {"screenshot": "The Scheduler window: the HH:mm time box, the action dropdown, the parameter box, and the Add button across the top; the task list below showing Time (UTC) / Action / Parameter with a Del button per row; the status line at the bottom"},
+
+    {"h1": "How a Scheduled Task Works"},
+    {"p": "Each task has three parts: a **time** (when), an **action** (what), and sometimes a **parameter** (the detail the action needs). When the clock reaches a task's time, that action runs once. The next day at the same time, it runs again — tasks are daily and repeating. Tasks are saved, so they survive closing and reopening the program, and they're pushed to the live scheduler as soon as you add or remove them."},
+    {"callout": {"kind": "note", "label": "Once per day, at the minute you set.", "text": "A task fires once when its minute arrives, and won't fire again until the same time the next day. That's the right behavior for nets and skeds (which recur daily or weekly at a fixed UTC time). There's no 'every N minutes' option here — for repeated APRS beaconing on an interval, use the Auto-Beacon interval in the APRS Beacon settings instead."}},
+
+    {"h1": "The Actions You Can Schedule"},
+    {"p": "The action dropdown offers:"},
+    {"table": {
+      "headers": ["Action", "What it does", "Parameter"],
+      "widths": [1.5, 3.4, 1.6],
+      "rows": [
+        ["Frequency", "Tunes the radio to a frequency.", "Frequency in Hz (e.g. 14074000)."],
+        ["Mode", "Sets the operating mode.", "A mode (e.g. USB, LSB, CW, FM, AM)."],
+        ["Beacon", "Sends one APRS position beacon.", "None."],
+        ["RecordStart", "Starts the Band DVR recording to a file.", "None."],
+        ["RecordStop", "Stops the Band DVR recording.", "None."],
+        ["PowerOn", "Powers the radio on (remote power-on).", "None."],
+        ["PowerOff", "Powers the radio off.", "None."]
+      ]
+    }},
+    {"callout": {"kind": "note", "label": "Actions use the features you already know.", "text": "Each action simply triggers something covered elsewhere in this manual — tuning and mode from the dashboard, Beacon from the APRS Beacon chapter, RecordStart/RecordStop from the Band DVR chapter, and PowerOn/PowerOff from the remote-power feature (with its standby-mode caveats). The scheduler just fires them on a timer."}},
+
+    {"h1": "Adding a Task"},
+    {"steps": [
+      "In the time box, type the time as **HH:MM** in 24-hour **UTC** (for example 01:30).",
+      "Choose an **action** from the dropdown.",
+      "If the action needs a value, type it in the parameter box (the box hints 'e.g. 14074000 or USB').",
+      "Click **Add**. The task appears in the list and is active immediately."
+    ]},
+
+    {"h1": "The Parameter Field"},
+    {"p": "Some actions need a detail, and that goes in the parameter box:"},
+    {"bullets": [
+      "**Frequency** — enter the frequency in **hertz**, not megahertz: 14074000 for 14.074 MHz, 7074000 for 7.074 MHz. (This matches the dashboard's frequency entry.)",
+      "**Mode** — enter the mode name as shown on the dashboard: USB, LSB, CW, FM, or AM.",
+      "**Beacon, RecordStart, RecordStop, PowerOn, PowerOff** — need no parameter; leave the box blank."
+    ]},
+    {"callout": {"kind": "important", "label": "Frequency is in Hz — don't drop the zeros.", "text": "A common slip is entering 14074 (thinking kHz) or 14.074 (MHz). The scheduler expects the full frequency in hertz — 14074000. If a scheduled tune lands you somewhere unexpected, check you gave the full Hz value."}},
+
+    {"h1": "The Task List"},
+    {"p": "The middle of the window lists every task you've added, one per row:"},
+    {"table": {
+      "headers": ["Column", "Shows"],
+      "widths": [1.5, 5.0],
+      "rows": [
+        ["Time (UTC)", "When the task fires, in 24-hour UTC."],
+        ["Action", "Which action it runs (Frequency, Mode, Beacon, etc.)."],
+        ["Parameter", "The value it uses, if any."],
+        ["Del", "A button to remove that task."]
+      ]
+    }},
+    {"p": "The list is your at-a-glance schedule for the station. Add several tasks to build a sequence — for example PowerOn, then Frequency, then RecordStart, then later RecordStop and PowerOff — to run a whole unattended session."},
+
+    {"h1": "Removing a Task"},
+    {"steps": [
+      "Find the task in the list.",
+      "Click its **Del** button.",
+      "The task is removed and will no longer fire. The change is saved and takes effect immediately."
+    ]},
+
+    {"h1": "Times Are in UTC"},
+    {"callout": {"kind": "important", "label": "Everything here is UTC, not local time.", "text": "Scheduled times are in Coordinated Universal Time (UTC), the standard ham-radio timekeeping that nets and skeds are organized around. If a net is announced in UTC, enter that time directly. If you only know the local time, convert it to UTC first — the dashboard clock shows both local and UTC side by side, which makes the conversion easy. Getting this wrong by your time-zone offset is the usual reason a task fires 'at the wrong time.'"}},
+
+    {"h1": "Using It for Nets and Skeds"},
+    {"p": "The everyday use is simply never missing a scheduled on-air event:"},
+    {"bullets": [
+      "**A daily or weekly net:** schedule a Frequency task (and a Mode task) a few minutes before the net, so the radio is sitting on the right frequency when you walk up.",
+      "**A scheduled contact (sked):** tune to the agreed frequency and mode at the agreed UTC time automatically.",
+      "**A listening window:** RecordStart at the start and RecordStop at the end, to capture a band opening or a beacon window you want to review later with the Band DVR.",
+      "**A position beacon at set times:** a Beacon task at chosen UTC times (distinct from continuous auto-beaconing)."
+    ]},
+
+    {"h1": "Unattended and Remote Operation"},
+    {"p": "The scheduler shines on a station you're not sitting at. Combined with remote power control and the headless Pi server, it lets the station run a whole session by itself: power the radio on, tune and set mode, record a window, beacon, then power the radio off — all at set UTC times, with you connecting in (via the network or web remote) only when you want to. For a remote site on limited power, scheduling PowerOn/PowerOff around your actual operating windows also saves energy."},
+    {"callout": {"kind": "important", "label": "Mind the transmit and power caveats.", "text": "Scheduled actions that transmit (Beacon) still respect the transmit-inhibit guard — a beacon won't go out if transmit is inhibited. And remote PowerOn only works if the radio is in a standby state with its CI-V listener alive and its menu set to allow remote wake (see the remote-power feature's limitations). A scheduled PowerOn can't revive a radio that's fully off or unplugged."}},
+
+    {"h1": "Troubleshooting"},
+    {"bullets": [
+      "**\"My task fired at the wrong time.\"** Almost always a UTC-vs-local mix-up. Enter times in UTC; use the dashboard clock's UTC reading to convert. Check the time is in 24-hour HH:MM form.",
+      "**\"A scheduled tune went to the wrong frequency.\"** The Frequency parameter must be in **hertz** (14074000), not kHz or MHz. Re-check the value.",
+      "**\"The beacon didn't go out.\"** Transmit may be inhibited (the red banner), or your callsign/position isn't set. Scheduled beacons obey the same rules as manual ones — see the APRS Beacon chapter.",
+      "**\"PowerOn didn't wake the radio.\"** Remote power-on only works from a standby state with the radio's menu set to allow it; it can't power on a radio that's fully off or disconnected. See the remote-power feature's documented limitations.",
+      "**\"RecordStart did nothing.\"** The Band DVR has to be able to capture audio; make sure the audio device isn't tied up and that the DVR feature is available on that machine.",
+      "**\"A task didn't repeat the next day.\"** Tasks are saved and repeat daily; if one didn't fire, confirm the program (or the headless server) was actually running at that time — the scheduler only fires while IcomRigControl is running.",
+      "**\"Can I schedule something every few minutes?\"** Not here — tasks are once-per-day. For interval beaconing, use the Auto-Beacon interval in the APRS Beacon settings."
+    ]},
+    {"p": "That completes Part VII. The final part is the reference section — the full Settings reference, troubleshooting and FAQ, a glossary, keyboard reference, files and backups, and licenses."}
+  ]
+}

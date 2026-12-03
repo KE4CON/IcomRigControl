@@ -2903,3 +2903,615 @@ If you just want to get on HF APRS cleanly the first time, here's a safe startin
 - **"How often should I beacon?"** Rarely rather than often on HF. A fixed station every 20-30 minutes; a moving station somewhat more. Over-beaconing clogs the shared frequency.
 
 That completes Part VI. The next part covers recording and remote operation — the Band DVR, remote audio, the phone/tablet web remote, operating over the network, and the scheduler.
+
+
+# 26. The Band DVR — Record & Rewind the Radio
+
+*"Who was that? — rewind." Instant replay, continuous recording, automatic per-QSO clips, and a waterfall rewind.*
+
+> **In a nutshell** — The **Band DVR** records the radio's receive audio so you can rewind it — the answer to 'who was that?'. Click **Start Monitor** and it keeps the last 60 seconds ready; click **Replay last 30s** or **Replay last 60s** to hear it again. Turn on **Record to file** to save continuously, replay the **waterfall**, and let it save a short audio clip automatically for each QSO you log. A built-in recordings manager lets you play, delete, and open the saved files. Everything is stored as compact WAV files in your Documents folder.
+
+
+## What the Band DVR Is
+
+A DVR for your radio works just like a TV DVR. It continuously listens to the receive audio and keeps a rolling buffer of the recent past, so when someone says something you missed — a callsign, a signal report, a net check-in — you can rewind and hear it again instead of asking them to repeat. On top of that instant-replay buffer it can record continuously to a file, replay the spectrum waterfall, and automatically clip a few seconds of audio around each contact you log, so your log entries have the actual audio attached.
+
+It's a genuinely useful operating aid: in a pileup, a contest, or a busy net, information goes by faster than you can write it down, and the ability to rewind a few seconds turns 'sorry, say again?' into a quiet glance back.
+
+
+## Opening the Window
+
+On the dashboard, click **Band DVR**. A window titled **Band DVR** opens, headed with the reminder **'Record and rewind the radio. Monitor keeps the last 60 seconds ready to replay.'** It has monitor controls, replay buttons, an embedded waterfall for replay, a record-to-file toggle, a recordings manager, and a status line.
+
+> _[Figure: The Band DVR window: Start Monitor / Stop, the Replay last 30s / 60s / waterfall buttons, the embedded replay waterfall strip, the Record to file toggle, and the recordings manager list with per-file Play/Del buttons]_
+
+
+## Start and Stop Monitoring
+
+Monitoring is the on-switch for everything the DVR does — it's what feeds the rolling buffer and makes replay and per-QSO clips possible.
+
+1. Click **Start Monitor**. The DVR begins capturing the radio's receive audio into its rolling buffer. The replay and record controls become available.
+2. Leave it running while you operate. Nothing is saved to disk yet (the buffer lives in memory) unless you turn on Record to file.
+3. Click **Stop** when you're done monitoring.
+
+> **Monitoring is separate from recording.** — Just monitoring keeps the last 60 seconds in memory for instant replay — it writes nothing to disk. Recording to a file is a separate toggle you turn on when you want to keep audio permanently. You can monitor (and replay) all session long without ever filling up a disk.
+
+
+## Instant Replay — Rewind 30 or 60 Seconds
+
+This is the headline feature. While monitoring, two buttons replay what just happened:
+
+| Button | What it plays |
+| --- | --- |
+| ⏪ Replay last 30s | Plays back the most recent 30 seconds of receive audio. |
+| ⏪ Replay last 60s | Plays back the most recent 60 seconds. |
+
+Hear a callsign you didn't quite catch? Click **Replay last 30s** and it plays again through your computer's speakers. The buffer is always rolling, so the replay is whatever was on the air up to the moment you clicked. These buttons work only while monitoring (the buffer has to be filling for there to be anything to replay).
+
+> **Use it like a 'say again' you don't have to ask for.** — In a net or a contest exchange, a quick Replay last 30s recovers the detail you missed without keying up and interrupting. It's faster and more polite than asking for a repeat, and it doesn't put you back in the queue.
+
+
+## Replay the Waterfall
+
+The DVR doesn't only remember audio — it also remembers the **spectrum waterfall**. The **📈 Replay waterfall** button redraws roughly the last 90 seconds of the waterfall in the embedded strip, so you can see signals that came and went. It's the visual counterpart to audio rewind: a signal that flashed across the band a minute ago is still there to look at.
+
+> **The waterfall rewind is free.** — The waterfall replay costs nothing extra — it simply remembers the scope frames the radio is already producing, holding them in a small, fixed amount of memory that discards itself as it fills. It opens no audio device and writes nothing to disk, so it's always available while the scope is running, with nothing to manage or clean up.
+
+
+## Recording to a File
+
+When you want to keep audio permanently — a rare contact, an unusual signal, a whole net — turn on the **⏺ Record to file** toggle (available while monitoring). From that moment, the receive audio is written to a timestamped WAV file until you turn the toggle off. This is continuous recording, separate from the automatic per-QSO clips described below.
+
+1. Start Monitor (recording requires monitoring).
+2. Click the **⏺ Record to file** toggle so it's on (it turns red).
+3. Operate — everything received is being saved.
+4. Click the toggle off to stop recording. The file is finalized and appears in the recordings manager.
+
+
+## Where Recordings Go and How Big They Are
+
+All recordings are plain **WAV** files — a universal format any media player can open — stored under **Documents → IcomRigControl**. To keep them small, the DVR records at a reduced 11 kHz sample rate, which is plenty for communications audio and keeps files to about **1.3 MB per minute** (roughly 80 MB per hour). That's a deliberate trade: voice and CW don't need hi-fi, so the files stay manageable even for long sessions.
+
+| What | Where |
+| --- | --- |
+| Continuous recordings | Documents → IcomRigControl → Recordings |
+| Per-QSO clips | Documents → IcomRigControl → QsoAudio |
+| File format | 16-bit mono WAV at 11 kHz (~1.3 MB/min) |
+
+> **Your Documents folder may be cloud-synced.** — On Windows the Documents folder is often redirected into OneDrive; on a Mac it may be iCloud Drive. That's fine — the files still save and play — but it means your recordings may upload to the cloud. If you'd rather they didn't, use the Open folder button to see exactly where they're landing, and adjust your cloud-sync settings if needed.
+
+
+## Automatic Per-QSO Clips
+
+Here's a quietly powerful feature: while the DVR is monitoring, **logging a contact automatically saves a short audio clip** of the moments before you logged it. The clip is attached to that log entry, so your QSO record carries the actual audio of the contact — handy for confirming a fuzzy callsign later, for keeping a memento of a special contact, or for resolving a logging dispute.
+
+- The clip saves automatically — you don't do anything beyond having the DVR monitoring when you log.
+- In the QSO Logger, a logged contact that has a clip shows a **♪** Play button on its row (see the QSO Logger chapter).
+- Clips are saved even if continuous recording is off — monitoring is all that's required.
+
+> **Audio never blocks your log.** — True to this program's backup-of-record discipline, attaching a clip can never prevent a contact from being logged. If saving the audio fails for any reason, the QSO is still written to your log — the audio is a bonus, never a dependency. Your log is always the priority.
+
+
+## The Recordings Manager
+
+The lower part of the window is a built-in file manager for everything the DVR has saved, so you never have to go digging in folders. It lists both the continuous recordings and the per-QSO clips, each with its name and size, and a running **total size** so you can see how much disk you're using at a glance.
+
+| Control | What it does |
+| --- | --- |
+| Refresh | Re-scans the folders and updates the list and total size. |
+| Open folder | Opens the recordings folder in your system's file browser. |
+| Delete all | Deletes every listed recording (asks nothing extra — be sure). |
+| Play (per row) | Plays that recording through your computer. |
+| Del (per row) | Deletes just that one recording. |
+
+
+## Playing and Deleting Recordings
+
+1. Click **Refresh** to make sure the list is current.
+2. Click **Play** on any row to listen to that file through your computer's speakers.
+3. Click **Del** on a row to delete just that file, or **Delete all** to clear everything.
+4. Use **Open folder** if you'd rather work with the files directly — copy them elsewhere, email one, or open them in another player.
+
+> **Delete all is permanent.** — Delete all and the per-row Del remove the files from disk. There's no trash step inside the app, so a deleted recording is gone. If a recording matters, copy it somewhere safe (Open folder makes that easy) before clearing the list.
+
+
+## A Note on the Audio Device
+
+The DVR captures the radio's receive audio through the same USB sound-card connection the CW decoder, RTTY decoder, HF APRS receiver, and web remote use. On Windows (and macOS) several of these can share the one audio device at once. On a Raspberry Pi, the Linux audio system (ALSA) is stricter and may report the device busy if two features try to capture at the same time — if that happens, stop one feature before starting another.
+
+
+## Troubleshooting
+
+- **"Replay buttons are grayed out."** You're not monitoring. Click Start Monitor first — the buffer only fills while monitoring.
+- **"I clicked Replay but heard nothing."** There may have been near-silence on the band in that window, or your computer's output volume is down. Check the band is active and your speaker volume is up.
+- **"Record to file won't turn on."** Recording requires monitoring. Start Monitor first, then the Record toggle becomes available.
+- **"My QSOs don't have audio clips."** The DVR must be monitoring at the time you log for a clip to save. Start Monitor before operating, and keep it running while you log.
+- **"The DVR won't start / audio device busy."** Another audio feature may hold the capture device, especially on a Pi (ALSA). Stop CW/RTTY decode, HF APRS, or the web-remote audio, then start the DVR.
+- **"The recordings folder is filling up."** Continuous recording adds ~80 MB/hour. Use the recordings manager to delete what you don't need, or turn off Record to file and rely on instant replay (which uses no disk).
+- **"Where exactly are my files?"** Click Open folder — it takes you straight to them, wherever your Documents folder actually lives (including a cloud-synced location).
+
+The next chapter covers remote audio — streaming the radio's live audio to and from another computer over the network.
+
+
+# 27. Remote Audio
+
+*Hearing the radio and talking through it over the network — full-duplex live audio between the radio's computer and yours.*
+
+> **In a nutshell** — Remote audio streams the radio's live receive audio to your computer over the network, and streams your microphone back to the radio's transmit audio — so you can both hear and talk through a radio that's somewhere else. The computer at the radio runs the **headless server** with an audio port; your computer opens the **Remote Audio** window, enters the server's address and audio port, picks a microphone, and clicks **Connect**. Receive audio plays automatically; hold the **Transmit** button to talk. It's the same core capability as Icom's own RS-BA1 remote software.
+
+
+## What Remote Audio Is
+
+Controlling a radio over the network (next chapter) lets you change frequency, mode, and so on — but control alone is silent. Remote audio adds the sound: it carries the radio's **receive audio** to wherever you are, and carries your **voice** back to the radio's transmitter, in real time and in both directions at once (full-duplex). With it, a radio at a remote site — a better antenna location, a quieter noise environment, a cabin, or simply the other end of the house — becomes a radio you can fully operate from your desk or an away location.
+
+The audio travels over the network using efficient compression, so it works over a modest home connection and even over the internet when the network allows. This is the same category of capability that Icom's commercial RS-BA1 software provides, built into IcomRigControl at no cost.
+
+
+## How It Fits with Remote Control
+
+Remote audio is a companion to remote **control**. You'll typically use both together: the remote CI-V connection (next chapter) lets you tune and change modes from afar, while remote audio lets you hear and speak. They're separate features with separate connections — control over one link, audio over another — but together they add up to operating the distant radio as if you were sitting at it.
+
+> **Audio and control are independent.** — You can run remote audio with or without the remote CI-V control link, and vice-versa. For full remote operation you'll want both; for just listening to a remote radio, audio alone is enough. The Transmit button in this window keys the radio's PTT over the control link, so transmitting does rely on that link being in place.
+
+
+## The Two Halves — Server and Client
+
+Remote audio is a two-ended system:
+
+| End | Role |
+| --- | --- |
+| Server (at the radio) | The computer connected to the radio — often a Raspberry Pi running headless. It captures the radio's receive audio and plays your transmitted audio into the radio. |
+| Client (where you are) | The computer running the Remote Audio window. It plays the received audio to your speakers and captures your microphone to send back. |
+
+The server learns your client's network address when you connect, which keeps it friendly to home routers (you don't have to configure the server to know about you in advance).
+
+
+## Setting Up the Server (at the Radio)
+
+On the computer connected to the radio, start the headless server with an audio port. The headless server is the same program run with the `--headless-server` switch (covered in the next chapter and the Installation Guide); adding an audio port turns on audio streaming:
+
+1. On the radio's computer, run IcomRigControl in headless mode with `--audioport <port>` added — for example a port like 7301.
+2. On a Raspberry Pi or other Linux machine, you can also name the sound devices explicitly with `--audiocapture <device>` (the radio's receive audio in) and `--audioout <device>` (the transmit audio out).
+3. Note the server computer's network address (its LAN IP address, or its 44Net/hostname) and the audio port — you'll enter both on the client.
+
+> **The Pi at the radio is the whole point.** — The intended setup is a small, silent Raspberry Pi sitting next to the radio, capturing its audio and handling transmit — no monitor, keyboard, or mouse needed there. You operate entirely from your own computer. The server runs happily on the Pi because the audio engine is written in portable code with no platform-specific audio library required.
+
+
+## Opening the Client Window
+
+On your computer, click **Remote Audio** on the dashboard. A window titled **Remote Audio** opens, with a short explanation at the top, the connection fields, a large **Transmit** button, and a status line. The opening note reminds you: receive audio always plays, and the microphone streams only while Transmit is held.
+
+> _[Figure: The Remote Audio window: the Server host box, Audio UDP port, the Microphone dropdown, Connect / Disconnect buttons, the large Transmit (push to talk) button, and the green status line]_
+
+
+## The Connection Fields
+
+| Field | What to enter |
+| --- | --- |
+| Server host | The address of the computer at the radio — its LAN IP address (for example 192.168.1.50), a hostname, or a 44Net/AMPRNet address. |
+| Audio UDP port | The audio port you started the server with (for example 7301). It must match the server's --audioport. |
+| Microphone (for transmit) | The sound input on your computer to use for transmitting — pick your headset or desk mic from the dropdown. |
+
+
+## Connecting
+
+1. Enter the **Server host** and **Audio UDP port** that match your running server.
+2. Choose your **Microphone** from the dropdown.
+3. Click **Connect**. The status line reports the connection, and received audio should begin playing shortly.
+4. Click **Disconnect** when you're finished; this also makes sure the radio isn't left keyed.
+
+
+## Listening — RX Audio
+
+As soon as you connect, the radio's **receive audio plays automatically** through your computer's speakers or headphones — no button to press. This is the always-on half of remote audio: you hear the remote radio exactly as if its speaker were on your desk. Keepalive messages flow quietly in the background so the audio keeps streaming even when you're not transmitting.
+
+
+## Transmitting — Push to Talk
+
+The large **Transmit (push to talk)** button is how you talk through the remote radio. It works like a microphone's PTT bar — active while held, off when released:
+
+1. Press and hold the **Transmit** button. Its label changes to **'TRANSMITTING — release to receive'** and it turns red.
+2. The radio's PTT keys, and your microphone audio streams to the radio's transmit input — you're on the air.
+3. Speak.
+4. Release the button. The microphone stops and the radio unkeys; you're back to receiving.
+
+> **Key-first, mic-second — in the right order.** — When you press Transmit, the program keys the radio first and then opens the microphone; when you release, it closes the microphone first and then unkeys. This ordering avoids clipping the start of your transmission or leaving a trailing moment keyed, so your audio goes out cleanly.
+
+
+## Transmit Safety
+
+Transmitting a radio you can't see demands care, and the program is built for it:
+
+- **PTT is always released** — on release of the button, on disconnect, and if the window closes. The radio is never left keyed, which would otherwise be a serious hazard on a radio you're not standing next to.
+- **It respects the transmit-inhibit guard.** If Receive-Only / TX-Inhibit is on, the Transmit button won't key the radio — the same master safety toggle that governs every other transmit path.
+- **One transmitter at a time.** The system won't let two remote clients key the same radio simultaneously.
+
+> **You're responsible for the remote transmitter.** — Remote operation doesn't change your licensing responsibilities: you must still identify, stay in your privileges, and make sure the remote station is operating legally and safely. Because you can't see the radio, be especially sure of the frequency, mode, and that the antenna and SWR are fine before transmitting — the SWR protection (see the Transmitting Safely chapter) is an extra safeguard, not a substitute for knowing your remote station's state.
+
+
+## About Latency and Tuning
+
+Network audio always has some delay (latency) — the time for sound to be captured, compressed, sent, and played. Over a local network it's small; over the internet it's larger and depends on your connection. A little delay is normal and doesn't stop you operating; you'll adapt to it as you would on any remote link. Fine-tuning the buffer depths for the lowest workable latency on your particular network and hardware is part of setting up a remote station, and is best done with the real link in place.
+
+> **The network matters most.** — Smooth remote audio depends more on a stable network than on fast computers. A congested or lossy connection causes dropouts and lag; a steady one (wired, or a solid Wi-Fi/VPN) gives clean audio. If audio is choppy, look at the network path first.
+
+
+## Troubleshooting
+
+- **"Connect does nothing / no audio."** Check the Server host and Audio UDP port exactly match the running server, that the server is actually running with --audioport, and that the network path between the two computers is open (firewalls can block the audio port).
+- **"I hear nothing but the status says connected."** Confirm your computer's output volume is up and the right output is selected, and that the remote radio is actually receiving something. Remember RX audio plays automatically — there's no Listen button here.
+- **"Transmit won't key the radio."** Check the transmit-inhibit guard isn't on (no red banner), that the remote control link is working (PTT goes over it), and that your microphone is selected and permitted by your operating system.
+- **"My transmitted audio is clipped or distorted."** Check your microphone level isn't too high, and that the server's transmit audio into the radio isn't overdriving it. These levels are part of the live tuning a remote station needs.
+- **"Audio is choppy or laggy."** The network is the usual cause — congestion or packet loss. Try a wired connection or a more stable path; latency tuning helps but can't fix a poor network.
+- **"It works on the LAN but not over the internet."** Internet use needs the audio port reachable through the server's router (port forwarding) or a VPN between the two ends, plus a connection good enough for real-time audio. A VPN is the simplest and most secure approach.
+- **"On the Pi, audio won't capture."** Name the ALSA devices explicitly with --audiocapture and --audioout, and make sure no other feature is holding the sound device.
+
+The next chapter covers the phone/tablet web remote — operating the radio from any browser, with nothing to install on the phone.
+
+
+# 28. The Phone / Tablet Web Remote
+
+*Operate the radio from any phone or tablet browser — nothing to install, just open a web page.*
+
+> **In a nutshell** — The web remote turns IcomRigControl into a little web server, so any phone or tablet on the same network can control the radio from its browser with **nothing to install**. Open the **Phone / Tablet** window, pick a **port**, optionally set an **access token**, and click **Start**. The window shows you a web address like http://192.168.1.50:8080 — open it on your phone and you get live frequency, mode, meters, a waterfall you can tap to tune, live receive audio, and (over HTTPS) push-to-talk. It's beyond what RS-BA1 offers, which needs its own app on the client.
+
+
+## What the Web Remote Is
+
+The web remote is a self-contained web page that IcomRigControl serves directly. Any device with a browser — a phone, a tablet, a laptop, even a smart TV — can open that page over your network and operate the radio: see and set the frequency and mode, watch the meters and the spectrum waterfall, tap the waterfall to tune, listen to the receive audio, and (with HTTPS) talk back through the radio. There is nothing to download or install on the device; the browser it already has is all it needs.
+
+This makes it the 'operate from anywhere in the house, from whatever's in your hand' feature. Pick up your phone on the couch and you're controlling the rig.
+
+
+## Why It's Special
+
+Most remote-control solutions, including Icom's own RS-BA1, require installing dedicated software on the controlling device. The web remote needs none — it works through the plain browser every phone and tablet already has, on any platform. And the page is entirely self-contained: it loads no outside content, so it works on an isolated field network with no internet at all.
+
+> **It serves the page itself — no cloud, no account.** — There's no third-party service, no sign-up, and nothing leaves your network. Your radio's computer is the web server, and your phone talks straight to it over your LAN. That's private by design and works off-grid.
+
+
+## Opening the Window
+
+On the dashboard, click **Phone / Tablet**. A window titled **Phone / Tablet Remote** opens, headed **'Control this radio from a phone or tablet browser on the same network.'** It has the port/token/HTTPS settings, Start and Stop buttons, the list of web addresses to open, and a status line.
+
+> _[Figure: The Phone / Tablet Remote window: the Port box, the Access token box, the Use HTTPS toggle, Start / Stop, the list of URLs shown in green, and the security note]_
+
+
+## The Settings — Port, Token, HTTPS
+
+| Setting | What it does |
+| --- | --- |
+| Port | The network port the web page is served on (the default is 8080). Your phone's URL will end in this number. Change it only if 8080 is in use. |
+| Access token (optional) | A password-like code that must be present in the URL to connect. Leave blank for none; set one to keep others on your network from controlling the radio. |
+| Use HTTPS | Serves the page encrypted, with a self-signed certificate. Required for the phone's microphone (push-to-talk). Browsers show a one-time security warning you accept. |
+
+The port, token, and HTTPS choice can only be changed while the server is stopped — set them first, then Start.
+
+
+## Starting the Server
+
+1. Set the **Port** (8080 is fine for most people), and a **token** if you want access control.
+2. Decide on **Use HTTPS** — leave it off for listen-and-control only; turn it on if you want to talk from the phone (see below).
+3. Click **Start**. The status line confirms the server is running, and the list of URLs fills in.
+4. Leave this window open — closing it stops the server.
+
+> **The window must stay open to serve.** — The web remote runs from this window, so keep it open the whole time you're operating from the phone. Closing it stops the server and your phone loses the connection. (For always-on operation, run the web remote from the headless Pi instead — see below.)
+
+
+## The URLs to Open
+
+After you click Start, the window lists one or more web addresses in green, under **'Open one of these on your phone/tablet:'** — for example `http://192.168.1.50:8080`. These are your computer's addresses on the network with the port attached. On your phone's browser, type one in exactly as shown (including the http:// or https:// and the port number), and the control page loads.
+
+> **If a token is set, it's already in the address.** — When you set an access token, the token is included in the URLs the window shows, so you can just open the listed address and you're in. If you type the address by hand on the phone, you'll need to include the token exactly as the window shows it, or the page will ask for it.
+
+
+## On the Phone — What You Can Do
+
+The page that loads on your phone is a full little control panel:
+
+- **See live frequency and mode**, updated continuously as the radio (or someone at it) changes them.
+- **Change frequency and mode** with on-screen controls.
+- **Watch the meters** — signal strength, power, SWR — live.
+- **See the spectrum waterfall** scrolling on the phone's screen.
+- **Tap the waterfall to tune** — touch a signal and the radio jumps to it, the mobile version of click-to-tune.
+- **Listen** to the receive audio (one tap to start — see below).
+- **Talk** through the radio with a hold-to-talk button, when served over HTTPS.
+
+
+## Listening and Talking from the Phone
+
+The page has a **Listen** button that starts the live receive audio (phones require a tap before they'll play sound, so this first tap is expected). Once tapped, the radio's audio plays on the phone, scheduled smoothly so it doesn't break up. For talking back, a **Hold to Talk** button captures the phone's microphone while held and sends it to the radio's transmit audio, keying PTT — exactly like the desktop remote-audio push-to-talk, but from your phone. A separate plain **PTT** button keys the radio without audio, useful for CW or tuning.
+
+
+## HTTPS and the Microphone
+
+> **Talking from a phone needs HTTPS.** — Phone browsers only allow a web page to use the microphone over a secure (HTTPS) connection. So 'Hold to Talk' works only when you started the server with **Use HTTPS** on. Over a plain http:// address, listening, control, and the waterfall all work fine, but the phone's browser blocks the microphone and the page says so. Turn on Use HTTPS to unlock talking.
+
+With HTTPS on, the server makes its own security certificate (a 'self-signed' one). The first time you open the HTTPS address, the phone's browser shows a one-time warning that the certificate isn't from a recognized authority — this is expected for a device on your own network. Accept it (the exact wording varies by browser, usually an 'Advanced' then 'proceed' choice) and the page loads; you won't be asked again on that device.
+
+
+## Security
+
+The web remote gives real control of your transmitter, so treat access to it seriously:
+
+- **Set an access token.** Without one, anyone who can reach the address on your network can operate the radio. The token is a simple shared secret in the URL — use a non-obvious one.
+- **Plain HTTP is unencrypted.** The window's own note warns of this: use HTTP only on a network you trust, or over a VPN. HTTPS encrypts the link (though with a self-signed certificate, so the browser flags the issuer).
+- **Don't expose it to the open internet** without a VPN or other protection. For remote-from-afar use, a VPN into your home network is the safe way — then open the LAN address as if you were home.
+
+> **Same security posture as the network control link.** — This matches how the remote CI-V control feature (next chapter) is secured: a token for access, and either a trusted network/VPN or self-signed encryption for the link. Neither is meant to be hung directly on the public internet unprotected.
+
+
+## Running It on the Headless Pi
+
+For an always-available web remote, run it from the headless server on the Raspberry Pi at the radio, instead of from the desktop window. Start the headless server with a web port (`--webport <port>`), optionally a web token (`--webtoken <token>`), and `--webhttps` for HTTPS. The Pi then serves the same phone page continuously, with no desktop app running and nothing to keep open.
+
+> **On the Pi, web mode owns the radio's serial port.** — When the Pi serves the web remote, that mode polls and therefore owns the radio's CI-V serial port — so on one Pi you run either the web remote (--webport) or the raw remote-control relay (--tcpport), not both on the same radio at once. Pick the one you need. (Running both would require a future CI-V multiplexer.)
+
+
+## Troubleshooting
+
+- **"The page won't load on my phone."** Make sure the phone is on the **same network** as the radio's computer, that you typed the address exactly (including http:// or https:// and the port), and that the server is Started (the window shows the URLs). A firewall on the computer can block the port.
+- **"It asks for a token / says unauthorized."** The address needs the access token you set. Use the URL exactly as the window lists it (the token is included there), or re-enter the token.
+- **"There's no Listen or Talk button."** Listen appears when the server has audio capture available. Talk (Hold to Talk) appears only over HTTPS — turn on Use HTTPS and reload the page on the phone.
+- **"The browser warns the connection isn't secure (HTTPS)."** That's the expected self-signed-certificate warning on your own network. Accept it (Advanced → proceed); you won't be asked again on that device.
+- **"Hold to Talk is blocked."** The phone's browser won't give the microphone to a plain http:// page. Restart the server with Use HTTPS on and open the https:// address.
+- **"The waterfall or audio is laggy on the phone."** Wi-Fi quality is usually the cause. Move closer to the access point or use a better connection; the control still works even when audio is stressed.
+- **"The server stopped by itself."** The desktop window was probably closed — it must stay open to serve. For always-on, run the web remote from the headless Pi instead.
+- **"I want to use it away from home."** Don't expose the port directly to the internet. Set up a VPN into your home network, connect your phone to the VPN, then open the LAN address as if you were home.
+
+The next chapter covers operating over the network with the remote CI-V control link — the foundation the audio and web features build on.
+
+
+# 29. Operating Over the Network
+
+*Running a full IcomRigControl against a radio that lives on another computer — the remote CI-V control link.*
+
+> **In a nutshell** — IcomRigControl can control a radio that's attached to a different computer. The computer at the radio runs the **headless server** (`--headless-server`), which shares the radio over the network; your computer sets **Connection Mode** to **Remote** in Settings, enters the server's **host**, **port**, and **auth token**, and then operates as if the radio were local. This is the control (CI-V) link; pair it with remote audio (an earlier chapter) to also hear and talk. It's ideal for a Raspberry Pi sitting silently at the radio.
+
+
+## What This Is
+
+Normally IcomRigControl talks to a radio plugged into the same computer over USB. Network mode lets the radio and the controlling computer be different machines: a small computer at the radio shares it over the network, and your computer — anywhere on that network — runs the full IcomRigControl UI against it. Everything you'd do locally (tune, change mode, read meters, watch the waterfall, log contacts) works over the link.
+
+The classic use is a station you don't want to sit beside: a radio in a shack, attic, or remote site with a good antenna, controlled from your comfortable operating position or from away. The computer at the radio can be a tiny, fanless Raspberry Pi with no screen attached.
+
+
+## The Three Connection Modes
+
+In Settings, under **Radio Connection**, the **Connection Mode** dropdown chooses how IcomRigControl reaches a radio:
+
+| Mode | Meaning |
+| --- | --- |
+| Demo | No hardware at all — a simulated radio for trying the app, learning the UI, or developing. Nothing is transmitted. |
+| Serial | A radio plugged into this computer over USB (the normal local setup). |
+| Remote | Connect over the network (TCP) to a computer sharing a radio — the subject of this chapter. |
+
+The Settings note states it plainly: 'Demo: no hardware needed. Serial: local USB radio. Remote: connect to a server over TCP (e.g. a Pi running --headless-server, possibly over 44Net/AMPRNet).'
+
+
+## Server and Client
+
+As with remote audio, there are two ends:
+
+| End | Role |
+| --- | --- |
+| Server (at the radio) | The computer with the radio plugged in, running IcomRigControl in headless server mode. It owns the USB/serial connection and relays CI-V over the network. |
+| Client (where you are) | A normal IcomRigControl set to Remote mode, pointed at the server. It shows the full UI and sends your commands over the link. |
+
+
+## Setting Up the Server at the Radio
+
+On the computer connected to the radio, you run IcomRigControl with the `--headless-server` switch instead of opening the normal window. Headless means no graphical interface — perfect for a Pi with no monitor. It takes over the radio's serial port and serves it to clients.
+
+1. Connect the radio to the server computer over USB, exactly as for a local setup.
+2. Determine the radio's serial port name on that computer (for example `/dev/ttyUSB0` on a Pi, or a COM port on Windows).
+3. Pick a network port for the control link (for example 7300) and choose a secret **auth token**.
+4. Start the headless server with those values (next section).
+
+
+## The Headless Server Command
+
+The raw control relay is started like this (all one line), naming the serial port, the network port, and the token:
+
+```
+IcomRigControl.UI --headless-server --port <comport> --tcpport <port> --token <authtoken> [--model IC7300|IC7300MK2|IC705]
+```
+
+A concrete example on a Raspberry Pi:
+
+```
+IcomRigControl.UI --headless-server --port /dev/ttyUSB0 --tcpport 7300 --token mysecret123 --model IC7300
+```
+
+| Switch | Meaning |
+| --- | --- |
+| --headless-server | Run as a server with no graphical window. |
+| --port <comport> | The radio's serial/USB port on the server computer. |
+| --tcpport <port> | The network port to serve the control link on (clients connect here). |
+| --token <authtoken> | The shared secret clients must present. Required — never run with a blank token. |
+| --model … | Which radio (IC7300, IC7300MK2, or IC705), so the correct CI-V address is used. |
+
+> **Audio is a separate option.** — This command shares control only. To also stream audio, add the audio option (--audioport, covered in the Remote Audio chapter). Control and audio are independent links, so you can run either or both. Note the phone/tablet web remote (--webport) is a different, mutually exclusive mode on the same radio — see that chapter.
+
+
+## Connecting as a Client
+
+1. On your computer, open **Settings** and set **Connection Mode** to **Remote**.
+2. Enter the **Remote Host** — the server computer's address (LAN IP, hostname, or 44Net address).
+3. Enter the **Remote Port** — the --tcpport you started the server with (for example 7300).
+4. Enter the **Remote Auth Token** — exactly the --token the server uses.
+5. Save Settings and connect as you normally would. The UI now drives the remote radio.
+
+
+## The Remote Connection Settings
+
+| Setting | What to enter |
+| --- | --- |
+| Connection Mode | Remote. |
+| Remote Host | The server's address — e.g. 192.168.1.50, a hostname, or a 44.x.x.x (44Net/AMPRNet) address. |
+| Remote Port | The server's --tcpport (e.g. 7300). Must match exactly. |
+| Remote Auth Token | The server's --token. Shown masked as you type. Must match exactly. |
+
+
+## The Access Token
+
+> **The token is mandatory, and must match.** — The control link requires a non-empty auth token on both ends, and they must be identical. This is deliberate: it keeps a stranger who finds the open port from taking over your transmitter. Choose a non-obvious token, keep it private, and never run the server with a blank token. If the client's token doesn't match the server's, the connection is refused.
+
+> **Tokens aren't stored in shared files.** — Your remote auth token (like your callsign-lookup passwords and other secrets) is kept out of any file that would be shared in source control. It lives only in your local settings on each machine.
+
+
+## What Works Remotely
+
+Over the control link you get essentially the full radio: frequency and mode, VFO and tuning, the meters, the spectrum scope and waterfall with click-to-tune, PTT, memory operations, and so on — the same UI you use locally. Logging, callsign lookup, awards, and the other Services run on your client computer as usual (they don't depend on the radio's location). Add remote audio and you can also hear and talk; that's what turns 'control' into 'operate'.
+
+> **Everything local still logs locally.** — Because the logger and integrations run on your client, your QSOs are logged on your computer exactly as in local operation — the backup-of-record discipline is unchanged by operating remotely. The radio's location doesn't affect where your log lives.
+
+
+## Security and the Network
+
+The remote link is a token-protected relay of CI-V commands over TCP. Its security posture is the same as the web remote's: fine on a network you trust or over a VPN, but not something to hang directly on the open internet unprotected.
+
+- **On a home/trusted LAN:** just use the server's LAN address and your token.
+- **Over the internet:** use a VPN into your home network (then connect to the LAN address as if you were home), or at minimum restrict the forwarded port tightly. A VPN is the recommended, simplest-to-secure approach.
+- **Over 44Net/AMPRNet:** the amateur IP network is a natural fit and is explicitly supported as a host address form.
+- **Always set a strong token** — it's the gate on your transmitter.
+
+
+## The Headless Pi as a Station Appliance
+
+The intended deployment is a Raspberry Pi (a Pi 4 or 5, 2 GB minimum) sitting at the radio, running the headless server on boot — a silent, screenless appliance that simply shares the radio. You never touch it directly; you operate from your own computer. The same Pi can serve the control link, the audio stream, or the phone web remote (control + audio together, or the web remote alone, per the earlier note about the serial port). It sips power and makes no noise, which is why it's the recommended server.
+
+> **The Installation Guide has the full Pi setup.** — Setting the Pi up as an always-on server — installing the program, finding the serial port, and starting the headless server automatically at boot — is covered step by step in the Installation Guide. This chapter focuses on what the feature does and how to connect to it; the Guide covers getting the Pi itself ready.
+
+
+## Troubleshooting
+
+- **"The client won't connect."** Check Remote Host, Remote Port, and Auth Token all exactly match the running server, that the server is actually running, and that the network path (and any firewall/router) allows the control port through.
+- **"Connection refused or unauthorized."** Almost always a token mismatch. Re-enter the token on both ends so they're identical, and make sure the server wasn't started with a blank token (which it won't allow anyway).
+- **"It connects but the radio doesn't respond."** On the server, confirm the --port names the right serial device and the --model matches your actual radio, and that the radio is powered and its CI-V is enabled (see the Installation Guide's CI-V setup).
+- **"It works on the LAN but not remotely."** Don't expose the port to the bare internet. Use a VPN into your network, then connect to the LAN address. Over 44Net, use the 44.x.x.x address directly.
+- **"Can I run the web remote and this at the same time on one Pi?"** Not on the same radio — web mode and the raw control relay each want to own the serial port. Choose one per radio. Control + audio together is fine (audio is a separate link).
+- **"The headless server prints nothing on Windows."** It attaches to the launching terminal's console; run it from a command prompt so you can see its messages. On a Pi/Linux this is automatic.
+- **"Which port should I use?"** Any free port both ends agree on; 7300 is a sensible default for the control link. Just make the client's Remote Port match the server's --tcpport.
+
+The next chapter covers the station scheduler — having the radio carry out timed actions automatically, which pairs naturally with an unattended remote station.
+
+
+# 30. The Station Scheduler
+
+*Having the radio carry out timed actions automatically — for nets, skeds, and unattended operation.*
+
+> **In a nutshell** — The **Scheduler** makes the radio do things at set times without you — tune to a frequency, change mode, send an APRS beacon, start or stop recording, or power the radio on or off. Open the **Scheduler** window, enter a time in **HH:MM (UTC)**, pick an **action**, add a **parameter** if the action needs one (like a frequency or mode), and click **Add**. Each task fires once per day at its time. It's built for nets, scheduled contacts, and unattended or remote stations.
+
+
+## What the Scheduler Is
+
+The scheduler runs station actions on a daily timer. Instead of remembering to be at the radio at the right minute, you set up a task — 'at 01:00 UTC, tune to the net frequency' or 'at 13:30 UTC, start recording' — and IcomRigControl carries it out. Tasks repeat every day at their appointed time, so a weekly net or a daily listening window can be set once and left.
+
+It's especially valuable for an unattended or remote station: a Raspberry Pi at the radio can power the rig on, tune it, record a window, beacon your position, and power down again, all on schedule, with nobody present.
+
+
+## Opening the Window
+
+On the dashboard, click **Scheduler**. A window titled **Scheduler** opens, headed **'Scheduled station actions (UTC, once per day)'**. Along the top is the row for adding a task (time, action, parameter, Add); the middle is the list of current tasks; and a status line runs along the bottom.
+
+> _[Figure: The Scheduler window: the HH:mm time box, the action dropdown, the parameter box, and the Add button across the top; the task list below showing Time (UTC) / Action / Parameter with a Del button per row; the status line at the bottom]_
+
+
+## How a Scheduled Task Works
+
+Each task has three parts: a **time** (when), an **action** (what), and sometimes a **parameter** (the detail the action needs). When the clock reaches a task's time, that action runs once. The next day at the same time, it runs again — tasks are daily and repeating. Tasks are saved, so they survive closing and reopening the program, and they're pushed to the live scheduler as soon as you add or remove them.
+
+> **Once per day, at the minute you set.** — A task fires once when its minute arrives, and won't fire again until the same time the next day. That's the right behavior for nets and skeds (which recur daily or weekly at a fixed UTC time). There's no 'every N minutes' option here — for repeated APRS beaconing on an interval, use the Auto-Beacon interval in the APRS Beacon settings instead.
+
+
+## The Actions You Can Schedule
+
+The action dropdown offers:
+
+| Action | What it does | Parameter |
+| --- | --- | --- |
+| Frequency | Tunes the radio to a frequency. | Frequency in Hz (e.g. 14074000). |
+| Mode | Sets the operating mode. | A mode (e.g. USB, LSB, CW, FM, AM). |
+| Beacon | Sends one APRS position beacon. | None. |
+| RecordStart | Starts the Band DVR recording to a file. | None. |
+| RecordStop | Stops the Band DVR recording. | None. |
+| PowerOn | Powers the radio on (remote power-on). | None. |
+| PowerOff | Powers the radio off. | None. |
+
+> **Actions use the features you already know.** — Each action simply triggers something covered elsewhere in this manual — tuning and mode from the dashboard, Beacon from the APRS Beacon chapter, RecordStart/RecordStop from the Band DVR chapter, and PowerOn/PowerOff from the remote-power feature (with its standby-mode caveats). The scheduler just fires them on a timer.
+
+
+## Adding a Task
+
+1. In the time box, type the time as **HH:MM** in 24-hour **UTC** (for example 01:30).
+2. Choose an **action** from the dropdown.
+3. If the action needs a value, type it in the parameter box (the box hints 'e.g. 14074000 or USB').
+4. Click **Add**. The task appears in the list and is active immediately.
+
+
+## The Parameter Field
+
+Some actions need a detail, and that goes in the parameter box:
+
+- **Frequency** — enter the frequency in **hertz**, not megahertz: 14074000 for 14.074 MHz, 7074000 for 7.074 MHz. (This matches the dashboard's frequency entry.)
+- **Mode** — enter the mode name as shown on the dashboard: USB, LSB, CW, FM, or AM.
+- **Beacon, RecordStart, RecordStop, PowerOn, PowerOff** — need no parameter; leave the box blank.
+
+> **Frequency is in Hz — don't drop the zeros.** — A common slip is entering 14074 (thinking kHz) or 14.074 (MHz). The scheduler expects the full frequency in hertz — 14074000. If a scheduled tune lands you somewhere unexpected, check you gave the full Hz value.
+
+
+## The Task List
+
+The middle of the window lists every task you've added, one per row:
+
+| Column | Shows |
+| --- | --- |
+| Time (UTC) | When the task fires, in 24-hour UTC. |
+| Action | Which action it runs (Frequency, Mode, Beacon, etc.). |
+| Parameter | The value it uses, if any. |
+| Del | A button to remove that task. |
+
+The list is your at-a-glance schedule for the station. Add several tasks to build a sequence — for example PowerOn, then Frequency, then RecordStart, then later RecordStop and PowerOff — to run a whole unattended session.
+
+
+## Removing a Task
+
+1. Find the task in the list.
+2. Click its **Del** button.
+3. The task is removed and will no longer fire. The change is saved and takes effect immediately.
+
+
+## Times Are in UTC
+
+> **Everything here is UTC, not local time.** — Scheduled times are in Coordinated Universal Time (UTC), the standard ham-radio timekeeping that nets and skeds are organized around. If a net is announced in UTC, enter that time directly. If you only know the local time, convert it to UTC first — the dashboard clock shows both local and UTC side by side, which makes the conversion easy. Getting this wrong by your time-zone offset is the usual reason a task fires 'at the wrong time.'
+
+
+## Using It for Nets and Skeds
+
+The everyday use is simply never missing a scheduled on-air event:
+
+- **A daily or weekly net:** schedule a Frequency task (and a Mode task) a few minutes before the net, so the radio is sitting on the right frequency when you walk up.
+- **A scheduled contact (sked):** tune to the agreed frequency and mode at the agreed UTC time automatically.
+- **A listening window:** RecordStart at the start and RecordStop at the end, to capture a band opening or a beacon window you want to review later with the Band DVR.
+- **A position beacon at set times:** a Beacon task at chosen UTC times (distinct from continuous auto-beaconing).
+
+
+## Unattended and Remote Operation
+
+The scheduler shines on a station you're not sitting at. Combined with remote power control and the headless Pi server, it lets the station run a whole session by itself: power the radio on, tune and set mode, record a window, beacon, then power the radio off — all at set UTC times, with you connecting in (via the network or web remote) only when you want to. For a remote site on limited power, scheduling PowerOn/PowerOff around your actual operating windows also saves energy.
+
+> **Mind the transmit and power caveats.** — Scheduled actions that transmit (Beacon) still respect the transmit-inhibit guard — a beacon won't go out if transmit is inhibited. And remote PowerOn only works if the radio is in a standby state with its CI-V listener alive and its menu set to allow remote wake (see the remote-power feature's limitations). A scheduled PowerOn can't revive a radio that's fully off or unplugged.
+
+
+## Troubleshooting
+
+- **"My task fired at the wrong time."** Almost always a UTC-vs-local mix-up. Enter times in UTC; use the dashboard clock's UTC reading to convert. Check the time is in 24-hour HH:MM form.
+- **"A scheduled tune went to the wrong frequency."** The Frequency parameter must be in **hertz** (14074000), not kHz or MHz. Re-check the value.
+- **"The beacon didn't go out."** Transmit may be inhibited (the red banner), or your callsign/position isn't set. Scheduled beacons obey the same rules as manual ones — see the APRS Beacon chapter.
+- **"PowerOn didn't wake the radio."** Remote power-on only works from a standby state with the radio's menu set to allow it; it can't power on a radio that's fully off or disconnected. See the remote-power feature's documented limitations.
+- **"RecordStart did nothing."** The Band DVR has to be able to capture audio; make sure the audio device isn't tied up and that the DVR feature is available on that machine.
+- **"A task didn't repeat the next day."** Tasks are saved and repeat daily; if one didn't fire, confirm the program (or the headless server) was actually running at that time — the scheduler only fires while IcomRigControl is running.
+- **"Can I schedule something every few minutes?"** Not here — tasks are once-per-day. For interval beaconing, use the Auto-Beacon interval in the APRS Beacon settings.
+
+That completes Part VII. The final part is the reference section — the full Settings reference, troubleshooting and FAQ, a glossary, keyboard reference, files and backups, and licenses.

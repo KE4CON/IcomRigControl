@@ -1,0 +1,131 @@
+{
+  "order": 29,
+  "title": "Operating Over the Network",
+  "subtitle": "Running a full IcomRigControl against a radio that lives on another computer — the remote CI-V control link.",
+  "in_this_chapter": [
+    "What this is",
+    "The three connection modes",
+    "Server and client",
+    "Setting up the server at the radio",
+    "The headless server command",
+    "Connecting as a client",
+    "The remote connection settings",
+    "The access token",
+    "What works remotely",
+    "Security and the network",
+    "The headless Pi as a station appliance",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "IcomRigControl can control a radio that's attached to a different computer. The computer at the radio runs the **headless server** (`--headless-server`), which shares the radio over the network; your computer sets **Connection Mode** to **Remote** in Settings, enters the server's **host**, **port**, and **auth token**, and then operates as if the radio were local. This is the control (CI-V) link; pair it with remote audio (an earlier chapter) to also hear and talk. It's ideal for a Raspberry Pi sitting silently at the radio."}},
+
+    {"h1": "What This Is"},
+    {"p": "Normally IcomRigControl talks to a radio plugged into the same computer over USB. Network mode lets the radio and the controlling computer be different machines: a small computer at the radio shares it over the network, and your computer — anywhere on that network — runs the full IcomRigControl UI against it. Everything you'd do locally (tune, change mode, read meters, watch the waterfall, log contacts) works over the link."},
+    {"p": "The classic use is a station you don't want to sit beside: a radio in a shack, attic, or remote site with a good antenna, controlled from your comfortable operating position or from away. The computer at the radio can be a tiny, fanless Raspberry Pi with no screen attached."},
+
+    {"h1": "The Three Connection Modes"},
+    {"p": "In Settings, under **Radio Connection**, the **Connection Mode** dropdown chooses how IcomRigControl reaches a radio:"},
+    {"table": {
+      "headers": ["Mode", "Meaning"],
+      "widths": [1.3, 5.2],
+      "rows": [
+        ["Demo", "No hardware at all — a simulated radio for trying the app, learning the UI, or developing. Nothing is transmitted."],
+        ["Serial", "A radio plugged into this computer over USB (the normal local setup)."],
+        ["Remote", "Connect over the network (TCP) to a computer sharing a radio — the subject of this chapter."]
+      ]
+    }},
+    {"p": "The Settings note states it plainly: 'Demo: no hardware needed. Serial: local USB radio. Remote: connect to a server over TCP (e.g. a Pi running --headless-server, possibly over 44Net/AMPRNet).'"},
+
+    {"h1": "Server and Client"},
+    {"p": "As with remote audio, there are two ends:"},
+    {"table": {
+      "headers": ["End", "Role"],
+      "widths": [1.5, 5.0],
+      "rows": [
+        ["Server (at the radio)", "The computer with the radio plugged in, running IcomRigControl in headless server mode. It owns the USB/serial connection and relays CI-V over the network."],
+        ["Client (where you are)", "A normal IcomRigControl set to Remote mode, pointed at the server. It shows the full UI and sends your commands over the link."]
+      ]
+    }},
+
+    {"h1": "Setting Up the Server at the Radio"},
+    {"p": "On the computer connected to the radio, you run IcomRigControl with the `--headless-server` switch instead of opening the normal window. Headless means no graphical interface — perfect for a Pi with no monitor. It takes over the radio's serial port and serves it to clients."},
+    {"steps": [
+      "Connect the radio to the server computer over USB, exactly as for a local setup.",
+      "Determine the radio's serial port name on that computer (for example `/dev/ttyUSB0` on a Pi, or a COM port on Windows).",
+      "Pick a network port for the control link (for example 7300) and choose a secret **auth token**.",
+      "Start the headless server with those values (next section)."
+    ]},
+
+    {"h1": "The Headless Server Command"},
+    {"p": "The raw control relay is started like this (all one line), naming the serial port, the network port, and the token:"},
+    {"code": "IcomRigControl.UI --headless-server --port <comport> --tcpport <port> --token <authtoken> [--model IC7300|IC7300MK2|IC705]"},
+    {"p": "A concrete example on a Raspberry Pi:"},
+    {"code": "IcomRigControl.UI --headless-server --port /dev/ttyUSB0 --tcpport 7300 --token mysecret123 --model IC7300"},
+    {"table": {
+      "headers": ["Switch", "Meaning"],
+      "widths": [1.8, 4.7],
+      "rows": [
+        ["--headless-server", "Run as a server with no graphical window."],
+        ["--port <comport>", "The radio's serial/USB port on the server computer."],
+        ["--tcpport <port>", "The network port to serve the control link on (clients connect here)."],
+        ["--token <authtoken>", "The shared secret clients must present. Required — never run with a blank token."],
+        ["--model …", "Which radio (IC7300, IC7300MK2, or IC705), so the correct CI-V address is used."]
+      ]
+    }},
+    {"callout": {"kind": "note", "label": "Audio is a separate option.", "text": "This command shares control only. To also stream audio, add the audio option (--audioport, covered in the Remote Audio chapter). Control and audio are independent links, so you can run either or both. Note the phone/tablet web remote (--webport) is a different, mutually exclusive mode on the same radio — see that chapter."}},
+
+    {"h1": "Connecting as a Client"},
+    {"steps": [
+      "On your computer, open **Settings** and set **Connection Mode** to **Remote**.",
+      "Enter the **Remote Host** — the server computer's address (LAN IP, hostname, or 44Net address).",
+      "Enter the **Remote Port** — the --tcpport you started the server with (for example 7300).",
+      "Enter the **Remote Auth Token** — exactly the --token the server uses.",
+      "Save Settings and connect as you normally would. The UI now drives the remote radio."
+    ]},
+
+    {"h1": "The Remote Connection Settings"},
+    {"table": {
+      "headers": ["Setting", "What to enter"],
+      "widths": [1.9, 4.6],
+      "rows": [
+        ["Connection Mode", "Remote."],
+        ["Remote Host", "The server's address — e.g. 192.168.1.50, a hostname, or a 44.x.x.x (44Net/AMPRNet) address."],
+        ["Remote Port", "The server's --tcpport (e.g. 7300). Must match exactly."],
+        ["Remote Auth Token", "The server's --token. Shown masked as you type. Must match exactly."]
+      ]
+    }},
+
+    {"h1": "The Access Token"},
+    {"callout": {"kind": "important", "label": "The token is mandatory, and must match.", "text": "The control link requires a non-empty auth token on both ends, and they must be identical. This is deliberate: it keeps a stranger who finds the open port from taking over your transmitter. Choose a non-obvious token, keep it private, and never run the server with a blank token. If the client's token doesn't match the server's, the connection is refused."}},
+    {"callout": {"kind": "note", "label": "Tokens aren't stored in shared files.", "text": "Your remote auth token (like your callsign-lookup passwords and other secrets) is kept out of any file that would be shared in source control. It lives only in your local settings on each machine."}},
+
+    {"h1": "What Works Remotely"},
+    {"p": "Over the control link you get essentially the full radio: frequency and mode, VFO and tuning, the meters, the spectrum scope and waterfall with click-to-tune, PTT, memory operations, and so on — the same UI you use locally. Logging, callsign lookup, awards, and the other Services run on your client computer as usual (they don't depend on the radio's location). Add remote audio and you can also hear and talk; that's what turns 'control' into 'operate'."},
+    {"callout": {"kind": "note", "label": "Everything local still logs locally.", "text": "Because the logger and integrations run on your client, your QSOs are logged on your computer exactly as in local operation — the backup-of-record discipline is unchanged by operating remotely. The radio's location doesn't affect where your log lives."}},
+
+    {"h1": "Security and the Network"},
+    {"p": "The remote link is a token-protected relay of CI-V commands over TCP. Its security posture is the same as the web remote's: fine on a network you trust or over a VPN, but not something to hang directly on the open internet unprotected."},
+    {"bullets": [
+      "**On a home/trusted LAN:** just use the server's LAN address and your token.",
+      "**Over the internet:** use a VPN into your home network (then connect to the LAN address as if you were home), or at minimum restrict the forwarded port tightly. A VPN is the recommended, simplest-to-secure approach.",
+      "**Over 44Net/AMPRNet:** the amateur IP network is a natural fit and is explicitly supported as a host address form.",
+      "**Always set a strong token** — it's the gate on your transmitter."
+    ]},
+
+    {"h1": "The Headless Pi as a Station Appliance"},
+    {"p": "The intended deployment is a Raspberry Pi (a Pi 4 or 5, 2 GB minimum) sitting at the radio, running the headless server on boot — a silent, screenless appliance that simply shares the radio. You never touch it directly; you operate from your own computer. The same Pi can serve the control link, the audio stream, or the phone web remote (control + audio together, or the web remote alone, per the earlier note about the serial port). It sips power and makes no noise, which is why it's the recommended server."},
+    {"callout": {"kind": "tip", "label": "The Installation Guide has the full Pi setup.", "text": "Setting the Pi up as an always-on server — installing the program, finding the serial port, and starting the headless server automatically at boot — is covered step by step in the Installation Guide. This chapter focuses on what the feature does and how to connect to it; the Guide covers getting the Pi itself ready."}},
+
+    {"h1": "Troubleshooting"},
+    {"bullets": [
+      "**\"The client won't connect.\"** Check Remote Host, Remote Port, and Auth Token all exactly match the running server, that the server is actually running, and that the network path (and any firewall/router) allows the control port through.",
+      "**\"Connection refused or unauthorized.\"** Almost always a token mismatch. Re-enter the token on both ends so they're identical, and make sure the server wasn't started with a blank token (which it won't allow anyway).",
+      "**\"It connects but the radio doesn't respond.\"** On the server, confirm the --port names the right serial device and the --model matches your actual radio, and that the radio is powered and its CI-V is enabled (see the Installation Guide's CI-V setup).",
+      "**\"It works on the LAN but not remotely.\"** Don't expose the port to the bare internet. Use a VPN into your network, then connect to the LAN address. Over 44Net, use the 44.x.x.x address directly.",
+      "**\"Can I run the web remote and this at the same time on one Pi?\"** Not on the same radio — web mode and the raw control relay each want to own the serial port. Choose one per radio. Control + audio together is fine (audio is a separate link).",
+      "**\"The headless server prints nothing on Windows.\"** It attaches to the launching terminal's console; run it from a command prompt so you can see its messages. On a Pi/Linux this is automatic.",
+      "**\"Which port should I use?\"** Any free port both ends agree on; 7300 is a sensible default for the control link. Just make the client's Remote Port match the server's --tcpport."
+    ]},
+    {"p": "The next chapter covers the station scheduler — having the radio carry out timed actions automatically, which pairs naturally with an unattended remote station."}
+  ]
+}

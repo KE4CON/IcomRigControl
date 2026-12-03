@@ -2,7 +2,7 @@
 
 *Install the app, connect your Icom radio, and set up every integration — step by step, in plain language.*
 
-*Generated December 02, 2026 · Markdown is the living source of truth.*
+*Generated December 03, 2026 · Markdown is the living source of truth.*
 
 
 ---
@@ -1122,7 +1122,9 @@ The next chapter sets up automatic callsign look-ups (name, grid, and more) from
 
 ## What This Does
 
-When you enter a callsign in the logger, IcomRigControl can look it up online and fill in the operator's name, grid square, and location for you. You choose which online directory it uses. The lookup is purely a convenience — if it's off, unavailable, or the call isn't found, you simply type the details yourself and logging is unaffected.
+When you enter a callsign in the logger, IcomRigControl can look it up in an online directory and fill in the operator's details for you. Specifically, a successful lookup fills the **Name** and **Grid Square** boxes in the QSO logger — so you don't have to type them by hand. You choose which online directory it uses. The lookup is purely a convenience: if it's off, unavailable, or the call isn't found, you simply type the details yourself and logging is completely unaffected.
+
+> **Lookup is optional — and separate from logging.** — You never have to set this up. The logger works perfectly without it; lookup only saves you a little typing. It also never blocks a contact — even if a lookup fails or the service is down, you type the name and grid yourself and log the QSO exactly as normal. Nothing about your contact record depends on the lookup working.
 
 
 ## The Three Sources at a Glance
@@ -1169,9 +1171,37 @@ QRZ.com offers the most complete worldwide data, but automatic look-ups through 
 > **Your passwords stay on your computer.** — These credentials are saved only in IcomRigControl's own settings file on your computer, which is kept out of any shared/source-controlled location. They are used solely to sign in to the lookup service you chose.
 
 
+## Using It in the Logger
+
+Once a source is set in Settings, using it during a contact takes one click:
+
+1. Open the **QSO Logger** window and type the station's call into the **Callsign** box.
+2. Click the **Lookup** button next to it.
+3. Watch the small status line beside the button. On success it reads **Found via <source>** (for example 'Found via HamQTH'), and the **Name** and **Grid Square** boxes fill in automatically.
+4. Check or correct the filled-in details, finish the rest of the contact, and log it as usual.
+
+> _[Figure: The QSO Logger window with a callsign typed in, the 'Lookup' button beside it, the 'Found via …' status text, and the Name and Grid Square boxes filled in]_
+
+> **It only fills what's empty-or-better — and only when you ask.** — The lookup runs when you click **Lookup**, not automatically as you type, so it never surprises you or makes a web request on every keystroke. It fills the **Name** and **Grid Square** fields from the result; anything the service doesn't return is simply left as you had it.
+
+
+## What the Status Line Tells You
+
+The short status text next to the **Lookup** button always tells you exactly what happened, so you are never left guessing:
+
+| Status message | What it means / what to do |
+| --- | --- |
+| **Looking up…** | The request is in progress — wait a moment. |
+| **Found via <source>** | Success. The Name and Grid Square boxes have been filled from that source. |
+| **Not found or lookup unavailable.** | The call wasn't in that directory, or the service couldn't be reached. Type the details yourself — logging is fine. |
+| **No lookup source configured (see Settings).** | You haven't picked a Lookup Source yet. Set one in Settings → Callsign Lookup (above). |
+| **Enter a callsign first.** | The Callsign box was empty. Type a call, then click Lookup. |
+
+
 ## Troubleshooting
 
-- **"Lookups aren't filling anything in."** Confirm you picked the right **Lookup Source** and entered the matching username/password, then **Save Settings**. Check your internet connection.
+- **"Lookups aren't filling anything in."** Confirm you picked the right **Lookup Source** and entered the matching username/password, then **Save Settings**. Check your internet connection. The status line beside the **Lookup** button will say which of these it is.
+- **"The status says 'No lookup source configured.'"** You haven't chosen a source yet. Open **Settings → Callsign Lookup**, pick Callook, HamQTH, or QRZ, fill in any username/password, and **Save Settings**.
 - **"QRZ isn't returning data."** QRZ automatic look-ups need the **paid XML subscription**, not just a free web account. Verify your subscription, and that the username/password are correct.
 - **"A non-US call isn't found."** Callook is **US-only**. For worldwide look-ups, switch to HamQTH (free) or QRZ (paid).
 - **"A lookup failed — did it mess up my log?"** No. Look-ups never interrupt logging; if one fails you just enter the details by hand, and the contact logs normally.

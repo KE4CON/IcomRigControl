@@ -1841,3 +1841,177 @@ That double call, at the end of `PushSweep`, is the encoded form of a CLAUDE.md 
 > **Design takeaways** — The UI is a thin Layer 4 that touches only Services and RigModel, built with CommunityToolkit.Mvvm to keep view-models short. Every background radio event is marshaled to the UI thread or Avalonia throws. And a set of real Avalonia 12 rendering-bug workarounds — ToggleButton over CheckBox, ItemsControl over DataGrid, the full three-selector style set, dedicated per-toggle converters, double `InvalidateVisual` — are coding standards precisely because they fix silent, look-at-it-to-find-it defects.
 
 > **Maintainer's rule** — Keep the UI above CivEngine — a view-model that builds a CI-V frame has broken the layering. Marshal every radio-event handler onto the UI thread. And treat the Avalonia workarounds as rules, not suggestions: no `CheckBox`, no `DataGrid`, the complete three-selector style on every toggle, a dedicated converter per toggle, and both `InvalidateVisual` calls on custom-drawn controls. Each exists because something rendered silently wrong — verify UI changes by running the real app, not just by compiling.
+
+
+# 16. Testing Strategy
+
+*How a hardware control program is tested without hardware — fakes at the seams, round-trip proofs for every signal chain, exact-byte assertions, and the hard-learned rule about timing in tests that cross real sockets.*
+
+> **What this is / What it's for** — This program controls a radio, streams audio, and talks over networks — none of which exist in a test runner. Yet it has a large, fast test suite. This chapter explains the handful of techniques that make that possible: substituting fakes at the interface seams, proving signal chains with modulate→demodulate round-trips, asserting exact bytes where a value must be precise, and the specific timing discipline that keeps socket-based tests from flaking.
+
+> **In one sentence** — Every hardware or network edge is behind an interface, so tests inject a fake and exercise the real logic over fakes or loopback; signal chains prove themselves with round-trips; precise values are pinned byte-for-byte; and any test that relays through more than one background task uses a generous timeout or polling, never a single tight delay.
+
+
+## Testing a Program That Needs a Radio
+
+The obvious objection to testing this program is that its whole job is to talk to a physical IC-7300 that a CI machine does not have. The answer running through every previous chapter is that the hardware and the network live behind narrow interfaces — `ICivTransport`, `IAudioCapture`, `IAudioStreamOutput`, `ITqslProcessRunner` — and a test supplies a fake. What is left to test is then the part that actually has bugs: the framing, the decoding, the state machine, the protocol, the resilience. The suite is xUnit, it is fast, and it runs on every platform because nothing in it touches a real device.
+
+
+## The Fake at the Transport Seam
+
+The keystone fake is a `FakeCivTransport` — an `ICivTransport` that records what was written and lets a test inject bytes as if the radio had sent them:
+
+```
+public class FakeCivTransport : ICivTransport
+{
+    public event EventHandler<byte[]>? DataReceived;
+    public Task OpenAsync(CancellationToken ct = default) { /* mark open */ }
+    public Task WriteAsync(byte[] data, CancellationToken ct = default) { /* record */ }
+    // a test raises DataReceived to simulate the radio replying
+    DataReceived?.Invoke(this, data);
+}
+```
+
+With it, the entire `Transceiver` can be tested with no serial port: a test calls `SetFrequencyAsync` and asserts the recorded bytes are the exact CI-V frame; it raises `DataReceived` with a meter reply and asserts the decoded `SMeterDbm` is right. This is the direct payoff of the transport seam from Chapter 4 — the single design decision that made the whole radio layer testable. The fake is a handful of lines because the interface it implements is deliberately tiny.
+
+
+## Round-trip Tests as Proof
+
+For the signal-processing chains, the suite uses a technique already met in Chapters 6 and 7: the round-trip. Because every modulator has a matching demodulator, a test can run a known input all the way through encode and straight back through decode and assert it comes out unchanged — no radio, no sound card, just math. The APRS pipeline does it end to end (modulate a packet to audio, demodulate it back, assert the same packet), and CW and RTTY do the same with their modulator mirrors, at multiple sample rates. The file names say it plainly — `AprsReceiveRoundTripTests`, `EndToEndPipelineTests`. A round-trip is a strong proof: if any layer's encode and decode disagree by a single bit, it fails, and it does so deterministically.
+
+> **Jargon, in plain words** — A **fake** (or mock/stub) is a stand-in for a real dependency that a test controls — here, a fake radio connection. A **round-trip test** runs data through a transform and its inverse and checks you get the original back. **Loopback** is a real network connection from the machine to itself, used to test network code without a second computer. **xUnit** is the .NET testing framework the suite uses.
+
+
+## Exact-byte Assertions
+
+Where a value must be precisely right — a CI-V frame, a BCD-encoded frequency, a CTCSS tone, a WebSocket accept key — the test asserts the exact bytes, not a plausible-looking shape. This is the testing face of the never-guess discipline from Chapter 3: the BCD tests pin `88.5 Hz → 00 08 85`; the APRS address tests match the 1.0.1 spec's worked example `!4903.50N/07201.75W-` byte for byte; the WebSocket handshake is checked against the RFC's published vector. Asserting exact bytes is what catches the silent, off-by-a-bit errors that 'it looked right' never would — the whole reason the frame builder and codecs were written to be byte-deterministic in the first place.
+
+
+## The Seams That Make It Possible
+
+It is worth naming how much of the architecture exists partly for testability. Every interface introduced in this book doubles as a test seam: `ICivTransport` lets the Transceiver run on a fake radio; `IAudioCapture`/`IAudioStreamOutput` let `RemoteAudioLink` push a tone through real UDP loopback to a fake output (Chapter 10); `ITqslProcessRunner` lets `LotwBridge` be tested with no TQSL installed (Chapter 13); the pure functions (`ShouldTrip`, `MorseDecoder`, `BcdCodec`, `WebSocketHandshake.ComputeAcceptKey`) are directly unit-testable because they take data and return data. The lesson for a maintainer is that when you add a feature with a hardware or network edge, putting that edge behind an interface is not just clean layering — it is the thing that lets the feature be tested at all.
+
+
+## The Flaky-socket Lesson
+
+One category of test is genuinely hard: a test that relays through more than one background task and a real socket. The project hit this concretely, and CLAUDE.md records it. A `TcpCivTransport` test waited a fixed two seconds for data to traverse a five-hop async relay chain — radio transport → `CivTcpServer` → network → `TcpCivTransport` read loop — and it flaked once under full-suite system load, when those two seconds were not enough. A fixed delay encodes a guess about timing, and under load the guess was wrong.
+
+> **Why it matters** — A flaky test is worse than a missing one: it erodes trust in the whole suite, so a real failure gets dismissed as 'just the flaky one.' The root cause here was not the code under test but the test's assumption that a multi-hop async relay would always finish within a fixed, tight window. The fix is not a longer fixed sleep — that just moves the guess — but to wait on the actual completion signal with a generous ceiling.
+
+
+## Generous Timeouts and Polling
+
+The fix, now a coding standard, is to wait for the event with a generous timeout and a clear failure message, or to poll for the condition — never a single tight fixed delay:
+
+```
+var completed = await Task.WhenAny(tcs.Task, Task.Delay(TimeSpan.FromSeconds(10)));
+Assert.True(completed == tcs.Task,
+    "Timed out waiting for DataReceived to fire — the relay chain (radio
+    transport -> CivTcpServer -> network -> TcpCivTransport) did not complete
+    within 10 seconds.");
+```
+
+Two things make this good. The ten-second ceiling is generous enough that normal load never reaches it, so the test does not flake — but it is still a ceiling, so a genuinely hung relay fails rather than hanging forever. And the assertion message names the exact chain that must have completed, so when it *does* fail, the maintainer knows precisely what did not happen. A sibling test with a shorter chain uses the polling form — a loop that rechecks the condition every 50 ms until a deadline — which is the same idea: wait for the real signal, bounded by a generous deadline, instead of guessing a duration. Verified stable across many consecutive full-suite runs after the change.
+
+
+## What Tests Cannot Catch
+
+The suite is large and it is honest about its limits, and those limits recur as a theme in this book. A green suite did not catch the macOS audio crash (Chapter 9), because the relevant test correctly *skips* off-platform — so it passed on Windows and in CI while the real Mac crashed. A green suite cannot see an Avalonia control that renders invisibly (Chapter 15), because nothing throws. The conclusion, stated throughout, is that tests prove the logic and the protocols, but platform-specific rendering and real-device behavior must be verified by running the actual app on the actual platform. The suite is necessary and trusted; it is not, by itself, sufficient, and knowing which failures it structurally cannot see is part of using it well.
+
+> **Design takeaways** — Hardware and network edges live behind interfaces, so tests inject fakes and exercise the real logic over fakes or loopback. Signal chains prove themselves with deterministic round-trips; precise values are asserted byte-for-byte. The architecture's seams are test seams. Multi-hop socket tests use a generous timeout or polling with a descriptive message, never a tight fixed delay — and the suite's blind spots (off-platform skips, silent rendering bugs) are covered by running the real app, not by the suite alone.
+
+> **Maintainer's rule** — Add a feature, add its seam: a hardware/network edge goes behind an interface so it can be faked. Prove a new signal path with a round-trip against its own inverse, and pin any must-be-exact value byte-for-byte. Never time a multi-task/real-socket test with a single tight delay — wait on the real completion with a generous ceiling and a message naming the chain. And never read a green suite as proof a platform-specific or on-screen behavior works; run the app to confirm that.
+
+
+# 17. Build, Packaging & Signing
+
+*One codebase to four platforms, installers built on each runner's own tools, and code signing that is optional, credential-gated, and inherited from a central account — so the same pipeline produces a signed release or an honest unsigned one with no change.*
+
+> **What this is / What it's for** — The last concern is shipping: how one C#/.NET 10 codebase becomes installers for Windows, macOS, Linux, and the Raspberry Pi, and how those builds get code-signed so operating systems do not warn users away from them. This chapter covers the two GitHub Actions workflows, the per-platform packaging, and a signing design whose defining property is that it is optional and credential-gated — the same pipeline ships signed or unsigned without editing the pipeline.
+
+> **In one sentence** — A CI workflow builds and tests on every push; a release workflow publishes self-contained builds per platform, packages each with that platform's native installer tooling, and signs them through steps that self-gate on whether the signing credentials are present — so signing is an optional, inherited capability, never a build-breaking requirement.
+
+
+## One Source, Four Platforms
+
+The whole project targets .NET 10 and Avalonia 12 specifically so that one codebase runs on all four supported platforms — Windows, macOS, Linux desktop, and Raspberry Pi OS on ARM64. That choice, defended in CLAUDE.md's framework-version decisions, is what makes a single release pipeline possible: there is one set of projects to build, and the per-platform work is confined to producing the right runtime-specific binary and wrapping it in the right installer. The .NET version is pinned to `10.0.x` in every workflow, so a runner never silently builds against a different SDK.
+
+> **Jargon, in plain words** — A **RID** (runtime identifier, e.g. `win-x64`, `osx-arm64`, `linux-arm64`) names the OS-and-CPU a build targets. A **self-contained** publish bundles the .NET runtime into the app so the user installs nothing else. **Code signing** attaches a verified publisher identity to a binary so the OS trusts it. **Notarization** is Apple's extra cloud check that a macOS app is signed and malware-scanned. **CI** (continuous integration) is the automated build-and-test on every change.
+
+
+## Two Workflows: CI and Release
+
+There are two GitHub Actions workflows with distinct jobs. `ci.yml` runs on every push: it restores, builds the UI project (which pulls in every layer), and runs the full xUnit suite — the gate that keeps `main` green. `release.yml` runs when a version tag is pushed, and it is the one that produces shippable artifacts for all four platforms. Keeping them separate means ordinary development gets a fast build-and-test signal, while the heavier, multi-runner packaging only happens when you actually cut a release by tagging.
+
+```
+# ci.yml — every push
+- name: Build UI (all app layers)
+  run: dotnet build IcomRigControl.UI/IcomRigControl.UI.csproj -c Release --no-restore -v minimal
+- name: Test
+  run: dotnet test IcomRigControl.Tests/IcomRigControl.Tests.csproj -c Release -v minimal
+```
+
+
+## Self-contained Publish per RID
+
+The release workflow's portable-build job runs on a matrix of operating systems and produces a self-contained publish for each RID, so each platform's artifact carries its own runtime and the user needs no prior .NET install:
+
+```
+dotnet publish IcomRigControl.UI/IcomRigControl.UI.csproj
+  -c Release -r ${{ matrix.rid }} --self-contained true
+  -o publish/${{ matrix.rid }}
+```
+
+The matrix is the mechanism that turns one codebase into four binaries: the same publish command runs on a Windows runner for `win-x64`, a macOS runner for the Apple RIDs, and Linux runners for `linux-x64` and the Pi's `linux-arm64`. The zip-up step even branches on `runner.os` — `Compress-Archive` on Windows, `zip` elsewhere — a small reminder that cross-platform packaging means using each runner's own tools rather than assuming one shell.
+
+
+## Installers on Native Runners
+
+Beyond the portable zips, the release workflow builds a real installer for each platform, each on its own native runner using that platform's standard tooling: NSIS for the Windows `Setup.exe`, a `.dmg` for macOS (via `create-dmg` and a `make-macos-app.sh` script), and `.deb`/`.rpm` packages for Linux. The principle is the same one that shaped the audio layer in Chapter 9 — use the platform's own native tool rather than a lowest-common-denominator substitute. A Windows user gets the NSIS installer they expect; a Mac user gets a `.dmg` they drag to Applications; a Debian or Raspberry Pi user gets an `apt`-installable `.deb`.
+
+
+## Signing That Is Off by Default
+
+The defining decision of the whole packaging story is that code signing is optional and credential-gated. Every signing step self-gates on whether its credentials or config are present, so the pipeline runs identically whether or not signing is set up — it simply produces a signed artifact when the secrets exist and an unsigned one when they do not. The Windows signing step is the clearest example:
+
+```
+- name: Sign installer (Azure Trusted Signing)
+  if: ${{ vars.AZURE_SIGNING_ACCOUNT != '' }}
+  uses: azure/trusted-signing-action@v0
+  # ...endpoint, account, cert-profile from account-level secrets/vars
+```
+
+The `if:` condition means the step is skipped entirely until the account-level variable `AZURE_SIGNING_ACCOUNT` is set, and the macOS job self-gates the same way on `APPLE_SIGNING_IDENTITY`. Crucially, the signing configuration lives at the GitHub *account* level (secrets and variables inherited by every repo), so the workflow YAML holds only references like `secrets.AZURE_TENANT_ID` — nothing sensitive, which is why the repository can even be public. Set the config once at the account level and every app signs; leave it unset and every app ships unsigned, from the exact same workflow.
+
+> **Why it matters** — Tying signing to a build-breaking requirement is a common and painful mistake — it means a contributor without the certificates cannot build a release at all, and it tempts people to commit secrets into the repo. Making every signing step self-gate on credential presence inverts that: the default (no credentials) is a clean unsigned build, signing is a capability you add by configuring an account, and no secret ever lives in the tracked YAML. The same pipeline serves a solo developer with no certs and a fully-signed public release.
+
+
+## The Delegating Windows Shim
+
+For local builds the same philosophy appears in `build/sign-windows.ps1`, and it is deliberately tiny because it holds no configuration at all — it delegates to one central signer shared by every KE4CON app:
+
+```
+$signScript = $env:SIGN_SCRIPT
+if (-not $signScript -and $env:SIGNING_DIR) { $signScript = Join-Path $env:SIGNING_DIR "sign.ps1" }
+if (-not $signScript) { $signScript = "C:\Dev\Signing and Distribution\azure\sign.ps1" }
+if (-not (Test-Path $signScript)) {
+    Write-Warning "Central signer not found ... SKIPPING signing. Output will be UNSIGNED."
+    exit 0
+}
+```
+
+The shim resolves the central signer through an environment-variable chain with a sensible default, and if it cannot find it, it *warns and exits zero* — unsigned, never failed. The central signer in turn gates on `az login`, skipping cleanly when the developer is not authenticated. So a local packaging run produces a signed build if you are logged in and an unsigned one if you are not, with no change to the command. No per-repo signing config, no secrets in the tree, one publisher identity for every app — the repo-level file is just a forwarder.
+
+
+## macOS Notarization in the Cloud
+
+macOS is the most involved target because Apple requires not just signing but notarization, and the workflow does the whole dance on GitHub's macOS runner — no physical Mac needed at release time, which means a tag pushed from Windows can produce a signed, notarized `.dmg`. The signing order is specific and load-bearing: inner dylibs first, then the main executable, then the bundle (never `--deep`), using the entitlements in `build/entitlements.mac.plist` that grant the JIT/hardened-runtime exceptions a .NET app needs; then notarize the `.app`, staple the ticket, repackage the stapled app into the `.dmg`, and finally sign the `.dmg` itself. Each piece self-gates on `APPLE_SIGNING_IDENTITY`, so until the Apple secrets are set the job simply builds an unsigned `.dmg`.
+
+
+## The Honest Unsigned Fallback
+
+Because signing may be off — the certificates cost money and may lapse — the project treats the unsigned path as a first-class, documented outcome, not an embarrassment. The build scripts ship unsigned output cleanly, and the user documentation always includes the exact clicks to get past the Windows SmartScreen 'unknown publisher' warning and the macOS Gatekeeper 'unidentified developer' block. This is the same honesty discipline that runs through the whole project — the backup-of-record log, the frankly-stated CW decoder limits, the hardware-verification caveats on the memory-write feature. A signed release is the goal when credentials are present; an unsigned release with clear instructions is the honest, working fallback when they are not, and the pipeline supports both without pretending either is the only one.
+
+> **Design takeaways** — One .NET 10 / Avalonia 12 codebase ships to four platforms through a matrix that publishes self-contained per-RID builds and packages each with the platform's native installer. A CI workflow gates every push on build-and-test; a release workflow produces the artifacts on a tag. Signing is optional and credential-gated at every step, configured once at the account level (nothing sensitive in the YAML), delegated locally to a central shim that skips cleanly — so the identical pipeline yields a signed release or an honest, documented unsigned one.
+
+> **Maintainer's rule** — Keep signing optional: every signing step self-gates on credential presence, and no secret ever enters the tracked YAML or a per-repo file — reference account-level secrets/vars and delegate local signing to the central shim. Build each platform's installer with that platform's native tool on its own runner. And keep the unsigned fallback documented and working; a release path that only functions with certificates present is a path that will one day not function at all.

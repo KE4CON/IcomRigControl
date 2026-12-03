@@ -1,0 +1,79 @@
+{
+  "order": 9,
+  "title": "Audio Architecture",
+  "subtitle": "Three small audio interfaces — play a clip, capture a stream, play a stream — each with a per-platform implementation, and a single factory that is the only place in the program allowed to choose between them.",
+  "in_this_chapter": [
+    "Why audio is three interfaces, not one",
+    "IAudioPlayer: play a clip once",
+    "IAudioCapture: the missing half",
+    "IAudioStreamOutput: continuous play-out",
+    "One implementation per platform",
+    "The factory: one place to choose",
+    "The cross-platform bug that taught the rule",
+    "Reframing: FrameAccumulator"
+  ],
+  "blocks": [
+    {"callout": {"kind": "note", "label": "What this is / What it's for", "text": "Several features need audio — the APRS beacon plays a clip, CW/RTTY decode and remote audio capture a stream, remote audio plays a stream back. This chapter covers the three narrow interfaces those features share, the per-platform implementations behind each (Windows via NAudio; macOS and Linux/Pi by shelling out to the OS's own audio tools), and the one factory that keeps every construction site platform-correct — the discipline a real macOS crash taught the project."}},
+    {"callout": {"kind": "tip", "label": "In one sentence", "text": "Audio is split into three single-purpose interfaces — `IAudioPlayer` (play a clip once), `IAudioCapture` (read a stream), `IAudioStreamOutput` (play a stream continuously) — and `AudioDevices` is the single factory that picks the right platform implementation, so no caller ever names a concrete audio class."}},
+
+    {"h1": "Why Audio Is Three Interfaces, Not One"},
+    {"p": "It would be tempting to have one 'Audio' service. The code deliberately does not, because the features need genuinely different shapes of audio, and conflating them produces an interface that is wrong for every caller. There are exactly three needs, and three interfaces:"},
+    {"table": {
+      "headers": ["Interface", "Shape", "Who needs it"],
+      "widths": [2.0, 2.3, 2.2],
+      "rows": [
+        ["IAudioPlayer", "Play a whole clip once, then done.", "APRS beacon, RTTY one-shot send."],
+        ["IAudioCapture", "Read an endless input stream, buffer by buffer.", "CW/RTTY decode, Band DVR, remote-audio RX, web RX."],
+        ["IAudioStreamOutput", "Play an endless output stream, frame by frame, gaplessly.", "Remote-audio RX play-out, web TX into the radio."]
+      ]
+    }},
+    {"p": "The distinction between the one-shot player and the continuous output is the one worth dwelling on. `IAudioPlayer.PlayAsync` takes a complete `float[]` of samples — perfect for a beacon, where you generate the whole tone burst, play it, and stop. A live remote-audio stream has no 'whole clip': frames arrive from the network forever, and must be played back-to-back without a gap or a click. Trying to serve that with the one-shot player would mean replaying tiny clips in a loop — exactly the gaps and glitches a stream must avoid. So the continuous case got its own interface rather than a contorted use of the first."},
+    {"callout": {"kind": "note", "label": "Jargon, in plain words", "text": "**PCM** (pulse-code modulation) is raw, uncompressed audio — just a list of sample values. **16-bit mono PCM** is one channel of samples, each a 16-bit integer, which is what every interface here moves. **Gapless** play-out means each frame starts exactly where the last ended, with no silence or click between — essential for a live stream, irrelevant for a one-shot clip."}},
+
+    {"h1": "IAudioPlayer: Play a Clip Once"},
+    {"p": "The oldest and simplest interface. Its own summary states the point of having an interface at all: 'so callers (like AprsBeaconService) don't depend on NAudio directly.'"},
+    {"code": ["public interface IAudioPlayer", "{", "    bool IsPlaying { get; }", "    Task PlayAsync(float[] samples, int sampleRateHz, string? deviceName = null);", "    void Stop();", "    List<string> GetAvailableDevices();", "}"]},
+    {"p": "`PlayAsync` takes the complete sample array and a rate; `GetAvailableDevices` lets the UI offer a device picker; `Stop` cuts a clip short. Nothing here knows whether the samples will come out of a Windows sound card or a macOS `afplay` process — that is the implementation's problem, and the caller's blessing. `AudioTransmitter` (Chapter 14) builds its safe key-play-unkey discipline directly on this interface, which is why the beacon and the RTTY one-shot send are both one small layer above `IAudioPlayer`."},
+
+    {"h1": "IAudioCapture: the Missing Half"},
+    {"p": "`IAudioPlayer` only plays. For a long time that was all the program could do with audio, and it was a real limit: you cannot decode CW, stream RX audio to a phone, or run the Band DVR without *capturing* audio from the radio's USB sound card. `IAudioCapture` is that missing half, introduced for Phase 12, and its comment says so outright: 'the missing half of the audio stack for Phase 12 remote audio (IAudioPlayer only plays).'"},
+    {"code": ["public interface IAudioCapture", "{", "    bool IsCapturing { get; }", "    /// Raised for each captured buffer of 16-bit mono PCM at the started rate.", "    event EventHandler<short[]>? SamplesCaptured;", "    void Start(int sampleRateHz, string? deviceName = null);", "    void Stop();", "    List<string> GetAvailableDevices();", "}"]},
+    {"p": "Capture is event-driven, not call-and-return: you `Start` it, and it raises `SamplesCaptured` with a buffer of `short[]` PCM for as long as it runs. The buffer size is whatever the device hands back — which is exactly why `FrameAccumulator` (below) exists to reframe it. One capture feeds many consumers across the program: the CW decoder, the RTTY decoder, the Band DVR's ring buffer, and the remote-audio and web-remote RX paths are all just subscribers to a stream of `short[]` buffers."},
+
+    {"h1": "IAudioStreamOutput: Continuous Play-out"},
+    {"p": "The third interface is the mirror of capture: a continuous *output*. Its summary draws the line against `IAudioPlayer` precisely: it 'plays a whole clip once (fine for an APRS beacon, useless for a live stream). This one is fed decoded PCM frames as they arrive and plays them back gaplessly.'"},
+    {"code": ["public interface IAudioStreamOutput", "{", "    void Start(int sampleRateHz, string? deviceName = null);", "    /// Queue one frame of 16-bit mono PCM for continuous play-out.", "    void Write(short[] pcmFrame);", "    void Stop();", "}"]},
+    {"p": "You `Start` the output at a rate, then `Write` frames as they arrive; the implementation queues and plays them gaplessly. On Windows that is NAudio's `BufferedWaveProvider`; on the Pi and Mac it is a raw-PCM pipe into `aplay`/`play`, which gives something subtle and valuable for free — **back-pressure**. When the OS tool's buffer is full, the `Write` to its stdin blocks, which paces the whole stream to real time without a single line of timing code. The remote-audio engine of Chapter 10 plays its decoded frames through exactly this interface."},
+
+    {"h1": "One Implementation Per Platform"},
+    {"p": "Each interface has one implementation per supported platform, and the division of labor is consistent: Windows uses the NAudio library in-process; macOS and Linux/Raspberry Pi shell out to the operating system's own command-line audio tools. That shell-out pattern is a deliberate choice — it avoids a native-library dependency on those platforms, and it reuses battle-tested system tools."},
+    {"table": {
+      "headers": ["Interface", "Windows", "macOS", "Linux / Pi"],
+      "widths": [1.9, 1.3, 1.6, 1.6],
+      "rows": [
+        ["IAudioPlayer", "NAudioPlayer", "MacAudioPlayer (afplay)", "LinuxAudioPlayer (aplay)"],
+        ["IAudioCapture", "NAudioCapture", "MacAudioCapture (SoX rec)", "LinuxAudioCapture (arecord)"],
+        ["IAudioStreamOutput", "NAudioStreamOutput", "MacStreamOutput (SoX play)", "LinuxStreamOutput (aplay)"]
+      ]
+    }},
+    {"p": "The Linux/Pi capture matters most of all, because the headless Raspberry Pi at the radio is the whole reason remote audio exists — it must capture the radio's RX audio to stream it. `LinuxAudioCapture`'s comment flags this: it 'is ESSENTIAL for the headless Pi server.' The shell-out implementations also fail honestly: `MacStreamOutput`'s comment notes it 'Requires SoX (brew install sox); if it isn't installed, Start throws a clear message' — a missing dependency produces a readable error, not a silent dead stream."},
+    {"callout": {"kind": "note", "label": "Jargon, in plain words", "text": "**NAudio** is a Windows audio library (used in-process). **afplay** is macOS's built-in clip player; **SoX** ('Sound eXchange', `rec`/`play`) is an installable Mac/Linux audio tool; **ALSA** (`arecord`/`aplay`) is Linux's standard audio system. **Shelling out** means launching one of these as a separate process and piping PCM to or from it, rather than linking a library."}},
+
+    {"h1": "The Factory: One Place to Choose"},
+    {"p": "With three interfaces and three platforms each, there are nine concrete classes — and the rule that makes this safe is that *callers name none of them*. Exactly one place in the program chooses, the `AudioDevices` factory, and its three methods are the whole decision:"},
+    {"code": ["public static IAudioPlayer CreatePlayer()", "{", "    if (OperatingSystem.IsWindows()) return new NAudioPlayer();", "    if (OperatingSystem.IsMacOS()) return new MacAudioPlayer();", "    return new LinuxAudioPlayer(); // Linux / Raspberry Pi", "}", "", "public static IAudioCapture CreateCapture()", "{", "    if (OperatingSystem.IsWindows()) return new NAudioCapture();", "    if (OperatingSystem.IsLinux()) return new LinuxAudioCapture(); // incl. Raspberry Pi", "    return new MacAudioCapture(); // macOS (SoX `rec`)", "}"]},
+    {"p": "Every construction site in the app and in the headless Pi server calls `AudioDevices.CreatePlayer()` / `CreateCapture()` / `CreateStreamOutput()` and gets back an interface. The `OperatingSystem.Is...` checks live here and nowhere else, so adding or fixing a platform is a one-file change, and no caller can accidentally hardcode the wrong one — in principle. The reason this is stated so firmly is that once, a caller did."},
+
+    {"h1": "The Cross-Platform Bug That Taught the Rule"},
+    {"p": "The factory's own comment records the incident that justifies its existence: 'a hardcoded `new NAudioPlayer()` once crashed macOS.' The full story is a textbook cross-platform failure. `MainWindowViewModel` was correctly fixed to use the platform-aware selection, but a *second* construction site — `SettingsViewModel` — still had a hardcoded `new NAudioPlayer()`. On Windows everything worked. On macOS the app ran fine until the user clicked Settings, at which point constructing the Windows-only `NAudioPlayer` threw `PlatformNotSupportedException` and took down the whole app."},
+    {"callout": {"kind": "important", "label": "Why it matters", "text": "The test suite did not catch it — `NAudioPlayerTests` correctly skips on non-Windows, so nothing failed in CI. It only surfaced by running the real app on a Mac and clicking the one window that happened to build audio a second way. That is the signature of a platform-selection bug: invisible on the development platform, invisible to tests that skip off-platform, fatal the moment a second construction site is reached on the other OS."}},
+    {"p": "Two rules came out of it, both now in CLAUDE.md and both enforced by the factory. First: **there is exactly one place that chooses a platform implementation.** Second, the operational corollary: when you introduce a new platform-specific implementation, grep the whole codebase for the old concrete type's name to find every construction site, and do not consider the port done until you have run the real app on the non-default platform and clicked through every window that might touch it. A green test suite is not evidence here; a running Mac is."},
+
+    {"h1": "Reframing: FrameAccumulator"},
+    {"p": "One small helper bridges capture and the codec, and it exists because of a mismatch: audio devices hand back buffers of whatever size they please, but Opus (Chapter 10) needs exactly a fixed number of samples per encode. `FrameAccumulator` absorbs that mismatch — you `Add` whatever arrived, and it returns every complete fixed-size frame it can form, keeping the leftover for next time:"},
+    {"code": ["public List<short[]> Add(short[] samples)", "{", "    _buffer.AddRange(samples);", "    var frames = new List<short[]>();", "    while (_buffer.Count >= _frameSize)", "    {", "        frames.Add(_buffer.GetRange(0, _frameSize).ToArray());", "        _buffer.RemoveRange(0, _frameSize);", "    }", "    return frames;", "}"]},
+    {"p": "It is deliberately tiny and single-producer (the comment warns it is 'Not thread-safe — call from a single producer (the capture callback)'), because that is exactly how it is used: the one capture callback feeds it, and it emits codec-sized frames. It is the join between 'the device's idea of a buffer' and 'the codec's idea of a frame,' and keeping that conversion in one obvious place keeps both sides simple."},
+    {"callout": {"kind": "important", "label": "Design takeaways", "text": "Audio is three narrow interfaces, not one wide one, because playing a clip, reading a stream, and playing a stream are genuinely different shapes. Each has one implementation per platform (NAudio on Windows; OS tools shelled out on Mac/Linux/Pi), and exactly one factory chooses between them. The shell-out outputs get real-time back-pressure for free, and missing tools fail with a clear message. `FrameAccumulator` reframes device buffers into codec frames at a single, single-threaded seam."}},
+    {"callout": {"kind": "warning", "label": "Maintainer's rule", "text": "Never construct a concrete audio class directly — always go through `AudioDevices`. When you add or change a platform implementation, grep for every construction site of the type you are touching, and prove the change by running the real app on the non-default platform, not just by a test suite that skips off-platform. That exact gap (a stray `new NAudioPlayer()` in a second view-model) once crashed macOS; the factory exists so it cannot happen again."}}
+  ]
+}

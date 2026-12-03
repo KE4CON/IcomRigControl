@@ -1,0 +1,65 @@
+{
+  "order": 8,
+  "title": "Remote Over the Network (Phase 9)",
+  "subtitle": "Operating the radio across a network by relaying raw CI-V bytes over TCP — gated by a mandatory token, and slotting into the transport seam so the rest of the app never knows the radio isn't local.",
+  "in_this_chapter": [
+    "The idea: the radio, over TCP",
+    "The three pieces",
+    "The auth handshake",
+    "The token, validated safely",
+    "The server: relay and resilience",
+    "The client transport",
+    "Two write gates, one hazard",
+    "What this is not"
+  ],
+  "blocks": [
+    {"callout": {"kind": "note", "label": "What this is / What it's for", "text": "Phase 9 lets the radio sit on a Raspberry Pi somewhere and be operated across a network. This chapter covers the three small classes that do it — a wire protocol, a server that relays CI-V bytes, and a client transport — and why the design barely touches the rest of the program: the remote connection is just another `ICivTransport`."}},
+    {"callout": {"kind": "tip", "label": "In one sentence", "text": "A `CivTcpServer` next to the radio relays raw CI-V bytes to and from a network client after a mandatory token handshake, and the client side is a `TcpCivTransport` that the Transceiver cannot tell apart from a local serial port."}},
+
+    {"h1": "The Idea: the Radio, Over TCP"},
+    {"p": "Remote operation could have been a sprawling feature touching every layer. It is not, because of the transport seam from Chapter 4. A CI-V frame is just bytes; the transport moves bytes; so 'the radio is across the network' reduces to 'the bytes travel over TCP instead of a USB cable.' Everything above the transport — the Transceiver, the meters, every Service — runs identically whether the radio is on the desk or on a Pi across a VPN."},
+    {"callout": {"kind": "note", "label": "Jargon, in plain words", "text": "**TCP** is the reliable stream protocol the internet is built on. **44Net / AMPRNet** is amateur radio's own IP network — a real-world reason a radio server might be reachable by more than the operator's own LAN, which is why authentication is mandatory. A **token** here is a shared secret string the client must present to be allowed to control the radio."}},
+
+    {"h1": "The Three Pieces"},
+    {"p": "The whole feature is three classes in the RigModel layer:"},
+    {"table": {
+      "headers": ["Class", "Runs", "Role"],
+      "widths": [1.9, 1.3, 3.3],
+      "rows": [
+        ["CivNetworkProtocol", "both ends", "The wire protocol: the AUTH handshake format and token validation."],
+        ["CivTcpServer", "at the radio", "Wraps the radio's real transport, listens for TCP clients, relays CI-V after auth."],
+        ["TcpCivTransport", "at the operator", "An ICivTransport that connects to the server — stands in for the serial port."]
+      ]
+    }},
+    {"p": "The server lives in RigModel because it wraps an `ICivTransport`; the client transport lives there too because it *is* one. Neither needs anything from the Services or UI above."},
+
+    {"h1": "The Auth Handshake"},
+    {"p": "Before any CI-V byte is relayed, the client must authenticate. The protocol is deliberately tiny: the client sends `AUTH:` followed by the token, and the server replies `AUTH_OK` or `AUTH_FAIL`. The server enforces this as step one of every connection:"},
+    {"code": ["// Step 1: require a valid auth handshake before relaying anything.", "int authBytesRead = await stream.ReadAsync(authBuffer, serverCt);", "var authRequest = authBuffer[..authBytesRead];", "", "if (!CivNetworkProtocol.TryParseAuthRequest(authRequest, out string? providedToken) ||", "    !CivNetworkProtocol.ValidateToken(_authToken, providedToken!))", "{", "    await stream.WriteAsync(CivNetworkProtocol.AuthFailureResponse, serverCt);", "    return;   // refuse to relay anything", "}", "await stream.WriteAsync(CivNetworkProtocol.AuthSuccessResponse, serverCt);"]},
+    {"p": "The client side mirrors it in `TcpCivTransport.OpenAsync`: connect, send the AUTH request, and if the reply is not `AUTH_OK`, throw and tear the connection down rather than report itself open. Authentication is thus a precondition of the connection being usable at all, on both ends."},
+
+    {"h1": "The Token, Validated Safely"},
+    {"p": "Token validation is small but careful, because it guards remote control of a live transmitter. Two precautions stand out:"},
+    {"code": ["public static bool ValidateToken(string expectedToken, string providedToken)", "{", "    if (string.IsNullOrEmpty(expectedToken))", "    {", "        // An unset/blank expected token must never validate — prevents", "        // accidentally running an open, unauthenticated server.", "        return false;", "    }", "    byte[] expectedBytes = Encoding.UTF8.GetBytes(expectedToken);", "    byte[] providedBytes = Encoding.UTF8.GetBytes(providedToken);", "    if (expectedBytes.Length != providedBytes.Length) return false;", "    return CryptographicOperations.FixedTimeEquals(expectedBytes, providedBytes);", "}"]},
+    {"p": "First, a **blank expected token never validates** — so a server started without a configured token is not an open relay; it rejects everyone instead. This is the enforcement behind the project rule 'never run a `CivTcpServer` with a blank/empty auth token.' Second, the comparison is **constant-time** (`CryptographicOperations.FixedTimeEquals`), so an attacker cannot learn the token a character at a time by measuring how long a comparison takes. These are modest measures, but they are the right ones for something that can key a transmitter from across a network."},
+    {"callout": {"kind": "important", "label": "Why it matters", "text": "An unauthenticated path to a transmitter is both a security problem and, in amateur radio, a licensing one — the control operator is responsible for what the station emits. Making a blank token fail closed, rather than fail open, means the dangerous default (no auth configured) is the safe one (nobody gets in), which is the correct direction for a fail-safe."}},
+
+    {"h1": "The Server: Relay and Resilience"},
+    {"p": "Once authenticated, `CivTcpServer` relays in both directions. It subscribes to the radio transport's `DataReceived` and writes those bytes out to the network client, and it reads bytes from the client and writes them to the radio:"},
+    {"code": ["// client -> radio", "int bytesRead = await stream.ReadAsync(relayBuffer, serverCt);", "if (bytesRead == 0) break; // client disconnected", "await _radioTransport.WriteAsync(relayBuffer[..bytesRead], serverCt);"]},
+    {"p": "Resilience is woven through it with the same discipline as the Transceiver's loops. The accept loop never lets one bad accept take down the listener; each client runs on its own task; and one client's error is caught so it cannot crash the server for the others. When a client disconnects, the `finally` unsubscribes its radio-data handler, so a dropped client leaves no dangling subscription on the radio transport. A headless Pi running this server is meant to stay up unattended, so no single network mishap is allowed to end the service."},
+
+    {"h1": "The Client Transport"},
+    {"p": "`TcpCivTransport` is the quiet triumph of the whole design. Its summary says it outright: 'From Transceiver's perspective this is indistinguishable from `SerialCivTransport` — the rest of the application works unchanged whether the radio is local or remote.' It implements the same four-method `ICivTransport` interface, connecting to the server and authenticating in `OpenAsync`, raising received bytes on `DataReceived`, and sending on `WriteAsync`. The Transceiver holds an `ICivTransport`; whether that reference is a serial port or a TCP client is a construction-time choice it never has to think about again."},
+
+    {"h1": "Two Write Gates, One Hazard"},
+    {"p": "Both the server and the client transport carry a write-gate semaphore, for the same reason `SerialCivTransport` does: a `NetworkStream`, like `SerialPort.Write`, forbids overlapping writes, and several sources write concurrently. On the client, the poll loop, scope loop, and UI commands all call `WriteAsync`. On the server, radio-data events fire back-to-back from the radio's read-loop thread, and the server records exactly what goes wrong without the gate:"},
+    {"code": ["// Radio data events fire back-to-back from the radio read-loop", "// thread; a NetworkStream forbids overlapping writes, so serialize", "// every write to this client through a per-connection gate. Without", "// it a burst (e.g. a scope sweep) makes the second WriteAsync throw,", "// and the swallowed exception silently drops that chunk of CI-V data."]},
+    {"p": "That comment is a small masterpiece of why-not-just-what: it names the trigger (a scope sweep's burst), the mechanism (overlapping writes throw), and the invisible consequence (a silently dropped chunk of CI-V data). It is the same bug class as the serial write gate in Chapter 4 — independent writers corrupting or losing a stream — recognized again in a new place and fixed the same way."},
+
+    {"h1": "What This Is Not"},
+    {"p": "One clarification saves a future maintainer confusion. `CivTcpServer` relays *raw CI-V bytes* to another IcomRigControl client — it is a proprietary auth-plus-relay link, not a general rig-control server. Programs like WSJT-X or N1MM, which speak the Hamlib network protocol, cannot use it. A Hamlib-compatible server (so third-party software could use IcomRigControl as its radio) is a separate, deliberately deferred idea on the version-2 list; it would sit alongside this, not replace it. Phase 9 is specifically about operating IcomRigControl's own radio from another copy of IcomRigControl, over a network."},
+    {"callout": {"kind": "important", "label": "Design takeaways", "text": "Remote operation is three small classes because the transport seam did the heavy lifting: the network link is just another `ICivTransport`, indistinguishable upstream from serial. A mandatory token fails closed (blank never validates) and is compared in constant time. The server is built to stay up unattended — one client's trouble never ends the service — and both ends serialize their network writes to dodge the overlapping-write hazard."}},
+    {"callout": {"kind": "warning", "label": "Maintainer's rule", "text": "Never allow an unauthenticated relay path: a blank token must fail closed, and auth must precede any byte relay. Keep every `NetworkStream` write behind its gate — a burst that throws and gets swallowed silently drops CI-V data, the hardest kind of bug to notice. And keep `TcpCivTransport` a faithful `ICivTransport`; the moment it needs special-casing upstream, the local-or-remote transparency that makes this feature cheap is gone."}}
+  ]
+}

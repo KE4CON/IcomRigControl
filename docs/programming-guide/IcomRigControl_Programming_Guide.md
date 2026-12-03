@@ -876,3 +876,270 @@ The code does not oversell itself, and neither should this book. As `MorseDecode
 > **Design takeaways** — The radio won't decode for you, so both modes decode from audio. Each splits into a stateful Goertzel DSP front end and a pure, audio-free back end, and it is the back end's purity that makes the logic exhaustively testable. Modulator mirrors give offline round-trip proofs; adaptive tracking (CW speed, AGC/QSB; RTTY per-character re-sync) handles real signals; and the limits are stated plainly rather than papered over.
 
 > **Maintainer's rule** — Keep the back end audio-free. The moment `MorseDecoder` or the Baudot mapping starts touching samples, you lose the hand-built-case tests that keep them honest. Put all DSP in the front-end detector, keep the logic pure, and prove any decoder change with a round-trip against its own modulator — and when you score candidates (as auto-detect once did), check that your score cannot reward a wrong answer.
+
+
+# 8. Remote Over the Network (Phase 9)
+
+*Operating the radio across a network by relaying raw CI-V bytes over TCP — gated by a mandatory token, and slotting into the transport seam so the rest of the app never knows the radio isn't local.*
+
+> **What this is / What it's for** — Phase 9 lets the radio sit on a Raspberry Pi somewhere and be operated across a network. This chapter covers the three small classes that do it — a wire protocol, a server that relays CI-V bytes, and a client transport — and why the design barely touches the rest of the program: the remote connection is just another `ICivTransport`.
+
+> **In one sentence** — A `CivTcpServer` next to the radio relays raw CI-V bytes to and from a network client after a mandatory token handshake, and the client side is a `TcpCivTransport` that the Transceiver cannot tell apart from a local serial port.
+
+
+## The Idea: the Radio, Over TCP
+
+Remote operation could have been a sprawling feature touching every layer. It is not, because of the transport seam from Chapter 4. A CI-V frame is just bytes; the transport moves bytes; so 'the radio is across the network' reduces to 'the bytes travel over TCP instead of a USB cable.' Everything above the transport — the Transceiver, the meters, every Service — runs identically whether the radio is on the desk or on a Pi across a VPN.
+
+> **Jargon, in plain words** — **TCP** is the reliable stream protocol the internet is built on. **44Net / AMPRNet** is amateur radio's own IP network — a real-world reason a radio server might be reachable by more than the operator's own LAN, which is why authentication is mandatory. A **token** here is a shared secret string the client must present to be allowed to control the radio.
+
+
+## The Three Pieces
+
+The whole feature is three classes in the RigModel layer:
+
+| Class | Runs | Role |
+| --- | --- | --- |
+| CivNetworkProtocol | both ends | The wire protocol: the AUTH handshake format and token validation. |
+| CivTcpServer | at the radio | Wraps the radio's real transport, listens for TCP clients, relays CI-V after auth. |
+| TcpCivTransport | at the operator | An ICivTransport that connects to the server — stands in for the serial port. |
+
+The server lives in RigModel because it wraps an `ICivTransport`; the client transport lives there too because it *is* one. Neither needs anything from the Services or UI above.
+
+
+## The Auth Handshake
+
+Before any CI-V byte is relayed, the client must authenticate. The protocol is deliberately tiny: the client sends `AUTH:` followed by the token, and the server replies `AUTH_OK` or `AUTH_FAIL`. The server enforces this as step one of every connection:
+
+```
+// Step 1: require a valid auth handshake before relaying anything.
+int authBytesRead = await stream.ReadAsync(authBuffer, serverCt);
+var authRequest = authBuffer[..authBytesRead];
+
+if (!CivNetworkProtocol.TryParseAuthRequest(authRequest, out string? providedToken) ||
+    !CivNetworkProtocol.ValidateToken(_authToken, providedToken!))
+{
+    await stream.WriteAsync(CivNetworkProtocol.AuthFailureResponse, serverCt);
+    return;   // refuse to relay anything
+}
+await stream.WriteAsync(CivNetworkProtocol.AuthSuccessResponse, serverCt);
+```
+
+The client side mirrors it in `TcpCivTransport.OpenAsync`: connect, send the AUTH request, and if the reply is not `AUTH_OK`, throw and tear the connection down rather than report itself open. Authentication is thus a precondition of the connection being usable at all, on both ends.
+
+
+## The Token, Validated Safely
+
+Token validation is small but careful, because it guards remote control of a live transmitter. Two precautions stand out:
+
+```
+public static bool ValidateToken(string expectedToken, string providedToken)
+{
+    if (string.IsNullOrEmpty(expectedToken))
+    {
+        // An unset/blank expected token must never validate — prevents
+        // accidentally running an open, unauthenticated server.
+        return false;
+    }
+    byte[] expectedBytes = Encoding.UTF8.GetBytes(expectedToken);
+    byte[] providedBytes = Encoding.UTF8.GetBytes(providedToken);
+    if (expectedBytes.Length != providedBytes.Length) return false;
+    return CryptographicOperations.FixedTimeEquals(expectedBytes, providedBytes);
+}
+```
+
+First, a **blank expected token never validates** — so a server started without a configured token is not an open relay; it rejects everyone instead. This is the enforcement behind the project rule 'never run a `CivTcpServer` with a blank/empty auth token.' Second, the comparison is **constant-time** (`CryptographicOperations.FixedTimeEquals`), so an attacker cannot learn the token a character at a time by measuring how long a comparison takes. These are modest measures, but they are the right ones for something that can key a transmitter from across a network.
+
+> **Why it matters** — An unauthenticated path to a transmitter is both a security problem and, in amateur radio, a licensing one — the control operator is responsible for what the station emits. Making a blank token fail closed, rather than fail open, means the dangerous default (no auth configured) is the safe one (nobody gets in), which is the correct direction for a fail-safe.
+
+
+## The Server: Relay and Resilience
+
+Once authenticated, `CivTcpServer` relays in both directions. It subscribes to the radio transport's `DataReceived` and writes those bytes out to the network client, and it reads bytes from the client and writes them to the radio:
+
+```
+// client -> radio
+int bytesRead = await stream.ReadAsync(relayBuffer, serverCt);
+if (bytesRead == 0) break; // client disconnected
+await _radioTransport.WriteAsync(relayBuffer[..bytesRead], serverCt);
+```
+
+Resilience is woven through it with the same discipline as the Transceiver's loops. The accept loop never lets one bad accept take down the listener; each client runs on its own task; and one client's error is caught so it cannot crash the server for the others. When a client disconnects, the `finally` unsubscribes its radio-data handler, so a dropped client leaves no dangling subscription on the radio transport. A headless Pi running this server is meant to stay up unattended, so no single network mishap is allowed to end the service.
+
+
+## The Client Transport
+
+`TcpCivTransport` is the quiet triumph of the whole design. Its summary says it outright: 'From Transceiver's perspective this is indistinguishable from `SerialCivTransport` — the rest of the application works unchanged whether the radio is local or remote.' It implements the same four-method `ICivTransport` interface, connecting to the server and authenticating in `OpenAsync`, raising received bytes on `DataReceived`, and sending on `WriteAsync`. The Transceiver holds an `ICivTransport`; whether that reference is a serial port or a TCP client is a construction-time choice it never has to think about again.
+
+
+## Two Write Gates, One Hazard
+
+Both the server and the client transport carry a write-gate semaphore, for the same reason `SerialCivTransport` does: a `NetworkStream`, like `SerialPort.Write`, forbids overlapping writes, and several sources write concurrently. On the client, the poll loop, scope loop, and UI commands all call `WriteAsync`. On the server, radio-data events fire back-to-back from the radio's read-loop thread, and the server records exactly what goes wrong without the gate:
+
+```
+// Radio data events fire back-to-back from the radio read-loop
+// thread; a NetworkStream forbids overlapping writes, so serialize
+// every write to this client through a per-connection gate. Without
+// it a burst (e.g. a scope sweep) makes the second WriteAsync throw,
+// and the swallowed exception silently drops that chunk of CI-V data.
+```
+
+That comment is a small masterpiece of why-not-just-what: it names the trigger (a scope sweep's burst), the mechanism (overlapping writes throw), and the invisible consequence (a silently dropped chunk of CI-V data). It is the same bug class as the serial write gate in Chapter 4 — independent writers corrupting or losing a stream — recognized again in a new place and fixed the same way.
+
+
+## What This Is Not
+
+One clarification saves a future maintainer confusion. `CivTcpServer` relays *raw CI-V bytes* to another IcomRigControl client — it is a proprietary auth-plus-relay link, not a general rig-control server. Programs like WSJT-X or N1MM, which speak the Hamlib network protocol, cannot use it. A Hamlib-compatible server (so third-party software could use IcomRigControl as its radio) is a separate, deliberately deferred idea on the version-2 list; it would sit alongside this, not replace it. Phase 9 is specifically about operating IcomRigControl's own radio from another copy of IcomRigControl, over a network.
+
+> **Design takeaways** — Remote operation is three small classes because the transport seam did the heavy lifting: the network link is just another `ICivTransport`, indistinguishable upstream from serial. A mandatory token fails closed (blank never validates) and is compared in constant time. The server is built to stay up unattended — one client's trouble never ends the service — and both ends serialize their network writes to dodge the overlapping-write hazard.
+
+> **Maintainer's rule** — Never allow an unauthenticated relay path: a blank token must fail closed, and auth must precede any byte relay. Keep every `NetworkStream` write behind its gate — a burst that throws and gets swallowed silently drops CI-V data, the hardest kind of bug to notice. And keep `TcpCivTransport` a faithful `ICivTransport`; the moment it needs special-casing upstream, the local-or-remote transparency that makes this feature cheap is gone.
+
+
+# 9. Audio Architecture
+
+*Three small audio interfaces — play a clip, capture a stream, play a stream — each with a per-platform implementation, and a single factory that is the only place in the program allowed to choose between them.*
+
+> **What this is / What it's for** — Several features need audio — the APRS beacon plays a clip, CW/RTTY decode and remote audio capture a stream, remote audio plays a stream back. This chapter covers the three narrow interfaces those features share, the per-platform implementations behind each (Windows via NAudio; macOS and Linux/Pi by shelling out to the OS's own audio tools), and the one factory that keeps every construction site platform-correct — the discipline a real macOS crash taught the project.
+
+> **In one sentence** — Audio is split into three single-purpose interfaces — `IAudioPlayer` (play a clip once), `IAudioCapture` (read a stream), `IAudioStreamOutput` (play a stream continuously) — and `AudioDevices` is the single factory that picks the right platform implementation, so no caller ever names a concrete audio class.
+
+
+## Why Audio Is Three Interfaces, Not One
+
+It would be tempting to have one 'Audio' service. The code deliberately does not, because the features need genuinely different shapes of audio, and conflating them produces an interface that is wrong for every caller. There are exactly three needs, and three interfaces:
+
+| Interface | Shape | Who needs it |
+| --- | --- | --- |
+| IAudioPlayer | Play a whole clip once, then done. | APRS beacon, RTTY one-shot send. |
+| IAudioCapture | Read an endless input stream, buffer by buffer. | CW/RTTY decode, Band DVR, remote-audio RX, web RX. |
+| IAudioStreamOutput | Play an endless output stream, frame by frame, gaplessly. | Remote-audio RX play-out, web TX into the radio. |
+
+The distinction between the one-shot player and the continuous output is the one worth dwelling on. `IAudioPlayer.PlayAsync` takes a complete `float[]` of samples — perfect for a beacon, where you generate the whole tone burst, play it, and stop. A live remote-audio stream has no 'whole clip': frames arrive from the network forever, and must be played back-to-back without a gap or a click. Trying to serve that with the one-shot player would mean replaying tiny clips in a loop — exactly the gaps and glitches a stream must avoid. So the continuous case got its own interface rather than a contorted use of the first.
+
+> **Jargon, in plain words** — **PCM** (pulse-code modulation) is raw, uncompressed audio — just a list of sample values. **16-bit mono PCM** is one channel of samples, each a 16-bit integer, which is what every interface here moves. **Gapless** play-out means each frame starts exactly where the last ended, with no silence or click between — essential for a live stream, irrelevant for a one-shot clip.
+
+
+## IAudioPlayer: Play a Clip Once
+
+The oldest and simplest interface. Its own summary states the point of having an interface at all: 'so callers (like AprsBeaconService) don't depend on NAudio directly.'
+
+```
+public interface IAudioPlayer
+{
+    bool IsPlaying { get; }
+    Task PlayAsync(float[] samples, int sampleRateHz, string? deviceName = null);
+    void Stop();
+    List<string> GetAvailableDevices();
+}
+```
+
+`PlayAsync` takes the complete sample array and a rate; `GetAvailableDevices` lets the UI offer a device picker; `Stop` cuts a clip short. Nothing here knows whether the samples will come out of a Windows sound card or a macOS `afplay` process — that is the implementation's problem, and the caller's blessing. `AudioTransmitter` (Chapter 14) builds its safe key-play-unkey discipline directly on this interface, which is why the beacon and the RTTY one-shot send are both one small layer above `IAudioPlayer`.
+
+
+## IAudioCapture: the Missing Half
+
+`IAudioPlayer` only plays. For a long time that was all the program could do with audio, and it was a real limit: you cannot decode CW, stream RX audio to a phone, or run the Band DVR without *capturing* audio from the radio's USB sound card. `IAudioCapture` is that missing half, introduced for Phase 12, and its comment says so outright: 'the missing half of the audio stack for Phase 12 remote audio (IAudioPlayer only plays).'
+
+```
+public interface IAudioCapture
+{
+    bool IsCapturing { get; }
+    /// Raised for each captured buffer of 16-bit mono PCM at the started rate.
+    event EventHandler<short[]>? SamplesCaptured;
+    void Start(int sampleRateHz, string? deviceName = null);
+    void Stop();
+    List<string> GetAvailableDevices();
+}
+```
+
+Capture is event-driven, not call-and-return: you `Start` it, and it raises `SamplesCaptured` with a buffer of `short[]` PCM for as long as it runs. The buffer size is whatever the device hands back — which is exactly why `FrameAccumulator` (below) exists to reframe it. One capture feeds many consumers across the program: the CW decoder, the RTTY decoder, the Band DVR's ring buffer, and the remote-audio and web-remote RX paths are all just subscribers to a stream of `short[]` buffers.
+
+
+## IAudioStreamOutput: Continuous Play-out
+
+The third interface is the mirror of capture: a continuous *output*. Its summary draws the line against `IAudioPlayer` precisely: it 'plays a whole clip once (fine for an APRS beacon, useless for a live stream). This one is fed decoded PCM frames as they arrive and plays them back gaplessly.'
+
+```
+public interface IAudioStreamOutput
+{
+    void Start(int sampleRateHz, string? deviceName = null);
+    /// Queue one frame of 16-bit mono PCM for continuous play-out.
+    void Write(short[] pcmFrame);
+    void Stop();
+}
+```
+
+You `Start` the output at a rate, then `Write` frames as they arrive; the implementation queues and plays them gaplessly. On Windows that is NAudio's `BufferedWaveProvider`; on the Pi and Mac it is a raw-PCM pipe into `aplay`/`play`, which gives something subtle and valuable for free — **back-pressure**. When the OS tool's buffer is full, the `Write` to its stdin blocks, which paces the whole stream to real time without a single line of timing code. The remote-audio engine of Chapter 10 plays its decoded frames through exactly this interface.
+
+
+## One Implementation Per Platform
+
+Each interface has one implementation per supported platform, and the division of labor is consistent: Windows uses the NAudio library in-process; macOS and Linux/Raspberry Pi shell out to the operating system's own command-line audio tools. That shell-out pattern is a deliberate choice — it avoids a native-library dependency on those platforms, and it reuses battle-tested system tools.
+
+| Interface | Windows | macOS | Linux / Pi |
+| --- | --- | --- | --- |
+| IAudioPlayer | NAudioPlayer | MacAudioPlayer (afplay) | LinuxAudioPlayer (aplay) |
+| IAudioCapture | NAudioCapture | MacAudioCapture (SoX rec) | LinuxAudioCapture (arecord) |
+| IAudioStreamOutput | NAudioStreamOutput | MacStreamOutput (SoX play) | LinuxStreamOutput (aplay) |
+
+The Linux/Pi capture matters most of all, because the headless Raspberry Pi at the radio is the whole reason remote audio exists — it must capture the radio's RX audio to stream it. `LinuxAudioCapture`'s comment flags this: it 'is ESSENTIAL for the headless Pi server.' The shell-out implementations also fail honestly: `MacStreamOutput`'s comment notes it 'Requires SoX (brew install sox); if it isn't installed, Start throws a clear message' — a missing dependency produces a readable error, not a silent dead stream.
+
+> **Jargon, in plain words** — **NAudio** is a Windows audio library (used in-process). **afplay** is macOS's built-in clip player; **SoX** ('Sound eXchange', `rec`/`play`) is an installable Mac/Linux audio tool; **ALSA** (`arecord`/`aplay`) is Linux's standard audio system. **Shelling out** means launching one of these as a separate process and piping PCM to or from it, rather than linking a library.
+
+
+## The Factory: One Place to Choose
+
+With three interfaces and three platforms each, there are nine concrete classes — and the rule that makes this safe is that *callers name none of them*. Exactly one place in the program chooses, the `AudioDevices` factory, and its three methods are the whole decision:
+
+```
+public static IAudioPlayer CreatePlayer()
+{
+    if (OperatingSystem.IsWindows()) return new NAudioPlayer();
+    if (OperatingSystem.IsMacOS()) return new MacAudioPlayer();
+    return new LinuxAudioPlayer(); // Linux / Raspberry Pi
+}
+
+public static IAudioCapture CreateCapture()
+{
+    if (OperatingSystem.IsWindows()) return new NAudioCapture();
+    if (OperatingSystem.IsLinux()) return new LinuxAudioCapture(); // incl. Raspberry Pi
+    return new MacAudioCapture(); // macOS (SoX `rec`)
+}
+```
+
+Every construction site in the app and in the headless Pi server calls `AudioDevices.CreatePlayer()` / `CreateCapture()` / `CreateStreamOutput()` and gets back an interface. The `OperatingSystem.Is...` checks live here and nowhere else, so adding or fixing a platform is a one-file change, and no caller can accidentally hardcode the wrong one — in principle. The reason this is stated so firmly is that once, a caller did.
+
+
+## The Cross-Platform Bug That Taught the Rule
+
+The factory's own comment records the incident that justifies its existence: 'a hardcoded `new NAudioPlayer()` once crashed macOS.' The full story is a textbook cross-platform failure. `MainWindowViewModel` was correctly fixed to use the platform-aware selection, but a *second* construction site — `SettingsViewModel` — still had a hardcoded `new NAudioPlayer()`. On Windows everything worked. On macOS the app ran fine until the user clicked Settings, at which point constructing the Windows-only `NAudioPlayer` threw `PlatformNotSupportedException` and took down the whole app.
+
+> **Why it matters** — The test suite did not catch it — `NAudioPlayerTests` correctly skips on non-Windows, so nothing failed in CI. It only surfaced by running the real app on a Mac and clicking the one window that happened to build audio a second way. That is the signature of a platform-selection bug: invisible on the development platform, invisible to tests that skip off-platform, fatal the moment a second construction site is reached on the other OS.
+
+Two rules came out of it, both now in CLAUDE.md and both enforced by the factory. First: **there is exactly one place that chooses a platform implementation.** Second, the operational corollary: when you introduce a new platform-specific implementation, grep the whole codebase for the old concrete type's name to find every construction site, and do not consider the port done until you have run the real app on the non-default platform and clicked through every window that might touch it. A green test suite is not evidence here; a running Mac is.
+
+
+## Reframing: FrameAccumulator
+
+One small helper bridges capture and the codec, and it exists because of a mismatch: audio devices hand back buffers of whatever size they please, but Opus (Chapter 10) needs exactly a fixed number of samples per encode. `FrameAccumulator` absorbs that mismatch — you `Add` whatever arrived, and it returns every complete fixed-size frame it can form, keeping the leftover for next time:
+
+```
+public List<short[]> Add(short[] samples)
+{
+    _buffer.AddRange(samples);
+    var frames = new List<short[]>();
+    while (_buffer.Count >= _frameSize)
+    {
+        frames.Add(_buffer.GetRange(0, _frameSize).ToArray());
+        _buffer.RemoveRange(0, _frameSize);
+    }
+    return frames;
+}
+```
+
+It is deliberately tiny and single-producer (the comment warns it is 'Not thread-safe — call from a single producer (the capture callback)'), because that is exactly how it is used: the one capture callback feeds it, and it emits codec-sized frames. It is the join between 'the device's idea of a buffer' and 'the codec's idea of a frame,' and keeping that conversion in one obvious place keeps both sides simple.
+
+> **Design takeaways** — Audio is three narrow interfaces, not one wide one, because playing a clip, reading a stream, and playing a stream are genuinely different shapes. Each has one implementation per platform (NAudio on Windows; OS tools shelled out on Mac/Linux/Pi), and exactly one factory chooses between them. The shell-out outputs get real-time back-pressure for free, and missing tools fail with a clear message. `FrameAccumulator` reframes device buffers into codec frames at a single, single-threaded seam.
+
+> **Maintainer's rule** — Never construct a concrete audio class directly — always go through `AudioDevices`. When you add or change a platform implementation, grep for every construction site of the type you are touching, and prove the change by running the real app on the non-default platform, not just by a test suite that skips off-platform. That exact gap (a stray `new NAudioPlayer()` in a second view-model) once crashed macOS; the factory exists so it cannot happen again.

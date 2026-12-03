@@ -1,0 +1,79 @@
+{
+  "order": 5,
+  "title": "Reading the Radio: the Transceiver",
+  "subtitle": "The one class the rest of the program talks to — turning CI-V frames into clean C# properties and events, polling the meters, and guaranteeing it will never key a radio it has been told to keep quiet.",
+  "in_this_chapter": [
+    "The facade",
+    "Properties and events",
+    "Writing: the optimistic update",
+    "The transmit-inhibit guard",
+    "Reading: correlating a reply to a request",
+    "The polling loop and resilience",
+    "Receiving: ApplyFrame and the echo bug",
+    "Threading",
+    "Clean shutdown"
+  ],
+  "blocks": [
+    {"callout": {"kind": "note", "label": "What this is / What it's for", "text": "`Transceiver` is the top of the RigModel layer and the single class Services and the UI are allowed to talk to. This chapter shows how it presents the radio as ordinary C# — properties like `FrequencyHz` and events like `MeterUpdated` — while underneath it builds frames, polls meters on a background loop, correlates replies to requests over an event-based transport, and enforces the central 'won't transmit' guarantee."}},
+    {"callout": {"kind": "tip", "label": "In one sentence", "text": "The Transceiver is the façade over CI-V: it owns the transport, the frame builder, and the frame parser, and it converts 'the radio' into properties you read, methods you call, and events you subscribe to — with a hard guard that refuses to key the radio whenever transmit is inhibited."}},
+
+    {"h1": "The Facade"},
+    {"p": "Everything below the Transceiver — frames, BCD, the transport — exists to serve this class, and everything above it (Services, UI) goes through it. Its own summary says so: 'This is the only class that Services and UI should ever talk to directly.' It owns the three CivEngine pieces and wires itself to the transport's receive event in its constructor:"},
+    {"code": ["public Transceiver(ICivTransport transport, RadioModel model)", "{", "    _transport = transport;", "    _radioAddress = model switch", "    {", "        RadioModel.IC7300MK2 => CivCommands.Addr7300Mk2,", "        RadioModel.IC705 => CivCommands.Addr705,", "        _ => CivCommands.Addr7300", "    };", "    _builder = new CivFrameBuilder(_radioAddress);", "    _parser = new CivFrameParser();", "", "    _transport.DataReceived += OnDataReceived;", "}"]},
+    {"p": "This is the exact place the three-radio design pays off: the `RadioModel` enum maps to one of the three CI-V addresses, that address configures the builder, and nothing else in the class — or anywhere above it — mentions a specific radio again. Swap the enum value and the same code drives a different radio."},
+    {"callout": {"kind": "note", "label": "Jargon, in plain words", "text": "A **facade** is a single simple class that hides a more complicated subsystem behind it. A **property** is a value you read or set as if it were a field (`tx.FrequencyHz`). An **event** is something a class raises that others subscribe to, so they are notified when it happens (`tx.MeterUpdated += …`)."}},
+
+    {"h1": "Properties and Events"},
+    {"p": "The radio's state is exposed as properties with private setters — readable by anyone, writable only from inside the Transceiver, which keeps them a faithful mirror of the radio rather than something a caller can desync. Change notifications go out as events. The main ones:"},
+    {"table": {
+      "headers": ["Reads as a property", "Announces via an event"],
+      "widths": [3.2, 3.3],
+      "rows": [
+        ["FrequencyHz, Mode, PttActive", "FrequencyChanged, ModeChanged, PttChanged"],
+        ["SMeterDbm / SMeterS, RfPowerPercent, SwrRatio, AlcLevel, SupplyVoltage, CurrentDraw", "MeterUpdated (a single MeterSnapshot carrying all meters at once)"],
+        ["IsScopeRunning, CurrentSpanHz, LastWaveform", "WaveformUpdated (the latest decoded sweep)"],
+        ["IsConnected, TransmitInhibited", "— (polled / set directly)"]
+      ]
+    }},
+    {"p": "A consumer can either read a property on demand (the headless web server polls `FrequencyHz`) or subscribe to an event and react (the dashboard redraws meters on every `MeterUpdated`). Bundling all meters into one `MeterSnapshot` per poll, rather than firing six separate events, gives subscribers a single coherent picture of the radio at one instant."},
+
+    {"h1": "Writing: the Optimistic Update"},
+    {"p": "A write method follows one shape: build the frame, send it, update the mirrored property, raise the change event. Setting the frequency is the template:"},
+    {"code": ["public async Task SetFrequencyAsync(long hz, CancellationToken ct = default)", "{", "    var frame = _builder.SetFrequency(hz);", "    await _transport.WriteAsync(frame, ct);", "    FrequencyHz = hz;", "    FrequencyChanged?.Invoke(this, hz);", "}"]},
+    {"p": "This is an *optimistic* update: the property is set to the value just sent, on the assumption the radio accepted it, rather than waiting to read it back. That keeps the UI instant and the code simple. If the radio's own front panel changes the frequency instead, the periodic `RefreshFrequencyAndModeAsync` read brings the property back in line — so the optimistic value is a prediction that a later read confirms or corrects, never a permanent source of truth."},
+
+    {"h1": "The Transmit-Inhibit Guard"},
+    {"p": "The most safety-critical property is `TransmitInhibited`. When it is true, the Transceiver refuses to key the radio through any path — PTT, the CW keyer, voice memory, and therefore the APRS beacon and remote-audio transmit, which all key through these methods. Un-keying and stop commands are always allowed. The guard is a single early return at the top of every keying method:"},
+    {"code": ["public async Task SetPttAsync(bool transmit, CancellationToken ct = default)", "{", "    // Receive-only guard: refuse to KEY (always allow un-key, for safety).", "    if (transmit && TransmitInhibited) return;", "", "    var frame = _builder.SetPtt(transmit);", "    await _transport.WriteAsync(frame, ct);", "    PttActive = transmit;", "    PttChanged?.Invoke(this, transmit);", "}"]},
+    {"p": "`SendCwMessageAsync` and `SendVoiceMemoryAsync` carry the same `if (TransmitInhibited) return;` guard; the stop/abort and un-key paths deliberately do not, so the radio can always be silenced. Because every transmit path in the whole program is ultimately one of these Transceiver methods, this one property is a provable, central 'this program will not transmit' guarantee — the mechanism that lets IcomRigControl share a radio with another program (such as APRS-Command) by cleanly handing over who owns the air."},
+    {"callout": {"kind": "important", "label": "Why it matters", "text": "Transmit safety cannot be spread across the UI and every feature that keys the radio — each of those would be a place to forget the check. Routing all keying through the Transceiver and guarding it there makes the guarantee auditable: to prove the program can be silenced, you inspect these few methods, not the whole code base. Any new transmit feature MUST key through a guarded Transceiver method, never build its own PTT frame."}},
+
+    {"h1": "Reading: Correlating a Reply to a Request"},
+    {"p": "Reading is harder than writing because the transport is event-based: replies arrive later, on the receive event, not as a return value from the read. To offer a clean `await`-able read, the Transceiver parks a `TaskCompletionSource` for the reply it expects, sends the read, and waits with a timeout:"},
+    {"code": ["_pendingFreqResponse = new TaskCompletionSource<long>();", "await _transport.WriteAsync(_builder.ReadFrequency(), ct);", "var (freqOk, capturedFreq) = await WaitWithTimeout(_pendingFreqResponse.Task, 500, ct);", "_pendingFreqResponse = null;", "", "if (!freqOk)", "{", "    return null;   // no reply in 500 ms -> treat the channel as empty", "}"]},
+    {"p": "When the matching reply frame arrives, the receive path calls `_pendingFreqResponse?.TrySetResult(...)`, completing the awaited task. `WaitWithTimeout` races the reply against a `Task.Delay`, so a channel that never answers yields `null` after 500 ms rather than hanging. This is how `ReadMemoryChannelAsync` decides an empty memory channel from a programmed one — silence is the answer — and how `ReadAllMemoriesAsync` walks channels 1–99, keeping only those that respond."},
+    {"callout": {"kind": "note", "label": "Jargon, in plain words", "text": "A **TaskCompletionSource** is a promise you hold one end of: code can `await` its `.Task`, and some other code completes it later with `TrySetResult`. It is the standard way to turn an event-driven callback ('a reply arrived') into something you can `await` in a straight line."}},
+
+    {"h1": "The Polling Loop and Resilience"},
+    {"p": "Meters are not pushed by the radio; they must be asked for. `StartPolling(interval)` launches a background loop that, each tick, requests all six meters and raises one `MeterSnapshot`:"},
+    {"code": ["private async Task PollOnceAsync(CancellationToken ct)", "{", "    await _transport.WriteAsync(_builder.ReadSMeter(), ct);", "    await _transport.WriteAsync(_builder.ReadPower(), ct);", "    await _transport.WriteAsync(_builder.ReadSwr(), ct);", "    await _transport.WriteAsync(_builder.ReadAlc(), ct);", "    await _transport.WriteAsync(_builder.ReadVoltage(), ct);", "    await _transport.WriteAsync(_builder.ReadCurrent(), ct);", "    // … build MeterSnapshot from the latest decoded values, then:", "    MeterUpdated?.Invoke(this, snapshot);", "}"]},
+    {"p": "The loop that drives it is deliberately unkillable by a transient fault. A failed poll — a momentary USB hiccup, a malformed reply — is swallowed so the loop keeps running:"},
+    {"code": ["catch (OperationCanceledException)", "{", "    break;", "}", "catch", "{", "    // Swallow transient poll errors (per CLAUDE.md: log, don't crash the loop).", "}"]},
+    {"p": "This is the backup-of-record principle from Chapter 1 reaching into the meter loop: a service polling the radio must never throw back in a way that kills reception. Only cancellation breaks the loop; everything else is tolerated and retried on the next tick. The spectrum-scope loop (`ScopeLoopAsync`) follows the identical pattern."},
+
+    {"h1": "Receiving: ApplyFrame and the Echo Bug"},
+    {"p": "Incoming bytes flow from the transport's `DataReceived` event into `OnDataReceived`, which feeds them to the parser to split into complete frames, then hands each to `ApplyFrame`. `ApplyFrame` is a switch on the command byte that decodes the payload, updates the right property, raises the right event, and completes any pending read. Two defensive details in it earned their comments the hard way."},
+    {"p": "First, **echo suppression**. On the IC-7300's CI-V bus — including over USB — every byte the controller sends is echoed back. An echoed request (say, our own `ReadFrequency`) comes back carrying the controller's address in its From field and no data. Acting on it is wrong, and for an echoed `ReadFrequency` it was once fatal:"},
+    {"code": ["// Genuine radio replies always come From the radio.", "if (frame.From == CivCommands.AddrController)", "    return;"]},
+    {"p": "The comment records the incident: an echoed `ReadFrequency` with empty data used to crash `BcdCodec.DecodeFrequency` with an index-out-of-range that escaped the read loop and killed all further reception. Second, and belt-and-suspenders to the same end, the frequency case guards the payload length before decoding (`if (frame.Data.Length >= 5)`), and the mode and PTT cases check for a non-empty payload, so a short or malformed reply can never crash the receive path."},
+    {"callout": {"kind": "important", "label": "Why it matters", "text": "A crash on the receive thread does not just drop one reply — it kills the loop that receives everything, silently, and the radio appears to go dead. The two guards here encode a rule the whole receive path lives by: a frame from the wire is untrusted input; validate its origin and its length before you act on it, because the cost of not doing so is total, quiet loss of reception."}},
+
+    {"h1": "Threading"},
+    {"p": "The polling and scope loops run on background threads (`Task.Run`), and the receive path runs on the transport's read thread. The Transceiver therefore raises its events on whatever background thread did the work, and — importantly — it never references any UI type to do so. That is the layer rule in Chapter 1 made physical: RigModel cannot reach for a dispatcher because it does not depend on the UI framework. Marshaling an event onto the UI thread before touching a control is the view-model's job, covered in the UI chapter. Keeping that concern out of the Transceiver is exactly what lets the class be tested with no UI present."},
+
+    {"h1": "Clean Shutdown"},
+    {"p": "`DisposeAsync` stops the loops, then *awaits* them so shutdown does not leave fire-and-forget tasks running against a transport that is about to be disposed, unsubscribes from the receive event, and disposes the transport. A cancellation exception while awaiting the stopped loops is expected and swallowed. The result is a radio model that starts cleanly, tolerates faults while running, and tears down without leaks."},
+    {"callout": {"kind": "important", "label": "Design takeaways", "text": "The Transceiver is the façade: the one class above CivEngine that Services and UI use. Writes are optimistic and event-announced; reads are correlated to requests with a TaskCompletionSource and a timeout; meters come from a resilient background poll that only cancellation can stop; incoming frames are validated for origin and length before use. All keying funnels through guarded methods so `TransmitInhibited` is a provable silence guarantee, and no UI type is ever referenced, so the whole class tests against a fake transport."}},
+    {"callout": {"kind": "warning", "label": "Maintainer's rule", "text": "Every new transmit path keys through a guarded Transceiver method — never build a PTT or keyer frame elsewhere. Every background loop catches its own transient errors and breaks only on cancellation. Every handler of a frame from the wire checks the frame's origin and payload length before acting. Break any of these and you lose, respectively, the transmit guarantee, the meter loop, or the entire receive path."}}
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "order": 4,
+  "title": "The Transport Seam",
+  "subtitle": "The one small interface that stands between the whole program and the physical radio — and is the reason the entire stack can be tested with no hardware attached.",
+  "in_this_chapter": [
+    "What the transport is",
+    "The interface",
+    "Why it is an interface",
+    "The four implementations",
+    "The serial transport",
+    "The write gate",
+    "The receive model"
+  ],
+  "blocks": [
+    {"callout": {"kind": "note", "label": "What this is / What it's for", "text": "Every byte to or from the radio passes through one tiny interface, `ICivTransport`. This chapter explains that interface, the four things that implement it (real serial, network, demo, and test fake), and the two details of the real serial version that matter most: how it serializes concurrent writers and how it delivers received bytes."}},
+    {"callout": {"kind": "tip", "label": "In one sentence", "text": "`ICivTransport` abstracts 'the connection to the radio' down to open, close, write, and a data-received event, so nothing above it depends on `System.IO.Ports` — and a fake transport can stand in for the radio in every test."}},
+
+    {"h1": "What the Transport Is"},
+    {"p": "The frame builder from Chapter 2 produces `byte[]` frames but never sends them anywhere — it has no I/O. Something has to actually carry those bytes down a wire to the radio and carry the radio's reply back. That something is the **transport**. It is the single point of contact between the program and the physical world, and it is deliberately tiny: four methods and one event."},
+    {"callout": {"kind": "note", "label": "Jargon, in plain words", "text": "A **transport** is the layer that moves bytes over a physical or network link, without understanding what they mean. A **seam** (a testing term) is a place where you can substitute one implementation for another without changing the code around it. `ICivTransport` is both: the transport, and the seam the tests exploit."}},
+
+    {"h1": "The Interface"},
+    {"p": "The whole contract lives in `IcomRigControl.CivEngine/ICivTransport.cs`:"},
+    {"code": ["public interface ICivTransport : IAsyncDisposable", "{", "    bool IsOpen { get; }", "", "    event EventHandler<byte[]>? DataReceived;", "", "    Task OpenAsync(CancellationToken ct = default);", "    Task CloseAsync();", "    Task WriteAsync(byte[] data, CancellationToken ct = default);", "}"]},
+    {"p": "That is the entire surface. You open the connection, you write frames to it, you subscribe to `DataReceived` to get bytes back, and you close (or dispose) it when done. Notice what is absent: there is no 'read a frame' method, no notion of a command or a reply, nothing about CI-V at all. The transport moves raw bytes; understanding them is the layer above's job. The interface's own XML summary states the purpose plainly — it exists 'so CivEngine and RigModel never depend on `System.IO.Ports` directly' and is 'what allows unit testing without real hardware attached.'"},
+
+    {"h1": "Why It Is an Interface"},
+    {"p": "A radio connection could have been a concrete class that opens a serial port directly. Making it an interface buys two things the project depends on heavily. First, **independence from the physical layer**: the radio might be reached over USB serial today and over a TCP network link tomorrow (Phase 9's remote mode), and neither CivEngine nor the Transceiver needs to know which — they hold an `ICivTransport` and call `WriteAsync`. Second, and more important, **testability**: because the seam is an interface, a test supplies a fake transport that records what was written and plays back canned replies, and the entire stack above — frame building, the Transceiver's read loop, the Services — runs exactly as it would against a real radio, at full speed, with nothing plugged in."},
+    {"callout": {"kind": "important", "label": "Why it matters", "text": "This one seam is why the project can carry hundreds of tests. Every test of the Transceiver, the loggers, the APRS beacon, and the network relay runs against a fake transport. Without the interface, testing any of that would require a radio on the bench and a human watching it. The seam converts 'manually verify on hardware' into 'assert the exact bytes in a unit test.'"}},
+
+    {"h1": "The Four Implementations"},
+    {"p": "Four classes implement `ICivTransport`, each for a different context:"},
+    {"table": {
+      "headers": ["Implementation", "Project", "Role"],
+      "widths": [1.8, 1.6, 3.1],
+      "rows": [
+        ["SerialCivTransport", "CivEngine", "The real thing: a USB/serial CI-V connection via System.IO.Ports."],
+        ["TcpCivTransport", "RigModel", "The Phase 9 network client — the radio reached over a TCP link instead of a local cable (its own chapter covers the protocol)."],
+        ["DemoCivTransport", "UI/Demo", "A canned-data stand-in used to demonstrate and screenshot the app with no radio."],
+        ["FakeCivTransport", "Tests", "The test double: records written frames and lets a test inject incoming bytes."]
+      ]
+    }},
+    {"p": "That the network client is just another transport is the quiet payoff of the design: remote operation did not require reworking the command layer, only a new implementation of this one interface. Everything above `ICivTransport` is identical whether the radio is on the desk or across the internet."},
+
+    {"h1": "The Serial Transport"},
+    {"p": "`SerialCivTransport` wraps `System.IO.Ports.SerialPort`. Opening configures the port to CI-V's defaults and starts a background read loop:"},
+    {"code": ["_port = new SerialPort(_portName, _baudRate)", "{", "    DataBits = 8,", "    Parity = Parity.None,", "    StopBits = StopBits.One,", "    Handshake = Handshake.None,", "    ReadTimeout = 500,", "    WriteTimeout = 500", "};", "_port.Open();", "", "_readCts = new CancellationTokenSource();", "_readTask = Task.Run(() => ReadLoopAsync(_readCts.Token), CancellationToken.None);"]},
+    {"p": "The default baud rate is 115200, and the framing is 8-N-1 (eight data bits, no parity, one stop bit) with no hardware handshake — the Icom CI-V defaults. The background `ReadLoopAsync` runs for the life of the connection, reading bytes as they arrive and raising them to subscribers; `CloseAsync` cancels that loop, closes and disposes the port, and tears down the cancellation source cleanly."},
+
+    {"h1": "The Write Gate"},
+    {"p": "One detail in `SerialCivTransport` is worth its own section because it is a real concurrency hazard, caught and commented in the code. Several parts of the program write to the radio independently and asynchronously — the meter poll loop, the spectrum-scope sweep loop, and user commands from the UI all call `WriteAsync` on their own schedules. `SerialPort.Write` is not safe for concurrent callers, so two frames written at once would interleave their bytes into a corrupt CI-V frame. A semaphore serializes them:"},
+    {"code": ["// SerialPort.Write is not safe for concurrent writers. The meter poll loop,", "// the scope sweep loop, and UI commands all write independently, so their", "// frames must be serialized or the bytes interleave into corrupt CI-V frames.", "private readonly SemaphoreSlim _writeGate = new(1, 1);", "", "public async Task WriteAsync(byte[] data, CancellationToken ct = default)", "{", "    if (_port is not { IsOpen: true })", "        throw new InvalidOperationException(\"Transport is not open.\");", "", "    await _writeGate.WaitAsync(ct);", "    try", "    {", "        _port.Write(data, 0, data.Length);", "    }", "    finally", "    {", "        _writeGate.Release();", "    }", "}"]},
+    {"p": "The `SemaphoreSlim(1, 1)` admits exactly one writer at a time; everyone else awaits their turn. The `try/finally` guarantees the gate is released even if the write throws, so one failed write can never deadlock every future one. This is the sort of bug that is invisible until the radio is busy — meters polling while the scope sweeps while the operator tunes — and then produces mysterious, intermittent corruption. Naming it in a comment at the gate keeps the next maintainer from 'simplifying' the semaphore away."},
+    {"callout": {"kind": "note", "label": "Jargon, in plain words", "text": "A **semaphore** is a gate that admits a fixed number of users at once; `(1, 1)` means one — a mutual-exclusion lock, held across an `await`. Serializing means the writes happen one after another, never overlapping, so each CI-V frame reaches the port whole."}},
+
+    {"h1": "The Receive Model"},
+    {"p": "The transport does not return replies from `WriteAsync`; instead it pushes received bytes to anyone listening on `DataReceived`. This event-based model fits CI-V's reality: the radio also sends unsolicited frames (it echoes commands on the shared bus, and it streams scope waveform data continuously), so a request/response return value would not capture everything that arrives. The Transceiver subscribes to `DataReceived`, accumulates bytes, splits them into complete `FE FE … FD` frames, and dispatches each — which is the subject of the next chapter."},
+    {"callout": {"kind": "important", "label": "Design takeaways", "text": "The transport is a four-method interface that moves raw bytes and nothing more. Keeping it that small is what lets serial, network, demo, and fake all satisfy it, and lets every layer above be tested against the fake. The serial implementation adds exactly two responsibilities of its own — a write gate so independent writers cannot corrupt a frame, and a background read loop that raises bytes as an event."}},
+    {"callout": {"kind": "warning", "label": "Maintainer's rule", "text": "Never let a layer above reach around the transport to touch `System.IO.Ports`, a socket, or any real device directly, and never add protocol meaning to the transport — it moves bytes, it does not know what they are. Keep `ICivTransport` tiny; every method you add is a method all four implementations (including the test fake) must honor, and the test fake is the whole point."}}
+  ]
+}

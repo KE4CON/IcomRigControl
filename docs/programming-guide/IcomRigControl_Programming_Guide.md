@@ -1143,3 +1143,261 @@ It is deliberately tiny and single-producer (the comment warns it is 'Not thread
 > **Design takeaways** — Audio is three narrow interfaces, not one wide one, because playing a clip, reading a stream, and playing a stream are genuinely different shapes. Each has one implementation per platform (NAudio on Windows; OS tools shelled out on Mac/Linux/Pi), and exactly one factory chooses between them. The shell-out outputs get real-time back-pressure for free, and missing tools fail with a clear message. `FrameAccumulator` reframes device buffers into codec frames at a single, single-threaded seam.
 
 > **Maintainer's rule** — Never construct a concrete audio class directly — always go through `AudioDevices`. When you add or change a platform implementation, grep for every construction site of the type you are touching, and prove the change by running the real app on the non-default platform, not just by a test suite that skips off-platform. That exact gap (a stray `new NAudioPlayer()` in a second view-model) once crashed macOS; the factory exists so it cannot happen again.
+
+
+# 10. The Remote Audio Engine (Phase 12)
+
+*Real-time, full-duplex radio audio over the network — Opus over UDP, a jitter buffer that reorders and conceals loss, and a symmetric link whose outbound and inbound halves are mirror images, all testable with fakes and no network.*
+
+> **What this is / What it's for** — Phase 12 streams the radio's receive audio to a remote operator and the operator's microphone back to the radio's transmit input, in real time, both directions at once — matching the core capability of Icom's own RS-BA1 remote software. This chapter covers the four pieces that make it work (codec, packet, jitter buffer, link) and why the whole thing can be tested over loopback with no radio and no real network.
+
+> **In one sentence** — `RemoteAudioLink` is a symmetric full-duplex engine — capture → reframe → Opus → UDP outbound, and UDP → jitter buffer → Opus → stream-output inbound — running identically on both ends, with capture and output injected so the network/codec path is provable with fakes.
+
+
+## The Hardest Service in the Project
+
+CLAUDE.md singles this phase out: do not bolt it onto earlier audio code casually; plan it as its own dedicated phase. The reason is that every other service in the program is either request/response (ask the radio, get an answer) or one-shot (generate a beacon, play it). Remote audio is neither. It is continuous, real-time, bidirectional, and loss-tolerant: packets arrive out of order, late, or not at all, and the stream must keep playing smoothly anyway. That is a genuinely different engineering problem, and it earned four new building blocks rather than an extension of the old ones.
+
+> **Jargon, in plain words** — **Full duplex** means both directions at once — you can hear the radio while your mic streams back. **UDP** sends small datagrams with no retransmission: fast, but packets can drop or reorder. **Opus** is a low-latency audio codec. **Jitter** is the variation in packet arrival time; a **jitter buffer** smooths it out. **PLC** (packet-loss concealment) synthesizes a plausible fill for a packet that never arrived.
+
+
+## The Pipeline, Both Directions
+
+The engine is best understood as two pipelines that are exact mirrors of each other. The link's own comment lays them out:
+
+```
+//   capture -> reframe -> Opus encode -> AudioPacket -> UDP send   (outbound)
+//   UDP recv -> parse -> JitterBuffer -> Opus decode -> stream output (inbound)
+```
+
+Outbound: audio captured from the sound card is reframed into codec-sized frames (`FrameAccumulator` from Chapter 9), Opus-encoded, wrapped in a sequence-numbered packet, and sent over UDP. Inbound: received datagrams are parsed, dropped into the jitter buffer by sequence, pulled in order at play-out time, Opus-decoded, and written to the continuous stream output. Every arrow has a dedicated class, and the symmetry is what lets one `RemoteAudioLink` type run unchanged on both ends.
+
+
+## The Codec: Pure-C# Opus
+
+`OpusAudioCodec` wraps Concentus, and the choice of Concentus specifically is a portability decision, stated in its summary: 'Concentus is a pure-C# Opus implementation, so this works on every platform the app targets — Windows, macOS, Linux, and the Raspberry Pi — with no native library.' A native Opus binding would have meant shipping and loading a platform-specific `.dll`/`.so`/`.dylib` on four platforms including ARM; a managed implementation sidesteps all of that. The codec is mono, VoIP-tuned, and frame-based:
+
+```
+public OpusAudioCodec(int sampleRate = 16000, int frameMilliseconds = 20)
+{
+    SampleRate = sampleRate;
+    FrameSize = sampleRate * frameMilliseconds / 1000;
+    _encoder = new OpusEncoder(sampleRate, 1, OpusApplication.OPUS_APPLICATION_VOIP);
+    _decoder = new OpusDecoder(sampleRate, 1);
+}
+```
+
+The defaults are a considered trade-off: 16 kHz wideband mono at 20 ms frames. The comment explains the rate — '16 kHz (wideband) is plenty for SSB/CW/AM radio audio and keeps bitrate low.' Communications-quality radio audio does not need 48 kHz hi-fi, and a lower rate means less bandwidth and lower latency over a marginal link. Encode and decode both work exactly one `FrameSize` frame at a time, which is why the accumulator upstream has to hand it precise frames. One more detail carries real weight: `Decode(null)` invokes Opus packet-loss concealment — passing null tells Opus to synthesize a fill for a lost frame rather than glitch.
+
+
+## The Packet: a Tiny RTP-style Header
+
+`AudioPacket` is six header bytes plus the Opus payload — a 16-bit sequence number and a 32-bit sample timestamp, big-endian, in the style of RTP (the real-time transport protocol used by VoIP everywhere). The sequence number detects loss and reordering; the timestamp drives play-out. Serialization is hand-rolled and explicit:
+
+```
+buf[0] = (byte)(Sequence >> 8);
+buf[1] = (byte)Sequence;
+buf[2] = (byte)(Timestamp >> 24);
+buf[3] = (byte)(Timestamp >> 16);
+buf[4] = (byte)(Timestamp >> 8);
+buf[5] = (byte)Timestamp;
+```
+
+Writing the bytes by hand (rather than relying on `BitConverter`, whose endianness follows the machine) pins the wire format to big-endian regardless of platform — the same never-leave-it-to-the-platform instinct as the BCD encoder in Chapter 3. `Parse` is defensive in the one way a UDP parser must be: a datagram shorter than the 6-byte header returns null rather than throwing, because a network peer can send you anything. A zero-length payload is legal and meaningful — it is a keepalive, as we will see.
+
+
+## The Jitter Buffer
+
+`JitterBuffer` is where loss-tolerance lives. UDP gives no ordering and no delivery guarantee, so received packets go into a `SortedDictionary` keyed by sequence number, and are pulled back out in order at play-out time. Three behaviors make it robust, all visible in `GetNext`:
+
+First, it **primes** — it waits until it holds `targetDepth` frames before releasing the first one, building a small cushion to absorb jitter (default depth 3). Second, it **conceals gaps**: if the next expected frame is missing but later frames are waiting, it returns null and advances the sequence anyway, so one lost packet costs one concealed frame, not a permanent desync. Third, it **resyncs** when it falls badly behind:
+
+```
+// If we've fallen far behind (big discontinuity or wrap), jump forward.
+if (_buffer.Count > _targetDepth * 4)
+    _nextSequence = _buffer.Keys.First();
+```
+
+That guard handles both a 16-bit sequence wrap and a long stall where packets piled up: rather than grinding through a huge backlog, it jumps to the lowest buffered sequence and carries on, trading a brief skip for staying near real time. The buffer is deliberately not thread-safe — its comment says so — because the link wraps every access in a lock; keeping the buffer itself simple and documenting the contract is cleaner than building locking into it.
+
+
+## The Link: Symmetric Full Duplex
+
+`RemoteAudioLink` ties the four pieces together and runs three background loops: a receive loop, a play-out loop, and a keepalive loop. The outbound path is not a loop — it is driven by the capture callback, which fires as audio arrives:
+
+```
+private void OnSamplesCaptured(object? sender, short[] samples)
+{
+    if (!SendEnabled || _udp is null || _remote is null) return;
+    foreach (var frame in _accumulator.Add(samples))
+    {
+        byte[] opus = _codec.Encode(frame);
+        var packet = new AudioPacket(_sequence++, _timestamp, opus);
+        _timestamp += (uint)_codec.FrameSize;
+        byte[] datagram = packet.Serialize();
+        lock (_sendLock) _udp.Send(datagram, datagram.Length, _remote);
+    }
+}
+```
+
+`SendEnabled` is the outbound gate. The server (at the radio) always streams receive audio; a client streams its microphone only while the operator is transmitting, by flipping `SendEnabled`. The whole callback is wrapped so a send error records `LastError` rather than throwing back into the capture thread — the same never-crash-the-producer discipline as every other background path in the program. Note the sequence number and timestamp advance here, one per frame, exactly as the packet header and jitter buffer expect.
+
+
+## Client and Server Modes (and NAT)
+
+The one asymmetry between the two ends is how each learns the other's address, and it is handled by two start methods. A **client** calls `Start(localPort, host, port)` with a fixed server address. A **server** calls `StartServer(localPort)` and learns the client's address from whatever packet it receives:
+
+```
+// Server mode learns / refreshes the client's address from any packet.
+if (_learnRemote) _remote = result.RemoteEndPoint;
+```
+
+This reply-to-sender design is deliberately NAT-friendly: the client, typically behind a home router, reaches out to the server, and the server simply answers whoever it heard from — no port forwarding of the client required. But that creates a chicken-and-egg problem: the server cannot send receive audio until it has heard from the client, yet the client might not transmit for a while. The keepalive loop solves it — the client sends a periodic empty-payload packet so the server learns its address immediately, and receive audio can flow before the operator ever keys up. Only the client keepalives; the server, by definition, only ever replies.
+
+
+## The Play-out Clock and PLC
+
+Inbound audio is not played as it arrives — it is played on a steady clock, which is what actually smooths the stream. The play-out loop ticks once per frame period on a `PeriodicTimer`, pulls one frame from the jitter buffer, decodes it, and writes it to the output:
+
+```
+while (await timer.WaitForNextTickAsync(ct))
+{
+    byte[]? payload;
+    lock (_jitterLock) payload = _jitter.GetNext();
+    // payload == null => underrun/priming/gap: Opus PLC fills it.
+    short[] frame = _codec.Decode(payload);
+    _output.Write(frame);
+}
+```
+
+This is the elegant join between three of the pieces. The timer paces play-out to real time; the jitter buffer decides what the next frame is (or that it is missing, returning null); and `_codec.Decode(null)` turns a missing frame into Opus-concealed audio instead of a click or a gap. A lost packet therefore flows through as: jitter buffer returns null → decode conceals → output plays a plausible fill — no special-casing anywhere, because each piece already does its job.
+
+
+## Why It Is Injectable
+
+The constructor takes an `IAudioCapture` and an `IAudioStreamOutput` rather than building them, and the comment states the payoff: 'Capture and output are injected so the network/codec/jitter path is testable with fakes.' Real audio devices cannot run in CI, but the hard, bug-prone part of this engine is not the device I/O — it is the packetization, the sequence/timestamp bookkeeping, the jitter buffer, and the loss handling. By injecting the two device interfaces, a test can push a known tone into a fake capture on one link, send it over real UDP loopback to a second link, and assert the tone arrives decoded at a fake output — exercising the entire network and codec path end to end, with no sound card and no radio.
+
+> **Why it matters** — Real-time audio is exactly the kind of code that 'works on my LAN' and then falls apart on a lossy link — and you cannot unit-test a sound card. Injecting capture and output turns the untestable device edges into fakes and leaves the genuinely risky logic (reorder, conceal, resync, keepalive, the play-out clock) under a loopback test. The device-specific parts were already proven separately in Chapter 9; here the concern is the stream, and the stream is what the test covers.
+
+> **Design takeaways** — Remote audio is its own phase because continuous, lossy, bidirectional real-time streaming is unlike every request/response service in the app. Opus-via-Concentus keeps it native-library-free on all four platforms; the packet header is hand-serialized big-endian; the jitter buffer primes, conceals, and resyncs; the link is symmetric full-duplex with a NAT-friendly learn-the-client server mode and client keepalives; and play-out runs on a steady clock with PLC filling losses. Capture and output are injected so the whole path is loopback-testable.
+
+> **Maintainer's rule** — Keep the device edges behind `IAudioCapture`/`IAudioStreamOutput` and keep the loopback test green — it is the only cheap proof the stream still works end to end. Never throw out of the capture callback (record `LastError` instead); never leave the wire format to `BitConverter`; and respect the jitter buffer's single-owner contract — the link's locks are load-bearing, not decoration.
+
+
+# 11. The Web Remote Server (Phase 13)
+
+*Operate the radio from any phone or tablet browser with nothing to install — a hand-built HTTP + WebSocket server on a bare TcpListener, serving one self-contained page that shows live state, a waterfall, and (over HTTPS) push-to-talk.*
+
+> **What this is / What it's for** — Phase 13 is the feature that goes beyond Icom's own RS-BA1: operate the radio from any phone, tablet, or laptop browser with nothing to install — just open a URL. This chapter covers how a full web remote (live state, a scrolling waterfall, receive audio, and microphone transmit) is built on a plain TCP socket with no web framework, why that constraint was chosen, and the security and platform realities behind it.
+
+> **In one sentence** — `WebRemoteServer` speaks HTTP and the WebSocket protocol directly over a `TcpListener` — no ASP.NET — to serve a single self-contained page that shows live radio state and waterfall, streams RX audio, and (over HTTPS) sends mic audio back, all gated by the same token and the same `TransmitInhibited` guard as every other service.
+
+
+## The Flagship, and the No-Dependency Rule
+
+This is the headline feature, and it was built under a self-imposed constraint that shapes everything about it: no new dependencies. There is no ASP.NET, no Kestrel, no embedded web server package. The reason is the same one that drove the Concentus choice in Chapter 10 — the server must stay light enough to run on a headless Raspberry Pi and work identically on every platform, including in a field deployment with no internet. A plain `TcpListener` plus the framework's built-in `WebSocket.CreateFromStream` is the entire foundation.
+
+> **Jargon, in plain words** — **HTTP** is how a browser asks for a page. A **WebSocket** upgrades that one-time request/response into a persistent two-way channel, so the server can push live data (meters, waterfall) without the page re-asking. A **TcpListener** is the lowest-level way to accept network connections in .NET — you read and write raw bytes. A **CDN** is a remote host that serves shared web assets; relying on one would break an offline field radio.
+
+
+## A Server on a Bare Socket
+
+`WebRemoteServer` accepts TCP connections and, for each, reads the HTTP request head itself, decides whether it is a page request or a WebSocket upgrade, and dispatches accordingly. It consumes only the `Transceiver` — Layer 2 — so despite being a network server it obeys exactly the same layering rules as every other service, as its summary insists: 'Consumes only the Transceiver (Layer 2), so it respects the same rules as every other service — including TransmitInhibited, since PTT goes through Transceiver.SetPttAsync.' A browser-facing server that could key a transmitter is precisely where you would fear a bypass of the transmit guard, and the architecture makes that structurally impossible: there is no path to the radio except the guarded `Transceiver`.
+
+
+## The WebSocket Handshake
+
+The one genuinely non-obvious part of speaking WebSocket by hand is the opening handshake, and it is isolated into its own tiny class, `WebSocketHandshake`, specifically so it can be unit-tested against the RFC's published example. The server must prove it understood the upgrade by hashing the client's key with a fixed, standardized GUID:
+
+```
+private const string MagicGuid = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11";
+
+public static string ComputeAcceptKey(string secWebSocketKey)
+{
+    byte[] hash = SHA1.HashData(Encoding.ASCII.GetBytes(secWebSocketKey + MagicGuid));
+    return Convert.ToBase64String(hash);
+}
+```
+
+That GUID is not a secret and not a choice — it is the constant mandated by RFC 6455, and getting it or the hashing wrong means no browser will complete the connection. This is the never-guess discipline in its purest form: the value and the algorithm come from the standard, and the class is carved out on its own so a test can assert it against the RFC's worked vector. Once the server writes the computed `Sec-WebSocket-Accept` back, it hands the raw stream to the framework's `WebSocket.CreateFromStream`, and the hand-rolled part is over — the framework handles framing from there.
+
+
+## The Page: One File, No CDN
+
+The entire client is `WebRemotePage.Html` — a single HTML document with inline CSS and JavaScript and, deliberately, 'no external files or CDNs (so it works on an isolated/offline network, e.g. a Pi in the field).' It is mobile-first: a fixed viewport, large touch targets, a big monospace frequency readout, and a connection dot that goes green when the WebSocket is live. Serving the whole UI as one inlined string is unusual for a web app, but it is the right call here — one self-contained page has nothing to fail to load, no second request, and no dependency on anything being reachable. A phone on the Pi's own Wi-Fi in a field with no internet still gets the full interface.
+
+
+## The State Push and Commands
+
+Over the open WebSocket the server pushes a JSON state object several times a second, and the page sends back small JSON commands. The state is everything the UI shows at a glance:
+
+```
+var state = new {
+    type = "state", connected = _rig.IsConnected,
+    freq = _rig.FrequencyHz, mode = _rig.Mode, ptt = _rig.PttActive,
+    inhibited = _rig.TransmitInhibited,
+    s = _rig.SMeterS, sdbm = _rig.SMeterDbm, power = _rig.RfPowerPercent,
+    swr = _rig.SwrRatio, alc = _rig.AlcLevel,
+    audioRate = AudioRateHz, audioAvailable = _captureFactory is not null,
+    txAvailable = _txOutputFactory is not null && authed,
+    txBusy = _txOwner is not null,
+};
+```
+
+Commands are the mirror: `{cmd:"tune",delta}` nudges frequency, `{cmd:"freq",hz}` sets it absolutely (a waterfall tap computes the target frequency and sends this), `{cmd:"mode"}` changes mode, `{cmd:"ptt",on}` keys. The command dispatcher is wrapped so a malformed command is ignored rather than allowed to crash the session — 'bad command — ignore, never crash the session' — the same resilience rule as every background loop in the program, applied to untrusted input from a browser. The waterfall itself rides the same channel: when `Transceiver.LastWaveform` changes, the server sends a `{type:"scope",center,span,data}` frame and the page draws a scrolling canvas, with a tap mapped across the span back to a `freq` command.
+
+
+## Two Tokens, One Keying Rule
+
+Access is gated by the same kind of shared token as the Phase 9 CI-V link, passed in the WebSocket URL's query string and compared in constant time:
+
+```
+// Constant-time token comparison (avoids a timing side channel).
+private static bool TokensEqual(string? a, string? b)
+{
+    byte[] ba = Encoding.UTF8.GetBytes(a ?? "");
+    byte[] bb = Encoding.UTF8.GetBytes(b ?? "");
+    return CryptographicOperations.FixedTimeEquals(ba, bb);
+}
+```
+
+But the crucial design choice is asymmetric authority between receiving and transmitting. Viewing the radio is relatively harmless; keying the transmitter is not. So the command dispatcher enforces a rule that reads almost like a motto: 'KEYING requires authentication; UN-keying is always allowed.' An un-authenticated viewer can watch and listen, but cannot key — and if they somehow held a key down, un-keying is never blocked. The state object reinforces it from the other side: `txAvailable` is true only when audio TX exists *and* this client is authenticated, so an open (token-less) server never even offers a Talk button. Keying is the privileged act, and it is fenced on every path.
+
+> **Why it matters** — A web server that can transmit on a licensed radio is a serious responsibility — the control operator answers for every emission. Making transmit the one thing that always requires authentication, while leaving un-key and receive open, puts the strictest gate exactly where the stakes are highest and the loosest where they are lowest. It is the same fail-safe direction as Chapter 8's blank-token-fails-closed: the dangerous capability is the hardest to reach.
+
+
+## RX and TX Audio in a Browser
+
+Audio was added without breaking the no-dependency rule, and the transport choice reflects that: PCM straight over the WebSocket as binary frames, not Opus/WebCodecs. The reasoning was simplicity, universal phone support, and offline operation — every browser can play raw PCM through WebAudio, where WebCodecs support is uneven. Receive audio is captured at 44.1 kHz and decimated to about 11 kHz before sending, because voice-grade radio audio needs little bandwidth and a phone over Wi-Fi appreciates the smaller stream:
+
+```
+int outCount = samples.Length / AudioDecimation;  // 44100 / 4 = 11025 Hz
+// ... average each group of AudioDecimation samples into one
+short v = (short)(sum / AudioDecimation);
+```
+
+Transmit is the reverse — the browser captures the microphone and streams PCM back — and it carries a hard single-transmitter rule. The server tracks a `_txOwner`; while one session owns transmit, another's attempt is refused, so two phones cannot cross-key one radio. And as with everything that keys, PTT is always released on disconnect. The transmit path still runs through `Transceiver.SetPttAsync`, so `TransmitInhibited` applies here exactly as it does to the beacon or the keyer — there is no audio-shaped hole in the transmit guard.
+
+
+## The HTTPS Twist (and Why)
+
+There is a real-world obstacle to microphone transmit: browsers only grant microphone access over a secure context — HTTPS or localhost. Over plain `http://` on a LAN, 'Hold to Talk' is blocked by the browser itself, not by the app. The answer is an optional self-signed HTTPS listener, generated in-process with no external tools or files:
+
+```
+using var cert = req.CreateSelfSigned(now.AddDays(-1), now.AddYears(5));
+return X509CertificateLoader.LoadPkcs12(cert.Export(X509ContentType.Pfx), null,
+    X509KeyStorageFlags.Exportable);
+```
+
+The certificate is created at runtime and round-tripped through a PFX so that `SslStream` can use its private key on every platform (a portability wrinkle the comment calls out). When HTTPS is on, each accepted connection is wrapped in an `SslStream` and the identical HTTP/WebSocket logic runs over it — which is why the read/write helpers take a `Stream`, not a `NetworkStream`. The browser shows a one-time self-signed-certificate warning the operator accepts; the link is then encrypted, though by an untrusted issuer. That is the same honest security posture as Phase 9: the token authenticates, HTTP is for a trusted LAN or VPN, and HTTPS encrypts the link without pretending to be CA-verified.
+
+> **Jargon, in plain words** — A **secure context** is a page the browser considers safe (HTTPS or localhost); some capabilities, including the microphone, are only offered there. A **self-signed certificate** encrypts the connection but is not vouched for by a certificate authority, so the browser warns once. `SslStream` is .NET's TLS wrapper around a raw socket.
+
+
+## Owning the Serial Port
+
+One operational constraint is worth a maintainer's attention. In headless web mode the server's `Transceiver` *polls* the radio, which means it owns the serial port. It therefore cannot coexist with the Phase 9 raw-CI-V relay (`CivTcpServer`) on the same radio at the same time — `--webport` replaces `--civserver`, it does not run beside it. Running both simultaneously would need a CI-V multiplexer that does not yet exist. This is not a bug; it is a direct consequence of two different remote features both wanting to be the one thing talking to the serial port, and the honest resolution is to pick one per run rather than pretend they can share.
+
+> **Design takeaways** — The web remote is a full control surface — state, waterfall, RX audio, mic TX — built on a bare `TcpListener` with zero web-framework dependencies so it runs on a field Pi and offline. The WebSocket accept-key is isolated and RFC-tested; the page is one self-contained file; audio is plain PCM over the socket. Transmit is the privileged act, fenced behind authentication on every path and routed through the guarded `Transceiver`; HTTPS exists to unlock the browser mic, with an in-process self-signed cert.
+
+> **Maintainer's rule** — Keep every radio path through the `Transceiver` — the layering is the transmit-safety guarantee; a direct serial write from here would silently bypass `TransmitInhibited`. Keep keying authenticated and un-keying always allowed. Keep the page dependency-free (no CDN) so field/offline use survives. And remember web mode owns the serial port: it and the Phase 9 relay cannot share one radio without a multiplexer.

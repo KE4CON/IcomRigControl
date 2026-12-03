@@ -8,7 +8,31 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-03
 
-### Appearance — pick your own Light-mode background color from a color wheel
+### Frequency entry — one-click band buttons, forgiving typing, and a radio-aware display
+
+**Requested by the owner:** the frequency box was awkward to type into (a wrong
+number of trailing zeros caused an error), and there was no quick way to jump to a
+band. Also, since the IC-705 does VHF/UHF, the display should reflect the selected
+radio's capabilities.
+
+- **Band buttons in the frequency panel.** A row of buttons — one per amateur band
+  the selected radio covers — now sits under the mode buttons. Click one and it
+  tunes straight to the **center of that band** (e.g. 20 m → 14.175 MHz). 60 m,
+  which is channelized, tunes to its middle channel (5.3570 MHz), a real usable
+  frequency.
+- **The band list is radio-aware.** The IC-7300 / IC-7300MK2 show HF through 6 m
+  (160, 80, 60, 40, 30, 20, 17, 15, 12, 10, 6 m). The **IC-705 additionally shows
+  2 m and 70 cm**, because it has that hardware. The header above the buttons names
+  the radio ("Bands — IC-705"). The list follows whichever radio is chosen in
+  Settings. Band edges are the US (ARRL) amateur allocations.
+- **Forgiving frequency typing — trailing zeros no longer matter.** Type megahertz
+  with a decimal, e.g. `14.074`; `14.0740` and `14.074000` mean the same thing. A
+  full Hz number (`14074000`) or kHz (`14074`) still work too. A number with a
+  decimal is always read as MHz, so a VHF frequency typed on an HF-only radio
+  (`146.52` on an IC-7300) is clearly rejected with a helpful message instead of
+  tuning somewhere wrong. The box placeholder and tooltip now say "14.074 (MHz)".
+- New `BandPlan` and `FrequencyEntry` in the RigModel layer (radio-capability
+  knowledge), fully unit-tested. **37 new tests; 564 total, all passing.**
 
 **Requested by the owner:** in Light mode, let the user choose the page
 background color they want from a color wheel, and save it as their default.

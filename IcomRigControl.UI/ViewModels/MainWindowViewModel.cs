@@ -87,8 +87,24 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
 
     public List<string> AvailableModes { get; } = new() { "LSB", "USB", "AM", "CW", "FM" };
 
+    /// The amateur bands the selected radio covers (built once at startup from the
+    /// radio model chosen in Settings — the IC-705 adds 2 m / 70 cm). Each band
+    /// button tunes to the center of that band. See BandPlan.
+    public ObservableCollection<Band> Bands { get; } = new();
+
+    /// Header above the band buttons, naming the radio whose bands these are
+    /// (e.g. "Bands — IC-705"), so the display reflects the selected radio.
+    public string BandsHeader { get; private set; } = "Bands";
+
+    // The selected radio and its tuning coverage — used to interpret a typed
+    // frequency (MHz / kHz / Hz) so trailing zeros can't make a bad frequency.
+    private RadioModel _radioModel = RadioModel.IC7300;
+    private (long MinHz, long MaxHz) _coverage = BandPlan.CoverageHz(RadioModel.IC7300);
+
+    // Empty by default so the box shows its "14.074 (MHz)" placeholder hint (which
+    // disappears as you type) instead of a pre-filled value you'd have to delete.
     [ObservableProperty]
-    private string _frequencyInput = "14074000";
+    private string _frequencyInput = "";
 
     [ObservableProperty]
     private string _aprsBeaconStatus = "APRS: not configured (see Settings)";
@@ -131,6 +147,14 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
             ? rm
             : RadioModel.IC7300;
         _transceiver = new Transceiver(transport, radioModel);
+
+        // Build the radio-aware band buttons + the typed-frequency coverage from
+        // the selected model (set at startup; the Transceiver is built here too).
+        _radioModel = radioModel;
+        _coverage = BandPlan.CoverageHz(radioModel);
+        BandsHeader = $"Bands — {BandPlan.DisplayName(radioModel)}";
+        foreach (var band in BandPlan.ForModel(radioModel))
+            Bands.Add(band);
 
         // These events fire on the serial/TCP read thread and the meter-poll
         // thread — NOT the UI thread. Every handler below writes bound
@@ -430,14 +454,31 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     private async Task SetFrequency()
     {
         if (!IsConnected) return;
-        if (long.TryParse(FrequencyInput, out long hz) && hz > 0)
+
+        // Forgiving parse: "14.074" (MHz) is the easy way, but a full Hz number
+        // (14074000) or kHz (14074) also work — trailing zeros no longer matter.
+        long? hz = FrequencyEntry.ParseToHz(FrequencyInput, _coverage.MinHz, _coverage.MaxHz);
+        if (hz is long value)
         {
-            await _transceiver.SetFrequencyAsync(hz);
+            await _transceiver.SetFrequencyAsync(value);
+            // Clear the box so it returns to the placeholder, ready for the next
+            // entry (the big readout already shows where you landed).
+            FrequencyInput = "";
         }
         else
         {
-            StatusMessage = "Invalid frequency — digits only, e.g. 14074000";
+            StatusMessage = $"Couldn't read that frequency. Try MHz, e.g. 14.074 (this radio covers "
+                + $"{_coverage.MinHz / 1_000_000.0:0.###}–{_coverage.MaxHz / 1_000_000.0:0.#} MHz).";
         }
+    }
+
+    /// Tune to the center of a band button the user clicked (radio-aware list,
+    /// see Bands / BandPlan).
+    [RelayCommand]
+    private async Task TuneToBand(Band? band)
+    {
+        if (!IsConnected || band is null) return;
+        await _transceiver.SetFrequencyAsync(band.CenterHz);
     }
 
     [RelayCommand]

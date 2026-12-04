@@ -33,6 +33,10 @@
 
     <Application.Styles>
         <FluentTheme />
+        <!-- Control theme for the Avalonia.Controls.ColorPicker package (the
+             ColorView wheel in Settings). Without this the control has no
+             template and renders nothing. Fluent variant to match FluentTheme. -->
+        <StyleInclude Source="avares://Avalonia.Controls.ColorPicker/Themes/Fluent/Fluent.xaml"/>
 
         <!-- Every window fits the screen it opens on (clamps + re-centers). -->
         <Style Selector="Window">

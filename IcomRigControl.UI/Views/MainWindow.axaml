@@ -64,6 +64,7 @@
                 <WrapPanel>
                     <Button Classes="tool" Content="CW Decode" Command="{Binding OpenCwDecodeCommand}"/>
                     <Button Classes="tool" Content="RTTY Decode" Command="{Binding OpenRttyDecodeCommand}"/>
+                    <Button Classes="tool" Content="PSK31 Decode" Command="{Binding OpenPskDecodeCommand}"/>
                     <Button Classes="tool" Content="Keyer" Command="{Binding OpenCwKeyerCommand}"/>
                 </WrapPanel>
             </StackPanel>

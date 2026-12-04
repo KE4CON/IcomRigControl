@@ -108,6 +108,11 @@ public class AppSettings
     // RTTY decode: swap mark/space (wrong-sideband / reversed signal).
     public bool RttyReverse { get; set; } = false;
 
+    // PSK31 decode: the audio sub-carrier (Hz) the decoder centers on. Set this to
+    // where the signal sits in the passband; the AFC fine-tracks ~+/-6 Hz around it.
+    // 1000 Hz is a common PSK31 tone.
+    public double PskCenterHz { get; set; } = 1000;
+
     // Station-ID reminder (FCC §97.119 — identify at least every 10 minutes).
     public bool IdTimerEnabled { get; set; } = false;
     public int IdTimerMinutes { get; set; } = 10;

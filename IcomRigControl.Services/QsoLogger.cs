@@ -143,6 +143,67 @@ public class QsoLogger
         }
     }
 
+    /// Imports contacts from a standard ADIF file (as exported by N1MM+, Ham
+    /// Radio Deluxe, WSJT-X, etc.) into this log, so this program stays the
+    /// backup/master record even for contacts made in another program. Each
+    /// imported QSO goes through the same Commit path as any other, so it is
+    /// written to the durable session file too. Contacts that already exist in
+    /// the log (same callsign + band + mode within one minute) are skipped, so
+    /// re-importing the same file — or importing a file that overlaps the live
+    /// UDP mirror — does not create duplicates. Never throws: a read failure is
+    /// returned as the result's Error.
+    public AdifImportResult ImportFromAdif(string path)
+    {
+        List<QsoRecord> incoming;
+        try
+        {
+            incoming = AdifReader.ReadFromFile(path);
+        }
+        catch (Exception ex)
+        {
+            return new AdifImportResult(0, 0, 0, ex.Message);
+        }
+
+        int imported = 0;
+        int duplicates = 0;
+        foreach (var qso in incoming)
+        {
+            lock (_logLock)
+            {
+                if (_qsos.Any(existing => IsSameContact(existing, qso)))
+                {
+                    duplicates++;
+                    continue;
+                }
+            }
+
+            try
+            {
+                // Commit (re)acquires _logLock; Monitor is reentrant, and because
+                // each committed QSO joins _qsos, later rows in this same file are
+                // deduped against it too (handles a file that lists a QSO twice).
+                Commit(qso);
+                imported++;
+            }
+            catch
+            {
+                // A durable-write failure (disk full, file locked) stops this one
+                // record from being half-committed; keep importing the rest.
+            }
+        }
+
+        return new AdifImportResult(incoming.Count, imported, duplicates);
+    }
+
+    /// Duplicate rule for import reconciliation: same callsign, band, and mode,
+    /// logged within one minute. The one-minute window absorbs the small clock
+    /// differences between two programs logging the same contact.
+    private static bool IsSameContact(QsoRecord a, QsoRecord b) =>
+        a.Callsign.Equals(b.Callsign, StringComparison.OrdinalIgnoreCase) &&
+        a.Band.Equals(b.Band, StringComparison.OrdinalIgnoreCase) &&
+        a.Mode.Equals(b.Mode, StringComparison.OrdinalIgnoreCase) &&
+        Math.Abs((a.DateTimeUtc - b.DateTimeUtc).TotalMinutes) < 1.0;
+
     public void ClearLog()
     {
         lock (_logLock)

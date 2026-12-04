@@ -921,7 +921,7 @@ That completes the everyday operating controls. The next part of the manual move
 
 *Recording every contact you make — the fields, automatic look-ups, contest mode, per-contact audio, and exporting.*
 
-> **In a nutshell** — Open the **QSO Logger**, type the other station's **Callsign** (click **Lookup** to auto-fill their name and grid), add the signal reports, and click **Log QSO**. The frequency, band, mode, and time are filled in from the radio automatically. Every contact is saved permanently on your computer; you can **Export ADIF** or **Upload Log** to Logbook of the World anytime. A **Contest Mode** adds exchange fields and live scoring for ARRL Field Day and the ARRL RTTY Roundup.
+> **In a nutshell** — Open the **QSO Logger**, type the other station's **Callsign** (click **Lookup** to auto-fill their name and grid), add the signal reports, and click **Log QSO**. The frequency, band, mode, and time are filled in from the radio automatically. Every contact is saved permanently on your computer; you can **Export ADIF**, **Import ADIF** (pull in a log from another program), or **Upload Log** to Logbook of the World anytime. A **Contest Mode** adds exchange fields and live scoring for nine built-in contests — Field Day, RTTY Roundup, 10-Meter, VHF, Winter Field Day, International DX, the Illinois QSO Party, CQ WW DX, and CQ WPX — with a **View official rules** link beside each. Your own state and section are set once in **Settings → My Station** and pre-filled for you.
 
 
 ## What the Logger Is
@@ -994,14 +994,54 @@ Which directory it uses, and setting up an account where one is needed, is cover
 
 ## Contest Mode
 
-During a contest you exchange and log extra information, and you want a running score. **Contest Mode** adds those fields and a live score to the logger. At the top of the window are a **Contest** dropdown and a **Contest Mode** toggle.
+During a contest you exchange and log extra information, and you want a running score. **Contest Mode** adds those fields and a live score to the logger. It lives in the **Contesting (optional)** box at the bottom of the window, collapsed by default so the logger reads as a plain logbook until you opt in.
 
-1. Pick your contest from the **Contest** dropdown. The built-in choices are **ARRL Field Day** and the **ARRL RTTY Roundup**.
-2. Click the toggle so it reads **Contest Mode: ON**. Extra exchange fields appear in the entry form, and a live score is shown.
-3. Log contacts as usual; the exchange fields and score are handled per the selected contest's rules.
+1. In the **Contesting (optional)** box, click the toggle so it reads **Contest Mode: ON**. The contest picker, the exchange fields, a **View official rules** button, and a live score line appear.
+2. Pick your contest from the dropdown (the nine built-in contests are listed in the next section).
+3. Log contacts as usual; the exchange fields, duplicate check, and score follow the selected contest's rules.
 4. Turn the toggle back to **Contest Mode: OFF** for ordinary operating.
 
-> **The two built-in contests.** — **ARRL Field Day** — the exchange is your station Class and ARRL/RAC Section (for example `3A GA`), and every contact counts for score. **ARRL RTTY Roundup** — a RTTY-only contest held the first full weekend of January. Both are built from the official ARRL rules. Changing the contest selection takes effect for new contacts; switch it before you start logging that contest.
+> **For a serious contest, use N1MM+.** — IcomRigControl's built-in contesting suits casual, club, and EMCOMM-style events. For a serious, all-out contest effort, **N1MM+** (free) is the mature choice — and if you turn on **Settings → N1MM Receive**, the contacts you make in N1MM+ are mirrored straight into this log, so IcomRigControl stays your backup of record either way.
+
+
+## The Contests You Can Log
+
+Nine contests are built in, grouped roughly from the most casual to the two biggest DX contests. Pick the one you're entering from the dropdown. Each one's exact rules — exchange, points, and multipliers — were taken from the official source, and a **View official rules** button opens that source so you can confirm the current year's rules (they do change).
+
+| Contest | What you exchange | Scoring in short |
+| --- | --- | --- |
+| ARRL Field Day | Class + ARRL/RAC Section (e.g. `3A IL`) | Phone 1 pt, CW/digital 2 pts; final score adds a power multiplier + bonuses. |
+| ARRL RTTY Roundup | RST + State/Province, or serial (DX) | 1 pt per QSO; multipliers are states/provinces/countries. Score = QSOs × multipliers. |
+| ARRL 10-Meter | RST + State/Province (or serial/ITU region) | Phone 2 pts, CW/digital 4 pts; multipliers counted once per mode. Score = points × multipliers. |
+| ARRL VHF (Jan/Jun/Sep) | Your 4-character grid (e.g. `EN52`) | Points rise by band; multipliers are grids per band. (Claimed score not auto-computed — points vary by band.) |
+| Winter Field Day | Class/Category + Section | Phone 1 pt, CW/digital 2 pts; final score adds power + objective multipliers. |
+| ARRL International DX | RST + your State/Province (you work DX) | 3 pts per QSO; multipliers are DXCC entities per band. Score = points × multipliers. |
+| Illinois QSO Party | RS(T) + county (IL) or State/Prov/Country | Phone 1 pt, CW/digital 2 pts; multipliers are counties/states/provinces/countries. Score = points × multipliers. |
+| CQ WW DX | RST + CQ Zone | Multipliers are zones + countries per band. (Claimed score not auto-computed — per-QSO points depend on continent.) |
+| CQ WPX | RST + serial number | Multipliers are distinct call-sign prefixes. (Claimed score not auto-computed — per-QSO points depend on continent and band.) |
+
+> **An honest score, not a wrong one.** — Where a contest's real score is simply *points × multipliers* and the logger can work out both (RTTY Roundup, 10-Meter, International DX, Illinois QSO Party), the score line shows a **claimed** total. Where the real score adds a power or objective multiplier (Field Day, Winter Field Day) or where the per-QSO points depend on where the other station is in the world (VHF, CQ WW, CQ WPX), the logger shows your honest QSO and multiplier tallies plus a short note instead of inventing a number. For those, use the official rules or N1MM+ to compute the final claimed score.
+
+
+## My Station — Pre-Filling Your Sent Exchange
+
+In a contest you send the *same* information to everyone — your section, your state, or your grid. So you don't retype it for every contact, IcomRigControl pre-fills the **Exch Sent** box from your own station details, which you set once in **Settings → My Station**:
+
+- **State** — your two-letter US state (for example `IL`). Used as your sent exchange in state/province contests like the 10-Meter, International DX, and RTTY Roundup.
+- **ARRL/RAC Section** — your section abbreviation (often the same as your state, for example `IL`). Used in Field Day and Winter Field Day (you add your class in front, e.g. `3A`).
+- **Grid square** — your Maidenhead locator (for example `EN52`). Used as your sent exchange in the VHF contests.
+
+> **Set your location yourself.** — My Station is set by hand in Settings, not guessed from your callsign — a call issued in one part of the country can belong to an operator who lives somewhere else entirely (KE4CON is a '4' call, but the station is in Illinois). The pre-fill only fills an empty **Exch Sent** box; anything you've already typed is left alone, so you can always override it for a particular contact.
+
+
+## Keeping Contest Rules Up to Date (the Editable Catalog)
+
+Contest rules change from year to year — points, bands, and multipliers all get tweaked. Two things keep you on the current rules:
+
+- **View official rules** — the button beside the contest picker opens that contest's official rules page in your web browser, so you can check this year's rules against what's built in. A small line shows the date the built-in rules were last verified.
+- **The editable catalog** — all nine contests live in a plain text file, `contests.json`, in your `Documents\IcomRigControl` folder. You can open it in any text editor and change a value — say, a points figure or an added band — save, and restart IcomRigControl to pick up the change. A short `contests.README.txt` next to it explains every field.
+
+> **You can't break it.** — If `contests.json` is ever missing or has a typo that makes it invalid, IcomRigControl quietly falls back to its built-in copy of the rules — the logger keeps working. To start over with a fresh, correct file, just delete `contests.json` and restart; it is written out again from the built-in defaults. To add a whole new contest, copy one of the blocks in the file, change its values, and keep the file a valid list (it begins with `[` and ends with `]`).
 
 
 ## The Contest Exchange Fields
@@ -1010,11 +1050,11 @@ When Contest Mode is on, these extra boxes appear in the entry form:
 
 | Field | What to enter | Example |
 | --- | --- | --- |
-| Exch Sent | The exchange you send (its format depends on the contest). | `3A GA` (Field Day class + section) |
+| Exch Sent | The exchange you send (its format depends on the contest). Pre-filled from My Station. | `3A IL` (Field Day class + section) |
 | Exch Rcvd | The exchange the other station sends you. | `4A SC` |
 | Serial # | The serial number you sent, where the contest uses running numbers. | `001`, `002`, … |
 
-A bold green **score** line shows your running contest score, updated as you log, so you always know where you stand. For Field Day it reflects the per-contact scoring; the section/multiplier handling follows the selected contest's rules.
+A bold green **score** line shows your running contest tally, updated as you log, so you always know where you stand. It reads, for example, `ARRL RTTY Roundup: 42 QSOs · 42 pts · 18 states/provinces/countries · claimed 756`. For a contest whose final score can't be computed from the log alone (see 'An honest score, not a wrong one' above) it shows the QSO and multiplier counts plus a short note in place of the claimed total, rather than a misleading number.
 
 
 ## The Logged-Contacts Table
@@ -1046,6 +1086,19 @@ If you were monitoring with the Band DVR when you logged a contact, IcomRigContr
 > **ADIF is your portable backup.** — Exporting ADIF now and then gives you a standard, program-independent copy of your log that you can import anywhere. It's a good habit alongside IcomRigControl's own permanent log.
 
 
+## Importing Contacts (ADIF Import)
+
+The **Import ADIF…** button does the reverse of Export: it reads contacts from an ADIF file another program wrote — a log exported from **N1MM+**, **Ham Radio Deluxe**, **WSJT-X**, or anything else that writes ADIF — and adds them to IcomRigControl's own log. This keeps this program your backup and master record even for contacts you made in another program.
+
+1. Click **Import ADIF…**. A file picker opens.
+2. Choose the `.adi` or `.adif` file you want to bring in, and click Open.
+3. The contacts are read and added to your log; the blue status line reports how many were found, how many were imported, and how many were skipped as duplicates. The imported contacts appear in the table immediately.
+
+> **Duplicates are skipped automatically.** — A contact that is already in your log — same callsign, band, and mode within a minute of each other — is not added again. So you can safely re-import the same file, or import a file that overlaps contacts already mirrored in live from N1MM+/WSJT-X, without creating double entries. Imported contacts are written to your permanent session file just like any other, so they become part of the backup of record. If a file can't be read, the status line says so and your existing log is untouched.
+
+> **The missing half, now filled in.** — The live N1MM+/WSJT-X link (Settings → N1MM Receive) only captures contacts made *while IcomRigControl is running*. ADIF import is how you fold in everything else — a contest run done entirely in N1MM+, your existing Ham Radio Deluxe logbook, a digital session in WSJT-X — so your one local log ends up complete.
+
+
 ## Uploading to Logbook of the World
 
 The logger has a **Logbook of the World** section with two buttons. **Upload Log** signs and sends your contacts to ARRL's Logbook of the World (LoTW) for award credit; **Check Confirmations** fetches which of your contacts the other stations have confirmed, and marks those with a ✓ in the LoTW column. The status line reports progress.
@@ -1063,7 +1116,11 @@ Your contacts are saved on your own computer, under your **Documents** folder in
 - **"Log QSO did nothing."** The **Callsign** box must have a callsign in it. Enter the call, then click Log QSO.
 - **"The frequency/band/mode on a logged contact is wrong."** Those are captured from the radio at the moment you click Log QSO. Log contacts at the time you make them; if you're connected in Demo mode, they reflect the simulated radio, not a real one.
 - **"Lookup isn't filling in the name or grid."** Lookup needs to be set up (next chapter) and the call has to be listed. If it isn't found, type the details by hand — logging still works.
-- **"The contest exchange boxes aren't showing."** Turn **Contest Mode** on (the toggle should read 'Contest Mode: ON') and pick a contest from the dropdown.
+- **"The contest exchange boxes aren't showing."** Open the **Contesting (optional)** box at the bottom of the window and turn **Contest Mode** on (the toggle should read 'Contest Mode: ON'), then pick a contest from the dropdown.
+- **"My sent exchange isn't pre-filled."** Set your **State**, **ARRL/RAC Section**, and **Grid** in **Settings → My Station**, then Save. The pre-fill only fills an empty **Exch Sent** box — if you've typed something there, it's left as-is.
+- **"A contest's rules look out of date."** Click **View official rules** to check this year's rules, then edit `contests.json` in your Documents\IcomRigControl folder to match and restart. Delete that file to regenerate a fresh built-in copy.
+- **"The score shows no claimed total, just counts and a note."** That's deliberate for contests whose final score can't be computed from the log alone (Field Day, Winter Field Day, VHF, CQ WW, CQ WPX). The QSO and multiplier counts shown are correct; use the official rules or N1MM+ for the final claimed score.
+- **"Import ADIF didn't add anything."** If every contact in the file is already in your log, all of them are skipped as duplicates — the status line will say so. Check you picked the right file; a file that can't be read reports an error and changes nothing.
 - **"No ♪ button on my contacts."** Per-contact audio is saved only while the Band DVR is monitoring. Start monitoring in the Band DVR before working the contacts.
 - **"The LoTW column shows no check marks."** You must set up LoTW/TQSL, Upload your log, then Check Confirmations — and the other station must also have uploaded. See the LoTW chapter.
 - **"Will closing the program lose my log?"** No. Every contact is written to your permanent local log as you log it; the 'this session' count just resets to zero next time you open the window.
@@ -3612,6 +3669,19 @@ That completes Part VII. The final part is the reference section — the full Se
 Click **Settings** on the dashboard. The window is one long scrolling list of sections. Scroll to find what you want, make your changes, then click the single **Save Settings** button at the bottom. A status line there confirms the save. Some settings (the radio model, for one) take effect only after you restart the program; those say so in their note.
 
 > **Save preserves your other windows' settings too.** — Saving here keeps the settings owned by other windows (CW pitch, RTTY reverse, web-remote port, and the rest) intact — it loads the full configuration, changes only the fields on this page, and writes it all back. You won't lose a setting made elsewhere by opening and saving this window.
+
+
+## My Station
+
+The **My Station** section holds your own location. The QSO Logger uses it to pre-fill the exchange you send in contests, so you don't retype your own state, section, or grid for every contact. Set these once; they are not guessed from your callsign (a callsign issued in one region can belong to an operator who lives in another).
+
+| Setting | What it does / what to enter |
+| --- | --- |
+| State | Your two-letter US state (e.g. IL). Used as your sent exchange in state/province contests (10-Meter, International DX, RTTY Roundup). |
+| ARRL/RAC Section | Your ARRL or RAC section abbreviation (often the same as the state, e.g. IL). Used in Field Day and Winter Field Day, where you add your class in front (e.g. 3A). |
+| Grid square | Your Maidenhead locator (e.g. EN52). Used as your sent exchange in the ARRL VHF contests. |
+
+> **Pre-fill only, never a lock.** — These values only pre-fill an empty **Exch Sent** box in the QSO Logger's Contest Mode. Anything you've already typed there is left untouched, so you can override the pre-fill for any individual contact. Leaving a field blank simply means that part of the exchange isn't pre-filled.
 
 
 ## Radio Connection

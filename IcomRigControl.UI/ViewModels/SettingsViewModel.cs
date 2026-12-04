@@ -66,6 +66,18 @@ public partial class SettingsViewModel : ViewModelBase
         return "Soft raised";
     }
 
+    // ── My Station (location / contest identity) ─────────────────────────
+    // Used to pre-fill contest exchanges and for location-derived features. Set
+    // explicitly (not inferred from the callsign — a 4-land call can live anywhere).
+    [ObservableProperty]
+    private string _myState = "";
+
+    [ObservableProperty]
+    private string _mySection = "";
+
+    [ObservableProperty]
+    private string _myGrid = "";
+
     // ── Phase 9: Connection mode ────────────────────────────────────────
     [ObservableProperty]
     private string _connectionMode = "Demo";
@@ -211,6 +223,10 @@ public partial class SettingsViewModel : ViewModelBase
         if (UseCustomLightBackground)
             CustomLightBackgroundColor = Color.Parse(settings.CustomLightBackground);
 
+        MyState = settings.MyState;
+        MySection = settings.MySection;
+        MyGrid = settings.MyGrid;
+
         ConnectionMode = settings.ConnectionMode;
         SerialPortName = settings.SerialPortName;
         RemoteHost = settings.RemoteHost;
@@ -271,6 +287,10 @@ public partial class SettingsViewModel : ViewModelBase
             // reverse, web remote, ID timer, etc.) are preserved rather than reset.
             var settings = _settingsService.Load();
             settings.RadioModel = SelectedRadioModel;
+
+            settings.MyState = (MyState ?? "").Trim().ToUpperInvariant();
+            settings.MySection = (MySection ?? "").Trim().ToUpperInvariant();
+            settings.MyGrid = (MyGrid ?? "").Trim();
 
             settings.ThemeMode = SelectedThemeMode;
             settings.ThemeStyle = StyleKeyFromLabel(SelectedThemeStyle);

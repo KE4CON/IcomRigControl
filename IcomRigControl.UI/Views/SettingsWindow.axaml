@@ -84,6 +84,30 @@
             </StackPanel>
         </Border>
 
+        <TextBlock Text="My Station" Foreground="#88ccff" FontSize="14" FontWeight="Bold"/>
+        <Border Background="#0d0d0d" CornerRadius="6" Padding="12">
+            <StackPanel Spacing="8">
+                <TextBlock Text="Your own location — used to pre-fill the sent exchange in contests so you don't retype it, and for location features. Set these yourself; they are not guessed from your callsign."
+                           Foreground="Gray" FontSize="10" TextWrapping="Wrap"/>
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="State" Foreground="Gray" FontSize="11"/>
+                        <TextBox Text="{Binding MyState}" Width="70" MaxLength="2" PlaceholderText="IL"/>
+                    </StackPanel>
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="ARRL/RAC Section" Foreground="Gray" FontSize="11"/>
+                        <TextBox Text="{Binding MySection}" Width="90" PlaceholderText="IL"/>
+                    </StackPanel>
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Grid square" Foreground="Gray" FontSize="11"/>
+                        <TextBox Text="{Binding MyGrid}" Width="110" PlaceholderText="EN52"/>
+                    </StackPanel>
+                </StackPanel>
+                <TextBlock Text="State is your 2-letter US state (e.g. IL). Section is your ARRL/RAC section abbreviation (often the same as the state, e.g. IL). Grid is your Maidenhead locator (e.g. EN52)."
+                           Foreground="Gray" FontSize="10" TextWrapping="Wrap"/>
+            </StackPanel>
+        </Border>
+
         <TextBlock Text="Radio Connection" Foreground="#88ccff" FontSize="14" FontWeight="Bold"/>
         <Border Background="#0d0d0d" CornerRadius="6" Padding="12">
             <StackPanel Spacing="8">

@@ -1356,6 +1356,7 @@ IcomRigControl keeps everything under one folder in your **Documents**: a folder
 | --- | --- |
 | Your settings (incl. passwords/tokens) | `settings.json` |
 | Your contact log | the log files IcomRigControl writes here |
+| Editable contest rules | `contests.json` (+ `contests.README.txt` explaining it) |
 | Band DVR recordings | `Recordings\` |
 | Per-contact audio clips | `QsoAudio\` |
 | Saved CW / RTTY decoded text | `Decoded\` |

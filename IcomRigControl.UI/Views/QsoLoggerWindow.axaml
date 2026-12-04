@@ -59,8 +59,21 @@
                             </Style>
                         </Button.Styles>
                     </Button>
+                    <Button Content="Import ADIF…" Click="OnImportAdifClick"
+                            Width="120" Background="#2a2a2a" Foreground="White" Padding="10,6"
+                            ToolTip.Tip="Import a log from N1MM+, HRD, WSJT-X, etc. into this app's own log (duplicates are skipped).">
+                        <Button.Styles>
+                            <Style Selector="Button:pointerover /template/ ContentPresenter">
+                                <Setter Property="Background" Value="#00ff88"/>
+                                <Setter Property="TextBlock.Foreground" Value="Black"/>
+                            </Style>
+                        </Button.Styles>
+                    </Button>
                     <TextBlock Text="{Binding LogStatus}" Foreground="#00ff88" FontSize="11" VerticalAlignment="Center"/>
                 </StackPanel>
+
+                <TextBlock Text="{Binding ImportStatus}" Foreground="#88ccff" FontSize="11"
+                           TextWrapping="Wrap" IsVisible="{Binding ImportStatus, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
 
                 <!-- Contesting — optional, collapsed by default so the window reads as a plain logger -->
                 <Border Background="#141414" BorderBrush="#2a2a2a" BorderThickness="1" CornerRadius="4" Padding="10" Margin="0,6,0,0">
@@ -99,7 +112,20 @@
                             </ComboBox.ItemTemplate>
                         </ComboBox>
                         <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding IsContestMode}">
-                            <TextBox Text="{Binding ContestExchangeSentInput}" Width="100" PlaceholderText="Exch Sent (3A GA)"/>
+                            <Button Content="View official rules" Command="{Binding ViewRulesCommand}"
+                                    Background="#2a2a2a" Foreground="#88ccff" Padding="8,4" FontSize="11"
+                                    ToolTip.Tip="Open the official rules — contest rules change year to year.">
+                                <Button.Styles>
+                                    <Style Selector="Button:pointerover /template/ ContentPresenter">
+                                        <Setter Property="Background" Value="#3a3a3a"/>
+                                    </Style>
+                                </Button.Styles>
+                            </Button>
+                            <TextBlock Text="{Binding RulesVerifiedDisplay}" Foreground="Gray" FontSize="10"
+                                       TextWrapping="Wrap" VerticalAlignment="Center" Width="300"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding IsContestMode}">
+                            <TextBox Text="{Binding ContestExchangeSentInput}" Width="100" PlaceholderText="Exch Sent (3A IL)"/>
                             <TextBox Text="{Binding ContestExchangeReceivedInput}" Width="100" PlaceholderText="Exch Rcvd"/>
                             <TextBox Text="{Binding SerialNumberSentInput}" Width="70" PlaceholderText="Serial #"/>
                         </StackPanel>

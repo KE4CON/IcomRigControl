@@ -14,35 +14,7 @@
 
         <Border Grid.Row="0" Background="#0d0d0d" CornerRadius="6" Padding="12" Margin="0,0,0,10">
             <StackPanel Spacing="8">
-                <TextBlock Text="Contest" Foreground="Gray" FontSize="11"/>
-                <ComboBox ItemsSource="{Binding AvailableContests}"
-                          SelectedItem="{Binding SelectedContest}"
-                          HorizontalAlignment="Stretch">
-                    <ComboBox.ItemTemplate>
-                        <DataTemplate>
-                            <TextBlock Text="{Binding Name}"/>
-                        </DataTemplate>
-                    </ComboBox.ItemTemplate>
-                </ComboBox>
-                <ToggleButton Content="{Binding IsContestMode, Converter={x:Static vm:ContestModeButtonTextConverter.Instance}}"
-                              IsChecked="{Binding IsContestMode}"
-                              Foreground="#88ccff" FontSize="13" Height="30" Width="280" HorizontalAlignment="Left">
-                    <ToggleButton.Styles>
-                        <Style Selector="ToggleButton:checked /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#00ff88"/>
-                            <Setter Property="TextBlock.Foreground" Value="Black"/>
-                        </Style>
-                        <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#3a3a3a"/>
-                            <Setter Property="TextBlock.Foreground" Value="White"/>
-                        </Style>
-                        <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#00cc70"/>
-                            <Setter Property="TextBlock.Foreground" Value="Black"/>
-                        </Style>
-                    </ToggleButton.Styles>
-                </ToggleButton>
-
+                <!-- Everyday logging — the primary purpose of this window -->
                 <StackPanel Orientation="Horizontal" Spacing="8">
                     <TextBox Text="{Binding CallsignInput}" Width="140" PlaceholderText="Callsign"/>
                     <Button Content="Lookup" Command="{Binding LookupCallsignCommand}"
@@ -64,12 +36,6 @@
                     <TextBox Text="{Binding GridSquareInput}" Width="90" PlaceholderText="Grid"/>
                     <TextBox Text="{Binding StateInput}" Width="60" MaxLength="2" PlaceholderText="St"
                              ToolTip.Tip="US state (2-letter) for Worked All States"/>
-                </StackPanel>
-
-                <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding IsContestMode}">
-                    <TextBox Text="{Binding ContestExchangeSentInput}" Width="100" PlaceholderText="Exch Sent (3A GA)"/>
-                    <TextBox Text="{Binding ContestExchangeReceivedInput}" Width="100" PlaceholderText="Exch Rcvd"/>
-                    <TextBox Text="{Binding SerialNumberSentInput}" Width="70" PlaceholderText="Serial #"/>
                 </StackPanel>
 
                 <TextBox Text="{Binding NotesInput}" PlaceholderText="Notes"/>
@@ -96,8 +62,51 @@
                     <TextBlock Text="{Binding LogStatus}" Foreground="#00ff88" FontSize="11" VerticalAlignment="Center"/>
                 </StackPanel>
 
-                <TextBlock Text="{Binding ContestScoreDisplay}" Foreground="#00ff88" FontSize="12" FontWeight="Bold"
-                           IsVisible="{Binding IsContestMode}" Margin="0,4,0,0"/>
+                <!-- Contesting — optional, collapsed by default so the window reads as a plain logger -->
+                <Border Background="#141414" BorderBrush="#2a2a2a" BorderThickness="1" CornerRadius="4" Padding="10" Margin="0,6,0,0">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="Contesting (optional)" Foreground="Gray" FontSize="11"/>
+                        <ToggleButton Content="{Binding IsContestMode, Converter={x:Static vm:ContestModeButtonTextConverter.Instance}}"
+                                      IsChecked="{Binding IsContestMode}"
+                                      ToolTip.Tip="Built-in contesting suits casual and EMCOMM events. For serious contests, N1MM+ is recommended."
+                                      Foreground="#88ccff" FontSize="13" Height="30" Width="280" HorizontalAlignment="Left">
+                            <ToggleButton.Styles>
+                                <Style Selector="ToggleButton:checked /template/ ContentPresenter">
+                                    <Setter Property="Background" Value="#00ff88"/>
+                                    <Setter Property="TextBlock.Foreground" Value="Black"/>
+                                </Style>
+                                <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
+                                    <Setter Property="Background" Value="#3a3a3a"/>
+                                    <Setter Property="TextBlock.Foreground" Value="White"/>
+                                </Style>
+                                <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
+                                    <Setter Property="Background" Value="#00cc70"/>
+                                    <Setter Property="TextBlock.Foreground" Value="Black"/>
+                                </Style>
+                            </ToggleButton.Styles>
+                        </ToggleButton>
+                        <TextBlock Text="For a serious contest, N1MM+ is the mature choice; turn on Settings → N1MM Receive to mirror its logged contacts back into this log."
+                                   Foreground="Gray" FontSize="11" TextWrapping="Wrap"
+                                   IsVisible="{Binding IsContestMode}"/>
+                        <ComboBox ItemsSource="{Binding AvailableContests}"
+                                  SelectedItem="{Binding SelectedContest}"
+                                  HorizontalAlignment="Stretch"
+                                  IsVisible="{Binding IsContestMode}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Name}"/>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding IsContestMode}">
+                            <TextBox Text="{Binding ContestExchangeSentInput}" Width="100" PlaceholderText="Exch Sent (3A GA)"/>
+                            <TextBox Text="{Binding ContestExchangeReceivedInput}" Width="100" PlaceholderText="Exch Rcvd"/>
+                            <TextBox Text="{Binding SerialNumberSentInput}" Width="70" PlaceholderText="Serial #"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding ContestScoreDisplay}" Foreground="#00ff88" FontSize="12" FontWeight="Bold"
+                                   IsVisible="{Binding IsContestMode}" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
             </StackPanel>
         </Border>
 

@@ -8,6 +8,33 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-04
 
+### Companion Programs — launch WSJT-X / N1MM+ / HRD and auto-point WSJT-X at the rig server
+
+A new **Companion Programs** button (dashboard REMOTE group) puts the other ham programs
+in one place: it finds WSJT-X, N1MM Logger+, and Ham Radio Deluxe on the computer,
+launches them, and — for WSJT-X — writes its config so its radio is the rig server, in
+one click. The follow-on to the rig server: the rig server is what they connect to, this
+is the easy button for pointing them at it.
+
+- **WSJT-X is auto-configured, safely.** We write only the two plain-text keys WSJT-X
+  stores as strings (`Rig=Hamlib NET rigctl` and `CATNetworkPort=127.0.0.1:<port>`),
+  verified against WSJT-X's own `Configuration.cpp`. We **do not** touch `PTTMethod` or
+  `SplitMode` — WSJT-X stores those as Qt `@Variant(...)` binary blobs that differ across
+  versions and are unsafe to hand-edit — so the user sets "PTT Method = CAT" once in the
+  WSJT-X GUI (it persists). The original `WSJT-X.ini` is **backed up first** (timestamped),
+  only the two rig lines change, every other line and the file's line endings are kept
+  byte-for-byte, and the edit is refused while WSJT-X is open (it rewrites its settings on
+  exit).
+- **N1MM+ and HRD are launch-and-guide:** the window starts them and shows the exact rig
+  address and the option to pick (and, for HRD, the reminder that DM780/Satellite need
+  HRD's own second CAT path — see User Manual 13.8). Their configs are left untouched.
+- **Detection is honest:** it probes the common install locations, and if it misses you
+  paste the program's path (persisted) — it never asserts a guessed path as fact.
+- **New (Services):** `WsjtxConfigurator` (pure, unit-tested in-place INI editor + safe
+  backup/atomic write) and `CompanionLauncher` (detect/launch). UI: `CompanionLauncherWindow`.
+  Settings persist the exe paths. 14 new tests; full suite 641 green; no new packages.
+- **Docs:** User Manual §14.5 and new Chapter 14 troubleshooting rows.
+
 ### Rig Server — use this radio from WSJT-X, N1MM+, and other ham programs (Hamlib rigctl)
 
 IcomRigControl can now act as a **Hamlib NET rigctl server**: it becomes the one program

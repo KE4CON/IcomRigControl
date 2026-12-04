@@ -1,0 +1,123 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+
+namespace IcomRigControl.Services;
+
+/// <summary>The companion programs the launcher knows about.</summary>
+public enum CompanionApp
+{
+    Wsjtx,
+    N1mm,
+    Hrd,
+}
+
+/// <summary>
+/// Detects and launches the ham programs that can use IcomRigControl as their radio
+/// (Phase 13 "companion launcher"). Detection is best-effort: it probes the common
+/// install locations and otherwise relies on a user-supplied path (the UI offers a
+/// Browse box and persists the choice), so we never assert a guessed path as fact —
+/// we check the real filesystem, and the user corrects a miss. WSJT-X is also
+/// auto-pointed at our rig server via <see cref="WsjtxConfigurator"/>; N1MM+ and HRD
+/// are launch-and-guide (their configs are left to the user). Consumes nothing from
+/// the radio layers — it only touches the filesystem and OS process table.
+/// </summary>
+public static class CompanionLauncher
+{
+    public static string DisplayName(CompanionApp app) => app switch
+    {
+        CompanionApp.Wsjtx => "WSJT-X",
+        CompanionApp.N1mm => "N1MM Logger+",
+        CompanionApp.Hrd => "Ham Radio Deluxe",
+        _ => app.ToString(),
+    };
+
+    /// The OS process name (no .exe) used to tell whether the program is already running.
+    public static string ProcessName(CompanionApp app) => app switch
+    {
+        CompanionApp.Wsjtx => "wsjtx",
+        CompanionApp.N1mm => "N1MM Logger",
+        CompanionApp.Hrd => "Ham Radio Deluxe",
+        _ => app.ToString(),
+    };
+
+    /// <summary>
+    /// Common install locations to probe for each program on Windows, most-likely first.
+    /// Environment variables are expanded at call time. These are candidates to CHECK,
+    /// not assumed truth — if none exists, the caller falls back to a user-set path.
+    /// </summary>
+    public static IReadOnlyList<string> CandidatePaths(CompanionApp app)
+    {
+        var raw = app switch
+        {
+            CompanionApp.Wsjtx => new[]
+            {
+                @"%ProgramFiles%\WSJT-X\bin\wsjtx.exe",
+                @"%ProgramFiles(x86)%\WSJT-X\bin\wsjtx.exe",
+                @"%LOCALAPPDATA%\Programs\WSJT-X\bin\wsjtx.exe",
+                @"C:\WSJTX\bin\wsjtx.exe",
+            },
+            CompanionApp.N1mm => new[]
+            {
+                @"%LOCALAPPDATA%\N1MM Logger+\N1MM Logger.exe",
+                @"%ProgramFiles(x86)%\N1MM Logger+\N1MM Logger.exe",
+                @"%ProgramFiles%\N1MM Logger+\N1MM Logger.exe",
+            },
+            CompanionApp.Hrd => new[]
+            {
+                @"%ProgramFiles(x86)%\HRD Software\HRDv6\Ham Radio Deluxe.exe",
+                @"%ProgramFiles%\HRD Software\HRDv6\Ham Radio Deluxe.exe",
+                @"%ProgramFiles(x86)%\HRD Software\Ham Radio Deluxe.exe",
+            },
+            _ => Array.Empty<string>(),
+        };
+        var expanded = new List<string>(raw.Length);
+        foreach (var p in raw) expanded.Add(Environment.ExpandEnvironmentVariables(p));
+        return expanded;
+    }
+
+    /// <summary>
+    /// Resolves the executable path for a program: a non-empty, existing user override
+    /// wins; otherwise the first probed candidate that exists; otherwise null (not found).
+    /// </summary>
+    public static string? FindExecutable(CompanionApp app, string? userOverride = null)
+        => FindExecutable(userOverride, CandidatePaths(app), File.Exists);
+
+    /// Testable core: pure resolution over an injected existence check and candidate list.
+    public static string? FindExecutable(string? userOverride, IReadOnlyList<string> candidates,
+        Func<string, bool> exists)
+    {
+        if (!string.IsNullOrWhiteSpace(userOverride) && exists(userOverride)) return userOverride;
+        foreach (var c in candidates)
+            if (!string.IsNullOrWhiteSpace(c) && exists(c)) return c;
+        return null;
+    }
+
+    /// <summary>True if a process with the program's name is currently running.</summary>
+    public static bool IsRunning(CompanionApp app)
+    {
+        try { return Process.GetProcessesByName(ProcessName(app)).Length > 0; }
+        catch { return false; }
+    }
+
+    /// <summary>
+    /// Launches the program at <paramref name="exePath"/>. Returns true if the process
+    /// was started. Never throws — a failure to launch is reported as false.
+    /// </summary>
+    public static bool Launch(string exePath)
+    {
+        try
+        {
+            if (string.IsNullOrWhiteSpace(exePath) || !File.Exists(exePath)) return false;
+            var psi = new ProcessStartInfo
+            {
+                FileName = exePath,
+                UseShellExecute = true,
+                WorkingDirectory = Path.GetDirectoryName(exePath) ?? "",
+            };
+            return Process.Start(psi) is not null;
+        }
+        catch { return false; }
+    }
+}

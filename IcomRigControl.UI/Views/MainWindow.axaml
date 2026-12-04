@@ -83,6 +83,7 @@
                     <Button Classes="tool" Content="Phone / Tablet" Command="{Binding OpenWebRemoteCommand}"/>
                     <Button Classes="tool" Content="Remote Audio" Command="{Binding OpenRemoteAudioCommand}"/>
                     <Button Classes="tool" Content="Rig Server" Command="{Binding OpenRigServerCommand}"/>
+                    <Button Classes="tool" Content="Companion Programs" Command="{Binding OpenCompanionLauncherCommand}"/>
                 </WrapPanel>
             </StackPanel>
 

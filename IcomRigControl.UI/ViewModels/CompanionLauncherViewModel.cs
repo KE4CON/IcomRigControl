@@ -1,0 +1,144 @@
+using System.Collections.ObjectModel;
+using System.Linq;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using IcomRigControl.Services;
+
+namespace IcomRigControl.UI.ViewModels;
+
+/// <summary>
+/// One program's row in the Companion Programs window: its detected/overridable
+/// executable path, launch status, and (for WSJT-X) whether it can be auto-pointed
+/// at the rig server.
+/// </summary>
+public partial class CompanionProgramRow : ObservableObject
+{
+    public CompanionApp App { get; }
+    public string DisplayName { get; }
+    public bool CanAutoConfigure { get; }   // WSJT-X only
+    public string Instructions { get; }      // shown for launch-and-guide programs
+
+    [ObservableProperty] private string _path = "";
+    [ObservableProperty] private string _status = "";
+
+    public CompanionProgramRow(CompanionApp app, string instructions)
+    {
+        App = app;
+        DisplayName = CompanionLauncher.DisplayName(app);
+        CanAutoConfigure = app == CompanionApp.Wsjtx;
+        Instructions = instructions;
+    }
+}
+
+/// <summary>
+/// "Companion Programs" window: detects WSJT-X, N1MM+, and Ham Radio Deluxe, launches
+/// them, and for WSJT-X writes its config to point at IcomRigControl's rig server (with
+/// a backup). N1MM+ and HRD are launch-and-guide — the window shows the exact rig
+/// address to enter. Consumes only Services; it does not touch the radio. The rig
+/// server must be started separately (dashboard REMOTE → Rig Server) for the connection
+/// to actually carry CAT. See CLAUDE.md "Rig Server" + companion launcher.
+/// </summary>
+public partial class CompanionLauncherViewModel : ViewModelBase
+{
+    private readonly SettingsService _settingsService;
+
+    [ObservableProperty] private string _rigServerAddress;
+    [ObservableProperty] private string _header;
+
+    public ObservableCollection<CompanionProgramRow> Programs { get; } = new();
+
+    public CompanionLauncherViewModel(SettingsService settingsService)
+    {
+        _settingsService = settingsService;
+        var s = settingsService.Load();
+        _rigServerAddress = $"127.0.0.1:{s.RigServerPort}";
+        _header = $"These programs can use IcomRigControl as their radio over the Rig Server. " +
+                  $"Start the Rig Server first (REMOTE → Rig Server), then launch a program below. " +
+                  $"When a program asks for the radio, choose \"Hamlib NET rigctl\" and enter {_rigServerAddress}.";
+
+        Programs.Add(new CompanionProgramRow(CompanionApp.Wsjtx,
+            "WSJT-X is pointed at IcomRigControl automatically by the button below. " +
+            "The one thing to set by hand (once): Settings → Radio → PTT Method = CAT.")
+        { Path = s.WsjtxPath });
+
+        Programs.Add(new CompanionProgramRow(CompanionApp.N1mm,
+            $"In N1MM+: Config → Configure Ports… → Hardware tab → add a radio, choose the " +
+            $"Hamlib/rigctld option, and enter {_rigServerAddress}.")
+        { Path = s.N1mmPath });
+
+        Programs.Add(new CompanionProgramRow(CompanionApp.Hrd,
+            "Ham Radio Deluxe's own Rig Control cannot take its radio from another program, so " +
+            "to run HRD's DM780 or Satellite alongside IcomRigControl, give HRD a second control " +
+            "path (the IC-7300MK2's two ports, or com0com + a splitter). HRD Logbook needs no " +
+            "control cable and works alongside with no setup. See User Manual chapter 13.8.")
+        { Path = s.HrdPath });
+
+        foreach (var row in Programs) Detect(row);
+    }
+
+    private void SavePaths()
+    {
+        var s = _settingsService.Load();
+        foreach (var row in Programs)
+        {
+            switch (row.App)
+            {
+                case CompanionApp.Wsjtx: s.WsjtxPath = row.Path; break;
+                case CompanionApp.N1mm: s.N1mmPath = row.Path; break;
+                case CompanionApp.Hrd: s.HrdPath = row.Path; break;
+            }
+        }
+        _settingsService.Save(s);
+    }
+
+    [RelayCommand]
+    private void Detect(CompanionProgramRow row)
+    {
+        string? found = CompanionLauncher.FindExecutable(row.App, row.Path);
+        if (found is not null)
+        {
+            row.Path = found;
+            row.Status = CompanionLauncher.IsRunning(row.App) ? "Found — already running." : "Found.";
+        }
+        else
+        {
+            row.Status = "Not found. Paste the full path to its program file, then Launch.";
+        }
+    }
+
+    [RelayCommand]
+    private void Launch(CompanionProgramRow row)
+    {
+        SavePaths();
+        string? exe = CompanionLauncher.FindExecutable(row.App, row.Path);
+        if (exe is null)
+        {
+            row.Status = "Can't launch — program file not found. Paste its full path above.";
+            return;
+        }
+        row.Path = exe;
+        row.Status = CompanionLauncher.Launch(exe) ? "Launched." : "Could not launch it.";
+    }
+
+    [RelayCommand]
+    private void PointWsjtxAtRigServer()
+    {
+        var row = Programs.FirstOrDefault(p => p.App == CompanionApp.Wsjtx);
+        if (row is null) return;
+
+        var s = _settingsService.Load();
+        string iniPath = !string.IsNullOrWhiteSpace(s.WsjtxIniPath)
+            ? s.WsjtxIniPath
+            : (WsjtxConfigurator.DefaultIniPath() ?? "");
+
+        if (string.IsNullOrWhiteSpace(iniPath))
+        {
+            row.Status = "Could not work out where WSJT-X.ini is. Set its path in Settings and retry.";
+            return;
+        }
+
+        var (_, _, message) = WsjtxConfigurator.Configure(
+            iniPath, RigServerAddress, CompanionLauncher.IsRunning(CompanionApp.Wsjtx));
+        row.Status = message ?? "Done.";
+    }
+}

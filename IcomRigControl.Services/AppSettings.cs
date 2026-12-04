@@ -86,6 +86,15 @@ public class AppSettings
     public int RigServerPort { get; set; } = 4532;
     public bool RigServerAllowLan { get; set; } = false;
 
+    // ── Companion launcher (Phase 13) ────────────────────────────────────
+    // Optional user-set paths to the companion programs' executables, used when
+    // auto-detection does not find them (empty = auto-detect). WsjtxIniPath
+    // overrides where we look for WSJT-X.ini when auto-pointing it at our rig server.
+    public string WsjtxPath { get; set; } = "";
+    public string N1mmPath { get; set; } = "";
+    public string HrdPath { get; set; } = "";
+    public string WsjtxIniPath { get; set; } = "";
+
     // ── CW decode / zero beat ────────────────────────────────────────────
     // The receiver's CW pitch (Hz) — the tone the reader decodes and the target
     // for zero-beat. Match this to the radio's own CW Pitch menu setting.

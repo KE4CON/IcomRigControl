@@ -22,8 +22,9 @@
 13. Running Alongside Other Programs (Sharing One Radio)
 14. Rig Server (Use This Radio From WSJT-X, N1MM+, and Other Programs)
 15. PSK31 Digital Mode (Decode and Transmit)
-16. Field / EMCOMM Deployment Notes
-17. Revision History
+16. MT63 Digital Mode (Transmit)
+17. Field / EMCOMM Deployment Notes
+18. Revision History
 
 ---
 
@@ -614,7 +615,64 @@ Click **Save…** to write the decoded text to a file named `PSK31_<timestamp>.t
 
 ---
 
-## 16. Field / EMCOMM Deployment Notes
+## 16. MT63 Digital Mode (Transmit)
+
+**Quick version:** MT63 is a rugged keyboard-to-keyboard HF (High Frequency) text mode that sounds like a wide, rushing waterfall instead of a single tone. Because it spreads your message across 64 separate tones at once and adds heavy error correction, it keeps copying through noise, fading, and interference that would wipe out narrower modes - which is why it's popular for emergency (EMCOMM) traffic nets. IcomRigControl can **send** MT63 with no extra software and no external modem - it makes the transmit audio itself. Open the **MT63 Transmit** button in the DECODE & KEYER group on the main dashboard, set your radio to Upper Sideband (USB), pick the **Bandwidth** and **Interleave** the net is using, type a line, and click **Send**. (Reading MT63 off the air is planned for a later version; this release sends it.)
+
+MT63 stands for the mode's design: it carries data on **63 to 64 tones** side by side. Spreading the message over many tones, plus a layer of **Forward Error Correction (FEC)** - extra information woven in so the far end can rebuild characters that noise damaged - plus **time interleaving** (smearing each character out over time so a short burst of noise only nicks it instead of erasing it) is what makes MT63 so tough. The price for that toughness is that MT63 is **wide** and **slow to start** compared with PSK31: it takes up more room on the band and has a short built-in delay. That trade is exactly why nets like it for passing written messages under bad conditions.
+
+### 16.1 What you need to match the other station
+
+MT63 has no single universal setting - both stations must agree on two things, or nothing decodes:
+
+| Setting | Choices | What it means |
+|---|---|---|
+| **Bandwidth** | 500, 1000, or 2000 Hz | How wide the signal is. **1000 Hz** is the common general-purpose HF setting and a frequent EMCOMM choice. 500 Hz is narrower and slower (good when the band is crowded); 2000 Hz is wider and faster (good when there's room and you want speed). |
+| **Interleave** | Short or Long | How far in time each character is smeared for burst protection. **Short** (32 symbols) has less delay; **Long** (64 symbols) rides through rougher conditions but adds more delay before text comes out. Many nets specify "1000 Long" or "2000 Long" for difficult paths. |
+
+A common shorthand you'll hear on the air is "MT63-1000L" (1000 Hz bandwidth, Long interleave) or "MT63-2000S" (2000 Hz, Short). Set the two pickers to match whatever the net control station announces.
+
+### 16.2 Opening the window
+
+On the main dashboard, in the **DECODE & KEYER** group, click **MT63 Transmit**. A non-modal window opens, so the main dashboard - meters, the transmit indicator, the PTT (Push-To-Talk) controls, and the red TX-Inhibit banner if it's on - stays visible beside it.
+
+### 16.3 Transmitting
+
+1. Put the radio in **USB** (Upper Sideband). MT63 is operated on USB on every band. Tune so the net's MT63 signal sits in your receiver's passband (its low edge near about 1500 Hz audio is typical).
+2. Set the **Bandwidth** picker (500 / 1000 / 2000 Hz) and the **Interleave** picker (Short / Long) to match the net. These are locked while a transmission is in progress and are saved as your defaults for next time.
+3. Type your text in the box at the bottom of the window.
+4. Click **Send**. IcomRigControl keys the radio, sends a short lead-in so the far end's decoder can lock, plays your text as MT63 audio, sends a short tail to flush it, and unkeys automatically. The sent text is echoed into the window prefixed with ">>" so you have a record of what went out.
+
+**Controls:**
+
+| Control | What it does |
+|---|---|
+| **Bandwidth** | 500, 1000, or 2000 Hz. Must match the other station. Locked while sending. Saved as your default. |
+| **Interleave** | Short (32 symbols, less delay) or Long (64 symbols, more robust). Must match the other station. Locked while sending. Saved as your default. |
+| **Clear** | Empties the sent-text area. |
+| **Type box + Send** | Type a line and click Send to transmit it as one over. The text is echoed with ">>". |
+
+Transmit always honors the master **TX-Inhibit** safety switch and the **SWR (Standing Wave Ratio) guard** (sections 2 and 13). If transmit is inhibited, Send does nothing and the status line tells you so - nothing can key the radio while the red banner is showing.
+
+### 16.4 Honest limitations
+
+- **Transmit only, for now.** This release sends MT63; reading MT63 off the air is a planned later version. You can run an MT63 net as a sending station today, but you will need another program (or a later IcomRigControl update) to decode what you receive.
+- **Send is whole-buffer.** Clicking Send transmits the text you've typed as one over; it is not yet a live "type while transmitting" terminal.
+- **Mind the drive level.** As with any audio mode, keep the computer's output and the radio's audio-input gain low enough that the radio's ALC (Automatic Level Control) is barely moving. MT63 has a high peak-to-average level; over-driving it makes it splatter and defeats its ruggedness.
+- **It's wide - pick your spot.** A 2000 Hz MT63 signal is as wide as an SSB voice signal. Make sure the frequency is clear before you send, especially at 2000 Hz.
+
+### 16.5 Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| The other station can't decode me | Confirm you are both on the **same Bandwidth and Interleave** and both on **USB**. A mismatch in either setting means nothing decodes. |
+| Send does nothing / status says inhibited | The red **TX-Inhibit** banner is on (section 2), or the SWR guard tripped (section 13). Clear the inhibit once it's safe to transmit. |
+| My signal is reported as wide or distorted | Transmit audio drive is too high. Lower the computer's output level and/or the radio's audio-input (ACC/USB MOD) gain until ALC barely moves. |
+| There's a delay before my text appears at the far end | Normal for MT63, especially on **Long** interleave - the interleaving deliberately spreads characters over time. Use Short interleave if the band is good and you want less delay. |
+
+---
+
+## 17. Field / EMCOMM Deployment Notes
 
 - Resilient local QSO logging is deliberate EMCOMM-style redundancy - your log is never dependent on any external program being available.
 - The headless server mode (section 9) is designed for exactly this kind of deployment: a Pi at the radio, reachable over 44Net/AMPRNet or a local mesh/VPN, with the operator's desktop app connecting remotely.
@@ -624,7 +682,7 @@ Click **Save…** to write the decoded text to a file named `PSK31_<timestamp>.t
 
 ---
 
-## 17. Revision History
+## 18. Revision History
 
 2026-07-14: Initial manual created, covering Phases 1 through 8f.
 2026-07-17: Full rewrite covering Phase 8's complete state, Phase 9, and Phase 10.
@@ -633,6 +691,7 @@ Click **Save…** to write the decoded text to a file named `PSK31_<timestamp>.t
 2026-12-03: UI theming + dashboard updates. Documented the new Settings → Appearance section (11 theme styles, Light/Dark mode, 10 accents, and the optional custom Light-mode background color wheel); the forgiving frequency entry and radio-aware one-click band buttons (2.2); the station clock with day/date/time on a readable panel (2.1); the renamed "Start Activity Log" button (2.7, 4); and the IC-705 CI-V address (1.4). Also restored sections 6, 7, 8, and 9.1-9.2, which a prior truncation had silently dropped (section 5.3 had been spliced onto the tail of 9.2): section 6 (EMMCOM Field Comms Server Integration) is restored as a short note that the integration was retired 2026-08-15, and sections 7 (QSO Logging and Contest Mode), 8 (External Program Integration), and 9.1-9.2 (Remote/Network Mode overview and starting the headless server) are rewritten from the current app and source.
 2026-07-18: Discovered the prior revision had been silently truncated (missing sections 1 through most of 9, both locally and on GitHub) - full rewrite from scratch to restore complete content, plus updates for Phase 10's macOS completion (afplay-based audio, confirmed working live) and the ARRL RTTY Roundup contest addition.
 2026-12-04: Added Chapter 14, "Rig Server (Use This Radio From WSJT-X, N1MM+, and Other Programs)" - IcomRigControl can now act as a Hamlib NET rigctl server (default `127.0.0.1:4532`, localhost-only by default), so WSJT-X, N1MM+, JTDX, fldigi, Log4OM, and similar programs can use it as their radio while it keeps running its waterfall, logging, and decoders. Documents the Rig Server window, the step-by-step setup for WSJT-X and N1MM+, the headless `--rigctldport` Pi option, the localhost-default security posture, and that TX-Inhibit / the SWR guard still protect transmit. Also added section 13.8 on using HRD's DM780, Satellite, and Logbook alongside IcomRigControl (Logbook needs no control cable; DM780/Satellite need HRD's own second CAT path via the MK2's dual ports or com0com + a splitter), and a new "Approach E" in 13.3 pointing to the rig server as the recommended way to share the radio with WSJT-X/N1MM+.
+2026-12-04: Added Chapter 16, "MT63 Digital Mode (Transmit)" - a new **MT63 Transmit** button in the DECODE & KEYER group opens a non-modal keyboard-transmit window that sends MT63 (the rugged 64-tone EMCOMM text mode) off the radio's transmit audio with no external software or modem. Documents the Bandwidth (500/1000/2000 Hz) and Interleave (Short/Long) pickers that must match the other station, the send steps, the honest limitations (transmit only for now - receive is a later version - whole-buffer Send, high peak-to-average drive, wide signal), and a troubleshooting table. Transmit honors TX-Inhibit and the SWR guard. Chapters 17 (Field / EMCOMM) and 18 (Revision History) renumbered accordingly.
 2026-12-04: Chapter 15 - added **QPSK31** to the mode picker (the control, formerly labeled "Speed", is now "Mode"). QPSK31 is PSK31 with convolutional error correction, Viterbi-decoded, so it copies better in noise; documented that it is sideband-sensitive (USB, both stations on QPSK31) in the chapter intro, the receive steps, and the controls table.
 2026-12-04: Chapter 15 - added the **Speed** picker (PSK31 / PSK63 / PSK125) to the PSK window. The same decode-and-transmit engine now runs at 2x (PSK63) and 4x (PSK125) the symbol rate; documented in the chapter intro, the receive steps, the controls table (new Speed row), and the transmit section (both stations must use the same speed; higher speeds are wider and need a cleaner signal). Saved as a default (`PskBaud`).
 2026-12-04: Added Chapter 15, "PSK31 Digital Mode (Decode and Transmit)" - the new **PSK31 Decode** button in the DECODE & KEYER group opens a non-modal reader/terminal that decodes BPSK31 off the radio's receive audio (no external software or modem) with a built-in AFC and live tuning hint, and transmits typed text as PSK31 (honoring TX-Inhibit and the SWR guard). Documents receiving, the Center tone and tuning hint, transmitting, Save-to-file, the honest limitations (~6 Hz AFC pull-in, single-signal, whole-buffer Send), and a troubleshooting table. Chapters 16 (Field / EMCOMM) and 17 (Revision History) renumbered accordingly.

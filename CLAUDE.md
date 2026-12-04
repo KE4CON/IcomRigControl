@@ -861,7 +861,37 @@ PSK31 (in-app decode + keyboard transmit) — IMPLEMENTED 2026-12-04 (roadmap st
   differential (~±7.8 Hz pull-in); QPSK 4th-powers it (~±3.9 Hz) — pull-in MEASURED (clean to ±3.5 Hz,
   aliases at 4.0), gain 0.02. 9 tests (table/idle/trellis; bit-level encode→Viterbi round-trip + 90°
   error-correction; audio round-trip 44.1/48k; ±3 Hz AFC both signs). Full suite 670 green; no new
-  packages. Docs: User Manual ch.15. NEXT per the roadmap: MT63, then Feld Hell.
+  packages. Docs: User Manual ch.15.
+MT63 (in-app transmit) — IMPLEMENTED 2026-12-04 (roadmap step after PSK; see [[rig-server-roadmap]]).
+  The rugged 64-tone EMCOMM text mode, TRANSMIT side shipped this phase (user chose "Transmit first"
+  via AskUserQuestion); off-air RECEIVE (carrier + symbol-timing acquisition) is a deliberately
+  separate later phase. Radio-agnostic (7300/MK2/705), USB sound card, no external modem, no new NuGet.
+  INTEROP-CRITICAL DATA GROUNDED VERBATIM from Pawel Jałocha SP9VRC's MT63 code as carried in fldigi
+  (standing never-guess rule — fldigi cloned via the GitHub API because a reserved `aux` path blocks a
+  Windows git clone): the Walsh-Hadamard FEC transform + its exact sign convention (Mt63Dsp — forward
+  (b1+b2, b2−b1), inverse (b1−b2, b1+b2)), BOTH interleave patterns (Mt63Data: ShortIntlvPatt = {4,5,6,7}
+  repeated, LongIntlvPatt = {1..63,0}), the 512-point SymbolShape Nyquist pulse (verbatim), and the
+  timing constants (SymbolLen=512, SymbolSepar=200, DataCarrSepar=4, DataCarriers=64). CivEngine:
+  Mt63Encoder (char&127 → Walsh delta → WalshInvTrans → interleave; Output[64] bits, 1=no flip,
+  0=180° flip), Mt63Decoder (deinterleave → WalshTrans → |max|>|min|?max+64:min; Margin=0 i.e.
+  carriers already aligned — the sync-free core a real receiver will call), Mt63Profile (per-bandwidth
+  500/1000/2000 physical layout: BasebandRate=2·BW, 64 tones at center−BW/2 + i·BW/64, symbol rate
+  BW/100), Mt63Modulator (DIRECT time-domain OFDM synthesis — NOT fldigi's FFT comb, but the same
+  on-air signal: 64 DBPSK tones, each shaped by SymbolShape and overlap-added one symbol apart, odd
+  carriers staggered half a symbol = OQAM, triangular starting-phase scramble T_i=i(i+1)/2 mod 512 for
+  low PAPR; emits one leading reference symbol so the first differential is defined; absolute-time
+  carrier so the scramble + carrier phase cancel in the demod differential), Mt63Demodulator (matched,
+  KNOWN-TIMING: windowed DFT per carrier per symbol → differential Re(Z·conj(Zprev)) → soft bits;
+  does NOT acquire — that's the receive phase), Mt63Transmit (text→audio helper: prime interleaver
+  with `il` NUL idles + message + flush 2·il NULs → modulate; the single TX path the UI + test share).
+  SOFT-BIT SIGN (validated): differential +1 = no flip = bit 1, so soft = (bit==1)?+1:−1 feeds the
+  decoder directly — had to be flipped once (core decode returned code 64 "@" with the wrong sign).
+  Services/UI: AppSettings.Mt63BandwidthHz/Mt63LongInterleave (load-then-modify); Mt63TransmitViewModel
+  + Mt63TransmitWindow ("MT63 Transmit" button in the DECODE & KEYER group) — Bandwidth + Interleave
+  ComboBoxes (must match the far station), type + Send via AudioTransmitter so TransmitInhibited + the
+  SWR guard gate keying, echoes ">> text". 12 tests (Walsh round-trip; FEC round-trip short/long; audio
+  round-trip 500/1000/2000 × 44.1k/48k + long interleave; transmit-helper round-trip; carrier layout).
+  Full suite 682 green. Docs: User Manual ch.16. NEXT per the roadmap: Feld Hell (its own phase).
 ## Version 2 List (deferred to v2 by the user 2026-08-15 — "put the rest on the version 2 list")
 These are the bigger "light years" ideas explicitly deferred to a version 2. Do NOT build in v1.
 - SATELLITE TRACKING + DOPPLER AUTO-TUNE: predict amateur-satellite passes (SGP4 + TLEs from Celestrak)

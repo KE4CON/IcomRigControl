@@ -724,6 +724,17 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     }
 
     [RelayCommand]
+    private void OpenMt63Transmit()
+    {
+        var mt63ViewModel = new Mt63TransmitViewModel(_settingsService, _transceiver, _audioPlayer);
+        var mt63Window = new Views.Mt63TransmitWindow
+        {
+            DataContext = mt63ViewModel
+        };
+        mt63Window.Show();
+    }
+
+    [RelayCommand]
     private void OpenAprsReceive()
     {
         if (_aprsBeaconService == null) return;

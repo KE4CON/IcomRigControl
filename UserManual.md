@@ -20,8 +20,9 @@
 11. Settings Window Reference
 12. Troubleshooting
 13. Running Alongside Other Programs (Sharing One Radio)
-14. Field / EMCOMM Deployment Notes
-15. Revision History
+14. Rig Server (Use This Radio From WSJT-X, N1MM+, and Other Programs)
+15. Field / EMCOMM Deployment Notes
+16. Revision History
 
 ---
 
@@ -394,6 +395,9 @@ This is the "split one cable into several" method, and it is what you were think
 **Approach D - Use an IC-7300MK2 (no sharing needed for two programs).**
 The IC-7300MK2 provides **two independent control channels** at once. That means two programs can each have their own channel with no splitter and no virtual ports at all. (The original IC-7300 and the IC-705 have a single USB control port, so they need Approach A, B, or C.)
 
+**Approach E - Let IcomRigControl own the radio and serve it to the others (NEW, and the one this manual now recommends for WSJT-X / N1MM+).**
+This is Approach A, but with **IcomRigControl** as the one program that owns the radio. IcomRigControl opens the real serial port and then offers the radio to other programs over the network using the same standard language a dedicated "rigctld" server speaks (Hamlib). WSJT-X, N1MM Logger+, JTDX, fldigi, Log4OM, and most other ham software can use IcomRigControl as their radio - exactly the way they would use Ham Radio Deluxe. You keep IcomRigControl's waterfall, logging, decoders, and meters running the whole time, and the other programs drive the dial through it. There is nothing extra to install. See the dedicated chapter **"Rig Server (Use This Radio From WSJT-X, N1MM+, and Other Programs)"** for the step-by-step setup.
+
 ### 13.4 The One Rule That Prevents Most Problems
 
 Even after the programs can all reach the radio, do **not** let two of them try to *change* the frequency, mode, or transmit at the same moment - they will fight, and you will see the dial jump around or the transmitter key unexpectedly. The rule: **pick one program to be the "boss" that controls the dial and transmits.** Let the others read the radio, or use them at different times (for example, run WSJT-X for an FT8 session, and N1MM only during a contest). You almost never actually need all three driving the radio in the same second.
@@ -419,9 +423,107 @@ Remember too that IcomRigControl keeps its **own** local log no matter what - th
 | Contacts are not showing up in my other logger | This is a logging (UDP) setting, not a control-cable problem | Check the External Program Integration settings; make sure the other program is listening on the same address/port (usually `127.0.0.1`) |
 | I set up com0com but nothing decodes/controls | com0com alone does not move data - the splitter/hub is missing | Add the splitter that reads the real radio and mirrors to the virtual ports - **hub4com** (bundled with com0com) or **VSPE** (see Approach C) - or switch to Approach A |
 
+### 13.8 Using Ham Radio Deluxe's DM780, Satellite, and Logbook Alongside IcomRigControl
+
+Many operators (including this program's author) like to keep using some of **Ham Radio Deluxe (HRD)**'s companion programs - **DM780** (its digital-modes decoder) and its **Satellite** tracking program are genuinely good - while letting **IcomRigControl** be the boss of the radio. Here is how each piece fits.
+
+- **HRD Logbook (easy - no control cable needed).** Logbook does not need to control the radio at all, so it never fights for the port. IcomRigControl reads and writes HRD's Logbook database directly (see the External Program Integration chapter), and contact-sharing over the network works too. You can run Logbook and IcomRigControl together with no extra setup.
+- **DM780 and the Satellite program (these DO want to control the radio).** Both of these expect to open the radio through **HRD's own Rig Control**, and HRD's Rig Control insists on opening a serial port itself - it will not take its radio from IcomRigControl's rig server. So to run them at the same time as IcomRigControl, HRD needs its **own, second control path** to the radio. There are two clean ways to give it one:
+  - **If you have an IC-7300MK2:** use its **two built-in control channels** (Approach D). Point IcomRigControl at one channel and HRD's Rig Control at the other. No extra software.
+  - **If you have an IC-7300 or IC-705 (single control port):** add **com0com + a splitter** (Approach C) so the one real port is mirrored into two virtual ports - one for IcomRigControl, one for HRD's Rig Control. Once HRD's Rig Control is connected on its own path, DM780 and the Satellite program work as they always have.
+- **The one rule still applies (section 13.4):** only one program should actually *drive the dial and transmit* at a given moment. In practice you decide who is boss for what you are doing - for example, let IcomRigControl run the waterfall and logging while DM780 decodes, and avoid having both try to retune at the same instant. IcomRigControl's **Receive-Only / TX-Inhibit** switch is the safety net: turn it on and IcomRigControl will not key the transmitter, so HRD/DM780 can own transmit without a tug-of-war.
+
+**In short:** Logbook just works; DM780 and Satellite need HRD to have its own second control path (MK2 dual ports, or com0com + splitter on a single-port radio). This is the same requirement HRD's own documentation describes - it is not a limitation unique to IcomRigControl.
+
 ---
 
-## 14. Field / EMCOMM Deployment Notes
+## 14. Rig Server (Use This Radio From WSJT-X, N1MM+, and Other Programs)
+
+**In a nutshell:** Open the **Rig Server** window, click **Start**, and IcomRigControl begins offering your radio to other ham programs over the network. In WSJT-X, N1MM Logger+, JTDX, fldigi, or Log4OM, choose the radio type **"Hamlib NET rigctl"** and type in the address the window shows you (by default `127.0.0.1` and port `4532`). That other program now tunes, changes mode, and keys your radio *through* IcomRigControl - while IcomRigControl keeps running its waterfall, meters, logging, and decoders. Nothing extra to install.
+
+### 14.1 What This Is For
+
+Your radio has only one control cable, and (as the previous chapter explained) only one program can hold it at a time. The Rig Server solves that by making **IcomRigControl the one program that owns the radio**, and then letting every other program talk to the radio *through* IcomRigControl over the network. It does this by speaking the same standard control language that a dedicated **Hamlib "rigctld"** server speaks - the exact language WSJT-X, N1MM+, JTDX, fldigi, and many loggers already know how to use. To those programs, IcomRigControl simply looks like a radio they can connect to, the same way they can connect to Ham Radio Deluxe.
+
+This is the recommended way (Approach E in the previous chapter) to run FT8 in WSJT-X or a contest in N1MM+ at the same time as IcomRigControl, with no virtual ports and no splitter.
+
+### 14.2 Opening the Rig Server Window
+
+On the main dashboard, find the **REMOTE** group of buttons and click **Rig Server**. A window titled **"Rig Server (Hamlib / rigctl)"** opens. It has:
+
+| Item | What it means | What to do |
+|---|---|---|
+| **Port** box | The network port other programs will connect to. The ham-radio standard is **4532** (the usual rigctld port), already filled in. | Leave it at 4532 unless something else on your computer already uses that port. You can only change it while the server is stopped. |
+| **Allow other computers on my network** toggle | OFF = only programs on *this same computer* can connect (the safe default). ON = any computer on your network can connect. | Leave it **OFF** unless you specifically need a program on another computer to reach this radio, and only turn it ON on a network you trust (see 14.6). |
+| **Start** button | Turns the server on. | Click it. The address list below fills in and the status line turns green. |
+| **Stop** button | Turns the server off. | Click it when you are finished, or just close the window. |
+| **Connected programs** count | How many other programs are connected right now. | Informational - it ticks up when WSJT-X (etc.) connects. |
+| **Address list** | The exact address(es) to type into the other program. | Copy the one you need into the other program's rig settings (see 14.3). |
+| **Status line** | Plain-language state (running, stopped, or any error). | Read it if something does not connect. |
+
+Keep this window open while the other program is using the radio. **Closing the window stops the server**, and the other program will lose the radio.
+
+### 14.3 Pointing WSJT-X at IcomRigControl
+
+1. Start IcomRigControl, connect to your radio as usual, and confirm the dial reads correctly.
+2. Open the **Rig Server** window (14.2) and click **Start**. Note the address it shows - by default **`127.0.0.1`** and port **`4532`**.
+3. In **WSJT-X**, open **File > Settings** and click the **Radio** tab.
+4. In the **Rig** dropdown, choose **"Hamlib NET rigctl"**.
+5. In the **Network Server** box, type the address and port from step 2, joined by a colon - for example **`127.0.0.1:4532`**. (Use your real values; if you changed the port, use that port.)
+6. Set **PTT Method** to **CAT** (so WSJT-X keys the transmitter through IcomRigControl).
+7. Click **Test CAT**. The button should turn green, and WSJT-X should read your radio's frequency. Click **Test PTT** to confirm it can key and unkey (it will transmit briefly - make sure your antenna or dummy load is connected).
+8. Click **OK**. WSJT-X now controls the radio through IcomRigControl.
+
+### 14.4 Pointing N1MM Logger+ (and Others) at IcomRigControl
+
+- **N1MM Logger+:** open **Config > Configure Ports, Mode Control, Audio, Other**, go to the **Hardware** tab, add a radio, and for the radio type choose the **Hamlib / rigctld** option, then enter the same `127.0.0.1:4532` address. N1MM then tunes and keys through IcomRigControl.
+- **JTDX:** identical to WSJT-X (it shares the same settings screen) - choose **"Hamlib NET rigctl"** and enter the address.
+- **fldigi:** in **Configure > Rig Control > Hamlib**, point it at the rigctld host and port.
+- **Log4OM and most other loggers:** choose their **Hamlib / rigctld (network)** option and enter the host and port.
+
+In every case the idea is the same: pick the program's **"Hamlib network" / "rigctld"** radio option, and give it the address from the Rig Server window.
+
+### 14.5 Running the Rig Server on a Raspberry Pi (Headless)
+
+If you keep a Raspberry Pi next to the radio (the same headless setup used for remote control, chapter 9), you can run the rig server there with no screen attached. Start the app with the `--rigctldport` option, for example:
+
+```
+IcomRigControl.UI --headless-server --port /dev/ttyUSB0 --rigctldport 4532
+```
+
+- Replace `/dev/ttyUSB0` with your radio's actual serial device.
+- Add `--rigctldlan` to let other computers on the network connect (otherwise it is limited to the Pi itself, which is rarely what you want on a headless box - so on a Pi you will usually add `--rigctldlan` **and** make sure you are on a trusted network).
+- Add `--model IC705` (or `IC7300MK2`) if the radio is not the default IC-7300.
+- You can run the rig server and the phone/tablet web page together by adding both `--rigctldport` and `--webport` - they share the one radio connection.
+
+The console prints the exact address to point your other software at.
+
+### 14.6 A Word About Security
+
+The Hamlib rigctl language has **no password** - it was designed for a trusted local setup. That is why the Rig Server defaults to **this computer only** (`127.0.0.1`), where nothing outside your PC can reach it. If you turn on **Allow other computers on my network**, then anyone who can reach that port can retune your radio and key your transmitter. Only enable it on a network you control (your own home LAN or a VPN), never on open or public Wi-Fi. This is the same trade-off as the app's other network features.
+
+### 14.7 Transmit Safety Still Applies
+
+Everything that normally protects your radio still works when another program is driving it through the Rig Server, because the other program's commands go through IcomRigControl's own radio code:
+
+- If **Receive-Only / TX-Inhibit** is on (the big red banner on the dashboard), a connected program's attempt to key the transmitter is **refused** - IcomRigControl will not key.
+- If the **SWR guard** trips, transmit is cut off the same way it would be for a local transmission.
+
+So you can safely leave TX-Inhibit on to let another program control tuning while you keep transmit locked out.
+
+### 14.8 Troubleshooting (Rig Server)
+
+| Symptom | What it means | What to do |
+|---|---|---|
+| The other program's **Test CAT** fails or times out | It cannot reach the server | Confirm the Rig Server window shows **Running**; check the address and port match exactly (`127.0.0.1:4532` by default); if the other program is on a *different* computer, you must turn on **Allow other computers on my network** and use the network address shown, not `127.0.0.1`. |
+| **Test PTT** does nothing / the radio will not key | Transmit is being blocked on purpose | Check whether **Receive-Only / TX-Inhibit** is on (red banner). Turn it off if you want the other program to transmit. Also confirm the other program's **PTT Method** is set to **CAT**. |
+| "Port already in use" or the server will not start | Another program is already using port 4532 | Stop the other rigctld/program, or change the **Port** box to a free port (and use that same port in the other program). |
+| The frequency in the other program lags behind the real dial | Normal refresh timing | The reading catches up within about a second; it is not an error. |
+| A program on another computer cannot connect | LAN access is off, or a firewall is blocking it | Turn on **Allow other computers on my network**, use the network address shown in the window, and allow the app through your firewall for that port. |
+
+---
+
+## 15. Field / EMCOMM Deployment Notes
 
 - Resilient local QSO logging is deliberate EMCOMM-style redundancy - your log is never dependent on any external program being available.
 - The headless server mode (section 9) is designed for exactly this kind of deployment: a Pi at the radio, reachable over 44Net/AMPRNet or a local mesh/VPN, with the operator's desktop app connecting remotely.
@@ -431,7 +533,7 @@ Remember too that IcomRigControl keeps its **own** local log no matter what - th
 
 ---
 
-## 15. Revision History
+## 16. Revision History
 
 2026-07-14: Initial manual created, covering Phases 1 through 8f.
 2026-07-17: Full rewrite covering Phase 8's complete state, Phase 9, and Phase 10.
@@ -439,3 +541,4 @@ Remember too that IcomRigControl keeps its **own** local log no matter what - th
 2026-12-03: Contest expansion, ADIF import, and My Station. Section 7.2 now documents the nine built-in contests (Field Day, RTTY Roundup, 10-Meter, VHF, Winter Field Day, International DX, Illinois QSO Party, CQ WW DX, CQ WPX), the editable `contests.json` catalog + "View official rules" link, the honest claimed-vs-tally scoring, and the Settings → My Station pre-fill; section 7.3 adds the new **Import ADIF…** button. Illinois is the station's home state (set in My Station), so the home-state party and exchange examples use IL.
 2026-12-03: UI theming + dashboard updates. Documented the new Settings → Appearance section (11 theme styles, Light/Dark mode, 10 accents, and the optional custom Light-mode background color wheel); the forgiving frequency entry and radio-aware one-click band buttons (2.2); the station clock with day/date/time on a readable panel (2.1); the renamed "Start Activity Log" button (2.7, 4); and the IC-705 CI-V address (1.4). Also restored sections 6, 7, 8, and 9.1-9.2, which a prior truncation had silently dropped (section 5.3 had been spliced onto the tail of 9.2): section 6 (EMMCOM Field Comms Server Integration) is restored as a short note that the integration was retired 2026-08-15, and sections 7 (QSO Logging and Contest Mode), 8 (External Program Integration), and 9.1-9.2 (Remote/Network Mode overview and starting the headless server) are rewritten from the current app and source.
 2026-07-18: Discovered the prior revision had been silently truncated (missing sections 1 through most of 9, both locally and on GitHub) - full rewrite from scratch to restore complete content, plus updates for Phase 10's macOS completion (afplay-based audio, confirmed working live) and the ARRL RTTY Roundup contest addition.
+2026-12-04: Added Chapter 14, "Rig Server (Use This Radio From WSJT-X, N1MM+, and Other Programs)" - IcomRigControl can now act as a Hamlib NET rigctl server (default `127.0.0.1:4532`, localhost-only by default), so WSJT-X, N1MM+, JTDX, fldigi, Log4OM, and similar programs can use it as their radio while it keeps running its waterfall, logging, and decoders. Documents the Rig Server window, the step-by-step setup for WSJT-X and N1MM+, the headless `--rigctldport` Pi option, the localhost-default security posture, and that TX-Inhibit / the SWR guard still protect transmit. Also added section 13.8 on using HRD's DM780, Satellite, and Logbook alongside IcomRigControl (Logbook needs no control cable; DM780/Satellite need HRD's own second CAT path via the MK2's dual ports or com0com + a splitter), and a new "Approach E" in 13.3 pointing to the rig server as the recommended way to share the radio with WSJT-X/N1MM+.

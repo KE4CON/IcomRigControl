@@ -24,15 +24,19 @@ public static class HeadlessServer
         string? modelStr = GetArgValue(args, "--model");
 
         bool webMode = !string.IsNullOrWhiteSpace(GetArgValue(args, "--webport"));
+        bool rigMode = !string.IsNullOrWhiteSpace(GetArgValue(args, "--rigctldport"));
 
-        // Raw-relay mode needs --tcpport + --token; web mode (--webport) does not.
+        // Raw-relay mode needs --tcpport + --token; web mode (--webport) and rig-server
+        // mode (--rigctldport) do not.
         if (string.IsNullOrWhiteSpace(serialPort) ||
-            (!webMode && (string.IsNullOrWhiteSpace(tcpPortStr) || string.IsNullOrWhiteSpace(authToken))))
+            (!webMode && !rigMode && (string.IsNullOrWhiteSpace(tcpPortStr) || string.IsNullOrWhiteSpace(authToken))))
         {
             Console.WriteLine("Usage (raw CI-V relay): IcomRigControl.UI --headless-server --port <comport> --tcpport <port> --token <authtoken> [--model IC7300|IC7300MK2|IC705] [--audioport <udpport> [--audiocapture <alsadev>] [--audioout <alsadev>]]");
             Console.WriteLine("Usage (phone/tablet web UI): IcomRigControl.UI --headless-server --port <comport> --webport <port> [--webtoken <token>] [--model IC7300|IC7300MK2|IC705]");
+            Console.WriteLine("Usage (Hamlib rig server for WSJT-X/N1MM/etc): IcomRigControl.UI --headless-server --port <comport> --rigctldport <port> [--rigctldlan] [--model IC7300|IC7300MK2|IC705]");
             Console.WriteLine("Example: IcomRigControl.UI --headless-server --port /dev/ttyUSB0 --tcpport 7300 --token mysecret123");
             Console.WriteLine("Web example: IcomRigControl.UI --headless-server --port /dev/ttyUSB0 --webport 8080 --webtoken mysecret123");
+            Console.WriteLine("Rig-server example: IcomRigControl.UI --headless-server --port /dev/ttyUSB0 --rigctldport 4532");
             return;
         }
 
@@ -104,6 +108,11 @@ public static class HeadlessServer
             foreach (string url in WebRemoteServer.GetLanUrls(webPort, webServer.Scheme))
                 Console.WriteLine($"    {url}");
             Console.WriteLine("  (Web mode owns the serial port; the raw CI-V TCP relay is not started.)");
+
+            // Optionally ALSO run the Hamlib rig server on the same owned Transceiver,
+            // so WSJT-X/N1MM/etc. and the phone web UI can share one radio connection.
+            RigctldServer? rigServerWeb = StartRigServerIfRequested(args, rig, model);
+
             Console.WriteLine("  Server running. Press Ctrl+C to stop.");
 
             var webExit = new TaskCompletionSource();
@@ -113,13 +122,54 @@ public static class HeadlessServer
 
             Console.WriteLine("Shutting down...");
             freqCts.Cancel();
+            if (rigServerWeb is not null) await rigServerWeb.DisposeAsync();
             await webServer.DisposeAsync();
             await rig.DisposeAsync();
             await serialTransport.CloseAsync();
             return;
         }
 
-        var server = new CivTcpServer(serialTransport, authToken, tcpPort);
+        // Rig-server-only mode (--rigctldport without --webport): a polling Transceiver
+        // owns the serial port and is served over the Hamlib NET rigctl protocol. Like
+        // web mode, this owns the port, so it replaces the raw CI-V relay.
+        if (rigMode)
+        {
+            var rig = new Transceiver(serialTransport, model);
+            await rig.ConnectAsync();
+            rig.StartPolling(TimeSpan.FromMilliseconds(500));
+
+            // The meter poll doesn't read frequency/mode; refresh them so a client
+            // reads the real dial and sees front-panel tuning.
+            var rigFreqCts = new CancellationTokenSource();
+            _ = Task.Run(async () =>
+            {
+                while (!rigFreqCts.IsCancellationRequested)
+                {
+                    try { await rig.RefreshFrequencyAndModeAsync(rigFreqCts.Token); } catch { }
+                    try { await Task.Delay(700, rigFreqCts.Token); } catch { break; }
+                }
+            });
+
+            RigctldServer rigServer = StartRigServerIfRequested(args, rig, model)!;
+            Console.WriteLine("  (Rig-server mode owns the serial port; the raw CI-V TCP relay is not started.)");
+            Console.WriteLine("  Server running. Press Ctrl+C to stop.");
+
+            var rigExit = new TaskCompletionSource();
+            Console.CancelKeyPress += (_, e) => { e.Cancel = true; rigExit.TrySetResult(); };
+            AppDomain.CurrentDomain.ProcessExit += (_, _) => rigExit.TrySetResult();
+            await rigExit.Task;
+
+            Console.WriteLine("Shutting down...");
+            rigFreqCts.Cancel();
+            await rigServer.DisposeAsync();
+            await rig.DisposeAsync();
+            await serialTransport.CloseAsync();
+            return;
+        }
+
+        // Reached only when neither web nor rig mode is active, and the usage gate
+        // above guaranteed a non-empty token for the raw-relay path.
+        var server = new CivTcpServer(serialTransport, authToken!, tcpPort);
         server.Start();
 
         // Phase 12: optionally also serve real-time audio. --audioport enables it;
@@ -165,6 +215,31 @@ public static class HeadlessServer
         server.Stop();
         if (audioLink is not null) await audioLink.DisposeAsync();
         await serialTransport.CloseAsync();
+    }
+
+    /// Starts a Hamlib rig server if --rigctldport is present, returning it (else null).
+    /// --rigctldlan opens it to the whole network (otherwise localhost only).
+    private static RigctldServer? StartRigServerIfRequested(string[] args, Transceiver rig, RadioModel model)
+    {
+        string? portStr = GetArgValue(args, "--rigctldport");
+        if (string.IsNullOrWhiteSpace(portStr) || !int.TryParse(portStr, out int port))
+            return null;
+
+        bool allowLan = Array.IndexOf(args, "--rigctldlan") >= 0;
+        var server = new RigctldServer(rig, model, port, allowLan);
+        server.Start();
+        Console.WriteLine($"  Rig server (Hamlib NET rigctl) on {(allowLan ? "0.0.0.0" : "127.0.0.1")}:{port}.");
+        if (allowLan)
+        {
+            Console.WriteLine("    WARNING: rigctl has no password — anyone on your network can retune/key the radio. Trusted networks only.");
+            foreach (string host in RigctldServer.GetLanHosts())
+                Console.WriteLine($"    Point other software at: {host}:{port}  (choose \"Hamlib NET rigctl\")");
+        }
+        else
+        {
+            Console.WriteLine($"    Point software on THIS computer at: 127.0.0.1:{port}  (choose \"Hamlib NET rigctl\")");
+        }
+        return server;
     }
 
     private static string? GetArgValue(string[] args, string flag)

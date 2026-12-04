@@ -744,6 +744,38 @@ Grey-line DX timing — IMPLEMENTED 2026-08-15. GreyLine (Services): SunriseSuns
   settings. GreyLineViewModel + GreyLineWindow ("Grey Line" dashboard button): sunrise/sunset (UTC +
   local), a live "GREY LINE NOW … / next in Xh Ym" status, and a low-band DX note. 4 tests (equator
   equinox ~6/18; arctic-summer null; StatusAt active-in-window + reports-next).
+Rig Server (Hamlib NET rigctl) — IMPLEMENTED 2026-12-04 (promoted off the Version 2 list; approved by
+  the user 2026-12-04 as the next phase). Makes IcomRigControl the single owner/arbiter of the radio's
+  CI-V port and serves it over TCP in the standard Hamlib NET rigctl protocol, so WSJT-X / N1MM+ / JTDX /
+  fldigi / Log4OM etc. use IcomRigControl AS their radio (choose "Hamlib NET rigctl", enter host:port).
+  Two new files in Services (Layer 3, consumes ONLY Transceiver — so TransmitInhibited + the SWR guard
+  still gate all keying): RigctldProtocol (pure/testable — mode-token mapping Hamlib<->our mode strings,
+  RPRT/RIG_MODE_*/VFO/PTT constants, and BuildDumpState from our own BandPlan) and RigctldServer (the
+  TcpListener accept loop + per-line command dispatch). Protocol GROUNDED in real Hamlib source, NOT
+  guessed: RIGCTLD_PROT_VER=1; dump_state field order from tests/rigctl_parse.c; RIG_MODE_* 64-bit bits
+  + RIG_VFO_*/RIG_PTT_* from include/hamlib/rig.h; chk_vfo returns a bare 0/1; GET commands return value
+  lines with NO trailing RPRT, SET commands return "RPRT 0"/negative error. Commands handled: F/f (freq),
+  M/m (mode+passband), T/t (PTT — keying refused with RPRT -11 when TransmitInhibited, never keys),
+  V/v + S/s/I/i/X/x (VFO/split — split tracked server-side, radio not driven into hardware split in v1;
+  WSJT-X "Fake It"/"None" needs only set_freq, which IS honored), \dump_state, \chk_vfo, \get_powerstat/
+  \set_powerstat (-> PowerOn/PowerOffAsync), \get_info, q/quit; short letters, \longnames, bare longnames,
+  and an ERP punctuation prefix all parsed. SECURITY: rigctl has NO auth, so binds 127.0.0.1 by default;
+  AllowLan opens 0.0.0.0 (trusted-network-only, documented). UI: RigServerViewModel + RigServerWindow
+  ("Rig Server" button in the dashboard REMOTE group) — Port + "Allow other computers" toggle + Start/Stop
+  + live connected-client count + the address(es) to enter; persists RigServerEnabled/RigServerPort(4532)/
+  RigServerAllowLan in AppSettings (load-then-modify). HEADLESS: --rigctldport <port> [--rigctldlan]
+  [--model …]; it owns the serial port like web mode (replaces the raw CI-V relay), and can run TOGETHER
+  with --webport on ONE shared polling Transceiver. 24 tests (RigctldProtocolTests: mode mapping both
+  ways, dump_state header/terminators/range span, IC705 advertises more TX bands; RigctldServerTests:
+  real-socket WSJT-X-style handshake chk_vfo->dump_state->F/f->M/m->T/t, TransmitInhibited blocks keying
+  with RPRT -11, binds localhost). Full suite 627 green. NO new NuGet deps. REMAINING: confirm against a
+  real WSJT-X/N1MM connection on hardware — in particular whether that client's NET backend wants a
+  trailing "RPRT 0" after dump_state (implemented WITHOUT one, per Hamlib source) and whether real split
+  operation (vs. "Fake It") is ever needed; hardware split (0F/25) is the follow-up if so. Distinct from
+  Phase 9 CivTcpServer (proprietary raw-CI-V relay — WSJT-X/N1MM cannot use that). Companion launcher
+  (auto-start WSJT-X/N1MM/HRD pointed at this server) is the next planned phase; see the rig-server
+  roadmap. Documented in User Manual ch.14 + ch.13.8 (HRD DM780/Satellite coexistence via a second CAT
+  path; HRD Logbook via the bridge, no CAT needed).
 ## Version 2 List (deferred to v2 by the user 2026-08-15 — "put the rest on the version 2 list")
 These are the bigger "light years" ideas explicitly deferred to a version 2. Do NOT build in v1.
 - SATELLITE TRACKING + DOPPLER AUTO-TUNE: predict amateur-satellite passes (SGP4 + TLEs from Celestrak)
@@ -756,15 +788,14 @@ These are the bigger "light years" ideas explicitly deferred to a version 2. Do 
 - LOGBOOK ANALYTICS DASHBOARD: QSOs over time, band/mode breakdown, active hours, DXCC growth, worked-
   world heatmap — pure computation over HRD + local log (testable, no hardware).
 - cty.dat IMPORT for full/exact DXCC (the DxccResolver is a curated ~150-entity subset in v1).
-- HAMLIB rigctld SERVER (share the radio / replace HRD's paid rig control): add a Hamlib NET
-  rigctl-compatible TCP server on top of the existing Transceiver (freq/mode/PTT/meters), so
-  WSJT-X, JTDX, fldigi, N1MM and most ham software can use IcomRigControl AS their radio
-  (point their rig at IcomRigControl's host:port — exactly how they point at "Ham Radio Deluxe"
-  today). Makes IcomRigControl a FREE replacement for HRD's rig-control module and the single
-  owner/arbiter of the CI-V port (no splitter/bus-contention). Mostly a protocol adapter; the
-  rig model already exists. NOTE: this is distinct from the existing Phase 9 CivTcpServer, which
-  is a PROPRIETARY auth+raw-CI-V relay for another IcomRigControl client only — WSJT-X/N1MM
-  cannot use it. Surfaced by the user 2026-12-02 (WSJT-X-through-HRD comparison).
+- HAMLIB rigctld SERVER — PROMOTED off this list and IMPLEMENTED 2026-12-04. See the
+  "Rig Server (Hamlib NET rigctl)" feature entry under Feature Priorities for the full
+  implementation. (Was: add a Hamlib NET rigctl-compatible TCP server on top of the existing
+  Transceiver so WSJT-X/JTDX/fldigi/N1MM and most ham software can use IcomRigControl AS their
+  radio — point their rig at IcomRigControl's host:port, exactly how they point at HRD today.
+  Distinct from the Phase 9 CivTcpServer, which is a PROPRIETARY auth+raw-CI-V relay for another
+  IcomRigControl client only. Surfaced by the user 2026-12-02 (WSJT-X-through-HRD comparison),
+  approved as the next phase 2026-12-04.)
 
 ## Possible Future Features (backlog — NOT scheduled, do not build without an explicit go)
 - ROTATOR CONTROL: antenna rotator az/el control (Yaesu GS-232 / Hy-Gain protocol over serial, or

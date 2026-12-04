@@ -14,7 +14,7 @@ public class LoggingButtonTextConverterInstance : IValueConverter
     public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
     {
         bool logging = value is bool b && b;
-        return logging ? "Stop Logging" : "Start Logging";
+        return logging ? "Stop Activity Log" : "Start Activity Log";
     }
 
     public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)

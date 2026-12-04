@@ -328,7 +328,8 @@
                 </Ellipse>
                 <TextBlock Text="{Binding LoggingStatus}" Foreground="{DynamicResource ThemeText}" FontSize="12" VerticalAlignment="Center"/>
                 <Button Classes="tool" Content="{Binding IsLogging, Converter={x:Static vm:LoggingButtonTextConverter.Instance}}"
-                        Command="{Binding ToggleLoggingCommand}" Width="110"/>
+                        Command="{Binding ToggleLoggingCommand}" Width="150"
+                        ToolTip.Tip="Records a CSV of the radio's activity over time (frequency, mode, S-meter, power, SWR, etc.) to Documents\IcomRigControl\Logs. This is NOT your contact log (use QSO Logger) or audio (use Band DVR)."/>
             </StackPanel>
         </Border>
 

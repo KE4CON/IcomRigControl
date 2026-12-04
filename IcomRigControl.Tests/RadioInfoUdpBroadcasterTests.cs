@@ -86,7 +86,8 @@ public class RadioInfoUdpBroadcasterTests
         broadcaster.Stop();
 
         Assert.Same(receiveTask, completed);
-        var xml = Encoding.UTF8.GetString(receiveTask.Result.Buffer);
+        var result = await receiveTask; // already completed (asserted above); await avoids a blocking .Result
+        var xml = Encoding.UTF8.GetString(result.Buffer);
         Assert.Contains("RadioInfo", xml);
         Assert.Contains("14074000", xml);
     }

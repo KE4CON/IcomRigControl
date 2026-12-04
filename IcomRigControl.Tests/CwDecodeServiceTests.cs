@@ -32,7 +32,8 @@ public class CwDecodeServiceTests
         // Tone measurement should fire with the ~600 Hz tone.
         var completed = await Task.WhenAny(tone.Task, Task.Delay(TimeSpan.FromSeconds(5)));
         Assert.True(completed == tone.Task, "A tone reading should be raised for the pushed CW.");
-        Assert.True(Math.Abs(tone.Task.Result.ToneHz - 600) < 20, $"tone {tone.Task.Result.ToneHz} ~ 600");
+        var reading = await tone.Task; // already completed (asserted above); await avoids a blocking .Result
+        Assert.True(Math.Abs(reading.ToneHz - 600) < 20, $"tone {reading.ToneHz} ~ 600");
 
         service.Stop(); // flushes the final character
 

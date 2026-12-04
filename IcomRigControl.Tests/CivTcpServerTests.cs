@@ -100,8 +100,9 @@ public class CivTcpServerTests
         var stream = client.GetStream();
 
         await stream.WriteAsync(CivNetworkProtocol.BuildAuthRequest("correct-token"));
-        var authBuffer = new byte[64];
-        await stream.ReadAsync(authBuffer);
+        var authBuffer = new byte[CivNetworkProtocol.AuthSuccessResponse.Length];
+        await stream.ReadExactlyAsync(authBuffer); // exact read (silences CA2022) + lets us verify the handshake
+        Assert.True(CivNetworkProtocol.IsAuthSuccess(authBuffer), "server should accept the correct token");
 
         // Send a fake CI-V frame from the network client
         byte[] civFrame = { 0xFE, 0xFE, 0xE0, 0x94, 0x03, 0xFD };

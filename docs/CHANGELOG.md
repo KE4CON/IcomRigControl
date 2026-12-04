@@ -8,6 +8,29 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-03
 
+### Logging — ADIF import, so external logs flow back into the backup of record
+
+Added the **import** half of ADIF (we already exported). This lets contacts
+logged in N1MM+, Ham Radio Deluxe, WSJT-X, or any ADIF-exporting program be
+pulled into this program's own local log — so it stays the backup/master record
+even for contacts made elsewhere, and closes the gap where the live N1MM/WSJT-X
+UDP mirror only captures contacts made while this app is running.
+
+- **`AdifReader`** — the exact inverse of `AdifWriter`. Reads each field by its
+  declared UTF-8 **byte** length (matching how the writer emits lengths), so
+  values round-trip exactly, non-ASCII included. Maps every tag the writer emits,
+  falls back to `COMMENT` for notes, skips the header and any record with no
+  callsign, and never throws on malformed input.
+- **`QsoLogger.ImportFromAdif(path)`** — imports through the same commit path as
+  any other QSO (so imported contacts also reach the durable session file),
+  de-duplicating by callsign + band + mode within one minute (which also collapses
+  repeats inside a single file). Returns `AdifImportResult(Found, Imported,
+  Duplicates, Error)`.
+- 14 new tests (reader round-trip + edge cases; importer add / dedupe / partial
+  overlap / same-call-different-band / write-through / missing-file), all passing.
+- **Next step:** an "Import ADIF" button in the QSO Logger window (the service is
+  not yet wired to the UI). *(PR pending)*
+
 ### QSO Logger — contesting de-emphasized so it reads as a plain logger
 
 **Reported by the owner:** opening the QSO Logger, the first thing at the top

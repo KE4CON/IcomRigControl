@@ -680,6 +680,14 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     }
 
     [RelayCommand]
+    private void OpenCompanionLauncher()
+    {
+        var vm = new CompanionLauncherViewModel(_settingsService);
+        var window = new Views.CompanionLauncherWindow { DataContext = vm };
+        window.Show();
+    }
+
+    [RelayCommand]
     private void OpenCwDecode()
     {
         var cwViewModel = new CwDecodeViewModel(_transceiver, _settingsService);

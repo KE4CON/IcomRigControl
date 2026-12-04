@@ -483,7 +483,25 @@ Keep this window open while the other program is using the radio. **Closing the 
 
 In every case the idea is the same: pick the program's **"Hamlib network" / "rigctld"** radio option, and give it the address from the Rig Server window.
 
-### 14.5 Running the Rig Server on a Raspberry Pi (Headless)
+### 14.5 The Companion Programs Window (Launch and Point From One Place)
+
+Rather than opening and setting up each program by hand, the dashboard has a **Companion Programs** button (in the REMOTE group) that gathers it all in one window. It finds WSJT-X, N1MM+, and Ham Radio Deluxe on your computer, launches them, and — for WSJT-X — writes its config to point at IcomRigControl automatically.
+
+Open it and you will see, at the top, the exact **rig address** to enter in any program (for example `127.0.0.1:4532`), and a reminder to start the Rig Server first. Below that is one card per program:
+
+| Control | What it means | What to do |
+|---|---|---|
+| **Program file** box | Where IcomRigControl thinks that program is installed. It fills in automatically if the program is in a normal location. | If it is blank (not found), paste the full path to the program's file - for example `C:\Program Files\WSJT-X\bin\wsjtx.exe` - then use the buttons. |
+| **Re-detect** button | Looks again for the program on disk. | Click it after installing the program, or after pasting a path, to confirm it is found. |
+| **Launch** button | Starts the program. | Click it to open that program. |
+| **Point WSJT-X at IcomRigControl** button (WSJT-X card only) | Writes WSJT-X's settings so its radio is "Hamlib NET rigctl" at the rig address above. **It makes a dated backup of your WSJT-X.ini first**, and only changes the two rig lines - it never touches your other WSJT-X settings. | Close WSJT-X first (it rewrites its settings when it closes, which would undo the change), click the button, then start WSJT-X. |
+| **Status** line | Plain-language result of the last action. | Read it - it tells you the backup file name, or what to fix. |
+
+**The one manual step for WSJT-X:** the auto-configure button sets the radio and the network port, but it deliberately does **not** change WSJT-X's **PTT Method** (that setting is stored in a format that is unsafe to edit from outside WSJT-X). So the first time, open WSJT-X **Settings → Radio** and set **PTT Method** to **CAT**, then click **Test CAT** and **Test PTT**. You only ever do this once; WSJT-X remembers it.
+
+**N1MM+ and Ham Radio Deluxe** are "launch and guide": the window starts them and shows the exact setting to enter (for N1MM+, the Hamlib/rigctld option and the rig address). For HRD, remember that its own Rig Control cannot take its radio from IcomRigControl, so DM780 and the Satellite program need HRD's own second control path - see section 13.8.
+
+### 14.6 Running the Rig Server on a Raspberry Pi (Headless)
 
 If you keep a Raspberry Pi next to the radio (the same headless setup used for remote control, chapter 9), you can run the rig server there with no screen attached. Start the app with the `--rigctldport` option, for example:
 
@@ -498,11 +516,11 @@ IcomRigControl.UI --headless-server --port /dev/ttyUSB0 --rigctldport 4532
 
 The console prints the exact address to point your other software at.
 
-### 14.6 A Word About Security
+### 14.7 A Word About Security
 
 The Hamlib rigctl language has **no password** - it was designed for a trusted local setup. That is why the Rig Server defaults to **this computer only** (`127.0.0.1`), where nothing outside your PC can reach it. If you turn on **Allow other computers on my network**, then anyone who can reach that port can retune your radio and key your transmitter. Only enable it on a network you control (your own home LAN or a VPN), never on open or public Wi-Fi. This is the same trade-off as the app's other network features.
 
-### 14.7 Transmit Safety Still Applies
+### 14.8 Transmit Safety Still Applies
 
 Everything that normally protects your radio still works when another program is driving it through the Rig Server, because the other program's commands go through IcomRigControl's own radio code:
 
@@ -511,7 +529,7 @@ Everything that normally protects your radio still works when another program is
 
 So you can safely leave TX-Inhibit on to let another program control tuning while you keep transmit locked out.
 
-### 14.8 Troubleshooting (Rig Server)
+### 14.9 Troubleshooting (Rig Server)
 
 | Symptom | What it means | What to do |
 |---|---|---|
@@ -520,6 +538,8 @@ So you can safely leave TX-Inhibit on to let another program control tuning whil
 | "Port already in use" or the server will not start | Another program is already using port 4532 | Stop the other rigctld/program, or change the **Port** box to a free port (and use that same port in the other program). |
 | The frequency in the other program lags behind the real dial | Normal refresh timing | The reading catches up within about a second; it is not an error. |
 | A program on another computer cannot connect | LAN access is off, or a firewall is blocking it | Turn on **Allow other computers on my network**, use the network address shown in the window, and allow the app through your firewall for that port. |
+| Companion Programs says WSJT-X was "not found" | It is installed somewhere unusual | Paste the full path to `wsjtx.exe` in the Program file box (for example `C:\Program Files\WSJT-X\bin\wsjtx.exe`), click **Re-detect**, then use the buttons. |
+| "Point WSJT-X at IcomRigControl" says it could not change the file | WSJT-X is open, or it has not been run yet | Close WSJT-X and try again (it overwrites its settings on exit). If it says there is no `[Configuration]` section, run WSJT-X once so it writes its settings, then try again. Your original is always backed up first. |
 
 ---
 
@@ -542,3 +562,4 @@ So you can safely leave TX-Inhibit on to let another program control tuning whil
 2026-12-03: UI theming + dashboard updates. Documented the new Settings → Appearance section (11 theme styles, Light/Dark mode, 10 accents, and the optional custom Light-mode background color wheel); the forgiving frequency entry and radio-aware one-click band buttons (2.2); the station clock with day/date/time on a readable panel (2.1); the renamed "Start Activity Log" button (2.7, 4); and the IC-705 CI-V address (1.4). Also restored sections 6, 7, 8, and 9.1-9.2, which a prior truncation had silently dropped (section 5.3 had been spliced onto the tail of 9.2): section 6 (EMMCOM Field Comms Server Integration) is restored as a short note that the integration was retired 2026-08-15, and sections 7 (QSO Logging and Contest Mode), 8 (External Program Integration), and 9.1-9.2 (Remote/Network Mode overview and starting the headless server) are rewritten from the current app and source.
 2026-07-18: Discovered the prior revision had been silently truncated (missing sections 1 through most of 9, both locally and on GitHub) - full rewrite from scratch to restore complete content, plus updates for Phase 10's macOS completion (afplay-based audio, confirmed working live) and the ARRL RTTY Roundup contest addition.
 2026-12-04: Added Chapter 14, "Rig Server (Use This Radio From WSJT-X, N1MM+, and Other Programs)" - IcomRigControl can now act as a Hamlib NET rigctl server (default `127.0.0.1:4532`, localhost-only by default), so WSJT-X, N1MM+, JTDX, fldigi, Log4OM, and similar programs can use it as their radio while it keeps running its waterfall, logging, and decoders. Documents the Rig Server window, the step-by-step setup for WSJT-X and N1MM+, the headless `--rigctldport` Pi option, the localhost-default security posture, and that TX-Inhibit / the SWR guard still protect transmit. Also added section 13.8 on using HRD's DM780, Satellite, and Logbook alongside IcomRigControl (Logbook needs no control cable; DM780/Satellite need HRD's own second CAT path via the MK2's dual ports or com0com + a splitter), and a new "Approach E" in 13.3 pointing to the rig server as the recommended way to share the radio with WSJT-X/N1MM+.
+2026-12-04: Added section 14.5, "The Companion Programs Window" - a new dashboard button (REMOTE group) that detects WSJT-X, N1MM+, and Ham Radio Deluxe, launches them, and for WSJT-X writes its config to point at the rig server automatically (backing up WSJT-X.ini first, and changing only the two rig lines - PTT Method is still set once by hand in WSJT-X because its stored format is unsafe to edit externally). N1MM+ and HRD are launch-and-guide. Added matching rows to the Chapter 14 troubleshooting table.

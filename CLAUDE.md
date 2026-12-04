@@ -776,6 +776,35 @@ Rig Server (Hamlib NET rigctl) — IMPLEMENTED 2026-12-04 (promoted off the Vers
   (auto-start WSJT-X/N1MM/HRD pointed at this server) is the next planned phase; see the rig-server
   roadmap. Documented in User Manual ch.14 + ch.13.8 (HRD DM780/Satellite coexistence via a second CAT
   path; HRD Logbook via the bridge, no CAT needed).
+Companion launcher — IMPLEMENTED 2026-12-04 (the planned phase after the rig server; user roadmap
+  2026-12-04). A "Companion Programs" window (dashboard REMOTE group) that detects, launches, and
+  (for WSJT-X) auto-points WSJT-X / N1MM+ / HRD at the rig server. User decisions 2026-12-04:
+  auto-configure WSJT-X (with a backup), GUIDE N1MM+/HRD (don't touch their configs), all three
+  Windows-first (WSJT-X also detected on mac/Linux). Two Services files (consume nothing from the
+  radio layers — filesystem/process only): CompanionLauncher (best-effort detect via common install
+  paths + a user-overridable/persisted exe path, IsRunning, Launch; pure FindExecutable(override,
+  candidates, existsFn) is unit-tested — never asserts a guessed path as truth, probes the real FS and
+  the user corrects a miss) and WsjtxConfigurator (surgically edits WSJT-X.ini). CRITICAL, VERIFIED
+  AGAINST WSJT-X's OWN Configuration.cpp (standing never-guess rule — WSJT-X is not installed on this
+  machine, so this was read from source + two independent community projects, NOT assumed): in the
+  [Configuration] section, `Rig` and `CATNetworkPort` are PLAIN QStrings (safe to write — we write
+  `Rig=Hamlib NET rigctl` + `CATNetworkPort=127.0.0.1:<port>`), but `PTTMethod` and `SplitMode` are
+  enums wrapped in a QVariant with custom QDataStream ops → QSettings serializes them as opaque
+  @Variant(...) BINARY BLOBS whose bytes differ across Qt5/Qt6/WSJT-X versions. So we DELIBERATELY do
+  NOT write PTTMethod/SplitMode (hand-writing the blob risks corrupting the file); the user sets
+  "PTT Method = CAT" once in the GUI (it persists). WSJT-X also rewrites its whole settings file on
+  exit, so Configure() refuses while WSJT-X is running, backs the file up first (timestamped), writes
+  atomically (temp+replace), preserves every other line + the CRLF/LF style byte-for-byte, and returns
+  null (→ guide instead) if there's no [Configuration] section. ApplyRigSettings is a pure in-place INI
+  editor, heavily unit-tested (replace-in-place, insert-when-missing, section-boundary respect, CRLF
+  preserved, idempotent, leaves @Variant blobs untouched). UI: CompanionLauncherWindow (ItemsControl
+  per-program card: detected/pasteable exe path + Re-detect + Launch, a "Point WSJT-X at IcomRigControl"
+  button on the WSJT-X card, per-program guidance incl. the HRD second-CAT-path note, and the rig
+  address to enter). AppSettings: WsjtxPath/N1mmPath/HrdPath/WsjtxIniPath (load-then-modify). 14 tests
+  (WsjtxConfigurator + CompanionLauncher.FindExecutable). Full suite 641 green. No new NuGet deps.
+  Docs: User Manual §14.5 + the ch.14 troubleshooting rows. NOTE: WSJT-X auto-config is Windows path
+  by default (DefaultIniPath covers mac/Linux too); N1MM+/HRD are launch-and-guide only. NEXT per the
+  roadmap: in-app PSK31 (+PSK63/125/QPSK), then MT63, Feld Hell.
 ## Version 2 List (deferred to v2 by the user 2026-08-15 — "put the rest on the version 2 list")
 These are the bigger "light years" ideas explicitly deferred to a version 2. Do NOT build in v1.
 - SATELLITE TRACKING + DOPPLER AUTO-TUNE: predict amateur-satellite passes (SGP4 + TLEs from Celestrak)

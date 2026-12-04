@@ -29,18 +29,35 @@ public partial class PskDecodeViewModel : ViewModelBase, IAsyncDisposable
     [ObservableProperty] private string _decodedText = "";
     [ObservableProperty] private string _sendText = "";
     [ObservableProperty] private double _centerHz = 1000;
+    [ObservableProperty] private string _selectedSpeed = "PSK31";
     [ObservableProperty] private string _tuningHint = "";
     [ObservableProperty] private string _status =
-        "Set the radio to USB and tune the PSK31 signal near the Center tone, then Start. The tuning hint shows how far off you are.";
+        "Set the radio to USB, pick the Speed, tune the signal near the Center tone, then Start. The tuning hint shows how far off you are.";
+
+    /// Selectable PSK speeds. PSK63/PSK125 are PSK31 at 2x/4x the symbol rate on the same
+    /// engine — faster, but proportionally wider and needing a better signal.
+    public string[] Speeds { get; } = { "PSK31", "PSK63", "PSK125" };
 
     public PskDecodeViewModel(SettingsService settingsService, Transceiver transceiver, IAudioPlayer audioPlayer)
     {
         _settingsService = settingsService;
         _transmitter = new AudioTransmitter(transceiver, audioPlayer);
-        _centerHz = settingsService.Load().PskCenterHz;
+        var settings = settingsService.Load();
+        _centerHz = settings.PskCenterHz;
+        _selectedSpeed = LabelForBaud(settings.PskBaud);
     }
 
-    private PskProfile BuildProfile() => new(CenterHz, PskProfile.Bpsk31.BaudRate);
+    private static double BaudForLabel(string label) => label switch
+    {
+        "PSK63" => PskProfile.Bpsk63.BaudRate,
+        "PSK125" => PskProfile.Bpsk125.BaudRate,
+        _ => PskProfile.Bpsk31.BaudRate,
+    };
+
+    private static string LabelForBaud(double baud) =>
+        baud >= 125.0 ? "PSK125" : baud >= 62.5 ? "PSK63" : "PSK31";
+
+    private PskProfile BuildProfile() => new(CenterHz, BaudForLabel(SelectedSpeed));
 
     [RelayCommand]
     private void StartReceive()
@@ -50,6 +67,7 @@ public partial class PskDecodeViewModel : ViewModelBase, IAsyncDisposable
         {
             var settings = _settingsService.Load();
             settings.PskCenterHz = CenterHz;
+            settings.PskBaud = BaudForLabel(SelectedSpeed);
             _settingsService.Save(settings);
 
             string? device = string.IsNullOrWhiteSpace(settings.RemoteAudioCaptureDevice)

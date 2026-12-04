@@ -113,6 +113,10 @@ public class AppSettings
     // 1000 Hz is a common PSK31 tone.
     public double PskCenterHz { get; set; } = 1000;
 
+    // PSK speed (symbol rate, baud): 31.25 = PSK31, 62.5 = PSK63, 125 = PSK125. The
+    // decoder and transmitter use the same engine at any of these.
+    public double PskBaud { get; set; } = 31.25;
+
     // Station-ID reminder (FCC §97.119 — identify at least every 10 minutes).
     public bool IdTimerEnabled { get; set; } = false;
     public int IdTimerMinutes { get; set; } = 10;

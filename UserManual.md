@@ -550,6 +550,8 @@ So you can safely leave TX-Inhibit on to let another program control tuning whil
 
 PSK31 stands for **Phase-Shift Keying, 31 baud** - it sends about 31 characters' worth of data a second by shifting the phase of a single steady audio tone. It is very narrow (about 31 Hz wide), so it gets through when voice can't, which is why it's a favorite for low-power (QRP) and marginal conditions.
 
+There is also a **Speed** picker with three choices - **PSK31**, **PSK63**, and **PSK125**. These are the same mode run two and four times faster: PSK63 is twice the speed (and about twice the width), PSK125 is four times. Faster is nice when the band is quiet and signals are strong, but each step up needs a cleaner, stronger signal and takes up more room on the band. When in doubt, leave it on PSK31 - that is what most stations use. Set the Speed to match the station you're working; both of you must be on the same speed.
+
 ### 15.1 Opening the window
 
 On the main dashboard, in the **DECODE & KEYER** group, click **PSK31 Decode**. A non-modal window opens, so the main dashboard - meters, the transmit indicator, the PTT (Push-To-Talk) controls, and the red TX-Inhibit banner if it's on - stays visible beside it. You can keep the PSK31 window open while you operate normally.
@@ -558,9 +560,10 @@ On the main dashboard, in the **DECODE & KEYER** group, click **PSK31 Decode**. 
 
 1. Put the radio in **USB** (Upper Sideband). PSK31 is almost always operated on USB on every band, even the bands where voice would normally use Lower Sideband.
 2. Tune to a PSK31 activity frequency. Common calling frequencies are 14.070 MHz (20 meters), 7.040 MHz (40 meters), 3.580 MHz (80 meters), and 21.070 MHz (15 meters).
-3. In the PSK31 window, look at the **Center** box. This is the audio tone, in Hertz (Hz), that the decoder listens on. The default is 1000 Hz, which is a typical PSK31 pitch. Set it to roughly where the signal you want sits in the receiver's audio.
-4. Click **Start**. Decoded text scrolls into the black text area.
-5. Watch the green **tuning hint** next to the Center box. It reads "On frequency" when you're lined up, or "Signal is N Hz above/below center" when you're a little off. Nudge the radio's tuning (or the Center value) until it reads on frequency and the text cleans up.
+3. Pick the **Speed** (PSK31, PSK63, or PSK125) to match the station you want to read. Most stations are on PSK31; leave it there if you're not sure.
+4. In the PSK31 window, look at the **Center** box. This is the audio tone, in Hertz (Hz), that the decoder listens on. The default is 1000 Hz, which is a typical PSK31 pitch. Set it to roughly where the signal you want sits in the receiver's audio.
+5. Click **Start**. Decoded text scrolls into the black text area.
+6. Watch the green **tuning hint** next to the Center box. It reads "On frequency" when you're lined up, or "Signal is N Hz above/below center" when you're a little off. Nudge the radio's tuning (or the Center value) until it reads on frequency and the text cleans up.
 
 The decoder has a built-in **Automatic Frequency Control (AFC)** that fine-tracks a signal drifting within about 6 Hz of the Center tone, so once you're close it holds the lock for you. Beyond roughly 6-7 Hz off, retune the radio to bring the signal closer to Center - the mode is so narrow that a small dial move is all it takes.
 
@@ -572,6 +575,7 @@ The decoder has a built-in **Automatic Frequency Control (AFC)** that fine-track
 | **Stop** | Stops decoding and releases the audio input. |
 | **Clear** | Empties the decoded-text area. |
 | **Save…** | Writes everything in the decoded-text area to a timestamped text file (see 15.4), ready to open and print. |
+| **Speed** | PSK31, PSK63, or PSK125 - the symbol rate. Higher is faster but wider and needs a cleaner signal; both stations must use the same speed. Set it before you click Start (it's locked while receiving). Saved as your default. |
 | **Center (Hz)** | The audio tone the decoder centers on. Set it before you click Start (it's locked while receiving). Saved as your default. |
 | **Tuning hint** | Live read-out of how far the received signal is above or below Center, so you know which way to nudge. |
 
@@ -579,7 +583,7 @@ The decoder has a built-in **Automatic Frequency Control (AFC)** that fine-track
 
 1. Make sure the radio is on USB and set to the frequency and audio level you want (see the troubleshooting note on drive level below).
 2. Type your text in the box at the bottom of the window.
-3. Click **Send**. IcomRigControl keys the radio, plays your text as PSK31 audio, and unkeys automatically. The sent text is echoed into the window prefixed with ">>" so you can see what went out.
+3. Click **Send**. IcomRigControl keys the radio, plays your text as PSK audio at the **Speed** you picked, and unkeys automatically. The sent text is echoed into the window prefixed with ">>" so you can see what went out. (Make sure the station you're working is on the same speed.)
 
 Transmit always honors the master **TX-Inhibit** safety switch and the **SWR (Standing Wave Ratio) guard** (sections 2 and 13). If transmit is inhibited, Send does nothing and the status line tells you so - nothing can key the radio while the red banner is showing.
 
@@ -625,5 +629,6 @@ Click **Save…** to write the decoded text to a file named `PSK31_<timestamp>.t
 2026-12-03: UI theming + dashboard updates. Documented the new Settings → Appearance section (11 theme styles, Light/Dark mode, 10 accents, and the optional custom Light-mode background color wheel); the forgiving frequency entry and radio-aware one-click band buttons (2.2); the station clock with day/date/time on a readable panel (2.1); the renamed "Start Activity Log" button (2.7, 4); and the IC-705 CI-V address (1.4). Also restored sections 6, 7, 8, and 9.1-9.2, which a prior truncation had silently dropped (section 5.3 had been spliced onto the tail of 9.2): section 6 (EMMCOM Field Comms Server Integration) is restored as a short note that the integration was retired 2026-08-15, and sections 7 (QSO Logging and Contest Mode), 8 (External Program Integration), and 9.1-9.2 (Remote/Network Mode overview and starting the headless server) are rewritten from the current app and source.
 2026-07-18: Discovered the prior revision had been silently truncated (missing sections 1 through most of 9, both locally and on GitHub) - full rewrite from scratch to restore complete content, plus updates for Phase 10's macOS completion (afplay-based audio, confirmed working live) and the ARRL RTTY Roundup contest addition.
 2026-12-04: Added Chapter 14, "Rig Server (Use This Radio From WSJT-X, N1MM+, and Other Programs)" - IcomRigControl can now act as a Hamlib NET rigctl server (default `127.0.0.1:4532`, localhost-only by default), so WSJT-X, N1MM+, JTDX, fldigi, Log4OM, and similar programs can use it as their radio while it keeps running its waterfall, logging, and decoders. Documents the Rig Server window, the step-by-step setup for WSJT-X and N1MM+, the headless `--rigctldport` Pi option, the localhost-default security posture, and that TX-Inhibit / the SWR guard still protect transmit. Also added section 13.8 on using HRD's DM780, Satellite, and Logbook alongside IcomRigControl (Logbook needs no control cable; DM780/Satellite need HRD's own second CAT path via the MK2's dual ports or com0com + a splitter), and a new "Approach E" in 13.3 pointing to the rig server as the recommended way to share the radio with WSJT-X/N1MM+.
+2026-12-04: Chapter 15 - added the **Speed** picker (PSK31 / PSK63 / PSK125) to the PSK window. The same decode-and-transmit engine now runs at 2x (PSK63) and 4x (PSK125) the symbol rate; documented in the chapter intro, the receive steps, the controls table (new Speed row), and the transmit section (both stations must use the same speed; higher speeds are wider and need a cleaner signal). Saved as a default (`PskBaud`).
 2026-12-04: Added Chapter 15, "PSK31 Digital Mode (Decode and Transmit)" - the new **PSK31 Decode** button in the DECODE & KEYER group opens a non-modal reader/terminal that decodes BPSK31 off the radio's receive audio (no external software or modem) with a built-in AFC and live tuning hint, and transmits typed text as PSK31 (honoring TX-Inhibit and the SWR guard). Documents receiving, the Center tone and tuning hint, transmitting, Save-to-file, the honest limitations (~6 Hz AFC pull-in, single-signal, whole-buffer Send), and a troubleshooting table. Chapters 16 (Field / EMCOMM) and 17 (Revision History) renumbered accordingly.
 2026-12-04: Added section 14.5, "The Companion Programs Window" - a new dashboard button (REMOTE group) that detects WSJT-X, N1MM+, and Ham Radio Deluxe, launches them, and for WSJT-X writes its config to point at the rig server automatically (backing up WSJT-X.ini first, and changing only the two rig lines - PTT Method is still set once by hand in WSJT-X because its stored format is unsafe to edit externally). N1MM+ and HRD are launch-and-guide. Added matching rows to the Chapter 14 troubleshooting table.

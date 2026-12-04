@@ -8,6 +8,23 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-04
 
+### PSK63 and PSK125 — faster PSK speeds in the same window
+
+Added a **Speed** picker (PSK31 / PSK63 / PSK125) to the PSK window. PSK63 and PSK125 are
+the same mode at 2x and 4x the symbol rate — faster typing when the band is strong, at the
+cost of more width and needing a cleaner signal. Both stations must be on the same speed.
+
+- The PSK engine was already baud-parameterized, so this needed **no DSP changes** — only a
+  selector wired through the view-model and persisted (`AppSettings.PskBaud`). Confirmed
+  (not assumed): a round-trip test at 31.25, 62.5, and 125 baud passes at both 44.1 and 48
+  kHz. Decode and transmit both honor the selected speed.
+- The Speed is locked while receiving (set it before Start), saved as your default, and TX
+  goes out at the same speed.
+- 3 new test cases; full suite 661 green; no new packages. Docs: User Manual Chapter 15.
+- QPSK (PSK31's error-corrected variant) is **not** included here — it's a different
+  modulation (2 bits/symbol with convolutional coding + a Viterbi decoder), real new work
+  rather than a speed change, so it stays a separate follow-on.
+
 ### PSK31 — read and send PSK31 in the app, no extra software
 
 A new **PSK31 Decode** button (dashboard DECODE & KEYER group) opens a non-modal

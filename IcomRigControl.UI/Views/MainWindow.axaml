@@ -98,9 +98,19 @@
 
         <!-- Clock (local + UTC) and the FCC 10-minute station-ID reminder -->
         <Grid ColumnDefinitions="*,Auto">
-            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-                <TextBlock Text="{Binding Clock.LocalTime}" Foreground="{DynamicResource ThemeAccentText}" FontFamily="Courier New" FontSize="14" FontWeight="Bold"/>
-                <TextBlock Text="{Binding Clock.UtcTime, StringFormat='UTC {0}'}" Foreground="{DynamicResource ThemeSubtext}" FontFamily="Courier New" FontSize="14" FontWeight="Bold"/>
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                <!-- Day/date/time sit on their own LCD-style chip (not interactive).
+                     Its colors come from the style's LCD swatch, so the readout
+                     stays legible regardless of the custom light-mode page
+                     background the user may have chosen. -->
+                <Border Background="{DynamicResource ThemeLcd}"
+                        BorderBrush="{DynamicResource ThemeButtonBorder}" BorderThickness="1"
+                        CornerRadius="4" Padding="10,4" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Spacing="14">
+                        <TextBlock Text="{Binding Clock.LocalTime}" Foreground="{DynamicResource ThemeFreq}" FontFamily="Courier New" FontSize="14" FontWeight="Bold"/>
+                        <TextBlock Text="{Binding Clock.UtcTime, StringFormat='UTC {0}'}" Foreground="{DynamicResource ThemeText}" FontFamily="Courier New" FontSize="14" FontWeight="Bold"/>
+                    </StackPanel>
+                </Border>
                 <Button Classes="tool" Content="⟳" Command="{Binding Clock.CheckTimeCommand}" Padding="6,0"
                         ToolTip.Tip="Check the PC clock against internet time"/>
                 <TextBlock Text="{Binding Clock.TimeSyncStatus}" Foreground="{DynamicResource ThemeMuted}" FontSize="11" VerticalAlignment="Center"/>

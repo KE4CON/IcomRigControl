@@ -53,7 +53,8 @@ public partial class StationClockViewModel : ViewModelBase
     private void UpdateClocks()
     {
         var now = DateTime.Now;
-        LocalTime = now.ToString("ddd HH:mm:ss");
+        // Day + date + time, e.g. "Thu 2026-12-03  20:30:15".
+        LocalTime = now.ToString("ddd yyyy-MM-dd  HH:mm:ss");
         UtcTime = DateTime.UtcNow.ToString("HH:mm:ss") + "Z";
     }
 

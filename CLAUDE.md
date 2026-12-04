@@ -408,8 +408,10 @@ STILL OPEN before the Comprehensive User Manual gate flips: the user has NOT yet
 redesign "done" (they are still iterating window-by-window), so treat the manual trigger as
 still pending their explicit go. When continuing redesign work, still clarify direction with
 the user first (transceiver-panel vs. flat dashboard, tabs vs. one long scroll) rather than
-assuming. Known doc debt: UserManual.md is missing sections 6-8 and 9.1-9.2 (pre-existing
-truncation) — restore in a separate pass.
+assuming. (RESOLVED 2026-12-04: the earlier doc debt — UserManual.md missing sections 6-8
+and 9.1-9.2 from a pre-existing truncation — was already fixed by PR #20; verified all 15
+top-level sections present and in order, 440 lines, 6 / 7.1-7.4 / 8.1-8.4 / 9.1-9.4 all with
+real content.)
 ## Feature Priorities (build in this order)
 Phase 1: CI-V engine + serial connection + frequency read/set + mode read/set — COMPLETE (23 tests)
 Phase 2: Meter polling — COMPLETE (43 tests)

@@ -8,6 +8,19 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-04
 
+### Documentation — corrected a stale "doc debt" note (sections were already restored)
+
+Went to restore the root `UserManual.md` sections 6-8 / 9.1-9.2 that a CLAUDE.md note
+still listed as missing from an old truncation — and found they were **already there**.
+PR #20 had restored them; the note just never got updated.
+
+- Verified the real file: 440 lines, all 15 top-level sections present and in order, with
+  §6 (EMMCOM, retired-note), §7.1-7.4, §8.1-8.4, and §9.1-9.4 all carrying real content
+  (not stubs).
+- Updated the CLAUDE.md note from "missing… restore in a separate pass" to "RESOLVED
+  2026-12-04 (already fixed by PR #20)", so the status matches the source. No change to the
+  manual itself — it was already complete.
+
 ### Tests — cleared the four build warnings in the test project
 
 Housekeeping, no production-code change. The test project built clean except for four

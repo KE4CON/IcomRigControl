@@ -33,8 +33,13 @@ public sealed class PskDecoder
     private readonly double _centerHz;
     private readonly bool _afc;
     private readonly double _afcLimitHz;
+    private readonly bool _qpsk;
     /// FLL loop gain on the smoothed carrier-error estimate.
     public double AfcGain { get; set; } = 0.05;
+
+    // QPSK only: the FEC decoder and a streaming Varicode reassembler fed by it.
+    private readonly QpskViterbi? _viterbi;
+    private readonly PskVaricode.BitDecoder? _qpskVaricode;
 
     /// Current AFC-estimated carrier offset from the nominal center, in Hz (for a
     /// live tuning hint).
@@ -80,10 +85,27 @@ public sealed class PskDecoder
         _afc = afc;
         _afcLimitHz = afcLimitHz;
         _timingGain = timingGain;
+        _qpsk = p.Qpsk;
 
         _w = 2 * Math.PI * _centerHz / sampleRateHz;
-        _m = Math.Max(1, (int)Math.Round(_spb));
+        // BPSK uses a full-symbol boxcar matched filter. QPSK CANNOT: its +/-90-degree
+        // phase shifts make the pulse-shaped carrier glide ~45 deg across a symbol, and a
+        // full-symbol average smears every symbol to the halfway angle (measured). QPSK
+        // instead uses a short CENTERED boxcar (~1/8 symbol) that samples the pulse's
+        // stationary center, where the phasor is the clean symbol value, while still
+        // nulling the 2f image near 2 kHz. Timing and detection read the same filtered
+        // buffer, so the shorter filter's group delay is common-mode and cancels.
+        _m = _qpsk ? Math.Max(1, (int)Math.Round(_spb / 8)) : Math.Max(1, (int)Math.Round(_spb));
         _ring = new Complex[_m];
+
+        if (_qpsk)
+        {
+            _viterbi = new QpskViterbi();
+            _qpskVaricode = new PskVaricode.BitDecoder();
+            // The 4th-power AFC is noisier than BPSK's squared estimator, so use a gentler
+            // FLL gain (measured: 0.05 chases noise and destabilizes zero-offset locks).
+            AfcGain = 0.02;
+        }
     }
 
     /// Feeds a chunk of float audio (-1..1). Returns any newly decoded text.
@@ -151,19 +173,44 @@ public sealed class PskDecoder
         if (_havePrev)
         {
             Complex diff = center * Complex.Conjugate(_prevSym);
-            char bit = diff.Real > 0 ? '1' : '0';
-            PushBit(bit, outText);
 
-            // 5. AFC: the squared differential removes the +/-180 data flips, leaving
-            // twice the residual carrier rotation per symbol. Steer the NCO to null it.
+            if (!_qpsk)
+            {
+                // BPSK: Re(diff) > 0 means "no change" (a '1'), < 0 means "reversal" (a '0').
+                char bit = diff.Real > 0 ? '1' : '0';
+                PushBit(bit, outText);
+            }
+            else
+            {
+                // QPSK: the differential phase vector carries the convolutional-coded
+                // symbol. Feed it to the Viterbi; bits come out delayed by the decode lag.
+                int? b = _viterbi!.Feed(diff);
+                if (b is { } bb) outText.Append(_qpskVaricode!.Push(bb));
+            }
+
+            // 5. AFC: raise the differential to a power that removes the data modulation,
+            // leaving a multiple of the residual carrier rotation per symbol; steer the
+            // NCO to null it. BPSK has 2 phases -> square; QPSK has 4 -> 4th power.
             if (_afc)
             {
-                // Squaring removes the +/-180 data flips; atan2 of the result is twice
-                // the residual carrier rotation per symbol. Unambiguous only within
-                // +/-pi (i.e. +/-1/4 cycle/symbol of offset, ~7.8 Hz at 31.25 baud) —
-                // beyond that it aliases, which is the real pull-in limit of this method.
-                Complex sq = diff * diff;
-                double residual = 0.5 * Math.Atan2(sq.Imaginary, sq.Real); // rad/symbol
+                double residual;
+                if (!_qpsk)
+                {
+                    // Squaring removes the +/-180 data flips; atan2/2 is the residual
+                    // rotation. Unambiguous within +/-pi => +/-1/4 cycle/symbol (~7.8 Hz
+                    // at 31.25 baud); beyond that it aliases (the pull-in limit).
+                    Complex sq = diff * diff;
+                    residual = 0.5 * Math.Atan2(sq.Imaginary, sq.Real);
+                }
+                else
+                {
+                    // 4th power removes all four QPSK phases; atan2/4 is the residual.
+                    // Unambiguous within +/-pi/4 per symbol => +/-1/8 cycle/symbol
+                    // (~3.9 Hz at 31.25 baud) — half BPSK's pull-in, so tune closer.
+                    Complex q4 = diff * diff;
+                    q4 *= q4;
+                    residual = 0.25 * Math.Atan2(q4.Imaginary, q4.Real);
+                }
                 _freqErrAvg += 0.1 * (residual - _freqErrAvg);
                 _w += AfcGain * _freqErrAvg / _spb;
                 double wCenter = 2 * Math.PI * _centerHz / _sampleRate;

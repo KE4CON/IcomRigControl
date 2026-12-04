@@ -8,6 +8,29 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-04
 
+### QPSK31 — PSK31 with error correction, in the same window
+
+Added **QPSK31** to the PSK mode picker (the selector, formerly "Speed", is now "Mode").
+QPSK31 runs at the same 31.25 baud and the same width as PSK31, but carries the data on a
+rate-1/2 convolutional code decoded with a Viterbi decoder, so it fixes errors noise would
+otherwise cause and often copies better on a rough band. The trade-off: it is
+sideband-sensitive — both stations must be on USB and on QPSK31.
+
+- Grounded, not guessed (standing rule): the convolutional code is the ARRL PSK31
+  specification's 32-entry phase table, transcribed verbatim with its worked-example sign
+  typo flagged in the source comment. The FEC was verified at the bit level first (encode →
+  Viterbi round-trip, plus an error-correction test that recovers text after scattered
+  symbols are rotated 90°), before any audio path was built.
+- The audio decoder needed a real fix QPSK exposed: a full-symbol boxcar matched filter —
+  fine for BPSK — smears QPSK's ±90° phase steps to the halfway angle. Measured the recovered
+  symbol angles, confirmed the smear, and switched the QPSK path to a short centered boxcar
+  that samples the pulse's stationary center (BPSK is left byte-for-byte unchanged). QPSK's
+  AFC uses a 4th-power discriminator; its pull-in was **measured** (clean lock to ±3.5 Hz,
+  aliases at 4.0 Hz — matching the ~3.9 Hz theoretical limit), not assumed.
+- 9 new tests (table/idle/trellis, bit-level Viterbi round-trip + error correction, audio
+  round-trip at 44.1/48 kHz, ±3 Hz AFC both signs). Full suite 670 green; no new packages.
+  Persisted as `AppSettings.PskQpsk`. Docs: User Manual Chapter 15.
+
 ### PSK63 and PSK125 — faster PSK speeds in the same window
 
 Added a **Speed** picker (PSK31 / PSK63 / PSK125) to the PSK window. PSK63 and PSK125 are

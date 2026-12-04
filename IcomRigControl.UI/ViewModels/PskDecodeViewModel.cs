@@ -34,9 +34,12 @@ public partial class PskDecodeViewModel : ViewModelBase, IAsyncDisposable
     [ObservableProperty] private string _status =
         "Set the radio to USB, pick the Speed, tune the signal near the Center tone, then Start. The tuning hint shows how far off you are.";
 
-    /// Selectable PSK speeds. PSK63/PSK125 are PSK31 at 2x/4x the symbol rate on the same
-    /// engine — faster, but proportionally wider and needing a better signal.
-    public string[] Speeds { get; } = { "PSK31", "PSK63", "PSK125" };
+    /// Selectable PSK modes. PSK63/PSK125 are PSK31 at 2x/4x the symbol rate on the same
+    /// engine — faster, but proportionally wider and needing a better signal. QPSK31 is the
+    /// same 31.25 baud and Varicode as PSK31 but convolutionally coded and Viterbi-decoded,
+    /// so it copies better in noise — at the cost of being sideband-sensitive (it can't be
+    /// read upside-down, so get the sideband right).
+    public string[] Speeds { get; } = { "PSK31", "PSK63", "PSK125", "QPSK31" };
 
     public PskDecodeViewModel(SettingsService settingsService, Transceiver transceiver, IAudioPlayer audioPlayer)
     {
@@ -44,20 +47,23 @@ public partial class PskDecodeViewModel : ViewModelBase, IAsyncDisposable
         _transmitter = new AudioTransmitter(transceiver, audioPlayer);
         var settings = settingsService.Load();
         _centerHz = settings.PskCenterHz;
-        _selectedSpeed = LabelForBaud(settings.PskBaud);
+        _selectedSpeed = LabelFor(settings.PskBaud, settings.PskQpsk);
     }
 
     private static double BaudForLabel(string label) => label switch
     {
         "PSK63" => PskProfile.Bpsk63.BaudRate,
         "PSK125" => PskProfile.Bpsk125.BaudRate,
-        _ => PskProfile.Bpsk31.BaudRate,
+        _ => PskProfile.Bpsk31.BaudRate, // PSK31 and QPSK31 both 31.25
     };
 
-    private static string LabelForBaud(double baud) =>
-        baud >= 125.0 ? "PSK125" : baud >= 62.5 ? "PSK63" : "PSK31";
+    private static bool IsQpsk(string label) => label == "QPSK31";
 
-    private PskProfile BuildProfile() => new(CenterHz, BaudForLabel(SelectedSpeed));
+    private static string LabelFor(double baud, bool qpsk) =>
+        qpsk ? "QPSK31" : baud >= 125.0 ? "PSK125" : baud >= 62.5 ? "PSK63" : "PSK31";
+
+    private PskProfile BuildProfile() =>
+        new(CenterHz, BaudForLabel(SelectedSpeed), IsQpsk(SelectedSpeed));
 
     [RelayCommand]
     private void StartReceive()
@@ -68,6 +74,7 @@ public partial class PskDecodeViewModel : ViewModelBase, IAsyncDisposable
             var settings = _settingsService.Load();
             settings.PskCenterHz = CenterHz;
             settings.PskBaud = BaudForLabel(SelectedSpeed);
+            settings.PskQpsk = IsQpsk(SelectedSpeed);
             _settingsService.Save(settings);
 
             string? device = string.IsNullOrWhiteSpace(settings.RemoteAudioCaptureDevice)
@@ -78,7 +85,7 @@ public partial class PskDecodeViewModel : ViewModelBase, IAsyncDisposable
             _service.CarrierOffsetMeasured += OnOffset;
             _service.Start(device);
             IsReceiving = true;
-            Status = "Decoding PSK31.";
+            Status = $"Decoding {SelectedSpeed}.";
         }
         catch (Exception ex)
         {
@@ -111,7 +118,7 @@ public partial class PskDecodeViewModel : ViewModelBase, IAsyncDisposable
             string? device = string.IsNullOrWhiteSpace(settings.AudioOutputDeviceName) ? null : settings.AudioOutputDeviceName;
 
             float[] audio = PskModulator.Modulate(text, BuildProfile());
-            Status = "Transmitting PSK31…";
+            Status = $"Transmitting {SelectedSpeed}…";
             bool sent = await _transmitter.TransmitAsync(audio, 44100, device);
             if (sent)
             {

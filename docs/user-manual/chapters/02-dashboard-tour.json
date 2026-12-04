@@ -18,7 +18,7 @@
     "Troubleshooting"
   ],
   "blocks": [
-    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "The dashboard is one tall, scrolling window. From the top: warning banners, a clock with the 10-minute ID timer, a frequency entry box, the big frequency/mode display with the mode buttons and FT8 Setup, the spectrum scope, the transmit row (PTT, Power On/Off, Receive-Only), the meters panel, a logging row, an APRS beacon row, and finally a row of buttons that open every other feature. This chapter names each one."}},
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "The dashboard is one tall, scrolling window. From the top: warning banners, a clock (with the day, date, and 10-minute ID timer), a frequency entry box, the big frequency/mode display with the mode buttons, FT8 Setup, and one-click band buttons, the spectrum scope, the transmit row (PTT, Power On/Off, Receive-Only), the meters panel, a logging row, an APRS beacon row, and finally a row of buttons that open every other feature. This chapter names each one."}},
 
     {"h1": "The Dashboard at a Glance"},
     {"p": "When IcomRigControl opens, you land on the **dashboard** — the main screen. It is a single window that scrolls top to bottom, so on a shorter display you may need to scroll to see the lower sections. Everything is laid out in the order you tend to use it: what's going on (banners and clock), where you are (frequency and scope), transmitting (PTT and power), how you're doing (meters), logging, beaconing, and then the doorways to every other feature."},
@@ -38,7 +38,7 @@
       "headers": ["Control", "What it shows / does"],
       "widths": [2.1, 4.4],
       "rows": [
-        ["Local time (green)", "Your computer's local time, updating every second."],
+        ["Local time (green)", "Your computer's local **day, date, and time**, updating every second (for example `Wed 2026-12-03  14:32:07`), on a small readable panel whose colors come from the theme — so it stays legible even over a custom background."],
         ["UTC time (blue)", "The same moment in Coordinated Universal Time (UTC) — the worldwide standard time hams log in."],
         ["The ⟳ button", "Checks your computer's clock against internet time and reports how far off it is (e.g. 'PC clock is 0.4s behind')."],
         ["Sync status (gray)", "The result of that last check."],
@@ -52,18 +52,19 @@
     {"p": "A single gray line of text sits beneath the clock. It's the dashboard's quiet narrator — it shows the latest message about what just happened, such as a connection result, a saved setting, or a warning. Glance here when you want to know what the program just did."},
 
     {"h1": "Entering a Frequency"},
-    {"p": "Next is a box you can type a frequency into, with a **Set Freq** button beside it."},
+    {"p": "Next is a box you can type a frequency into, with a **Set Freq** button beside it. It is forgiving about how you write the number, so you don't have to count zeros."},
     {"steps": [
-      "Click the box (it shows a faint example like `14074000`) and type the frequency you want **in hertz** — so 14.074 MHz is typed as `14074000`.",
+      "Click the box (it shows a faint example, `14.074 (MHz)`) and type the frequency you want. The easy way is **megahertz with a decimal point** — so 14.074 MHz is just `14.074`.",
       "Click **Set Freq**. The radio jumps to that frequency and the big display updates."
     ]},
-    {"callout": {"kind": "note", "label": "Why hertz?", "text": "The box takes the frequency in **hertz** (cycles per second) — the plain number with no dots. 14.074 MHz is 14,074,000 hertz, typed `14074000`. This is exact and avoids any confusion about decimal points. You can also just click on the waterfall to tune, which is often easier (see the scope chapter)."}},
+    {"callout": {"kind": "note", "label": "You can type it several ways.", "text": "A number **with a decimal point** is always read as megahertz, so `14.074`, `14.0740`, and `14.074000` all mean the same thing — trailing zeros no longer matter. A plain whole number still works too (it is tried as hertz, then kilohertz, then megahertz), so `14074000` and `14074` also land on 14.074 MHz. If what you type can't fall inside the selected radio's range, the program says so instead of tuning somewhere wrong. You can also just click the waterfall to tune, which is often easiest (see the scope chapter)."}},
 
     {"h1": "The Frequency, Mode, and FT8 Area"},
     {"p": "The centerpiece is a black panel with your frequency in large green digits and the current **mode** below it in blue. Under those are the controls to change mode:"},
     {"bullets": [
       "**The mode buttons** — a row of buttons, one per available mode (such as USB, LSB, CW, FM, AM, and the data modes). Click one to switch the radio to that mode.",
-      "**FT8 Setup** — a one-touch button that puts the radio into the right setup for FT8 (a popular weak-signal digital mode): it selects the USB-Data mode and a wide filter in one press. The actual FT8 decoding is still done by the separate WSJT-X program; this just gets the radio ready."
+      "**FT8 Setup** — a one-touch button that puts the radio into the right setup for FT8 (a popular weak-signal digital mode): it selects the USB-Data mode and a wide filter in one press. The actual FT8 decoding is still done by the separate WSJT-X program; this just gets the radio ready.",
+      "**The band buttons** — a row of buttons under the mode buttons, one per amateur band, headed with the radio's name (for example **Bands — IC-705**). Click one to jump straight to the middle of that band. The list is radio-aware: the IC-7300 and IC-7300MK2 show HF through 6 meters, while the IC-705 also shows 2 meters and 70 centimeters, because it has that hardware."
     ]},
     {"callout": {"kind": "note", "label": "FT8 Setup doesn't decode FT8.", "text": "The **FT8 Setup** button only configures the radio (mode and filter). You still run WSJT-X to decode and transmit FT8, and you should set noise blanker, noise reduction, and automatic gain control off on the radio yourself, as the button's own tooltip reminds you."}},
 
@@ -101,7 +102,7 @@
     }},
 
     {"h1": "The Logging Row"},
-    {"p": "Next is a small panel with an indicator lamp, a status label, and a button whose text reads **Start Logging** or **Stop Logging**. This controls the background activity log (a running record of what you do), separate from the detailed contact log in the QSO Logger window. The lamp is lit while logging is on."},
+    {"p": "Next is a small panel with an indicator lamp, a status label, and a button whose text reads **Start Activity Log** or **Stop Activity Log**. This controls the background **activity log** — a running CSV (comma-separated values) record of the radio's activity over time (frequency, mode, S-meter, power, SWR, and so on), saved to `Documents\\IcomRigControl\\Logs`. It is **not** your contact log (that is the QSO Logger) and **not** an audio recording (that is the Band DVR); the button was named 'Activity Log' to keep those three apart. The lamp is lit and the status shows the file name while it's running."},
 
     {"h1": "The APRS Beacon Row"},
     {"p": "A panel for the position beacon shows the current beacon status in blue and gives you two controls: **Send Beacon** (transmit your position once) and an auto-beacon toggle (start or stop beaconing on a timer). Both obey Receive-Only. The APRS beacon has its own chapter; by default it is off and sends nothing until you set it up."},
@@ -137,7 +138,7 @@
       "**\"A button does nothing / a transmit control seems dead.\"** If the red **TRANSMIT INHIBITED** banner is showing, Receive-Only is on and all transmit is blocked — turn it off in the transmit row.",
       "**\"I can't see the lower sections.\"** The dashboard scrolls; use the scroll bar or your mouse wheel to reach the meters, logging, beacon, and feature buttons.",
       "**\"A feature window disappeared behind the dashboard.\"** It's still open — bring it back with your system's window switcher, or close and reopen it from its button.",
-      "**\"The frequency box didn't change the radio.\"** Enter the frequency in hertz (e.g. `14074000`, not `14.074`) and click **Set Freq**; confirm you're connected to a real radio, not in Demo mode."
+      "**\"The frequency box didn't change the radio.\"** Type the frequency (megahertz with a decimal is easiest, e.g. `14.074`) and click **Set Freq**; confirm you're connected to a real radio, not in Demo mode, and that the frequency is one the selected radio can reach."
     ]},
     {"p": "Now that every part of the dashboard has a name, the next chapter makes sure you're connected to your radio — or comfortable in Demo mode — before we start operating."}
   ]

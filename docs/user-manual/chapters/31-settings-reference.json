@@ -5,6 +5,7 @@
   "in_this_chapter": [
     "Opening Settings and saving",
     "Radio Connection",
+    "Appearance",
     "SWR protection",
     "Phone push alerts",
     "APRS Beacon",
@@ -17,7 +18,7 @@
     "Troubleshooting"
   ],
   "blocks": [
-    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "The **Settings** window (the **Settings** button on the dashboard) holds the station's configuration in labeled sections: **Radio Connection**, **APRS Beacon**, **Callsign Lookup**, **Logbook of the World**, **Ham Radio Deluxe**, and **N1MM / WSJT-X Integration**, plus **SWR protection** and **Phone push alerts**. Change what you need and click **Save Settings** — one button at the bottom saves everything. This chapter lists every field. Some features (CW pitch, RTTY reverse, web-remote port, and so on) keep their settings in their own windows, listed near the end."}},
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "The **Settings** window (the **Settings** button on the dashboard) holds the station's configuration in labeled sections: **Radio Connection**, **Appearance**, **APRS Beacon**, **Callsign Lookup**, **Logbook of the World**, **Ham Radio Deluxe**, and **N1MM / WSJT-X Integration**, plus **SWR protection** and **Phone push alerts**. Change what you need and click **Save Settings** — one button at the bottom saves everything. This chapter lists every field. Some features (CW pitch, RTTY reverse, web-remote port, and so on) keep their settings in their own windows, listed near the end."}},
 
     {"h1": "Opening Settings and Saving"},
     {"p": "Click **Settings** on the dashboard. The window is one long scrolling list of sections. Scroll to find what you want, make your changes, then click the single **Save Settings** button at the bottom. A status line there confirms the save. Some settings (the radio model, for one) take effect only after you restart the program; those say so in their note."},
@@ -37,6 +38,22 @@
       ]
     }},
     {"p": "The Serial Port field is an autocomplete box backed by **Refresh** — click Refresh after plugging in the radio and the box lists the available ports so you can pick the right one instead of guessing. Connection modes and the remote fields are covered in depth in the Getting Connected and Operating Over the Network chapters."},
+
+    {"h1": "Appearance"},
+    {"p": "The **Appearance** section, near the top of the Settings window, controls how the whole program looks. It is purely cosmetic — nothing here affects the radio, your log, or any on-air behavior — so you can change it as often as you like with no risk. Every choice is remembered between sessions, and clicking **Save Settings** re-skins every open window at once."},
+    {"table": {
+      "headers": ["Setting", "What it does / what to enter"],
+      "widths": [1.8, 4.7],
+      "rows": [
+        ["Theme Style", "Picks the overall look from **eleven** styles: Modern, SDR console, Hardware, Retro terminal, Minimal flat, High-contrast, Soft raised, Blueprint, Field / tactical, Nord, and Night (red). A fresh install uses **Soft raised**."],
+        ["Mode", "**Light** or **Dark** — a light scheme (lighter page, dark text) or a dark one. A fresh install uses **Light**."],
+        ["Accent Color", "The highlight color used for buttons, active controls, and emphasis — one of ten: Cyan, Blue, Teal, Green, Lime, Amber, Orange, Red, Pink, Purple. A fresh install uses **Amber**."],
+        ["Use my own background color (Light mode)", "A toggle. When on, the page background uses a color you pick from the color wheel below it, instead of the style's own light background. Light mode only."],
+        ["Background color wheel", "The color picker for the custom Light-mode background. Drag around the wheel to choose any shade; it takes effect only while the toggle above is on."]
+      ]
+    }},
+    {"p": "The custom background color deliberately changes **only the page background** — panels, text, buttons, and the accent color keep the chosen style's values, so your pick can never make text unreadable against its own panel. If you leave the color blank or pick something unusable, the program simply falls back to the style's own light background. In Dark mode the custom color is ignored."},
+    {"callout": {"kind": "note", "label": "Two looks that are intentional, not faults.", "text": "The **Retro terminal** style deliberately draws faint CRT scan-lines across the whole screen — including the frequency readout, buttons, and meters — for an old-radio feel. The **Night (red)** style locks the whole program to dim red on black to protect your night vision, and because of that it **ignores the Light/Dark mode, the accent color, and the custom background** entirely. Neither is a display bug; both are on purpose."}},
 
     {"h1": "SWR Protection"},
     {"table": {

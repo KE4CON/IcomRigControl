@@ -8,9 +8,9 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-03
 
-### Documentation — Installation & Programming guides updated for the UI work
+### Documentation — all three guides updated for the UI work
 
-Brought the two house-pipeline guides in line with the recent UI changes
+Brought the three house-pipeline guides in line with the recent UI changes
 (source = `chapters/*.json`; `.md`, `.docx`, and `.pdf` regenerated).
 
 - **Installation Guide** (ch. 5, First Launch): added an optional "Changing how
@@ -25,10 +25,23 @@ Brought the two house-pipeline guides in line with the recent UI changes
   corrected to the current "Start/Stop Activity Log" labels; ch. 3 (Never Guess a
   Value) gained a "band edges" example covering RigModel's `BandPlan` (US/ARRL
   edges, 60 m channelized center) and the coverage-checked `FrequencyEntry` parser.
-- Regenerated `docs/published/` PDFs for both guides from the rebuilt `.docx`.
-  The **User Manual** pipeline (`docs/user-manual/`) was **not** changed in this
-  pass, so its published PDF is unchanged — the UI changes still need folding into
-  its dashboard-tour / getting-connected / tuning chapters. *(PR #20)*
+- **User Manual** (`docs/user-manual/`, 36 chapters) folded the UI changes into
+  the chapters that describe them: **ch. 2 (Dashboard Tour)** — the clock now reads
+  day/date/time on a readable panel, the frequency box is described as forgiving
+  (MHz-with-a-decimal, trailing zeros don't matter), the new one-click band buttons
+  are listed, and the logging row is renamed **Start/Stop Activity Log** with its
+  CSV-vs-QSO-log-vs-DVR distinction spelled out; **ch. 4 (Tuning)** — reworked from
+  "three ways / type in hertz / a band reference table" to "four ways," a forgiving
+  **Typing a Frequency** section, and a **One-click band buttons** section with a
+  radio-aware band/center table (60 m → its real middle channel 5.3570 MHz; IC-705
+  adds 2 m / 70 cm); **ch. 8 (Clock)** — local readout now shows the date and sits
+  on its own theme-colored panel so it stays legible over a custom background;
+  **ch. 31 (Settings Reference)** — a new **Appearance** section (theme style,
+  Light/Dark, accent, custom Light-mode background wheel) with the Retro-scanline /
+  Night-red "intentional, not a fault" note.
+- Regenerated all three `docs/published/` PDFs from the rebuilt `.docx` files. All
+  three core guides (Installation, User Manual, Programming) are now consistent with
+  the shipped UI. *(PR #20)*
 
 ### Clearer button — "Start Logging" is now "Start Activity Log"
 

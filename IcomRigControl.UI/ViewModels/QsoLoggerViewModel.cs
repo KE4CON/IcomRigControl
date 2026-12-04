@@ -10,6 +10,7 @@ public partial class QsoLoggerViewModel : ViewModelBase
     private readonly QsoLogger _qsoLogger;
     private readonly ICallsignLookupSource? _lookupSource;
     private readonly LotwBridge? _lotwBridge;
+    private readonly AppSettings _settings;
 
     public ObservableCollection<QsoRecord> Qsos { get; } = new();
 
@@ -64,32 +65,44 @@ public partial class QsoLoggerViewModel : ViewModelBase
     [ObservableProperty]
     private string _contestScoreDisplay = "";
 
+    /// "Rules verified <date> · click to view official rules", shown under the
+    /// contest picker so stale built-in rules are obvious and the official source
+    /// is one click away (rules change year to year).
+    [ObservableProperty]
+    private string _rulesVerifiedDisplay = "";
+
+    /// Status line for ADIF import (contacts found / imported / duplicates).
+    [ObservableProperty]
+    private string _importStatus = "";
+
     [ObservableProperty]
     private string _lotwStatus = "";
 
     [ObservableProperty]
     private bool _lotwOperationInProgress;
 
-    /// Contest selection (added alongside RTTY Roundup — previously this was
-    /// hardcoded to Field Day). Changing this while contest mode is active
-    /// switches which contest's rules (exchange labels, scoring, dupe check)
-    /// are used for the rest of the session.
+    /// Contest selection. The list is loaded from the editable JSON catalog
+    /// (Documents/IcomRigControl/contests.json), seeded from the verified built-in
+    /// rules on first run, so the operator can correct a rule or add a contest
+    /// without a rebuild. Changing the selection while contest mode is active
+    /// switches which contest's rules (exchange labels, scoring, dupe check) apply.
     [ObservableProperty]
-    private ContestDefinition _selectedContest = ContestCatalog.FieldDay;
+    private ContestDefinition _selectedContest;
 
-    public List<ContestDefinition> AvailableContests { get; } = new()
-    {
-        ContestCatalog.FieldDay,
-        ContestCatalog.RttyRoundup
-    };
+    public List<ContestDefinition> AvailableContests { get; }
 
     private int _nextSerialNumber = 1;
 
-    public QsoLoggerViewModel(QsoLogger qsoLogger, ICallsignLookupSource? lookupSource, LotwBridge? lotwBridge = null)
+    public QsoLoggerViewModel(QsoLogger qsoLogger, ICallsignLookupSource? lookupSource,
+        LotwBridge? lotwBridge = null, AppSettings? settings = null)
     {
         _qsoLogger = qsoLogger;
         _lookupSource = lookupSource;
         _lotwBridge = lotwBridge;
+        _settings = settings ?? new AppSettings();
+
+        AvailableContests = ContestCatalog.Load();
+        _selectedContest = AvailableContests.Count > 0 ? AvailableContests[0] : ContestCatalog.FieldDay;
 
         foreach (var qso in _qsoLogger.Qsos)
         {
@@ -97,6 +110,7 @@ public partial class QsoLoggerViewModel : ViewModelBase
         }
 
         UpdateScoreDisplay();
+        UpdateRulesDisplay();
 
         if (_lotwBridge == null)
         {
@@ -333,13 +347,93 @@ public partial class QsoLoggerViewModel : ViewModelBase
         {
             SerialNumberSentInput = _nextSerialNumber.ToString();
             RstSentInput = "59";
+            PrefillSentExchange();
             UpdateScoreDisplay();
+            UpdateRulesDisplay();
         }
     }
 
     partial void OnSelectedContestChanged(ContestDefinition value)
     {
+        PrefillSentExchange();
         UpdateScoreDisplay();
+        UpdateRulesDisplay();
+    }
+
+    /// Opens the selected contest's official rules page in the default browser.
+    /// Contest rules change year to year, so this is the way to confirm the
+    /// current rules against the (dated) built-in copy.
+    [RelayCommand]
+    private void ViewRules()
+    {
+        var url = SelectedContest.OfficialRulesUrl;
+        if (string.IsNullOrWhiteSpace(url)) return;
+        try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(url) { UseShellExecute = true }); }
+        catch { /* no browser available — ignore */ }
+    }
+
+    /// Imports contacts from an ADIF file (e.g. a log exported by N1MM+, HRD, or
+    /// WSJT-X) into this app's own log — keeping it the backup/master record even
+    /// for contacts made in another program. Duplicates are skipped. Called by the
+    /// window code-behind after the file picker returns a path.
+    public void ImportAdif(string path)
+    {
+        var result = _qsoLogger.ImportFromAdif(path);
+        if (result.Error != null)
+        {
+            ImportStatus = $"Import failed: {result.Error}";
+            return;
+        }
+
+        // Reflect the newly-imported contacts in the on-screen list (newest first),
+        // matching how LogQso inserts.
+        Qsos.Clear();
+        foreach (var qso in _qsoLogger.Qsos.OrderByDescending(q => q.DateTimeUtc))
+            Qsos.Add(qso);
+
+        ImportStatus = result.Imported == 0 && result.Duplicates > 0
+            ? $"Imported 0 — all {result.Duplicates} already in the log."
+            : $"Imported {result.Imported} of {result.Found} ({result.Duplicates} already logged).";
+
+        if (IsContestMode) UpdateScoreDisplay();
+    }
+
+    /// Pre-fills the "sent exchange" box from My Station (Settings) so the operator
+    /// doesn't retype their own state/section/grid for every QSO. Only fills an
+    /// empty box, never overwriting what was typed.
+    private void PrefillSentExchange()
+    {
+        if (!string.IsNullOrWhiteSpace(ContestExchangeSentInput)) return;
+
+        string? value = SelectedContest.MultiplierStrategy switch
+        {
+            MultiplierStrategy.Grid => NullIfBlank(_settings.MyGrid),
+            // Field Day / Winter Field Day exchanges are Class + Section; we know
+            // the section but not the class, so seed the section the operator can
+            // prefix with their class.
+            MultiplierStrategy.ExchangeToken when SelectedContest.Name.Contains("Field Day", StringComparison.OrdinalIgnoreCase)
+                => NullIfBlank(_settings.MySection),
+            MultiplierStrategy.ExchangeToken => NullIfBlank(_settings.MyState),
+            MultiplierStrategy.Country => NullIfBlank(_settings.MyState), // ARRL DX: W/VE send state/prov
+            _ => null // CQ WW (zone) / WPX (serial) — nothing to pre-fill
+        };
+
+        if (value != null) ContestExchangeSentInput = value;
+    }
+
+    private static string? NullIfBlank(string? s) => string.IsNullOrWhiteSpace(s) ? null : s.Trim();
+
+    private void UpdateRulesDisplay()
+    {
+        if (!IsContestMode)
+        {
+            RulesVerifiedDisplay = "";
+            return;
+        }
+
+        RulesVerifiedDisplay = string.IsNullOrWhiteSpace(SelectedContest.RulesVerifiedOn)
+            ? ""
+            : $"Rules verified {SelectedContest.RulesVerifiedOn} — confirm the current year's rules before operating.";
     }
 
     private void UpdateScoreDisplay()
@@ -351,7 +445,20 @@ public partial class QsoLoggerViewModel : ViewModelBase
         }
 
         var result = ContestScoreCalculator.CalculateScore(SelectedContest, _qsoLogger.Qsos);
-        ContestScoreDisplay = $"{SelectedContest.Name}: {result.QsoCount} QSOs, {result.TotalPoints} points, {result.SectionsWorked.Count} sections";
+
+        var parts = new List<string> { $"{result.QsoCount} QSOs" };
+        // Suppress a meaningless "0 pts" for contests whose per-QSO points we can't
+        // compute (CQ WW/WPX); show points everywhere else.
+        if (result.TotalPoints > 0 || result.ClaimedScore != null)
+            parts.Add($"{result.TotalPoints} pts");
+        parts.Add($"{result.Multipliers.Count} {result.MultiplierLabel}");
+
+        if (result.ClaimedScore is { } claimed)
+            parts.Add($"claimed {claimed}");
+        else if (!string.IsNullOrWhiteSpace(result.ScoreNote))
+            parts.Add(result.ScoreNote);
+
+        ContestScoreDisplay = $"{SelectedContest.Name}: {string.Join(" · ", parts)}";
     }
 
     // Best-effort current band/mode for dupe checking, based on the most

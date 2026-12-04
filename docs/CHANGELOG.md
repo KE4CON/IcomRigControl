@@ -8,6 +8,49 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-03
 
+### Contesting — expanded to nine contests, with an editable rules catalog and honest scoring
+
+The QSO Logger's Contest Mode went from two contests to **nine**, each with its rules
+taken from the official source (not guessed), and the whole scoring model was
+generalized so new contests are data, not code.
+
+- **Seven contests added:** ARRL 10-Meter, ARRL VHF (Jan/Jun/Sep), and Winter Field Day
+  (Tier 1); ARRL International DX and the Illinois QSO Party (Tier 2, the home-state party
+  for an Illinois station); CQ WW DX and CQ WPX (Tier 3). Joins the existing Field Day and
+  RTTY Roundup. Each entry's exchange, points, bands, and multipliers were verified against
+  the official rules PDF/site and carry an `OfficialRulesUrl` + `RulesVerifiedOn` date.
+- **Generalized scorer.** `ContestScoreCalculator` now supports multiplier strategies
+  (`ExchangeToken`, `Grid`, `ZoneAndCountry`, `Country`, `Prefix`) and scopes (`Total`,
+  `PerBand`, `PerMode`), plus a per-mode dupe option. New `WpxPrefix` helper computes CQ
+  WPX prefixes (K5ZD→K5, 2E0ABC→2E0, W1AW/4→W4, PA/K5ZD→PA0, RAEM→RA0), unit-tested
+  against the canonical examples.
+- **Honest scoring (never guess).** A `ClaimedScoreValid` flag means a claimed *points ×
+  multipliers* total is shown only where that is genuinely the formula and both are
+  computable (RTTY Roundup, 10-Meter, International DX, Illinois QSO Party). For contests
+  whose score adds a power/objective multiplier (Field Day, Winter Field Day) or whose
+  per-QSO points depend on continent/band geography the app doesn't resolve (VHF, CQ WW,
+  CQ WPX), the score line shows the true QSO + multiplier tallies plus a note instead of a
+  fabricated number.
+- **Editable catalog.** All nine live in `Documents\IcomRigControl\contests.json` (seeded
+  from the built-ins on first run, with a `contests.README.txt`). Edit a value and restart
+  to pick it up; an invalid or missing file falls back to the built-in copy, so a bad edit
+  can't break the logger. A **View official rules** button + "Rules verified <date>" line
+  sit beside the contest picker.
+- **My Station.** New Settings → My Station section (State / ARRL-RAC Section / Grid),
+  stored in `AppSettings`. The logger pre-fills the **Exch Sent** box from it, so you don't
+  retype your own exchange. Set explicitly (not inferred from the callsign — KE4CON is a
+  4-call but the station is in Illinois).
+- Tests: `WpxPrefixTests`, `ContestCatalogExpandedTests` (per-mode/per-band multipliers,
+  Country strategy, grid, zone+country, prefix, catalog seed + fallback, dupe rules), plus
+  updated existing contest tests. Full suite **603 passing**. *(PR pending)*
+
+### Logging — Import ADIF button wired into the QSO Logger
+
+The ADIF import service added earlier today is now in the UI: an **Import ADIF…** button
+in the QSO Logger opens a file picker, imports the chosen `.adi`/`.adif` through the
+backup-of-record commit path, and reports found/imported/duplicate counts. Completes the
+"next step" noted in the ADIF import entry below. *(PR pending)*
+
 ### Logging — ADIF import, so external logs flow back into the backup of record
 
 Added the **import** half of ADIF (we already exported). This lets contacts

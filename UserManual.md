@@ -35,7 +35,7 @@ IcomRigControl is a cross-platform desktop application (Windows, macOS, Linux, R
 - A bulk memory channel editor
 - CSV activity logging
 - A live spectrum waterfall display with frequency axis labels and click-to-tune
-- ADIF-based QSO logging, with contest mode (ARRL Field Day and ARRL RTTY Roundup), callsign lookup, LoTW upload/download, HRD Logbook integration, and N1MM/WSJT-X two-way integration
+- ADIF-based QSO logging (export and import), with contest mode (nine built-in contests from an editable rules catalog), callsign lookup, LoTW upload/download, HRD Logbook integration, and N1MM/WSJT-X two-way integration
 - Remote rig control over a network (including 44Net/AMPRNet), with a headless server mode for running on a Raspberry Pi at the radio
 - APRS beacon transmission over HF, including automatic periodic beaconing - fully working on both Windows and macOS
 
@@ -197,15 +197,23 @@ The radio's current band, frequency, and mode are filled in for you from the liv
 Click **Log QSO** to save the contact. It is written to your local log immediately.
 
 ### 7.2 Contest Mode
-Choose a contest from the **Contest** dropdown and turn the contest toggle on. Two contests are built in, each checked against the official ARRL rules:
+Contest Mode lives in the **Contesting (optional)** box at the bottom of the QSO Logger, collapsed by default so the window reads as a plain logger until you opt in. Turn the toggle on, then choose a contest from the dropdown. Nine contests are built in, each with its rules taken from the official source and a **View official rules** button beside the picker (rules change year to year):
 
-- **ARRL Field Day**
-- **ARRL RTTY Roundup**
+- **ARRL Field Day**, **ARRL RTTY Roundup**, **ARRL 10-Meter**, **ARRL VHF (Jan/Jun/Sep)**, **Winter Field Day** (the casual / club / VHF set)
+- **ARRL International DX** and the **Illinois QSO Party** (DX and home-state)
+- **CQ WW DX** and **CQ WPX** (the two biggest DX contests)
 
-In contest mode, extra exchange fields appear - **Exch Sent** (for example `3A GA`), **Exch Rcvd**, and a **Serial #** - and a live contest score is shown. The exchange that is expected is set by the chosen contest's rules.
+In contest mode, extra exchange fields appear - **Exch Sent** (for example `3A IL`), **Exch Rcvd**, and a **Serial #** - and a live score line is shown. **Exch Sent** is pre-filled from **Settings → My Station** (your state, section, or grid), so you don't retype your own exchange for every contact.
 
-### 7.3 Exporting and Confirmations
+The score line is honest about what it can compute. Where a contest's real score is simply *points × multipliers* and both are known from the log (RTTY Roundup, 10-Meter, International DX, Illinois QSO Party) it shows a **claimed** total. Where the final score adds a power or objective multiplier (Field Day, Winter Field Day) or where per-QSO points depend on the other station's location (VHF, CQ WW, CQ WPX), it shows your true QSO and multiplier counts plus a short note rather than a misleading number - use the official rules or N1MM+ for the final score there.
+
+**Keeping rules current:** the nine contests live in an editable text file, `contests.json`, in your `Documents\IcomRigControl` folder (with a `contests.README.txt` explaining every field). Edit a value and restart to pick it up; if the file is ever invalid the app falls back to its built-in copy, and deleting the file regenerates a fresh one.
+
+**For a serious contest,** N1MM+ (free) is the mature choice; turn on **Settings → N1MM Receive** and the contacts you make there mirror into this log automatically, so IcomRigControl stays your backup of record either way.
+
+### 7.3 Exporting, Importing, and Confirmations
 - **Export ADIF** writes your log to a standard ADIF (Amateur Data Interchange Format) file that any other logging program can import; the export includes the worked state.
+- **Import ADIF…** reads a log another program wrote (N1MM+, Ham Radio Deluxe, WSJT-X, or anything that exports ADIF) and adds those contacts to your own log, skipping any that are already there (same callsign, band, and mode within a minute). This keeps IcomRigControl your master record even for contacts made elsewhere, and fills the gap that the live N1MM/WSJT-X mirror can't - contacts made while this app wasn't running.
 - **Upload Log** and **Check Confirmations** handle Logbook of the World (see section 8.2).
 
 ### 7.4 Per-Contact Audio
@@ -428,5 +436,6 @@ Remember too that IcomRigControl keeps its **own** local log no matter what - th
 2026-07-14: Initial manual created, covering Phases 1 through 8f.
 2026-07-17: Full rewrite covering Phase 8's complete state, Phase 9, and Phase 10.
 2026-08-15: Added Section 13, "Running Alongside Other Programs (Sharing One Radio)" - CAT/CI-V port-sharing options (own-the-radio, OmniRig, com0com + splitter, IC-7300MK2 dual ports) and the separate UDP log-sharing path. Named the concrete splitter tools (hub4com, VSPE) and clarified that CT-17/microHAM hardware solves a different problem.
+2026-12-03: Contest expansion, ADIF import, and My Station. Section 7.2 now documents the nine built-in contests (Field Day, RTTY Roundup, 10-Meter, VHF, Winter Field Day, International DX, Illinois QSO Party, CQ WW DX, CQ WPX), the editable `contests.json` catalog + "View official rules" link, the honest claimed-vs-tally scoring, and the Settings → My Station pre-fill; section 7.3 adds the new **Import ADIF…** button. Illinois is the station's home state (set in My Station), so the home-state party and exchange examples use IL.
 2026-12-03: UI theming + dashboard updates. Documented the new Settings → Appearance section (11 theme styles, Light/Dark mode, 10 accents, and the optional custom Light-mode background color wheel); the forgiving frequency entry and radio-aware one-click band buttons (2.2); the station clock with day/date/time on a readable panel (2.1); the renamed "Start Activity Log" button (2.7, 4); and the IC-705 CI-V address (1.4). Also restored sections 6, 7, 8, and 9.1-9.2, which a prior truncation had silently dropped (section 5.3 had been spliced onto the tail of 9.2): section 6 (EMMCOM Field Comms Server Integration) is restored as a short note that the integration was retired 2026-08-15, and sections 7 (QSO Logging and Contest Mode), 8 (External Program Integration), and 9.1-9.2 (Remote/Network Mode overview and starting the headless server) are rewritten from the current app and source.
 2026-07-18: Discovered the prior revision had been silently truncated (missing sections 1 through most of 9, both locally and on GitHub) - full rewrite from scratch to restore complete content, plus updates for Phase 10's macOS completion (afplay-based audio, confirmed working live) and the ARRL RTTY Roundup contest addition.

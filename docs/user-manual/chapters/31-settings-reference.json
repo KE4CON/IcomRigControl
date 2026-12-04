@@ -4,6 +4,7 @@
   "subtitle": "Every setting in the Settings window, what it does, and what to enter — in one place.",
   "in_this_chapter": [
     "Opening Settings and saving",
+    "My Station",
     "Radio Connection",
     "Appearance",
     "SWR protection",
@@ -23,6 +24,19 @@
     {"h1": "Opening Settings and Saving"},
     {"p": "Click **Settings** on the dashboard. The window is one long scrolling list of sections. Scroll to find what you want, make your changes, then click the single **Save Settings** button at the bottom. A status line there confirms the save. Some settings (the radio model, for one) take effect only after you restart the program; those say so in their note."},
     {"callout": {"kind": "important", "label": "Save preserves your other windows' settings too.", "text": "Saving here keeps the settings owned by other windows (CW pitch, RTTY reverse, web-remote port, and the rest) intact — it loads the full configuration, changes only the fields on this page, and writes it all back. You won't lose a setting made elsewhere by opening and saving this window."}},
+
+    {"h1": "My Station"},
+    {"p": "The **My Station** section holds your own location. The QSO Logger uses it to pre-fill the exchange you send in contests, so you don't retype your own state, section, or grid for every contact. Set these once; they are not guessed from your callsign (a callsign issued in one region can belong to an operator who lives in another)."},
+    {"table": {
+      "headers": ["Setting", "What it does / what to enter"],
+      "widths": [1.8, 4.7],
+      "rows": [
+        ["State", "Your two-letter US state (e.g. IL). Used as your sent exchange in state/province contests (10-Meter, International DX, RTTY Roundup)."],
+        ["ARRL/RAC Section", "Your ARRL or RAC section abbreviation (often the same as the state, e.g. IL). Used in Field Day and Winter Field Day, where you add your class in front (e.g. 3A)."],
+        ["Grid square", "Your Maidenhead locator (e.g. EN52). Used as your sent exchange in the ARRL VHF contests."]
+      ]
+    }},
+    {"callout": {"kind": "note", "label": "Pre-fill only, never a lock.", "text": "These values only pre-fill an empty **Exch Sent** box in the QSO Logger's Contest Mode. Anything you've already typed there is left untouched, so you can override the pre-fill for any individual contact. Leaving a field blank simply means that part of the exchange isn't pre-filled."}},
 
     {"h1": "Radio Connection"},
     {"table": {

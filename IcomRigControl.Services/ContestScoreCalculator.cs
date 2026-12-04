@@ -1,20 +1,30 @@
 namespace IcomRigControl.Services;
 
 /// <summary>
-/// The result of scoring a contest log: total points, QSO count, and the
-/// set of distinct sections/multipliers worked so far.
+/// The result of scoring a contest log: QSO count, total QSO points, the set of
+/// distinct multipliers worked, and — when the contest's real formula is simply
+/// points × multipliers and both are computable — a claimed score. When a claimed
+/// score can't be computed honestly (power/objective multipliers, or per-QSO
+/// points that depend on continent/band geography), ClaimedScore is null and
+/// ScoreNote explains why.
 /// </summary>
 public record ContestScoreResult(
     int TotalPoints,
     int QsoCount,
-    HashSet<string> SectionsWorked
+    HashSet<string> Multipliers,
+    string MultiplierLabel,
+    int? ClaimedScore,
+    string ScoreNote
 );
 
 /// <summary>
-/// Computes a running score for a contest log using a given ContestDefinition's
-/// scoring rules. Currently models points-per-mode and section-based multiplier
-/// tracking (Field Day style); more sophisticated multiplier rules can be added
-/// per-contest as needed.
+/// Computes a running score for a contest log from a ContestDefinition. Handles
+/// points-per-mode plus several multiplier strategies (sections/states, grids,
+/// zones+countries, WPX prefixes) and scopes (total, per band, per mode). Where a
+/// contest's true final score is points × multipliers (RTTY Roundup, 10-Meter,
+/// International DX, VHF, Illinois QSO Party) it reports a claimed score; where it
+/// is not (Field Day, Winter Field Day, CQ WW, CQ WPX) it reports the honest
+/// QSO/multiplier tallies and a note rather than a misleading number.
 /// </summary>
 public static class ContestScoreCalculator
 {
@@ -22,31 +32,125 @@ public static class ContestScoreCalculator
     {
         int totalPoints = 0;
         int qsoCount = 0;
-        var sections = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var multipliers = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
         foreach (var qso in qsos)
         {
             totalPoints += contest.PointsForMode(qso.Mode);
             qsoCount++;
 
-            string? section = ExtractSection(qso.ContestExchangeReceived);
-            if (!string.IsNullOrWhiteSpace(section))
+            foreach (var key in MultiplierKeys(contest.MultiplierStrategy, qso))
             {
-                sections.Add(section);
+                if (string.IsNullOrWhiteSpace(key)) continue;
+                multipliers.Add(ScopeKey(contest.MultiplierScope, qso, key));
             }
         }
 
-        return new ContestScoreResult(totalPoints, qsoCount, sections);
+        int? claimedScore = contest.ClaimedScoreValid
+            ? totalPoints * multipliers.Count
+            : null;
+
+        return new ContestScoreResult(
+            totalPoints, qsoCount, multipliers, contest.MultiplierLabel, claimedScore, contest.ScoreNote);
     }
 
-    /// Extracts the section from a Field-Day-style exchange ("3A GA" -> "GA").
-    /// Field Day exchanges are "Class Section" — the section is the last token.
-    /// Returns null if the exchange is empty or has no discernible section.
-    private static string? ExtractSection(string? exchangeReceived)
+    /// The raw (unscoped) multiplier keys a single QSO contributes under a strategy.
+    private static IEnumerable<string> MultiplierKeys(MultiplierStrategy strategy, QsoRecord qso)
+    {
+        switch (strategy)
+        {
+            case MultiplierStrategy.None:
+                yield break;
+
+            case MultiplierStrategy.ExchangeToken:
+            {
+                string? token = LastToken(qso.ContestExchangeReceived);
+                yield return token ?? (qso.State ?? "");
+                break;
+            }
+
+            case MultiplierStrategy.Grid:
+            {
+                yield return GridFrom(qso.ContestExchangeReceived) ?? Grid4(qso.GridSquare) ?? "";
+                break;
+            }
+
+            case MultiplierStrategy.ZoneAndCountry:
+            {
+                string? zone = FirstNumber(qso.ContestExchangeReceived);
+                if (!string.IsNullOrEmpty(zone)) yield return "Z:" + zone;
+                string entity = DxccResolver.Resolve(qso.Callsign);
+                if (!string.IsNullOrEmpty(entity) && entity != "Unknown") yield return "C:" + entity;
+                break;
+            }
+
+            case MultiplierStrategy.Country:
+            {
+                string entity = DxccResolver.Resolve(qso.Callsign);
+                if (entity is not ("Unknown" or "United States" or "Canada"))
+                    yield return entity;
+                break;
+            }
+
+            case MultiplierStrategy.Prefix:
+            {
+                yield return WpxPrefix.Of(qso.Callsign);
+                break;
+            }
+        }
+    }
+
+    /// Prefixes a raw key with band or mode so distinct-counting respects the scope.
+    private static string ScopeKey(MultiplierScope scope, QsoRecord qso, string key) => scope switch
+    {
+        MultiplierScope.PerBand => qso.Band + "|" + key,
+        MultiplierScope.PerMode => ModeFamily(qso.Mode) + "|" + key,
+        _ => key
+    };
+
+    /// The last whitespace-separated token of an exchange ("3A IL" → "IL",
+    /// "599 IL COOK" → "COOK"). Returns null for an empty exchange.
+    private static string? LastToken(string? exchangeReceived)
     {
         if (string.IsNullOrWhiteSpace(exchangeReceived)) return null;
-
         var parts = exchangeReceived.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
         return parts.Length > 0 ? parts[^1] : null;
     }
+
+    /// The first run of digits in an exchange (the CQ zone in "59 05" → "05").
+    private static string? FirstNumber(string? exchangeReceived)
+    {
+        if (string.IsNullOrWhiteSpace(exchangeReceived)) return null;
+        var token = exchangeReceived.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+            .FirstOrDefault(t => t.All(char.IsDigit) && t.Length <= 3 && t != "59" && t != "599");
+        return token;
+    }
+
+    /// A 4-character Maidenhead grid found as a standalone token in an exchange.
+    private static string? GridFrom(string? exchangeReceived)
+    {
+        if (string.IsNullOrWhiteSpace(exchangeReceived)) return null;
+        foreach (var t in exchangeReceived.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+        {
+            string? g = Grid4(t);
+            if (g != null) return g;
+        }
+        return null;
+    }
+
+    /// Normalizes a token to a 4-character grid (two letters, two digits) or null.
+    private static string? Grid4(string? token)
+    {
+        if (string.IsNullOrWhiteSpace(token) || token.Length < 4) return null;
+        string g = token.Trim().ToUpperInvariant();
+        if (char.IsLetter(g[0]) && char.IsLetter(g[1]) && char.IsDigit(g[2]) && char.IsDigit(g[3]))
+            return g[..4];
+        return null;
+    }
+
+    private static string ModeFamily(string mode) => mode.ToUpperInvariant() switch
+    {
+        "USB" or "LSB" or "AM" or "FM" or "SSB" or "PHONE" or "DV" => "PH",
+        _ => "DIG"
+    };
 }

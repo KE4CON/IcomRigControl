@@ -39,6 +39,17 @@ public class AppSettings
     // background — panels, text, and accents stay the style's values.
     public string CustomLightBackground { get; set; } = "";
 
+    // ── My Station (location / contest identity) ─────────────────────────
+    // The operator's own location, used to pre-fill contest exchanges (sent
+    // state/section) and for location-derived features. KE4CON's callsign is a
+    // 4-land call but the station is in Illinois, so these are set explicitly
+    // rather than inferred from the callsign. State is the 2-letter US state
+    // (e.g. "IL"); Section is the ARRL/RAC section abbreviation (e.g. "IL");
+    // Grid is the Maidenhead locator (e.g. "EN52").
+    public string MyState { get; set; } = "";
+    public string MySection { get; set; } = "";
+    public string MyGrid { get; set; } = "";
+
     // ── Phase 9: Radio connection mode ──────────────────────────────────
     /// "Demo" (default, no hardware needed), "Serial" (local USB-connected
     /// radio), or "Remote" (connect over TCP to a CivTcpServer, e.g. a Pi

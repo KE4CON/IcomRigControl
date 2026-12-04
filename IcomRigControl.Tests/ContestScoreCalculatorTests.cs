@@ -66,7 +66,7 @@ public class ContestScoreCalculatorTests
     }
 
     [Fact]
-    public void CalculateScore_TracksSectionsWorkedAsMultiplierCandidates()
+    public void CalculateScore_TracksMultipliersWorked()
     {
         var fd = ContestCatalog.FieldDay;
         var qsos = new List<QsoRecord>
@@ -81,13 +81,13 @@ public class ContestScoreCalculatorTests
 
         var result = ContestScoreCalculator.CalculateScore(fd, qsos);
 
-        Assert.Equal(2, result.SectionsWorked.Count);
-        Assert.Contains("OH", result.SectionsWorked);
-        Assert.Contains("TX", result.SectionsWorked);
+        Assert.Equal(2, result.Multipliers.Count);
+        Assert.Contains("OH", result.Multipliers);
+        Assert.Contains("TX", result.Multipliers);
     }
 
     [Fact]
-    public void CalculateScore_ExchangeWithoutSection_DoesNotCrashOrCountAsSection()
+    public void CalculateScore_ExchangeWithoutSection_DoesNotCrashOrCountAsMultiplier()
     {
         var fd = ContestCatalog.FieldDay;
         var qsos = new List<QsoRecord>
@@ -97,7 +97,7 @@ public class ContestScoreCalculatorTests
 
         var result = ContestScoreCalculator.CalculateScore(fd, qsos);
 
-        Assert.Empty(result.SectionsWorked);
+        Assert.Empty(result.Multipliers);
         Assert.Equal(1, result.TotalPoints);
     }
 }

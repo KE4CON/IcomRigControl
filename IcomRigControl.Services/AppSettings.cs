@@ -76,6 +76,16 @@ public class AppSettings
     public int RemoteAudioPort { get; set; } = 7301;
     public string RemoteAudioCaptureDevice { get; set; } = "";
 
+    // ── Rig server (Hamlib NET rigctl) ───────────────────────────────────
+    // Exposes the radio over the standard Hamlib rigctl TCP protocol so other
+    // ham software (WSJT-X, N1MM+, JTDX, fldigi, …) can use IcomRigControl as
+    // their "radio." The protocol has no authentication, so it binds to
+    // localhost by default; only enable LAN on a trusted network. 4532 is the
+    // conventional rigctld port.
+    public bool RigServerEnabled { get; set; } = false;
+    public int RigServerPort { get; set; } = 4532;
+    public bool RigServerAllowLan { get; set; } = false;
+
     // ── CW decode / zero beat ────────────────────────────────────────────
     // The receiver's CW pitch (Hz) — the tone the reader decodes and the target
     // for zero-beat. Match this to the radio's own CW Pitch menu setting.

@@ -8,6 +8,44 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-04
 
+### Rig Server — use this radio from WSJT-X, N1MM+, and other ham programs (Hamlib rigctl)
+
+IcomRigControl can now act as a **Hamlib NET rigctl server**: it becomes the one program
+that owns the radio's control cable and serves the radio over the network in the standard
+language WSJT-X, N1MM Logger+, JTDX, fldigi, and most loggers already speak. Point the other
+program's rig at IcomRigControl (choose "Hamlib NET rigctl", enter the host and port) and it
+tunes, changes mode, and keys through IcomRigControl — while the waterfall, logging, meters,
+and decoders keep running. This is the recommended way to run FT8 or a contest alongside the
+app without virtual ports or a splitter. (Promoted off the Version 2 list; approved as the
+next phase 2026-12-04.)
+
+- **New (Services):** `RigctldProtocol` (pure/testable — mode mapping, RPRT/mode/VFO/PTT
+  constants, and the `dump_state` capability block built from our own `BandPlan`) and
+  `RigctldServer` (the TCP accept loop + per-line command dispatch). The protocol was grounded
+  against the real Hamlib source — protocol version 1, the `dump_state` field order, the
+  64-bit `RIG_MODE_*` bits, `chk_vfo` returning a bare `0`/`1` — not guessed.
+- **Safety:** the server consumes only the `Transceiver`, so **Receive-Only / TX-Inhibit** and
+  the **SWR guard** still refuse keying from a connected program (keying while inhibited returns
+  the Hamlib "not available" code and never keys the radio).
+- **Security:** rigctl has no password, so the server **binds to this computer only
+  (127.0.0.1) by default**; an explicit "Allow other computers on my network" toggle opens it
+  to the LAN for trusted networks only.
+- **Desktop:** a new **Rig Server** button in the dashboard REMOTE group opens a window with
+  the port, the LAN toggle, Start/Stop, a live connected-program count, and the exact address
+  to enter in the other program. Settings persist (`RigServerEnabled` / `RigServerPort` 4532 /
+  `RigServerAllowLan`).
+- **Headless (Raspberry Pi):** `--rigctldport <port> [--rigctldlan]`; it owns the serial port
+  (replaces the raw CI-V relay) and can run together with `--webport` on one shared connection.
+- **Tests:** 24 new (protocol mode-mapping and `dump_state` format; a real-socket WSJT-X-style
+  handshake; TX-Inhibit blocks keying; binds localhost). Full suite 627 green. No new packages.
+- **Docs:** User Manual chapter 14 (step-by-step for WSJT-X and N1MM+, the Pi option, the
+  security note, and that transmit safety still applies) and section 13.8 (using HRD's DM780,
+  Satellite, and Logbook alongside — Logbook needs no control cable; DM780/Satellite need HRD's
+  own second CAT path via the MK2's dual ports or com0com + a splitter).
+- **Still to confirm on real hardware:** whether a given client's NET backend expects a
+  trailing `RPRT 0` after `dump_state` (implemented without one, per Hamlib source), and whether
+  real hardware split is ever needed beyond WSJT-X "Fake It" (the follow-up if so).
+
 ### Documentation — corrected a stale "doc debt" note (sections were already restored)
 
 Went to restore the root `UserManual.md` sections 6-8 / 9.1-9.2 that a CLAUDE.md note

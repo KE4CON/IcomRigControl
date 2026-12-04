@@ -668,6 +668,18 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     }
 
     [RelayCommand]
+    private void OpenRigServer()
+    {
+        var rigServerViewModel = new RigServerViewModel(_transceiver, _radioModel, _settingsService);
+        var rigServerWindow = new Views.RigServerWindow
+        {
+            DataContext = rigServerViewModel
+        };
+        rigServerWindow.Closed += async (_, _) => await rigServerViewModel.DisposeAsync();
+        rigServerWindow.Show();
+    }
+
+    [RelayCommand]
     private void OpenCwDecode()
     {
         var cwViewModel = new CwDecodeViewModel(_transceiver, _settingsService);

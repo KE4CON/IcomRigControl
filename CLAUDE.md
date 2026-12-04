@@ -767,6 +767,24 @@ These are the bigger "light years" ideas explicitly deferred to a version 2. Do 
   APRS-Command)" section: what APRS-Command does, GPL v3, how to obtain it at
   github.com/KE4CON/APRS-Command, and coexistence on one 705 via TX-inhibit + a CI-V splitter).
   Do NOT re-propose building VHF/UHF APRS here without a new, deliberate reversal by the user.
+- PSK31 (in-app decode + keyboard transmit) — SURFACED 2026-12-03 (user saw the new Xiegu
+  G7250 firmware advertise PSK31). A realistic NEXT digital mode: BPSK at 31.25 baud + varicode,
+  built from RX/TX audio exactly like the existing CW/RTTY decoders (CivEngine DSP ->
+  PskDecodeService -> non-modal PSK window), radio-agnostic (works on the IC-7300/MK2/705 via the
+  USB sound card — NOT dependent on any Xiegu firmware, since we decode the audio ourselves).
+  Testable the project's usual way (modulate -> demodulate round-trip, no hardware); only final
+  on-air AFC/tuning needs the rig. Moderate effort. Fits the drawn line: tractable modes
+  (CW/RTTY/PSK31) live in-app, FT8 stays in WSJT-X. The natural pick if a new digital mode is built.
+- SSTV (Slow-Scan Television — image send/receive over audio) — SURFACED 2026-12-03 (same Xiegu
+  G7250 firmware prompt). Feasible in pure C# (FM-subcarrier demod, sync + line timing, color
+  decode for RX; image -> audio encode for TX; Avalonia renders/saves the images) and round-trip
+  testable, but the BIGGEST of the three because of the image pipeline + a display window. Same
+  radio-agnostic, decode-from-audio approach as CW/RTTY/PSK31. Lower priority than PSK31.
+- RTTY CONTESTING ergonomics — SURFACED 2026-12-03 (same Xiegu G7250 firmware prompt). The DSP is
+  already DONE: RTTY RX/TX + RTTY Auto (shift/baud) + ARRL RTTY Roundup contest logging all exist.
+  The only gap is contest-operating ergonomics on top: sent/received serial-number tracking,
+  F-key exchange macros, dupe + multiplier checking, super-check-partial. Small-to-moderate; a
+  logging/UI refinement, not new signal work.
 - (add other parked ideas here as they come up, with a one-line rationale.)
 ## NuGet Packages (list here BEFORE adding — see "What NOT to do")
 - Avalonia 12.x (UI), CommunityToolkit.Mvvm (MVVM).

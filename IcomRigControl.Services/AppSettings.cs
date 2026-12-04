@@ -121,6 +121,12 @@ public class AppSettings
     // baud. true = QPSK31 (copies better in noise, but sideband-sensitive); false = BPSK.
     public bool PskQpsk { get; set; } = false;
 
+    // MT63 transmit: bandwidth (500/1000/2000 Hz) and interleave (false = short/32,
+    // true = long/64). Wider + longer interleave is more robust but slower / less selective.
+    // 1000 Hz short is the common HF keyboard-chat setting.
+    public int Mt63BandwidthHz { get; set; } = 1000;
+    public bool Mt63LongInterleave { get; set; } = false;
+
     // Station-ID reminder (FCC §97.119 — identify at least every 10 minutes).
     public bool IdTimerEnabled { get; set; } = false;
     public int IdTimerMinutes { get; set; } = 10;

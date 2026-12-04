@@ -8,6 +8,32 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-04
 
+### MT63 transmit — the rugged 64-tone EMCOMM text mode, no extra software
+
+Added in-app **MT63 transmit**. A new **MT63 Transmit** button in the DECODE & KEYER
+group on the dashboard opens a keyboard-transmit window: pick **Bandwidth**
+(500/1000/2000 Hz) and **Interleave** (Short/Long) to match the net, type, and **Send**.
+IcomRigControl encodes and modulates the audio itself and keys the radio — no external
+modem, radio-agnostic (7300/MK2/705). MT63 spreads each character across 64 differential-BPSK
+tones with Walsh-code forward error correction and time interleaving, so it keeps copying
+through noise and fading that narrower modes can't survive — which is why EMCOMM nets favor it.
+
+- **Transmit first (by design).** This ships the encoder + modulator, verified by an offline
+  encode→modulate→demodulate→decode round-trip at all three bandwidths, both interleaves, and
+  44.1k/48k. Receiving MT63 off the air (carrier + timing acquisition) is a separate later phase.
+- **Grounded, not guessed (standing rule):** the Walsh FEC transform, both interleave patterns,
+  the 512-point symbol-shaping pulse, and the timing constants are transcribed verbatim from
+  Pawel Jałocha SP9VRC's MT63 code as carried in fldigi, so other MT63 software decodes it. The
+  modulator synthesizes the 64 physical tones directly (lowest at center − BW/2, spaced BW/64),
+  with the even/odd half-symbol offset (OQAM) and the triangular starting-phase scramble.
+- Transmit honors **TX-Inhibit** and the **SWR guard** (routed through `AudioTransmitter`).
+  Bandwidth + interleave persist (`Mt63BandwidthHz`, `Mt63LongInterleave`, load-then-modify).
+- New files: CivEngine `Mt63Data`, `Mt63Dsp`, `Mt63Encoder`, `Mt63Decoder`, `Mt63Profile`,
+  `Mt63Modulator`, `Mt63Demodulator`, `Mt63Transmit`; UI `Mt63TransmitViewModel` +
+  `Mt63TransmitWindow`. 12 MT63 tests (Walsh round-trip, FEC round-trip short/long, audio
+  round-trip ×5, transmit-helper round-trip, carrier layout). No new NuGet dependencies.
+- Docs: User Manual new Chapter 16; CLAUDE.md MT63 feature entry.
+
 ### QPSK31 — PSK31 with error correction, in the same window
 
 Added **QPSK31** to the PSK mode picker (the selector, formerly "Speed", is now "Mode").

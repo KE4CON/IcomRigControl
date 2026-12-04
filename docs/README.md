@@ -24,6 +24,12 @@ docs/
   programming-guide/        Programming Guide — build pipeline (the code book, NO
     chapters/               screenshots). PLANNED.
 
+  changelog/                Change-log / diary builder.
+    build.py                  Renders ../CHANGELOG.md to the same navy+gold house
+                              style as the guides, writing ../published/
+                              IcomRigControl_Changelog.{docx,pdf}. Source is the
+                              Markdown diary itself (not per-chapter JSON).
+
   published/                The finished, shareable deliverables (.docx / .pdf).
                             This is what you hand to a user.
     archive/                Dated snapshots of past versions (archive/<date>/),
@@ -57,6 +63,10 @@ python build.py
 
 Requires Python 3 with `python-docx` (`pip install python-docx`). Output lands in
 `docs/published/`.
+
+The change-log PDF is built the same way (`cd docs/changelog && python build.py`); on
+Windows with Word installed it also exports the PDF via Word COM, otherwise it writes
+just the `.docx` for you to convert. Regenerate it whenever `docs/CHANGELOG.md` changes.
 
 ## What stays at the repository root
 

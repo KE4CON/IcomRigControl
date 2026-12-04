@@ -8,6 +8,30 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-03
 
+### Performance — trimmed allocations/overhead in the real-time hot paths
+
+Targeted, behavior-preserving optimizations in the continuously-running audio/DSP
+paths (the non-hot code — contest/logging/settings/UI — was deliberately left alone;
+optimizing it would only cost readability).
+
+- **FrameAccumulator** (live audio TX path, runs per capture buffer): array-backed with
+  a running count instead of a List doing per-frame `GetRange`+`ToArray` (~3 allocations
+  each) and per-frame `RemoveRange` (O(n) front shift). Now allocates only the frame
+  arrays it must return and compacts the remainder once per `Add`.
+- **CwToneDetector** (live CW decode): the per-window Goertzel runs over a
+  `ReadOnlySpan<float>` on an array instead of indexing a `List<float>`; consumed prefix
+  dropped with one `Array.Copy`.
+- **AprsReceiveService**: reserve `List` capacity before the per-sample float conversion
+  so the capture callback doesn't repeatedly regrow its buffer.
+- Full suite **603 passing** (CW/RTTY/APRS round-trip + RemoteAudioLink end-to-end cover
+  these paths).
+
+**Deferred, on purpose:** `AprsReceiver.DecodePackets` finds HF-APRS packets by brute force
+(~147 full demod passes, one per bit-phase). The real fix is a single-pass DPLL bit-sync,
+but HF-APRS receive has never been validated on real off-air audio — so the rewrite waits
+for the hardware session, where the speedup *and* the decode-quality win can be proven
+against real packets rather than synthetic ones (see CLAUDE.md "PERF BACKLOG").
+
 ### Contesting — expanded to nine contests, with an editable rules catalog and honest scoring
 
 The QSO Logger's Contest Mode went from two contests to **nine**, each with its rules

@@ -10,6 +10,7 @@
     "ToggleButton instead of CheckBox",
     "The three-selector style set",
     "Dedicated converters, not shared ones",
+    "The theme system and a ColorPicker gotcha",
     "The double-InvalidateVisual waterfall fix"
   ],
   "blocks": [
@@ -44,8 +45,15 @@
 
     {"h1": "Dedicated Converters, Not Shared Ones"},
     {"p": "Where a toggle's label depends on its state, the project uses a small `IValueConverter` — and the rule is that each toggle gets its *own* dedicated converter, not a reused one. `LoggingButtonTextConverter` is the pattern:"},
-    {"code": ["bool logging = value is bool b && b;", "return logging ? \"Stop Logging\" : \"Start Logging\";"]},
+    {"code": ["bool logging = value is bool b && b;", "return logging ? \"Stop Activity Log\" : \"Start Activity Log\";"]},
     {"p": "It is trivial, and that is the point: a converter that encodes one button's two labels is obvious, correct, and impossible to break by changing another button. The temptation to build one parameterized text converter for every toggle is explicitly rejected in the coding standards, because a shared converter couples unrelated buttons and invites a change for one to quietly alter another. There are related rules for the harder binding cases — use an `IMultiValueConverter` with a `MultiBinding` for a per-row lookup against a view-model collection, and set a `ToggleButton`'s `IsChecked` binding to `OneWay` when a `Command` also drives the same property — each a specific fix for a specific misbehavior."},
+
+    {"h1": "The Theme System and a ColorPicker Gotcha"},
+    {"p": "The look of the whole app is centralized so every window re-skins together. `App.axaml` declares a vocabulary of named brushes — `ThemeBg`, `ThemePanel`, `ThemeAccent`, `ThemeText`, `ThemeButton`, and so on — and every window binds to them with `DynamicResource` rather than hardcoding hex. A `ThemeManager` (in `IcomRigControl.UI/Theming`) swaps the actual values of those resources at startup and whenever the user saves a new choice in Settings, and sets the app's light/dark `RequestedThemeVariant`. Because the brushes are dynamic, changing their values re-paints every bound control live — the user picks a style, mode, and accent in Settings → Appearance and the app re-skins on Save, no restart."},
+    {"p": "The optional custom Light-mode background is a thin override on top of that: `ThemeManager` replaces only the `ThemeBg` value from `AppSettings.CustomLightBackground` when the mode is Light, leaving panels, text, and accent at the style's values so a user's color choice can never make text unreadable against its own panel. (The dashboard clock sits on a `ThemeLcd` panel for the same reason — its readability does not depend on whatever background the user picks.)"},
+    {"p": "The wheel the user picks that color with is a `ColorView` from the `Avalonia.Controls.ColorPicker` package — and it came with exactly the silent-rendering trap this chapter is about. A package that ships controls also ships their control *theme*, and that theme must be registered or the control has no template and draws nothing. The fix is one line in `App.axaml`, alongside `FluentTheme`:"},
+    {"code": ["<StyleInclude Source=\"avares://Avalonia.Controls.ColorPicker/Themes/Fluent/Fluent.xaml\"/>"]},
+    {"p": "Without it the Settings page showed an empty space where the wheel should be — no error, no log, nothing — precisely the 'invisible until you look' failure mode of the Avalonia rendering bugs above. The resource path was taken from the package assembly's own merged-dictionary list rather than guessed, per the never-guess discipline of Chapter 3."},
 
     {"h1": "The Double-InvalidateVisual Waterfall Fix"},
     {"p": "The waterfall is a custom-drawn control backed by a `WriteableBitmap`, and it exposed a subtle repaint bug: invalidating the parent control alone did not reliably refresh the rendered image. The fix is to invalidate *both* the child image element and the control itself:"},

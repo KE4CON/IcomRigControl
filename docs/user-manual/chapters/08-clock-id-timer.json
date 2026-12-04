@@ -15,18 +15,19 @@
     "Troubleshooting"
   ],
   "blocks": [
-    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "The top of the dashboard shows your **local time** (green) and **UTC** (blue), with a **⟳** button to check your computer's clock against internet time. The **ID timer** toggle starts a 10-minute countdown; when it reaches zero, an orange banner reminds you to identify your station, and you click **Identified** to reset it. It helps you meet the FCC's requirement to identify at least every ten minutes."}},
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "The top of the dashboard shows your **local day, date, and time** (green) and the **UTC** time (blue) on a small readable panel, with a **⟳** button to check your computer's clock against internet time. The **ID timer** toggle starts a 10-minute countdown; when it reaches zero, an orange banner reminds you to identify your station, and you click **Identified** to reset it. It helps you meet the FCC's requirement to identify at least every ten minutes."}},
 
     {"h1": "The Clock Row"},
     {"p": "Across the top of the dashboard, just below any warning banners, is the clock row. On the left it shows the time (local and UTC) with a time-check button; on the right it shows the identification timer and its on/off toggle. Both are always visible while you operate."},
-    {"screenshot": "The dashboard clock row: green local time, blue UTC time, the ⟳ time-check button and its status, and on the right the ID countdown and the 'ID timer' toggle"},
+    {"screenshot": "The dashboard clock row: the green local day/date/time and blue UTC time together on their readable panel, the ⟳ time-check button and its status, and on the right the ID countdown and the 'ID timer' toggle"},
 
     {"h1": "Local Time and UTC"},
     {"p": "Two clocks tick once a second:"},
     {"bullets": [
-      "**Local time** (in green) — your computer's local time, in your own time zone.",
+      "**Local time** (in green) — your computer's local time, in your own time zone, now shown as the **day of the week, the date, and the time** together (for example `Wed 2026-12-03  14:32:07`). The date is there so a screenshot or a log note always carries the full day, not just the clock time.",
       "**UTC** (in blue, labeled 'UTC') — Coordinated Universal Time, the single worldwide standard time. Hams log contacts in UTC so that everyone, everywhere, records the same moment regardless of time zone."
     ]},
+    {"callout": {"kind": "note", "label": "The clock sits on its own readable panel.", "text": "The day/date/time and the UTC time are drawn on a small built-in panel whose colors come from your chosen theme — not from the page background. This is deliberate: if you set a custom Light-mode background color (see the Appearance settings), the clock stays easy to read against its own panel rather than fading into whatever background shade you picked. The **⟳** sync button and its status message sit just outside that panel."}},
     {"callout": {"kind": "note", "label": "Why UTC?", "text": "Coordinated Universal Time (UTC) is the same all over the world — it doesn't shift with time zones or daylight saving. Logging in UTC means your log matches the other station's log and the awards databases. The QSO Logger records times in UTC automatically; this display just keeps it in front of you."}},
 
     {"h1": "Checking Your PC Clock Against Internet Time"},

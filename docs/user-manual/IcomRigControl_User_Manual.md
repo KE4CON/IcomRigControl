@@ -2,7 +2,7 @@
 
 *The complete guide to operating IcomRigControl — every window, every control, step by step.*
 
-*Generated December 02, 2026 · Markdown is the living source of truth.*
+*Generated December 03, 2026 · Markdown is the living source of truth.*
 
 
 ---
@@ -110,7 +110,7 @@ With the introductions done, the next chapter gives you a guided tour of the das
 
 *Every region and control on the main screen, named top to bottom, so the rest of the manual always makes sense.*
 
-> **In a nutshell** — The dashboard is one tall, scrolling window. From the top: warning banners, a clock with the 10-minute ID timer, a frequency entry box, the big frequency/mode display with the mode buttons and FT8 Setup, the spectrum scope, the transmit row (PTT, Power On/Off, Receive-Only), the meters panel, a logging row, an APRS beacon row, and finally a row of buttons that open every other feature. This chapter names each one.
+> **In a nutshell** — The dashboard is one tall, scrolling window. From the top: warning banners, a clock (with the day, date, and 10-minute ID timer), a frequency entry box, the big frequency/mode display with the mode buttons, FT8 Setup, and one-click band buttons, the spectrum scope, the transmit row (PTT, Power On/Off, Receive-Only), the meters panel, a logging row, an APRS beacon row, and finally a row of buttons that open every other feature. This chapter names each one.
 
 
 ## The Dashboard at a Glance
@@ -136,7 +136,7 @@ Just below the banners is a row with the time on the left and the identification
 
 | Control | What it shows / does |
 | --- | --- |
-| Local time (green) | Your computer's local time, updating every second. |
+| Local time (green) | Your computer's local **day, date, and time**, updating every second (for example `Wed 2026-12-03  14:32:07`), on a small readable panel whose colors come from the theme — so it stays legible even over a custom background. |
 | UTC time (blue) | The same moment in Coordinated Universal Time (UTC) — the worldwide standard time hams log in. |
 | The ⟳ button | Checks your computer's clock against internet time and reports how far off it is (e.g. 'PC clock is 0.4s behind'). |
 | Sync status (gray) | The result of that last check. |
@@ -153,12 +153,12 @@ A single gray line of text sits beneath the clock. It's the dashboard's quiet na
 
 ## Entering a Frequency
 
-Next is a box you can type a frequency into, with a **Set Freq** button beside it.
+Next is a box you can type a frequency into, with a **Set Freq** button beside it. It is forgiving about how you write the number, so you don't have to count zeros.
 
-1. Click the box (it shows a faint example like `14074000`) and type the frequency you want **in hertz** — so 14.074 MHz is typed as `14074000`.
+1. Click the box (it shows a faint example, `14.074 (MHz)`) and type the frequency you want. The easy way is **megahertz with a decimal point** — so 14.074 MHz is just `14.074`.
 2. Click **Set Freq**. The radio jumps to that frequency and the big display updates.
 
-> **Why hertz?** — The box takes the frequency in **hertz** (cycles per second) — the plain number with no dots. 14.074 MHz is 14,074,000 hertz, typed `14074000`. This is exact and avoids any confusion about decimal points. You can also just click on the waterfall to tune, which is often easier (see the scope chapter).
+> **You can type it several ways.** — A number **with a decimal point** is always read as megahertz, so `14.074`, `14.0740`, and `14.074000` all mean the same thing — trailing zeros no longer matter. A plain whole number still works too (it is tried as hertz, then kilohertz, then megahertz), so `14074000` and `14074` also land on 14.074 MHz. If what you type can't fall inside the selected radio's range, the program says so instead of tuning somewhere wrong. You can also just click the waterfall to tune, which is often easiest (see the scope chapter).
 
 
 ## The Frequency, Mode, and FT8 Area
@@ -167,6 +167,7 @@ The centerpiece is a black panel with your frequency in large green digits and t
 
 - **The mode buttons** — a row of buttons, one per available mode (such as USB, LSB, CW, FM, AM, and the data modes). Click one to switch the radio to that mode.
 - **FT8 Setup** — a one-touch button that puts the radio into the right setup for FT8 (a popular weak-signal digital mode): it selects the USB-Data mode and a wide filter in one press. The actual FT8 decoding is still done by the separate WSJT-X program; this just gets the radio ready.
+- **The band buttons** — a row of buttons under the mode buttons, one per amateur band, headed with the radio's name (for example **Bands — IC-705**). Click one to jump straight to the middle of that band. The list is radio-aware: the IC-7300 and IC-7300MK2 show HF through 6 meters, while the IC-705 also shows 2 meters and 70 centimeters, because it has that hardware.
 
 > **FT8 Setup doesn't decode FT8.** — The **FT8 Setup** button only configures the radio (mode and filter). You still run WSJT-X to decode and transmit FT8, and you should set noise blanker, noise reduction, and automatic gain control off on the radio yourself, as the button's own tooltip reminds you.
 
@@ -207,7 +208,7 @@ A black panel shows six live readings in a tidy grid of big green numbers. Each 
 
 ## The Logging Row
 
-Next is a small panel with an indicator lamp, a status label, and a button whose text reads **Start Logging** or **Stop Logging**. This controls the background activity log (a running record of what you do), separate from the detailed contact log in the QSO Logger window. The lamp is lit while logging is on.
+Next is a small panel with an indicator lamp, a status label, and a button whose text reads **Start Activity Log** or **Stop Activity Log**. This controls the background **activity log** — a running CSV (comma-separated values) record of the radio's activity over time (frequency, mode, S-meter, power, SWR, and so on), saved to `Documents\IcomRigControl\Logs`. It is **not** your contact log (that is the QSO Logger) and **not** an audio recording (that is the Band DVR); the button was named 'Activity Log' to keep those three apart. The lamp is lit and the status shows the file name while it's running.
 
 
 ## The APRS Beacon Row
@@ -246,7 +247,7 @@ Finally, a grid of buttons opens every other feature in its own window. Each ope
 - **"A button does nothing / a transmit control seems dead."** If the red **TRANSMIT INHIBITED** banner is showing, Receive-Only is on and all transmit is blocked — turn it off in the transmit row.
 - **"I can't see the lower sections."** The dashboard scrolls; use the scroll bar or your mouse wheel to reach the meters, logging, beacon, and feature buttons.
 - **"A feature window disappeared behind the dashboard."** It's still open — bring it back with your system's window switcher, or close and reopen it from its button.
-- **"The frequency box didn't change the radio."** Enter the frequency in hertz (e.g. `14074000`, not `14.074`) and click **Set Freq**; confirm you're connected to a real radio, not in Demo mode.
+- **"The frequency box didn't change the radio."** Type the frequency (megahertz with a decimal is easiest, e.g. `14.074`) and click **Set Freq**; confirm you're connected to a real radio, not in Demo mode, and that the frequency is one the selected radio can reach.
 
 Now that every part of the dashboard has a name, the next chapter makes sure you're connected to your radio — or comfortable in Demo mode — before we start operating.
 
@@ -361,55 +362,65 @@ With the radio talking, the next chapter covers the most basic operating skill: 
 
 *The three ways to set your frequency, how to change mode, and the one-touch FT8 preset.*
 
-> **In a nutshell** — Tune three ways: click on the waterfall, type a frequency in hertz and click **Set Freq**, or turn the radio's own dial. Change mode with the row of mode buttons (**LSB, USB, AM, CW, FM**). For FT8, press **FT8 Setup** once to put the radio in the right mode and filter — then run WSJT-X to actually decode.
+> **In a nutshell** — Tune four ways: click a **band button** to jump to the middle of a band, click on the waterfall, type a frequency and click **Set Freq**, or turn the radio's own dial. Typing is forgiving — `14.074` means 14.074 MHz, and trailing zeros don't matter. Change mode with the row of mode buttons (**LSB, USB, AM, CW, FM**). For FT8, press **FT8 Setup** once to put the radio in the right mode and filter — then run WSJT-X to actually decode.
 
 
-## Three Ways to Tune
+## Four Ways to Tune
 
-IcomRigControl gives you three ways to change frequency, and you can mix them freely:
+IcomRigControl gives you four ways to change frequency, and you can mix them freely:
 
-- **Click the waterfall** — the quickest way. Click a signal on the spectrum scope and the radio jumps there. Covered fully in the next chapter.
-- **Type a frequency** — exact to the hertz, using the entry box and **Set Freq**. Best when you know the precise frequency you want.
+- **Click a band button** — the fastest way to change bands. One click jumps you to the middle of a whole band (covered below).
+- **Click the waterfall** — the quickest way to pounce on a signal you can see. Click it on the spectrum scope and the radio jumps there. Covered fully in the next chapter.
+- **Type a frequency** — the way to go to an exact, known spot, using the entry box and **Set Freq**. Typing is forgiving about units (below).
 - **Turn the radio's dial** — the old-fashioned way still works, and the on-screen display follows along.
 
 
-## Typing a Frequency (in Hertz)
+## Typing a Frequency
 
-The dashboard has a frequency entry box near the top, with a **Set Freq** button beside it.
+The dashboard has a frequency entry box near the top, with a **Set Freq** button beside it. It is forgiving about how you write the number, so you never have to count zeros.
 
-1. Click the box. It shows a faint example, `14074000`, to remind you of the format.
-2. Type the frequency you want **in hertz** — the plain number of cycles per second, with no dots or commas.
+1. Click the box. It shows a faint example, `14.074 (MHz)`, to remind you of the easy format.
+2. Type the frequency you want. The simplest way is **megahertz with a decimal point** — `14.074` for 14.074 MHz.
 3. Click **Set Freq**. The radio tunes there instantly and the big display updates.
 
-Hertz means you write a megahertz (MHz) frequency as its full number. Some common examples:
+A number **with a decimal point** is always read as megahertz, so you can add or drop trailing zeros freely — these all mean the same frequency:
 
-| You want | Type this (hertz) |
+| You want | You can type any of these |
 | --- | --- |
-| 14.074 MHz (the 20-meter FT8 frequency) | `14074000` |
-| 7.200 MHz (40-meter phone) | `7200000` |
-| 3.573 MHz (80-meter FT8) | `3573000` |
-| 28.400 MHz (10-meter phone) | `28400000` |
-| 146.520 MHz (2-meter calling — IC-705) | `146520000` |
+| 14.074 MHz (the 20-meter FT8 frequency) | `14.074`, `14.0740`, or `14074000` |
+| 7.200 MHz (40-meter phone) | `7.2`, `7.200`, or `7200000` |
+| 3.573 MHz (80-meter FT8) | `3.573` or `3573000` |
+| 28.400 MHz (10-meter phone) | `28.4` or `28400000` |
+| 146.520 MHz (2-meter calling — IC-705) | `146.52` or `146520000` |
 
-> **Why hertz, not megahertz?** — Typing the exact number of hertz removes any doubt about where the decimal point goes. 14.074 MHz is 14,074,000 Hz, so you type `14074000`. If precise typing feels fussy, remember you can just click the waterfall instead — it's usually faster.
+> **How the box reads what you type.** — A number **with a decimal point** is megahertz (so `14.074` is 14.074 MHz). A **plain whole number** is tried as hertz first, then kilohertz, then megahertz, so both `14074000` and `14074` also reach 14.074 MHz. Because a decimal number is always megahertz, typing a VHF frequency like `146.52` on an HF-only IC-7300 is clearly **rejected with a message** instead of tuning somewhere wrong — the box only accepts a frequency the selected radio can actually reach. If typing ever feels fussy, just click the waterfall or a band button instead.
 
 
-### A quick band reference
+## One-Click Band Buttons
 
-If you're not sure where a band lives, here are the common amateur HF bands with their rough limits and a popular activity frequency to start from. (These are typical US allocations; always operate within your own license privileges and country's band plan.)
+Under the mode buttons is a row of **band buttons**, headed with the selected radio's name (for example **Bands — IC-705**). Click any one and the radio jumps straight to the **center of that band** — a fast way to change bands without typing anything.
 
-| Band | Approximate range | A popular spot (hertz) |
+The list is **radio-aware**: it shows only the bands the chosen radio actually covers. The IC-7300 and IC-7300MK2 show HF through 6 meters; the **IC-705 additionally shows 2 meters and 70 centimeters**, because it has that hardware. The band edges follow the US (ARRL) amateur allocations.
+
+| Band button | Approximate range | Jumps to (center) |
 | --- | --- | --- |
-| 80 m | 3.500–4.000 MHz | `3573000` (FT8), `3985000` (phone) |
-| 40 m | 7.000–7.300 MHz | `7074000` (FT8), `7200000` (phone) |
-| 30 m | 10.100–10.150 MHz | `10136000` (FT8) — no phone here |
-| 20 m | 14.000–14.350 MHz | `14074000` (FT8), `14200000` (phone) |
-| 17 m | 18.068–18.168 MHz | `18100000` (FT8) |
-| 15 m | 21.000–21.450 MHz | `21074000` (FT8), `21300000` (phone) |
-| 10 m | 28.000–29.700 MHz | `28074000` (FT8), `28400000` (phone) |
-| 2 m (IC-705) | 144–148 MHz | `146520000` (FM calling) |
+| 160 m | 1.800–2.000 MHz | 1.900 MHz |
+| 80 m | 3.500–4.000 MHz | 3.750 MHz |
+| 60 m | channelized | 5.3570 MHz (the middle channel — a real, usable frequency, not the arithmetic midpoint) |
+| 40 m | 7.000–7.300 MHz | 7.150 MHz |
+| 30 m | 10.100–10.150 MHz | 10.125 MHz |
+| 20 m | 14.000–14.350 MHz | 14.175 MHz |
+| 17 m | 18.068–18.168 MHz | 18.118 MHz |
+| 15 m | 21.000–21.450 MHz | 21.225 MHz |
+| 12 m | 24.890–24.990 MHz | 24.940 MHz |
+| 10 m | 28.000–29.700 MHz | 28.850 MHz |
+| 6 m | 50.000–54.000 MHz | 52.000 MHz |
+| 2 m (IC-705 only) | 144–148 MHz | 146.000 MHz |
+| 70 cm (IC-705 only) | 420–450 MHz | 435.000 MHz |
 
-> **Stay inside your privileges.** — The ranges above are the full band edges; your license class and country permit only part of each band, and phone/data/CW have their own sub-bands. IcomRigControl will send the radio wherever you tell it — getting the frequency and your privileges right is the operator's responsibility.
+> **A band button lands you in the band, not on a station.** — The band buttons drop you in the middle of the band so you can then tune around with the dial or the waterfall to find activity. They are about changing bands quickly, not landing on a specific calling frequency — for a known exact spot, type it into the frequency box instead.
+
+> **Stay inside your privileges.** — The ranges above are the full band edges; your license class and country permit only part of each band, and phone/data/CW have their own sub-bands. A band button drops you at the band center regardless of your privileges, and IcomRigControl will send the radio wherever you tell it — getting the frequency and your privileges right is the operator's responsibility.
 
 
 ## The Big Frequency and Mode Display
@@ -419,13 +430,14 @@ The black centerpiece panel shows your current frequency in large green digits, 
 
 ### Which tuning method, and how precise
 
-The three methods suit different needs:
+The four methods suit different needs:
 
-- **Typing + Set Freq** is exact — you land on the precise hertz you entered. Best when you know the frequency (a net, a calling frequency, a spot).
+- **A band button** is the broadest — it moves you to a whole new band in one click, landing in the middle of it. Best for changing bands quickly before you home in.
+- **Typing + Set Freq** is exact — you land on the precise frequency you entered. Best when you know the frequency (a net, a calling frequency, a spot).
 - **Clicking the waterfall** is fast and visual — you land near what you clicked. How fine each click is depends on the scope's span (a narrow span means each click is a very small step; see the next chapter). Great for pouncing on a signal you can see.
 - **The radio's dial** gives you smooth, fine control for zeroing in, and the screen follows along. Ideal for the last little nudge onto a station.
 
-> **Combine them.** — A common rhythm: click the waterfall to jump roughly onto a signal, then use the radio's dial to fine-tune, or type an exact frequency to go straight to a known spot. All three keep the big readout in sync.
+> **Combine them.** — A common rhythm: click a band button to get onto the right band, click the waterfall to jump roughly onto a signal, then use the radio's dial to fine-tune — or type an exact frequency to go straight to a known spot. All four keep the big readout in sync.
 
 
 ## The Five Mode Buttons
@@ -470,12 +482,12 @@ If someone (or something — a scheduled action, a click on a DX spot) changes t
 
 ## Troubleshooting
 
-- **"Set Freq didn't move the radio."** Make sure you typed the frequency in hertz (e.g. `14074000`, not `14.074`), clicked **Set Freq**, and are connected to a real radio rather than in Demo mode.
+- **"Set Freq didn't move the radio."** Make sure you typed a frequency the radio can reach (megahertz with a decimal is easiest, e.g. `14.074`), clicked **Set Freq**, and are connected to a real radio rather than in Demo mode.
 - **"The radio won't go to a frequency I typed."** The radio only tunes within the bands it's built for; a frequency outside its range, or outside a band it can transmit on, may be refused or show as receive-only on the radio itself.
 - **"A mode button didn't seem to change anything."** Watch the blue mode line under the frequency — it should change. On some bands the radio may constrain which modes are sensible.
 - **"FT8 Setup didn't decode anything."** FT8 Setup only prepares the radio; you still need WSJT-X running to decode. Confirm the mode line now reads a USB-Data mode and that WSJT-X is set to the same radio.
 - **"The display won't follow my dial."** Turn on 'CI-V Transceive' at the radio (Installation Guide). Setting frequency from the program still works regardless.
-- **"I typed a frequency with dots and it went to the wrong place."** Enter the plain number of hertz with no dots or commas — `14074000`, not `14.074` or `14,074,000`. When in doubt, click the waterfall instead.
+- **"I typed a frequency and it went to the wrong place (or was refused)."** Remember a number with a decimal point is read as megahertz (`14.074`), while a plain whole number is tried as hertz, then kilohertz, then megahertz. Don't use commas. If the frequency is outside the selected radio's range it's refused with a message rather than tuned. When in doubt, click a band button or the waterfall instead.
 - **"The mode keeps changing back when I switch bands."** Some radios remember a preferred mode per band and apply it when you change frequency across a band edge; set the mode again after you land, and it will stick while you stay on that band.
 
 The next chapter covers the most powerful way to tune and to see the whole band at once: the spectrum scope and waterfall.
@@ -803,22 +815,24 @@ The next chapter covers the dashboard clock and the 10-minute identification tim
 
 *Local and UTC time, a one-click internet time check, and a reminder to identify your station.*
 
-> **In a nutshell** — The top of the dashboard shows your **local time** (green) and **UTC** (blue), with a **⟳** button to check your computer's clock against internet time. The **ID timer** toggle starts a 10-minute countdown; when it reaches zero, an orange banner reminds you to identify your station, and you click **Identified** to reset it. It helps you meet the FCC's requirement to identify at least every ten minutes.
+> **In a nutshell** — The top of the dashboard shows your **local day, date, and time** (green) and the **UTC** time (blue) on a small readable panel, with a **⟳** button to check your computer's clock against internet time. The **ID timer** toggle starts a 10-minute countdown; when it reaches zero, an orange banner reminds you to identify your station, and you click **Identified** to reset it. It helps you meet the FCC's requirement to identify at least every ten minutes.
 
 
 ## The Clock Row
 
 Across the top of the dashboard, just below any warning banners, is the clock row. On the left it shows the time (local and UTC) with a time-check button; on the right it shows the identification timer and its on/off toggle. Both are always visible while you operate.
 
-> _[Figure: The dashboard clock row: green local time, blue UTC time, the ⟳ time-check button and its status, and on the right the ID countdown and the 'ID timer' toggle]_
+> _[Figure: The dashboard clock row: the green local day/date/time and blue UTC time together on their readable panel, the ⟳ time-check button and its status, and on the right the ID countdown and the 'ID timer' toggle]_
 
 
 ## Local Time and UTC
 
 Two clocks tick once a second:
 
-- **Local time** (in green) — your computer's local time, in your own time zone.
+- **Local time** (in green) — your computer's local time, in your own time zone, now shown as the **day of the week, the date, and the time** together (for example `Wed 2026-12-03  14:32:07`). The date is there so a screenshot or a log note always carries the full day, not just the clock time.
 - **UTC** (in blue, labeled 'UTC') — Coordinated Universal Time, the single worldwide standard time. Hams log contacts in UTC so that everyone, everywhere, records the same moment regardless of time zone.
+
+> **The clock sits on its own readable panel.** — The day/date/time and the UTC time are drawn on a small built-in panel whose colors come from your chosen theme — not from the page background. This is deliberate: if you set a custom Light-mode background color (see the Appearance settings), the clock stays easy to read against its own panel rather than fading into whatever background shade you picked. The **⟳** sync button and its status message sit just outside that panel.
 
 > **Why UTC?** — Coordinated Universal Time (UTC) is the same all over the world — it doesn't shift with time zones or daylight saving. Logging in UTC means your log matches the other station's log and the awards databases. The QSO Logger records times in UTC automatically; this display just keeps it in front of you.
 
@@ -3590,7 +3604,7 @@ That completes Part VII. The final part is the reference section — the full Se
 
 *Every setting in the Settings window, what it does, and what to enter — in one place.*
 
-> **In a nutshell** — The **Settings** window (the **Settings** button on the dashboard) holds the station's configuration in labeled sections: **Radio Connection**, **APRS Beacon**, **Callsign Lookup**, **Logbook of the World**, **Ham Radio Deluxe**, and **N1MM / WSJT-X Integration**, plus **SWR protection** and **Phone push alerts**. Change what you need and click **Save Settings** — one button at the bottom saves everything. This chapter lists every field. Some features (CW pitch, RTTY reverse, web-remote port, and so on) keep their settings in their own windows, listed near the end.
+> **In a nutshell** — The **Settings** window (the **Settings** button on the dashboard) holds the station's configuration in labeled sections: **Radio Connection**, **Appearance**, **APRS Beacon**, **Callsign Lookup**, **Logbook of the World**, **Ham Radio Deluxe**, and **N1MM / WSJT-X Integration**, plus **SWR protection** and **Phone push alerts**. Change what you need and click **Save Settings** — one button at the bottom saves everything. This chapter lists every field. Some features (CW pitch, RTTY reverse, web-remote port, and so on) keep their settings in their own windows, listed near the end.
 
 
 ## Opening Settings and Saving
@@ -3612,6 +3626,23 @@ Click **Settings** on the dashboard. The window is one long scrolling list of se
 | Remote Auth Token | For Remote mode: the shared secret, shown masked. Must match the server's token exactly. |
 
 The Serial Port field is an autocomplete box backed by **Refresh** — click Refresh after plugging in the radio and the box lists the available ports so you can pick the right one instead of guessing. Connection modes and the remote fields are covered in depth in the Getting Connected and Operating Over the Network chapters.
+
+
+## Appearance
+
+The **Appearance** section, near the top of the Settings window, controls how the whole program looks. It is purely cosmetic — nothing here affects the radio, your log, or any on-air behavior — so you can change it as often as you like with no risk. Every choice is remembered between sessions, and clicking **Save Settings** re-skins every open window at once.
+
+| Setting | What it does / what to enter |
+| --- | --- |
+| Theme Style | Picks the overall look from **eleven** styles: Modern, SDR console, Hardware, Retro terminal, Minimal flat, High-contrast, Soft raised, Blueprint, Field / tactical, Nord, and Night (red). A fresh install uses **Soft raised**. |
+| Mode | **Light** or **Dark** — a light scheme (lighter page, dark text) or a dark one. A fresh install uses **Light**. |
+| Accent Color | The highlight color used for buttons, active controls, and emphasis — one of ten: Cyan, Blue, Teal, Green, Lime, Amber, Orange, Red, Pink, Purple. A fresh install uses **Amber**. |
+| Use my own background color (Light mode) | A toggle. When on, the page background uses a color you pick from the color wheel below it, instead of the style's own light background. Light mode only. |
+| Background color wheel | The color picker for the custom Light-mode background. Drag around the wheel to choose any shade; it takes effect only while the toggle above is on. |
+
+The custom background color deliberately changes **only the page background** — panels, text, buttons, and the accent color keep the chosen style's values, so your pick can never make text unreadable against its own panel. If you leave the color blank or pick something unusable, the program simply falls back to the style's own light background. In Dark mode the custom color is ignored.
+
+> **Two looks that are intentional, not faults.** — The **Retro terminal** style deliberately draws faint CRT scan-lines across the whole screen — including the frequency readout, buttons, and meters — for an old-radio feel. The **Night (red)** style locks the whole program to dim red on black to protect your night vision, and because of that it **ignores the Light/Dark mode, the accent color, and the custom background** entirely. Neither is a display bug; both are on purpose.
 
 
 ## SWR Protection

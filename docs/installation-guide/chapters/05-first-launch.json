@@ -11,6 +11,7 @@
     "Choosing Serial mode and your port",
     "Saving and restarting",
     "Confirming the connection",
+    "Changing how the app looks (optional)",
     "Troubleshooting"
   ],
   "blocks": [
@@ -75,6 +76,11 @@
     ]},
     {"screenshot": "The dashboard connected to a real radio: the frequency readout showing an on-air frequency, the mode indicator, and a moving S-meter"},
     {"callout": {"kind": "tip", "label": "A quick two-way test.", "text": "Type a nearby frequency into the frequency box and click **Set Freq**. The radio should jump to it. If the radio follows both your dial (radio → app) and your Set Freq (app → radio), control is working in both directions and you are fully connected."}},
+
+    {"h1": "Changing How the App Looks (Optional)"},
+    {"p": "This step is entirely optional and never required to use the radio. IcomRigControl ships with a theme you can change at any time. Open **Settings** and find the **Appearance** section at the top. There you can choose a **Theme Style** (eleven are offered — from a modern flat dashboard to a hardware-panel look, a high-contrast scheme, and a dim red-on-black **Night** mode for operating in the dark), switch between **Light** and **Dark** mode, and pick an **Accent Color**. A fresh install looks like 'Soft raised, Light, Amber.'"},
+    {"p": "If you want your own page color in Light mode, turn on **'Use my own background color (Light mode)'** and pick a shade from the color wheel. Click **Save Settings** and the whole app re-skins immediately; your choice is remembered next time you open it."},
+    {"callout": {"kind": "note", "label": "Two looks that are intentional, not faults.", "text": "The **Retro terminal** style deliberately draws faint CRT scan-lines across the whole screen (including the frequency readout and meters), and **Night** stays dim red on black and ignores the mode and accent choices — that is on purpose, to protect your night vision. The User Manual's Appearance section explains every option."}},
 
     {"h1": "Troubleshooting"},
     {"bullets": [

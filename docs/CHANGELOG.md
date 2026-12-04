@@ -8,6 +8,118 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-03
 
+### Documentation — restored the truncated root User Manual sections
+
+The root `UserManual.md` (the concise reference at the repo root, separate from
+the `docs/user-manual/` pipeline) had silently lost sections 6 through 9.2 to an
+old truncation — section 5.3 was spliced straight onto the dangling tail of 9.2
+(`"…runs until you press Ctrl+C."`). Restored them:
+
+- **Fixed the splice** so section 5.3 (Click-to-Tune) ends cleanly.
+- **Section 6 (EMMCOM Field Comms Server Integration)** restored as a short,
+  honest note that this integration was **retired 2026-08-15** (program drift) —
+  documenting it as live would contradict the code. The section number is kept so
+  cross-references stay stable.
+- **Section 7 (QSO Logging and Contest Mode)**, **8 (External Program
+  Integration)**, and **9.1–9.2 (Remote/Network Mode overview + starting the
+  headless server)** rewritten from the current app and source — UI labels taken
+  from the real QSO Logger window, and the headless-server command line
+  (`--headless-server --port … --tcpport … --token … [--model …]`) taken verbatim
+  from `HeadlessServer.cs`, not guessed.
+- Verified the whole file afterward: all 15 top-level sections present and in
+  order, 7.1–7.4 / 8.1–8.4 / 9.1–9.4 all present, no splice remnant, first and
+  last lines intact (346 → 431 lines). Revision-history note updated. *(PR #20)*
+
+### Documentation — all three guides updated for the UI work
+
+Brought the three house-pipeline guides in line with the recent UI changes
+(source = `chapters/*.json`; `.md`, `.docx`, and `.pdf` regenerated).
+
+- **Installation Guide** (ch. 5, First Launch): added an optional "Changing how
+  the app looks" step — Settings → Appearance (theme style, Light/Dark, accent,
+  and the custom Light-mode background wheel), with the Retro-scanline and
+  Night-red "intentional, not a fault" note. The IC-705 radio model / `0xA4`
+  address was already covered there.
+- **Programming Guide:** ch. 15 (UI) gained a "theme system and a ColorPicker
+  gotcha" section (centralized `DynamicResource` brushes + `ThemeManager`, the
+  custom-background override, and the one-line `StyleInclude` the ColorView wheel
+  needs or it renders nothing) and its `LoggingButtonTextConverter` excerpt was
+  corrected to the current "Start/Stop Activity Log" labels; ch. 3 (Never Guess a
+  Value) gained a "band edges" example covering RigModel's `BandPlan` (US/ARRL
+  edges, 60 m channelized center) and the coverage-checked `FrequencyEntry` parser.
+- **User Manual** (`docs/user-manual/`, 36 chapters) folded the UI changes into
+  the chapters that describe them: **ch. 2 (Dashboard Tour)** — the clock now reads
+  day/date/time on a readable panel, the frequency box is described as forgiving
+  (MHz-with-a-decimal, trailing zeros don't matter), the new one-click band buttons
+  are listed, and the logging row is renamed **Start/Stop Activity Log** with its
+  CSV-vs-QSO-log-vs-DVR distinction spelled out; **ch. 4 (Tuning)** — reworked from
+  "three ways / type in hertz / a band reference table" to "four ways," a forgiving
+  **Typing a Frequency** section, and a **One-click band buttons** section with a
+  radio-aware band/center table (60 m → its real middle channel 5.3570 MHz; IC-705
+  adds 2 m / 70 cm); **ch. 8 (Clock)** — local readout now shows the date and sits
+  on its own theme-colored panel so it stays legible over a custom background;
+  **ch. 31 (Settings Reference)** — a new **Appearance** section (theme style,
+  Light/Dark, accent, custom Light-mode background wheel) with the Retro-scanline /
+  Night-red "intentional, not a fault" note.
+- Regenerated all three `docs/published/` PDFs from the rebuilt `.docx` files. All
+  three core guides (Installation, User Manual, Programming) are now consistent with
+  the shipped UI. *(PR #20)*
+
+### Clearer button — "Start Logging" is now "Start Activity Log"
+
+**Reported by the owner:** "Start Logging" read like "start logging contacts,"
+and was easy to confuse with the QSO Logger (contacts) and the Band DVR (audio).
+
+- The dashboard button now reads **"Start Activity Log" / "Stop Activity Log,"**
+  with a tooltip explaining it records a CSV of the radio's activity over time
+  (frequency, mode, S-meter, power, SWR, etc.) to `Documents\IcomRigControl\Logs`
+  — and that it is **not** the contact log or audio recording.
+- Status text updated to "Activity log off" / "Activity log: <filename>".
+- Labels/tooltip only; no behavior change. *(PR #19 — merged)*
+
+### Clock — now shows the date, on a readable panel
+
+**Reported while testing the custom background:** after picking a background
+color, the clock became hard to read.
+
+- The local readout now includes the **date**: `ddd yyyy-MM-dd  HH:mm:ss` (day +
+  date + time), alongside UTC.
+- The day/date/time now sit on a small **non-interactive LCD-style panel** whose
+  colors come from the chosen theme (not the custom page background), so the
+  readout stays legible whatever background you pick. The `⟳` sync button and
+  status text stay outside the panel. *(PR #18 — merged)*
+
+### Fixed — the custom-background color wheel now actually appears
+
+**Reported by the owner:** turning on "Use my own background color" in Settings
+showed no color wheel — nothing happened.
+
+- **Cause:** the color wheel (`ColorView`) comes from the
+  `Avalonia.Controls.ColorPicker` package, whose control theme was never
+  registered in the app, so the control had no template and drew nothing.
+- **Fix:** registered the package's Fluent theme (one line in `App.axaml`; the
+  resource path was verified against the package itself, not guessed). The wheel
+  now renders and works. *(PR #17 — merged)*
+
+### Housekeeping — cleared the obsolete "Watermark" build warnings
+
+- Renamed every `TextBox`/`AutoCompleteBox` `Watermark` to `PlaceholderText`
+  across 7 view files (Avalonia 12 deprecated `Watermark`). Pure attribute
+  rename, no behavior change; clears 14 build warnings. *(PR #16 — merged)*
+
+### Theme system, printable PDFs, and backlog notes landed
+
+- The **selectable theme system** (styles / Light-Dark modes / accents, warm-sand
+  "Soft raised" Light default, and the custom Light-mode background) was merged to
+  `main`. *(PR #13 — merged)* See the "UI modernization" entry below for the
+  design that this implements.
+- The one-click **band buttons / forgiving frequency entry / radio-aware band
+  list** were merged to `main`. *(PR #14 — merged; feature detail below.)*
+- Added the finished, printable **PDFs** for all three core guides under
+  `docs/published/`, and parked three digital-mode ideas (PSK31, SSTV, RTTY
+  contesting) on the "Possible Future Features" backlog in `CLAUDE.md`. *(PR #15
+  — merged)*
+
 ### Frequency entry — one-click band buttons, forgiving typing, and a radio-aware display
 
 **Requested by the owner:** the frequency box was awkward to type into (a wrong
@@ -140,15 +252,16 @@ now settled. Key decisions:
   digits were dark-on-dark) is noted and will be fixed in the build; a legibility
   pass across every style × mode is part of the work.
 
-> Status: approved; implementation starting on its own branch/PR. The theme
-> system centralizes colors so every window re-skins together.
+> Status: **SHIPPED** (PR #13, merged 2026-12-03) — the theme system centralizes
+> colors so every window re-skins together. Follow-up fixes landed too: the
+> custom-background color wheel now renders (PR #17) and the clock reads clearly
+> on any background (PR #18). See the dated entries at the top of this log.
 
 ---
 
 ## Still planned
 
-- **UI theming build** — see the finalized design above; implementation in
-  progress.
+- *(nothing outstanding right now)*
 
 ---
 

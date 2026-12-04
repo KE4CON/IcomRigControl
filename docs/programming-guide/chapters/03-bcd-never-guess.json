@@ -8,6 +8,7 @@
     "Decoding it back",
     "The CTCSS tone format",
     "The never-guess rule, worked",
+    "Band edges: the same rule, a fresh value",
     "Testing both directions"
   ],
   "blocks": [
@@ -37,6 +38,10 @@
     {"p": "This tone encoder is the project's never-guess discipline made visible. The standing rule, recorded in `CLAUDE.md`, is blunt: never guess or assume a technical value — calculate it, measure it, or pull it from a definitive source, then verify the result independently. A byte layout is exactly such a value."},
     {"p": "When the tone-and-split write was added, the byte positions above were not written from memory of 'how Icom tones usually encode.' The real IC-705 CI-V reference was fetched, its command tables extracted from the PDF, and the repeater-tone format (command `1B 00`, three bytes, the digit roles above) was read straight off the page — and the commit message says so. The same pass confirmed that the radio genuinely supports what the code was about to send, so the feature could be built knowing the protocol allowed it rather than hoping."},
     {"callout": {"kind": "important", "label": "Why it matters", "text": "A wrong byte layout does not announce itself. The code compiles, the frame sends, the radio may even half-respond — and the value is silently wrong. The only defense is to treat every coordinate, pinout, command byte, and encoding as something you read from the source and then check a second way, not something you pattern-match from experience. `CLAUDE.md` records a sister project where an assumed-instead-of-read coordinate formula drew wires that looked connected but were not, and passed an automated check that had a blind spot for exactly that error. Same failure mode, different domain."}},
+
+    {"h1": "The Same Rule, a Fresh Value: Band Edges"},
+    {"p": "The discipline is not only about CI-V bytes. When the dashboard gained one-click band buttons and a radio-aware band list, the band edges behind them were treated as exactly the kind of value that must come from a source, not from memory. `BandPlan` (in the RigModel layer) lists each amateur band with its real low and high edges and a sensible center, following the US (ARRL) allocations — and where a band is channelized rather than continuous, the center is a real usable channel rather than a naive midpoint: 60 m tunes to its middle channel, 5.3570 MHz, not the arithmetic middle of the sub-band."},
+    {"p": "`BandPlan` is also where radio capability lives: the IC-7300 and IC-7300MK2 expose HF through 6 m, while the IC-705 additionally exposes 2 m and 70 cm, and each model advertises its full tuning coverage. That coverage is what makes the companion `FrequencyEntry` parser safe — it is forgiving about units (a number with a decimal point means megahertz; a bare integer is tried as hertz, then kilohertz, then megahertz) but it only accepts a reading that lands inside the selected radio's coverage, so a VHF frequency typed on an HF-only radio is rejected rather than tuned to a wrong interpretation. Both are pure, fully unit-tested helpers, so the band table and the parser are pinned by tests the same way the BCD encoders are."},
 
     {"h1": "Testing Both Directions"},
     {"p": "Because the encoders are pure functions, the tests nail them down cheaply and completely. For tones, a theory asserts the exact bytes for a spread of known values, and a second theory round-trips them:"},

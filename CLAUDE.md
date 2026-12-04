@@ -389,12 +389,27 @@ UserManual.md MUST be updated in the same commit.
 - Phase 9's remote CI-V protocol requires a non-empty auth token.
 - Avalonia UI projects built with OutputType=WinExe (Windows) will silently swallow
   Console.WriteLine output — fix via AttachConsole(ATTACH_PARENT_PROCESS) P/Invoke.
-## UI Design (flagged for future work, not yet scheduled as a phase)
-User has indicated the current UI is not satisfying and wants a real design pass. This
-decision is now the ONLY remaining prerequisite for starting the Comprehensive User
-Manual project above. When redesign work starts, clarify with the user first: color
-palette/theme direction, transceiver-panel aesthetic vs. modern flat dashboard, tabs vs.
-one long scrolling window.
+## UI Design (redesign IN PROGRESS 2026-12-03 — theme system shipped)
+User indicated the current UI was not satisfying and wanted a real design pass. That pass
+is now UNDERWAY and substantially shipped (all merged to main 2026-12-03):
+- Selectable THEME SYSTEM in Settings only — 11 styles, Light/Dark mode, 10 accents,
+  warm-sand "Soft raised · Light · Amber" default; a centralized ThemeManager re-skins
+  every window via DynamicResource brushes (PR #13). Night (red) ignores mode/accent/custom
+  bg; Retro terminal draws CRT scanlines — both INTENTIONAL, documented in the manual.
+- Optional custom Light-mode background color wheel (Settings → Appearance), stored as
+  AppSettings.CustomLightBackground (PR #13); the ColorView wheel renders only once the
+  Avalonia.Controls.ColorPicker Fluent theme is registered in App.axaml (PR #17 — do NOT
+  remove that StyleInclude or the wheel goes invisible again).
+- Grouped top toolbar (tools grouped by function, wrapping) — SHIPPED (PR #13).
+- Dashboard: one-click radio-aware band buttons + forgiving frequency entry (PR #14);
+  station clock now shows day/date/time on a theme-stable LCD chip (PR #18); the activity
+  CSV button renamed "Start Activity Log" to disambiguate from QSO Logger / Band DVR (PR #19).
+STILL OPEN before the Comprehensive User Manual gate flips: the user has NOT yet declared the
+redesign "done" (they are still iterating window-by-window), so treat the manual trigger as
+still pending their explicit go. When continuing redesign work, still clarify direction with
+the user first (transceiver-panel vs. flat dashboard, tabs vs. one long scroll) rather than
+assuming. Known doc debt: UserManual.md is missing sections 6-8 and 9.1-9.2 (pre-existing
+truncation) — restore in a separate pass.
 ## Feature Priorities (build in this order)
 Phase 1: CI-V engine + serial connection + frequency read/set + mode read/set — COMPLETE (23 tests)
 Phase 2: Meter polling — COMPLETE (43 tests)

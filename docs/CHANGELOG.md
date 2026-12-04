@@ -8,6 +8,23 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-03
 
+### QSO Logger — contesting de-emphasized so it reads as a plain logger
+
+**Reported by the owner:** opening the QSO Logger, the first thing at the top
+said "Contest," which was misleading — it made a general logging window look like
+a contest tool.
+
+- **Everyday logging now comes first:** callsign + Lookup, RST/Name/Grid/State,
+  Notes, and Log QSO / Export ADIF are at the top of the window.
+- **Contesting moved into a secondary "Contesting (optional)" box at the bottom,**
+  collapsed by default — only a "Contest Mode: OFF" toggle shows until you turn it
+  on, at which point the contest picker, exchange fields, and live score appear.
+  So the window reads as a normal logger unless you opt into contesting.
+- Added a quiet hint (shown only in contest mode) that N1MM+ is the mature choice
+  for serious contests, and that Settings → N1MM Receive mirrors its logged
+  contacts back into this log. No behavior change to logging or scoring; layout
+  and one tooltip/hint only. *(PR pending)*
+
 ### Documentation — restored the truncated root User Manual sections
 
 The root `UserManual.md` (the concise reference at the repo root, separate from

@@ -8,6 +8,26 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-04
 
+### Digital Modes Operating Guide — a new fourth guide (documentation only)
+
+Added a standalone **Digital Modes Operating Guide** under `docs/digital-modes-guide/`,
+built on the same house pipeline as the other three guides (per-chapter JSON → the shared
+navy+gold `docs_generators/style.py`; Markdown is the living source of truth; `.docx` + PDF
+land in `docs/published/`). It documents every in-app digital mode, with a worked on-air
+operating example in each mode chapter so a beginner can follow a real contact start to finish.
+
+- **Ten chapters:** Introduction; **Setup** (the shared, one-time station prep every mode
+  needs — USB sideband, routing the USB sound card both ways, setting drive so ALC barely
+  moves, and the TX-Inhibit / SWR safety switches); then one chapter each for **CW** (decode,
+  Zero Beat, CW Auto, and the keyer), **RTTY** (decode, Reverse, Auto, Send/Live TX), the
+  **PSK family** (PSK31/63/125/QPSK31), **MT63**, **Feld-Hell**, and **FT8 & other data modes
+  via the Rig Server** (pointing WSJT-X/N1MM+/JTDX/fldigi at IcomRigControl); and two reference
+  chapters, a cross-mode **Troubleshooting & FAQ** and a **Glossary**.
+- **Grounded in the real app:** every window title, button caption, field, and behavior was
+  read from the actual ViewModels/Views and the authoritative feature notes, and the accurate
+  prose from the User Manual's digital-mode chapters was adapted (not copied) for consistency.
+- No application code changed — documentation only.
+
 ### Feld-Hell transmit — the classic dot-raster mode, no extra software
 
 Added in-app **Feld-Hell transmit**. A new **Feld-Hell Transmit** button in the DECODE &

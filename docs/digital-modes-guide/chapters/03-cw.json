@@ -1,0 +1,133 @@
+{
+  "order": 3,
+  "title": "CW — Reading and Sending Morse Code",
+  "subtitle": "Read Morse on the screen, tune onto a signal with Zero Beat and CW Auto, and answer with the keyer memories.",
+  "in_this_chapter": [
+    "In a nutshell",
+    "What CW is and what it sounds like",
+    "An honest word on software CW readers",
+    "Opening the CW Decode window",
+    "Reading Morse on the screen",
+    "Setting the pitch and reading the speed",
+    "Zero Beat — tune me onto the signal",
+    "CW Auto — zero beat plus filter",
+    "The Reverse toggle",
+    "Sending CW with the Keyer window",
+    "The CW Decode controls reference",
+    "Operating example — answering a CQ",
+    "Honest limitations",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "CW (Continuous Wave) is Morse code. Open **CW Decode** in the DECODE & KEYER group, tune in a Morse signal, and click **Start** — the letters scroll across the screen. Set **Pitch (Hz)** to the tone you like to hear (around 600 is typical); the **WPM** readout shows the sending speed. Click **Zero Beat** to have the radio nudge the signal exactly onto your pitch, or **CW Auto** to do that *and* narrow the filter. To send, open the **Keyer** window and click a memory — the radio sends it as clean Morse over the control link."}},
+
+    {"h1": "What CW Is and What It Sounds Like"},
+    {"p": "CW stands for **Continuous Wave**, which is the technical name for Morse code sent by switching a steady carrier on and off — the dits and dahs you hear as short and long beeps. It is the oldest ham mode and still one of the most capable: a CW signal is extremely narrow and gets through when almost nothing else will, which is why CW operators work the world on a few watts. On the air it sounds like a clear, steady tone beeping out letters."},
+    {"p": "IcomRigControl reads CW from the **received audio** — it listens to the tone the radio produces (the same tone you hear) and turns the dits and dahs into text on the screen. (The radio does not send its own decoded text over the control link, so decoding from audio is the only way, and it's how every software CW reader works.) It also measures the sending speed and helps you tune precisely onto the signal. For **sending**, CW is different from the other digital modes: instead of playing audio tones, IcomRigControl tells the radio's own built-in keyer to send the Morse — cleaner than audio ever could be — using the **Keyer** window."},
+
+    {"h1": "An Honest Word on Software CW Readers"},
+    {"callout": {"kind": "important", "label": "A good ear still beats the software.", "text": "Software CW readers copy **clean, machine-sent CW** (from a keyer or a computer) very well. They **degrade on poor sending** — an uneven 'fist', bad spacing — and on **QSB** (signal fading) and **QRM** (interference from other signals). Expect excellent copy on strong, well-sent signals and imperfect copy on weak or sloppy ones. Treat the decoded text as a helpful aid, not gospel; your ears, with practice, still outperform it on difficult signals. This is inherent to the problem of reading Morse, not a limitation unique to IcomRigControl."}},
+
+    {"h1": "Opening the CW Decode Window"},
+    {"p": "On the dashboard, in the **DECODE & KEYER** group, click **CW Decode**. A window titled **CW Decode** opens. Across the top are its controls — **Start**, **Stop**, **Clear**, **Save…**, a **Pitch (Hz)** box, the **WPM** readout, **Zero Beat**, **CW Auto** (with a **Filter** box), a **Reverse** toggle, and a tuning hint. Below is the scrolling decoded-text area, with a status line at the bottom. It's a non-modal window, so the dashboard stays visible beside it."},
+    {"screenshot": "The CW Decode window: the Start/Stop/Clear/Save controls, the Pitch (Hz) box and WPM readout, the Zero Beat and CW Auto buttons with the Filter box, the Reverse toggle, and the scrolling decoded text area."},
+
+    {"h1": "Reading Morse on the Screen"},
+    {"steps": [
+      "Put the radio in a **CW** mode and tune in a CW signal — you should hear the Morse tone.",
+      "Click **Start**. The program begins listening and decoded letters start appearing in the text area.",
+      "Click **Stop** to pause decoding, **Clear** to empty the text area for a fresh contact, and **Save…** to write the decoded text to a file you can keep or print."
+    ]},
+    {"callout": {"kind": "note", "label": "Decode uses the radio's audio.", "text": "For decode to work, the program needs the radio's received audio — the setup from the previous chapter. On Windows it shares with the other audio features; on a Raspberry Pi the audio device may be exclusive, so run one audio feature at a time there."}},
+
+    {"h1": "Setting the Pitch and Reading the Speed"},
+    {"p": "The **Pitch (Hz)** box is the tone you prefer to hear a CW signal at — most operators use something around **600 Hz**. It matters for two reasons: it's the tone the decoder expects to find, and it's the target that the Zero Beat function tunes a signal onto. Set it to the CW pitch (sometimes called 'CW tone' or 'sidetone') you've set on your radio, so the decoder and the radio agree on where a correctly-tuned signal should sit."},
+    {"p": "As it decodes, the window shows the sending speed in **WPM (Words Per Minute)** — for example '22 WPM'. It tracks the speed of whatever you're copying and adapts as it changes. It's handy for knowing whether a station is sending faster than you can comfortably copy by ear, and for matching your own sending speed to theirs."},
+    {"callout": {"kind": "tip", "label": "Match the pitch to your radio.", "text": "Whatever CW pitch your radio is set to (often 600 Hz by default), enter the same number in the **Pitch (Hz)** box. Then a signal you've tuned to sound 'right' to your ear is also where the decoder and Zero Beat expect it — everything lines up."}},
+
+    {"h1": "Zero Beat — Tune Me Onto the Signal"},
+    {"p": "Getting exactly onto a CW signal by ear takes practice — too high or too low and you're off frequency, which matters for a clean contact. **Zero Beat** does it for you: it measures the tone you're actually receiving, compares it to your **Pitch** setting, and nudges the radio's frequency so the signal lands precisely on your pitch."},
+    {"steps": [
+      "Tune roughly onto the CW signal so you can hear it.",
+      "Click **Zero Beat**. The program measures the received tone and retunes the radio to put it exactly on your set pitch.",
+      "The signal is now zero-beat — on your intended frequency — ready to answer."
+    ]},
+    {"callout": {"kind": "note", "label": "The tuning hint helps too.", "text": "A small tuning hint near the buttons shows how far off you are (which way to nudge), so even without clicking Zero Beat you can fine-tune by hand. Zero Beat just does that last step automatically."}},
+
+    {"h1": "CW Auto — Zero Beat Plus Filter"},
+    {"p": "**CW Auto** goes one step further than Zero Beat: it tunes you onto the signal *and* narrows the radio's receive **filter** to cut interference and noise around it, in a single click — handy on a crowded band. Next to it is a **Filter** box where you choose which of the radio's filter settings (1, 2, or 3) CW Auto selects; the default is 2."},
+    {"steps": [
+      "Set the **Filter** number to the radio filter you want CW Auto to use (1, 2, or 3).",
+      "Tune roughly onto the signal, then click **CW Auto**.",
+      "The program zero-beats the signal onto your pitch and switches the radio to that filter — leaving you tuned in and filtered in one move."
+    ]},
+    {"callout": {"kind": "note", "label": "Zero Beat vs CW Auto.", "text": "Use **Zero Beat** when you only want to tune onto the signal and leave your filter as it is; use **CW Auto** when you also want the narrower filter applied automatically. Zero Beat never changes your filter; CW Auto does."}},
+
+    {"h1": "The Reverse Toggle"},
+    {"p": "The **Reverse** toggle handles CW-Reverse operation (listening on the opposite sideband of the CW signal). It flips the direction Zero Beat tunes, so that zero-beating works correctly whether you're in normal CW or CW-Reverse. If Zero Beat ever seems to tune you the *wrong* way — moving the signal away from your pitch instead of onto it — toggle **Reverse** and it will correct. Once it's right for your radio's CW setup, leave it."},
+
+    {"h1": "Sending CW with the Keyer Window"},
+    {"p": "To *send* CW, you use the **Keyer** window rather than the CW Decode window. Click **Keyer** in the DECODE & KEYER group. A window titled **Keyer Memories** opens. It has a row of CW message memories (labeled **M1**, **M2**, and so on), each with a text box you can edit and a **Send** button, plus a **Save Messages** button to keep your edits and a **Stop CW** button to abort a sending message. (The window also has voice-memory buttons **T1–T8**, which play recordings stored in the radio — not part of CW, and covered in the User Manual.)"},
+    {"p": "When you click a memory's **Send**, IcomRigControl hands the text to the radio's **own built-in keyer** (over the control link), and the radio sends it as clean, perfectly-timed Morse. This is cleaner than generating audio tones, and it's why CW transmit is done this way. Each CW message is capped at **30 characters**, and the radio must be in a **CW** mode for the keyer to send."},
+    {"steps": [
+      "Open the **Keyer** window and make sure the radio is in a **CW** mode.",
+      "Click in a memory's text box (say **M1**) and type the Morse you want to send — for example a call, a signal report, or your name. Keep it under 30 characters per memory.",
+      "Click **Save Messages** to keep your edits for next time.",
+      "Click that memory's **Send** to transmit it. Watch the dashboard's transmit indicator light up as the radio keys and sends.",
+      "Click **Stop CW** if you need to stop a message partway through."
+    ]},
+    {"callout": {"kind": "important", "label": "Sending obeys Receive-Only.", "text": "If the red **Receive-Only** banner is on, the keyer's Send does nothing — nothing can key the radio while TX-Inhibit is engaged. Turn it off once you're ready to transmit. The SWR guard still protects you while sending, too."}},
+
+    {"h1": "The CW Decode Controls Reference"},
+    {"table": {
+      "headers": ["Control", "What it means"],
+      "widths": [1.7, 4.8],
+      "rows": [
+        ["**Start**", "Begins listening to the radio's receive audio and decoding Morse into the text area."],
+        ["**Stop**", "Pauses decoding and releases the audio input."],
+        ["**Clear**", "Empties the decoded-text area (use it to start a fresh contact)."],
+        ["**Save…**", "Writes the decoded text to a timestamped file in Documents\\IcomRigControl\\Decoded, ready to open and print."],
+        ["**Pitch (Hz)**", "The CW tone you listen at (around 600 is typical). It's both the tone the decoder expects and the target Zero Beat tunes onto. Match it to your radio's CW pitch."],
+        ["**WPM**", "Live read-out of the sending speed in Words Per Minute; it adapts as the speed changes."],
+        ["**Zero Beat**", "Measures the received tone and retunes the radio to put the signal exactly on your Pitch. Does not change the filter."],
+        ["**CW Auto**", "Zero-beats the signal *and* switches the radio to the filter number in the Filter box, in one click."],
+        ["**Filter**", "Which of the radio's filters (1, 2, or 3) CW Auto selects. Default 2. Saved for next time."],
+        ["**Reverse**", "Flips the direction Zero Beat tunes, for CW-Reverse operation. Toggle it if Zero Beat ever tunes the wrong way."],
+        ["**Tuning hint**", "Shows how far off you are and which way to nudge, for tuning by hand."]
+      ]
+    }},
+
+    {"h1": "Operating Example — Answering a CQ"},
+    {"p": "You're on 20 meters CW around 14.030 MHz and you hear a station calling **CQ** (a general call, 'anyone please answer'). Here's the whole contact, step by step, from the station in Illinois using the call **KE4CON**."},
+    {"steps": [
+      "You hear the beeping of a CQ. Open **CW Decode**, set **Pitch (Hz)** to 600 to match your radio, and click **Start**. The decode area begins to fill in.",
+      "The screen shows: `CQ CQ CQ DE W1ABC W1ABC K` — a station with the call W1ABC is calling CQ and inviting a reply ('K' means 'go ahead').",
+      "You're close but the tone sounds a touch high. Click **CW Auto** (with **Filter** set to 2). The radio nudges the signal exactly onto your 600 Hz pitch and narrows the filter to cut the station just below. The copy cleans up.",
+      "Open the **Keyer** window. In memory **M1** type your reply: `W1ABC DE KE4CON KE4CON K` — under 30 characters, so it fits. Click **Save Messages**, confirm **Receive-Only** is off, then click **M1**'s **Send**. The radio sends your call in clean Morse.",
+      "W1ABC comes back. The decode shows: `KE4CON DE W1ABC UR RST 599 599 NAME DON QTH MA K` — you're 599 (perfect copy), his name is Don, he's in Massachusetts.",
+      "You send your exchange from the keyer. In memory **M2** you've stored: `R TU RST 589 NAME JIM QTH IL` and in **M3**: `73 EE DE KE4CON K`. Click **M2**'s Send (your report: 589, name Jim, in Illinois), wait for his acknowledgment, then **M3** to sign off ('73' is 'best wishes', 'EE' is a friendly 'dit-dit' goodbye).",
+      "Click **Save…** in the CW Decode window to keep a record of the contact's decoded text, then **Clear** and listen for the next one."
+    ]},
+    {"callout": {"kind": "tip", "label": "Read by ear, confirm by screen.", "text": "The best way to use CW decode is alongside your own copying: read by ear and glance at the screen to catch a callsign you missed or confirm a number. That pairing — ears plus screen — gives you the best of both, and it steadily improves your own copying because you can check yourself against the decode on the signals it handles well."}},
+
+    {"h1": "Honest Limitations"},
+    {"bullets": [
+      "**Clean CW copies best.** Strong, well-sent, machine-keyed CW decodes beautifully; weak, fading, noisy, or sloppily-sent CW decodes poorly. Your ears win on difficult signals.",
+      "**The decoder reads one signal.** Zero-beat and filter onto the station you want; a pile-up of overlapping CW confuses any reader.",
+      "**Sending is from memories, capped at 30 characters each.** The keyer sends stored memory messages via the radio's own keyer, not free-flowing live typing. Split a longer message across memories, or send it in parts.",
+      "**The Reverse direction is radio-specific.** Which way is 'normal' depends on your radio's CW setup; set the Reverse toggle once to match and leave it."
+    ]},
+
+    {"h1": "Troubleshooting"},
+    {"bullets": [
+      "**\"Nothing is decoding.\"** Click **Start**; confirm the radio is in a CW mode, you can hear the Morse, and the program has the radio's audio (on a Pi, run only one audio feature at a time).",
+      "**\"The text is garbage.\"** The signal may be weak, fading, in noise, or poorly sent. Try Zero Beat/CW Auto to center and filter it, and check the **Pitch** matches your radio's CW tone.",
+      "**\"Zero Beat tunes the wrong way.\"** Flip the **Reverse** toggle to match your radio's CW sideband.",
+      "**\"CW Auto didn't narrow the filter.\"** Set the **Filter** box to a valid filter number (1, 2, or 3) your radio supports, then try again. Zero Beat alone never changes the filter — that's CW Auto's job.",
+      "**\"The keyer won't send.\"** Make sure the radio is in a **CW** mode, the message is under 30 characters, and the red **Receive-Only** banner is off.",
+      "**\"The WPM looks wrong.\"** It adapts to what's being sent; on garbled or very weak copy the estimate wanders. It settles on clean, steady signals.",
+      "**\"Decode works on Windows but not on my Pi.\"** ALSA often gives the audio device to one program at a time; close other audio features (web page, Band DVR, RTTY) and try again."
+    ]},
+    {"p": "Next up: RTTY — radioteletype, which both reads and sends from the keyboard."}
+  ]
+}

@@ -24,6 +24,12 @@ docs/
   programming-guide/        Programming Guide — build pipeline (the code book, NO
     chapters/               screenshots). PLANNED.
 
+  digital-modes-guide/      Digital Modes Operating Guide — build pipeline. Covers every
+    build.py                  in-app digital mode (CW, RTTY, PSK31/63/125/QPSK31, MT63,
+    chapters/*.json           Feld-Hell) plus FT8 via the rig server, with a worked on-air
+    *.md                      operating example per mode. Builds ../published/
+                              IcomRigControl_Digital_Modes_Guide.{docx,pdf}.
+
   changelog/                Change-log / diary builder.
     build.py                  Renders ../CHANGELOG.md to the same navy+gold house
                               style as the guides, writing ../published/

@@ -1,0 +1,94 @@
+{
+  "order": 6,
+  "title": "MT63 — Rugged Traffic-Net Mode",
+  "subtitle": "The wide, tough keyboard mode that keeps copying through noise and fading — a favorite for emergency traffic nets. Transmit side.",
+  "in_this_chapter": [
+    "In a nutshell",
+    "What MT63 is and what it sounds like",
+    "What you must match with the other station",
+    "Opening the MT63 Transmit window",
+    "Transmitting",
+    "The MT63 controls reference",
+    "Operating example — checking into an EMCOMM traffic net",
+    "Honest limitations",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "MT63 is a rugged keyboard-to-keyboard HF text mode that sounds like a wide, rushing waterfall. It spreads your message across 64 tones at once with heavy error correction, so it keeps copying through noise, fading, and interference that would wipe out narrower modes — which is why emergency (EMCOMM) traffic nets love it. IcomRigControl can **send** MT63 with no extra software and no modem. Open **MT63 Transmit** in the DECODE & KEYER group, set the radio to **USB**, pick the **Bandwidth** and **Interleave** the net is using, type a line, and click **Send**. (Reading MT63 off the air is planned for a later version; this release sends it.)"}},
+
+    {"h1": "What MT63 Is and What It Sounds Like"},
+    {"p": "MT63 carries data on **63 to 64 tones** side by side — that's where the name comes from. On the air it sounds not like a single tone but like a wide band of rushing, whooshing noise, almost like a waterfall. Spreading the message over many tones, plus a layer of **FEC (Forward Error Correction)** — extra information woven in so the far end can rebuild characters that noise damaged — plus **time interleaving** (smearing each character out over time so a short burst of noise only nicks it instead of erasing it) is what makes MT63 so tough."},
+    {"p": "The price for that toughness is that MT63 is **wide** and **slow to start** compared with PSK31: it takes up more room on the band and has a short built-in delay before text appears. That trade is exactly why nets like it for passing written messages (formal traffic) under bad conditions — when the message absolutely has to get through, ruggedness beats speed."},
+    {"callout": {"kind": "note", "label": "Transmit only, for this release.", "text": "IcomRigControl **sends** MT63 today; reading MT63 off the air (which requires acquiring the signal's timing from scratch) is a planned later version. You can run an MT63 net as a sending station right now — a net control station, or a member sending traffic — and use another program (or a future IcomRigControl update) to decode what you receive."}},
+
+    {"h1": "What You Must Match With the Other Station"},
+    {"p": "MT63 has no single universal setting — both stations must agree on two things, or nothing decodes:"},
+    {"table": {
+      "headers": ["Setting", "Choices", "What it means"],
+      "widths": [1.3, 1.5, 3.7],
+      "rows": [
+        ["**Bandwidth**", "500, 1000, or 2000 Hz", "How wide the signal is. **1000 Hz** is the common general-purpose HF setting and a frequent EMCOMM choice. 500 Hz is narrower and slower (good when the band is crowded); 2000 Hz is wider and faster (good when there's room and you want speed)."],
+        ["**Interleave**", "Short or Long", "How far in time each character is smeared for burst protection. **Short** (32 symbols) has less delay; **Long** (64 symbols) rides through rougher conditions but adds more delay before text comes out. Many nets specify '1000 Long' or '2000 Long' for difficult paths."]
+      ]
+    }},
+    {"p": "A common shorthand you'll hear on the air is **'MT63-1000L'** (1000 Hz bandwidth, Long interleave) or **'MT63-2000S'** (2000 Hz, Short). Set the two pickers to match whatever the net control station announces. The default in the window is **1000 Hz / Short**."},
+
+    {"h1": "Opening the MT63 Transmit Window"},
+    {"p": "On the dashboard, in the **DECODE & KEYER** group, click **MT63 Transmit**. A non-modal window titled **MT63 Transmit** opens, so the main dashboard — meters, the transmit indicator, the PTT controls, and the red TX-Inhibit banner if it's on — stays visible beside it. The window has a **Bandwidth** picker (500 / 1000 / 2000 **Hz**), an **Interleave** picker (Short / Long), a **Clear** button, a sent-text log, a **'Type to transmit (MT63)'** box with a **Send** button, and a status line. There is no decode area, because this window only transmits."},
+    {"image": {"path": "images/06-mt63-transmit-window.png", "caption": "The MT63 Transmit window: the Bandwidth and Interleave pickers, the sent-text log, and the type-to-transmit box with Send."}},
+
+    {"h1": "Transmitting"},
+    {"steps": [
+      "Put the radio in **USB** (Upper Sideband). MT63 is operated on USB on every band. Tune so the net's MT63 signal sits in your receiver's passband (its low edge near about 1500 Hz audio is typical).",
+      "Set the **Bandwidth** picker (500 / 1000 / 2000 Hz) and the **Interleave** picker (Short / Long) to match the net. They're locked while a transmission is in progress and are saved as your defaults for next time.",
+      "Type your text in the box at the bottom of the window.",
+      "Click **Send**. IcomRigControl keys the radio, sends a short lead-in so the far end's decoder can lock, plays your text as MT63 audio, sends a short tail to flush it, and unkeys automatically. The status line reads 'Transmitting MT63-1000 Short…' (with your settings), and the sent text is echoed into the log prefixed with '>>' so you have a record of what went out."
+    ]},
+    {"callout": {"kind": "important", "label": "Mind the drive, and mind the width.", "text": "MT63 has a high peak-to-average level, so keep the computer's output and the radio's audio-input gain low enough that **ALC barely moves** — over-driving it makes it splatter and defeats its ruggedness. And it's **wide**: a 2000 Hz MT63 signal is as wide as an SSB voice signal, so make sure the frequency is clear before you send, especially at 2000 Hz. As always, Send obeys the **TX-Inhibit** switch and the **SWR guard**."}},
+
+    {"h1": "The MT63 Controls Reference"},
+    {"table": {
+      "headers": ["Control", "What it means"],
+      "widths": [1.7, 4.8],
+      "rows": [
+        ["**Bandwidth**", "500, 1000, or 2000 Hz. Must match the other station. Locked while sending. Saved as your default."],
+        ["**Interleave**", "Short (32 symbols, less delay) or Long (64 symbols, more robust). Must match the other station. Locked while sending. Saved as your default."],
+        ["**Clear**", "Empties the sent-text log."],
+        ["**Type to transmit** box", "Where you type the text to send."],
+        ["**Send**", "Keys the radio, sends a lead-in, transmits your text as MT63, flushes, and unkeys. Echoes the text with '>>'. Obeys Receive-Only and the SWR guard."],
+        ["**Status line**", "Plain-language state — shows 'Transmitting MT63-<bandwidth> <interleave>…' while sending, or why transmit was refused."]
+      ]
+    }},
+
+    {"h1": "Operating Example — Checking Into an EMCOMM Traffic Net"},
+    {"p": "There's a weekly emergency-communications (EMCOMM) net on 40 meters that runs MT63 to practice passing written traffic under realistic conditions. You're checking in from Illinois as **KE4CON**."},
+    {"steps": [
+      "The net control station (NCS) is already running. You've been listening (on another decoder or by ear) and the NCS announces on voice and in text: **'This net is MT63-1000 Long. Please check in.'**",
+      "Open **MT63 Transmit**, set **Bandwidth** to **1000** and **Interleave** to **Long** to match exactly — a mismatch in either and the NCS can't read you.",
+      "Set the radio to **USB** and confirm your drive is low (ALC barely moving). Confirm **Receive-Only** is off.",
+      "When the NCS calls for check-ins, type your check-in line in the box: `KE4CON KE4CON CHECKING IN FROM SPRINGFIELD IL NO TRAFFIC NCS DE KE4CON` and click **Send**.",
+      "The status line reads 'Transmitting MT63-1000 Long…' and the log shows `>> KE4CON KE4CON CHECKING IN FROM SPRINGFIELD IL NO TRAFFIC NCS DE KE4CON`. The radio keys, sends the rushing MT63 whoosh, and unkeys.",
+      "The NCS acknowledges you (on their end) and moves on. When you have formal traffic to pass later, you'd type the message the same way and Send it — MT63's error correction is what keeps a precise message intact over a noisy path.",
+      "Click **Clear** when you want to tidy the log."
+    ]},
+    {"callout": {"kind": "note", "label": "Why nets pick '1000 Long.'", "text": "For a general HF net, **1000 Hz** is a sensible width (not so wide it hogs the band, not so narrow it's slow) and **Long** interleave rides through the fading and static crashes common on 40 and 80 meters. That's why 'MT63-1000L' is such a common announcement. For a strong, clear local path you might hear '2000 Short' instead, for speed."}},
+
+    {"h1": "Honest Limitations"},
+    {"bullets": [
+      "**Transmit only, for now.** This release sends MT63; reading it off the air is a planned later version. Run an MT63 net as a sending station today; decode what you receive with another program meanwhile.",
+      "**Send is whole-buffer.** Clicking Send transmits the text you've typed as one over; it is not yet a live 'type while transmitting' terminal.",
+      "**Mind the drive level.** MT63's high peak-to-average level makes it unforgiving of over-drive — keep ALC barely moving.",
+      "**It's wide — pick your spot.** A 2000 Hz MT63 signal is as wide as an SSB voice signal. Make sure the frequency is clear, especially at 2000 Hz."
+    ]},
+
+    {"h1": "Troubleshooting"},
+    {"bullets": [
+      "**\"The other station can't decode me.\"** Confirm you're both on the **same Bandwidth and Interleave** and both on **USB**. A mismatch in either setting means nothing decodes.",
+      "**\"Send does nothing / status says inhibited.\"** The red **TX-Inhibit** banner is on, or the SWR guard tripped. Clear the inhibit once it's safe to transmit.",
+      "**\"My signal is reported as wide or distorted.\"** Transmit drive is too high. Lower the computer's output level and/or the radio's audio-input gain until **ALC barely moves**.",
+      "**\"There's a delay before my text appears at the far end.\"** Normal for MT63, especially on **Long** interleave — the interleaving deliberately spreads characters over time. Use Short interleave if the band is good and you want less delay.",
+      "**\"I want to read incoming MT63 too.\"** This release transmits only; use a separate decoder for now, or watch for a future IcomRigControl update that adds MT63 receive."
+    ]},
+    {"p": "Next: Feld-Hell — the mode that paints your text as a picture."}
+  ]
+}

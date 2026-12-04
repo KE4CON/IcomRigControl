@@ -1,0 +1,77 @@
+{
+  "order": 1,
+  "title": "Introduction — The Digital Modes, in a Nutshell",
+  "subtitle": "What this guide covers, who it's for, and the one idea that ties every mode together.",
+  "in_this_chapter": [
+    "What this guide is",
+    "The one big idea: no extra software, no modem",
+    "Who this guide is for",
+    "Which window does what",
+    "How each mode chapter is laid out",
+    "A word about safety before you transmit",
+    "How to use this guide"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "IcomRigControl can send and (for most modes) read the popular ham-radio **digital modes** — CW (Morse code), RTTY, PSK31 and its faster relatives, MT63, Feld-Hell, and FT8 — using nothing but your radio and its USB cable. There is **no extra program to install and no external modem (TNC) to buy**: the app makes the transmit tones itself and decodes the receive tones itself, straight through the radio's built-in USB sound card. Each mode has its own window, opened from the **DECODE & KEYER** group on the main dashboard (FT8 is the one exception — it runs in WSJT-X through the Rig Server). This guide walks you through every one, step by step, with a real on-air example for each."}},
+
+    {"h1": "What This Guide Is"},
+    {"p": "This is the **Digital Modes Operating Guide** for IcomRigControl — a separate book from the main User Manual, devoted entirely to operating on the air in the digital modes. The User Manual covers the whole program (tuning, the waterfall, logging, remote control, and so on); this guide zooms in on one thing: getting you on the air, making contacts, in each of the digital modes the program supports. If you want to chat keyboard-to-keyboard across the country on a few watts, read Morse code off the screen, check into an emergency traffic net, or let WSJT-X run FT8 through your radio, this is the book."},
+    {"p": "Digital modes are ways of sending text (and, in one case, a little picture) by turning your words into audio tones, feeding those tones to the radio, and letting the station at the other end turn the tones back into your words. Because the information is just audio, a computer can both create it and read it — which is exactly what IcomRigControl does. You hear these signals as whistles, warbles, chirps, and rushing-water sounds up and down the bands; this guide teaches you to work them."},
+
+    {"h1": "The One Big Idea: No Extra Software, No Modem"},
+    {"p": "The single most important thing to understand before anything else is how IcomRigControl does digital modes, because it is different from the traditional setup and it makes your life much simpler."},
+    {"p": "The traditional way to operate digital modes needs three things: your radio, a separate piece of hardware called a **TNC (Terminal Node Controller)** or a sound-card interface to turn audio into data, and a separate software program (one for RTTY, another for PSK31, another for FT8, and so on). IcomRigControl collapses all of that into one program and one cable."},
+    {"p": "Your Icom radio — the IC-7300, IC-7300MK2, or IC-705 — has a **built-in sound card** that appears to your computer over the single USB (Universal Serial Bus) cable. That one cable carries both the control commands (tuning, mode, keying) and the audio (what the radio hears, and what you want the radio to transmit). IcomRigControl uses that audio directly: to **transmit**, it generates the mode's tones and plays them out to the radio; to **receive**, it listens to the radio's receive audio and decodes the tones into text. No TNC. No sound-card interface box. No second program for each mode."},
+    {"callout": {"kind": "note", "label": "Why this matters.", "text": "Because every mode is built on the radio's own USB audio, the setup you do once (in the next chapter) is the **same for every mode**. Get the audio flowing in both directions and set your transmit level correctly one time, and CW, RTTY, PSK, MT63, and Feld-Hell all just work. Learn the setup once; use it everywhere."}},
+
+    {"h1": "Who This Guide Is For"},
+    {"p": "This guide assumes you are comfortable turning your radio on and tuning it, but that you may be **brand new to digital modes**. Every step is spelled out, every button is named, and every mode chapter ends with a worked example that walks through a real contact from start to finish. You do not need to know any computer programming, any mathematics, or any of the theory behind how the modes work — though a short, plain-language explanation of each mode is included so you know what you're hearing and why you'd choose it."},
+    {"p": "The guide is written for IcomRigControl's three supported radios: the **Icom IC-7300**, the **IC-7300MK2**, and the **IC-705**. Everything here works the same across all three, because they all present the same USB sound card and the same control commands. Where a radio-specific detail matters, it is called out."},
+
+    {"h1": "Which Window Does What"},
+    {"p": "Each digital mode has its own window, and all of them (except FT8) open from the same place: the **DECODE & KEYER** group of buttons on the main dashboard. Here is the map:"},
+    {"table": {
+      "headers": ["Button (dashboard)", "Mode", "Receive?", "Transmit?", "Guide chapter"],
+      "widths": [1.5, 1.6, 0.9, 0.9, 1.6],
+      "rows": [
+        ["**CW Decode**", "CW (Morse code)", "Yes", "Via the **Keyer** window", "CW"],
+        ["**Keyer**", "CW keyer memories", "No", "Yes (Morse)", "CW"],
+        ["**RTTY Decode**", "RTTY (radioteletype)", "Yes", "Yes (keyboard)", "RTTY"],
+        ["**PSK31 Decode**", "PSK31 / 63 / 125 / QPSK31", "Yes", "Yes (keyboard)", "PSK family"],
+        ["**MT63 Transmit**", "MT63", "No (transmit only)", "Yes (keyboard)", "MT63"],
+        ["**Feld-Hell Transmit**", "Feld-Hell", "No (transmit only)", "Yes (keyboard)", "Feld-Hell"],
+        ["**Rig Server** (REMOTE group)", "FT8 / FT4 / other data modes", "In WSJT-X", "In WSJT-X", "FT8 via the rig server"]
+      ]
+    }},
+    {"p": "So: the modes that both read and send (**CW, RTTY, PSK**) have a decode window with a text display; the modes that only send for now (**MT63, Feld-Hell**) have a transmit-only window; and **FT8** is special — it isn't done inside IcomRigControl at all, but in the well-known program WSJT-X, with IcomRigControl acting as the radio WSJT-X talks to. That last arrangement is what the Rig Server chapter explains."},
+    {"callout": {"kind": "note", "label": "Why FT8 is handled differently.", "text": "FT8 is a tightly-timed, automatically-sequenced mode that WSJT-X already does superbly and that nearly every operator in the world runs with WSJT-X. Rather than reinvent it, IcomRigControl lets WSJT-X use your radio *through* IcomRigControl (so your waterfall, meters, and logging keep running). You get the best FT8 software and IcomRigControl's safety and conveniences at the same time."}},
+
+    {"h1": "How Each Mode Chapter Is Laid Out"},
+    {"p": "Every mode chapter follows the same shape, so once you've read one you know where to find things in the others:"},
+    {"bullets": [
+      "**What it is / In a nutshell** — a plain-language description of the mode, what it sounds like, and when you'd use it.",
+      "**Opening the window** — exactly which button to click and what you'll see.",
+      "**Receiving** — how to read the mode (for the modes that decode).",
+      "**Transmitting** — how to send the mode.",
+      "**Controls reference** — a table naming every button and box in the window, with a plain-language 'what it means.'",
+      "**An operating example** — a complete, realistic on-air contact, showing exactly what you type and click and what comes back.",
+      "**Honest limitations** — what the mode (and the software) does well and where it struggles, told straight.",
+      "**Troubleshooting** — a symptom-and-fix table for when something doesn't work."
+    ]},
+
+    {"h1": "A Word About Safety Before You Transmit"},
+    {"p": "Every mode in this guide can key your transmitter, so it is worth knowing — before you send a single tone — that IcomRigControl has two master safety controls that protect you and your radio, and that **every** transmit path in the program obeys them. The next chapter (Setup) explains both in full; they are introduced here so you meet them before you transmit."},
+    {"bullets": [
+      "**Receive-Only (TX-Inhibit)** — the big red switch on the dashboard. When it's on, *nothing* in the program can key the radio: not PTT, not the CW keyer, not any digital-mode Send button, not even another program connected through the Rig Server. It's the one control that guarantees you're not going to transmit by accident.",
+      "**The SWR (Standing Wave Ratio) guard** — a protective watchdog that cuts transmit if your antenna's SWR climbs too high while you're transmitting, so a bad antenna connection can't damage your radio's finals."
+    ]},
+    {"callout": {"kind": "important", "label": "Transmit means transmit.", "text": "When you click **Send** (or key up in any mode), you are putting a real signal on the air through your real antenna. Make sure you're on a frequency and band you're licensed and intend to use, your antenna (or a dummy load) is connected, and the frequency is clear before you transmit. The modes in this guide are polite, narrow, and legal when used correctly — but the responsibility to transmit cleanly and courteously is always the operator's."}},
+
+    {"h1": "How to Use This Guide"},
+    {"p": "If you are new to digital modes, read the next chapter (**Setup**) first and all the way through — it is the one-time station preparation that every mode depends on, and getting it right is the difference between easy success and hours of frustration. After that, jump straight to whichever mode you want to operate; the mode chapters stand on their own."},
+    {"p": "If you're already set up and just want a refresher on one mode, go straight to its chapter. Each one repeats the handful of setup reminders that matter for that mode (which sideband, how to watch your drive level), so you won't be caught out even if you skip around."},
+    {"p": "The two reference chapters at the end — a cross-mode **Troubleshooting & FAQ** and a **Glossary** — are there for when something misbehaves or you meet a term you don't know. The glossary spells out every abbreviation used in the book."},
+    {"callout": {"kind": "tip", "label": "The golden rule for every digital mode.", "text": "Keep your transmit audio **low**. The number-one cause of a bad digital signal — wide, splattery, hard to decode, and annoying to everyone near you on the band — is too much transmit audio over-driving the radio. In every mode, set your levels so the radio's **ALC (Automatic Level Control)** meter barely twitches. Low and clean beats loud and wide, every time. The Setup chapter shows you exactly how."}},
+    {"p": "With that, let's set up the station. Turn to the next chapter."}
+  ]
+}

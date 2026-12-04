@@ -1,0 +1,121 @@
+{
+  "order": 2,
+  "title": "Setup — Do This Once, Then Every Mode Works",
+  "subtitle": "The one-time station preparation every digital mode depends on: sideband, audio both ways, drive level, and the safety switches.",
+  "in_this_chapter": [
+    "In a nutshell",
+    "Step 1 — Connect the radio and confirm control",
+    "Step 2 — Set the radio to the right sideband (USB)",
+    "Step 3 — Let the computer hear the radio (receive audio in)",
+    "Step 4 — Let the computer talk to the radio (transmit audio out)",
+    "Step 5 — Set your transmit drive so ALC barely moves",
+    "Step 6 — Meet the two safety switches",
+    "Where the mode windows live",
+    "A one-time setup checklist",
+    "Troubleshooting the setup"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Four things, done once: (1) set the radio to **USB** (Upper Sideband); (2) make the **radio's USB audio** your computer's default **recording** device so the decoders can hear it; (3) choose that same radio USB audio as the **Audio Output Device** in IcomRigControl's **Settings** so transmit audio reaches the radio; (4) set your transmit drive **low** — so the radio's **ALC** meter barely moves. Then meet the two safety switches (**Receive-Only** and the **SWR guard**) and you are ready to operate any mode in this guide."}},
+
+    {"h1": "Why This Chapter Comes First"},
+    {"p": "Every digital mode in IcomRigControl rides on the radio's USB sound card — the audio going *in* to the computer so it can decode, and the audio coming *out* of the computer so the radio can transmit. That plumbing is identical for CW, RTTY, PSK, MT63, and Feld-Hell. Set it up correctly one time and all of them work. Skip it or get it wrong and *every* mode will misbehave in the same confusing way. So this chapter is the foundation — read it all the way through before you try to operate."},
+    {"p": "The whole setup uses **one USB cable** between the radio and the computer. That single cable carries two different things at once: the **control link** (the commands that tune the radio, change its mode, and key the transmitter) and the **audio** (what the radio is hearing, and what you want it to send). IcomRigControl uses both. You don't need any extra cables, a sound-card interface box, or a separate TNC (Terminal Node Controller)."},
+
+    {"h1": "Step 1 — Connect the Radio and Confirm Control"},
+    {"steps": [
+      "Plug the radio into the computer with its USB cable and turn the radio on. (If this is the very first time, install the USB driver first — the Installation Guide covers that; the IC-7300/MK2 use a USB-B cable, and the IC-705 uses its own USB connector.)",
+      "Start IcomRigControl. In **Settings**, set **Connection Mode** to **Serial**, pick the radio's **Serial Port** from the list (click **Refresh** if it isn't shown), and choose the right **Radio Model** (IC-7300, IC-7300MK2, or IC-705).",
+      "Close Settings. The dashboard should show the radio's real frequency and mode, and the meters should respond. If the dial on screen matches the dial on the radio, control is working."
+    ]},
+    {"callout": {"kind": "note", "label": "Control first, audio second.", "text": "The control link (tuning and keying) and the audio are separate parts of the same USB connection. It's normal to get control working first and then set up the audio. If the frequency reads correctly on screen but a decoder shows nothing, the control link is fine and it's the **audio** that still needs setting up — that's steps 3 and 4."}},
+
+    {"h1": "Step 2 — Set the Radio to the Right Sideband (USB)"},
+    {"p": "Almost every HF (High Frequency) digital mode is operated on **USB (Upper Sideband)** — on *every* band, even the bands where voice would normally use Lower Sideband. This is a convention the whole digital world follows, so that everyone's tones come out the same way up and decode the same way. CW is the one exception (it has its own CW mode on the radio), and it's covered in the CW chapter."},
+    {"steps": [
+      "On the radio (or from IcomRigControl's mode controls), set the mode to **USB**.",
+      "For the data modes specifically (RTTY, PSK, MT63, Feld-Hell), USB is correct on all bands. Do not switch to LSB on 40/80 meters the way you would for a voice contact — digital stays on USB.",
+      "Leave CW for its own chapter; for CW you'll use the radio's **CW** mode instead."
+    ]},
+    {"callout": {"kind": "important", "label": "USB, always — and it matters most for QPSK31.", "text": "If a decoder shows pure garbage that never cleans up, the first thing to check is that the radio is on **USB**, not LSB. Most modes (PSK31, RTTY with its Reverse toggle) can be rescued if you're upside-down, but **QPSK31 only works on the correct sideband** — both stations must be on USB. When in doubt: USB."}},
+
+    {"h1": "Step 3 — Let the Computer Hear the Radio (Receive Audio In)"},
+    {"p": "For the decoders (CW, RTTY, PSK) to read anything, the computer has to be able to *hear* the radio's received audio. That audio arrives over USB as a **recording** (input) device — on Windows it usually shows up with a name like 'USB Audio CODEC' or the radio's model name. IcomRigControl listens to your computer's **default recording device**, so the job here is to make the radio's USB audio that default."},
+    {"steps": [
+      "On Windows, open **Settings → System → Sound** (or right-click the speaker icon in the taskbar and choose **Sound settings**).",
+      "Under **Input** (recording devices), find the radio's USB audio device — it may be called 'USB Audio CODEC', 'Microphone (USB Audio CODEC)', or your radio's name.",
+      "Set it as the **default** input device. (On macOS use **System Settings → Sound → Input**; on Linux/Raspberry Pi set the ALSA default or pass the device name to the headless options — see the Installation Guide.)",
+      "In IcomRigControl, open a decode window (for example **PSK31 Decode**) and click **Start**. If the radio is receiving a signal, you should see decoded text or at least activity. If nothing happens, the wrong input device is selected."
+    ]},
+    {"callout": {"kind": "note", "label": "One audio device, shared.", "text": "The waterfall, the CW/RTTY/PSK decoders, the Band DVR, and the phone/tablet web page all listen to this same radio audio. On Windows they can share it. On a **Raspberry Pi**, the ALSA sound system often hands the microphone to only one program at a time — so on a Pi, run just one audio feature at a time (close the web page or Band DVR before decoding, for example)."}},
+
+    {"h1": "Step 4 — Let the Computer Talk to the Radio (Transmit Audio Out)"},
+    {"p": "To transmit a digital mode, IcomRigControl makes the mode's tones and plays them *out* to the radio's transmit audio input (the radio's ACC or USB MOD input, which over USB is simply the radio's USB audio playback device). You choose which sound device the program plays to with the **Audio Output Device** setting."},
+    {"steps": [
+      "In IcomRigControl, open **Settings**.",
+      "Find **Audio Output Device** and choose the radio's USB audio device (the same radio USB audio, now as a *playback*/output device — often 'Speakers (USB Audio CODEC)' or the radio's name).",
+      "Save and close Settings.",
+      "Confirm the radio is set to take its transmit audio from USB. On the IC-7300/MK2 this is the menu setting that selects the USB (or ACC) input as the modulation source for data modes; on the IC-705 likewise. (Your radio's manual calls this the 'DATA MOD' or 'MOD Input' setting.)"
+    ]},
+    {"callout": {"kind": "important", "label": "Pick the radio, not your computer speakers.", "text": "If **Audio Output Device** is left on your computer's ordinary speakers, then when you click Send the tones will come out of your **desk speakers** and the radio will transmit silence. The far end hears nothing, and you hear a burst of warble from your PC. Make sure Audio Output Device is the **radio's** USB audio, not the computer's speakers or headphones."}},
+
+    {"h1": "Step 5 — Set Your Transmit Drive So ALC Barely Moves"},
+    {"p": "This is the single most important adjustment in all of digital-mode operating, and it's where most newcomers go wrong. If your transmit audio is too loud, you over-drive the radio: your signal becomes **wide** (taking up far more of the band than it should), **splattery** (interfering with stations either side of you), and **harder to decode** (distortion wrecks the clean tones the far end needs). A quiet, clean signal is copied perfectly; a loud, distorted one is a menace. More audio is not more signal — it's just more distortion."},
+    {"p": "The way to set it right is to watch your radio's **ALC (Automatic Level Control)** meter. ALC is the radio's built-in compression that kicks in when the drive is too high; for a clean digital signal you want it **barely moving or not moving at all**."},
+    {"steps": [
+      "Make sure the frequency is clear and your antenna (or a dummy load) is connected. Switch your radio's meter to show **ALC**.",
+      "Open the mode window you want to use and send a short test transmission (for PSK31, type a few characters and click Send; for a steady tone, any mode's Send works).",
+      "Watch the ALC meter as you transmit. Reduce the audio until ALC **barely twitches** — ideally it should stay at or near zero, just flickering at the very bottom of its scale.",
+      "Adjust the level in two places if needed: the **computer's output volume** for the radio's USB audio device (Windows Sound settings → Output → device properties → volume), and the **radio's own audio-input gain** for the data/USB input (its DATA or USB MOD LEVEL menu setting). Lower either or both until ALC is quiet.",
+      "Also check the radio's transmit **power** is set where you want it; drive level (ALC) and power output are separate — set the audio for clean ALC, then set power with the radio's RF Power control."
+    ]},
+    {"callout": {"kind": "tip", "label": "The ALC test in one sentence.", "text": "If your ALC meter swings up when you transmit a digital mode, turn the audio down until it doesn't — then you have a clean signal that everyone can decode and nobody will complain about."}},
+
+    {"h1": "Step 6 — Meet the Two Safety Switches"},
+    {"p": "IcomRigControl has two master safety controls that protect you and your radio. Every transmit path in the program obeys both of them — the CW keyer, every Send button, PTT, and even another program connected through the Rig Server. It's worth knowing both before you transmit."},
+    {"h2": "Receive-Only (TX-Inhibit)"},
+    {"p": "The **Receive-Only** toggle — also called **TX-Inhibit** — is the big red switch on the dashboard, and it is the single most important safety control in the program. When it is **on**, the whole program is locked out of transmitting: no mode's Send button, no keyer, no PTT, nothing, can key the radio. Un-keying and stopping are always still allowed (so turning it on while you happen to be transmitting drops you safely back to receive)."},
+    {"bullets": [
+      "Turn it **on** whenever you want to be certain you won't transmit — while you're learning a decoder, monitoring a net, or letting another program own the transmitter.",
+      "A big red banner across the dashboard shows when it's on, so you can never be in doubt.",
+      "It stays as you left it between sessions — if you quit with it on, it comes back on, by deliberate safety design. If a Send button 'does nothing,' check this switch first."
+    ]},
+    {"h2": "The SWR Guard"},
+    {"p": "The **SWR (Standing Wave Ratio) guard** watches your antenna match while you transmit. SWR is a measure of how well your antenna is accepting power; a high SWR means power is being reflected back toward the radio, which can damage its final amplifier over time. If the SWR climbs past the threshold you've set while you're transmitting, the guard **cuts transmit and engages Receive-Only** to protect the radio's finals. You clear the inhibit once you've fixed the antenna problem (a loose connector, the wrong band, an antenna that isn't tuned for that frequency)."},
+    {"callout": {"kind": "note", "label": "You can leave Receive-Only on deliberately.", "text": "Receive-Only is also how you let another program own transmit while IcomRigControl just watches and logs. Turn it on, and IcomRigControl will decode and log happily but never key — handy when you want a different program (or the Rig Server path) to do the transmitting."}},
+
+    {"h1": "Where the Mode Windows Live"},
+    {"p": "All of the digital-mode windows open from the main dashboard. The decode and keyer modes are grouped together:"},
+    {"bullets": [
+      "In the **DECODE & KEYER** group: **CW Decode**, **RTTY Decode**, **PSK31 Decode**, **MT63 Transmit**, **Feld-Hell Transmit**, and **Keyer**.",
+      "In the **REMOTE** group: **Rig Server** and **Companion Programs** — the FT8 path (covered in its own chapter)."
+    ]},
+    {"p": "Every mode window is **non-modal**, which means the main dashboard — the meters, the transmit indicator, the PTT controls, and the red TX-Inhibit banner — stays visible beside it. You can keep a mode window open and still watch your radio's status on the dashboard the whole time."},
+    {"image": {"path": "images/02-decode-keyer-group.png", "caption": "The dashboard's DECODE & KEYER button group — CW Decode, RTTY Decode, PSK31 Decode, MT63 Transmit, Feld-Hell Transmit, and Keyer — and, in the REMOTE group, the Rig Server and Companion Programs buttons."}},
+    {"image": {"path": "images/02-alc-meter.png", "caption": "The dashboard meter switched to ALC during a test transmission, showing ALC barely moving — the target for a clean digital signal. (The red Receive-Only / TX-Inhibit banner is also visible across the dashboard when that switch is on.)"}},
+
+    {"h1": "A One-Time Setup Checklist"},
+    {"table": {
+      "headers": ["Done?", "Setup step", "How you'll know it's right"],
+      "widths": [0.7, 2.9, 2.9],
+      "rows": [
+        ["☐", "Radio connected, control working", "The on-screen dial matches the radio; meters respond."],
+        ["☐", "Radio on **USB** (data modes)", "Mode shows USB; decoders aren't upside-down."],
+        ["☐", "Radio USB audio is the default **input** device", "A decoder shows activity when a signal is present."],
+        ["☐", "**Audio Output Device** = radio USB audio", "A test Send makes the radio transmit (not your PC speakers)."],
+        ["☐", "Transmit drive set low", "**ALC barely moves** on a test transmission."],
+        ["☐", "You know where **Receive-Only** is", "You can see the red banner toggle on and off."]
+      ]
+    }},
+
+    {"h1": "Troubleshooting the Setup"},
+    {"bullets": [
+      "**\"A decoder shows nothing at all.\"** The computer isn't hearing the radio. Check the radio's USB audio is your default **recording** device (step 3), and that you clicked **Start** in the decode window. On a Pi, close other audio features and try again.",
+      "**\"When I click Send, my PC speakers warble and the radio transmits silence.\"** The **Audio Output Device** is pointed at your computer speakers, not the radio. Fix it in Settings (step 4).",
+      "**\"The radio keys but the far end says my signal is wide/distorted.\"** Your drive is too high. Turn the audio down until **ALC barely moves** (step 5).",
+      "**\"The radio won't transmit at all when I click Send.\"** Check the red **Receive-Only** banner isn't on, and that the SWR guard hasn't tripped (step 6).",
+      "**\"Everything is upside-down / pure garble on USB.\"** Confirm USB (step 2). For RTTY, try the **Reverse** toggle. For QPSK31, you *must* be on USB — there's no reverse rescue.",
+      "**\"Control works but there's no radio audio device in the list.\"** The USB driver may not be installed, or the radio's USB audio is disabled in its menu. See the Installation Guide for the driver, and enable the radio's USB audio/CODEC output."
+    ]},
+    {"p": "With the station set up, pick a mode and turn to its chapter. We'll start with CW."}
+  ]
+}

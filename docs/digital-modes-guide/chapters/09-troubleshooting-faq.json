@@ -1,0 +1,113 @@
+{
+  "order": 9,
+  "title": "Troubleshooting & FAQ (All Modes)",
+  "subtitle": "The cross-mode problems — no audio, wrong sideband, over-drive, transmit refused — and how to fix each.",
+  "in_this_chapter": [
+    "In a nutshell",
+    "The five things to check first",
+    "No audio coming in (decoders show nothing)",
+    "No audio going out (radio won't transmit the tones)",
+    "Wrong sideband / everything is garbage",
+    "Over-driven — reports of a wide, distorted signal",
+    "Transmit does nothing (TX-Inhibit / SWR)",
+    "Wrong audio device picked",
+    "It worked, then stopped",
+    "Frequently asked questions"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Nearly every digital-mode problem is one of five things: (1) the computer can't hear the radio (wrong input device), (2) the computer isn't sending to the radio (wrong **Audio Output Device**), (3) you're on the wrong sideband (should be **USB**), (4) your transmit drive is too high (**ALC** should barely move), or (5) transmit is locked by **Receive-Only** or the **SWR guard**. This chapter walks through each. When a single mode's chapter has a more specific fix, use that; this is the shared, cross-mode troubleshooting."}},
+
+    {"h1": "The Five Things to Check First"},
+    {"p": "Before diving into any one symptom, run this quick mental checklist — it catches the overwhelming majority of digital-mode trouble:"},
+    {"table": {
+      "headers": ["#", "Check", "The fix if it's wrong"],
+      "widths": [0.5, 2.8, 3.2],
+      "rows": [
+        ["1", "Can the computer hear the radio?", "Make the radio's USB audio your default **recording** device."],
+        ["2", "Is the program sending to the radio?", "Set **Audio Output Device** (Settings) to the radio's USB audio."],
+        ["3", "Is the radio on **USB**?", "Switch to USB (all data modes, every band)."],
+        ["4", "Is the transmit drive low?", "Turn audio down until **ALC barely moves**."],
+        ["5", "Is transmit allowed?", "Clear the red **Receive-Only** banner; check the SWR guard hasn't tripped."]
+      ]
+    }},
+
+    {"h1": "No Audio Coming In (Decoders Show Nothing)"},
+    {"p": "If a decode window (CW, RTTY, or PSK) shows nothing at all even though you can hear a signal, the computer isn't receiving the radio's audio."},
+    {"bullets": [
+      "Make sure you clicked **Start** in the decode window (it's easy to forget).",
+      "Confirm the radio's USB audio is your computer's **default recording/input device** (Windows Sound settings → Input; macOS System Settings → Sound → Input).",
+      "Check the radio is actually outputting USB audio — some radios have a menu switch for the USB CODEC/audio output.",
+      "On a **Raspberry Pi**, the ALSA sound system usually gives the input to one program at a time. Close the phone/tablet web page, Band DVR, or any other decode window, and try again — run one audio feature at a time.",
+      "Confirm the USB driver is installed (the Installation Guide covers it); without it, no audio device appears."
+    ]},
+
+    {"h1": "No Audio Going Out (Radio Won't Transmit the Tones)"},
+    {"p": "If you click **Send** and the radio keys but transmits silence (or your desk speakers warble), the tones are going to the wrong place."},
+    {"bullets": [
+      "In **Settings → Audio Output Device**, choose the **radio's** USB audio as the output — not your computer's speakers or headphones. This is the single most common transmit-audio mistake.",
+      "Confirm the radio is set to take its transmit (modulation) audio from the **USB/ACC** input, not the microphone — check the radio's DATA/USB MOD input menu setting.",
+      "If the radio doesn't key at all, that's a different problem — see 'Transmit does nothing' below."
+    ]},
+
+    {"h1": "Wrong Sideband / Everything Is Garbage"},
+    {"p": "Pure, unrelenting garbage that never resolves into words usually means the signal is upside-down or on the wrong sideband."},
+    {"bullets": [
+      "Confirm the radio is on **USB (Upper Sideband)** — for data modes, on *every* band, even 40 and 80 meters where voice uses LSB.",
+      "For **RTTY**, click the **Reverse** toggle — swapped mark/space is the number-one RTTY garble cause.",
+      "For **RTTY** on an odd station, click **Auto** (after Start) to measure and match the shift and speed.",
+      "For **QPSK31**, remember it's **sideband-sensitive**: both stations must be on **USB** and on **QPSK31**; there's no reverse rescue. If unsure, drop back to plain **PSK31**.",
+      "For **PSK**, watch the **tuning hint** and nudge until it reads 'On frequency ✓.'"
+    ]},
+
+    {"h1": "Over-Driven — Reports of a Wide, Distorted Signal"},
+    {"p": "If other stations say your signal is wide, splattery, distorted, or (for Feld-Hell) that your dots are smeared or doubled, your transmit audio is too loud and is over-driving the radio."},
+    {"bullets": [
+      "Switch the radio's meter to **ALC** and transmit a test. Reduce the audio until **ALC barely moves** — ideally it stays near zero.",
+      "Turn down the **computer's output volume** for the radio's USB audio device, and/or the **radio's own audio-input gain** (its DATA/USB MOD LEVEL menu).",
+      "Remember: drive level (ALC) and output power are separate. Set the audio for clean ALC first, then set power with the radio's RF Power control.",
+      "This matters most for **MT63** (high peak-to-average level) and the **PSK** family (their narrowness depends on a clean signal)."
+    ]},
+
+    {"h1": "Transmit Does Nothing (TX-Inhibit / SWR)"},
+    {"p": "If a **Send** button, **Live TX**, or the keyer simply doesn't key the radio and the status line says something about being inhibited:"},
+    {"bullets": [
+      "Check the dashboard for the big red **Receive-Only (TX-Inhibit)** banner. When it's on, nothing can key the radio by design. Turn it off when you're ready to transmit.",
+      "Check whether the **SWR guard** tripped — a high antenna SWR while transmitting cuts transmit and engages Receive-Only to protect the radio. Fix the antenna problem (loose connector, wrong band, untuned antenna), then clear the inhibit.",
+      "Remember Receive-Only stays on between sessions by design — if you quit with it on, it comes back on."
+    ]},
+
+    {"h1": "Wrong Audio Device Picked"},
+    {"p": "Two different audio devices are in play, and mixing them up causes the two most common failures:"},
+    {"bullets": [
+      "The **input/recording** device (the radio's USB audio) is what the **decoders listen to** — set it as your computer's default recording device. Wrong here = nothing decodes.",
+      "The **Audio Output Device** (in IcomRigControl Settings) is where **transmit tones are played** — set it to the radio's USB audio. Wrong here = the radio transmits silence while your PC speakers warble.",
+      "If your computer has several sound devices (built-in audio, a headset, the radio), name them carefully so you don't confuse them. The radio often shows as 'USB Audio CODEC' or the radio's model name."
+    ]},
+
+    {"h1": "It Worked, Then Stopped"},
+    {"p": "If a mode was decoding or transmitting fine and then quit:"},
+    {"bullets": [
+      "**On a Pi:** another audio feature probably grabbed the device. Close the others and restart the one you want — one audio feature at a time on ALSA.",
+      "**The USB cable or device dropped:** unplugging/replugging the radio, or the radio sleeping, can make the USB audio device disappear and reappear with a different default. Re-check your input/output device selection.",
+      "**Windows changed the default device:** plugging in a headset or another USB audio gadget can steal the 'default' role. Re-set the radio's audio as default.",
+      "**The radio changed sideband or mode:** a front-panel bump to LSB or a different mode will break decoding. Confirm USB."
+    ]},
+
+    {"h1": "Frequently Asked Questions"},
+    {"table": {
+      "headers": ["Question", "Answer"],
+      "widths": [2.3, 4.2],
+      "rows": [
+        ["Do I need a TNC or a sound-card interface box?", "No. IcomRigControl uses the radio's built-in USB sound card directly — no external modem or interface. One USB cable does everything."],
+        ["Do I need any other software?", "No, except for **FT8/FT4**, which run in WSJT-X through the Rig Server. CW, RTTY, PSK, MT63, and Feld-Hell are all built in."],
+        ["Which modes can I receive, and which only transmit?", "**Receive + transmit:** CW, RTTY, PSK (31/63/125/QPSK31). **Transmit only (for now):** MT63 and Feld-Hell. Receive for those is planned for a later version."],
+        ["What sideband should I use?", "**USB** for all data modes on every band. CW uses the radio's own CW mode."],
+        ["Why is my signal 'wide'?", "Too much transmit drive. Turn the audio down until **ALC barely moves**."],
+        ["Can I keep logging while I run FT8 in WSJT-X?", "Yes — that's the whole point of the Rig Server. IcomRigControl keeps its waterfall, meters, and logging running while WSJT-X uses the radio."],
+        ["Does the TX-Inhibit switch stop WSJT-X too?", "Yes. Every transmit path — local Send buttons, the keyer, and programs connected through the Rig Server — obeys Receive-Only and the SWR guard."],
+        ["Can I print the decoded text?", "Use **Save…** in the CW/RTTY/PSK windows to write a timestamped file to Documents\\IcomRigControl\\Decoded, then open and print it in any text editor."]
+      ]
+    }},
+    {"p": "If a problem isn't here, check the specific mode's chapter — each ends with its own symptom-and-fix table — and the Glossary that follows for any unfamiliar term."}
+  ]
+}

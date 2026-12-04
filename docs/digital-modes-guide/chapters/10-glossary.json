@@ -1,0 +1,99 @@
+{
+  "order": 10,
+  "title": "Glossary",
+  "subtitle": "Every abbreviation and term used in this guide, spelled out in plain language.",
+  "in_this_chapter": [
+    "In a nutshell",
+    "Modes and signals",
+    "Audio and tuning terms",
+    "Operating shorthand you'll hear on the air",
+    "The safety and control terms"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "This chapter defines every abbreviation and bit of jargon used in the guide. If a term in another chapter wasn't clear, look it up here. Terms are grouped by topic — the modes and signal terms, the audio and tuning terms, the on-air shorthand, and the safety/control terms."}},
+
+    {"h1": "Modes and Signals"},
+    {"table": {
+      "headers": ["Term", "Plain-language meaning"],
+      "widths": [1.7, 4.8],
+      "rows": [
+        ["**CW (Continuous Wave)**", "Morse code — dits and dahs sent by switching a steady carrier on and off. Very narrow; gets through on low power."],
+        ["**RTTY (Radioteletype)**", "A text mode that switches between two tones (mark and space). Standard HF RTTY is 45.45 baud with a 170 Hz shift."],
+        ["**FSK (Frequency-Shift Keying)**", "Sending data by switching between two (or more) tone frequencies. RTTY is an FSK mode."],
+        ["**PSK (Phase-Shift Keying)**", "Sending data by shifting the phase of a steady tone. PSK31 is the popular narrow chat version."],
+        ["**PSK31 / PSK63 / PSK125**", "Phase-shift keying at about 31, 63, and 125 baud — the same mode at one, two, and four times the speed (and width)."],
+        ["**QPSK (Quadrature PSK) / QPSK31**", "PSK31 with built-in error correction. Copies better in noise, but is sideband-sensitive — both stations must be on USB and QPSK31."],
+        ["**MT63**", "A rugged text mode spread across 63–64 tones with heavy error correction; keeps copying through noise and fading. Comes in 500/1000/2000 Hz widths."],
+        ["**Feld-Hell / Hellschreiber**", "A 1920s mode that paints letters as dot pictures (7×7 grid) rather than sending data; read by the human eye off the screen."],
+        ["**FT8 / FT4**", "Modern weak-signal data modes with short, automatically-sequenced exchanges, run in WSJT-X. Work the world on tiny signals."],
+        ["**OOK (On-Off Keying)**", "Switching a single tone simply on and off. CW and Feld-Hell use OOK."],
+        ["**FEC (Forward Error Correction)**", "Extra information woven into a signal so the far end can rebuild characters that noise damaged. Used by MT63 and QPSK31."],
+        ["**Interleave**", "Smearing each character out over time so a short burst of noise only nicks it instead of erasing it. MT63 offers Short (32) and Long (64) interleave."],
+        ["**Varicode**", "The variable-length code PSK31 uses to turn letters into phase shifts — common letters get short codes, rare ones get long codes."],
+        ["**Baudot / ITA2**", "The 5-bit code RTTY uses for letters, figures, and shifts between them."],
+        ["**Baud**", "The signaling-speed unit — roughly how many symbols per second a mode sends. Higher baud = faster but wider and more fragile."]
+      ]
+    }},
+
+    {"h1": "Audio and Tuning Terms"},
+    {"table": {
+      "headers": ["Term", "Plain-language meaning"],
+      "widths": [1.7, 4.8],
+      "rows": [
+        ["**USB (Upper Sideband)**", "The sideband used for almost all HF digital modes, on every band. (Also the computer connector — context tells which.)"],
+        ["**LSB (Lower Sideband)**", "The other voice sideband (used for voice below 10 MHz). Not used for data modes — they stay on USB."],
+        ["**USB (Universal Serial Bus)**", "The computer cable/port that connects the radio to the computer, carrying both control and audio."],
+        ["**AFSK (Audio Frequency-Shift Keying)**", "Making FSK by generating audio tones and feeding them to the radio — how IcomRigControl transmits RTTY and the other audio modes."],
+        ["**AFC (Automatic Frequency Control)**", "A decoder's ability to fine-track a drifting signal automatically. PSK's AFC pulls in about 6 Hz."],
+        ["**ALC (Automatic Level Control)**", "The radio's built-in compression that kicks in when transmit drive is too high. For clean digital, keep ALC barely moving."],
+        ["**Shift**", "For RTTY/FSK, the frequency gap between the mark and space tones — 170 Hz is the HF standard."],
+        ["**Mark / Space**", "The two tones of an FSK/RTTY signal. If they're swapped, the text decodes upside-down (fix with Reverse)."],
+        ["**Pitch / Tone / Center**", "The audio frequency a mode is centered on. CW pitch is often 600 Hz; PSK default Center is 1000 Hz; Feld-Hell default Tone is 1500 Hz."],
+        ["**Zero beat**", "Tuning so a received tone exactly matches your target pitch — i.e., you're precisely on the signal's frequency."],
+        ["**Waterfall**", "A scrolling display that shows signal strength across a slice of band over time, so you can see where signals are and land on one."],
+        ["**WPM (Words Per Minute)**", "A measure of CW sending speed shown by the CW decoder."],
+        ["**Drive / drive level**", "How much transmit audio you feed the radio. Too much over-drives it (wide, distorted); keep it low."]
+      ]
+    }},
+
+    {"h1": "Operating Shorthand You'll Hear on the Air"},
+    {"table": {
+      "headers": ["Term", "Plain-language meaning"],
+      "widths": [1.7, 4.8],
+      "rows": [
+        ["**QSO**", "A two-way contact (a conversation) between two stations."],
+        ["**CQ**", "A general call — 'anyone please answer.'"],
+        ["**DE**", "'From' — as in `W1ABC DE KE4CON` (to W1ABC, from KE4CON)."],
+        ["**RST / report**", "A signal report: Readability, Strength, Tone. '599' or '59' is a perfect report. RTTY contests always send 599."],
+        ["**73 / 88**", "'Best wishes' (73) and 'love and kisses' (88) — friendly sign-offs."],
+        ["**K / KN**", "'Go ahead' (K, anyone) and 'go ahead, you only' (KN) at the end of a transmission."],
+        ["**BK**", "'Back to you' — a quick hand-off mid-conversation."],
+        ["**SK**", "'End of contact' — the last transmission of a QSO."],
+        ["**QTH**", "Your location."],
+        ["**QSB / QRM / QRP**", "Signal fading (QSB), interference from other signals (QRM), low transmit power (QRP)."],
+        ["**EMCOMM**", "Emergency communications — passing messages when normal systems are down. MT63 is popular for EMCOMM traffic nets."],
+        ["**NCS / net / traffic**", "Net Control Station (NCS) runs a scheduled on-air meeting (a net); 'traffic' is formal written messages passed on it."],
+        ["**Ragchew**", "A relaxed, informal conversation (as opposed to a quick contest exchange)."],
+        ["**Grid / grid square**", "A short code for your location (e.g. EN50) used in FT8 and VHF work."]
+      ]
+    }},
+
+    {"h1": "The Safety and Control Terms"},
+    {"table": {
+      "headers": ["Term", "Plain-language meaning"],
+      "widths": [1.7, 4.8],
+      "rows": [
+        ["**PTT (Push-To-Talk)**", "Keying the transmitter so it goes on the air. IcomRigControl keys over the control link — no extra wiring needed."],
+        ["**Receive-Only / TX-Inhibit**", "The master safety switch (big red banner). When on, nothing in the program — or connected through the Rig Server — can key the radio."],
+        ["**SWR (Standing Wave Ratio)**", "How well the antenna accepts power. High SWR means power is reflected back, which can damage the radio. The SWR guard cuts transmit if it climbs too high while transmitting."],
+        ["**SWR guard**", "IcomRigControl's watchdog that cuts transmit and engages Receive-Only if SWR gets dangerous while you're transmitting."],
+        ["**CI-V**", "Icom's control language over the USB link — how IcomRigControl tunes, changes mode, and keys the radio."],
+        ["**CAT (Computer Aided Transceiver)**", "The general term for computer control of a radio. In WSJT-X, set PTT Method to CAT so it keys through IcomRigControl."],
+        ["**Hamlib / rigctld / 'Hamlib NET rigctl'**", "The standard network radio-control language the Rig Server speaks, so WSJT-X, N1MM+, JTDX, and fldigi can use IcomRigControl as their radio."],
+        ["**TNC (Terminal Node Controller)**", "The traditional external modem box for digital modes — which IcomRigControl does not need, because it makes and reads the audio itself."],
+        ["**Non-modal window**", "A window you can leave open while still using the main dashboard beside it. All the mode windows are non-modal."]
+      ]
+    }},
+    {"p": "That's the whole guide. Set the station up once (chapter 2), pick a mode, and make some contacts — and keep that transmit drive low. 73 de KE4CON."}
+  ]
+}

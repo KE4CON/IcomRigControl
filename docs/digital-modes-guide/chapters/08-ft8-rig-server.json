@@ -1,0 +1,116 @@
+{
+  "order": 8,
+  "title": "FT8 and Other Data Modes — Through the Rig Server",
+  "subtitle": "Let WSJT-X (and N1MM+, JTDX, fldigi) use this radio through IcomRigControl — the way to run FT8, FT4, and more.",
+  "in_this_chapter": [
+    "In a nutshell",
+    "Why FT8 is run this way",
+    "What the Rig Server is",
+    "Opening and starting the Rig Server",
+    "Pointing WSJT-X at IcomRigControl",
+    "Pointing N1MM+, JTDX, and fldigi",
+    "The Companion Programs window",
+    "The Rig Server controls reference",
+    "Operating example — an FT8 QSO on 20 meters",
+    "Security and transmit safety",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "FT8 (and FT4, JS8, and other data modes) aren't operated inside IcomRigControl — they run in **WSJT-X**, with IcomRigControl acting as the radio WSJT-X controls. Open the **Rig Server** window (REMOTE group), click **Start**, then in WSJT-X choose the radio type **'Hamlib NET rigctl'** and enter the address the window shows (by default `127.0.0.1` and port `4532`). WSJT-X now tunes and keys your radio *through* IcomRigControl, while IcomRigControl keeps running its waterfall, meters, and logging. Nothing extra to install; your transmit-safety switches still apply."}},
+
+    {"h1": "Why FT8 Is Run This Way"},
+    {"p": "FT8 is the hugely popular weak-signal data mode that lets you work the world on tiny signals with short, automatically-sequenced exchanges. It is a tightly-timed mode (every transmission starts on an exact 15-second boundary) with its own carefully-tuned decoder, and essentially everyone runs it with the free program **WSJT-X** (or its cousin JTDX). Rather than reinvent all of that, IcomRigControl takes the smarter path: it lets WSJT-X do FT8 — the best tool for the job — while making your radio available to WSJT-X *through* IcomRigControl."},
+    {"p": "The benefit is that you get the finest FT8 software **and** IcomRigControl's conveniences at the same time: your waterfall keeps scrolling, your meters keep reading, your logging keeps working, and — importantly — IcomRigControl's transmit-safety switches still protect you, because WSJT-X's commands pass through IcomRigControl's own radio code. This same path also serves FT4, JS8Call, WSPR, and any other program that speaks the Hamlib network language."},
+
+    {"h1": "What the Rig Server Is"},
+    {"p": "Your radio has only one control cable, and only one program can hold it at a time. The **Rig Server** solves that by making **IcomRigControl the one program that owns the radio**, and then letting every other program talk to the radio *through* IcomRigControl over the network. It does this by speaking the same standard control language a dedicated **Hamlib 'rigctld'** server speaks — the exact language WSJT-X, N1MM+, JTDX, fldigi, and many loggers already know. To those programs, IcomRigControl simply looks like a radio they can connect to, the same way they'd connect to Ham Radio Deluxe."},
+    {"callout": {"kind": "note", "label": "Two different 'network' features.", "text": "Don't confuse the **Rig Server** (this chapter — a standard Hamlib rigctl server that *any* ham program can use) with IcomRigControl's own remote-control link (which connects a *second copy of IcomRigControl* over the network). WSJT-X and N1MM+ use the **Rig Server**; that's the one you want for FT8."}},
+
+    {"h1": "Opening and Starting the Rig Server"},
+    {"p": "On the main dashboard, in the **REMOTE** group, click **Rig Server**. A window titled **'Rig Server (Hamlib / rigctl)'** opens. Its controls:"},
+    {"table": {
+      "headers": ["Control", "What it means", "What to do"],
+      "widths": [1.6, 2.6, 2.3],
+      "rows": [
+        ["**Port** box", "The network port other programs connect to. The ham standard is **4532** (the usual rigctld port), already filled in.", "Leave it at 4532 unless something else on your computer uses that port. Changeable only while stopped."],
+        ["**Allow other computers on my network** toggle", "OFF = only programs on *this same computer* can connect (the safe default). ON = any computer on your network can connect.", "Leave it **OFF** unless a program on another computer needs this radio, and only turn it ON on a trusted network."],
+        ["**Start** button", "Turns the server on.", "Click it. The address list fills in and the status line turns green."],
+        ["**Stop** button", "Turns the server off.", "Click it when finished, or just close the window."],
+        ["**Connected programs** count", "How many programs are connected right now.", "Informational — it ticks up when WSJT-X connects."],
+        ["**Address list**", "The exact address(es) to type into the other program.", "Copy the one you need into the other program's rig settings."],
+        ["**Status line**", "Plain-language state (running, stopped, or an error).", "Read it if something doesn't connect."]
+      ]
+    }},
+    {"image": {"path": "images/08-rig-server-window.png", "caption": "The 'Rig Server (Hamlib / rigctl)' window: the Port box (4532), the 'Allow other computers on my network' toggle, Start/Stop, the connected-programs count, the address list to copy, and the status line."}},
+    {"callout": {"kind": "important", "label": "Keep this window open while you operate FT8.", "text": "Closing the Rig Server window **stops the server**, and WSJT-X will lose the radio. Start it, leave it open beside WSJT-X, and stop it (or close it) when you're done."}},
+
+    {"h1": "Pointing WSJT-X at IcomRigControl"},
+    {"steps": [
+      "Start IcomRigControl, connect to your radio as usual, and confirm the dial reads correctly.",
+      "Open the **Rig Server** window and click **Start**. Note the address it shows — by default **`127.0.0.1`** and port **`4532`**.",
+      "In **WSJT-X**, open **File → Settings** and click the **Radio** tab.",
+      "In the **Rig** dropdown, choose **'Hamlib NET rigctl'**.",
+      "In the **Network Server** box, type the address and port from step 2, joined by a colon — for example **`127.0.0.1:4532`**. (Use your real values; if you changed the port, use that port.)",
+      "Set **PTT Method** to **CAT** (so WSJT-X keys the transmitter through IcomRigControl).",
+      "Click **Test CAT**. The button should turn green and WSJT-X should read your radio's frequency. Click **Test PTT** to confirm it can key and unkey (it transmits briefly — make sure your antenna or a dummy load is connected).",
+      "Click **OK**. WSJT-X now controls the radio through IcomRigControl."
+    ]},
+    {"image": {"path": "images/08-wsjtx-radio-settings.png", "caption": "WSJT-X's Settings → Radio tab set for IcomRigControl: Rig = 'Hamlib NET rigctl', Network Server = 127.0.0.1:4532, PTT Method = CAT, with Test CAT showing green."}},
+
+    {"h1": "Pointing N1MM+, JTDX, and fldigi"},
+    {"bullets": [
+      "**N1MM Logger+:** open **Config → Configure Ports, Mode Control, Audio, Other**, go to the **Hardware** tab, add a radio, choose the **Hamlib / rigctld** option for the radio type, and enter the same `127.0.0.1:4532` address.",
+      "**JTDX:** identical to WSJT-X (same settings screen) — choose **'Hamlib NET rigctl'** and enter the address.",
+      "**fldigi:** in **Configure → Rig Control → Hamlib**, point it at the rigctld host and port.",
+      "**Log4OM and most other loggers:** choose their **Hamlib / rigctld (network)** option and enter the host and port."
+    ]},
+    {"p": "In every case the idea is the same: pick the program's **'Hamlib network' / 'rigctld'** radio option, and give it the address from the Rig Server window."},
+
+    {"h1": "The Companion Programs Window"},
+    {"p": "Rather than opening and setting up each program by hand, the dashboard has a **Companion Programs** button (REMOTE group) that gathers it in one place. It finds WSJT-X, N1MM+, and Ham Radio Deluxe on your computer, launches them, and — for WSJT-X — writes its config to point at IcomRigControl automatically. At the top it shows the exact **rig address** to enter (for example `127.0.0.1:4532`) and a reminder to start the Rig Server first. Below is one card per program with a **Program file** box (auto-filled, or paste the path if not found), a **Re-detect** button, a **Launch** button, and — on the WSJT-X card — a **'Point WSJT-X at IcomRigControl'** button."},
+    {"image": {"path": "images/08-companion-programs-window.png", "caption": "The Companion Programs window: the rig address to enter at the top, and one card per program (WSJT-X, N1MM+, HRD) with its Program file box, Re-detect and Launch buttons, and — on the WSJT-X card — the 'Point WSJT-X at IcomRigControl' button."}},
+    {"callout": {"kind": "important", "label": "The one manual step for WSJT-X.", "text": "The 'Point WSJT-X at IcomRigControl' button sets the radio type and the network address (and makes a dated backup of your WSJT-X.ini first, changing only those two lines). It deliberately does **not** change WSJT-X's **PTT Method**, which is stored in a format unsafe to edit from outside WSJT-X. So the first time, open WSJT-X **Settings → Radio** and set **PTT Method** to **CAT**, then **Test CAT** and **Test PTT**. You do this only once. Also: **close WSJT-X before clicking the button** — WSJT-X rewrites its settings on exit, which would undo the change."}},
+
+    {"h1": "The Rig Server Controls Reference"},
+    {"p": "The full control list is in the table above under 'Opening and starting the Rig Server.' In short: **Port** (default 4532), **Allow other computers** (default off), **Start**/**Stop**, the live **connected-programs** count, the **address list** to copy, and the **status line**. On a headless Raspberry Pi there's no window — you start the rig server from the command line instead:"},
+    {"code": "IcomRigControl.UI --headless-server --port /dev/ttyUSB0 --rigctldport 4532"},
+    {"bullets": [
+      "Replace `/dev/ttyUSB0` with your radio's actual serial device.",
+      "Add `--rigctldlan` to let other computers on the network connect (usually what you want on a headless box — and only on a trusted network).",
+      "Add `--model IC705` (or `IC7300MK2`) if the radio isn't the default IC-7300.",
+      "You can run the rig server and the phone/tablet web page together by adding both `--rigctldport` and `--webport` — they share the one radio connection."
+    ]},
+
+    {"h1": "Operating Example — An FT8 QSO on 20 Meters"},
+    {"p": "You want to work FT8 on 20 meters from Illinois as **KE4CON**. FT8 is almost entirely automatic once it's running — you click a station and WSJT-X sequences the whole contact for you. Here's the flow."},
+    {"steps": [
+      "In IcomRigControl: connect to the radio, open **Rig Server**, click **Start**. Note `127.0.0.1:4532`. Set the radio to **USB** (WSJT-X will handle the data-mode specifics) and keep your transmit drive low.",
+      "In WSJT-X: on the **Radio** tab, 'Hamlib NET rigctl' at `127.0.0.1:4532`, **PTT Method = CAT**, **Test CAT** green. Set the band to **20m** — WSJT-X tunes IcomRigControl's radio to **14.074 MHz**, the FT8 calling frequency, and you'll see the waterfall light up in both programs.",
+      "WSJT-X decodes a window full of stations every 15 seconds. You see `CQ W7XYZ DN17` — W7XYZ in grid DN17 is calling CQ.",
+      "Double-click that line. WSJT-X takes over and runs the standard FT8 sequence automatically, keying your radio through the Rig Server on each 15-second slot: it sends `W7XYZ KE4CON EN50` (your call and grid) → W7XYZ replies `KE4CON W7XYZ -12` (your signal report, −12 dB) → WSJT-X sends `W7XYZ KE4CON R-07` (roger, and your report of him) → W7XYZ sends `KE4CON W7XYZ RR73` (received, and 73) → WSJT-X sends `W7XYZ KE4CON 73`.",
+      "That's a complete FT8 QSO — a minute or so of automatic back-and-forth. WSJT-X logs it; because you decided to stick with HRD as your logger, the contact flows to Ham Radio Deluxe through its own logging path, and IcomRigControl's own log/UDP integrations capture it too.",
+      "Watch IcomRigControl's dashboard the whole time: the transmit indicator flashes on each of your 15-second overs, the meters read, and if you'd left **Receive-Only** on, WSJT-X's keying would simply be refused — a safe way to decode-only."
+    ]},
+    {"callout": {"kind": "note", "label": "The FT8 sequence in one line.", "text": "A normal FT8 contact runs: **CQ → (your call + grid) → (signal report) → (R + report) → RR73 → 73.** Each step is one 15-second transmission, and WSJT-X does them for you once you double-click a station. Your only jobs are to get the radio pointed at the right band and keep your drive clean."}},
+
+    {"h1": "Security and Transmit Safety"},
+    {"p": "The Hamlib rigctl language has **no password** — it was designed for a trusted local setup. That's why the Rig Server defaults to **this computer only** (`127.0.0.1`), where nothing outside your PC can reach it. If you turn on **Allow other computers on my network**, anyone who can reach that port can retune your radio and key your transmitter, so enable it only on a network you control."},
+    {"p": "Crucially, **all your transmit safety still applies**, because the other program's commands go through IcomRigControl's own radio code:"},
+    {"bullets": [
+      "If **Receive-Only / TX-Inhibit** is on (the big red banner), a connected program's attempt to key the transmitter is **refused** — IcomRigControl will not key.",
+      "If the **SWR guard** trips, transmit is cut off the same way it would be for a local transmission.",
+      "So you can safely leave TX-Inhibit on to let WSJT-X control tuning while you keep transmit locked out — ideal for watching FT8 traffic without being able to transmit."
+    ]},
+
+    {"h1": "Troubleshooting"},
+    {"bullets": [
+      "**\"WSJT-X's Test CAT fails or times out.\"** Confirm the Rig Server window shows **Running**; check the address and port match exactly (`127.0.0.1:4532` by default). If WSJT-X is on a *different* computer, you must turn on **Allow other computers on my network** and use the network address shown, not `127.0.0.1`.",
+      "**\"Test PTT does nothing / the radio won't key.\"** Transmit is blocked on purpose — check whether **Receive-Only / TX-Inhibit** is on (red banner), and turn it off if you want to transmit. Also confirm WSJT-X's **PTT Method** is set to **CAT**.",
+      "**\"'Port already in use' or the server won't start.\"** Another program is already using port 4532. Stop it, or change the **Port** box to a free port (and use that port in the other program).",
+      "**\"The frequency in WSJT-X lags the real dial.\"** Normal refresh timing — it catches up within about a second.",
+      "**\"Companion Programs says WSJT-X was 'not found.'\"** Paste the full path to `wsjtx.exe` in the Program file box (for example `C:\\Program Files\\WSJT-X\\bin\\wsjtx.exe`), click **Re-detect**, then use the buttons.",
+      "**\"'Point WSJT-X at IcomRigControl' says it couldn't change the file.\"** WSJT-X is open (close it — it overwrites its settings on exit), or it hasn't been run yet (run WSJT-X once so it writes its settings, then retry). Your original is always backed up first."
+    ]},
+    {"p": "That completes the mode chapters. The last two chapters are cross-mode references: a combined Troubleshooting & FAQ, and a Glossary."}
+  ]
+}

@@ -52,6 +52,7 @@ public class AprsReceiveService
     {
         lock (_bufferLock)
         {
+            _buffer.EnsureCapacity(_buffer.Count + samples.Length);
             foreach (short s in samples) _buffer.Add(s / 32768f);
 
             // Cap at ~10s so a stalled processor can't grow the buffer without bound.

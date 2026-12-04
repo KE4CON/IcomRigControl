@@ -35,7 +35,7 @@
 
     {"h1": "Opening the MT63 Transmit Window"},
     {"p": "On the dashboard, in the **DECODE & KEYER** group, click **MT63 Transmit**. A non-modal window titled **MT63 Transmit** opens, so the main dashboard — meters, the transmit indicator, the PTT controls, and the red TX-Inhibit banner if it's on — stays visible beside it. The window has a **Bandwidth** picker (500 / 1000 / 2000 **Hz**), an **Interleave** picker (Short / Long), a **Clear** button, a sent-text log, a **'Type to transmit (MT63)'** box with a **Send** button, and a status line. There is no decode area, because this window only transmits."},
-    {"screenshot": "The MT63 Transmit window: the Bandwidth and Interleave pickers, the sent-text log, and the type-to-transmit box with Send."},
+    {"image": {"path": "images/06-mt63-transmit-window.png", "caption": "The MT63 Transmit window: the Bandwidth and Interleave pickers, the sent-text log, and the type-to-transmit box with Send."}},
 
     {"h1": "Transmitting"},
     {"steps": [

@@ -26,6 +26,12 @@ operating example in each mode chapter so a beginner can follow a real contact s
 - **Grounded in the real app:** every window title, button caption, field, and behavior was
   read from the actual ViewModels/Views and the authoritative feature notes, and the accurate
   prose from the User Manual's digital-mode chapters was adapted (not copied) for consistency.
+- **Screenshot placeholders:** 11 named figure slots across the chapters (each mode window, the
+  Keyer, the DECODE & KEYER dashboard group, the ALC meter, the Rig Server and Companion Programs
+  windows, and WSJT-X's Radio settings), wired as `{"image"}` blocks that render as the dashed
+  "SCREENSHOT" placeholder until a real file is dropped into `docs/digital-modes-guide/images/`.
+  `images/README.md` lists every expected file, its chapter, and what it should show — the same
+  convention as the Installation Guide.
 - No application code changed — documentation only.
 
 ### Feld-Hell transmit — the classic dot-raster mode, no extra software

@@ -24,7 +24,7 @@
 
     {"h1": "Opening the RTTY Decode Window"},
     {"p": "On the dashboard, in the **DECODE & KEYER** group, click **RTTY Decode**. A window titled **RTTY Decode** opens. Across the top are **Start**, **Stop**, **Clear**, **Save…**, a **Reverse** toggle, an **Auto** button, and a live profile label that reads something like **'45.45 baud · 170 Hz shift.'** Below is the scrolling decoded-text area, then a type-to-transmit box labeled **'Type to transmit (RTTY)'** with a **Send** button and a **Live TX** toggle, and a status line. It's a non-modal window, so the dashboard stays beside it."},
-    {"screenshot": "The RTTY Decode window: Start/Stop/Clear/Save controls, the Reverse and Auto buttons, the profile label, the scrolling decoded text, and the transmit box with Send and Live TX."},
+    {"image": {"path": "images/04-rtty-decode-window.png", "caption": "The RTTY Decode window: Start/Stop/Clear/Save controls, the Reverse and Auto buttons, the profile label, the scrolling decoded text, and the transmit box with Send and Live TX."}},
 
     {"h1": "Receiving — Reading RTTY"},
     {"steps": [

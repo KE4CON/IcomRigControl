@@ -29,7 +29,7 @@
 
     {"h1": "Opening the Feld-Hell Transmit Window"},
     {"p": "On the dashboard, in the **DECODE & KEYER** group, click **Feld-Hell Transmit**. A non-modal window titled **Feld-Hell Transmit** opens, so the main dashboard — meters, the transmit indicator, the PTT controls, and the red TX-Inhibit banner if it's on — stays visible beside it. The window is simple: a **Tone** box (in **Hz**), a **Clear** button, a sent-text log, a **'Type to transmit (Feld-Hell)'** box with a **Send** button, and a status line. There's no decode area, because this window only transmits."},
-    {"screenshot": "The Feld-Hell Transmit window: the single Tone (Hz) box, the sent-text log, and the type-to-transmit box with Send."},
+    {"image": {"path": "images/07-feldhell-transmit-window.png", "caption": "The Feld-Hell Transmit window: the single Tone (Hz) box, the sent-text log, and the type-to-transmit box with Send."}},
 
     {"h1": "Transmitting"},
     {"steps": [

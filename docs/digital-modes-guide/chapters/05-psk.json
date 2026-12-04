@@ -39,7 +39,7 @@
 
     {"h1": "Opening the PSK31 Decode Window"},
     {"p": "On the dashboard, in the **DECODE & KEYER** group, click **PSK31 Decode**. A non-modal window titled **PSK31 Decode** opens — the main dashboard (meters, transmit indicator, PTT, and the red TX-Inhibit banner if it's on) stays visible beside it. Across the top are **Start**, **Stop**, **Clear**, **Save…**, the **Mode** picker, a **Center** box (in **Hz**), and a green **tuning hint**. Below is the scrolling decoded-text area, then a **'Type to transmit (PSK31)'** box with a **Send** button, and a status line."},
-    {"screenshot": "The PSK31 Decode window: the Start/Stop/Clear/Save controls, the Mode picker and Center (Hz) box, the green tuning hint, the scrolling decoded text, and the transmit box with Send."},
+    {"image": {"path": "images/05-psk-decode-window.png", "caption": "The PSK31 Decode window: the Start/Stop/Clear/Save controls, the Mode picker and Center (Hz) box, the green tuning hint, the scrolling decoded text, and the transmit box with Send."}},
 
     {"h1": "Receiving — Reading PSK"},
     {"steps": [

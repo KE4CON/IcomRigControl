@@ -199,6 +199,10 @@ All of the digital-mode windows open from the main dashboard. The decode and key
 
 Every mode window is **non-modal**, which means the main dashboard — the meters, the transmit indicator, the PTT controls, and the red TX-Inhibit banner — stays visible beside it. You can keep a mode window open and still watch your radio's status on the dashboard the whole time.
 
+![The dashboard's DECODE & KEYER button group — CW Decode, RTTY Decode, PSK31 Decode, MT63 Transmit, Feld-Hell Transmit, and Keyer — and, in the REMOTE group, the Rig Server and Companion Programs buttons.](images/02-decode-keyer-group.png)
+
+![The dashboard meter switched to ALC during a test transmission, showing ALC barely moving — the target for a clean digital signal. (The red Receive-Only / TX-Inhibit banner is also visible across the dashboard when that switch is on.)](images/02-alc-meter.png)
+
 
 ## A One-Time Setup Checklist
 
@@ -247,7 +251,7 @@ IcomRigControl reads CW from the **received audio** — it listens to the tone t
 
 On the dashboard, in the **DECODE & KEYER** group, click **CW Decode**. A window titled **CW Decode** opens. Across the top are its controls — **Start**, **Stop**, **Clear**, **Save…**, a **Pitch (Hz)** box, the **WPM** readout, **Zero Beat**, **CW Auto** (with a **Filter** box), a **Reverse** toggle, and a tuning hint. Below is the scrolling decoded-text area, with a status line at the bottom. It's a non-modal window, so the dashboard stays visible beside it.
 
-> _[Figure: The CW Decode window: the Start/Stop/Clear/Save controls, the Pitch (Hz) box and WPM readout, the Zero Beat and CW Auto buttons with the Filter box, the Reverse toggle, and the scrolling decoded text area.]_
+![The CW Decode window: the Start/Stop/Clear/Save controls, the Pitch (Hz) box and WPM readout, the Zero Beat and CW Auto buttons with the Filter box, the Reverse toggle, and the scrolling decoded text area.](images/03-cw-decode-window.png)
 
 
 ## Reading Morse on the Screen
@@ -306,6 +310,8 @@ When you click a memory's **Send**, IcomRigControl hands the text to the radio's
 3. Click **Save Messages** to keep your edits for next time.
 4. Click that memory's **Send** to transmit it. Watch the dashboard's transmit indicator light up as the radio keys and sends.
 5. Click **Stop CW** if you need to stop a message partway through.
+
+![The Keyer Memories window: the CW message memories M1–M8 with their text boxes and Send buttons, the Save Messages and Stop CW buttons, and the voice-memory T1–T8 buttons.](images/03-keyer-window.png)
 
 > **Sending obeys Receive-Only.** — If the red **Receive-Only** banner is on, the keyer's Send does nothing — nothing can key the radio while TX-Inhibit is engaged. Turn it off once you're ready to transmit. The SWR guard still protects you while sending, too.
 
@@ -381,7 +387,7 @@ IcomRigControl reads RTTY from the radio's **received audio** and sends it by ge
 
 On the dashboard, in the **DECODE & KEYER** group, click **RTTY Decode**. A window titled **RTTY Decode** opens. Across the top are **Start**, **Stop**, **Clear**, **Save…**, a **Reverse** toggle, an **Auto** button, and a live profile label that reads something like **'45.45 baud · 170 Hz shift.'** Below is the scrolling decoded-text area, then a type-to-transmit box labeled **'Type to transmit (RTTY)'** with a **Send** button and a **Live TX** toggle, and a status line. It's a non-modal window, so the dashboard stays beside it.
 
-> _[Figure: The RTTY Decode window: Start/Stop/Clear/Save controls, the Reverse and Auto buttons, the profile label, the scrolling decoded text, and the transmit box with Send and Live TX.]_
+![The RTTY Decode window: Start/Stop/Clear/Save controls, the Reverse and Auto buttons, the profile label, the scrolling decoded text, and the transmit box with Send and Live TX.](images/04-rtty-decode-window.png)
 
 
 ## Receiving — Reading RTTY
@@ -513,7 +519,7 @@ PSK63 and PSK125 are simply PSK31 run two and four times faster. Faster is nice 
 
 On the dashboard, in the **DECODE & KEYER** group, click **PSK31 Decode**. A non-modal window titled **PSK31 Decode** opens — the main dashboard (meters, transmit indicator, PTT, and the red TX-Inhibit banner if it's on) stays visible beside it. Across the top are **Start**, **Stop**, **Clear**, **Save…**, the **Mode** picker, a **Center** box (in **Hz**), and a green **tuning hint**. Below is the scrolling decoded-text area, then a **'Type to transmit (PSK31)'** box with a **Send** button, and a status line.
 
-> _[Figure: The PSK31 Decode window: the Start/Stop/Clear/Save controls, the Mode picker and Center (Hz) box, the green tuning hint, the scrolling decoded text, and the transmit box with Send.]_
+![The PSK31 Decode window: the Start/Stop/Clear/Save controls, the Mode picker and Center (Hz) box, the green tuning hint, the scrolling decoded text, and the transmit box with Send.](images/05-psk-decode-window.png)
 
 
 ## Receiving — Reading PSK
@@ -625,7 +631,7 @@ A common shorthand you'll hear on the air is **'MT63-1000L'** (1000 Hz bandwidth
 
 On the dashboard, in the **DECODE & KEYER** group, click **MT63 Transmit**. A non-modal window titled **MT63 Transmit** opens, so the main dashboard — meters, the transmit indicator, the PTT controls, and the red TX-Inhibit banner if it's on — stays visible beside it. The window has a **Bandwidth** picker (500 / 1000 / 2000 **Hz**), an **Interleave** picker (Short / Long), a **Clear** button, a sent-text log, a **'Type to transmit (MT63)'** box with a **Send** button, and a status line. There is no decode area, because this window only transmits.
 
-> _[Figure: The MT63 Transmit window: the Bandwidth and Interleave pickers, the sent-text log, and the type-to-transmit box with Send.]_
+![The MT63 Transmit window: the Bandwidth and Interleave pickers, the sent-text log, and the type-to-transmit box with Send.](images/06-mt63-transmit-window.png)
 
 
 ## Transmitting
@@ -713,7 +719,7 @@ That gives Feld-Hell three real strengths. First, it's **forgiving of tuning and
 
 On the dashboard, in the **DECODE & KEYER** group, click **Feld-Hell Transmit**. A non-modal window titled **Feld-Hell Transmit** opens, so the main dashboard — meters, the transmit indicator, the PTT controls, and the red TX-Inhibit banner if it's on — stays visible beside it. The window is simple: a **Tone** box (in **Hz**), a **Clear** button, a sent-text log, a **'Type to transmit (Feld-Hell)'** box with a **Send** button, and a status line. There's no decode area, because this window only transmits.
 
-> _[Figure: The Feld-Hell Transmit window: the single Tone (Hz) box, the sent-text log, and the type-to-transmit box with Send.]_
+![The Feld-Hell Transmit window: the single Tone (Hz) box, the sent-text log, and the type-to-transmit box with Send.](images/07-feldhell-transmit-window.png)
 
 
 ## Transmitting
@@ -809,6 +815,8 @@ On the main dashboard, in the **REMOTE** group, click **Rig Server**. A window t
 | **Address list** | The exact address(es) to type into the other program. | Copy the one you need into the other program's rig settings. |
 | **Status line** | Plain-language state (running, stopped, or an error). | Read it if something doesn't connect. |
 
+![The 'Rig Server (Hamlib / rigctl)' window: the Port box (4532), the 'Allow other computers on my network' toggle, Start/Stop, the connected-programs count, the address list to copy, and the status line.](images/08-rig-server-window.png)
+
 > **Keep this window open while you operate FT8.** — Closing the Rig Server window **stops the server**, and WSJT-X will lose the radio. Start it, leave it open beside WSJT-X, and stop it (or close it) when you're done.
 
 
@@ -822,6 +830,8 @@ On the main dashboard, in the **REMOTE** group, click **Rig Server**. A window t
 6. Set **PTT Method** to **CAT** (so WSJT-X keys the transmitter through IcomRigControl).
 7. Click **Test CAT**. The button should turn green and WSJT-X should read your radio's frequency. Click **Test PTT** to confirm it can key and unkey (it transmits briefly — make sure your antenna or a dummy load is connected).
 8. Click **OK**. WSJT-X now controls the radio through IcomRigControl.
+
+![WSJT-X's Settings → Radio tab set for IcomRigControl: Rig = 'Hamlib NET rigctl', Network Server = 127.0.0.1:4532, PTT Method = CAT, with Test CAT showing green.](images/08-wsjtx-radio-settings.png)
 
 
 ## Pointing N1MM+, JTDX, and fldigi
@@ -837,6 +847,8 @@ In every case the idea is the same: pick the program's **'Hamlib network' / 'rig
 ## The Companion Programs Window
 
 Rather than opening and setting up each program by hand, the dashboard has a **Companion Programs** button (REMOTE group) that gathers it in one place. It finds WSJT-X, N1MM+, and Ham Radio Deluxe on your computer, launches them, and — for WSJT-X — writes its config to point at IcomRigControl automatically. At the top it shows the exact **rig address** to enter (for example `127.0.0.1:4532`) and a reminder to start the Rig Server first. Below is one card per program with a **Program file** box (auto-filled, or paste the path if not found), a **Re-detect** button, a **Launch** button, and — on the WSJT-X card — a **'Point WSJT-X at IcomRigControl'** button.
+
+![The Companion Programs window: the rig address to enter at the top, and one card per program (WSJT-X, N1MM+, HRD) with its Program file box, Re-detect and Launch buttons, and — on the WSJT-X card — the 'Point WSJT-X at IcomRigControl' button.](images/08-companion-programs-window.png)
 
 > **The one manual step for WSJT-X.** — The 'Point WSJT-X at IcomRigControl' button sets the radio type and the network address (and makes a dated backup of your WSJT-X.ini first, changing only those two lines). It deliberately does **not** change WSJT-X's **PTT Method**, which is stored in a format unsafe to edit from outside WSJT-X. So the first time, open WSJT-X **Settings → Radio** and set **PTT Method** to **CAT**, then **Test CAT** and **Test PTT**. You do this only once. Also: **close WSJT-X before clicking the button** — WSJT-X rewrites its settings on exit, which would undo the change.
 

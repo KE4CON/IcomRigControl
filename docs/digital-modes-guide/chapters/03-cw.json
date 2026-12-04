@@ -30,7 +30,7 @@
 
     {"h1": "Opening the CW Decode Window"},
     {"p": "On the dashboard, in the **DECODE & KEYER** group, click **CW Decode**. A window titled **CW Decode** opens. Across the top are its controls — **Start**, **Stop**, **Clear**, **Save…**, a **Pitch (Hz)** box, the **WPM** readout, **Zero Beat**, **CW Auto** (with a **Filter** box), a **Reverse** toggle, and a tuning hint. Below is the scrolling decoded-text area, with a status line at the bottom. It's a non-modal window, so the dashboard stays visible beside it."},
-    {"screenshot": "The CW Decode window: the Start/Stop/Clear/Save controls, the Pitch (Hz) box and WPM readout, the Zero Beat and CW Auto buttons with the Filter box, the Reverse toggle, and the scrolling decoded text area."},
+    {"image": {"path": "images/03-cw-decode-window.png", "caption": "The CW Decode window: the Start/Stop/Clear/Save controls, the Pitch (Hz) box and WPM readout, the Zero Beat and CW Auto buttons with the Filter box, the Reverse toggle, and the scrolling decoded text area."}},
 
     {"h1": "Reading Morse on the Screen"},
     {"steps": [
@@ -76,6 +76,7 @@
       "Click that memory's **Send** to transmit it. Watch the dashboard's transmit indicator light up as the radio keys and sends.",
       "Click **Stop CW** if you need to stop a message partway through."
     ]},
+    {"image": {"path": "images/03-keyer-window.png", "caption": "The Keyer Memories window: the CW message memories M1–M8 with their text boxes and Send buttons, the Save Messages and Stop CW buttons, and the voice-memory T1–T8 buttons."}},
     {"callout": {"kind": "important", "label": "Sending obeys Receive-Only.", "text": "If the red **Receive-Only** banner is on, the keyer's Send does nothing — nothing can key the radio while TX-Inhibit is engaged. Turn it off once you're ready to transmit. The SWR guard still protects you while sending, too."}},
 
     {"h1": "The CW Decode Controls Reference"},

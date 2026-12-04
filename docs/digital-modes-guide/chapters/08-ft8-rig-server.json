@@ -41,6 +41,7 @@
         ["**Status line**", "Plain-language state (running, stopped, or an error).", "Read it if something doesn't connect."]
       ]
     }},
+    {"image": {"path": "images/08-rig-server-window.png", "caption": "The 'Rig Server (Hamlib / rigctl)' window: the Port box (4532), the 'Allow other computers on my network' toggle, Start/Stop, the connected-programs count, the address list to copy, and the status line."}},
     {"callout": {"kind": "important", "label": "Keep this window open while you operate FT8.", "text": "Closing the Rig Server window **stops the server**, and WSJT-X will lose the radio. Start it, leave it open beside WSJT-X, and stop it (or close it) when you're done."}},
 
     {"h1": "Pointing WSJT-X at IcomRigControl"},
@@ -54,6 +55,7 @@
       "Click **Test CAT**. The button should turn green and WSJT-X should read your radio's frequency. Click **Test PTT** to confirm it can key and unkey (it transmits briefly — make sure your antenna or a dummy load is connected).",
       "Click **OK**. WSJT-X now controls the radio through IcomRigControl."
     ]},
+    {"image": {"path": "images/08-wsjtx-radio-settings.png", "caption": "WSJT-X's Settings → Radio tab set for IcomRigControl: Rig = 'Hamlib NET rigctl', Network Server = 127.0.0.1:4532, PTT Method = CAT, with Test CAT showing green."}},
 
     {"h1": "Pointing N1MM+, JTDX, and fldigi"},
     {"bullets": [
@@ -66,6 +68,7 @@
 
     {"h1": "The Companion Programs Window"},
     {"p": "Rather than opening and setting up each program by hand, the dashboard has a **Companion Programs** button (REMOTE group) that gathers it in one place. It finds WSJT-X, N1MM+, and Ham Radio Deluxe on your computer, launches them, and — for WSJT-X — writes its config to point at IcomRigControl automatically. At the top it shows the exact **rig address** to enter (for example `127.0.0.1:4532`) and a reminder to start the Rig Server first. Below is one card per program with a **Program file** box (auto-filled, or paste the path if not found), a **Re-detect** button, a **Launch** button, and — on the WSJT-X card — a **'Point WSJT-X at IcomRigControl'** button."},
+    {"image": {"path": "images/08-companion-programs-window.png", "caption": "The Companion Programs window: the rig address to enter at the top, and one card per program (WSJT-X, N1MM+, HRD) with its Program file box, Re-detect and Launch buttons, and — on the WSJT-X card — the 'Point WSJT-X at IcomRigControl' button."}},
     {"callout": {"kind": "important", "label": "The one manual step for WSJT-X.", "text": "The 'Point WSJT-X at IcomRigControl' button sets the radio type and the network address (and makes a dated backup of your WSJT-X.ini first, changing only those two lines). It deliberately does **not** change WSJT-X's **PTT Method**, which is stored in a format unsafe to edit from outside WSJT-X. So the first time, open WSJT-X **Settings → Radio** and set **PTT Method** to **CAT**, then **Test CAT** and **Test PTT**. You do this only once. Also: **close WSJT-X before clicking the button** — WSJT-X rewrites its settings on exit, which would undo the change."}},
 
     {"h1": "The Rig Server Controls Reference"},

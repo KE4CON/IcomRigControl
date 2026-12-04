@@ -47,7 +47,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     private bool _isLogging;
 
     [ObservableProperty]
-    private string _loggingStatus = "Not logging";
+    private string _loggingStatus = "Activity log off";
 
     [ObservableProperty]
     private string _integrationsStatus = "Integrations: not started";
@@ -757,13 +757,13 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
             {
                 _logger.Stop();
                 IsLogging = false;
-                LoggingStatus = "Not logging";
+                LoggingStatus = "Activity log off";
             }
             else
             {
                 _logger.Start();
                 IsLogging = true;
-                LoggingStatus = $"Logging to {System.IO.Path.GetFileName(_logger.CurrentFilePath)}";
+                LoggingStatus = $"Activity log: {System.IO.Path.GetFileName(_logger.CurrentFilePath)}";
             }
         }
         catch (Exception ex)

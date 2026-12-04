@@ -6,6 +6,24 @@ in, so it can always be traced back in the git history.
 
 ---
 
+## 2026-12-04
+
+### Tests — cleared the four build warnings in the test project
+
+Housekeeping, no production-code change. The test project built clean except for four
+analyzer warnings; all are now gone (0 warnings).
+
+- **CwDecodeServiceTests / RadioInfoUdpBroadcasterTests** (xUnit1031): replaced the
+  blocking `Task.Result` reads — used after a `WhenAny` had already settled — with
+  `await` on the already-completed task. Same behavior, no blocking call.
+- **CivTcpServerTests** (CA2022, inexact read): the auth-handshake response was read
+  into a 64-byte buffer with the byte count ignored. Now reads exactly
+  `AuthSuccessResponse.Length` bytes via `ReadExactlyAsync` and asserts the handshake
+  actually returned `AUTH_OK` — silences the warning *and* tightens the test.
+- All three affected classes still pass (12/12).
+
+---
+
 ## 2026-12-03
 
 ### Performance — trimmed allocations/overhead in the real-time hot paths

@@ -39,6 +39,11 @@
                     Background="#2a2a2a" Foreground="White" Padding="12,6"
                     ToolTip.Tip="Save the decoded text to a file you can open and print."/>
 
+            <TextBlock Text="Speed" Foreground="Gray" VerticalAlignment="Center" Margin="10,0,0,0"/>
+            <ComboBox ItemsSource="{Binding Speeds}" SelectedItem="{Binding SelectedSpeed}"
+                      Width="100" IsEnabled="{Binding !IsReceiving}"
+                      ToolTip.Tip="PSK31 (standard), PSK63, or PSK125. Higher speeds are faster but wider and need a stronger, cleaner signal. Set before Start."/>
+
             <TextBlock Text="Center" Foreground="Gray" VerticalAlignment="Center" Margin="10,0,0,0"/>
             <NumericUpDown Value="{Binding CenterHz}" Minimum="300" Maximum="3000" Increment="10"
                            FormatString="0" Width="110"

@@ -72,6 +72,30 @@ public class PskDecoderRoundTripTests
         Assert.Contains(message, decoded);
     }
 
+    public static IEnumerable<object[]> Speeds() => new[]
+    {
+        new object[] { 31.25 },
+        new object[] { 62.5 },   // PSK63
+        new object[] { 125.0 },  // PSK125
+    };
+
+    [Theory]
+    [MemberData(nameof(Speeds))]
+    // The same engine, baud-parameterized: PSK63 and PSK125 are PSK31 at 2x/4x the symbol
+    // rate. Everything in the modulator/decoder scales with samples-per-symbol, so this
+    // confirms (not assumes) that the higher speeds round-trip at both sample rates.
+    public void ModulateThenDecode_RoundTrips_AtEachSpeed(double baud)
+    {
+        const string message = "CQ CQ DE KE4CON";
+        foreach (int sampleRate in new[] { 44100, 48000 })
+        {
+            var profile = new PskProfile(1000, baud);
+            float[] audio = PskModulator.Modulate(message, profile, sampleRate);
+            string decoded = PskDecoder.Decode(audio, profile, sampleRate);
+            Assert.Contains(message, decoded);
+        }
+    }
+
     [Theory]
     // Simulate the operator being tuned off center: modulate at a shifted audio center
     // and decode at the nominal 1000 Hz, so the decoder sees a real carrier offset.

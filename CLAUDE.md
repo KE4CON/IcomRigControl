@@ -831,8 +831,17 @@ PSK31 (in-app decode + keyboard transmit) — IMPLEMENTED 2026-12-04 (roadmap st
   green. NO new NuGet deps. HONEST LIMITATIONS (documented in User Manual ch.15): ~6 Hz AFC pull-in (not a
   substitute for tuning — tune close via the waterfall), single-signal (decodes the one nearest Center,
   not every signal in the passband), Send is whole-buffer (live char-by-char TX is the future refinement,
-  as it was for RTTY). REMAINING: confirm on real off-air PSK31 (the hardware session). NEXT per the
-  roadmap: PSK63/PSK125 (+QPSK) on the same baud-parameterized engine, then MT63, then Feld Hell.
+  as it was for RTTY). REMAINING: confirm on real off-air PSK31 (the hardware session).
+  PSK63 + PSK125 — IMPLEMENTED 2026-12-04 (the cheap baud-parameterized follow-on). A "Speed" ComboBox
+  (PSK31/PSK63/PSK125) in the PSK window drives PskDecodeViewModel.BuildProfile and is persisted as
+  AppSettings.PskBaud (load-then-modify); PskProfile.Bpsk63 (62.5 baud) / Bpsk125 (125 baud) already
+  existed. NO DSP changes were needed — the modulator/decoder scale with samples-per-symbol — and this
+  was CONFIRMED not assumed: a round-trip test at 31.25/62.5/125 baud passes at both 44.1k and 48k
+  (ModulateThenDecode_RoundTrips_AtEachSpeed). Decode AND transmit both honor the selected speed; Speed
+  is locked while receiving. 3 new test cases; full suite 661 green (one pre-existing TransceiverMemory
+  timing flake under full-suite load, passes in isolation and on re-run — unrelated to PSK). NEXT per the
+  roadmap: QPSK (NOT a baud change — 2 bits/symbol + convolutional coding + Viterbi decode, genuine new
+  work), then MT63, then Feld Hell.
 ## Version 2 List (deferred to v2 by the user 2026-08-15 — "put the rest on the version 2 list")
 These are the bigger "light years" ideas explicitly deferred to a version 2. Do NOT build in v1.
 - SATELLITE TRACKING + DOPPLER AUTO-TUNE: predict amateur-satellite passes (SGP4 + TLEs from Celestrak)

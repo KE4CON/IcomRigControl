@@ -891,7 +891,39 @@ MT63 (in-app transmit) — IMPLEMENTED 2026-12-04 (roadmap step after PSK; see [
   ComboBoxes (must match the far station), type + Send via AudioTransmitter so TransmitInhibited + the
   SWR guard gate keying, echoes ">> text". 12 tests (Walsh round-trip; FEC round-trip short/long; audio
   round-trip 500/1000/2000 × 44.1k/48k + long interleave; transmit-helper round-trip; carrier layout).
-  Full suite 682 green. Docs: User Manual ch.16. NEXT per the roadmap: Feld Hell (its own phase).
+  Full suite 682 green. Docs: User Manual ch.16.
+Feld Hell (in-app transmit) — IMPLEMENTED 2026-12-04 (the last mode on the roadmap; see
+  [[rig-server-roadmap]]). Classic Hellschreiber: a "fuzzy"/facsimile mode that PAINTS each
+  character as a dot raster (no character encoder, no FEC) by on-off-keying a single audio tone;
+  the receiving operator reads the letters as pictures, which is why it survives noise. TRANSMIT
+  side shipped (consistent with MT63's "transmit first"); live RECEIVE needs a scrolling raster
+  display + capture and is a separate later phase (its known-timing demodulator core is already
+  here). Radio-agnostic (7300/MK2/705), USB sound card, no external modem, no new NuGet.
+  GROUNDED vs fldigi (standing never-guess rule; fetched from GitHub like MT63): timing from
+  src/feld/feld.cxx MODE_FELDHELL — feldcolumnrate 17.5 col/s, FELD_COLUMN_LEN 14 rows/col →
+  245 px/s ("245 baud"), 7-col font → 2.5 char/s; OOK with ~4ms raised-cosine pixel edges
+  (OnShape/OffShape, hardkeying 0); tx_char framing — one blank column before each char, space =
+  4 blank columns, glyph columns scanned bottom-to-top (LSB-first over the 14-bit column), one
+  blank column after. The default font (FeldHellFont) is the feld7x7_14 table transcribed
+  VERBATIM from src/feld/Feld7x7-14.cxx (95 glyphs ' '..'~', each 14 rows × 16-bit; mechanically
+  diffed against source — 0 mismatches). NOTE: the glyph shapes are NOT a wire constant (the RX
+  paints whatever pixels arrive; any legible font works) — only the TIMING/geometry is
+  interop-critical. CivEngine: FeldHellFont (table + GetColumn replicating get_font_data's
+  end-of-glyph -1 rule, row0 = bottom), FeldHellProfile (ColumnRate/ColumnRows/PixelRate/
+  EdgeRiseSec, CenterHz default 1500), FeldHellModulator (BuildColumns framing → ToPixels →
+  OOK render: continuous carrier, per-pixel Amp = OnShape if rising / OffShape if falling / cur
+  otherwise, rising-edge precedence exactly as fldigi send_symbol), FeldHellDemodulator
+  (known-timing: per-pixel single-bin Goertzel at CenterHz → AGC threshold → regroup into 14-row
+  columns; the sync-free core the RX phase will call). Services/UI: AppSettings.FeldHellCenterHz
+  (load-then-modify); FeldHellTransmitViewModel + FeldHellTransmitWindow ("Feld-Hell Transmit"
+  button in DECODE & KEYER) — Tone box + type/Send via AudioTransmitter so TransmitInhibited +
+  the SWR guard gate keying, echoes ">> text". 8 tests (GetColumn 'I' shape+width + blank/
+  out-of-range; full-ASCII coverage = 95; exact raster round-trip "HELLO 73" @44.1k/48k +
+  "CQ de KE4CON"; 245-baud/180-spp timing). Full suite 690 green. Docs: User Manual ch.17.
+  ROADMAP COMPLETE: Feld Hell was the last in-app digital mode on [[rig-server-roadmap]]. NEXT
+  (user-approved, its own session, after this merges): the standalone Digital Modes Operating
+  Guide [[digital-modes-guide]]. Remaining mode backlog (NOT scheduled): SSTV, RTTY-contesting
+  ergonomics — see the backlog section; and Feld-Hell RECEIVE whenever a raster display is wanted.
 ## Version 2 List (deferred to v2 by the user 2026-08-15 — "put the rest on the version 2 list")
 These are the bigger "light years" ideas explicitly deferred to a version 2. Do NOT build in v1.
 - SATELLITE TRACKING + DOPPLER AUTO-TUNE: predict amateur-satellite passes (SGP4 + TLEs from Celestrak)

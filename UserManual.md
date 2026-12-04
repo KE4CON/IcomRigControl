@@ -23,8 +23,9 @@
 14. Rig Server (Use This Radio From WSJT-X, N1MM+, and Other Programs)
 15. PSK31 Digital Mode (Decode and Transmit)
 16. MT63 Digital Mode (Transmit)
-17. Field / EMCOMM Deployment Notes
-18. Revision History
+17. Feld-Hell Digital Mode (Transmit)
+18. Field / EMCOMM Deployment Notes
+19. Revision History
 
 ---
 
@@ -672,7 +673,50 @@ Transmit always honors the master **TX-Inhibit** safety switch and the **SWR (St
 
 ---
 
-## 17. Field / EMCOMM Deployment Notes
+## 17. Feld-Hell Digital Mode (Transmit)
+
+**Quick version:** Feld-Hell (also written "Feld Hell" or "Hellschreiber") is a wonderfully old-fashioned text mode that does not send letters as data at all - it *paints* them, dot by dot, the way an old fax machine draws a picture. The receiving station's screen shows the letters as little pictures made of dots, which the human eye reads straight off the screen. Because a person reads the picture, Feld-Hell stays readable in noise and interference that can defeat "smarter" modes - there is nothing to decode wrong, you just read it. IcomRigControl can **send** Feld-Hell with no extra software and no external modem. Open the **Feld-Hell Transmit** button in the DECODE & KEYER group on the main dashboard, set your radio to Upper Sideband (USB), type a line, and click **Send**. (Reading Feld-Hell off the air needs a scrolling picture display and is planned for a later version; this release sends it.)
+
+Feld-Hell was invented by Rudolf Hell in the 1920s-30s (the name "Hell" is the inventor's surname, not the English word). A character is drawn on a small grid - 7 dots wide by 7 dots tall - and sent one vertical column at a time, left to right, by switching a single audio tone on and off (on = a dot, off = a gap). This is called **On-Off Keying (OOK)**. The whole thing runs at a steady **245 dots per second**, which works out to about **2.5 characters per second** - deliberately slow and sturdy. Feld-Hell is about as wide as a narrow CW (Morse) signal, so it is a polite, narrow mode.
+
+### 17.1 Opening the window
+
+On the main dashboard, in the **DECODE & KEYER** group, click **Feld-Hell Transmit**. A non-modal window opens, so the main dashboard - meters, the transmit indicator, the PTT (Push-To-Talk) controls, and the red TX-Inhibit banner if it's on - stays visible beside it.
+
+### 17.2 Transmitting
+
+1. Put the radio in **USB** (Upper Sideband). Feld-Hell is operated on USB on every band. Tune so your signal lands in a clear spot - Feld-Hell is narrow, so it fits where CW does.
+2. Check the **Tone** box. This is the audio pitch, in Hertz (Hz), that the dots are keyed on. The default **1500 Hz** is the usual Feld-Hell tone; the other station only needs to be roughly on the same pitch, because a human is reading the picture (there is no exact tuning to get wrong). The value is saved as your default.
+3. Type your text in the box at the bottom of the window.
+4. Click **Send**. IcomRigControl keys the radio, paints your text as Feld-Hell tones, and unkeys automatically. The sent text is echoed into the window prefixed with ">>" so you have a record of what went out.
+
+**Controls:**
+
+| Control | What it does |
+|---|---|
+| **Tone (Hz)** | The audio pitch the dots are keyed on. Default 1500 Hz. Locked while sending. Saved as your default. |
+| **Clear** | Empties the sent-text area. |
+| **Type box + Send** | Type a line and click Send to transmit it as one over. The text is echoed with ">>". |
+
+Transmit always honors the master **TX-Inhibit** safety switch and the **SWR (Standing Wave Ratio) guard** (sections 2 and 18). If transmit is inhibited, Send does nothing and the status line tells you so - nothing can key the radio while the red banner is showing.
+
+### 17.3 Honest limitations
+
+- **Transmit only, for now.** This release sends Feld-Hell; reading it off the air (which needs a scrolling picture display) is a planned later version. You can call CQ and send on a Feld-Hell frequency today, but you will need another program (or a later IcomRigControl update) to see what comes back.
+- **Send is whole-buffer.** Clicking Send transmits the text you've typed as one over; it is not yet a live "type while transmitting" terminal.
+- **Keep the drive low.** As with every audio mode, set the computer's output and the radio's audio-input gain so the radio's ALC (Automatic Level Control) is barely moving. Feld-Hell's clean, narrow signal depends on low, undistorted drive; over-driving it makes the dots smear and the text hard to read at the far end.
+
+### 17.4 Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| The other station says my text is hard to read | Lower your transmit audio drive until ALC barely moves. Smeared or doubled dots are almost always over-drive. |
+| Send does nothing / status says inhibited | The red **TX-Inhibit** banner is on (section 2), or the SWR guard tripped (section 18). Clear the inhibit once it's safe to transmit. |
+| The other station can't find my signal | Feld-Hell is narrow - make sure you told them the exact frequency. Unlike voice, there's no wide signal to stumble onto. |
+
+---
+
+## 18. Field / EMCOMM Deployment Notes
 
 - Resilient local QSO logging is deliberate EMCOMM-style redundancy - your log is never dependent on any external program being available.
 - The headless server mode (section 9) is designed for exactly this kind of deployment: a Pi at the radio, reachable over 44Net/AMPRNet or a local mesh/VPN, with the operator's desktop app connecting remotely.
@@ -682,7 +726,7 @@ Transmit always honors the master **TX-Inhibit** safety switch and the **SWR (St
 
 ---
 
-## 18. Revision History
+## 19. Revision History
 
 2026-07-14: Initial manual created, covering Phases 1 through 8f.
 2026-07-17: Full rewrite covering Phase 8's complete state, Phase 9, and Phase 10.
@@ -691,6 +735,7 @@ Transmit always honors the master **TX-Inhibit** safety switch and the **SWR (St
 2026-12-03: UI theming + dashboard updates. Documented the new Settings → Appearance section (11 theme styles, Light/Dark mode, 10 accents, and the optional custom Light-mode background color wheel); the forgiving frequency entry and radio-aware one-click band buttons (2.2); the station clock with day/date/time on a readable panel (2.1); the renamed "Start Activity Log" button (2.7, 4); and the IC-705 CI-V address (1.4). Also restored sections 6, 7, 8, and 9.1-9.2, which a prior truncation had silently dropped (section 5.3 had been spliced onto the tail of 9.2): section 6 (EMMCOM Field Comms Server Integration) is restored as a short note that the integration was retired 2026-08-15, and sections 7 (QSO Logging and Contest Mode), 8 (External Program Integration), and 9.1-9.2 (Remote/Network Mode overview and starting the headless server) are rewritten from the current app and source.
 2026-07-18: Discovered the prior revision had been silently truncated (missing sections 1 through most of 9, both locally and on GitHub) - full rewrite from scratch to restore complete content, plus updates for Phase 10's macOS completion (afplay-based audio, confirmed working live) and the ARRL RTTY Roundup contest addition.
 2026-12-04: Added Chapter 14, "Rig Server (Use This Radio From WSJT-X, N1MM+, and Other Programs)" - IcomRigControl can now act as a Hamlib NET rigctl server (default `127.0.0.1:4532`, localhost-only by default), so WSJT-X, N1MM+, JTDX, fldigi, Log4OM, and similar programs can use it as their radio while it keeps running its waterfall, logging, and decoders. Documents the Rig Server window, the step-by-step setup for WSJT-X and N1MM+, the headless `--rigctldport` Pi option, the localhost-default security posture, and that TX-Inhibit / the SWR guard still protect transmit. Also added section 13.8 on using HRD's DM780, Satellite, and Logbook alongside IcomRigControl (Logbook needs no control cable; DM780/Satellite need HRD's own second CAT path via the MK2's dual ports or com0com + a splitter), and a new "Approach E" in 13.3 pointing to the rig server as the recommended way to share the radio with WSJT-X/N1MM+.
+2026-12-04: Added Chapter 17, "Feld-Hell Digital Mode (Transmit)" - a new **Feld-Hell Transmit** button in the DECODE & KEYER group opens a non-modal keyboard-transmit window that sends classic Feld-Hell (the dot-raster "fuzzy" mode) off the radio's transmit audio with no external software or modem. Documents the single Tone (Hz) control, the send steps, the honest limitations (transmit only for now - receive needs a picture display and is a later version - whole-buffer Send, low-drive requirement), and a troubleshooting table. Transmit honors TX-Inhibit and the SWR guard. Chapters 18 (Field / EMCOMM) and 19 (Revision History) renumbered accordingly.
 2026-12-04: Added Chapter 16, "MT63 Digital Mode (Transmit)" - a new **MT63 Transmit** button in the DECODE & KEYER group opens a non-modal keyboard-transmit window that sends MT63 (the rugged 64-tone EMCOMM text mode) off the radio's transmit audio with no external software or modem. Documents the Bandwidth (500/1000/2000 Hz) and Interleave (Short/Long) pickers that must match the other station, the send steps, the honest limitations (transmit only for now - receive is a later version - whole-buffer Send, high peak-to-average drive, wide signal), and a troubleshooting table. Transmit honors TX-Inhibit and the SWR guard. Chapters 17 (Field / EMCOMM) and 18 (Revision History) renumbered accordingly.
 2026-12-04: Chapter 15 - added **QPSK31** to the mode picker (the control, formerly labeled "Speed", is now "Mode"). QPSK31 is PSK31 with convolutional error correction, Viterbi-decoded, so it copies better in noise; documented that it is sideband-sensitive (USB, both stations on QPSK31) in the chapter intro, the receive steps, and the controls table.
 2026-12-04: Chapter 15 - added the **Speed** picker (PSK31 / PSK63 / PSK125) to the PSK window. The same decode-and-transmit engine now runs at 2x (PSK63) and 4x (PSK125) the symbol rate; documented in the chapter intro, the receive steps, the controls table (new Speed row), and the transmit section (both stations must use the same speed; higher speeds are wider and need a cleaner signal). Saved as a default (`PskBaud`).

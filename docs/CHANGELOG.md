@@ -8,6 +8,31 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-04
 
+### Feld-Hell transmit — the classic dot-raster mode, no extra software
+
+Added in-app **Feld-Hell transmit**. A new **Feld-Hell Transmit** button in the DECODE &
+KEYER group opens a keyboard-transmit window: type and **Send**. Feld-Hell (Hellschreiber)
+doesn't encode characters — it *paints* them as a 7×7 dot raster, scanned one column at a
+time, on-off-keying a single audio tone, so the receiving operator reads the letters as
+little pictures. That's why it stays legible in noise. IcomRigControl paints the audio
+itself — no external modem, radio-agnostic (7300/MK2/705).
+
+- **Transmit first (by design).** Ships the font + modulator, verified by an exact
+  text→paint→envelope-demodulate→raster round-trip at 44.1k/48k. The live receive side needs a
+  scrolling raster display and is a separate later phase (its known-timing demodulator core is
+  already here).
+- **Grounded, not guessed (standing rule):** the timing (245 baud = 14 rows × 17.5 columns/sec,
+  ~4 ms raised-cosine pixel edges) and the `tx_char` framing (blank column around each char,
+  space = 4 blank columns, bottom-to-top column scan) are taken from fldigi's `feld.cxx`; the
+  default glyph font is transcribed **verbatim** from fldigi's `Feld7x7-14.cxx` (95 glyphs,
+  mechanically diffed against the source — zero mismatches).
+- Transmit honors **TX-Inhibit** and the **SWR guard** (routed through `AudioTransmitter`).
+  Tone persists (`FeldHellCenterHz`, load-then-modify).
+- New files: CivEngine `FeldHellFont`, `FeldHellProfile`, `FeldHellModulator`,
+  `FeldHellDemodulator`; UI `FeldHellTransmitViewModel` + `FeldHellTransmitWindow`. 8 Feld-Hell
+  tests (font column extraction, space framing, raster round-trip ×3, timing). No new NuGet deps.
+- Docs: User Manual new Chapter 17; CLAUDE.md feature entry.
+
 ### MT63 transmit — the rugged 64-tone EMCOMM text mode, no extra software
 
 Added in-app **MT63 transmit**. A new **MT63 Transmit** button in the DECODE & KEYER

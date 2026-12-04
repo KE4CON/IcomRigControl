@@ -735,6 +735,17 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     }
 
     [RelayCommand]
+    private void OpenFeldHellTransmit()
+    {
+        var feldViewModel = new FeldHellTransmitViewModel(_settingsService, _transceiver, _audioPlayer);
+        var feldWindow = new Views.FeldHellTransmitWindow
+        {
+            DataContext = feldViewModel
+        };
+        feldWindow.Show();
+    }
+
+    [RelayCommand]
     private void OpenAprsReceive()
     {
         if (_aprsBeaconService == null) return;

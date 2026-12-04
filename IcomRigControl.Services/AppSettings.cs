@@ -127,6 +127,10 @@ public class AppSettings
     public int Mt63BandwidthHz { get; set; } = 1000;
     public bool Mt63LongInterleave { get; set; } = false;
 
+    // Feld-Hell transmit: the audio tone (Hz) the on-off-keyed carrier sits on. 1500 Hz is
+    // fldigi's default Feld-Hell pitch; both stations just need to be roughly on the same tone.
+    public double FeldHellCenterHz { get; set; } = 1500;
+
     // Station-ID reminder (FCC §97.119 — identify at least every 10 minutes).
     public bool IdTimerEnabled { get; set; } = false;
     public int IdTimerMinutes { get; set; } = 10;

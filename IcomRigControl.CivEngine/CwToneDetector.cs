@@ -28,7 +28,11 @@ public sealed class CwToneDetector
     private readonly int _hop;
     private readonly double _hopSeconds;
 
-    private readonly List<float> _buffer = new();
+    // Backed by a reusable array (not a List) so the per-window Goertzel runs over
+    // a Span with direct indexing rather than List's indexer, and the consumed
+    // prefix is dropped with one Array.Copy compaction per Feed.
+    private float[] _buffer = new float[0];
+    private int _count;
     private int _pos;
 
     private bool _seeded;
@@ -53,12 +57,15 @@ public sealed class CwToneDetector
     /// Feeds a chunk of float audio (-1..1). Returns any segments completed by it.
     public IEnumerable<CwSegment> Feed(float[] samples)
     {
-        _buffer.AddRange(samples);
+        EnsureCapacity(_count + samples.Length);
+        Array.Copy(samples, 0, _buffer, _count, samples.Length);
+        _count += samples.Length;
+
         var completed = new List<CwSegment>();
 
-        while (_pos + _window <= _buffer.Count)
+        while (_pos + _window <= _count)
         {
-            double mag = Math.Sqrt(GoertzelPower(_buffer, _pos, _window, _pitchHz, _sampleRate));
+            double mag = Math.Sqrt(GoertzelPower(_buffer.AsSpan(_pos, _window), _pitchHz, _sampleRate));
             _pos += _hop;
 
             bool down = Decide(mag);
@@ -77,10 +84,20 @@ public sealed class CwToneDetector
         // Drop the samples we've fully hopped past; keep the remainder.
         if (_pos > 0)
         {
-            _buffer.RemoveRange(0, _pos);
+            int remaining = _count - _pos;
+            if (remaining > 0) Array.Copy(_buffer, _pos, _buffer, 0, remaining);
+            _count = remaining;
             _pos = 0;
         }
         return completed;
+    }
+
+    private void EnsureCapacity(int needed)
+    {
+        if (_buffer.Length >= needed) return;
+        int newLen = Math.Max(_buffer.Length * 2, _window * 2);
+        while (newLen < needed) newLen *= 2;
+        Array.Resize(ref _buffer, newLen);
     }
 
     /// Emits the final in-progress segment. Call once at end of stream.
@@ -115,14 +132,14 @@ public sealed class CwToneDetector
         return mag > onThresh;
     }
 
-    private static double GoertzelPower(List<float> x, int start, int count, double freq, int sampleRate)
+    private static double GoertzelPower(ReadOnlySpan<float> x, double freq, int sampleRate)
     {
         double w = 2 * Math.PI * freq / sampleRate;
         double coeff = 2 * Math.Cos(w);
         double s1 = 0, s2 = 0;
-        for (int i = 0; i < count; i++)
+        for (int i = 0; i < x.Length; i++)
         {
-            double s0 = x[start + i] + coeff * s1 - s2;
+            double s0 = x[i] + coeff * s1 - s2;
             s2 = s1;
             s1 = s0;
         }

@@ -476,6 +476,17 @@ Phase 10: APRS beacon over HF — FULLY COMPLETE ON BOTH WINDOWS AND MACOS. Conf
   aprs.fi DOES surface HF APRS (igates gateway HF packets to APRS-IS just like VHF),
   so the per-station link is genuinely useful. Bit-sync for off-air timing drift is exercised by
   the sweep; real-hardware tuning of the process window/interval is a testing-session refinement.
+  PERF BACKLOG (deferred 2026-12-03, do during the HF-APRS hardware session, NOT before):
+  AprsReceiver.DecodePackets finds packets by brute force — it re-runs the ENTIRE AfskDemodulator
+  pass once per bit-phase (samplesPerBit passes, ~147 at 44.1k/300-baud), ~100x the DSP of a single
+  pass. Only runs while HF-APRS RX is on, every ~2s, so it's fine on a desktop but is the heaviest
+  thing the app does on a Pi. The real fix is a transition-tracking DPLL bit-sync (one pass, and more
+  tolerant of timing drift, so it should also decode real signals BETTER). DELIBERATELY DEFERRED
+  because HF-APRS receive has never been confirmed on real off-air audio yet: rewriting the decoder's
+  core before its first real-world validation risks reworking it twice (Rule #1). Do the DPLL in the
+  hardware session, where the speedup AND the decode-quality win can be proven against real packets
+  instead of only synthetic ones. (Already done 2026-12-03: the cheap, safe hot-path wins —
+  FrameAccumulator array-backing, CwToneDetector Span Goertzel, AprsReceiveService capacity reserve.)
   COEXISTENCE SUPPORT (2026-08-15): to run IcomRigControl and APRS-Command on the same radio
   cleanly, added a central Receive-Only / TX-Inhibit guard on Transceiver
   (TransmitInhibited) — when on, NO path can key the radio (PTT, CW 17, voice 28, beacon,

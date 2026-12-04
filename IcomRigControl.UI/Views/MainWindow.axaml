@@ -4,6 +4,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="using:IcomRigControl.UI.ViewModels"
         xmlns:views="using:IcomRigControl.UI.Views"
+        xmlns:rig="using:IcomRigControl.RigModel"
         mc:Ignorable="d" d:DesignWidth="520" d:DesignHeight="980"
         x:Class="IcomRigControl.UI.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
@@ -141,7 +142,8 @@
 
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="8">
             <TextBox Text="{Binding FrequencyInput}" Width="150"
-                     PlaceholderText="14074000" FontFamily="Courier New"/>
+                     PlaceholderText="14.074 (MHz)" FontFamily="Courier New"
+                     ToolTip.Tip="Type megahertz, e.g. 14.074 — trailing zeros don't matter. A full Hz number (14074000) or kHz (14074) also work."/>
             <Button Classes="tool" Content="Set Freq" Command="{Binding SetFrequencyCommand}" Width="80"/>
         </StackPanel>
 
@@ -169,6 +171,27 @@
                                     CommandParameter="{Binding}"
                                     Width="55" Height="32"
                                     Margin="3" Padding="4" FontSize="12"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <!-- Band buttons: tune to the center of any band this radio covers.
+                     The list is radio-aware (the IC-705 adds 2 m / 70 cm). -->
+                <TextBlock Text="{Binding BandsHeader}" Foreground="{DynamicResource ThemeMuted}"
+                           FontSize="11" HorizontalAlignment="Center" Margin="0,10,0,2"/>
+                <ItemsControl ItemsSource="{Binding Bands}" HorizontalAlignment="Center">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel HorizontalAlignment="Center" MaxWidth="440"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="rig:Band">
+                            <Button Classes="tool" Content="{Binding Label}"
+                                    Command="{Binding $parent[ItemsControl].((vm:MainWindowViewModel)DataContext).TuneToBandCommand}"
+                                    CommandParameter="{Binding}"
+                                    Width="52" Height="30" Margin="3" Padding="2" FontSize="12"
+                                    ToolTip.Tip="Tune to the center of this band"/>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>

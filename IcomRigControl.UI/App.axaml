@@ -2,12 +2,77 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="IcomRigControl.UI.App"
              xmlns:local="using:IcomRigControl.UI"
+             xmlns:theme="using:IcomRigControl.UI.Theming"
              RequestedThemeVariant="Default">
-             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+             <!-- RequestedThemeVariant is set at runtime by ThemeManager (Light/Dark). -->
     <Application.DataTemplates>
         <local:ViewLocator/>
     </Application.DataTemplates>
+
+    <Application.Resources>
+        <!-- Fallback/design-time values (Soft · Light · Amber). ThemeManager
+             overwrites every Theme* key at startup and whenever the user changes
+             the theme in Settings, so the whole app re-skins live. -->
+        <SolidColorBrush x:Key="ThemeBg" Color="#e1d4b7"/>
+        <SolidColorBrush x:Key="ThemePanel" Color="#efe8d6"/>
+        <SolidColorBrush x:Key="ThemePanelBorder" Color="#00000000"/>
+        <SolidColorBrush x:Key="ThemeText" Color="#3a3324"/>
+        <SolidColorBrush x:Key="ThemeSubtext" Color="#6e6448"/>
+        <SolidColorBrush x:Key="ThemeMuted" Color="#978a68"/>
+        <SolidColorBrush x:Key="ThemeButton" Color="#f3ecdb"/>
+        <SolidColorBrush x:Key="ThemeButtonBorder" Color="#d6c9a6"/>
+        <SolidColorBrush x:Key="ThemeButtonText" Color="#3a3324"/>
+        <SolidColorBrush x:Key="ThemeLcd" Color="#ddd0b4"/>
+        <SolidColorBrush x:Key="ThemeFreq" Color="#2c2718"/>
+        <SolidColorBrush x:Key="ThemeAccent" Color="#f5b324"/>
+        <SolidColorBrush x:Key="ThemeAccentText" Color="#7f5c0e"/>
+        <SolidColorBrush x:Key="ThemeOnAccent" Color="#0a0f16"/>
+        <SolidColorBrush x:Key="ThemeDanger" Color="#cc0000"/>
+        <SolidColorBrush x:Key="ThemeWarning" Color="#d97706"/>
+    </Application.Resources>
+
     <Application.Styles>
         <FluentTheme />
+
+        <!-- Every window fits the screen it opens on (clamps + re-centers). -->
+        <Style Selector="Window">
+            <Setter Property="theme:WindowFit.AutoFit" Value="True"/>
+        </Style>
+
+        <!-- Center the text on every button and toggle button by default, so a
+             wider-than-the-label button (fixed Width, stretched columns) still
+             shows its text centered rather than pinned to the left edge. -->
+        <Style Selector="Button">
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="ToggleButton">
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <!-- A themed card/panel. Use Classes="panel" on a Border. -->
+        <Style Selector="Border.panel">
+            <Setter Property="Background" Value="{DynamicResource ThemePanel}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemePanelBorder}"/>
+            <Setter Property="BorderThickness" Value="{DynamicResource ThemeBorderThickness}"/>
+            <Setter Property="CornerRadius" Value="{DynamicResource ThemeRadius}"/>
+            <Setter Property="BoxShadow" Value="{DynamicResource ThemePanelShadow}"/>
+        </Style>
+
+        <!-- A themed action/tool button. Use Classes="tool" on a Button.
+             Replaces the dozens of repeated per-button hover styles. -->
+        <Style Selector="Button.tool">
+            <Setter Property="Background" Value="{DynamicResource ThemeButton}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeButtonText}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeButtonBorder}"/>
+            <Setter Property="BorderThickness" Value="{DynamicResource ThemeBorderThickness}"/>
+            <Setter Property="CornerRadius" Value="{DynamicResource ThemeButtonRadius}"/>
+            <Setter Property="Padding" Value="10,6"/>
+        </Style>
+        <Style Selector="Button.tool:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
+        </Style>
     </Application.Styles>
 </Application>

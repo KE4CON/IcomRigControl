@@ -13,6 +13,9 @@ public partial class MainWindow : Window
         DataContextChanged += OnDataContextChanged;
     }
 
+    // Window-fit-to-screen is now applied app-wide to every window via the
+    // WindowFit behavior (see App.axaml), so no per-window clamp is needed here.
+
     private void OnDataContextChanged(object? sender, System.EventArgs e)
     {
         if (DataContext is MainWindowViewModel vm)

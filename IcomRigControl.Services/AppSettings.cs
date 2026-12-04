@@ -21,6 +21,24 @@ public class AppSettings
     /// takes effect on the next app start (the Transceiver is built at startup).
     public string RadioModel { get; set; } = "IC7300";
 
+    // ── Appearance / theme ───────────────────────────────────────────────
+    // The look of the whole app, chosen in Settings and applied live + on start.
+    // ThemeStyle is one of: Modern, Sdr, Hardware, Retro, Minimal, Contrast,
+    // Soft, Blueprint, Tactical, Nord, Night. ThemeMode is "Light" or "Dark"
+    // (ignored by the Night style, which is always dark red). AccentColor is a
+    // named highlight: Cyan, Blue, Teal, Green, Lime, Amber, Orange, Red, Pink,
+    // Purple (ignored by the Night style). Defaults chosen by the owner:
+    // Soft raised · Light · Amber.
+    public string ThemeStyle { get; set; } = "Soft";
+    public string ThemeMode { get; set; } = "Light";
+    public string AccentColor { get; set; } = "Amber";
+    // Optional custom page background for LIGHT mode, chosen from the color wheel
+    // in Settings. Stored as a "#RRGGBB" hex string; empty means "use the chosen
+    // style's own light background" (the warm sand default for Soft). Ignored in
+    // Dark mode and by the Night style. When set, it overrides only the page
+    // background — panels, text, and accents stay the style's values.
+    public string CustomLightBackground { get; set; } = "";
+
     // ── Phase 9: Radio connection mode ──────────────────────────────────
     /// "Demo" (default, no hardware needed), "Serial" (local USB-connected
     /// radio), or "Remote" (connect over TCP to a CivTcpServer, e.g. a Pi

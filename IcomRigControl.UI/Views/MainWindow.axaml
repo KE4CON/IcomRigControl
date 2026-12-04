@@ -4,12 +4,14 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="using:IcomRigControl.UI.ViewModels"
         xmlns:views="using:IcomRigControl.UI.Views"
-        mc:Ignorable="d" d:DesignWidth="500" d:DesignHeight="980"
+        mc:Ignorable="d" d:DesignWidth="520" d:DesignHeight="980"
         x:Class="IcomRigControl.UI.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
         Title="IcomRigControl"
-        Width="500" Height="980"
-        Background="#1a1a1a">
+        Width="560" Height="920"
+        MinWidth="380" MinHeight="400"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource ThemeBg}">
 
     <Design.DataContext>
         <vm:MainWindowViewModel/>
@@ -19,7 +21,7 @@
     <StackPanel Margin="20" Spacing="16">
 
         <!-- Unmissable receive-only banner. Only visible when TX is inhibited. -->
-        <Border Background="#cc0000" CornerRadius="4" Padding="10,8"
+        <Border Background="{DynamicResource ThemeDanger}" CornerRadius="4" Padding="10,8"
                 IsVisible="{Binding TransmitInhibited}">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
                 <TextBlock Text="⛔" FontSize="20" VerticalAlignment="Center"/>
@@ -30,33 +32,94 @@
             </StackPanel>
         </Border>
 
+        <!-- Tools, grouped by function, across the top. -->
+        <WrapPanel HorizontalAlignment="Center">
+            <WrapPanel.Styles>
+                <Style Selector="WrapPanel > StackPanel">
+                    <Setter Property="Margin" Value="10,0,10,6"/>
+                </Style>
+                <Style Selector="WrapPanel > StackPanel > TextBlock">
+                    <Setter Property="Foreground" Value="{DynamicResource ThemeMuted}"/>
+                    <Setter Property="FontSize" Value="11"/>
+                    <Setter Property="FontWeight" Value="Bold"/>
+                    <Setter Property="Margin" Value="2,0,0,4"/>
+                </Style>
+                <Style Selector="WrapPanel > StackPanel > WrapPanel > Button">
+                    <Setter Property="Margin" Value="0,0,6,6"/>
+                </Style>
+            </WrapPanel.Styles>
+
+            <StackPanel>
+                <TextBlock Text="LOGGING"/>
+                <WrapPanel>
+                    <Button Classes="tool" Content="QSO Logger" Command="{Binding OpenQsoLoggerCommand}"/>
+                    <Button Classes="tool" Content="Memory Editor" Command="{Binding OpenMemoryEditorCommand}"/>
+                    <Button Classes="tool" Content="Awards" Command="{Binding OpenAwardsCommand}"/>
+                </WrapPanel>
+            </StackPanel>
+
+            <StackPanel>
+                <TextBlock Text="DECODE &amp; KEYER"/>
+                <WrapPanel>
+                    <Button Classes="tool" Content="CW Decode" Command="{Binding OpenCwDecodeCommand}"/>
+                    <Button Classes="tool" Content="RTTY Decode" Command="{Binding OpenRttyDecodeCommand}"/>
+                    <Button Classes="tool" Content="Keyer" Command="{Binding OpenCwKeyerCommand}"/>
+                </WrapPanel>
+            </StackPanel>
+
+            <StackPanel>
+                <TextBlock Text="DX &amp; PROPAGATION"/>
+                <WrapPanel>
+                    <Button Classes="tool" Content="DX Cluster" Command="{Binding OpenDxClusterCommand}"/>
+                    <Button Classes="tool" Content="Propagation" Command="{Binding OpenPropagationCommand}"/>
+                    <Button Classes="tool" Content="Grey Line" Command="{Binding OpenGreyLineCommand}"/>
+                </WrapPanel>
+            </StackPanel>
+
+            <StackPanel>
+                <TextBlock Text="REMOTE"/>
+                <WrapPanel>
+                    <Button Classes="tool" Content="Phone / Tablet" Command="{Binding OpenWebRemoteCommand}"/>
+                    <Button Classes="tool" Content="Remote Audio" Command="{Binding OpenRemoteAudioCommand}"/>
+                </WrapPanel>
+            </StackPanel>
+
+            <StackPanel>
+                <TextBlock Text="TOOLS &amp; SETUP"/>
+                <WrapPanel>
+                    <Button Classes="tool" Content="Band DVR" Command="{Binding OpenBandDvrCommand}"/>
+                    <Button Classes="tool" Content="Scheduler" Command="{Binding OpenSchedulerCommand}"/>
+                    <Button Classes="tool" Content="HF APRS" Command="{Binding OpenAprsReceiveCommand}"/>
+                    <Button Classes="tool" Content="Settings" Command="{Binding OpenSettingsCommand}"/>
+                </WrapPanel>
+            </StackPanel>
+        </WrapPanel>
+
         <!-- Clock (local + UTC) and the FCC 10-minute station-ID reminder -->
         <Grid ColumnDefinitions="*,Auto">
             <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-                <TextBlock Text="{Binding Clock.LocalTime}" Foreground="#00ff88" FontFamily="Courier New" FontSize="14"/>
-                <TextBlock Text="{Binding Clock.UtcTime, StringFormat='UTC {0}'}" Foreground="#88ccff" FontFamily="Courier New" FontSize="14"/>
-                <Button Content="⟳" Command="{Binding Clock.CheckTimeCommand}" Padding="6,0"
-                        Background="#2a2a2a" Foreground="White"
+                <TextBlock Text="{Binding Clock.LocalTime}" Foreground="{DynamicResource ThemeAccentText}" FontFamily="Courier New" FontSize="14" FontWeight="Bold"/>
+                <TextBlock Text="{Binding Clock.UtcTime, StringFormat='UTC {0}'}" Foreground="{DynamicResource ThemeSubtext}" FontFamily="Courier New" FontSize="14" FontWeight="Bold"/>
+                <Button Classes="tool" Content="⟳" Command="{Binding Clock.CheckTimeCommand}" Padding="6,0"
                         ToolTip.Tip="Check the PC clock against internet time"/>
-                <TextBlock Text="{Binding Clock.TimeSyncStatus}" Foreground="Gray" FontSize="11" VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding Clock.TimeSyncStatus}" Foreground="{DynamicResource ThemeMuted}" FontSize="11" VerticalAlignment="Center"/>
             </StackPanel>
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
-                <TextBlock Text="{Binding Clock.IdCountdown}" Foreground="Gray" FontFamily="Courier New"
+                <TextBlock Text="{Binding Clock.IdCountdown}" Foreground="{DynamicResource ThemeMuted}" FontFamily="Courier New"
                            VerticalAlignment="Center" IsVisible="{Binding Clock.IdTimerEnabled}"/>
                 <ToggleButton IsChecked="{Binding Clock.IdTimerEnabled}" Content="ID timer"
+                              Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeButtonText}"
                               ToolTip.Tip="FCC §97.119: identify at least every 10 minutes. Reminds you when it's due.">
                     <ToggleButton.Styles>
-                        <Style Selector="ToggleButton">
-                            <Setter Property="Background" Value="#2a2a2a"/><Setter Property="Foreground" Value="White"/><Setter Property="Padding" Value="8,4"/>
-                        </Style>
+                        <Style Selector="ToggleButton"><Setter Property="Padding" Value="8,4"/></Style>
                         <Style Selector="ToggleButton:checked /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#00ff88"/><Setter Property="TextBlock.Foreground" Value="Black"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/><Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                         </Style>
                         <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#3a3a3a"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/><Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                         </Style>
                         <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#33ffa2"/><Setter Property="TextBlock.Foreground" Value="Black"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/><Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                         </Style>
                     </ToggleButton.Styles>
                 </ToggleButton>
@@ -64,7 +127,7 @@
         </Grid>
 
         <!-- Unmissable "you must identify" banner -->
-        <Border Background="#d97706" CornerRadius="4" Padding="10,8" IsVisible="{Binding Clock.IdDue}">
+        <Border Background="{DynamicResource ThemeWarning}" CornerRadius="4" Padding="10,8" IsVisible="{Binding Clock.IdDue}">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="12">
                 <TextBlock Text="📢 IDENTIFY YOUR STATION — 10-minute FCC ID is due"
                            Foreground="Black" FontWeight="Bold" FontSize="14" VerticalAlignment="Center"/>
@@ -74,31 +137,23 @@
         </Border>
 
         <TextBlock Text="{Binding StatusMessage}"
-                   Foreground="Gray" FontSize="12" HorizontalAlignment="Center"/>
+                   Foreground="{DynamicResource ThemeMuted}" FontSize="12" HorizontalAlignment="Center"/>
 
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="8">
             <TextBox Text="{Binding FrequencyInput}" Width="150"
                      PlaceholderText="14074000" FontFamily="Courier New"/>
-            <Button Content="Set Freq" Command="{Binding SetFrequencyCommand}"
-                    Width="80" Background="#2a2a2a" Foreground="White">
-                <Button.Styles>
-                    <Style Selector="Button:pointerover /template/ ContentPresenter">
-                        <Setter Property="Background" Value="#00ff88"/>
-                        <Setter Property="TextBlock.Foreground" Value="Black"/>
-                    </Style>
-                </Button.Styles>
-            </Button>
+            <Button Classes="tool" Content="Set Freq" Command="{Binding SetFrequencyCommand}" Width="80"/>
         </StackPanel>
 
-        <Border Background="#0d0d0d" CornerRadius="6" Padding="16">
+        <Border Classes="panel" Padding="16">
             <StackPanel HorizontalAlignment="Center" Spacing="4">
                 <TextBlock Text="{Binding FrequencyDisplay}"
                            FontSize="48" FontWeight="Bold"
-                           Foreground="#00ff88"
-                           FontFamily="Courier New"
+                           Foreground="{DynamicResource ThemeFreq}"
+                           FontFamily="{DynamicResource ThemeFreqFont}"
                            HorizontalAlignment="Center"/>
                 <TextBlock Text="{Binding Mode}"
-                           FontSize="18" Foreground="#88ccff"
+                           FontSize="18" Foreground="{DynamicResource ThemeAccentText}"
                            HorizontalAlignment="Center"/>
 
                 <ItemsControl ItemsSource="{Binding AvailableModes}" Margin="0,8,0,0">
@@ -109,41 +164,24 @@
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <Button Content="{Binding}"
+                            <Button Classes="tool" Content="{Binding}"
                                     Command="{Binding $parent[ItemsControl].((vm:MainWindowViewModel)DataContext).SetModeCommand}"
                                     CommandParameter="{Binding}"
                                     Width="55" Height="32"
-                                    Background="#2a2a2a"
-                                    Foreground="White"
-                                    Margin="3" Padding="4" FontSize="12">
-                                <Button.Styles>
-                                    <Style Selector="Button:pointerover /template/ ContentPresenter">
-                                        <Setter Property="Background" Value="#00ff88"/>
-                                        <Setter Property="TextBlock.Foreground" Value="Black"/>
-                                    </Style>
-                                </Button.Styles>
-                            </Button>
+                                    Margin="3" Padding="4" FontSize="12"/>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
 
-                <Button Content="FT8 Setup" Command="{Binding SetFt8ModeCommand}"
-                        HorizontalAlignment="Center" Margin="0,6,0,0"
-                        Background="#2a2a2a" Foreground="White" Padding="10,4"
-                        ToolTip.Tip="One-touch USB-D + wide filter for FT8 (replicates the radio's FT8 preset over CI-V). WSJT-X still does the decoding; set NB/NR/AGC off manually.">
-                    <Button.Styles>
-                        <Style Selector="Button:pointerover /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#00ff88"/>
-                            <Setter Property="TextBlock.Foreground" Value="Black"/>
-                        </Style>
-                    </Button.Styles>
-                </Button>
+                <Button Classes="tool" Content="FT8 Setup" Command="{Binding SetFt8ModeCommand}"
+                        HorizontalAlignment="Center" Margin="0,6,0,0" Padding="10,4"
+                        ToolTip.Tip="One-touch USB-D + wide filter for FT8 (replicates the radio's FT8 preset over CI-V). WSJT-X still does the decoding; set NB/NR/AGC off manually."/>
             </StackPanel>
         </Border>
 
-        <Border Background="#0d0d0d" CornerRadius="6" Padding="10" HorizontalAlignment="Stretch">
+        <Border Classes="panel" Padding="10" HorizontalAlignment="Stretch">
             <StackPanel Spacing="4" HorizontalAlignment="Stretch">
-                <TextBlock Text="Spectrum Scope (click to tune)" Foreground="Gray" FontSize="11"/>
+                <TextBlock Text="Spectrum Scope (click to tune)" Foreground="{DynamicResource ThemeMuted}" FontSize="11"/>
 
             <!-- Frequency axis labels -->
                 <ItemsControl ItemsSource="{Binding AxisLabels}" HorizontalAlignment="Stretch">
@@ -154,7 +192,7 @@
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding Text}" Foreground="#88ccff" FontSize="9" HorizontalAlignment="Center"/>
+                            <TextBlock Text="{Binding Text}" Foreground="{DynamicResource ThemeAccentText}" FontSize="9" HorizontalAlignment="Center"/>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
@@ -164,7 +202,7 @@
             </StackPanel>
         </Border>
 
-        <Border Background="#0d0d0d" CornerRadius="6" Padding="10">
+        <Border Classes="panel" Padding="10">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
                 <Ellipse Width="16" Height="16">
                     <Ellipse.Fill>
@@ -172,48 +210,41 @@
                     </Ellipse.Fill>
                 </Ellipse>
                 <TextBlock Text="{Binding PttActive, StringFormat='{}PTT: {0}'}"
-                           Foreground="White" VerticalAlignment="Center"/>
+                           Foreground="{DynamicResource ThemeText}" VerticalAlignment="Center"/>
                 <Button Content="Toggle PTT" Command="{Binding TogglePttCommand}"
-                        Width="100" Background="#2a2a2a" Foreground="White">
+                        Width="100" Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeButtonText}">
                     <Button.Styles>
                         <Style Selector="Button:pointerover /template/ ContentPresenter">
-                            <Setter Property="Background" Value="Red"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeDanger}"/>
                             <Setter Property="TextBlock.Foreground" Value="White"/>
                         </Style>
                     </Button.Styles>
                 </Button>
-                <Button Content="Power On" Command="{Binding PowerOnRadioCommand}"
-                        Width="90" Background="#2a2a2a" Foreground="White"
-                        ToolTip.Tip="Wake the radio from CI-V standby (18 01). Only works if the radio is in standby, not fully off.">
-                    <Button.Styles>
-                        <Style Selector="Button:pointerover /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#00ff88"/>
-                            <Setter Property="TextBlock.Foreground" Value="Black"/>
-                        </Style>
-                    </Button.Styles>
-                </Button>
+                <Button Classes="tool" Content="Power On" Command="{Binding PowerOnRadioCommand}"
+                        Width="90"
+                        ToolTip.Tip="Wake the radio from CI-V standby (18 01). Only works if the radio is in standby, not fully off."/>
                 <Button Content="Power Off" Command="{Binding PowerOffRadioCommand}"
-                        Width="90" Background="#2a2a2a" Foreground="White"
+                        Width="90" Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeButtonText}"
                         ToolTip.Tip="Power the radio off via CI-V (18 00).">
                     <Button.Styles>
                         <Style Selector="Button:pointerover /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#ff5555"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeDanger}"/>
                             <Setter Property="TextBlock.Foreground" Value="White"/>
                         </Style>
                     </Button.Styles>
                 </Button>
                 <ToggleButton Content="{Binding TransmitInhibited, Converter={x:Static vm:TxInhibitButtonTextConverter.Instance}}"
                               IsChecked="{Binding TransmitInhibited}"
-                              Background="#2a2a2a" Foreground="White"
+                              Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeButtonText}"
                               ToolTip.Tip="Receive-only: blocks ALL transmit (beacon, PTT, CW, voice, remote-audio TX). Use it when another program (e.g. APRS-Command) owns transmit.">
                     <ToggleButton.Styles>
                         <Style Selector="ToggleButton:checked /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#cc0000"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeDanger}"/>
                             <Setter Property="TextBlock.Foreground" Value="White"/>
                         </Style>
                         <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#3a3a3a"/>
-                            <Setter Property="TextBlock.Foreground" Value="White"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeButtonBorder}"/>
+                            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeText}"/>
                         </Style>
                         <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
                             <Setter Property="Background" Value="#aa0000"/>
@@ -224,247 +255,79 @@
             </StackPanel>
         </Border>
 
-        <Border Background="#0d0d0d" CornerRadius="6" Padding="16">
+        <Border Classes="panel" Padding="16">
             <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" >
                 <StackPanel Grid.Row="0" Grid.Column="0" Spacing="2" Margin="0,0,0,10">
-                    <TextBlock Text="S-Meter" Foreground="Gray" FontSize="11"/>
-                    <TextBlock Text="{Binding SMeterDisplay}" Foreground="#00ff88" FontSize="20" FontWeight="Bold"/>
+                    <TextBlock Text="S-Meter" Foreground="{DynamicResource ThemeMuted}" FontSize="11"/>
+                    <TextBlock Text="{Binding SMeterDisplay}" Foreground="{DynamicResource ThemeAccentText}" FontSize="20" FontWeight="Bold"/>
                 </StackPanel>
                 <StackPanel Grid.Row="0" Grid.Column="1" Spacing="2" Margin="0,0,0,10">
-                    <TextBlock Text="Power" Foreground="Gray" FontSize="11"/>
-                    <TextBlock Text="{Binding RfPowerPercent, StringFormat='{}{0:F0}%'}" Foreground="#00ff88" FontSize="20" FontWeight="Bold"/>
+                    <TextBlock Text="Power" Foreground="{DynamicResource ThemeMuted}" FontSize="11"/>
+                    <TextBlock Text="{Binding RfPowerPercent, StringFormat='{}{0:F0}%'}" Foreground="{DynamicResource ThemeAccentText}" FontSize="20" FontWeight="Bold"/>
                 </StackPanel>
 
                 <StackPanel Grid.Row="1" Grid.Column="0" Spacing="2" Margin="0,0,0,10">
-                    <TextBlock Text="SWR" Foreground="Gray" FontSize="11"/>
-                    <TextBlock Text="{Binding SwrRatio, StringFormat='{}{0:F1}:1'}" Foreground="#00ff88" FontSize="20" FontWeight="Bold"/>
+                    <TextBlock Text="SWR" Foreground="{DynamicResource ThemeMuted}" FontSize="11"/>
+                    <TextBlock Text="{Binding SwrRatio, StringFormat='{}{0:F1}:1'}" Foreground="{DynamicResource ThemeAccentText}" FontSize="20" FontWeight="Bold"/>
                 </StackPanel>
                 <StackPanel Grid.Row="1" Grid.Column="1" Spacing="2" Margin="0,0,0,10">
-                    <TextBlock Text="ALC" Foreground="Gray" FontSize="11"/>
-                    <TextBlock Text="{Binding AlcLevel, StringFormat='{}{0:F0}%'}" Foreground="#00ff88" FontSize="20" FontWeight="Bold"/>
+                    <TextBlock Text="ALC" Foreground="{DynamicResource ThemeMuted}" FontSize="11"/>
+                    <TextBlock Text="{Binding AlcLevel, StringFormat='{}{0:F0}%'}" Foreground="{DynamicResource ThemeAccentText}" FontSize="20" FontWeight="Bold"/>
                 </StackPanel>
 
                 <StackPanel Grid.Row="2" Grid.Column="0" Spacing="2">
-                    <TextBlock Text="Supply Voltage" Foreground="Gray" FontSize="11"/>
-                    <TextBlock Text="{Binding SupplyVoltage, StringFormat='{}{0:F1}V'}" Foreground="#00ff88" FontSize="20" FontWeight="Bold"/>
+                    <TextBlock Text="Supply Voltage" Foreground="{DynamicResource ThemeMuted}" FontSize="11"/>
+                    <TextBlock Text="{Binding SupplyVoltage, StringFormat='{}{0:F1}V'}" Foreground="{DynamicResource ThemeAccentText}" FontSize="20" FontWeight="Bold"/>
                 </StackPanel>
                 <StackPanel Grid.Row="2" Grid.Column="1" Spacing="2">
-                    <TextBlock Text="Current Draw" Foreground="Gray" FontSize="11"/>
-                    <TextBlock Text="{Binding CurrentDraw, StringFormat='{}{0:F1}A'}" Foreground="#00ff88" FontSize="20" FontWeight="Bold"/>
+                    <TextBlock Text="Current Draw" Foreground="{DynamicResource ThemeMuted}" FontSize="11"/>
+                    <TextBlock Text="{Binding CurrentDraw, StringFormat='{}{0:F1}A'}" Foreground="{DynamicResource ThemeAccentText}" FontSize="20" FontWeight="Bold"/>
                 </StackPanel>
             </Grid>
         </Border>
 
-        <Border Background="#0d0d0d" CornerRadius="6" Padding="10">
+        <Border Classes="panel" Padding="10">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
                 <Ellipse Width="12" Height="12">
                     <Ellipse.Fill>
                         <SolidColorBrush Color="{Binding IsLogging, Converter={x:Static vm:BoolToColorConverter.Instance}}"/>
                     </Ellipse.Fill>
                 </Ellipse>
-                <TextBlock Text="{Binding LoggingStatus}" Foreground="White" FontSize="12" VerticalAlignment="Center"/>
-                <Button Content="{Binding IsLogging, Converter={x:Static vm:LoggingButtonTextConverter.Instance}}"
-                        Command="{Binding ToggleLoggingCommand}"
-                        Width="110" Background="#2a2a2a" Foreground="White">
-                    <Button.Styles>
-                        <Style Selector="Button:pointerover /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#00ff88"/>
-                            <Setter Property="TextBlock.Foreground" Value="Black"/>
-                        </Style>
-                    </Button.Styles>
-                </Button>
+                <TextBlock Text="{Binding LoggingStatus}" Foreground="{DynamicResource ThemeText}" FontSize="12" VerticalAlignment="Center"/>
+                <Button Classes="tool" Content="{Binding IsLogging, Converter={x:Static vm:LoggingButtonTextConverter.Instance}}"
+                        Command="{Binding ToggleLoggingCommand}" Width="110"/>
             </StackPanel>
         </Border>
 
-        <Border Background="#0d0d0d" CornerRadius="6" Padding="10">
+        <Border Classes="panel" Padding="10">
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
-                <TextBlock Text="{Binding AprsBeaconStatus}" Foreground="#88ccff" FontSize="12" VerticalAlignment="Center" TextWrapping="Wrap"/>
-                <Button Content="Send Beacon" Command="{Binding SendBeaconCommand}"
-                        IsEnabled="{Binding !IsSendingBeacon}"
-                        Width="120" Background="#2a2a2a" Foreground="White">
-                    <Button.Styles>
-                        <Style Selector="Button:pointerover /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#00ff88"/>
-                            <Setter Property="TextBlock.Foreground" Value="Black"/>
-                        </Style>
-                    </Button.Styles>
-                </Button>
+                <TextBlock Text="{Binding AprsBeaconStatus}" Foreground="{DynamicResource ThemeSubtext}" FontSize="12" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                <Button Classes="tool" Content="Send Beacon" Command="{Binding SendBeaconCommand}"
+                        IsEnabled="{Binding !IsSendingBeacon}" Width="120"/>
                 <ToggleButton Content="{Binding IsAutoBeaconRunning, Converter={x:Static vm:AutoBeaconButtonTextConverter.Instance}}"
                               IsChecked="{Binding IsAutoBeaconRunning, Mode=OneWay}"
                               Command="{Binding ToggleAutoBeaconCommand}"
-                              Width="140" Background="#2a2a2a" Foreground="White">
+                              Width="140" Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeButtonText}">
                     <ToggleButton.Styles>
                         <Style Selector="ToggleButton:checked /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#00ff88"/>
-                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                         </Style>
                         <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#00ff88"/>
-                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                         </Style>
                         <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#00cc70"/>
-                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                         </Style>
                     </ToggleButton.Styles>
                 </ToggleButton>
             </StackPanel>
         </Border>
 
-        <TextBlock Text="{Binding IntegrationsStatus}" Foreground="#88ccff" FontSize="11"
+        <TextBlock Text="{Binding IntegrationsStatus}" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"
                    HorizontalAlignment="Center" TextWrapping="Wrap" Margin="0,4,0,0"/>
-
-        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10" Margin="0,4,0,0">
-            <Button Content="Open Memory Editor" Command="{Binding OpenMemoryEditorCommand}"
-                    Background="#2a2a2a" Foreground="White" Padding="10,6">
-                <Button.Styles>
-                    <Style Selector="Button:pointerover /template/ ContentPresenter">
-                        <Setter Property="Background" Value="#00ff88"/>
-                        <Setter Property="TextBlock.Foreground" Value="Black"/>
-                    </Style>
-                </Button.Styles>
-            </Button>
-
-            <Button Content="QSO Logger" Command="{Binding OpenQsoLoggerCommand}"
-                    Background="#2a2a2a" Foreground="White" Padding="10,6">
-                <Button.Styles>
-                    <Style Selector="Button:pointerover /template/ ContentPresenter">
-                        <Setter Property="Background" Value="#00ff88"/>
-                        <Setter Property="TextBlock.Foreground" Value="Black"/>
-                    </Style>
-                </Button.Styles>
-            </Button>
-
-            <Button Content="Keyer" Command="{Binding OpenCwKeyerCommand}"
-                    Background="#2a2a2a" Foreground="White" Padding="10,6">
-                <Button.Styles>
-                    <Style Selector="Button:pointerover /template/ ContentPresenter">
-                        <Setter Property="Background" Value="#00ff88"/>
-                        <Setter Property="TextBlock.Foreground" Value="Black"/>
-                    </Style>
-                </Button.Styles>
-            </Button>
-
-            <Button Content="DX Cluster" Command="{Binding OpenDxClusterCommand}"
-                    Background="#2a2a2a" Foreground="White" Padding="10,6">
-                <Button.Styles>
-                    <Style Selector="Button:pointerover /template/ ContentPresenter">
-                        <Setter Property="Background" Value="#00ff88"/>
-                        <Setter Property="TextBlock.Foreground" Value="Black"/>
-                    </Style>
-                </Button.Styles>
-            </Button>
-
-            <Button Content="CW Decode" Command="{Binding OpenCwDecodeCommand}"
-                    Background="#2a2a2a" Foreground="White" Padding="10,6">
-                <Button.Styles>
-                    <Style Selector="Button:pointerover /template/ ContentPresenter">
-                        <Setter Property="Background" Value="#00ff88"/>
-                        <Setter Property="TextBlock.Foreground" Value="Black"/>
-                    </Style>
-                </Button.Styles>
-            </Button>
-
-            <Button Content="RTTY Decode" Command="{Binding OpenRttyDecodeCommand}"
-                    Background="#2a2a2a" Foreground="White" Padding="10,6">
-                <Button.Styles>
-                    <Style Selector="Button:pointerover /template/ ContentPresenter">
-                        <Setter Property="Background" Value="#00ff88"/>
-                        <Setter Property="TextBlock.Foreground" Value="Black"/>
-                    </Style>
-                </Button.Styles>
-            </Button>
-
-            <Button Content="Phone / Tablet" Command="{Binding OpenWebRemoteCommand}"
-                    Background="#2a2a2a" Foreground="White" Padding="10,6">
-                <Button.Styles>
-                    <Style Selector="Button:pointerover /template/ ContentPresenter">
-                        <Setter Property="Background" Value="#00ff88"/>
-                        <Setter Property="TextBlock.Foreground" Value="Black"/>
-                    </Style>
-                </Button.Styles>
-            </Button>
-
-            <Button Content="Band DVR" Command="{Binding OpenBandDvrCommand}"
-                    Background="#2a2a2a" Foreground="White" Padding="10,6">
-                <Button.Styles>
-                    <Style Selector="Button:pointerover /template/ ContentPresenter">
-                        <Setter Property="Background" Value="#00ff88"/>
-                        <Setter Property="TextBlock.Foreground" Value="Black"/>
-                    </Style>
-                </Button.Styles>
-            </Button>
-
-            <Button Content="Awards" Command="{Binding OpenAwardsCommand}"
-                    Background="#2a2a2a" Foreground="White" Padding="10,6">
-                <Button.Styles>
-                    <Style Selector="Button:pointerover /template/ ContentPresenter">
-                        <Setter Property="Background" Value="#00ff88"/>
-                        <Setter Property="TextBlock.Foreground" Value="Black"/>
-                    </Style>
-                </Button.Styles>
-            </Button>
-
-            <Button Content="Propagation" Command="{Binding OpenPropagationCommand}"
-                    Background="#2a2a2a" Foreground="White" Padding="10,6">
-                <Button.Styles>
-                    <Style Selector="Button:pointerover /template/ ContentPresenter">
-                        <Setter Property="Background" Value="#00ff88"/>
-                        <Setter Property="TextBlock.Foreground" Value="Black"/>
-                    </Style>
-                </Button.Styles>
-            </Button>
-
-            <Button Content="Scheduler" Command="{Binding OpenSchedulerCommand}"
-                    Background="#2a2a2a" Foreground="White" Padding="10,6">
-                <Button.Styles>
-                    <Style Selector="Button:pointerover /template/ ContentPresenter">
-                        <Setter Property="Background" Value="#00ff88"/>
-                        <Setter Property="TextBlock.Foreground" Value="Black"/>
-                    </Style>
-                </Button.Styles>
-            </Button>
-
-            <Button Content="Grey Line" Command="{Binding OpenGreyLineCommand}"
-                    Background="#2a2a2a" Foreground="White" Padding="10,6">
-                <Button.Styles>
-                    <Style Selector="Button:pointerover /template/ ContentPresenter">
-                        <Setter Property="Background" Value="#00ff88"/>
-                        <Setter Property="TextBlock.Foreground" Value="Black"/>
-                    </Style>
-                </Button.Styles>
-            </Button>
-
-            <Button Content="Remote Audio" Command="{Binding OpenRemoteAudioCommand}"
-                    Background="#2a2a2a" Foreground="White" Padding="10,6">
-                <Button.Styles>
-                    <Style Selector="Button:pointerover /template/ ContentPresenter">
-                        <Setter Property="Background" Value="#00ff88"/>
-                        <Setter Property="TextBlock.Foreground" Value="Black"/>
-                    </Style>
-                </Button.Styles>
-            </Button>
-
-            <Button Content="HF APRS" Command="{Binding OpenAprsReceiveCommand}"
-                    Background="#2a2a2a" Foreground="White" Padding="10,6">
-                <Button.Styles>
-                    <Style Selector="Button:pointerover /template/ ContentPresenter">
-                        <Setter Property="Background" Value="#00ff88"/>
-                        <Setter Property="TextBlock.Foreground" Value="Black"/>
-                    </Style>
-                </Button.Styles>
-            </Button>
-
-            <Button Content="Settings" Command="{Binding OpenSettingsCommand}"
-                    Background="#2a2a2a" Foreground="White" Padding="10,6">
-                <Button.Styles>
-                    <Style Selector="Button:pointerover /template/ ContentPresenter">
-                        <Setter Property="Background" Value="#00ff88"/>
-                        <Setter Property="TextBlock.Foreground" Value="Black"/>
-                    </Style>
-                </Button.Styles>
-            </Button>
-        </StackPanel>
 
     </StackPanel>
     </ScrollViewer>

@@ -770,6 +770,9 @@ These are the bigger "light years" ideas explicitly deferred to a version 2. Do 
 - (add other parked ideas here as they come up, with a one-line rationale.)
 ## NuGet Packages (list here BEFORE adding — see "What NOT to do")
 - Avalonia 12.x (UI), CommunityToolkit.Mvvm (MVVM).
+- Avalonia.Controls.ColorPicker 12.1.0 (UI) — the ColorView color wheel used in
+  Settings for the optional custom Light-mode background color. Part of Avalonia
+  itself (same version pin), so no new third-party dependency. Added 2026-12-03.
 - NAudio 2.3.0 (Windows audio playback/capture).
 - Microsoft.Data.Sqlite 10.0.10 + SQLitePCLRaw.lib.e_sqlite3 pinned 3.50.3+ (HRD bridge;
   CVE-2025-6965 pin — see below).

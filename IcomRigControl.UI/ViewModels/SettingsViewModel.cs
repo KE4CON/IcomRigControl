@@ -1,6 +1,10 @@
+using System;
+using System.Linq;
+using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using IcomRigControl.Services;
+using IcomRigControl.UI.Theming;
 
 namespace IcomRigControl.UI.ViewModels;
 
@@ -18,6 +22,49 @@ public partial class SettingsViewModel : ViewModelBase
 
     // Names match the RadioModel enum exactly so they parse back with no mapping.
     public List<string> AvailableRadioModels { get; } = new() { "IC7300", "IC7300MK2", "IC705" };
+
+    // ── Appearance / theme ───────────────────────────────────────────────
+    // Picked here (and only here); applied to the whole app live on Save.
+    public List<string> AvailableThemeModes { get; } = new() { "Light", "Dark" };
+
+    [ObservableProperty]
+    private string _selectedThemeMode = "Light";
+
+    // Shown as friendly labels; mapped to internal style keys on save/load.
+    public List<string> AvailableThemeStyles { get; } =
+        ThemeManager.Styles.Select(s => s.Label).ToList();
+
+    [ObservableProperty]
+    private string _selectedThemeStyle = "Soft raised";
+
+    public List<string> AvailableAccentColors { get; } =
+        ThemeManager.Accents.Select(a => a.Name).ToList();
+
+    [ObservableProperty]
+    private string _selectedAccentColor = "Amber";
+
+    // Custom LIGHT-mode page background, chosen from the color wheel below. When
+    // the toggle is off the style's own light background (warm sand for Soft) is
+    // used. Only meaningful in Light mode; Dark mode and the Night style ignore it.
+    [ObservableProperty]
+    private bool _useCustomLightBackground;
+
+    [ObservableProperty]
+    private Color _customLightBackgroundColor = Color.Parse("#e1d4b7"); // warm sand default
+
+    private static string StyleKeyFromLabel(string label)
+    {
+        foreach (var s in ThemeManager.Styles)
+            if (s.Label == label) return s.Key;
+        return "Soft";
+    }
+
+    private static string StyleLabelFromKey(string key)
+    {
+        foreach (var s in ThemeManager.Styles)
+            if (string.Equals(s.Key, key, StringComparison.OrdinalIgnoreCase)) return s.Label;
+        return "Soft raised";
+    }
 
     // ── Phase 9: Connection mode ────────────────────────────────────────
     [ObservableProperty]
@@ -154,6 +201,16 @@ public partial class SettingsViewModel : ViewModelBase
         SelectedRadioModel = AvailableRadioModels.Contains(settings.RadioModel)
             ? settings.RadioModel
             : "IC7300";
+
+        SelectedThemeMode = string.Equals(settings.ThemeMode, "Dark", StringComparison.OrdinalIgnoreCase) ? "Dark" : "Light";
+        SelectedThemeStyle = StyleLabelFromKey(settings.ThemeStyle);
+        SelectedAccentColor = AvailableAccentColors.Contains(settings.AccentColor) ? settings.AccentColor : "Amber";
+
+        UseCustomLightBackground = !string.IsNullOrWhiteSpace(settings.CustomLightBackground)
+            && ThemeManager.IsValidColor(settings.CustomLightBackground);
+        if (UseCustomLightBackground)
+            CustomLightBackgroundColor = Color.Parse(settings.CustomLightBackground);
+
         ConnectionMode = settings.ConnectionMode;
         SerialPortName = settings.SerialPortName;
         RemoteHost = settings.RemoteHost;
@@ -214,6 +271,14 @@ public partial class SettingsViewModel : ViewModelBase
             // reverse, web remote, ID timer, etc.) are preserved rather than reset.
             var settings = _settingsService.Load();
             settings.RadioModel = SelectedRadioModel;
+
+            settings.ThemeMode = SelectedThemeMode;
+            settings.ThemeStyle = StyleKeyFromLabel(SelectedThemeStyle);
+            settings.AccentColor = SelectedAccentColor;
+            settings.CustomLightBackground = UseCustomLightBackground
+                ? $"#{CustomLightBackgroundColor.R:X2}{CustomLightBackgroundColor.G:X2}{CustomLightBackgroundColor.B:X2}"
+                : "";
+
             settings.ConnectionMode = ConnectionMode;
             settings.SerialPortName = SerialPortName;
             settings.RemoteHost = RemoteHost;
@@ -249,6 +314,10 @@ public partial class SettingsViewModel : ViewModelBase
             settings.PushTopic = PushTopic;
 
             _settingsService.Save(settings);
+
+            // Apply the chosen look to the whole app immediately (no restart).
+            ThemeManager.Apply(settings);
+
             StatusMessage = "Settings saved. Connection mode changes require an app restart to take effect.";
             RequestClose?.Invoke(this, EventArgs.Empty);
         }

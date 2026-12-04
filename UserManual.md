@@ -50,24 +50,55 @@ IcomRigControl is a cross-platform desktop application (Windows, macOS, Linux, R
 1. Launch IcomRigControl. By default it starts in Demo mode (no hardware needed) so you can explore the app safely.
 2. Open Settings and set Connection Mode to Serial (for a local USB-connected radio) or Remote (to connect to a headless server elsewhere on your network). See section 9 for Remote mode details.
 3. Connection mode changes require restarting the app to take effect.
+4. To change how the app looks (theme style, Light/Dark, accent color, or your
+   own Light-mode background), open Settings → Appearance (see section 11). A
+   fresh install looks like "Soft raised · Light · Amber."
 
 ### 1.4 Radio Address Reference
 
 IC-7300: CI-V address 0x94
 IC-7300MK2: CI-V address 0xB6
+IC-705: CI-V address 0xA4
 
 ---
 
 ## 2. The Main Dashboard
 
 ### 2.1 Status Row
-Shows connection status text.
+Shows connection status text. A station clock sits here too, on a small
+readout panel: the local day, date, and time (e.g. `Thu 2026-12-03 20:30:15`)
+and the UTC time. The panel keeps its own colors from the chosen theme, so the
+clock stays readable even if you pick a custom page background (see 11,
+Appearance). A `⟳` button checks your PC clock against internet time. An
+optional FCC 10-minute "identify your station" ID timer and reminder banner
+also live here.
 
 ### 2.2 Frequency Entry
-Type a frequency in Hz and click Set Freq to tune the radio.
+Type a frequency and click Set Freq to tune the radio. Entry is forgiving about
+units so trailing zeros no longer matter:
+
+- A number **with a decimal point** is read as megahertz (MHz) - `14.074`,
+  `14.0740`, and `14.074000` all mean the same thing.
+- A **whole number** is tried as hertz first (`14074000`), then kHz (`14074`),
+  then MHz (`14`), and the first value that falls inside your radio's coverage
+  is used.
+- If what you typed can't fit the selected radio (for example `146.52` MHz on an
+  HF-only IC-7300), it is rejected with a short message instead of tuning
+  somewhere wrong. The box shows a `14.074 (MHz)` hint when empty.
+
+**Band buttons.** A row of one-click band buttons sits just below the mode
+buttons. Click one to jump straight to the center of that band (for example 20 m
+tunes to 14.175 MHz; the channelized 60 m band tunes to its middle channel,
+5.3570 MHz). The list is **radio-aware** - the IC-7300 / IC-7300MK2 show HF
+through 6 m (160, 80, 60, 40, 30, 20, 17, 15, 12, 10, 6 m), and the IC-705 adds
+2 m and 70 cm, because it has that hardware. A header names the radio (for
+example "Bands - IC-705"). The band list follows whichever radio you choose in
+Settings. Band edges use the US (ARRL) amateur allocations.
 
 ### 2.3 Frequency Display
-Large green digital readout. Mode buttons (LSB/USB/AM/CW/FM) change mode instantly.
+Large digital readout (its color follows the chosen theme). Mode buttons
+(LSB/USB/AM/CW/FM) change mode instantly, and the radio-aware band buttons sit
+directly beneath them (see 2.2).
 
 ### 2.4 Spectrum Scope / Waterfall
 See section 5.
@@ -78,8 +109,10 @@ Red dot = transmitting, gray = receiving. Toggle PTT button manually keys/unkeys
 ### 2.6 Meters Grid
 S-Meter, Power, SWR, ALC, Supply Voltage, Current Draw - updating roughly twice per second.
 
-### 2.7 Activity Logging Control
-See section 4.
+### 2.7 Activity Log Control
+The **Start Activity Log** button (formerly "Start Logging") records a CSV of
+the radio's activity over time. This is **not** your contact log (that's the QSO
+Logger) and **not** audio (that's the Band DVR). See section 4.
 
 ### 2.8 APRS Beacon Controls
 Send Beacon and Auto Beacon buttons. See section 10.
@@ -111,7 +144,12 @@ Active only during a Read or Write operation.
 ## 4. Activity Logging (CSV)
 
 ### 4.1 Starting a Logging Session
-Click Start Logging. Creates a file under IcomRigControl/Logs/ inside your Documents folder.
+Click **Start Activity Log** (the button was previously labeled "Start
+Logging"). Creates a file under IcomRigControl/Logs/ inside your Documents
+folder. The status line next to the button reads "Activity log: <filename>"
+while running and "Activity log off" when stopped. This log captures what the
+radio is doing over time; it is separate from the QSO Logger (contacts) and the
+Band DVR (audio).
 
 Important: if your Documents folder is redirected by cloud sync (OneDrive on Windows, iCloud Drive on macOS if your user folder is under iCloud), the file lands in that synced Documents folder rather than a plain local one - check there first if a log file seems missing.
 
@@ -119,7 +157,7 @@ Important: if your Documents folder is redirected by cloud sync (OneDrive on Win
 Timestamp, FrequencyHz, Mode, SMeterS, SMeterDbm, RfPowerPercent, SwrRatio, AlcLevel, SupplyVoltage, CurrentDraw.
 
 ### 4.3 Stopping
-Click Stop Logging.
+Click Stop Activity Log.
 
 ---
 
@@ -168,6 +206,21 @@ Fully supported on both Windows (via NAudio/WASAPI, with output device selection
 
 Open via the Settings button on the main dashboard. Settings auto-close the window on successful save.
 
+- **Appearance**: choose how the whole app looks. Three independent choices -
+  **Theme Style** (11: Modern, SDR console, Hardware, Retro terminal, Minimal
+  flat, High-contrast, Soft raised, Blueprint, Field / tactical, Nord, Night
+  (red)), **Mode** (Light or Dark), and **Accent Color** (10). A fresh install
+  defaults to Soft raised - Light - Amber. Below those is an optional **"Use my
+  own background color (Light mode)"** toggle plus a color wheel: turn it on,
+  pick a shade, and click Save Settings to set your own Light-mode page
+  background (saved as your default). Notes: the custom background only applies
+  in Light mode and changes only the page background (panels/text/accent keep
+  the style's values); the Retro terminal style deliberately draws CRT scanlines
+  across the screen; and Night (red) stays dim red on black and ignores the
+  mode, accent, and custom background, to protect night vision. All appearance
+  choices apply when you click Save Settings and persist across restarts.
+- **Radio Model**: IC-7300, IC-7300MK2, or IC-705. Drives the CI-V address and
+  the radio-aware band buttons (2.2). Takes effect after an app restart.
 - **Radio Connection**: Demo/Serial/Remote mode, serial port, remote host/port/token.
 - **APRS Beacon**: callsign, SSID, symbol, comment, position, audio device (Windows), auto-beacon interval.
 - **Callsign Lookup**: source selection and credentials.
@@ -289,4 +342,5 @@ Remember too that IcomRigControl keeps its **own** local log no matter what - th
 2026-07-14: Initial manual created, covering Phases 1 through 8f.
 2026-07-17: Full rewrite covering Phase 8's complete state, Phase 9, and Phase 10.
 2026-08-15: Added Section 13, "Running Alongside Other Programs (Sharing One Radio)" - CAT/CI-V port-sharing options (own-the-radio, OmniRig, com0com + splitter, IC-7300MK2 dual ports) and the separate UDP log-sharing path. Named the concrete splitter tools (hub4com, VSPE) and clarified that CT-17/microHAM hardware solves a different problem.
+2026-12-03: UI theming + dashboard updates. Documented the new Settings → Appearance section (11 theme styles, Light/Dark mode, 10 accents, and the optional custom Light-mode background color wheel); the forgiving frequency entry and radio-aware one-click band buttons (2.2); the station clock with day/date/time on a readable panel (2.1); the renamed "Start Activity Log" button (2.7, 4); and the IC-705 CI-V address (1.4). Known gap, pre-existing: sections 6-8 and 9.1-9.2 are missing from this file (truncation) and need to be restored in a separate pass.
 2026-07-18: Discovered the prior revision had been silently truncated (missing sections 1 through most of 9, both locally and on GitHub) - full rewrite from scratch to restore complete content, plus updates for Phase 10's macOS completion (afplay-based audio, confirmed working live) and the ARRL RTTY Roundup contest addition.

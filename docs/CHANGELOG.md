@@ -8,6 +8,61 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-03
 
+### Clearer button — "Start Logging" is now "Start Activity Log"
+
+**Reported by the owner:** "Start Logging" read like "start logging contacts,"
+and was easy to confuse with the QSO Logger (contacts) and the Band DVR (audio).
+
+- The dashboard button now reads **"Start Activity Log" / "Stop Activity Log,"**
+  with a tooltip explaining it records a CSV of the radio's activity over time
+  (frequency, mode, S-meter, power, SWR, etc.) to `Documents\IcomRigControl\Logs`
+  — and that it is **not** the contact log or audio recording.
+- Status text updated to "Activity log off" / "Activity log: <filename>".
+- Labels/tooltip only; no behavior change. *(PR #19 — merged)*
+
+### Clock — now shows the date, on a readable panel
+
+**Reported while testing the custom background:** after picking a background
+color, the clock became hard to read.
+
+- The local readout now includes the **date**: `ddd yyyy-MM-dd  HH:mm:ss` (day +
+  date + time), alongside UTC.
+- The day/date/time now sit on a small **non-interactive LCD-style panel** whose
+  colors come from the chosen theme (not the custom page background), so the
+  readout stays legible whatever background you pick. The `⟳` sync button and
+  status text stay outside the panel. *(PR #18 — merged)*
+
+### Fixed — the custom-background color wheel now actually appears
+
+**Reported by the owner:** turning on "Use my own background color" in Settings
+showed no color wheel — nothing happened.
+
+- **Cause:** the color wheel (`ColorView`) comes from the
+  `Avalonia.Controls.ColorPicker` package, whose control theme was never
+  registered in the app, so the control had no template and drew nothing.
+- **Fix:** registered the package's Fluent theme (one line in `App.axaml`; the
+  resource path was verified against the package itself, not guessed). The wheel
+  now renders and works. *(PR #17 — merged)*
+
+### Housekeeping — cleared the obsolete "Watermark" build warnings
+
+- Renamed every `TextBox`/`AutoCompleteBox` `Watermark` to `PlaceholderText`
+  across 7 view files (Avalonia 12 deprecated `Watermark`). Pure attribute
+  rename, no behavior change; clears 14 build warnings. *(PR #16 — merged)*
+
+### Theme system, printable PDFs, and backlog notes landed
+
+- The **selectable theme system** (styles / Light-Dark modes / accents, warm-sand
+  "Soft raised" Light default, and the custom Light-mode background) was merged to
+  `main`. *(PR #13 — merged)* See the "UI modernization" entry below for the
+  design that this implements.
+- The one-click **band buttons / forgiving frequency entry / radio-aware band
+  list** were merged to `main`. *(PR #14 — merged; feature detail below.)*
+- Added the finished, printable **PDFs** for all three core guides under
+  `docs/published/`, and parked three digital-mode ideas (PSK31, SSTV, RTTY
+  contesting) on the "Possible Future Features" backlog in `CLAUDE.md`. *(PR #15
+  — merged)*
+
 ### Frequency entry — one-click band buttons, forgiving typing, and a radio-aware display
 
 **Requested by the owner:** the frequency box was awkward to type into (a wrong
@@ -140,15 +195,18 @@ now settled. Key decisions:
   digits were dark-on-dark) is noted and will be fixed in the build; a legibility
   pass across every style × mode is part of the work.
 
-> Status: approved; implementation starting on its own branch/PR. The theme
-> system centralizes colors so every window re-skins together.
+> Status: **SHIPPED** (PR #13, merged 2026-12-03) — the theme system centralizes
+> colors so every window re-skins together. Follow-up fixes landed too: the
+> custom-background color wheel now renders (PR #17) and the clock reads clearly
+> on any background (PR #18). See the dated entries at the top of this log.
 
 ---
 
 ## Still planned
 
-- **UI theming build** — see the finalized design above; implementation in
-  progress.
+- **Restore the truncated User Manual sections** — `UserManual.md` is missing
+  sections 6–8 and 9.1–9.2 (a pre-existing truncation, noted 2026-12-03); they
+  need to be rewritten in a separate pass.
 
 ---
 

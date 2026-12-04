@@ -839,9 +839,29 @@ PSK31 (in-app decode + keyboard transmit) — IMPLEMENTED 2026-12-04 (roadmap st
   was CONFIRMED not assumed: a round-trip test at 31.25/62.5/125 baud passes at both 44.1k and 48k
   (ModulateThenDecode_RoundTrips_AtEachSpeed). Decode AND transmit both honor the selected speed; Speed
   is locked while receiving. 3 new test cases; full suite 661 green (one pre-existing TransceiverMemory
-  timing flake under full-suite load, passes in isolation and on re-run — unrelated to PSK). NEXT per the
-  roadmap: QPSK (NOT a baud change — 2 bits/symbol + convolutional coding + Viterbi decode, genuine new
-  work), then MT63, then Feld Hell.
+  timing flake under full-suite load, passes in isolation and on re-run — unrelated to PSK).
+  QPSK31 — IMPLEMENTED 2026-12-04 (roadmap step after PSK63/125; genuine new work, not a baud change).
+  Same 31.25 baud and Varicode as PSK31, but each Varicode bit is convolutionally coded (rate-1/2,
+  constraint-5) to one of four differential phase shifts {0,+90,180,-90} and Viterbi-decoded, so it
+  error-corrects and copies better in noise — at the cost of being sideband-sensitive (USB, both ends on
+  QPSK31). Added to the PSK "Mode" picker (the ComboBox, formerly labeled "Speed", is now "Mode");
+  PskProfile.Qpsk31 (Qpsk=true); persisted AppSettings.PskQpsk (load-then-modify). New CivEngine files:
+  PskConvolutionalCode (the ARRL spec's verbatim 32-entry PhaseShift table + the derived OutPhase/
+  NextState trellis + streaming EncodeBit — the spec's worked-example "90" sign typo is flagged in a
+  comment, table is authoritative), QpskViterbi (soft-decision streaming 16-state Viterbi, fixed-lag
+  traceback depth 25 — note the traceback must descend depth+1 edges or it drops the first bit and shifts
+  the whole stream), and PskVaricode.BitDecoder (streaming "00"-delimiter reassembly fed by the Viterbi).
+  PskModulator generalized to a complex-symbol path (BPSK symbols are real, so BPSK output is
+  byte-for-byte UNCHANGED — verified by the existing BPSK round-trip tests still passing); QPSK accumulates
+  the coded phase differentially. PskDecoder QPSK path: feeds the per-symbol differential vector to the
+  Viterbi instead of hard-slicing. CRITICAL DSP FIX QPSK exposed (do NOT revert): the full-symbol boxcar
+  matched filter smears QPSK's ±90° steps to the halfway angle (MEASURED — recovered symbols read ±45°);
+  QPSK uses a SHORT CENTERED boxcar (~spb/8) that samples the pulse-shaped carrier's stationary center
+  where the phasor is the clean symbol (BPSK keeps the full-symbol boxcar). AFC: BPSK squares the
+  differential (~±7.8 Hz pull-in); QPSK 4th-powers it (~±3.9 Hz) — pull-in MEASURED (clean to ±3.5 Hz,
+  aliases at 4.0), gain 0.02. 9 tests (table/idle/trellis; bit-level encode→Viterbi round-trip + 90°
+  error-correction; audio round-trip 44.1/48k; ±3 Hz AFC both signs). Full suite 670 green; no new
+  packages. Docs: User Manual ch.15. NEXT per the roadmap: MT63, then Feld Hell.
 ## Version 2 List (deferred to v2 by the user 2026-08-15 — "put the rest on the version 2 list")
 These are the bigger "light years" ideas explicitly deferred to a version 2. Do NOT build in v1.
 - SATELLITE TRACKING + DOPPLER AUTO-TUNE: predict amateur-satellite passes (SGP4 + TLEs from Celestrak)

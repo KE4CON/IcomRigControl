@@ -18,4 +18,9 @@ public record PskProfile(double CenterFrequencyHz, double BaudRate, bool Qpsk = 
 
     /// PSK125 — BPSK at 4x the baud (future).
     public static readonly PskProfile Bpsk125 = new(CenterFrequencyHz: 1000, BaudRate: 125.0, Qpsk: false);
+
+    /// QPSK31 — same 31.25 baud and Varicode as PSK31, but convolutionally coded onto
+    /// four phases and Viterbi-decoded, so it copies better in noise (at the cost of being
+    /// sideband-sensitive — it cannot be read upside-down the way BPSK can).
+    public static readonly PskProfile Qpsk31 = new(CenterFrequencyHz: 1000, BaudRate: 31.25, Qpsk: true);
 }

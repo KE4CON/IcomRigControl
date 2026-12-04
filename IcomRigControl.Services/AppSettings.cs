@@ -117,6 +117,10 @@ public class AppSettings
     // decoder and transmitter use the same engine at any of these.
     public double PskBaud { get; set; } = 31.25;
 
+    // Use QPSK (convolutionally coded, Viterbi-decoded) instead of plain BPSK at the same
+    // baud. true = QPSK31 (copies better in noise, but sideband-sensitive); false = BPSK.
+    public bool PskQpsk { get; set; } = false;
+
     // Station-ID reminder (FCC §97.119 — identify at least every 10 minutes).
     public bool IdTimerEnabled { get; set; } = false;
     public int IdTimerMinutes { get; set; } = 10;

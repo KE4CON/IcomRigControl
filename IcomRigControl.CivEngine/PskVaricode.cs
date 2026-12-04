@@ -319,4 +319,46 @@ public static class PskVaricode
         }
         return sb.ToString();
     }
+
+    /// <summary>
+    /// Streaming reassembly of a Varicode bit stream into text: a bare "00" ends the
+    /// current character (that pattern never occurs inside a code). One-bit lookahead
+    /// distinguishes a code-internal '0' from the first zero of the delimiter. Used by
+    /// the QPSK decode path (after Viterbi) and the round-trip tests. (BPSK's PskDecoder
+    /// keeps its own equivalent inline logic.)
+    /// </summary>
+    public sealed class BitDecoder
+    {
+        private char? _pending;             // one-bit lookahead
+        private readonly StringBuilder _current = new();
+
+        /// Pushes one bit (0/1); returns any newly completed character as text (often "").
+        public string Push(int bit)
+        {
+            char b = bit == 0 ? '0' : '1';
+            if (_pending == '0' && b == '0')
+            {
+                string outText = "";
+                if (_current.Length > 0)
+                {
+                    char? c = Decode(_current.ToString());
+                    if (c is { } ch) outText = Normalize(ch);
+                    _current.Clear();
+                }
+                _pending = null; // consume both delimiter zeros
+                return outText;
+            }
+            if (_pending is { } pb) _current.Append(pb);
+            _pending = b;
+            if (_current.Length > 16) { _current.Clear(); _pending = null; } // noise guard
+            return "";
+        }
+
+        private static string Normalize(char ch)
+        {
+            if (ch == '\r') return "";
+            if (ch == '\n') return "\n";
+            return char.IsControl(ch) ? "" : ch.ToString();
+        }
+    }
 }

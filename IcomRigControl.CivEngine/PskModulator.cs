@@ -1,26 +1,39 @@
 using System;
 using System.Collections.Generic;
+using System.Numerics;
 
 namespace IcomRigControl.CivEngine;
 
 /// <summary>
-/// Generates PSK31 (differential BPSK) audio for a text string. The text becomes a
-/// Varicode bit stream (each character's code + a "00" gap), the bits are
-/// differentially encoded — a '0' flips the carrier phase 180 degrees, a '1' keeps it
-/// — and the result is sent as a bipolar baseband (+1/-1 per symbol) shaped by a
-/// raised-cosine pulse and multiplied onto the audio sub-carrier. The raised-cosine
-/// shaping is what makes PSK31 narrow: when two adjacent symbols have the same phase
-/// the amplitude stays flat, and at every phase reversal the amplitude glides through
-/// zero instead of clicking, so there are no broadband key-clicks.
+/// Generates PSK31 audio for a text string. The text becomes a Varicode bit stream
+/// (each character's code + a "00" gap), the bits are differentially encoded, and the
+/// result is sent as a (possibly complex) baseband shaped by a raised-cosine pulse and
+/// mixed onto the audio sub-carrier. The raised-cosine shaping is what makes PSK31
+/// narrow: when two adjacent symbols have the same phase the amplitude stays flat, and
+/// at every phase change the amplitude glides smoothly instead of clicking.
 ///
-/// Leading and trailing idle (continuous zeros = continuous phase reversals) give the
-/// receiver a steady pattern to lock its symbol clock onto. Like the CW/RTTY
-/// modulators, its real job is to make the decoder testable without a radio: modulate
-/// a known string, feed it back through PskDecoder, and assert it round-trips. See
-/// CLAUDE.md PSK31.
+/// BPSK (PSK31/63/125): a '0' bit flips the carrier phase 180 degrees, a '1' holds it —
+/// so each symbol is the real value +1 or -1.
+///
+/// QPSK (QPSK31): each Varicode bit is first run through the rate-1/2 convolutional code
+/// (PskConvolutionalCode), which emits one of FOUR phase shifts {0, +90, 180, -90} per
+/// symbol; that shift is applied differentially to the running carrier phase, so each
+/// symbol is a complex unit phasor. The decoder's Viterbi then error-corrects it.
+///
+/// Leading and trailing idle (continuous zeros = continuous 180-degree reversals, the
+/// same in BPSK and QPSK because an all-zeros encoder window maps to 180) give the
+/// receiver a steady pattern to lock its symbol clock onto. Like the CW/RTTY modulators,
+/// its real job is to make the decoder testable without a radio: modulate a known
+/// string, feed it back through PskDecoder, and assert it round-trips. See CLAUDE.md PSK31.
 /// </summary>
 public static class PskModulator
 {
+    // Unit phasor for each phase-shift quadrant (0=0, 1=+90, 2=180, 3=-90).
+    private static readonly Complex[] Quadrant =
+    {
+        new(1, 0), new(0, 1), new(-1, 0), new(0, -1),
+    };
+
     /// <param name="idleBits">Leading and trailing idle (zero) bits for receiver sync.</param>
     public static float[] Modulate(string text, PskProfile? profile = null, int sampleRateHz = 44100,
                                    double amplitude = 0.6, int idleBits = 32)
@@ -31,22 +44,39 @@ public static class PskModulator
         // Bit stream: idle zeros, the varicode, then idle zeros.
         string bits = new string('0', idleBits) + PskVaricode.EncodeText(text) + new string('0', idleBits);
 
-        // Differential BPSK: start at +1; a '0' bit reverses, a '1' holds.
+        // Differentially encode each bit into a complex carrier phasor.
         int n = bits.Length;
-        var d = new double[n + 1];
-        double prev = 1.0;
-        for (int i = 0; i < n; i++)
+        var c = new Complex[n + 1];
+        if (!p.Qpsk)
         {
-            prev = bits[i] == '0' ? -prev : prev;
-            d[i] = prev;
+            // BPSK: start at +1; a '0' reverses (180), a '1' holds. Real-valued phasors,
+            // so the render below reduces to exactly the old amplitude*baseband*cos(wk).
+            double prev = 1.0;
+            for (int i = 0; i < n; i++)
+            {
+                prev = bits[i] == '0' ? -prev : prev;
+                c[i] = new Complex(prev, 0);
+            }
         }
-        d[n] = d[n - 1]; // trailing pulse tail reuses the last symbol
+        else
+        {
+            // QPSK: convolutional-encode each bit to a phase shift, accumulate it
+            // differentially into the carrier phase.
+            var enc = new PskConvolutionalCode();
+            Complex cur = new(1, 0);
+            for (int i = 0; i < n; i++)
+            {
+                int q = enc.EncodeBit(bits[i] - '0');
+                cur *= Quadrant[q];
+                c[i] = cur;
+            }
+        }
+        c[n] = c[n - 1]; // trailing pulse tail reuses the last symbol
 
-        // Render. baseband(x) = d[n0]*P(frac) + d[n0+1]*P(frac-1), with the raised-cosine
-        // pulse P(u)=0.5*(1+cos(pi*u)) on |u|<1 (span of two symbols). Those two weights
-        // sum to 1, so equal adjacent symbols give flat amplitude and opposite ones give
-        // a cosine glide through zero at the boundary.
-        int sampleCount = (int)Math.Round((n) * spb);
+        // Render. baseband(x) = c[n0]*P(frac) + c[n0+1]*P(frac-1), with the raised-cosine
+        // pulse P(u)=0.5*(1+cos(pi*u)) spanning two symbols. The two weights sum to 1, so
+        // equal adjacent symbols give flat amplitude and opposite ones glide through zero.
+        int sampleCount = (int)Math.Round(n * spb);
         var samples = new float[sampleCount];
         double w = 2 * Math.PI * p.CenterFrequencyHz / sampleRateHz;
 
@@ -59,10 +89,14 @@ public static class PskModulator
 
             double w0 = 0.5 * (1 + Math.Cos(Math.PI * frac));       // weight of symbol n0
             double w1 = 0.5 * (1 - Math.Cos(Math.PI * frac));       // weight of symbol n0+1
-            double next = (n0 + 1 <= n) ? d[n0 + 1] : d[n0];
-            double baseband = d[n0] * w0 + next * w1;
+            Complex next = (n0 + 1 <= n) ? c[n0 + 1] : c[n0];
+            Complex baseband = c[n0] * w0 + next * w1;
 
-            samples[k] = (float)(amplitude * baseband * Math.Cos(w * k));
+            // Re(baseband * e^{j w k}) = Re*cos - Im*sin. For BPSK (Im=0) this is exactly
+            // the original amplitude*baseband*cos(w k), byte-for-byte.
+            double carrierCos = Math.Cos(w * k);
+            double carrierSin = Math.Sin(w * k);
+            samples[k] = (float)(amplitude * (baseband.Real * carrierCos - baseband.Imaginary * carrierSin));
         }
         return samples;
     }

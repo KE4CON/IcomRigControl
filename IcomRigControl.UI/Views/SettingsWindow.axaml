@@ -106,7 +106,7 @@
                     <AutoCompleteBox Grid.Column="0" Text="{Binding SerialPortName}"
                                      ItemsSource="{Binding AvailablePorts}"
                                      FilterMode="ContainsOrdinal"
-                                     Watermark="Pick a port, or type COM3 / /dev/tty.usbserial-XXXX"/>
+                                     PlaceholderText="Pick a port, or type COM3 / /dev/tty.usbserial-XXXX"/>
                     <Button Grid.Column="1" Content="Refresh" Command="{Binding RefreshPortsCommand}"
                             Margin="6,0,0,0"/>
                 </Grid>
@@ -159,7 +159,7 @@
                             </Style>
                         </ToggleButton.Styles>
                     </ToggleButton>
-                    <TextBox Text="{Binding PushTopic}" Width="160" Watermark="a secret topic name"/>
+                    <TextBox Text="{Binding PushTopic}" Width="160" PlaceholderText="a secret topic name"/>
                 </StackPanel>
                 <TextBlock Text="Install the free 'ntfy' app on your phone and subscribe to this topic name to receive alerts (e.g. when a DXCC country you need is spotted)."
                            Foreground="Gray" FontSize="10" TextWrapping="Wrap"/>

@@ -20,7 +20,7 @@
                 <TextBox Text="{Binding Port}" Width="80" IsEnabled="{Binding !IsRunning}"/>
                 <TextBlock Text="Access token (optional):" Foreground="Gray" VerticalAlignment="Center" Margin="10,0,0,0"/>
                 <TextBox Text="{Binding Token}" Width="150" IsEnabled="{Binding !IsRunning}"
-                         Watermark="leave blank = none"/>
+                         PlaceholderText="leave blank = none"/>
             </StackPanel>
             <ToggleButton IsChecked="{Binding UseHttps}" Content="Use HTTPS (needed to Talk from a phone)"
                           IsEnabled="{Binding !IsRunning}" HorizontalAlignment="Left"

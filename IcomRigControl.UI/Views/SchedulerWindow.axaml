@@ -16,9 +16,9 @@
                    Foreground="#88ccff" FontSize="15" FontWeight="Bold" Margin="0,0,0,10"/>
 
         <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" Margin="0,0,0,10">
-            <TextBox Text="{Binding NewTime}" Width="80" Watermark="HH:mm"/>
+            <TextBox Text="{Binding NewTime}" Width="80" PlaceholderText="HH:mm"/>
             <ComboBox ItemsSource="{Binding Actions}" SelectedItem="{Binding SelectedAction}" Width="130"/>
-            <TextBox Text="{Binding NewParameter}" Width="180" Watermark="e.g. 14074000 or USB"/>
+            <TextBox Text="{Binding NewParameter}" Width="180" PlaceholderText="e.g. 14074000 or USB"/>
             <Button Content="Add" Command="{Binding AddCommand}"
                     Background="#2a2a2a" Foreground="White" Padding="14,6">
                 <Button.Styles>

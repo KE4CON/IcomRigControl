@@ -18,7 +18,7 @@
         <Border Background="#0d0d0d" CornerRadius="6" Padding="12">
             <StackPanel Spacing="8">
                 <TextBlock Text="Server host" Foreground="Gray" FontSize="11"/>
-                <TextBox Text="{Binding ServerHost}" Watermark="44.x.x.x or hostname"/>
+                <TextBox Text="{Binding ServerHost}" PlaceholderText="44.x.x.x or hostname"/>
                 <TextBlock Text="Audio UDP port" Foreground="Gray" FontSize="11"/>
                 <NumericUpDown Value="{Binding AudioPort}" Minimum="1" Maximum="65535"/>
                 <TextBlock Text="Microphone (for transmit)" Foreground="Gray" FontSize="11"/>

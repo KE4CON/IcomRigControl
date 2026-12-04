@@ -18,11 +18,11 @@
             <ComboBox ItemsSource="{Binding AvailableClusters}" SelectedItem="{Binding SelectedCluster}"
                       Width="230" Margin="0,0,10,0"/>
             <TextBlock Text="Host" Foreground="Gray" FontSize="11" VerticalAlignment="Center" Margin="0,0,4,0"/>
-            <TextBox Text="{Binding Host}" Width="180" Watermark="dxc.nc7j.com" Margin="0,0,10,0"/>
+            <TextBox Text="{Binding Host}" Width="180" PlaceholderText="dxc.nc7j.com" Margin="0,0,10,0"/>
             <TextBlock Text="Port" Foreground="Gray" FontSize="11" VerticalAlignment="Center" Margin="0,0,4,0"/>
             <NumericUpDown Value="{Binding Port}" Minimum="1" Maximum="65535" Width="110" Margin="0,0,10,0"/>
             <TextBlock Text="Login call" Foreground="Gray" FontSize="11" VerticalAlignment="Center" Margin="0,0,4,0"/>
-            <TextBox Text="{Binding LoginCall}" Width="110" Watermark="KE4CON" Margin="0,0,10,0"/>
+            <TextBox Text="{Binding LoginCall}" Width="110" PlaceholderText="KE4CON" Margin="0,0,10,0"/>
             <Button Content="Connect" Command="{Binding ConnectCommand}"
                     IsEnabled="{Binding !IsConnected}"
                     Background="#2a2a2a" Foreground="White" Padding="10,6" Margin="0,0,6,0">
@@ -71,13 +71,13 @@
             <WrapPanel Orientation="Horizontal">
                 <TextBlock Text="Report a spot —" Foreground="#88ccff" FontSize="11" VerticalAlignment="Center" Margin="0,0,8,0"/>
                 <TextBlock Text="Call" Foreground="Gray" FontSize="11" VerticalAlignment="Center" Margin="0,0,4,0"/>
-                <TextBox Text="{Binding SpotCallsign}" Width="110" Watermark="JA1XYZ" Margin="0,0,10,0"/>
+                <TextBox Text="{Binding SpotCallsign}" Width="110" PlaceholderText="JA1XYZ" Margin="0,0,10,0"/>
                 <TextBlock Text="kHz" Foreground="Gray" FontSize="11" VerticalAlignment="Center" Margin="0,0,4,0"/>
                 <TextBox Text="{Binding SpotFrequencyKHz}" Width="90" FontFamily="Courier New" Margin="0,0,4,0"/>
                 <Button Content="Use radio" Command="{Binding UseRadioFrequencyCommand}"
                         Background="#2a2a2a" Foreground="White" Padding="8,4" Margin="0,0,10,0"/>
                 <TextBlock Text="Comment" Foreground="Gray" FontSize="11" VerticalAlignment="Center" Margin="0,0,4,0"/>
-                <TextBox Text="{Binding SpotComment}" Width="150" Watermark="FT8, nice sig" Margin="0,0,10,0"/>
+                <TextBox Text="{Binding SpotComment}" Width="150" PlaceholderText="FT8, nice sig" Margin="0,0,10,0"/>
                 <Button Content="Spot It" Command="{Binding PostSpotCommand}"
                         IsEnabled="{Binding IsConnected}"
                         Background="#2a2a2a" Foreground="White" Padding="10,4">

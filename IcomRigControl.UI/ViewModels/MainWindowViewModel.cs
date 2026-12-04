@@ -712,6 +712,18 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     }
 
     [RelayCommand]
+    private void OpenPskDecode()
+    {
+        var pskViewModel = new PskDecodeViewModel(_settingsService, _transceiver, _audioPlayer);
+        var pskWindow = new Views.PskDecodeWindow
+        {
+            DataContext = pskViewModel
+        };
+        pskWindow.Closed += async (_, _) => await pskViewModel.DisposeAsync();
+        pskWindow.Show();
+    }
+
+    [RelayCommand]
     private void OpenAprsReceive()
     {
         if (_aprsBeaconService == null) return;

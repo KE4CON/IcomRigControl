@@ -805,6 +805,34 @@ Companion launcher — IMPLEMENTED 2026-12-04 (the planned phase after the rig s
   Docs: User Manual §14.5 + the ch.14 troubleshooting rows. NOTE: WSJT-X auto-config is Windows path
   by default (DefaultIniPath covers mac/Linux too); N1MM+/HRD are launch-and-guide only. NEXT per the
   roadmap: in-app PSK31 (+PSK63/125/QPSK), then MT63, Feld Hell.
+PSK31 (in-app decode + keyboard transmit) — IMPLEMENTED 2026-12-04 (roadmap step 3, the first in-app
+  digital mode after the rig server + companion launcher; see [[rig-server-roadmap]]). Decodes AND
+  transmits BPSK31 straight off the radio's USB sound card like the CW/RTTY readers — radio-agnostic
+  (7300/MK2/705), no external program, no modem. CivEngine DSP: PskVaricode (the G3PLX Varicode table +
+  Encode/Decode/EncodeText with the "00" inter-character delimiter), PskProfile (center/baud/qpsk record,
+  baud-PARAMETERIZED so PSK63/125 and QPSK come cheaply later; only BPSK31 shipped/verified here),
+  PskModulator (differential BPSK with a raised-cosine pulse so amplitude glides through zero at each
+  reversal — the narrow PSK31 spectrum; also the round-trip test source), PskDecoder (streaming: NCO
+  downconvert -> one-symbol boxcar matched-ish filter -> Gardner symbol-timing recovery -> differential
+  detection Re(z·conj(zprev)) -> smoothed-error FLL AFC -> Varicode "00"-delimiter reassembly; exposes
+  CarrierOffsetHz for a tuning hint; static Decode() for the offline round-trip test). Services:
+  PskDecodeService (live reader off IAudioCapture -> TextDecoded + CarrierOffsetMeasured; resilient,
+  never throws to the capture thread). UI: non-modal PskDecodeWindow + PskDecodeViewModel (scrolling
+  text, editable Center Hz, live tuning hint, Send one-shot TX via the existing AudioTransmitter so
+  TransmitInhibited/SWR guard still gate keying, Save… via DecodeLog); "PSK31 Decode" dashboard button in
+  the DECODE & KEYER group. AppSettings.PskCenterHz (load-then-modify). VERIFICATION (standing never-guess
+  rule): the Varicode table was taken verbatim from the psk31lx psk31.cod data file and cross-checked
+  char-for-char against Wikipedia for ASCII 0-127 (agreed on every entry; a self-consistent round-trip
+  alone would NOT prove on-air correctness). The AFC's ~±6 Hz pull-in and its correction sign in BOTH
+  directions were MEASURED with a throwaway offset/gain sweep (not guessed), then a ±4 Hz offset
+  round-trip locked in as the stable regression guard; gain 0.05 chosen (higher gains chase noise and
+  destabilize zero-offset locks). 17 tests (varicode anchors + no-"00"/unique/EncodeText invariants;
+  round-trip 44.1k/48k; mixed case+figures; ±4 Hz AFC both directions; live service). Full suite 658
+  green. NO new NuGet deps. HONEST LIMITATIONS (documented in User Manual ch.15): ~6 Hz AFC pull-in (not a
+  substitute for tuning — tune close via the waterfall), single-signal (decodes the one nearest Center,
+  not every signal in the passband), Send is whole-buffer (live char-by-char TX is the future refinement,
+  as it was for RTTY). REMAINING: confirm on real off-air PSK31 (the hardware session). NEXT per the
+  roadmap: PSK63/PSK125 (+QPSK) on the same baud-parameterized engine, then MT63, then Feld Hell.
 ## Version 2 List (deferred to v2 by the user 2026-08-15 — "put the rest on the version 2 list")
 These are the bigger "light years" ideas explicitly deferred to a version 2. Do NOT build in v1.
 - SATELLITE TRACKING + DOPPLER AUTO-TUNE: predict amateur-satellite passes (SGP4 + TLEs from Celestrak)
@@ -855,14 +883,11 @@ These are the bigger "light years" ideas explicitly deferred to a version 2. Do 
   APRS-Command)" section: what APRS-Command does, GPL v3, how to obtain it at
   github.com/KE4CON/APRS-Command, and coexistence on one 705 via TX-inhibit + a CI-V splitter).
   Do NOT re-propose building VHF/UHF APRS here without a new, deliberate reversal by the user.
-- PSK31 (in-app decode + keyboard transmit) — SURFACED 2026-12-03 (user saw the new Xiegu
-  G7250 firmware advertise PSK31). A realistic NEXT digital mode: BPSK at 31.25 baud + varicode,
-  built from RX/TX audio exactly like the existing CW/RTTY decoders (CivEngine DSP ->
-  PskDecodeService -> non-modal PSK window), radio-agnostic (works on the IC-7300/MK2/705 via the
-  USB sound card — NOT dependent on any Xiegu firmware, since we decode the audio ourselves).
-  Testable the project's usual way (modulate -> demodulate round-trip, no hardware); only final
-  on-air AFC/tuning needs the rig. Moderate effort. Fits the drawn line: tractable modes
-  (CW/RTTY/PSK31) live in-app, FT8 stays in WSJT-X. The natural pick if a new digital mode is built.
+- PSK31 (in-app decode + keyboard transmit) — IMPLEMENTED 2026-12-04. Promoted off this backlog and
+  built; see the "PSK31 (in-app decode + keyboard transmit)" feature entry under Feature Priorities for
+  the full implementation. (Was: BPSK at 31.25 baud + varicode, decoded/transmitted from RX/TX audio like
+  the CW/RTTY readers, radio-agnostic via the USB sound card; surfaced 2026-12-03 from the Xiegu G7250
+  firmware prompt.) The baud-parameterized engine makes PSK63/PSK125 (+QPSK) the cheap next step.
 - SSTV (Slow-Scan Television — image send/receive over audio) — SURFACED 2026-12-03 (same Xiegu
   G7250 firmware prompt). Feasible in pure C# (FM-subcarrier demod, sync + line timing, color
   decode for RX; image -> audio encode for TX; Avalonia renders/saves the images) and round-trip

@@ -8,6 +8,39 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-04
 
+### PSK31 — read and send PSK31 in the app, no extra software
+
+A new **PSK31 Decode** button (dashboard DECODE & KEYER group) opens a non-modal
+reader/terminal that decodes and transmits PSK31 straight off the radio's audio — no
+external program, no hardware modem. PSK31 is the narrow keyboard-to-keyboard chat mode;
+the app decodes the receive audio and generates the transmit audio itself, exactly like
+the existing CW and RTTY readers, so it works on the IC-7300, IC-7300MK2, and IC-705 over
+the USB sound card.
+
+- **Receive:** tune a PSK31 signal on USB, set the **Center** tone, click **Start**, and
+  the text scrolls. A built-in AFC (Automatic Frequency Control) fine-tracks a signal
+  within ~6 Hz of Center, and a live tuning hint shows how far off you are.
+- **Transmit:** type and click **Send** — the app keys the radio, sends your text as
+  PSK31, and unkeys, always honoring TX-Inhibit and the SWR guard. **Save…** writes the
+  decoded text to a timestamped file you can print.
+- **Verified DSP, not guessed:** the Varicode character table was taken verbatim from the
+  `psk31lx` data file and cross-checked character-for-character against Wikipedia for ASCII
+  0–127 (they agreed on every entry) — PSK31's whole point is interoperating with other
+  software, so the table has to match exactly. The decoder (downconvert → matched filter →
+  Gardner symbol-timing recovery → differential detection → AFC → Varicode) is proven by a
+  modulate→decode round-trip at 44.1 and 48 kHz, with mixed case and numbers, and a
+  carrier-offset case that was *measured* to confirm the AFC's ~±6 Hz pull-in and its sign
+  in both directions (no hardware needed).
+- **New (CivEngine):** `PskVaricode`, `PskProfile` (baud-parameterized so PSK63/125/QPSK
+  come cheaply later), `PskModulator` (differential BPSK with raised-cosine shaping),
+  `PskDecoder`. **Services:** `PskDecodeService` (live reader). **UI:** `PskDecodeWindow` +
+  view-model; `AppSettings.PskCenterHz`. TX reuses the existing safe `AudioTransmitter`.
+  17 new tests; full suite 658 green; no new packages.
+- **Docs:** User Manual Chapter 15.
+- First of the planned in-app digital modes; PSK63/PSK125/QPSK, then MT63 and Feld Hell,
+  are the baud-parameterized follow-ons. FT8/FT4 stay in WSJT-X (reachable via the new rig
+  server).
+
 ### Companion Programs — launch WSJT-X / N1MM+ / HRD and auto-point WSJT-X at the rig server
 
 A new **Companion Programs** button (dashboard REMOTE group) puts the other ham programs

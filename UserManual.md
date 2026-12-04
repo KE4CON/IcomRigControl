@@ -170,7 +170,93 @@ Colors: black/dark blue = weak, progressing through blue, green, yellow, red as 
 Five frequency labels are shown above the waterfall, evenly spaced across the current span, and update live as you change frequency.
 
 ### 5.3 Click-to-Tune
-Click anywhere on the waterfall to tune the radio to that frequency. The click position is mapped to a frequency based on the current center frequency and span.The server prints status to the console and runs until you press Ctrl+C.
+Click anywhere on the waterfall to tune the radio to that frequency. The click position is mapped to a frequency based on the current center frequency and span.
+
+---
+
+## 6. EMMCOM Field Comms Server Integration
+
+**Retired - this integration no longer exists.** An earlier version of IcomRigControl could push live rig status (frequency, mode, meters) to the EMMCOM Field Comms Server dashboard. That integration was removed on 2026-08-15 as program drift: the companion app (now called FieldCommand IMS) is an incident- and net-management tool that does not control radios and has no rig-status endpoint, and during real traffic the radio is owned by a dedicated program (such as Winlink/Pat), not by a status feed.
+
+IcomRigControl and FieldCommand IMS are deliberately kept **separate**, meeting at the RF/APRS layer (see section 10) rather than through a rig-telemetry link. There is nothing to set up. This section number is kept only so the rest of the manual's cross-references stay stable.
+
+---
+
+## 7. QSO Logging and Contest Mode
+
+Open the logger with the **QSO Logger** button on the dashboard. This logger is IcomRigControl's own permanent, local record of your contacts - its "backup of record." Every contact you log is saved here first, on your own computer, whether or not HRD, N1MM, LoTW, or any other program is running or reachable (see section 8).
+
+### 7.1 Logging a Contact
+The radio's current band, frequency, and mode are filled in for you from the live radio. You type the rest:
+
+- **Callsign** - the station you worked. Click **Lookup** to fill in Name and Grid from your callsign-lookup source (section 11); the status line beside it reports what was found.
+- **RST Sent / RST Rcvd** - the signal reports you gave and received.
+- **Name**, **Grid**, and **St** - the worked station's name, grid square, and US state (two letters; the state feeds the Worked All States count in the Awards window).
+- **Notes** - any free text.
+
+Click **Log QSO** to save the contact. It is written to your local log immediately.
+
+### 7.2 Contest Mode
+Choose a contest from the **Contest** dropdown and turn the contest toggle on. Two contests are built in, each checked against the official ARRL rules:
+
+- **ARRL Field Day**
+- **ARRL RTTY Roundup**
+
+In contest mode, extra exchange fields appear - **Exch Sent** (for example `3A GA`), **Exch Rcvd**, and a **Serial #** - and a live contest score is shown. The exchange that is expected is set by the chosen contest's rules.
+
+### 7.3 Exporting and Confirmations
+- **Export ADIF** writes your log to a standard ADIF (Amateur Data Interchange Format) file that any other logging program can import; the export includes the worked state.
+- **Upload Log** and **Check Confirmations** handle Logbook of the World (see section 8.2).
+
+### 7.4 Per-Contact Audio
+If the Band DVR is monitoring when you log a contact, a short recording of that moment is attached to the contact, and a **♪** button appears on its log row to play it back.
+
+---
+
+## 8. External Program Integration
+
+IcomRigControl connects to several outside logging programs and services. **All of these are one-way, best-effort additions on top of your local log - never a dependency.** If any of them is closed, crashed, or unreachable, your contact is still saved in IcomRigControl's own log. You enable each one in Settings (section 11).
+
+### 8.1 Ham Radio Deluxe (HRD) Logbook
+A read/write bridge to HRD's logbook database. When enabled (with the database path set in Settings), IcomRigControl can feed your HRD contact history into its Awards and "new one!" spot detection, and can write new contacts into HRD. The bridge is defensive and discovers the right contacts table at runtime, so it keeps working across HRD version changes (such as the v6.9/6.10 rewrite that renamed the table and changed the file extension).
+
+### 8.2 Logbook of the World (LoTW)
+From the QSO Logger, **Upload Log** signs and uploads your contacts to ARRL's LoTW, and **Check Confirmations** pulls back which contacts have been confirmed. IcomRigControl never handles your LoTW certificate itself - it delegates all signing to ARRL's own **TQSL** program, whose path you set in Settings.
+
+### 8.3 N1MM Logger+ and WSJT-X
+These programs exchange logged contacts over the local network as small UDP (User Datagram Protocol) broadcast messages:
+
+- **Send** (default `127.0.0.1:12060`) broadcasts your logged contacts out in N1MM's format so other programs can pick them up.
+- **Receive** (default listen port `12070`) listens for logged-contact broadcasts from N1MM / WSJT-X and records them in IcomRigControl's own log.
+
+These links share **logged contacts only** - they do not let N1MM or WSJT-X change IcomRigControl's frequency or mode. Only send to `127.0.0.1` (this computer) or a LAN address you set on purpose.
+
+### 8.4 Callsign Lookup
+The **Lookup** button in the QSO Logger (section 7.1) looks a callsign up from the source you choose in Settings - QRZ.com, HamQTH, or a free source - and fills in the Name and Grid. Lookup credentials are stored only in your local settings file.
+
+---
+
+## 9. Remote/Network Mode
+
+Remote mode lets you run IcomRigControl on one computer while the radio is physically connected to another - for example a Raspberry Pi sitting next to the radio at home, reached from a laptop elsewhere (including over 44Net/AMPRNet or a VPN). The machine at the radio runs a small **headless server** (no screen needed); your desktop app connects to it over the network and behaves just as if the radio were local.
+
+### 9.1 What Remote Mode Is
+The server program opens the real serial port to the radio and relays its CI-V control data over a TCP network connection. The client (your normal IcomRigControl app, set to Remote mode) connects to that server and reads and sets frequency, mode, meters, and PTT over the link. Only control data crosses the network in this mode; for live receive/transmit audio over the network, see the separate Remote Audio feature.
+
+### 9.2 Starting the Headless Server
+On the machine at the radio, run IcomRigControl from a terminal with the `--headless-server` switch, and tell it the radio's serial port, a TCP port to listen on, and a shared secret token:
+
+```
+IcomRigControl.UI --headless-server --port <comport> --tcpport <port> --token <authtoken> [--model IC7300|IC7300MK2|IC705]
+```
+
+For example, on a Raspberry Pi:
+
+```
+IcomRigControl.UI --headless-server --port /dev/ttyUSB0 --tcpport 7300 --token mysecret123
+```
+
+Use your radio's real serial-port name (for example `/dev/ttyUSB0` on a Pi, or `COM4` on Windows), any free TCP port (7300 is a convenient choice), and a token of your own choosing. Add `--model IC7300MK2` or `--model IC705` if the radio is one of those (it defaults to IC-7300). The server prints status to the console and runs until you press Ctrl+C.
 
 ### 9.3 Connecting a Desktop Client Remotely
 On the connecting machine, open Settings, set Connection Mode to Remote, enter the server's host/IP, the same TCP port, and the same token used when starting the server. Save and restart the app.
@@ -342,5 +428,5 @@ Remember too that IcomRigControl keeps its **own** local log no matter what - th
 2026-07-14: Initial manual created, covering Phases 1 through 8f.
 2026-07-17: Full rewrite covering Phase 8's complete state, Phase 9, and Phase 10.
 2026-08-15: Added Section 13, "Running Alongside Other Programs (Sharing One Radio)" - CAT/CI-V port-sharing options (own-the-radio, OmniRig, com0com + splitter, IC-7300MK2 dual ports) and the separate UDP log-sharing path. Named the concrete splitter tools (hub4com, VSPE) and clarified that CT-17/microHAM hardware solves a different problem.
-2026-12-03: UI theming + dashboard updates. Documented the new Settings → Appearance section (11 theme styles, Light/Dark mode, 10 accents, and the optional custom Light-mode background color wheel); the forgiving frequency entry and radio-aware one-click band buttons (2.2); the station clock with day/date/time on a readable panel (2.1); the renamed "Start Activity Log" button (2.7, 4); and the IC-705 CI-V address (1.4). Known gap, pre-existing: sections 6-8 and 9.1-9.2 are missing from this file (truncation) and need to be restored in a separate pass.
+2026-12-03: UI theming + dashboard updates. Documented the new Settings → Appearance section (11 theme styles, Light/Dark mode, 10 accents, and the optional custom Light-mode background color wheel); the forgiving frequency entry and radio-aware one-click band buttons (2.2); the station clock with day/date/time on a readable panel (2.1); the renamed "Start Activity Log" button (2.7, 4); and the IC-705 CI-V address (1.4). Also restored sections 6, 7, 8, and 9.1-9.2, which a prior truncation had silently dropped (section 5.3 had been spliced onto the tail of 9.2): section 6 (EMMCOM Field Comms Server Integration) is restored as a short note that the integration was retired 2026-08-15, and sections 7 (QSO Logging and Contest Mode), 8 (External Program Integration), and 9.1-9.2 (Remote/Network Mode overview and starting the headless server) are rewritten from the current app and source.
 2026-07-18: Discovered the prior revision had been silently truncated (missing sections 1 through most of 9, both locally and on GitHub) - full rewrite from scratch to restore complete content, plus updates for Phase 10's macOS completion (afplay-based audio, confirmed working live) and the ARRL RTTY Roundup contest addition.

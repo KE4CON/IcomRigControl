@@ -8,6 +8,28 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-03
 
+### Documentation — restored the truncated root User Manual sections
+
+The root `UserManual.md` (the concise reference at the repo root, separate from
+the `docs/user-manual/` pipeline) had silently lost sections 6 through 9.2 to an
+old truncation — section 5.3 was spliced straight onto the dangling tail of 9.2
+(`"…runs until you press Ctrl+C."`). Restored them:
+
+- **Fixed the splice** so section 5.3 (Click-to-Tune) ends cleanly.
+- **Section 6 (EMMCOM Field Comms Server Integration)** restored as a short,
+  honest note that this integration was **retired 2026-08-15** (program drift) —
+  documenting it as live would contradict the code. The section number is kept so
+  cross-references stay stable.
+- **Section 7 (QSO Logging and Contest Mode)**, **8 (External Program
+  Integration)**, and **9.1–9.2 (Remote/Network Mode overview + starting the
+  headless server)** rewritten from the current app and source — UI labels taken
+  from the real QSO Logger window, and the headless-server command line
+  (`--headless-server --port … --tcpport … --token … [--model …]`) taken verbatim
+  from `HeadlessServer.cs`, not guessed.
+- Verified the whole file afterward: all 15 top-level sections present and in
+  order, 7.1–7.4 / 8.1–8.4 / 9.1–9.4 all present, no splice remnant, first and
+  last lines intact (346 → 431 lines). Revision-history note updated. *(PR #20)*
+
 ### Documentation — all three guides updated for the UI work
 
 Brought the three house-pipeline guides in line with the recent UI changes
@@ -239,9 +261,7 @@ now settled. Key decisions:
 
 ## Still planned
 
-- **Restore the truncated User Manual sections** — `UserManual.md` is missing
-  sections 6–8 and 9.1–9.2 (a pre-existing truncation, noted 2026-12-03); they
-  need to be rewritten in a separate pass.
+- *(nothing outstanding right now)*
 
 ---
 

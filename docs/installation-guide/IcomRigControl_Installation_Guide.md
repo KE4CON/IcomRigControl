@@ -581,6 +581,15 @@ When the app reopens, it connects to the radio automatically — there is no sep
 > **A quick two-way test.** — Type a nearby frequency into the frequency box and click **Set Freq**. The radio should jump to it. If the radio follows both your dial (radio → app) and your Set Freq (app → radio), control is working in both directions and you are fully connected.
 
 
+## Changing How the App Looks (Optional)
+
+This step is entirely optional and never required to use the radio. IcomRigControl ships with a theme you can change at any time. Open **Settings** and find the **Appearance** section at the top. There you can choose a **Theme Style** (eleven are offered — from a modern flat dashboard to a hardware-panel look, a high-contrast scheme, and a dim red-on-black **Night** mode for operating in the dark), switch between **Light** and **Dark** mode, and pick an **Accent Color**. A fresh install looks like 'Soft raised, Light, Amber.'
+
+If you want your own page color in Light mode, turn on **'Use my own background color (Light mode)'** and pick a shade from the color wheel. Click **Save Settings** and the whole app re-skins immediately; your choice is remembered next time you open it.
+
+> **Two looks that are intentional, not faults.** — The **Retro terminal** style deliberately draws faint CRT scan-lines across the whole screen (including the frequency readout and meters), and **Night** stays dim red on black and ignores the mode and accent choices — that is on purpose, to protect your night vision. The User Manual's Appearance section explains every option.
+
+
 ## Troubleshooting
 
 - **"It says Connection failed."** Work back through the chain: is the right **port** selected (try Refresh and pick again)? Is the **radio model** right? On the radio, is the **CI-V Address** correct for the model and the **CI-V USB Baud Rate** `115200` or `Auto`? Is the radio powered **on**?

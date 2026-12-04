@@ -320,6 +320,13 @@ When the tone-and-split write was added, the byte positions above were not writt
 > **Why it matters** — A wrong byte layout does not announce itself. The code compiles, the frame sends, the radio may even half-respond — and the value is silently wrong. The only defense is to treat every coordinate, pinout, command byte, and encoding as something you read from the source and then check a second way, not something you pattern-match from experience. `CLAUDE.md` records a sister project where an assumed-instead-of-read coordinate formula drew wires that looked connected but were not, and passed an automated check that had a blind spot for exactly that error. Same failure mode, different domain.
 
 
+## The Same Rule, a Fresh Value: Band Edges
+
+The discipline is not only about CI-V bytes. When the dashboard gained one-click band buttons and a radio-aware band list, the band edges behind them were treated as exactly the kind of value that must come from a source, not from memory. `BandPlan` (in the RigModel layer) lists each amateur band with its real low and high edges and a sensible center, following the US (ARRL) allocations — and where a band is channelized rather than continuous, the center is a real usable channel rather than a naive midpoint: 60 m tunes to its middle channel, 5.3570 MHz, not the arithmetic middle of the sub-band.
+
+`BandPlan` is also where radio capability lives: the IC-7300 and IC-7300MK2 expose HF through 6 m, while the IC-705 additionally exposes 2 m and 70 cm, and each model advertises its full tuning coverage. That coverage is what makes the companion `FrequencyEntry` parser safe — it is forgiving about units (a number with a decimal point means megahertz; a bare integer is tried as hertz, then kilohertz, then megahertz) but it only accepts a reading that lands inside the selected radio's coverage, so a VHF frequency typed on an HF-only radio is rejected rather than tuned to a wrong interpretation. Both are pure, fully unit-tested helpers, so the band table and the parser are pinned by tests the same way the BCD encoders are.
+
+
 ## Testing Both Directions
 
 Because the encoders are pure functions, the tests nail them down cheaply and completely. For tones, a theory asserts the exact bytes for a spread of known values, and a second theory round-trips them:
@@ -1821,10 +1828,25 @@ Where a toggle's label depends on its state, the project uses a small `IValueCon
 
 ```
 bool logging = value is bool b && b;
-return logging ? "Stop Logging" : "Start Logging";
+return logging ? "Stop Activity Log" : "Start Activity Log";
 ```
 
 It is trivial, and that is the point: a converter that encodes one button's two labels is obvious, correct, and impossible to break by changing another button. The temptation to build one parameterized text converter for every toggle is explicitly rejected in the coding standards, because a shared converter couples unrelated buttons and invites a change for one to quietly alter another. There are related rules for the harder binding cases — use an `IMultiValueConverter` with a `MultiBinding` for a per-row lookup against a view-model collection, and set a `ToggleButton`'s `IsChecked` binding to `OneWay` when a `Command` also drives the same property — each a specific fix for a specific misbehavior.
+
+
+## The Theme System and a ColorPicker Gotcha
+
+The look of the whole app is centralized so every window re-skins together. `App.axaml` declares a vocabulary of named brushes — `ThemeBg`, `ThemePanel`, `ThemeAccent`, `ThemeText`, `ThemeButton`, and so on — and every window binds to them with `DynamicResource` rather than hardcoding hex. A `ThemeManager` (in `IcomRigControl.UI/Theming`) swaps the actual values of those resources at startup and whenever the user saves a new choice in Settings, and sets the app's light/dark `RequestedThemeVariant`. Because the brushes are dynamic, changing their values re-paints every bound control live — the user picks a style, mode, and accent in Settings → Appearance and the app re-skins on Save, no restart.
+
+The optional custom Light-mode background is a thin override on top of that: `ThemeManager` replaces only the `ThemeBg` value from `AppSettings.CustomLightBackground` when the mode is Light, leaving panels, text, and accent at the style's values so a user's color choice can never make text unreadable against its own panel. (The dashboard clock sits on a `ThemeLcd` panel for the same reason — its readability does not depend on whatever background the user picks.)
+
+The wheel the user picks that color with is a `ColorView` from the `Avalonia.Controls.ColorPicker` package — and it came with exactly the silent-rendering trap this chapter is about. A package that ships controls also ships their control *theme*, and that theme must be registered or the control has no template and draws nothing. The fix is one line in `App.axaml`, alongside `FluentTheme`:
+
+```
+<StyleInclude Source="avares://Avalonia.Controls.ColorPicker/Themes/Fluent/Fluent.xaml"/>
+```
+
+Without it the Settings page showed an empty space where the wheel should be — no error, no log, nothing — precisely the 'invisible until you look' failure mode of the Avalonia rendering bugs above. The resource path was taken from the package assembly's own merged-dictionary list rather than guessed, per the never-guess discipline of Chapter 3.
 
 
 ## The Double-InvalidateVisual Waterfall Fix

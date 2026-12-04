@@ -8,6 +8,28 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-03
 
+### Documentation — Installation & Programming guides updated for the UI work
+
+Brought the two house-pipeline guides in line with the recent UI changes
+(source = `chapters/*.json`; `.md`, `.docx`, and `.pdf` regenerated).
+
+- **Installation Guide** (ch. 5, First Launch): added an optional "Changing how
+  the app looks" step — Settings → Appearance (theme style, Light/Dark, accent,
+  and the custom Light-mode background wheel), with the Retro-scanline and
+  Night-red "intentional, not a fault" note. The IC-705 radio model / `0xA4`
+  address was already covered there.
+- **Programming Guide:** ch. 15 (UI) gained a "theme system and a ColorPicker
+  gotcha" section (centralized `DynamicResource` brushes + `ThemeManager`, the
+  custom-background override, and the one-line `StyleInclude` the ColorView wheel
+  needs or it renders nothing) and its `LoggingButtonTextConverter` excerpt was
+  corrected to the current "Start/Stop Activity Log" labels; ch. 3 (Never Guess a
+  Value) gained a "band edges" example covering RigModel's `BandPlan` (US/ARRL
+  edges, 60 m channelized center) and the coverage-checked `FrequencyEntry` parser.
+- Regenerated `docs/published/` PDFs for both guides from the rebuilt `.docx`.
+  The **User Manual** pipeline (`docs/user-manual/`) was **not** changed in this
+  pass, so its published PDF is unchanged — the UI changes still need folding into
+  its dashboard-tour / getting-connected / tuning chapters. *(PR #20)*
+
 ### Clearer button — "Start Logging" is now "Start Activity Log"
 
 **Reported by the owner:** "Start Logging" read like "start logging contacts,"

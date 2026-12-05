@@ -24,8 +24,9 @@
 15. PSK31 Digital Mode (Decode and Transmit)
 16. MT63 Digital Mode (Transmit)
 17. Feld-Hell Digital Mode (Transmit)
-18. Field / EMCOMM Deployment Notes
-19. Revision History
+18. NCDXF Beacon Monitor (Propagation by Region)
+19. Field / EMCOMM Deployment Notes
+20. Revision History
 
 ---
 
@@ -938,7 +939,121 @@ Transmit always honors the master **TX-Inhibit** safety switch and the **SWR (St
 
 ---
 
-## 18. Field / EMCOMM Deployment Notes
+## 18. NCDXF Beacon Monitor (Propagation by Region)
+
+**In a nutshell:** Click **Beacons** on the main dashboard (the **DX & PROPAGATION** group of the top toolbar). A window opens that always knows which of 18 worldwide beacon stations is transmitting right now. Click a band button (**20m / 17m / 15m / 12m / 10m**) and IcomRigControl tunes your radio to that beacon frequency in CW so you can listen. As each beacon comes around, the window reads your S-meter and fills in a color-coded table: green means you're hearing that part of the world strongly, red means barely, gray means not at all. In other words, it tells you where on Earth the bands are open to, right now.
+
+### 18.1 What the Beacon System Is
+
+The **Northern California DX Foundation (NCDXF)** and the **International Amateur Radio Union (IARU)** jointly run the **International Beacon Project**: 18 beacon stations spread around the world, all transmitting on a shared, tightly-synchronized schedule. They take turns on five frequencies, one at a time, so that at any given second you know exactly which beacon is on the air and on which band - no decoding or guesswork needed.
+
+Each beacon, when its turn comes, sends its callsign in Morse code at 22 words per minute, then four one-second dashes at decreasing power: 100 watts, 10 watts, 1 watt, and 100 milliwatts. So even *how much* of the sequence you can hear tells you how strong the path is - hearing only the callsign and the first dash means a marginal opening; hearing all four dashes means a very strong one.
+
+Because the whole system is driven by GPS-disciplined clocks, it is a free, always-on, worldwide propagation probe. It answers the everyday operating question: *"If I call CQ on 15 meters right now, who will hear me?"*
+
+### 18.2 The Five Frequencies and the Eighteen Beacons
+
+The beacons rotate through these five frequencies (one band each):
+
+| Band button | Frequency | Amateur band |
+|---|---|---|
+| **20m** | 14.100 MHz | 20 meters |
+| **17m** | 18.110 MHz | 17 meters |
+| **15m** | 21.150 MHz | 15 meters |
+| **12m** | 24.930 MHz | 12 meters |
+| **10m** | 28.200 MHz | 10 meters |
+
+The 18 beacons, in their schedule order, and where each one is:
+
+| # | Callsign | Location | Region |
+|---|---|---|---|
+| 0 | 4U1UN | United Nations (New York) | North America |
+| 1 | VE8AT | Canada (Inuvik) | North America |
+| 2 | W6WX | United States (California) | North America |
+| 3 | KH6RS | Hawaii | Oceania |
+| 4 | ZL6B | New Zealand | Oceania |
+| 5 | VK6RBP | Australia | Oceania |
+| 6 | JA2IGY | Japan | Asia |
+| 7 | RR9O | Russia | Asia |
+| 8 | VR2B | Hong Kong | Asia |
+| 9 | 4S7B | Sri Lanka | Asia |
+| 10 | ZS6DN | South Africa | Africa |
+| 11 | 5Z4B | Kenya | Africa |
+| 12 | 4X6TU | Israel | Asia |
+| 13 | OH2B | Finland | Europe |
+| 14 | CS3B | Madeira | Africa |
+| 15 | LU4AA | Argentina | South America |
+| 16 | OA4B | Peru | South America |
+| 17 | YV5B | Venezuela | South America |
+
+Each beacon transmits for **10 seconds** on a band, then steps up to the next band while the next beacon takes its place. Every beacon returns to any given band once every **3 minutes**. The whole cycle is locked to the clock, so IcomRigControl can compute exactly who is where at any instant without hearing anything.
+
+### 18.3 Opening the Window
+
+Click **Beacons** in the **DX & PROPAGATION** group of the top toolbar. The window is non-modal - it stays open beside your main dashboard, so your meters, PTT indicator, and TX-Inhibit banner remain visible while you watch the beacons.
+
+At the top you will see:
+
+- **Transmitting now** - the beacon that is on the air this second on the tuned band (or on 20 meters as a reference if you have not tuned yet), shown as callsign, location, and band, e.g. "JA2IGY (Japan) on 20m".
+- **Next in** - a countdown in seconds to the next 10-second slot, so you know how long the current beacon has left.
+
+### 18.4 Listening to a Band
+
+Click one of the five band buttons - **20m**, **17m**, **15m**, **12m**, or **10m**. IcomRigControl tunes your radio to that beacon frequency and switches it to **CW** mode. The status line at the bottom changes to, for example, "Listening on 20m (14.100 MHz, CW)". From this point on, every beacon that comes up on that band is a chance for the window to measure your signal.
+
+If you are not connected to the radio, the status line says so - connect first (see section 1), then click a band.
+
+Click **Stop tuning** to stop measuring signals (the schedule display keeps running). Click **Reset signals** to clear the table and start a fresh propagation survey.
+
+### 18.5 Reading the Table
+
+The main table has one row per beacon. The beacon transmitting right now on the tuned band is highlighted with a soft gold background that moves down the list as the cycle advances. The columns are:
+
+| Column | What it means |
+|---|---|
+| **#** | The beacon's slot number (0-17) in the schedule. |
+| **Call** | The beacon's callsign. |
+| **Location** | Where the beacon is (country or territory). |
+| **Region** | The broad part of the world (North America, Europe, Asia, Africa, Oceania, South America) - this is what makes the table a propagation map in words. |
+| **Best signal (session)** | The strongest reading your S-meter showed from that beacon since you started listening, with the time it was heard. Blank until the beacon has been heard at least once. |
+
+The **Best signal** value is color-coded like a traffic light, matching the legend above the table:
+
+| Color | Meaning | S-meter |
+|---|---|---|
+| **Green** | Strong - the band is wide open to that region | S7 and up |
+| **Amber** | Fair - a workable but modest opening | S4-S6 |
+| **Red** | Weak - marginal, only the strongest signals will make it | S1-S3 |
+| **Gray** | Nothing heard from that beacon yet | no signal |
+
+To avoid false readings from the Morse callsign at the start of each slot, the window only samples your S-meter during the steady middle of a beacon's 10-second turn. It keeps the *best* reading, so a brief fade does not erase a good measurement.
+
+### 18.6 How to Use It in Practice
+
+1. Open **Beacons** and pick the band you're thinking of operating - say **15m**.
+2. Let it run for one full 3-minute cycle so every beacon has had a turn.
+3. Look down the **Region** and color columns. Lots of green in "Europe" and "Asia" means 15 meters is open long-distance to the east; all gray except North America means the band is short or closed.
+4. Switch bands and compare. If 20m shows green everywhere but 10m is all gray, work the lower band.
+
+### 18.7 Honest Limitations
+
+- **The S-meter reading is relative.** It tells you strong-versus-weak-versus-nothing reliably, which is all you need to judge an opening; the exact dBm number depends on the radio's meter calibration and should not be treated as a laboratory measurement.
+- **One band at a time.** The table measures signals only on the band you have tuned. The schedule display (who's on the air) is always live for all bands, but the colored signal survey applies to the tuned band.
+- **A visual world map** of the same data - colored dots on a map that brighten with signal - is a planned future addition. This version presents the information as a region table.
+
+### 18.8 Troubleshooting
+
+| Symptom | What to do |
+|---|---|
+| Clicking a band does nothing / status says to connect first | You are not connected to the radio. Connect (section 1), then click the band button. |
+| The table never fills in any signals | Make sure you clicked a band button (the status line should read "Listening on ..."). Also confirm the radio is actually on that frequency and in CW, and that an antenna is connected. |
+| All rows stay gray even though the band sounds busy | The beacons are weak signals; bursts of other activity on the frequency won't register as a beacon unless they fall in the right 10-second slot. Give it a full cycle, and check that your S-meter is reading at all on the main dashboard. |
+| The "Transmitting now" name doesn't match what I hear | The schedule is locked to UTC; if your computer's clock is off by several seconds, the displayed beacon can be one slot early or late. Check your PC clock (the dashboard clock's sync button, section 2, can tell you if it's off). |
+| I want to stop it tuning my radio around | Click **Stop tuning**. The schedule keeps displaying, but the radio is left where it is and no more signal sampling happens. |
+
+---
+
+## 19. Field / EMCOMM Deployment Notes
 
 - Resilient local QSO logging is deliberate EMCOMM-style redundancy - your log is never dependent on any external program being available.
 - The headless server mode (section 9) is designed for exactly this kind of deployment: a Pi at the radio, reachable over 44Net/AMPRNet or a local mesh/VPN, with the operator's desktop app connecting remotely.
@@ -948,7 +1063,7 @@ Transmit always honors the master **TX-Inhibit** safety switch and the **SWR (St
 
 ---
 
-## 19. Revision History
+## 20. Revision History
 
 2026-07-14: Initial manual created, covering Phases 1 through 8f.
 2026-07-17: Full rewrite covering Phase 8's complete state, Phase 9, and Phase 10.
@@ -957,6 +1072,7 @@ Transmit always honors the master **TX-Inhibit** safety switch and the **SWR (St
 2026-12-03: UI theming + dashboard updates. Documented the new Settings → Appearance section (11 theme styles, Light/Dark mode, 10 accents, and the optional custom Light-mode background color wheel); the forgiving frequency entry and radio-aware one-click band buttons (2.2); the station clock with day/date/time on a readable panel (2.1); the renamed "Start Activity Log" button (2.7, 4); and the IC-705 CI-V address (1.4). Also restored sections 6, 7, 8, and 9.1-9.2, which a prior truncation had silently dropped (section 5.3 had been spliced onto the tail of 9.2): section 6 (EMMCOM Field Comms Server Integration) is restored as a short note that the integration was retired 2026-08-15, and sections 7 (QSO Logging and Contest Mode), 8 (External Program Integration), and 9.1-9.2 (Remote/Network Mode overview and starting the headless server) are rewritten from the current app and source.
 2026-07-18: Discovered the prior revision had been silently truncated (missing sections 1 through most of 9, both locally and on GitHub) - full rewrite from scratch to restore complete content, plus updates for Phase 10's macOS completion (afplay-based audio, confirmed working live) and the ARRL RTTY Roundup contest addition.
 2026-12-04: Added Chapter 14, "Rig Server (Use This Radio From WSJT-X, N1MM+, and Other Programs)" - IcomRigControl can now act as a Hamlib NET rigctl server (default `127.0.0.1:4532`, localhost-only by default), so WSJT-X, N1MM+, JTDX, fldigi, Log4OM, and similar programs can use it as their radio while it keeps running its waterfall, logging, and decoders. Documents the Rig Server window, the step-by-step setup for WSJT-X and N1MM+, the headless `--rigctldport` Pi option, the localhost-default security posture, and that TX-Inhibit / the SWR guard still protect transmit. Also added section 13.8 on using HRD's DM780, Satellite, and Logbook alongside IcomRigControl (Logbook needs no control cable; DM780/Satellite need HRD's own second CAT path via the MK2's dual ports or com0com + a splitter), and a new "Approach E" in 13.3 pointing to the rig server as the recommended way to share the radio with WSJT-X/N1MM+.
+2026-12-04: Added Chapter 18, "NCDXF Beacon Monitor (Propagation by Region)" - a new **Beacons** button in the DX & PROPAGATION toolbar group opens a non-modal window that follows the 18-station NCDXF/IARU International Beacon Project on its UTC-synced 3-minute schedule. Documents the five frequencies and 18 beacons, the live "transmitting now" display with countdown, one-click band tuning (tunes the radio to the beacon frequency in CW), and the color-coded best-signal-by-region table (green strong / amber fair / red weak / gray none) that reads as a propagation snapshot. Notes the honest limitations (relative S-meter, one band at a time) and that a visual world map is a planned follow-up. Chapters 19 (Field / EMCOMM) and 20 (Revision History) renumbered accordingly.
 2026-12-04: Added Chapter 17, "Feld-Hell Digital Mode (Transmit)" - a new **Feld-Hell Transmit** button in the DECODE & KEYER group opens a non-modal keyboard-transmit window that sends classic Feld-Hell (the dot-raster "fuzzy" mode) off the radio's transmit audio with no external software or modem. Documents the single Tone (Hz) control, the send steps, the honest limitations (transmit only for now - receive needs a picture display and is a later version - whole-buffer Send, low-drive requirement), and a troubleshooting table. Transmit honors TX-Inhibit and the SWR guard. Chapters 18 (Field / EMCOMM) and 19 (Revision History) renumbered accordingly.
 2026-12-04: Added Chapter 16, "MT63 Digital Mode (Transmit)" - a new **MT63 Transmit** button in the DECODE & KEYER group opens a non-modal keyboard-transmit window that sends MT63 (the rugged 64-tone EMCOMM text mode) off the radio's transmit audio with no external software or modem. Documents the Bandwidth (500/1000/2000 Hz) and Interleave (Short/Long) pickers that must match the other station, the send steps, the honest limitations (transmit only for now - receive is a later version - whole-buffer Send, high peak-to-average drive, wide signal), and a troubleshooting table. Transmit honors TX-Inhibit and the SWR guard. Chapters 17 (Field / EMCOMM) and 18 (Revision History) renumbered accordingly.
 2026-12-04: Chapter 15 - added **QPSK31** to the mode picker (the control, formerly labeled "Speed", is now "Mode"). QPSK31 is PSK31 with convolutional error correction, Viterbi-decoded, so it copies better in noise; documented that it is sideband-sensitive (USB, both stations on QPSK31) in the chapter intro, the receive steps, and the controls table.

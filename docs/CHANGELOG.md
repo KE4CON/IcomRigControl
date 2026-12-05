@@ -8,6 +8,30 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-04
 
+### NCDXF beacon monitor (propagation by region)
+
+A new **Beacons** window (top toolbar, DX & PROPAGATION group) that follows the
+**NCDXF / IARU International Beacon Project** — 18 beacons worldwide sharing five frequencies
+on a strict, atomic-clock-synced 3-minute cycle. Because the timing is fixed, you always know
+*which* beacon is on *which* band right now, so hearing it tells you the path is open.
+
+- **New `NcdxfBeacons`** (Services, pure, 10 tests): the 18 beacons (4U1UN … YV5B) and five
+  frequencies (14.100 / 18.110 / 21.150 / 24.930 / 28.200 MHz), with the slot math — which
+  beacon is transmitting on a given band at any UTC instant, seconds left in the slot, and the
+  next transmission time. Grounded against ncdxf.org and verified against three real published
+  schedule cells (YV5B 00:00 on 18.110, OA4B 00:00 on 21.150, VR2B 01:20 on 14.100).
+- **Live schedule display**: the window always shows which beacon is up on the tuned band (or
+  20m as a reference) with a countdown to the next 10-second slot, and highlights that beacon's
+  row in gold.
+- **One-click band tuning**: tap **20m / 17m / 15m / 12m / 10m** and the radio tunes to that
+  beacon frequency in CW.
+- **Signal tally by region, color-coded**: while tuned, each beacon's best signal this session
+  is recorded from the S-meter and shown green (strong) / amber (fair) / red (weak) / gray
+  (none) — so the 18-row table reads as a propagation snapshot by part of the world. (A visual
+  world **map** of the same data is a planned follow-up — see CLAUDE.md backlog.)
+- Consumes only the Transceiver (tuning honors the usual state); the 1-second clock stops when
+  the window closes. Suite **794 green**; 0-warning build.
+
 ### Voice announcements (hands-free / accessibility)
 
 The app can now **speak** — frequency and mode, an on-demand status read, and the important

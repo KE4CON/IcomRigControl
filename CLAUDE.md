@@ -976,8 +976,30 @@ VOICE ANNOUNCEMENTS — IMPLEMENTED 2026-12-04 (promoted off this V2 list during
   AppSettings VoiceEnabled/VoiceAnnounceFrequency/VoiceAnnounceIdReminder/VoiceAnnounceAlerts
   (load-then-modify). 20 tests. Suite 784 green. NOTE: new-DXCC-entity voice hook exists
   (AnnounceNewEntity) but isn't wired from the DX cluster window yet — that's the noted follow-up.
-- NCDXF BEACON MONITOR: auto-follow the 18-beacon international network's deterministic 3-min schedule
-  (20/17/15/12/10m) and show real-time propagation by region using our tune + signal read.
+NCDXF BEACON MONITOR — IMPLEMENTED 2026-12-04 (promoted off this V2 list during the "add all of
+  V2" build). Follows the 18-beacon NCDXF/IARU International Beacon Project — 5 frequencies
+  (14.100/18.110/21.150/24.930/28.200 MHz) on a deterministic, UTC-synced 3-minute cycle (10s per
+  beacon per band). NcdxfBeacons (Services, pure, 10 tests): the 18-beacon list + 5 bands + slot
+  math — CurrentBeacon(bandIndex, utc) = (slot - bandIndex) mod 18 where slot = floor((UTC
+  time-of-day sec mod 180)/10), anchored to midnight UTC (equivalent to top-of-hour since 180
+  divides 3600/86400). SecondsLeftInSlot + NextTransmission too. DATA + FORMULA GROUNDED against
+  ncdxf.org and VERIFIED against three real published schedule cells, NOT assumed (never-guess
+  rule): YV5B 00:00 on 18.110, OA4B 00:00 on 21.150, VR2B 01:20 on 14.100 (slot order 4U1UN first,
+  YV5B last; band labels 20/17/15/12/10m are the standard names — the frequencies are the
+  authoritative part). NcdxfBeaconMonitorViewModel + NcdxfBeaconWindow ("Beacons" button, DX &
+  PROPAGATION toolbar group): a 1-second DispatcherTimer shows which beacon is up on the tuned band
+  (or 20m reference) with a countdown + gold row highlight; one-click band buttons tune the radio to
+  that beacon frequency in CW (SetFrequencyAsync + SetModeAsync, honors the usual state); and while
+  tuned it tallies each beacon's best S-meter reading this session (only in the steady middle of the
+  10s slot, seconds 3-8, to skip the callsign-ID edges), shown color-coded green(S7+)/amber(S4-6)/
+  red(S1-3)/gray(none) so the 18-row table reads as a propagation snapshot by region. Consumes only
+  the Transceiver (Layer 4→Layer 2); the timer stops on window close. New BeaconRowBackgroundConverter
+  (dedicated, not shared). No new NuGet. Suite 794 green. User Manual ch.18 (Field/EMCOMM + Revision
+  History renumbered to 19/20). REMAINING/FOLLOW-UP: a
+  VISUAL WORLD MAP of the same per-beacon signal data (colored dots at the 18 beacon locations that
+  brighten with signal) — the user chose "table now, map later" 2026-12-04, consistent with the
+  no-in-app-map stance (HF APRS, Analytics heatmap); see the backlog. Signal tally depends on the
+  pre-existing meter-scaling accuracy item, but "strong vs. weak vs. nothing" is robust regardless.
 LOGBOOK ANALYTICS DASHBOARD — IMPLEMENTED 2026-12-04 (promoted off this V2 list during the "add
   all of V2" build). LogAnalytics (Services) is a pure tally over this app's QsoLogger.Qsos:
   totals (QSOs, unique calls, DXCC entities via the shared DxccResolver, US states, grids, date
@@ -1087,6 +1109,15 @@ cty.dat IMPORT for full/exact DXCC — IMPLEMENTED 2026-12-04 (promoted off this
   confirm the target ALC + tone params (1500 Hz / 1.2 s, target 0.05 ±0.03) against a real IC-705
   in the hardware session; wire the optional RF-power (14 0A) trim only if drive-only proves
   insufficient.
+- NCDXF BEACON PROPAGATION MAP — SURFACED 2026-12-04 (user asked whether the beacon monitor would
+  draw a propagation map). DECIDED "table now, map later": the NCDXF monitor shipped with a
+  color-coded signal-by-region TABLE (see the implemented entry above). The follow-up is a VISUAL
+  world map — a flat world image/vector with a colored dot at each of the 18 beacon locations that
+  brightens with the best signal heard, a real at-a-glance propagation picture. Deferred because it
+  needs a map asset + drawing work and runs against the project's standing no-in-app-map stance (HF
+  APRS uses aprs.fi links; the Analytics "worked-world heatmap" was deferred for the same reason) —
+  so it's a deliberate, dedicated feature decision, not a quick add. Beacon lat/lon would need
+  adding to NcdxfBeacons (currently location/region strings only). Do not build without a go.
 - (add other parked ideas here as they come up, with a one-line rationale.)
 ## NuGet Packages (list here BEFORE adding — see "What NOT to do")
 - Avalonia 12.x (UI), CommunityToolkit.Mvvm (MVVM).

@@ -135,6 +135,10 @@ public static class CivCommands
     public const byte DvRxCategoryMsg  = 0x01; // 20 01 xx: RX message
     public const byte DvRxCategoryStat = 0x02; // 20 02 xx: RX status
     public const byte DvRxCategoryGps  = 0x03; // 20 03 xx: GPS/D-PRS received data
+    public const byte DvGpsPosition    = 0x00; // 20 03 .. 00: D-PRS Position record
+    public const byte DvGpsObject      = 0x01; // 20 03 .. 01: D-PRS Object record
+    public const byte DvGpsItem        = 0x02; // 20 03 .. 02: D-PRS Item record
+    public const byte DvGpsWeather     = 0x03; // 20 03 .. 03: D-PRS Weather record
     public const byte DvRxAuto         = 0x00; // ...00: auto-output on/off (20 00 00)
     public const byte DvRxRead         = 0x01; // ...01: polled read
     public const byte DvRxTransceive   = 0x02; // ...02: radio's auto-output frame

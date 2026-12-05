@@ -6,6 +6,43 @@ in, so it can always be traced back in the git history.
 
 ---
 
+## 2026-12-05
+
+### GPS and D-PRS (receive) for the IC-705
+
+The IC-705 now has a **GPS / D-PRS** window (dashboard DECODE & KEYER group, shown only when the
+selected radio is an IC-705). It completes the GPS/D-PRS half of the D-STAR scope reversal. It is
+**receive-only** — nothing here keys the radio.
+
+- **Own GPS fix** — a **Read my GPS** button reads the radio's own position (command `23 00`):
+  latitude/longitude in plain form, plus altitude, course, speed, and UTC time, with a
+  **Show on map** link to OpenStreetMap at those coordinates.
+- **Received D-PRS stations** — a live list (one row per call sign, updated in place) of stations
+  heard sending D-PRS positions over D-STAR (command `20 03`, Position/Object/Item records). Each
+  has an **aprs.fi** link (the map substitute, exactly like the HF APRS window). An **Auto RX**
+  toggle lets the radio push positions automatically; **Read last** polls once.
+- **Grounded, not guessed**: the packed-BCD position layouts were extracted nibble-by-nibble from
+  the official IC-705 CI-V Reference ("Manually entered position data" / "MY position data" /
+  "GPS/D-PRS data," pp. 23-25) — latitude 5-byte `dd°mm.mmm` (sign nibble S=0/N=1), longitude
+  6-byte `ddd°mm.mmm` (W=0/E=1), altitude 4-byte 0.1 m (sign +=0/-=1), course/speed/date BCD. The
+  decoding was independently verified by round-tripping known coordinates (N 40°26.767′, W
+  087°39.000′) as the required second check.
+- **Layers**: `DPrsPositionCodec` (CivEngine, pure/defensive — missing "FF" fields → null, never
+  throws); `CivFrameBuilder.ReadMyPosition`/`ReadDvRxPosition`; `Transceiver` `MyPosition`/
+  `DPrsStation` state + `MyPositionReceived`/`DPrsStationReceived` events, parsed in `ApplyFrame`
+  (the parser leaves `20`/`23` as no-subcommand, so the sub bytes live in `Data`); UI
+  `GpsDPrsViewModel` + `GpsDPrsWindow`.
+- 15 tests (codec decode of lat/lon/alt/course/speed/date + FF-handling, builder frames, and
+  end-to-end `23 00` / `20 03` dispatch through the Transceiver). Full suite green; 0-warning build;
+  no new NuGet.
+- **Honest limitation**: the position math is byte-correct per the reference and verified against
+  known coordinates, but not yet confirmed end-to-end against a real IC-705's GPS output (hardware
+  session). D-PRS position **transmit** (beaconing own position over DV) is the next step.
+
+Docs: User Manual ch.20; CLAUDE.md IC-705 feature entry. PR: `claude/ic705-gps-dprs`.
+
+---
+
 ## 2026-12-04
 
 ### D-STAR (DV) support for the IC-705 — call-sign routing, message, RX decode

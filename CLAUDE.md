@@ -583,9 +583,28 @@ IC-705 D-STAR (DV) — IMPLEMENTED 2026-12-04 (scope REVERSAL; user asked to add
   IC-705 CI-V Reference pp.22-25 (never-guess), NOT assumed. 16 tests; suite 810 green; 0-warning
   build; no new NuGet. User Manual ch.19. HONEST LIMITATION: TX frames are byte-correct per the
   reference but PENDING real-IC-705 hardware confirmation (same gate as the ICS-205 tone/split
-  write). NEXT PR: GPS/D-PRS — own position read (23 00) + received D-PRS stations (20 03) into
-  the HF-APRS-style station list; BCD position packing needs its own verification pass. See the
-  grounded GPS layout in the SCOPE REVERSAL note. [[ic705-gps-dstar]]
+  write). [[ic705-gps-dstar]]
+IC-705 GPS / D-PRS (receive) — IMPLEMENTED 2026-12-05 (completes the GPS/D-PRS half of the scope
+  reversal). A GPS / D-PRS window (dashboard DECODE & KEYER group, gated on IsIc705): own GPS fix
+  via Read my GPS (command 23 00) shown as plain lat/lon + altitude/course/speed/UTC with a
+  Show-on-map OpenStreetMap link, and a live received-D-PRS-station list (command 20 03, Position/
+  Object/Item) mirroring the HF-APRS window — one row per call, updated in place, each with an
+  aprs.fi link, filled by an Auto RX toggle (reuses 20 00 00 DV data output) or a one-off Read last
+  (20 03 01 00). RECEIVE-ONLY — nothing here keys the radio. CivEngine: DPrsPositionCodec (pure,
+  defensive — MyPosition/DPrsStation records + Decode{Latitude,Longitude,AltitudeMeters,
+  CourseDegrees,SpeedKmh,DateUtc,MyPosition,DPrsStation}; all-"FF" fields → null, never throws).
+  CivFrameBuilder.ReadMyPosition/ReadDvRxPosition. Transceiver: LastMyPosition/LastDPrsStation
+  state + MyPositionReceived/DPrsStationReceived events, parsed in ApplyFrame (0x23 and the 0x20
+  category-0x03 GPS branch; parser leaves 0x20/0x23 as no-subcommand so sub bytes live in Data).
+  UI GpsDPrsViewModel + GpsDPrsWindow. BYTE LAYOUTS GROUNDED nibble-by-nibble on the IC-705 CI-V
+  Reference pp.23-25 ("Manually entered position data" / "MY position data" / "GPS/D-PRS data"):
+  lat 5-byte dd°mm.mmm (sign nibble S=0/N=1), lon 6-byte ddd°mm.mmm (W=0/E=1), altitude 4-byte
+  0.1 m (sign +=0/-=1), course/speed/date BCD. VERIFIED by round-tripping known coordinates
+  (N 40°26.767′ → 40 26 76 70 01; W 087°39.000′ → 00 87 39 00 00 00) as the required second pass.
+  15 tests; 0-warning build; no new NuGet. User Manual ch.20. HONEST LIMITATION: position math is
+  byte-correct per the reference + verified against known coords, but NOT yet confirmed end-to-end
+  against a real IC-705's GPS output (hardware session). D-PRS position TRANSMIT (beacon own
+  position over DV) is the next step. [[ic705-gps-dstar]]
 CW decode + Zero Beat — IMPLEMENTED 2026-08-15 (see the CW DECODE entry above). RTTY decode —
   IMPLEMENTED 2026-08-15 (see the RTTY DECODE entry). macOS audio capture/stream output —
   IMPLEMENTED 2026-08-15 via SoX rec/play (pending live Mac confirmation). APRS message auto-ACK —

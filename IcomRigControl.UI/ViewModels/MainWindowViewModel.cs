@@ -818,6 +818,13 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     }
 
     [RelayCommand]
+    private void OpenGpsDPrs()
+    {
+        var vm = new GpsDPrsViewModel(_transceiver);
+        new Views.GpsDPrsWindow { DataContext = vm }.Show();
+    }
+
+    [RelayCommand]
     private void OpenScheduler()
     {
         var vm = new SchedulerViewModel(_settingsService, () => _scheduler?.SetTasks(_settingsService.Load().ScheduledTasks));

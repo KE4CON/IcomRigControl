@@ -22,8 +22,23 @@ public sealed class AudioTransmitter
         _player = player;
     }
 
-    /// Keys the radio, plays <paramref name="audio"/>, and releases PTT. Returns false
-    /// if another transmission is already in flight (the re-entrancy guard).
+    /// <summary>
+    /// TX-audio drive gain (0.0-1.0) applied to every buffer before it is played, so the
+    /// in-app digital modes share one calibrated drive level. 1.0 = no reduction (default).
+    /// Set from AppSettings.TxDriveGain, or by the auto-drive/ALC calibrator while it searches.
+    /// Lowering this lowers the audio fed to the radio, which lowers its ALC action — the whole
+    /// point of ALC calibration. Clamped to [0, 1]; ALC remains a read-only meter.
+    /// </summary>
+    public double Gain
+    {
+        get => _gain;
+        set => _gain = value < 0 ? 0 : value > 1 ? 1 : value;
+    }
+    private double _gain = 1.0;
+
+    /// Keys the radio, plays <paramref name="audio"/> (scaled by <see cref="Gain"/>), and
+    /// releases PTT. Returns false if another transmission is already in flight (the
+    /// re-entrancy guard).
     public async Task<bool> TransmitAsync(float[] audio, int sampleRateHz,
         string? audioDeviceName = null, int pttSettleMilliseconds = 300)
     {
@@ -34,7 +49,7 @@ public sealed class AudioTransmitter
             {
                 await _transceiver.SetPttAsync(true); // no-op if TransmitInhibited
                 await Task.Delay(pttSettleMilliseconds);
-                await _player.PlayAsync(audio, sampleRateHz, audioDeviceName);
+                await _player.PlayAsync(ApplyGain(audio), sampleRateHz, audioDeviceName);
             }
             finally
             {
@@ -46,5 +61,16 @@ public sealed class AudioTransmitter
         {
             _gate.Release();
         }
+    }
+
+    /// Returns <paramref name="audio"/> scaled by the current <see cref="Gain"/>. At gain 1.0
+    /// the input is returned unchanged (no allocation), so the pre-calibration path is untouched.
+    private float[] ApplyGain(float[] audio)
+    {
+        double g = _gain;
+        if (g >= 1.0) return audio;
+        var scaled = new float[audio.Length];
+        for (int i = 0; i < audio.Length; i++) scaled[i] = (float)(audio[i] * g);
+        return scaled;
     }
 }

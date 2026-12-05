@@ -8,6 +8,21 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-04
 
+### Radio model name shown at the top of the main window
+
+The main window's VFO head now shows a colored badge with the **radio model the program is set
+up for** — `IC-7300`, `IC-7300MK2`, or `IC-705` — just above the frequency readout, so the
+operator can see at a glance they're running the program for the correct radio.
+
+- **New `MainWindowViewModel.RadioModelName`**, set at startup from the model chosen in Settings
+  via `BandPlan.DisplayName(radioModel)` (the same source as the bands header and frequency
+  coverage). Like those, it's set once at construction — changing the model in Settings takes
+  effect on the next restart.
+- **UI:** an accent-colored badge bound to `RadioModelName` at the top of the VFO head in
+  `MainWindow.axaml`, with a tooltip noting it's set in Settings and applies on restart.
+- Docs: User Manual §2.3 (renamed "Radio Model Badge, Frequency Display, and Mode").
+- Suite: 730 tests green; 0-warning build (compiled bindings validate the new binding).
+
 ### Auto-drive / ALC calibration — the Calibrate Drive UI (part 2 of 2)
 
 The user-facing half: a one-click **Calibrate Drive (ALC)** that auto-sets the transmit audio

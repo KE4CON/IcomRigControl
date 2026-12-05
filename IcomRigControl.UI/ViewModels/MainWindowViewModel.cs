@@ -96,6 +96,12 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     /// (e.g. "Bands — IC-705"), so the display reflects the selected radio.
     public string BandsHeader { get; private set; } = "Bands";
 
+    /// The display name of the radio model in use (e.g. "IC-705"), shown at the top
+    /// of the main window so the operator can see at a glance they are running the
+    /// program for the correct radio. Set at startup from the model chosen in
+    /// Settings (like BandsHeader); changing the model takes effect on restart.
+    public string RadioModelName { get; private set; } = "IC-7300";
+
     // The selected radio and its tuning coverage — used to interpret a typed
     // frequency (MHz / kHz / Hz) so trailing zeros can't make a bad frequency.
     private RadioModel _radioModel = RadioModel.IC7300;
@@ -172,6 +178,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
         // the selected model (set at startup; the Transceiver is built here too).
         _radioModel = radioModel;
         _coverage = BandPlan.CoverageHz(radioModel);
+        RadioModelName = BandPlan.DisplayName(radioModel);
         BandsHeader = $"Bands — {BandPlan.DisplayName(radioModel)}";
         foreach (var band in BandPlan.ForModel(radioModel))
             Bands.Add(band);

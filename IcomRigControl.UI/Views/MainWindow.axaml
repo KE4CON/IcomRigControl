@@ -255,6 +255,15 @@
 
                 <!-- Frequency / mode / entry / transmit (fills remaining width) -->
                 <StackPanel VerticalAlignment="Center" Spacing="6">
+                    <!-- Radio model in use (from Settings). Tells the operator at a
+                         glance they're running the program for the correct radio. -->
+                    <Border Background="{DynamicResource ThemeAccent}" CornerRadius="4"
+                            Padding="10,3" HorizontalAlignment="Left" Margin="0,0,0,2">
+                        <TextBlock Text="{Binding RadioModelName}"
+                                   Foreground="{DynamicResource ThemeOnAccent}"
+                                   FontSize="15" FontWeight="Bold"
+                                   ToolTip.Tip="The radio model this program is set up for. Change it in Settings (takes effect on restart)."/>
+                    </Border>
                     <TextBlock Text="{Binding FrequencyDisplay}"
                                FontSize="52" FontWeight="Bold"
                                Foreground="{DynamicResource ThemeFreq}"

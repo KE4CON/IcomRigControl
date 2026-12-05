@@ -100,9 +100,13 @@ public class TcpCivTransportTests
         // (radio transport -> CivTcpServer -> network -> TcpCivTransport's
         // read loop), so give it a generous timeout under system load rather
         // than a tight one -- a slow CI/test-runner moment here reflects
-        // system contention, not a real bug in the relay logic itself.
-        var completed = await Task.WhenAny(tcs.Task, Task.Delay(TimeSpan.FromSeconds(10)));
-        Assert.True(completed == tcs.Task, "Timed out waiting for DataReceived to fire — the relay chain (radio transport -> CivTcpServer -> network -> TcpCivTransport) did not complete within 10 seconds.");
+        // system contention, not a real bug in the relay logic itself. 10s
+        // proved too tight on a loaded CI runner (it timed out while the whole
+        // suite built and ran in parallel), so this uses 30s: a genuine relay
+        // hang still fails (just later) with the clear message below, while
+        // transient CI contention is absorbed.
+        var completed = await Task.WhenAny(tcs.Task, Task.Delay(TimeSpan.FromSeconds(30)));
+        Assert.True(completed == tcs.Task, "Timed out waiting for DataReceived to fire — the relay chain (radio transport -> CivTcpServer -> network -> TcpCivTransport) did not complete within 30 seconds.");
 
         Assert.NotNull(received);
         Assert.Equal(simulatedRadioReply, received);

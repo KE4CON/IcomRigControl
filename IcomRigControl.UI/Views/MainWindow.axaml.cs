@@ -44,4 +44,55 @@ public partial class MainWindow : Window
             vm.TuneToWaterfallPositionCommand.Execute(fraction);
         }
     }
+
+    // --- Tuning dial ---------------------------------------------------------
+    // The round knob is a rotary encoder: dragging it clockwise tunes up,
+    // counter-clockwise tunes down, one step per ~15 degrees of rotation. The
+    // step size (10 Hz / 100 Hz / 1 kHz) is chosen by the buttons under the dial
+    // and lives in the ViewModel (TuningStepHz); each step calls NudgeFrequency.
+    private Avalonia.Point _dialCenter;
+    private double _dialLastAngle;
+    private double _dialResidual;
+    private bool _dialTracking;
+
+    private void Dial_PointerPressed(object? sender, PointerPressedEventArgs e)
+    {
+        if (sender is not Border b) return;
+        _dialCenter = new Avalonia.Point(b.Bounds.Width / 2, b.Bounds.Height / 2);
+        var p = e.GetPosition(b);
+        _dialLastAngle = System.Math.Atan2(p.Y - _dialCenter.Y, p.X - _dialCenter.X);
+        _dialResidual = 0;
+        _dialTracking = true;
+        e.Pointer.Capture(b);
+    }
+
+    private void Dial_PointerMoved(object? sender, PointerEventArgs e)
+    {
+        if (!_dialTracking || sender is not Border b) return;
+        if (DataContext is not MainWindowViewModel vm) return;
+
+        var p = e.GetPosition(b);
+        double angle = System.Math.Atan2(p.Y - _dialCenter.Y, p.X - _dialCenter.X);
+        double delta = angle - _dialLastAngle;
+        // Normalize the wrap-around at ±pi so a sweep past the top counts once.
+        if (delta > System.Math.PI) delta -= 2 * System.Math.PI;
+        if (delta < -System.Math.PI) delta += 2 * System.Math.PI;
+        _dialLastAngle = angle;
+
+        // ~15 degrees (pi/12) of rotation = one tuning step.
+        _dialResidual += delta / (System.Math.PI / 12.0);
+        int steps = (int)_dialResidual;
+        if (steps == 0) return;
+        _dialResidual -= steps;
+
+        if (vm.NudgeFrequencyCommand.CanExecute(steps))
+            vm.NudgeFrequencyCommand.Execute(steps);
+    }
+
+    private void Dial_PointerReleased(object? sender, PointerReleasedEventArgs e)
+    {
+        _dialTracking = false;
+        _dialResidual = 0;
+        e.Pointer.Capture(null);
+    }
 }

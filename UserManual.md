@@ -68,64 +68,140 @@ IC-705: CI-V address 0xA4
 
 ## 2. The Main Dashboard
 
-### 2.1 Status Row
-Shows connection status text. A station clock sits here too, on a small
-readout panel: the local day, date, and time (e.g. `Thu 2026-12-03 20:30:15`)
-and the UTC time. The panel keeps its own colors from the chosen theme, so the
-clock stays readable even if you pick a custom page background (see 11,
-Appearance). A `⟳` button checks your PC clock against internet time. An
-optional FCC 10-minute "identify your station" ID timer and reminder banner
-also live here.
+**In a nutshell.** The main window is now a **transceiver front panel**. Across
+the top is a grouped toolbar of buttons that open every tool window (logging,
+decoders, DX, remote, setup). Below that is the **VFO head**: the big frequency
+readout, the mode, a frequency-entry box, the transmit/power buttons, and a
+round **tuning dial** on the right. The **spectrum waterfall** is the large
+"hero" panel in the middle. A compact **meter strip** sits under it. At the
+bottom is a wide orange **Radio Controls** bar you click to slide open a drawer
+with the mode buttons, band buttons, and all of the radio's knobs (volume,
+squelch, RF gain, RF power, and so on). Collapsing that drawer lets the
+waterfall grow to fill almost the whole window.
 
-### 2.2 Frequency Entry
+### 2.1 Top Toolbar (tool windows)
+Every separate tool opens from the grouped toolbar across the top of the window.
+The buttons are sorted into labeled groups so they are easy to find:
+
+| Group | Buttons |
+|---|---|
+| **LOGGING** | QSO Logger, Memory Editor, Awards |
+| **DECODE & KEYER** | CW Decode, RTTY Decode, PSK31 Decode, MT63 Transmit, Feld-Hell Transmit, Keyer |
+| **DX & PROPAGATION** | DX Cluster, Propagation, Grey Line |
+| **REMOTE** | Phone / Tablet, Remote Audio, Rig Server, Companion Programs |
+| **TOOLS & SETUP** | Band DVR, Scheduler, HF APRS, Settings |
+
+Each button opens its own window, which you can leave open alongside the main
+panel. The toolbar stays visible at all times, so every tool is always one click
+away no matter what else is on screen.
+
+### 2.2 Station Clock and ID Timer
+In the top-right corner a small readout panel shows the local day, date, and
+time (e.g. `Fri 2026-12-04 20:14:54`) stacked over the UTC time. The panel keeps
+its own colors from the chosen theme, so the clock stays readable even if you
+pick a custom page background (see 11, Appearance). A `⟳` button checks your PC
+clock against internet time and reports the difference. An optional FCC
+10-minute "identify your station" **ID timer** sits beside it; when it expires an
+orange reminder banner appears across the top of the panel with an "Identified"
+button to reset it.
+
+### 2.3 Frequency Display and Mode
+The large digital readout shows the current frequency (its color follows the
+chosen theme). Just beneath it the current **mode** (for example USB) is shown
+next to the connection status. To **change** the mode or jump to a **band**, open
+the Radio Controls drawer (see 2.9) - the mode buttons (LSB/USB/AM/CW/FM and the
+rest your radio supports) and the one-click band buttons live there.
+
+### 2.4 Tuning Dial
+On the right of the VFO head is a round **tuning dial** labeled TUNE. There are
+three ways to tune with it:
+
+- **Drag the knob.** Press on the knob and drag in a circle - clockwise tunes
+  **up**, counter-clockwise tunes **down**. Each roughly 15 degrees of rotation
+  moves one step.
+- **Nudge buttons.** The `◄` and `►` buttons below the knob move down or up
+  exactly one step per click.
+- **Step size.** The `10 Hz` / `100 Hz` / `1 kHz` buttons under the dial set how
+  big one step is. The selected size is used by both the knob and the nudge
+  buttons. (The step size is remembered for the dial only; it does not change the
+  radio's own tuning-step setting.)
+
+Tuning is clamped to your radio's frequency coverage, so the dial will not run
+off the end of a band's edge into a frequency the radio cannot use.
+
+### 2.5 Frequency Entry
 Type a frequency and click Set Freq to tune the radio. Entry is forgiving about
-units so trailing zeros no longer matter:
+units so trailing zeros do not matter (a decimal number is read as megahertz; a
+whole number is tried as Hz, then kHz, then MHz - see 2.6 below for the full
+rules). This is the quickest way to jump a long distance; the tuning dial is best
+for small moves.
 
-- A number **with a decimal point** is read as megahertz (MHz) - `14.074`,
-  `14.0740`, and `14.074000` all mean the same thing.
-- A **whole number** is tried as hertz first (`14074000`), then kHz (`14074`),
-  then MHz (`14`), and the first value that falls inside your radio's coverage
-  is used.
-- If what you typed can't fit the selected radio (for example `146.52` MHz on an
-  HF-only IC-7300), it is rejected with a short message instead of tuning
-  somewhere wrong. The box shows a `14.074 (MHz)` hint when empty.
+### 2.6 Transmit and Power Controls
+A row under the frequency entry holds the transmit and power controls:
 
-**Band buttons.** A row of one-click band buttons sits just below the mode
-buttons. Click one to jump straight to the center of that band (for example 20 m
-tunes to 14.175 MHz; the channelized 60 m band tunes to its middle channel,
-5.3570 MHz). The list is **radio-aware** - the IC-7300 / IC-7300MK2 show HF
-through 6 m (160, 80, 60, 40, 30, 20, 17, 15, 12, 10, 6 m), and the IC-705 adds
-2 m and 70 cm, because it has that hardware. A header names the radio (for
-example "Bands - IC-705"). The band list follows whichever radio you choose in
-Settings. Band edges use the US (ARRL) amateur allocations.
+| Control | What it does |
+|---|---|
+| **PTT indicator** | The round dot: red = transmitting, gray = receiving. |
+| **Toggle PTT** | Manually keys / unkeys the radio (keep it keyed only as long as you need). |
+| **Power On** | Wakes the radio from CI-V standby (only works if the radio is in standby, not fully off). |
+| **Power Off** | Powers the radio off over CI-V. |
+| **TX Inhibit** | Receive-only master switch. When on, **nothing** can transmit (PTT, beacon, CW, voice, remote audio TX are all blocked) and an unmissable red banner appears across the top. Use it when another program owns transmit. |
 
-### 2.3 Frequency Display
-Large digital readout (its color follows the chosen theme). Mode buttons
-(LSB/USB/AM/CW/FM) change mode instantly, and the radio-aware band buttons sit
-directly beneath them (see 2.2).
+### 2.7 Spectrum Scope / Waterfall (the hero)
+The spectrum waterfall is the large panel in the middle of the window and is
+meant to be the star of the show - collapse the Radio Controls drawer (see 2.9)
+and it grows to fill almost the whole window. Click anywhere on it to tune there.
+See section 5 for details.
 
-### 2.4 Spectrum Scope / Waterfall
-See section 5.
+### 2.8 Meter Strip
+A compact strip under the waterfall shows the six meters at a glance -
+**S-Meter, Power, SWR, ALC, Supply Voltage, Current Draw** - updating roughly
+twice per second. These stay visible at all times, even with the Radio Controls
+drawer closed, so you can watch SWR and ALC while transmitting.
 
-### 2.5 PTT Indicator
-Red dot = transmitting, gray = receiving. Toggle PTT button manually keys/unkeys the radio.
+### 2.9 Radio Controls Drawer (collapsible)
+The wide orange **Radio Controls** bar near the bottom opens and closes a drawer
+that holds the full set of radio adjustments. It starts **closed** so the
+waterfall is as big as possible; click the bar to slide it open, click again to
+close it. Inside the drawer:
 
-### 2.6 Meters Grid
-S-Meter, Power, SWR, ALC, Supply Voltage, Current Draw - updating roughly twice per second.
+- **Mode** buttons - change mode (LSB, USB, CW, AM, FM, and any others your radio
+  supports), plus a one-touch **FT8 Setup** button.
+- **Band** buttons - jump straight to the center of any band your radio covers.
+  The list is radio-aware: the IC-7300 / IC-7300MK2 show HF through 6 m, and the
+  IC-705 adds 2 m and 70 cm. A header names the radio.
+- **Preamp** and **AGC** - click to step through the settings (Preamp
+  OFF / AMP1 / AMP2; AGC FAST / MID / SLOW).
+- **Function** on/off buttons - NB (noise blanker), NR (noise reduction), ANF
+  (auto notch), Notch (manual notch), COMP (speech compressor), MONI (monitor),
+  VOX, TPF (twin-peak filter), Dial lock, and ATT 20 dB (attenuator). A button is
+  highlighted when that function is on.
+- **Receive** level sliders - AF (volume), RF gain, Squelch, NR level, NB level.
+- **Transmit** level sliders - RF power, Mic gain, Comp, Monitor, CW speed, CW
+  pitch. Each slider shows its current value next to it.
 
-### 2.7 Activity Log Control
-The **Start Activity Log** button (formerly "Start Logging") records a CSV of
-the radio's activity over time. This is **not** your contact log (that's the QSO
-Logger) and **not** audio (that's the Band DVR). See section 4.
+The sliders and buttons show the radio's **current** settings when you connect,
+and moving them sends the change to the radio over CI-V. **ALC is read-only** - it
+is shown on the meter strip (2.8) as a meter, not a knob, because the radio does
+not accept an ALC setting; for digital modes you lower **RF power** or **Mic
+gain** until the ALC meter barely moves.
 
-### 2.8 APRS Beacon Controls
-Send Beacon and Auto Beacon buttons. See section 10.
+> **Please note (honesty gate).** The level and function commands are sent using
+> the exact CI-V bytes from Icom's official reference, but the full set has not
+> yet been confirmed knob-for-knob against a real radio on the bench. If a
+> particular control does not behave as expected on your rig, that is the item to
+> report - the frequency, mode, PTT, meters, and waterfall paths are already
+> confirmed on real hardware.
 
-### 2.9 Integrations Status
-Summary line showing which external integrations are currently active.
+### 2.10 Activity Log, APRS Beacon, and Integrations
+Also inside the Radio Controls drawer (below the sliders) are:
 
-### 2.10 Open Memory Editor / QSO Logger / Settings Buttons
-Open the corresponding windows - see sections 3, 7, and 11.
+- **Start Activity Log** - records a CSV of the radio's activity over time. This
+  is **not** your contact log (that is the QSO Logger) and **not** audio (that is
+  the Band DVR). See section 4.
+- **Send Beacon** / **Auto Beacon** - the APRS beacon controls. See section 10.
+- **Integrations status** - a summary line showing which external integrations
+  are currently active.
 
 ---
 

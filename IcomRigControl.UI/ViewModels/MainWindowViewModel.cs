@@ -120,6 +120,26 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     /// waterfall's actual rendered width to position it.
     public ObservableCollection<WaterfallAxisLabelViewModel> AxisLabels { get; } = new();
 
+    // ── Front-panel radio controls (bound to the Transceiver control API) ──
+    public ObservableCollection<LevelControlViewModel> RxLevels { get; } = new();
+    public ObservableCollection<LevelControlViewModel> TxLevels { get; } = new();
+    public ObservableCollection<ToggleControlViewModel> FunctionToggles { get; } = new();
+    public ObservableCollection<SteppedControlViewModel> SteppedControls { get; } = new();
+    private readonly Dictionary<byte, LevelControlViewModel> _levelBySub = new();
+    private readonly Dictionary<byte, ToggleControlViewModel> _toggleBySub = new();
+    private readonly Dictionary<byte, SteppedControlViewModel> _steppedBySub = new();
+    private ToggleControlViewModel? _attenuatorToggle;
+
+    /// Whether the collapsible radio-controls drawer is shown. Collapsed by default
+    /// so the waterfall is the hero on open; the user opens the drawer when they
+    /// want the mode/band/level/function controls.
+    [ObservableProperty]
+    private bool _controlsExpanded;
+
+    /// Frequency step (Hz) the tuning dial and the step buttons use.
+    [ObservableProperty]
+    private long _tuningStepHz = 10;
+
     public MainWindowViewModel()
     {
         var docsFolder = System.IO.Path.Combine(
@@ -187,6 +207,24 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
                 SupplyVoltage = snapshot.SupplyVoltage;
                 CurrentDraw = snapshot.CurrentDraw;
             });
+
+        // Front-panel control read-backs (and front-panel changes the radio
+        // reports) update the bound slider/toggle without echoing a set back.
+        _transceiver.LevelChanged += (_, e) =>
+            Dispatcher.UIThread.Post(() =>
+            {
+                if (_levelBySub.TryGetValue(e.Sub, out var lvl)) lvl.SetFromRaw(e.Raw);
+            });
+        _transceiver.FunctionChanged += (_, e) =>
+            Dispatcher.UIThread.Post(() =>
+            {
+                if (_toggleBySub.TryGetValue(e.Sub, out var tog)) tog.SetFromValue(e.Value != 0);
+                if (_steppedBySub.TryGetValue(e.Sub, out var step)) step.SetFromValue((byte)e.Value);
+            });
+        _transceiver.AttenuatorChanged += (_, on) =>
+            Dispatcher.UIThread.Post(() => _attenuatorToggle?.SetFromValue(on));
+
+        BuildControls();
 
         _logger = new ActivityLogger(_transceiver, System.IO.Path.Combine(docsFolder, "Logs"));
         _qsoLogger = new QsoLogger(_transceiver, System.IO.Path.Combine(docsFolder, "Logs"));
@@ -442,6 +480,102 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
             IntegrationsStatus = $"Integrations: error applying settings ({ex.Message})";
         }
     }
+
+    /// Builds the front-panel control view-models (level sliders, function toggles,
+    /// stepped preamp/AGC, attenuator) and indexes them by CI-V sub-command so radio
+    /// read-backs can be routed to the right control. Friendly display ranges map to
+    /// the radio's raw 0-255 inside LevelControlViewModel.
+    private void BuildControls()
+    {
+        LevelControlViewModel Level(ObservableCollection<LevelControlViewModel> into,
+                                    byte sub, string label, double min, double max, string unit)
+        {
+            var vm = new LevelControlViewModel(_transceiver, sub, label, min, max, unit);
+            into.Add(vm);
+            _levelBySub[sub] = vm;
+            return vm;
+        }
+
+        Level(RxLevels, CivCommands.AfGain, "AF / volume", 0, 100, "%");
+        Level(RxLevels, CivCommands.RfGain, "RF gain", 0, 100, "%");
+        Level(RxLevels, CivCommands.SqlLevel, "Squelch", 0, 100, "%");
+        Level(RxLevels, CivCommands.NrLevel, "NR level", 0, 100, "%");
+        Level(RxLevels, CivCommands.NbLevel, "NB level", 0, 100, "%");
+
+        Level(TxLevels, CivCommands.RfPower, "RF power", 0, 100, "%");
+        Level(TxLevels, CivCommands.MicGain, "Mic gain", 0, 100, "%");
+        Level(TxLevels, CivCommands.CompLevel, "Comp", 0, 10, "");
+        Level(TxLevels, CivCommands.MonitorLevel, "Monitor", 0, 100, "%");
+        Level(TxLevels, CivCommands.CwSpeed, "CW speed", 6, 48, "wpm");
+        Level(TxLevels, CivCommands.CwPitch, "CW pitch", 300, 900, "Hz");
+
+        void Toggle(string label, byte sub)
+        {
+            var vm = new ToggleControlViewModel(label, sub, on => _transceiver.SetFunctionAsync(sub, on));
+            FunctionToggles.Add(vm);
+            _toggleBySub[sub] = vm;
+        }
+
+        Toggle("NB", CivCommands.FuncNoiseBlanker);
+        Toggle("NR", CivCommands.FuncNoiseReduct);
+        Toggle("ANF", CivCommands.FuncAutoNotch);
+        Toggle("Notch", CivCommands.FuncManualNotch);
+        Toggle("COMP", CivCommands.FuncCompressor);
+        Toggle("MONI", CivCommands.FuncMonitor);
+        Toggle("VOX", CivCommands.FuncVox);
+        Toggle("TPF", CivCommands.FuncTwinPeak);
+        Toggle("Dial lock", CivCommands.FuncDialLock);
+
+        // Attenuator is command 11, not a command-16 function, so it gets its own setter.
+        _attenuatorToggle = new ToggleControlViewModel("ATT 20dB", null,
+            on => _transceiver.SetAttenuatorAsync(on));
+        FunctionToggles.Add(_attenuatorToggle);
+
+        var preamp = new SteppedControlViewModel("Preamp", CivCommands.FuncPreamp,
+            new (byte, string)[]
+            {
+                (CivCommands.PreampOff, "OFF"),
+                (CivCommands.PreampAmp1, "AMP1"),
+                (CivCommands.PreampAmp2, "AMP2"),
+            },
+            v => _transceiver.SetFunctionAsync(CivCommands.FuncPreamp, v));
+        SteppedControls.Add(preamp);
+        _steppedBySub[CivCommands.FuncPreamp] = preamp;
+
+        var agc = new SteppedControlViewModel("AGC", CivCommands.FuncAgc,
+            new (byte, string)[]
+            {
+                (CivCommands.AgcFast, "FAST"),
+                (CivCommands.AgcMid, "MID"),
+                (CivCommands.AgcSlow, "SLOW"),
+            },
+            v => _transceiver.SetFunctionAsync(CivCommands.FuncAgc, v));
+        SteppedControls.Add(agc);
+        _steppedBySub[CivCommands.FuncAgc] = agc;
+    }
+
+    /// Nudge the frequency by a number of tuning steps (the tuning dial calls this
+    /// with +/- as it's dragged; the step size is TuningStepHz). Clamped to the
+    /// radio's coverage.
+    [RelayCommand]
+    private async Task NudgeFrequency(int steps)
+    {
+        if (!IsConnected || steps == 0) return;
+        long target = Math.Clamp(_transceiver.FrequencyHz + steps * TuningStepHz,
+                                 _coverage.MinHz, _coverage.MaxHz);
+        await _transceiver.SetFrequencyAsync(target);
+    }
+
+    /// Set the tuning-dial step size (bound to the 10 Hz / 100 Hz / 1 kHz buttons).
+    [RelayCommand]
+    private void SetTuningStep(string hz)
+    {
+        if (long.TryParse(hz, out long v)) TuningStepHz = v;
+    }
+
+    /// Show/hide the collapsible radio-controls drawer (collapsing enlarges the waterfall).
+    [RelayCommand]
+    private void ToggleControlsExpanded() => ControlsExpanded = !ControlsExpanded;
 
     [RelayCommand]
     private async Task SetMode(string mode)
@@ -840,6 +974,9 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
                 _transceiver.StartPolling(TimeSpan.FromMilliseconds(500));
                 await _transceiver.StartScopeAsync(TimeSpan.FromMilliseconds(300));
                 UpdateAxisLabels();
+                // Read the radio's current control state so the panel sliders/toggles
+                // show where the rig actually is, not their defaults.
+                await _transceiver.RefreshControlsAsync();
             }
         }
         catch (Exception ex)

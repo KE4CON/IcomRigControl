@@ -91,12 +91,19 @@ public class RemoteAudioLinkTests
         // Give a client keepalive time to reach the server so it learns the address.
         await Task.Delay(1500);
 
-        serverCapture.Push(MakeTone(320 * 25));
-
-        var deadline = DateTime.UtcNow.AddSeconds(10);
+        // Keep feeding the "radio" audio while we wait rather than pushing a
+        // single burst: under CI load the client's keepalive can take longer
+        // than the fixed warm-up above to reach the server, and any audio the
+        // server captures before it has learned the client address is dropped
+        // (not buffered). Pushing on every poll iteration means that once the
+        // address is learned, the next tone burst reaches the client — so this
+        // multi-hop UDP test no longer depends on a single fixed delay being
+        // long enough, which is the standing rule for real-socket relay tests.
+        var deadline = DateTime.UtcNow.AddSeconds(20);
         bool gotTone = false;
         while (DateTime.UtcNow < deadline && !gotTone)
         {
+            serverCapture.Push(MakeTone(320 * 25));
             foreach (var frame in clientOutput.Snapshot())
                 if (Rms(frame) > 500) { gotTone = true; break; }
             if (!gotTone) await Task.Delay(50);

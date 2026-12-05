@@ -156,6 +156,7 @@
                         <Button Classes="tool" Content="Propagation" Command="{Binding OpenPropagationCommand}"/>
                         <Button Classes="tool" Content="Grey Line" Command="{Binding OpenGreyLineCommand}"/>
                         <Button Classes="tool" Content="Beacons" Command="{Binding OpenNcdxfBeaconsCommand}"/>
+                        <Button Classes="tool" Content="Satellites" Command="{Binding OpenSatelliteCommand}"/>
                     </WrapPanel>
                 </StackPanel>
 

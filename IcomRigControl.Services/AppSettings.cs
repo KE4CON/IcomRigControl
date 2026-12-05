@@ -236,4 +236,11 @@ public class AppSettings
     public string DPrsSymbol { get; set; } = "/>";    // car (a sensible mobile default)
     public int DPrsSsid { get; set; } = 9;             // matches the HF-APRS mobile default
     public string DPrsComment { get; set; } = "";
+
+    // ── Satellite tracking (V2) ─────────────────────────────────────────
+    /// The satellite name last selected in the Satellite window (restored next session).
+    public string SatelliteLastSelected { get; set; } = "";
+    /// Observer antenna height above sea level, meters. Used for pass geometry; 0 is fine
+    /// for casual use (a few meters of height barely moves LEO look angles).
+    public double StationAltitudeMeters { get; set; } = 0;
 }

@@ -1,0 +1,123 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:IcomRigControl.UI.ViewModels"
+        xmlns:sat="using:IcomRigControl.Services.Satellites"
+        xmlns:views="using:IcomRigControl.UI.Views"
+        mc:Ignorable="d" d:DesignWidth="760" d:DesignHeight="620"
+        x:Class="IcomRigControl.UI.Views.SatelliteWindow"
+        x:DataType="vm:SatelliteViewModel"
+        Title="Satellite Tracking"
+        Width="760" Height="620"
+        Background="#1a1a1a">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="16">
+
+        <!-- Header + TLE controls -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,10">
+            <TextBlock Text="Satellite Tracking" Foreground="#88ccff" FontSize="16" FontWeight="Bold"/>
+            <TextBlock Text="Pick a satellite, see its next passes and live sky position, and auto-correct the receiver for Doppler. Receive-only — it never keys the radio."
+                       Foreground="Gray" FontSize="11" TextWrapping="Wrap" Margin="0,2,0,0"/>
+            <TextBlock Text="{Binding Location}" Foreground="#7aa" FontSize="11" Margin="0,4,0,0"/>
+            <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,8,0,0">
+                <ComboBox ItemsSource="{Binding Satellites}" SelectedItem="{Binding SelectedSatellite}"
+                          MinWidth="200" PlaceholderText="Select a satellite…">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate x:DataType="sat:AmateurSatellite">
+                            <TextBlock Text="{Binding Name}"/>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+                <Button Content="Update elements" Command="{Binding UpdateElementsCommand}"
+                        Background="#2a2a2a" Foreground="White" Padding="10,6"
+                        ToolTip.Tip="Download the current amateur TLE set from Celestrak (needs internet)."/>
+                <Button Content="Import TLE…" Click="OnImportTleClick"
+                        Background="#2a2a2a" Foreground="White" Padding="10,6"
+                        ToolTip.Tip="Load a TLE file you downloaded by hand."/>
+            </StackPanel>
+            <TextBlock Text="{Binding TleStatus}" Foreground="Gray" FontSize="11" TextWrapping="Wrap" Margin="0,6,0,0"/>
+        </StackPanel>
+
+        <!-- Satellite info line -->
+        <Border Grid.Row="1" Background="#0d0d0d" CornerRadius="6" Padding="10" Margin="0,0,0,10">
+            <TextBlock Text="{Binding SkyStatus}" Foreground="#00ff88" FontSize="14" FontWeight="Bold" TextWrapping="Wrap"/>
+        </Border>
+
+        <!-- Sky plot (left) + live readout & passes (right) -->
+        <Grid Grid.Row="2" ColumnDefinitions="300,*">
+
+            <Border Grid.Column="0" Background="#0d0d0d" CornerRadius="6" Padding="6" Margin="0,0,10,0">
+                <views:PolarSkyPlot TrackPoints="{Binding TrackPoints}" CurrentPoint="{Binding CurrentPoint}"/>
+            </Border>
+
+            <DockPanel Grid.Column="1">
+                <!-- Live readout -->
+                <Border DockPanel.Dock="Top" Background="#0d0d0d" CornerRadius="6" Padding="10" Margin="0,0,0,10">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="{Binding AzEl}" Foreground="#e0e0e0" FontSize="15"
+                                   FontFamily="Courier New" FontWeight="Bold"/>
+                        <TextBlock Text="{Binding RangeText}" Foreground="#aaa" FontSize="12" FontFamily="Courier New"/>
+                        <TextBlock Text="{Binding DownlinkText}" Foreground="#88ccff" FontSize="13" FontFamily="Courier New" Margin="0,4,0,0"/>
+                        <TextBlock Text="{Binding UplinkText}" Foreground="#ffcc88" FontSize="13" FontFamily="Courier New"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Passes list -->
+                <Border Background="#0d0d0d" CornerRadius="6" Padding="6">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top" Text="Next passes (24 h)" Foreground="Gray" FontSize="11" Margin="2,0,2,6"/>
+                        <Grid DockPanel.Dock="Top" ColumnDefinitions="110,60,100,*" Margin="2,0,2,4">
+                            <TextBlock Grid.Column="0" Text="Start (local)" Foreground="Gray" FontSize="11"/>
+                            <TextBlock Grid.Column="1" Text="Max el" Foreground="Gray" FontSize="11"/>
+                            <TextBlock Grid.Column="2" Text="Dir" Foreground="Gray" FontSize="11"/>
+                            <TextBlock Grid.Column="3" Text="Length" Foreground="Gray" FontSize="11"/>
+                        </Grid>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <ItemsControl ItemsSource="{Binding Passes}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:PassRow">
+                                        <Grid ColumnDefinitions="110,60,100,*" Margin="2,3">
+                                            <TextBlock Grid.Column="0" Text="{Binding StartLocal}" Foreground="#e0e0e0" FontFamily="Courier New"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding MaxElevation}" Foreground="#00ff88" FontFamily="Courier New"/>
+                                            <TextBlock Grid.Column="2" Text="{Binding Direction}" Foreground="#aaa" FontFamily="Courier New"/>
+                                            <TextBlock Grid.Column="3" Text="{Binding Duration}" Foreground="#aaa" FontFamily="Courier New"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </DockPanel>
+                </Border>
+            </DockPanel>
+        </Grid>
+
+        <!-- Auto-tune row -->
+        <Border Grid.Row="3" Background="#0d0d0d" CornerRadius="6" Padding="10" Margin="0,10,0,0">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <ToggleButton IsChecked="{Binding AutoTune}" MinWidth="150">
+                    <ToggleButton.Styles>
+                        <Style Selector="ToggleButton">
+                            <Setter Property="Background" Value="#2a2a2a"/>
+                            <Setter Property="Foreground" Value="White"/>
+                            <Setter Property="Padding" Value="12,6"/>
+                            <Setter Property="Content" Value="Doppler auto-tune: OFF"/>
+                        </Style>
+                        <Style Selector="ToggleButton:checked">
+                            <Setter Property="Background" Value="#006644"/>
+                            <Setter Property="Content" Value="Doppler auto-tune: ON (RX)"/>
+                        </Style>
+                        <Style Selector="ToggleButton:pointerover">
+                            <Setter Property="Background" Value="#3a3a3a"/>
+                        </Style>
+                        <Style Selector="ToggleButton:checked:pointerover">
+                            <Setter Property="Background" Value="#008855"/>
+                        </Style>
+                    </ToggleButton.Styles>
+                </ToggleButton>
+                <TextBlock Text="{Binding AutoTuneStatus}" Foreground="#88ccff" FontSize="12"
+                           VerticalAlignment="Center" TextWrapping="Wrap"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

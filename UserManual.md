@@ -27,8 +27,9 @@
 18. NCDXF Beacon Monitor (Propagation by Region)
 19. D-STAR (DV) — IC-705
 20. GPS and D-PRS — IC-705
-21. Field / EMCOMM Deployment Notes
-22. Revision History
+21. Satellite Tracking and Doppler Auto-Tune
+22. Field / EMCOMM Deployment Notes
+23. Revision History
 
 ---
 
@@ -1270,7 +1271,126 @@ Fill these in and click **Set identity**. Your symbol, SSID, and comment are sav
 
 ---
 
-## 21. Field / EMCOMM Deployment Notes
+## 21. Satellite Tracking and Doppler Auto-Tune
+
+**In a nutshell:** Click **Satellites** on the main dashboard (the **DX & PROPAGATION** group of the top toolbar). A window opens where you pick an amateur satellite from a list. Click **Update elements** once (it needs internet) to download the latest orbit data. The window then shows a round "sky map" of where the satellite is overhead, a list of its next passes over your location, and the exact frequencies to listen on - already corrected for the Doppler shift that moving satellites cause. Turn on **Doppler auto-tune** and IcomRigControl will keep your receiver tuned through the whole pass by itself. It only tunes for listening - it never transmits for you.
+
+### 21.1 What This Does and Why Doppler Matters
+
+Amateur-radio satellites are small radios in **low Earth orbit (LEO)** - a few hundred kilometers up, circling the whole planet in about 90 minutes. For roughly 5 to 15 minutes at a time, one is above your horizon and you can talk through it. To work it you need to know two things: **where to point** (if you have a directional antenna) and **what frequency to use**.
+
+The frequency is the tricky part. Because the satellite is moving fast - thousands of kilometers per hour - the **Doppler effect** shifts the frequency you hear, exactly the way a passing siren drops in pitch. When the satellite is coming toward you its signal arrives *higher* than its true frequency; as it moves away, *lower*. Over one pass the shift can swing several kilohertz on the 70-centimeter band - more than enough to lose the signal if you just park on the published frequency. **Doppler correction** means continuously nudging your dial to follow that swing. Doing it by hand is fiddly; this window does the arithmetic and, if you let it, the tuning.
+
+A note on honesty: this feature predicts and tunes, but it does not aim an antenna for you (there is no rotator control in this version) and it does not transmit. For the popular **FM voice** satellites, a handheld beam pointed roughly the right way plus the corrected receive frequency is usually enough to get started.
+
+### 21.2 Opening the Window and Loading Orbit Data
+
+Click **Satellites** in the **DX & PROPAGATION** group of the top toolbar. The window is non-modal - it stays open beside your main dashboard, so your meters, PTT indicator, and TX-Inhibit banner remain visible.
+
+Before anything can be tracked, the app needs **orbital elements** - a small text description of each satellite's orbit, called a **Two-Line Element set (TLE)**. These change slightly every few days as orbits drift, so they must be kept fresh.
+
+- Click **Update elements**. IcomRigControl downloads the current amateur-satellite TLE set from Celestrak (a long-standing free public source) and saves it on your computer. The status line shows how many satellites were loaded and the date of the data, for example "Loaded 90 satellite element set(s). (elements from 2026-12-05 09:14)".
+- **No internet in the field?** On a computer that does have internet, open `https://celestrak.org/NORAD/elements/gp.php?GROUP=amateur&FORMAT=tle` in a web browser and save the page as a file (for example `amateur.tle`). Copy it to the field computer, then click **Import TLE…** in the Satellite window and choose that file. This is the exact same data, loaded by hand.
+- The data is cached, so the next time you open the window it loads automatically. Refresh it (click **Update elements**) every week or so, and always before an important pass - stale elements point at the wrong part of the sky.
+
+Your location comes from **Settings → the APRS latitude and longitude** (the same location the APRS and Grey Line features use). If it is not set, the window says so and cannot compute passes; set it in Settings first. The top of the window shows the location it is using.
+
+### 21.3 Choosing a Satellite
+
+Pick a satellite from the drop-down list at the top. IcomRigControl ships with a curated list of satellites an IC-705 (or any 2 m / 70 cm radio) can actually work, with their published frequencies already built in:
+
+| Satellite | Kind | Uplink (you transmit) | Downlink (you listen) | Notes |
+|---|---|---|---|---|
+| **SO-50** | FM voice | 145.850 MHz (67.0 Hz tone) | 436.795 MHz | The most popular beginner FM bird. |
+| **AO-91** | FM voice | 435.250 MHz | 145.960 MHz | Avoid during eclipse (battery). |
+| **ISS (FM repeater)** | FM voice | 145.990 MHz (67.0 Hz tone) | 437.800 MHz | The Space Station's cross-band voice repeater, when active. |
+| **PO-101** | FM voice | 437.500 MHz (141.3 Hz tone) | 145.900 MHz | Active by schedule. |
+| **AO-123** | FM voice | 145.850 MHz (67.0 Hz tone) | 435.400 MHz | |
+| **RS-44, FO-29, AO-7, AO-73, JO-97, TO-108** | Linear (SSB/CW) | ~145 or ~435 MHz band | opposite band | Inverting transponders - a band of frequencies, not one channel. |
+| **ISS (APRS)** | Packet | 145.825 MHz | 145.825 MHz | The Space Station's APRS digipeater (simplex). |
+
+The two broad kinds matter:
+
+- **FM voice** satellites work like a cross-band repeater in the sky: you transmit FM on the uplink (often with a sub-audible **CTCSS tone** the table lists), and you listen on the downlink. These are the easy ones.
+- **Linear** satellites carry a whole slice of spectrum for SSB and CW. They are **inverting**: as your uplink frequency goes up, your downlink frequency goes *down*. The window shows the center of each band; you pick a clear spot within it.
+
+Your choice is remembered for next time.
+
+### 21.4 Reading the Sky Map and the Live Readout
+
+On the left is the **sky plot** - a radar-style circular map of your sky. The center is straight up (90° elevation); the outer rim is the horizon (0°). **North is at the top**, and the compass runs clockwise (east to the right). Faint rings mark 30° and 60° elevation.
+
+- A **bright green dot** is the satellite's position right now. When it is below the horizon, the dot is absent.
+- A **faint green arc** traces the path of the *next* pass across your sky, so you can see from which direction it will rise and set.
+
+To the right, the live readout updates every second while the satellite is up:
+
+| Line | What it means |
+|---|---|
+| **Az / El** | Azimuth (compass bearing, 0-360°) and elevation (height above the horizon, 0-90°) - where to point an antenna. |
+| **Range** | Distance to the satellite in kilometers, and whether it is **approaching** or **receding** and how fast. |
+| **Downlink** | The frequency to set your receiver to **right now**, already Doppler-corrected, with the mode and the current shift in kHz. This is the important number. |
+| **Uplink** | The frequency to transmit on so the satellite hears you on channel, also corrected. Use this to set your transmit dial by hand (the app does not transmit for you). |
+
+### 21.5 The Next-Passes List
+
+Below the readout is a table of the satellite's passes over your location for the next 24 hours:
+
+| Column | What it means |
+|---|---|
+| **Start (local)** | When the satellite rises above your horizon (AOS, "acquisition of signal"), in your local time. |
+| **Max el** | The highest elevation it reaches. A higher number means a longer, stronger, easier pass; a 10° pass skims the horizon, an 80° pass goes nearly overhead. |
+| **Dir** | The compass direction it rises from and sets toward, e.g. "SW→NE". |
+| **Length** | How long the satellite is above the horizon, in minutes and seconds. |
+
+Favor the high-elevation passes - they are the ones worth setting an alarm for.
+
+### 21.6 Doppler Auto-Tune (Receive Only)
+
+At the bottom is the **Doppler auto-tune** toggle. Turn it on (it reads "Doppler auto-tune: ON (RX)") and, whenever the selected satellite is above the horizon and your radio is connected, IcomRigControl:
+
+1. Sets the radio to the downlink mode (FM for the FM birds, USB for the linear ones) once, and
+2. Continuously retunes the radio to the Doppler-corrected **downlink** frequency as the satellite moves, so the signal stays put in your speaker.
+
+It re-tunes only when the correction has moved enough to matter, so it is gentle on the radio. The status line shows the frequency it last set.
+
+**This is receive-only by design.** Auto-tune never keys your transmitter - it only moves the dial so you can listen. For the uplink you watch the **Uplink** readout and set your transmit frequency by hand (and, on the FM birds, switch on the CTCSS tone the table lists). This keeps you in control of every transmission, and means the SWR guard and TX-Inhibit are never in question here.
+
+Turn the toggle off at any time to take the dial back.
+
+### 21.7 How to Work Your First FM Satellite
+
+1. In **Settings**, make sure your latitude and longitude are set.
+2. Open **Satellites**, click **Update elements**, and pick **SO-50** from the list.
+3. Look at the passes table and wait for one with a decent **Max el** (30° or more is comfortable).
+4. A few minutes before the start time, connect the radio and turn on **Doppler auto-tune** so your receiver is ready.
+5. When the pass begins you will hear activity on the (auto-tuned) downlink. To call, set your transmit frequency to the **Uplink** value shown, enable the listed CTCSS tone on the radio, and make short calls with your callsign - point your antenna toward the **Az** bearing in the readout.
+6. As the pass goes on, the downlink keeps itself tuned; nudge your uplink by hand to match the **Uplink** readout if signals drift.
+
+### 21.8 Honest Limitations
+
+- **No antenna rotator control** in this version. The window tells you where to point (the Az/El readout and the sky map); aiming is still manual. Automatic az/el tracking of a motorized antenna is a planned future addition built on the same orbital math.
+- **Receive-only auto-tune.** The uplink is shown for manual tuning; the app never transmits for you, by design.
+- **LEO satellites only.** The tracker uses the near-earth orbital model, which covers essentially every workable amateur satellite. It deliberately refuses deep-space / geostationary objects (such as the QO-100 transponder, which is out of the IC-705's frequency range anyway) rather than show wrong numbers.
+- **Elements must be fresh.** Orbit data more than a week or two old will point at the wrong place. Click **Update elements** regularly.
+- **Not yet confirmed against a real pass.** The orbital math is verified against the official industry test vectors, and the frequencies against AMSAT's published data, but end-to-end operation against a live satellite is pending a real on-air session.
+- **A world map** showing the satellite's ground track and footprint on a map of the Earth is a planned follow-up; this version shows the overhead sky plot.
+
+### 21.9 Troubleshooting
+
+| Symptom | What to do |
+|---|---|
+| The list of satellites is empty of orbit data / "No orbital elements loaded" | Click **Update elements** (needs internet), or **Import TLE…** with a file you downloaded by hand (section 21.2). |
+| A satellite I picked says "No elements found … Try Update elements" | That satellite is not in the loaded TLE file (it may be inactive, or the file is old). Click **Update elements** to refresh. |
+| "Location not set" and no passes appear | Set your latitude and longitude in **Settings** (the APRS location), then reopen the window. |
+| The passes list is empty even with a location set | The satellite may simply have no passes in the next 24 hours from your location, or the elements are stale - refresh them. |
+| Auto-tune does nothing | Check the radio is connected, the satellite is above the horizon (the readout shows "UP"), and the satellite actually has a downlink. The status line explains which condition is not met. |
+| The downlink frequency looks a few kHz off the published value | That is the Doppler correction doing its job - the shift is largest at the start and end of a pass and passes through zero at the closest point. |
+| I don't want it tuning my radio | Turn **Doppler auto-tune** off. The sky map, passes, and readouts keep working. |
+
+---
+
+## 22. Field / EMCOMM Deployment Notes
 
 - Resilient local QSO logging is deliberate EMCOMM-style redundancy - your log is never dependent on any external program being available.
 - The headless server mode (section 9) is designed for exactly this kind of deployment: a Pi at the radio, reachable over 44Net/AMPRNet or a local mesh/VPN, with the operator's desktop app connecting remotely.
@@ -1280,8 +1400,9 @@ Fill these in and click **Set identity**. Your symbol, SSID, and comment are sav
 
 ---
 
-## 22. Revision History
+## 23. Revision History
 
+2026-12-05: Added Chapter 21, "Satellite Tracking and Doppler Auto-Tune" - a new **Satellites** button in the DX & PROPAGATION toolbar group opens a non-modal window that tracks amateur LEO satellites for your location. Documents loading orbit data (Update elements from Celestrak, or Import a TLE file by hand for field use), the curated satellite list with built-in uplink/downlink frequencies (FM voice, inverting linear, and APRS birds), the circular sky plot (current position + next-pass arc), the live Az/El/range and Doppler-corrected downlink/uplink readout, the 24-hour next-passes table, and the receive-only Doppler auto-tune toggle (it tunes the downlink through a pass but never transmits). Includes a first-FM-satellite walkthrough, the honest limitations (no rotator control, receive-only auto-tune, LEO-only, elements must be fresh, pending a live on-air pass, world map is a follow-up), and a troubleshooting table. Chapters 22 (Field / EMCOMM) and 23 (Revision History) renumbered accordingly.
 2026-12-05: Extended Chapter 20 with section 20.6, "Transmitting Your Own Position (D-PRS Beacon)" - the GPS / D-PRS window now also sets up the IC-705 to beacon your own position over D-STAR: a GPS source picker (Off / Internal GPS / Manual position, command 1A 05 0281), a GPS TX Mode picker (Off / D-PRS / NMEA, 1A 05 0287) that is refused while TX-Inhibit is on, a D-PRS identity section (symbol / SSID / comment, 1A 05 0290-0297, persisted), and a manual-position entry (1A 05 0286) with a "Use my GPS fix" helper. Documents the step-by-step to start beaconing, the "this makes the radio transmit" warning, and two new troubleshooting rows. The honest-limitations list dropped "receive only" and now notes the transmit frames are byte-correct per the reference but pending real-hardware confirmation. Section 20.7 (Honest Limitations) and 20.8 (Troubleshooting) renumbered within the chapter.
 2026-12-05: Added Chapter 20, "GPS and D-PRS — IC-705" - a new **GPS / D-PRS** button in the DECODE & KEYER group (shown only when the radio model is IC-705) opens a window that reads the radio's own built-in GPS position (plain latitude/longitude plus altitude, course, speed, and UTC time, with a Show-on-map link to OpenStreetMap) and shows a live list of other stations heard sending D-PRS positions over D-STAR, each with an aprs.fi map link and updated in place as they are heard (Auto RX toggle, or a one-off Read last). Documents what GPS and D-PRS are, reading your own fix, the received-station list, step-by-step use, the honest limitations (IC-705 only, position math byte-correct per the IC-705 CI-V reference but pending real-hardware confirmation, no in-app map by design), and a troubleshooting table. Chapters 21 (Field / EMCOMM) and 22 (Revision History) renumbered accordingly.
 2026-07-14: Initial manual created, covering Phases 1 through 8f.

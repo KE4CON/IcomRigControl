@@ -37,16 +37,59 @@ public class AudioTransmitterTests
         Assert.False(rig.PttActive);
     }
 
+    [Fact]
+    public async Task Gain_ScalesTheAudioBeforePlaying()
+    {
+        var rig = new Transceiver(new FakeCivTransport(), RadioModel.IC7300);
+        var player = new RecordingPlayer { Rig = rig };
+        var tx = new AudioTransmitter(rig, player) { Gain = 0.5 };
+
+        var audio = new float[] { 1.0f, -1.0f, 0.4f };
+        await tx.TransmitAsync(audio, 48000, null, pttSettleMilliseconds: 0);
+
+        Assert.NotNull(player.LastSamples);
+        Assert.Equal(0.5f, player.LastSamples![0], 5);
+        Assert.Equal(-0.5f, player.LastSamples![1], 5);
+        Assert.Equal(0.2f, player.LastSamples![2], 5);
+    }
+
+    [Fact]
+    public async Task Gain_OfOne_PassesAudioThroughUnchanged()
+    {
+        var rig = new Transceiver(new FakeCivTransport(), RadioModel.IC7300);
+        var player = new RecordingPlayer { Rig = rig };
+        var tx = new AudioTransmitter(rig, player); // default Gain 1.0
+
+        var audio = new float[] { 1.0f, -1.0f, 0.4f };
+        await tx.TransmitAsync(audio, 48000, null, pttSettleMilliseconds: 0);
+
+        Assert.Same(audio, player.LastSamples); // no copy, no scaling at unity gain
+    }
+
+    [Fact]
+    public void Gain_IsClampedToZeroOne()
+    {
+        var rig = new Transceiver(new FakeCivTransport(), RadioModel.IC7300);
+        var tx = new AudioTransmitter(rig, new RecordingPlayer());
+
+        tx.Gain = 2.5;
+        Assert.Equal(1.0, tx.Gain);
+        tx.Gain = -0.3;
+        Assert.Equal(0.0, tx.Gain);
+    }
+
     private sealed class RecordingPlayer : IAudioPlayer
     {
         public bool Played { get; private set; }
         public bool WasKeyedWhilePlaying { get; private set; }
+        public float[]? LastSamples { get; private set; }
         public Transceiver? Rig { get; set; } // observed so we can assert keying during playback
         public bool IsPlaying => false;
 
         public Task PlayAsync(float[] samples, int sampleRateHz, string? deviceName = null)
         {
             Played = true;
+            LastSamples = samples;
             if (Rig is not null) WasKeyedWhilePlaying = Rig.PttActive;
             return Task.CompletedTask;
         }

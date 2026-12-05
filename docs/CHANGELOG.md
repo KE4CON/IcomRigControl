@@ -8,6 +8,32 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-04
 
+### Auto-drive / ALC calibration — the closed-loop engine (part 1 of 2)
+
+Groundwork for **auto-calibrating the transmit drive** for the in-app digital modes so the
+radio's measured **ALC** sits at the digital target (near zero / just flickering — more than
+that means the audio is overdriving the transmitter and splattering). This part is the
+engine + plumbing, with **no user-visible change yet**; the buttons follow in part 2.
+
+- **Honest framing (standing never-guess note):** ALC is a **read-only meter** (CI-V 15 13).
+  You don't "set the ALC" — you tune **drive** until ALC reads clean. The drive knob is our own
+  generated **TX-audio amplitude**, so this needs no radio-menu write.
+- **The drive knob:** `AudioTransmitter` gained a `Gain` (0–1) that scales the generated audio
+  before it's played, so every in-app digital mode (RTTY/PSK/MT63/Feld-Hell) shares one
+  calibrated drive level. Gain 1.0 passes the audio through unchanged (the pre-calibration
+  path is byte-for-byte untouched). Persisted as `AppSettings.TxDriveGain` (default 1.0).
+- **The calibrator:** `AutoDriveCalibrator.SearchAsync` binary-searches the gain for the highest
+  value whose ALC is still at the clean target. The one hardware step — "transmit a steady tone
+  at gain g and report peak ALC" — is **injected**, so the search is deterministic and fully
+  unit-tested; the real probe (`CreateToneAlcProbe`) keys the radio through `AudioTransmitter`
+  (so `TransmitInhibited` + the SWR guard still gate keying) and reads `Transceiver.AlcLevel`
+  off the live meter poll. It refuses to measure when TX is inhibited (a non-transmitting radio
+  reads ~0 ALC and would otherwise look falsely "clean").
+- Reports **Converged / FloorReached** (even min drive too hot → lower the radio's USB MOD level)
+  **/ Inhibited / Aborted**, and caps how many times it keys the radio.
+- 11 new tests (search convergence against synthetic ALC curves, floor/inhibit/cancel paths,
+  tone generation, gain scaling + clamping). Full suite 730 green; no new NuGet deps.
+
 ### Radio control front panel — the new main window (part 2 of 2)
 
 The visible half of the **radio controls** work. The main window is now a transceiver-style

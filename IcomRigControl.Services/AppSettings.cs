@@ -139,6 +139,13 @@ public class AppSettings
     public bool SwrGuardEnabled { get; set; } = false;
     public double SwrGuardThreshold { get; set; } = 3.0;
 
+    // Auto-drive / ALC calibration: the calibrated TX-audio drive gain (0.0-1.0) that scales
+    // the generated audio for the in-app digital modes (RTTY/PSK/MT63/Feld-Hell), so the radio's
+    // measured ALC sits at the digital target (near zero / just flickering). 1.0 = no reduction
+    // (the pre-calibration default). Set by the auto-drive calibrator; applied by AudioTransmitter.
+    // ALC itself is a READ-ONLY meter (15 13) — this tunes drive, it does not "set the ALC".
+    public double TxDriveGain { get; set; } = 1.0;
+
     // Push notifications to a phone via ntfy.sh (install the ntfy app, subscribe to the topic).
     public bool PushEnabled { get; set; } = false;
     public string PushTopic { get; set; } = "";

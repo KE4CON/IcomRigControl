@@ -1,0 +1,109 @@
+{
+  "order": 4,
+  "title": "RTTY — Radioteletype",
+  "subtitle": "Decode radioteletype, flip it right-side-up with Reverse, lock its speed with Auto, and transmit from the keyboard.",
+  "in_this_chapter": [
+    "In a nutshell",
+    "What RTTY is and what it sounds like",
+    "Opening the RTTY Decode window",
+    "Receiving — reading RTTY",
+    "The Reverse toggle (for upside-down signals)",
+    "Auto — measure the shift and speed",
+    "Transmitting — Send and Live TX",
+    "The RTTY controls reference",
+    "Operating example — a contest exchange",
+    "Honest limitations",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "RTTY (Radioteletype) is a text mode that sounds like a two-note 'diddle.' Open **RTTY Decode** in the DECODE & KEYER group, set the radio to RTTY (or USB), and click **Start** — the text scrolls on screen. If it's garbage, click **Reverse** to flip it right-side-up; click **Auto** to measure and match the signal's shift and speed automatically. To send, type in the box and click **Send**, or turn on **Live TX** to stay keyed and type as you go. Default settings are 45.45 baud and a 170 Hz shift — standard HF RTTY."}},
+
+    {"h1": "What RTTY Is and What It Sounds Like"},
+    {"p": "RTTY stands for **Radioteletype** — the oldest keyboard-to-keyboard text mode, dating back to mechanical teleprinters. It sends text by switching between two audio tones: a **mark** tone and a **space** tone. Each letter is a pattern of mark-and-space, so on the air RTTY sounds like a rapid, rhythmic two-note warble — operators call the idle pattern the 'diddle.' Standard HF (High Frequency) RTTY uses a **170 Hz shift** (the two tones are 170 Hz apart: 2125 Hz mark, 2295 Hz space) at **45.45 baud** (about 60 words per minute). RTTY is rugged and decodes far more reliably than CW because it follows a rigid machine standard — there's no 'fist' to misread."},
+    {"p": "IcomRigControl reads RTTY from the radio's **received audio** and sends it by generating the two-tone audio itself, so you need no TNC and no second program — just the station setup from the Setup chapter (radio on **USB**, or the radio's own RTTY mode, with the USB audio flowing both ways)."},
+
+    {"h1": "Opening the RTTY Decode Window"},
+    {"p": "On the dashboard, in the **DECODE & KEYER** group, click **RTTY Decode**. A window titled **RTTY Decode** opens. Across the top are **Start**, **Stop**, **Clear**, **Save…**, a **Reverse** toggle, an **Auto** button, and a live profile label that reads something like **'45.45 baud · 170 Hz shift.'** Below is the scrolling decoded-text area, then a type-to-transmit box labeled **'Type to transmit (RTTY)'** with a **Send** button and a **Live TX** toggle, and a status line. It's a non-modal window, so the dashboard stays beside it."},
+    {"image": {"path": "images/04-rtty-decode-window.png", "caption": "The RTTY Decode window: Start/Stop/Clear/Save controls, the Reverse and Auto buttons, the profile label, the scrolling decoded text, and the transmit box with Send and Live TX."}},
+
+    {"h1": "Receiving — Reading RTTY"},
+    {"steps": [
+      "Set the radio to **RTTY** (or to **USB** with the RTTY tones in the passband). Tune so the two-note warble sits in the audio.",
+      "Click **Start**. Decoded text scrolls into the text area, and the status line reads 'Decoding RTTY.'",
+      "If the text is garbage, click **Reverse** (see below) to flip it, and/or click **Auto** to lock the shift and speed.",
+      "Click **Clear** to empty the text for a new contact, **Save…** to keep the decoded text in a file, and **Stop** when you're done."
+    ]},
+
+    {"h1": "The Reverse Toggle (For Upside-Down Signals)"},
+    {"p": "RTTY has two tones, mark and space, and if your radio is set up so they come out swapped — the wrong way up — the text decodes as pure garbage even though the signal is perfectly readable. The **Reverse** toggle swaps mark and space in the decoder to put it right-side-up again. It's the single most common RTTY fix: if **Start** gives you nonsense, click **Reverse** and watch the text snap into real words. Your setting is remembered for next time."},
+    {"callout": {"kind": "important", "label": "Garble? Reverse first.", "text": "Upside-down (reversed) tuning is the number-one reason RTTY won't decode. Before you blame the signal, click **Reverse** once and see if the text cleans up. Mark/space reversal and tuning are the two real-world RTTY gotchas, and Reverse handles the first instantly."}},
+
+    {"h1": "Auto — Measure the Shift and Speed"},
+    {"p": "Most HF RTTY is 45.45 baud with a 170 Hz shift, and that's what the window starts on. But some stations use other shifts (200, 425, or 850 Hz) or speeds (50, 56.92, 75, 100 baud), and if yours don't match, nothing decodes. **Auto** solves that: it listens to a few seconds of the received audio, **measures the actual shift and speed**, and switches the decoder to match — no guessing."},
+    {"steps": [
+      "Click **Start** first and tune in the signal so it's being received.",
+      "Click **Auto**. The status line reads 'Auto: listening for a few seconds to measure shift and speed…' while decoding keeps running on the old settings.",
+      "After a moment it switches the decoder to the measured shift and speed, and the profile label updates (for example to '75 baud · 850 Hz shift'). The text should now decode."
+    ]},
+    {"callout": {"kind": "note", "label": "How Auto measures.", "text": "An FSK (Frequency-Shift Keying) signal's energy sits at exactly two tones no matter the speed, so Auto finds those two tones to get the **shift**, then times how the tones switch to get the **baud**. It handles the standard 170 Hz / 45.45 baud and the common non-standard combinations. You only need Auto when a station isn't on the standard settings — for ordinary RTTY, the defaults are already right."}},
+
+    {"h1": "Transmitting — Send and Live TX"},
+    {"p": "There are two ways to transmit RTTY, and you choose based on how you like to operate."},
+    {"h2": "Send — one over at a time"},
+    {"p": "Type your text in the **'Type to transmit (RTTY)'** box and click **Send**. IcomRigControl keys the radio, transmits your typed text as RTTY audio, unkeys automatically, and echoes what you sent into the window prefixed with '>>'. This is the simplest way: compose your whole over, then send it as one transmission."},
+    {"h2": "Live TX — stay keyed and type as you go"},
+    {"p": "Turn on the **Live TX** toggle and IcomRigControl keys the radio and *holds it keyed*, sending the standard RTTY idle ('diddle') between your keystrokes and transmitting each character the moment you type it — just like a classic teletype terminal. The status line reads 'Live RTTY TX ON — the radio is keyed; type to send. Toggle off to stop.' Turn **Live TX** off to unkey and return to receive."},
+    {"callout": {"kind": "important", "label": "Both transmit paths obey the safety switches.", "text": "If **Receive-Only** (TX-Inhibit) is on, **Send** does nothing and turning on **Live TX** immediately turns itself back off with the status 'Can't transmit — TX is inhibited.' Nothing can key the radio while the red banner is showing. The SWR guard protects you while transmitting, too."}},
+
+    {"h1": "The RTTY Controls Reference"},
+    {"table": {
+      "headers": ["Control", "What it means"],
+      "widths": [1.7, 4.8],
+      "rows": [
+        ["**Start**", "Begins listening to the radio's receive audio and decoding RTTY."],
+        ["**Stop**", "Stops decoding and releases the audio input."],
+        ["**Clear**", "Empties the decoded-text area for a fresh contact."],
+        ["**Save…**", "Writes the decoded text to a timestamped file in Documents\\IcomRigControl\\Decoded, ready to open and print."],
+        ["**Reverse**", "Swaps mark and space to flip an upside-down signal right-side-up. The first fix to try when text is garbage. Saved for next time."],
+        ["**Auto**", "Listens for a few seconds and matches the decoder to the signal's actual shift and speed. Click Start first."],
+        ["**Profile label**", "Shows the current shift and speed (e.g. '45.45 baud · 170 Hz shift'); updates after Auto."],
+        ["**Type to transmit** box", "Where you type what you want to send."],
+        ["**Send**", "Transmits the typed text as one over, then unkeys. Echoes it with '>>'. Obeys Receive-Only."],
+        ["**Live TX**", "Holds the radio keyed and sends characters as you type them, with idle 'diddle' between. Toggle off to unkey. Obeys Receive-Only."]
+      ]
+    }},
+
+    {"h1": "Operating Example — A Contest Exchange"},
+    {"p": "It's the ARRL RTTY Roundup and you're working the contest from Illinois as **KE4CON**. In a contest you pass a short, fixed **exchange**: a signal report (always 599 in RTTY contests) and, for a U.S. station, your state. Here's a complete contact."},
+    {"steps": [
+      "You tune across 20 meters and hear the RTTY warble of a station calling. Open **RTTY Decode** and click **Start**. The text comes up as garbage.",
+      "Click **Reverse**. The text snaps into real words: `CQ RU CQ RU DE K5XYZ K5XYZ K` — K5XYZ is calling CQ for the Roundup ('RU').",
+      "(If the station were on an odd speed, you'd click **Auto** here and let it match. In the Roundup almost everyone is on standard 45.45 / 170, so Reverse alone fixed it.)",
+      "Confirm **Receive-Only** is off. In the **'Type to transmit (RTTY)'** box, type your call to answer: `K5XYZ DE KE4CON KE4CON K` and click **Send**. The window echoes `>> K5XYZ DE KE4CON KE4CON K`.",
+      "K5XYZ replies with the exchange: `KE4CON 599 TX TX K` — you're 599, he's in Texas.",
+      "You send your exchange back. Type: `R 599 IL IL KE4CON K` and click **Send** ('R' = received; 599; your state Illinois; your call).",
+      "K5XYZ confirms: `QSL TU K5XYZ CQ RU` — he's logged you and is already calling CQ again. The contact is complete; log it in the QSO Logger (or your contest logger via the Rig Server).",
+      "Click **Clear** and tune to the next station."
+    ]},
+    {"callout": {"kind": "tip", "label": "Live TX for a ragchew, Send for a contest.", "text": "For a relaxed conversation (a 'ragchew'), turn on **Live TX** and type naturally — the far end sees your words appear as you type. For contesting, **Send** is cleaner: compose the exact exchange, send it as one tidy burst, and keep the rate up."}},
+
+    {"h1": "Honest Limitations"},
+    {"bullets": [
+      "**Tuning and reversal are the two gotchas.** Most RTTY problems are an upside-down signal (fix with **Reverse**) or being slightly off-tune. RTTY itself is a rigid standard and decodes very reliably once those are right.",
+      "**Auto is for non-standard signals.** You only need it when a station is off the common 45.45 / 170 settings; for ordinary RTTY the defaults already match.",
+      "**Weak and crowded conditions still bite.** Like any reader, RTTY copy degrades on very weak signals, deep fading, and interference from overlapping signals.",
+      "**Send is per-over; Live TX is character-by-character.** Choose the one that suits your operating; both honor the safety switches."
+    ]},
+
+    {"h1": "Troubleshooting"},
+    {"bullets": [
+      "**\"Only garbage decodes.\"** Click **Reverse** first — upside-down tuning is the usual cause. Then check you're tuned so the two tones sit correctly in the passband.",
+      "**\"Reverse didn't help.\"** The station may be on a non-standard shift or speed. Click **Auto** (after **Start**) to measure and match it.",
+      "**\"Nothing decodes at all.\"** Confirm you clicked **Start**, the radio is on RTTY/USB, and the computer is hearing the radio's audio (the Setup chapter). On a Pi, run one audio feature at a time.",
+      "**\"Send does nothing / Live TX won't stay on.\"** The red **Receive-Only** banner is on (or the SWR guard tripped). Clear it when it's safe to transmit.",
+      "**\"Other stations say my RTTY is wide or distorted.\"** Your transmit drive is too high. Lower the computer output and/or the radio's audio-input gain until **ALC barely moves** (Setup chapter).",
+      "**\"The profile label still shows the old speed after Auto.\"** Make sure the signal was actually being received when you clicked Auto; it needs a few seconds of real tones to measure. Try again with the signal tuned in."
+    ]},
+    {"p": "Next: the PSK family — PSK31 and its faster and error-correcting relatives."}
+  ]
+}

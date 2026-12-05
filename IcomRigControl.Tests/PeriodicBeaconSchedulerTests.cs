@@ -38,15 +38,29 @@ public class PeriodicBeaconSchedulerTests
         int callCount = 0;
         var scheduler = new PeriodicBeaconScheduler(() =>
         {
-            callCount++;
+            Interlocked.Increment(ref callCount);
             return Task.CompletedTask;
         });
 
         scheduler.Start(TimeSpan.FromMilliseconds(50));
-        await Task.Delay(220); // should allow roughly 3-4 firings
+        // Poll with a generous timeout rather than a single fixed delay: a 50 ms
+        // timer can be starved under full-suite/CI load, so wait for the firings
+        // to accumulate (up to 5 s) instead of assuming a fixed window produced them.
+        bool reached = await WaitForAsync(() => Volatile.Read(ref callCount) >= 2, TimeSpan.FromSeconds(5));
         scheduler.Stop();
 
-        Assert.True(callCount >= 2, $"Expected at least 2 calls, got {callCount}");
+        Assert.True(reached, $"Expected at least 2 calls within the timeout, got {callCount}");
+    }
+
+    private static async Task<bool> WaitForAsync(Func<bool> condition, TimeSpan timeout)
+    {
+        var deadline = DateTime.UtcNow + timeout;
+        while (DateTime.UtcNow < deadline)
+        {
+            if (condition()) return true;
+            await Task.Delay(20);
+        }
+        return condition();
     }
 
     [Fact]
@@ -89,15 +103,15 @@ public class PeriodicBeaconSchedulerTests
         int callCount = 0;
         var scheduler = new PeriodicBeaconScheduler(() =>
         {
-            callCount++;
-            if (callCount == 1) throw new InvalidOperationException("Simulated failure.");
+            int n = Interlocked.Increment(ref callCount);
+            if (n == 1) throw new InvalidOperationException("Simulated failure.");
             return Task.CompletedTask;
         });
 
         scheduler.Start(TimeSpan.FromMilliseconds(50));
-        await Task.Delay(220);
+        bool reached = await WaitForAsync(() => Volatile.Read(ref callCount) >= 2, TimeSpan.FromSeconds(5));
         scheduler.Stop();
 
-        Assert.True(callCount >= 2, $"Expected the scheduler to keep running after a failure, got {callCount} calls");
+        Assert.True(reached, $"Expected the scheduler to keep running after a failure, got {callCount} calls");
     }
 }

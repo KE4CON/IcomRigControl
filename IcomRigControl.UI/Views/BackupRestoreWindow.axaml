@@ -1,0 +1,111 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:IcomRigControl.UI.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="560"
+        x:Class="IcomRigControl.UI.Views.BackupRestoreWindow"
+        x:DataType="vm:BackupRestoreViewModel"
+        Title="Backup and Restore"
+        Width="600" Height="560"
+        Background="#1a1a1a">
+
+    <Window.Styles>
+        <!-- One shared ToggleButton look, so every category/overwrite toggle carries the
+             full three-selector style set (CLAUDE.md ToggleButton rule). -->
+        <Style Selector="ToggleButton">
+            <Setter Property="Background" Value="#2a2a2a"/>
+            <Setter Property="Foreground" Value="#e0e0e0"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="Margin" Value="0,0,8,8"/>
+            <Setter Property="CornerRadius" Value="4"/>
+        </Style>
+        <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#3a3a3a"/>
+            <Setter Property="TextBlock.Foreground" Value="White"/>
+        </Style>
+        <Style Selector="ToggleButton:checked /template/ ContentPresenter">
+            <Setter Property="Background" Value="#243b5a"/>
+            <Setter Property="TextBlock.Foreground" Value="White"/>
+        </Style>
+        <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#3a6ea5"/>
+            <Setter Property="TextBlock.Foreground" Value="White"/>
+        </Style>
+    </Window.Styles>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,*" Margin="16">
+
+            <TextBlock Grid.Row="0" Text="Backup and Restore"
+                       Foreground="#88ccff" FontSize="16" FontWeight="Bold"/>
+            <TextBlock Grid.Row="1" Text="{Binding DataFolder, StringFormat='Data folder: {0}'}"
+                       Foreground="Gray" FontSize="11" TextWrapping="Wrap" Margin="0,2,0,12"/>
+
+            <!-- What to include -->
+            <Border Grid.Row="2" Background="#0d0d0d" CornerRadius="6" Padding="12" Margin="0,0,0,12">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="What to include" Foreground="#88ccff" FontWeight="Bold" Margin="0,0,0,6"/>
+                    <WrapPanel>
+                        <ToggleButton Content="Settings" IsChecked="{Binding IncludeSettings}"
+                                      ToolTip.Tip="settings.json — all your preferences. May contain saved passwords/tokens."/>
+                        <ToggleButton Content="QSO logs + CSVs" IsChecked="{Binding IncludeLogs}"
+                                      ToolTip.Tip="The Logs folder: your ADIF contact logs, activity CSVs, and exports. The most important data to keep."/>
+                        <ToggleButton Content="Reference files" IsChecked="{Binding IncludeReference}"
+                                      ToolTip.Tip="Contest list, DXCC country file (cty.dat), Super-Check-Partial (MASTER.SCP), and cached satellite TLEs."/>
+                        <ToggleButton Content="Decoded text" IsChecked="{Binding IncludeDecoded}"
+                                      ToolTip.Tip="The Decoded folder: saved CW/RTTY/PSK text files."/>
+                        <ToggleButton Content="Recorded audio (large)" IsChecked="{Binding IncludeAudio}"
+                                      ToolTip.Tip="Band-DVR recordings and per-QSO audio clips. These can be very large, so this is off by default."/>
+                    </WrapPanel>
+                    <TextBlock Text="Tip: a backup that includes Settings can contain saved passwords. Keep that backup file private — don't post it online."
+                               Foreground="#d0a000" FontSize="11" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Create backup -->
+            <Border Grid.Row="3" Background="#0d0d0d" CornerRadius="6" Padding="12" Margin="0,0,0,12">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="Create a backup" Foreground="#88ccff" FontWeight="Bold"/>
+                    <TextBlock Text="Saves the ticked items above into one ZIP file. Choose where to put it (a USB stick, a cloud-synced folder, or another drive is ideal)."
+                               Foreground="#b0b0b0" FontSize="12" TextWrapping="Wrap"/>
+                    <Button Content="Create Backup…" Click="OnCreateBackupClick"
+                            IsEnabled="{Binding !IsBusy}" HorizontalAlignment="Left"
+                            Background="#243b5a" Foreground="White" Padding="14,6" FontWeight="Bold">
+                        <Button.Styles>
+                            <Style Selector="Button:pointerover /template/ ContentPresenter">
+                                <Setter Property="Background" Value="#3a6ea5"/>
+                            </Style>
+                        </Button.Styles>
+                    </Button>
+                </StackPanel>
+            </Border>
+
+            <!-- Restore -->
+            <Border Grid.Row="4" Background="#0d0d0d" CornerRadius="6" Padding="12" Margin="0,0,0,12">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="Restore from a backup" Foreground="#88ccff" FontWeight="Bold"/>
+                    <TextBlock Text="Brings back the ticked items above from a backup ZIP. By default your current files are kept and only missing ones are added."
+                               Foreground="#b0b0b0" FontSize="12" TextWrapping="Wrap"/>
+                    <ToggleButton Content="Overwrite my current files" IsChecked="{Binding OverwriteOnRestore}"
+                                  HorizontalAlignment="Left"
+                                  ToolTip.Tip="On: files in the backup replace the ones you have now (a full restore). Off: your existing files are kept; only missing files are added (a safe merge)."/>
+                    <TextBlock Text="Overwrite replaces your current files with the backup's versions. Leave it off if you only want to fill in what's missing."
+                               Foreground="#d0a000" FontSize="11" TextWrapping="Wrap"/>
+                    <Button Content="Restore from Backup…" Click="OnRestoreClick"
+                            IsEnabled="{Binding !IsBusy}" HorizontalAlignment="Left"
+                            Background="#2a2a2a" Foreground="White" Padding="14,6">
+                        <Button.Styles>
+                            <Style Selector="Button:pointerover /template/ ContentPresenter">
+                                <Setter Property="Background" Value="#3a3a3a"/>
+                            </Style>
+                        </Button.Styles>
+                    </Button>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Grid.Row="5" Text="{Binding Status}" Foreground="#00ff88" FontSize="12"
+                       TextWrapping="Wrap" Margin="0,4,0,0"/>
+        </Grid>
+    </ScrollViewer>
+</Window>

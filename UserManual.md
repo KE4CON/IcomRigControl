@@ -29,8 +29,9 @@
 20. GPS and D-PRS — IC-705
 21. Satellite Tracking and Doppler Auto-Tune
 22. SSTV Image Mode (Transmit)
-23. Field / EMCOMM Deployment Notes
-24. Revision History
+23. Backup and Restore
+24. Field / EMCOMM Deployment Notes
+25. Revision History
 
 ---
 
@@ -1555,7 +1556,78 @@ SSTV pictures are a fixed shape — 320 dots wide by 240 or 256 tall, which is r
 
 ---
 
-## 23. Field / EMCOMM Deployment Notes
+## 23. Backup and Restore
+
+**Quick version:** Click **Backup & Restore** in the TOOLS & SETUP group. To save a copy of everything, click **Create Backup…**, pick a place (a USB stick or a cloud-synced folder is ideal), and you get one file. To bring it all back on a new PC or after a mishap, open that file with **Restore from Backup…**. That is the whole feature.
+
+### 23.1 What this is for
+
+Everything IcomRigControl remembers lives in one folder on your computer — your settings, your contact logs, the files you have imported, and your recordings. Hard drives fail, PCs get replaced, and a wrong click can delete the wrong thing. This window makes a single **ZIP** file (a standard compressed archive, the same kind Windows, macOS, and Linux all open) that holds a copy of that folder, so you can put it somewhere safe and get everything back later. It is the same "always have a backup plan" habit good operators use for their station applied to the program itself.
+
+The window name is **Backup & Restore**, and the button that opens it is in the **TOOLS & SETUP** group of the toolbar across the top of the main window, right next to **Settings**.
+
+### 23.2 Where your data lives
+
+At the top of the window you will see a line that reads **Data folder:** followed by a path, for example `C:\Users\YourName\Documents\IcomRigControl`. That is the folder being backed up. You do not have to do anything with this path — it is shown only so you know exactly what is covered. (On Windows this folder is often inside OneDrive if you have OneDrive turned on; that is fine, the backup works the same way.)
+
+### 23.3 Choosing what to include
+
+The **What to include** box has five buttons. A button that is lit (highlighted blue) is included; click it to turn it off, click again to turn it on. The first four are on when you open the window; the last one is off.
+
+| Button | What it is | On by default? |
+|---|---|---|
+| **Settings** | `settings.json` — every preference you have set (callsign, theme, ports, toggles). | Yes |
+| **QSO logs + CSVs** | The **Logs** folder: your contact logs in **ADIF** (Amateur Data Interchange Format, the standard ham-radio log file), your activity **CSV** (Comma-Separated Values) files, and any exports. This is the data that matters most. | Yes |
+| **Reference files** | Files you have imported or downloaded: the contest list, the **DXCC** (DX Century Club) country file, the Super-Check-Partial master call-sign list, and cached satellite orbit data (**TLE**, Two-Line Element sets). | Yes |
+| **Decoded text** | The **Decoded** folder: CW, RTTY, and PSK text you saved from the decode windows. | Yes |
+| **Recorded audio (large)** | The **Recordings** and per-QSO audio folders from the Band DVR. These can be very large (hours of audio), which is why this one is off unless you want it. | No |
+
+For an everyday "keep my station safe" backup, leave the four defaults on and audio off. If you are moving to a brand-new computer and want *everything*, turn audio on too.
+
+> **Keep your backup private.** A backup that includes **Settings** can contain saved passwords (your QRZ or HamQTH login, the remote-access token, and so on), exactly as they are stored on your PC. That is fine for a backup you keep on your own USB stick or drive — but do not post a Settings backup on a forum or email it to a stranger. The window reminds you of this in amber text.
+
+### 23.4 Making a backup, step by step
+
+1. Click **Backup & Restore** in the TOOLS & SETUP group. The window opens.
+2. In **What to include**, leave the defaults on (or turn audio on if you want recordings too).
+3. Click **Create Backup…**. A standard "Save As" window appears, with a suggested file name already filled in like `IcomRigControl-backup-20261205-143000.ircbackup.zip` (the numbers are the date and time, so each backup has a unique name).
+4. Choose where to save it. A **USB** (Universal Serial Bus) flash drive, an external drive, or a cloud-synced folder (OneDrive, iCloud Drive, Dropbox) is ideal — the point of a backup is that it survives if your PC does not. Click **Save**.
+5. The status line at the bottom turns green and reads something like **Backup complete: 37 file(s), 2.4 MB.** You are done. You now have one file you can copy anywhere.
+
+That file is an ordinary ZIP. You can double-click it to peek inside if you are curious, but you never need to — restoring is done from this same window.
+
+### 23.5 Restoring from a backup, step by step
+
+1. Open **Backup & Restore**.
+2. In **What to include**, tick the parts you want back. If you want a full restore, leave all the parts you need on. (You can restore just your logs, for example, by turning everything else off.)
+3. Decide about **Overwrite my current files** (the toggle in the Restore box):
+   - **Off (the safe default):** your current files are kept, and only files that are *missing* are filled in from the backup. Use this when you just want to recover something you lost without disturbing anything else.
+   - **On:** files in the backup *replace* the ones you have now. Use this for a true "put it back exactly as it was" restore, or when setting up a new PC.
+4. Click **Restore from Backup…** and pick your backup file. The file picker shows IcomRigControl backups by default.
+5. The status line reports what happened, for example **Restore complete: 37 file(s), 2.4 MB. Some changes take effect after you restart IcomRigControl.**
+6. **Close and reopen IcomRigControl.** Settings and some reference files are read when the program starts, so a restart makes everything take hold cleanly.
+
+### 23.6 Honest limitations
+
+- **It backs up data, not the program.** The backup holds your settings and files; it does not include IcomRigControl itself. On a new PC, install IcomRigControl first, then restore.
+- **Audio backups are big.** Turning on **Recorded audio** can make the file hundreds of megabytes or more, and it will take longer to write. That is expected — it is a lot of audio.
+- **A restart is needed for settings.** Settings and cached reference files load at startup, so restored settings show up after you restart, not instantly.
+- **Open files on another machine.** If IcomRigControl is running while you restore, close and reopen it so it does not overwrite a just-restored file when it next saves.
+
+### 23.7 Troubleshooting
+
+| Symptom | What to do |
+|---|---|
+| "That file is not a valid IcomRigControl backup." | You picked a file that is not a backup ZIP, or the file is damaged. Pick the `.ircbackup.zip` file you created earlier. |
+| The backup is huge / takes a long time. | You have **Recorded audio** turned on. Turn it off for a quick everyday backup; leave it on only when you specifically want your recordings. |
+| Status says "Kept your existing file (not overwritten)". | That is the safe merge working as intended — **Overwrite my current files** was off, so your current file was left alone. Turn Overwrite on and restore again if you want the backup's version to replace it. |
+| Restored settings did not change anything. | Close and reopen IcomRigControl — settings are read at startup. |
+| "Skipped an unsafe path in the backup." | The backup contained an entry that tried to write outside your data folder; IcomRigControl refused it on purpose. Your real files are untouched. Use a backup you made yourself. |
+| I want the backup somewhere automatic. | Save it into a cloud-synced folder (OneDrive, iCloud Drive, Dropbox). Each backup has a date-stamped name, so new ones sit alongside old ones rather than replacing them. |
+
+---
+
+## 24. Field / EMCOMM Deployment Notes
 
 - Resilient local QSO logging is deliberate EMCOMM-style redundancy - your log is never dependent on any external program being available.
 - The headless server mode (section 9) is designed for exactly this kind of deployment: a Pi at the radio, reachable over 44Net/AMPRNet or a local mesh/VPN, with the operator's desktop app connecting remotely.
@@ -1565,8 +1637,9 @@ SSTV pictures are a fixed shape — 320 dots wide by 240 or 256 tall, which is r
 
 ---
 
-## 24. Revision History
+## 25. Revision History
 
+2026-12-05: Added Chapter 23, "Backup and Restore" - a new **Backup & Restore** button in the TOOLS & SETUP group opens a window that saves the whole IcomRigControl data folder (settings, QSO logs + CSVs, reference files, decoded text, and optionally the large recorded-audio folders) into one standard ZIP file you can copy to a USB stick, cloud folder, or another PC, and restores it later. Documents what each include-toggle covers, the keep-your-backup-private warning for Settings (saved passwords), the safe-merge vs. overwrite choice on restore, step-by-step backup and restore, the honest limitations (data not the program, large audio, restart needed for settings), and a troubleshooting table. Chapters 24 (Field / EMCOMM) and 25 (Revision History) renumbered accordingly.
 2026-12-05: Added Chapter 22, "SSTV Image Mode (Transmit)" - a new **SSTV Transmit** button in the DECODE & KEYER group opens a non-modal window that sends a still picture over the air as Slow-Scan Television audio, with no external software or hardware. Documents what SSTV is, the three supported modes (Martin M1, Scottie S1, Robot 36) with their sizes and send times, the Mode / Choose Image / Calibrate Drive / Send controls, a step-by-step send, how letterboxing fits a photo to the frame, the honest limitations (transmit only for now, three modes, low-drive requirement, pending a live on-air check), and a troubleshooting table. Transmit honors TX-Inhibit and the SWR guard, and the tones/timing are grounded on the N7CXI Dayton SSTV specification. Chapters 23 (Field / EMCOMM) and 24 (Revision History) renumbered accordingly.
 2026-12-05: Added section 7.3, "Contest Operating Aids" - documents the new RTTY/CW contesting ergonomics in the QSO Logger's Contest Mode: a live **dupe / new-multiplier** banner that updates as you type the callsign and received exchange (red for a duplicate, gold for a new multiplier, green for a new station), **super-check-partial** callsign suggestions drawn from your own log plus an optional MASTER.SCP master list (with Import / Download buttons and the download-by-hand fallback), and eight editable **function-key macros (F1-F8)** with placeholders ([MYCALL] [CALL] [RST] [SERIAL] [NR] [EXCH] [NAME]) that expand against the live contact and copy to the clipboard to paste into the RTTY transmit box. Added a **Callsign** field to Settings → My Station (used by [MYCALL]). Renumbered the following Chapter 7 subsections (Exporting/Importing → 7.4, Per-Contact Audio → 7.5, Awards → 7.6).
 2026-12-05: Added section 21.10, "The World Map" - a new **World map** button at the top of the Satellite window opens a flat world map for the selected satellite showing the sub-satellite point (green dot), the current footprint (green circle), the ground track over one orbit (yellow line, broken at the map edges where the orbit wraps), and the operator's own location (red diamond), with a live readout of sub-point latitude/longitude, altitude, and footprint radius. Coastlines are built-in public-domain world data, so it works offline. Receive-only (draws, never tunes/keys). Updated the chapter nutshell and removed the "world map is a planned follow-up" item from the 21.8 limitations (now shipped). Includes a how-to-use note and a troubleshooting table.

@@ -20,6 +20,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
 
     private readonly ActivityLogger _logger;
     private readonly SettingsService _settingsService;
+    private readonly string _dataFolder;
     private readonly CtyService _ctyService;
     private readonly QsoLogger _qsoLogger;
     private readonly BandRecorder _bandRecorder;
@@ -170,6 +171,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     {
         var docsFolder = System.IO.Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "IcomRigControl");
+        _dataFolder = docsFolder;
 
         _settingsService = new SettingsService(System.IO.Path.Combine(docsFolder, "settings.json"));
         var settings = _settingsService.Load();
@@ -830,6 +832,13 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     {
         var vm = new GpsDPrsViewModel(_transceiver, _settingsService);
         new Views.GpsDPrsWindow { DataContext = vm }.Show();
+    }
+
+    [RelayCommand]
+    private void OpenBackupRestore()
+    {
+        var vm = new BackupRestoreViewModel(_dataFolder);
+        new Views.BackupRestoreWindow { DataContext = vm }.Show();
     }
 
     [RelayCommand]

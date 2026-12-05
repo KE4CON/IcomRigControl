@@ -135,6 +135,10 @@ public class AppSettings
     // fldigi's default Feld-Hell pitch; both stations just need to be roughly on the same tone.
     public double FeldHellCenterHz { get; set; } = 1500;
 
+    // SSTV transmit: which mode to send (the SstvModeId name — "MartinM1", "ScottieS1",
+    // "Robot36"). Martin M1 is the most common HF color mode, so it's the default.
+    public string SstvModeName { get; set; } = "MartinM1";
+
     // Station-ID reminder (FCC §97.119 — identify at least every 10 minutes).
     public bool IdTimerEnabled { get; set; } = false;
     public int IdTimerMinutes { get; set; } = 10;

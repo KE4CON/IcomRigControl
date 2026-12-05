@@ -1030,8 +1030,9 @@ Feld Hell (in-app transmit) — IMPLEMENTED 2026-12-04 (the last mode on the roa
   "CQ de KE4CON"; 245-baud/180-spp timing). Full suite 690 green. Docs: User Manual ch.17.
   ROADMAP COMPLETE: Feld Hell was the last in-app digital mode on [[rig-server-roadmap]]. NEXT
   (user-approved, its own session, after this merges): the standalone Digital Modes Operating
-  Guide [[digital-modes-guide]]. Remaining mode backlog (NOT scheduled): SSTV, RTTY-contesting
-  ergonomics — see the backlog section; and Feld-Hell RECEIVE whenever a raster display is wanted.
+  Guide [[digital-modes-guide]]. Remaining mode backlog: SSTV TRANSMIT and RTTY-contesting
+  ergonomics are now both IMPLEMENTED 2026-12-05 (see the backlog section); still NOT scheduled are
+  SSTV RECEIVE and Feld-Hell RECEIVE (each needs an off-air display/sync phase whenever wanted).
 ## Version 2 List (deferred to v2 by the user 2026-08-15 — "put the rest on the version 2 list")
 These are the bigger "light years" ideas explicitly deferred to a version 2. Do NOT build in v1.
 SATELLITE TRACKING + DOPPLER AUTO-TUNE — IMPLEMENTED 2026-12-05 (both PRs done; promoted off this V2
@@ -1213,11 +1214,33 @@ cty.dat IMPORT for full/exact DXCC — IMPLEMENTED 2026-12-04 (promoted off this
   the full implementation. (Was: BPSK at 31.25 baud + varicode, decoded/transmitted from RX/TX audio like
   the CW/RTTY readers, radio-agnostic via the USB sound card; surfaced 2026-12-03 from the Xiegu G7250
   firmware prompt.) The baud-parameterized engine makes PSK63/PSK125 (+QPSK) the cheap next step.
-- SSTV (Slow-Scan Television — image send/receive over audio) — SURFACED 2026-12-03 (same Xiegu
-  G7250 firmware prompt). Feasible in pure C# (FM-subcarrier demod, sync + line timing, color
-  decode for RX; image -> audio encode for TX; Avalonia renders/saves the images) and round-trip
-  testable, but the BIGGEST of the three because of the image pipeline + a display window. Same
-  radio-agnostic, decode-from-audio approach as CW/RTTY/PSK31. Lower priority than PSK31.
+- SSTV (Slow-Scan Television — image over audio) — TRANSMIT IMPLEMENTED 2026-12-05 (promoted off
+  this backlog during the "do everything except rotator" build; user chose "Transmit first" + "the
+  common set" of modes via AskUserQuestion). Sends a still picture over the air as SSTV tones,
+  radio-agnostic (7300/MK2/705), USB sound card, no external software/modem, no new NuGet. Three
+  modes, the common HF set: Martin M1 (VIS 44, 320×256, ~114 s), Scottie S1 (VIS 60, 320×256,
+  ~110 s), Robot 36 (VIS 8, 320×240, ~36 s). CivEngine DSP: SstvColor (1500 Hz black..2300 Hz white,
+  3.1372549 Hz/byte; RGB and YCrCb Y/R-Y/B-Y conversions), SstvImage (24-bit RGB buffer), SstvMode
+  (per-mode VIS/size/element timeline — sync 1200, porch/sep 1500, Robot 36's 1900/2300 chroma
+  separators), SstvModulator (VIS header + per-pixel scans → continuous-phase cosine; Robot 36
+  chroma averaged over the even/odd line pair), SstvDemodulator (KNOWN-TIMING decode half of the
+  round-trip test — walks the same element timeline; per-pixel frequency via the classic 3-point
+  linear-prediction estimator, chosen because a mix-and-differentiate discriminator had a self-
+  image/DC bias on Robot 36's ~6-sample chroma pixels). UI: SstvImageLoader (Avalonia Bitmap decode
+  → RenderTargetBitmap fit+letterbox on black → CopyPixels BGRA→RGB; + ToPreviewBitmap so the preview
+  shows exactly what transmits), SstvTransmitViewModel (mode picker persisted as
+  AppSettings.SstvModeName, image pick+preview, Send via AudioTransmitter so TransmitInhibited + SWR
+  guard gate keying, TxDriveGain applied), SstvTransmitWindow + "SSTV Transmit" button in the DECODE
+  & KEYER group. GROUNDED VERBATIM (never-guess) on JL Barber N7CXI "Proposal for SSTV Mode
+  Specifications" (Dayton 2000) — timings/VIS/color all from the spec (fetched via a DARC mirror of
+  the Dayton paper; barberdsp.com was unreachable). INDEPENDENT second check: a test asserts each
+  mode's rendered body duration against the spec's OWN published transmission times (Martin 114.3 s /
+  Scottie 109.6 s / Robot 36 36.0 s), plus solid-color round-trips and a Martin horizontal-gradient
+  test that proves left-to-right scan order. 20 tests; suite 933 green; 0-warning. User Manual ch.22.
+  HONEST LIMITATION: transmit only — off-air RECEIVE (scrolling image display + leader/VIS sync +
+  per-line resync) is a deliberately separate later phase (the known-timing demod core is already
+  here for it); three modes only; and the tones are byte-correct to the spec + self-decode but a
+  real over-the-air SSTV-program receive is the final confirmation (hardware session).
 - RTTY CONTESTING ergonomics — IMPLEMENTED 2026-12-05 (promoted off this backlog during the
   "do everything except rotator" build). The DSP was already DONE (RTTY RX/TX + RTTY Auto + the
   contest-logging/scoring infrastructure); this added the operating aids ON TOP, all in the QSO

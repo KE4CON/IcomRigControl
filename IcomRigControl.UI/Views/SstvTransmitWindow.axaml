@@ -1,0 +1,63 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:IcomRigControl.UI.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="560" d:DesignHeight="560"
+        x:Class="IcomRigControl.UI.Views.SstvTransmitWindow"
+        x:DataType="vm:SstvTransmitViewModel"
+        Title="SSTV Transmit"
+        Width="560" Height="560"
+        Background="#1a1a1a">
+
+    <Grid RowDefinitions="Auto,*,Auto,Auto" Margin="16">
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8" Margin="0,0,0,10">
+            <TextBlock Text="Mode" Foreground="Gray" VerticalAlignment="Center"/>
+            <ComboBox ItemsSource="{Binding Modes}" SelectedItem="{Binding SelectedMode}"
+                      Width="190" IsEnabled="{Binding !IsSending}"
+                      ToolTip.Tip="Which SSTV mode to send. Both stations must use the SAME mode. Martin M1 and Scottie S1 are the common HF color modes; Robot 36 is faster but lower resolution.">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:SstvModeOption">
+                        <TextBlock Text="{Binding DisplayName}"/>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+
+            <Button Content="Choose Image…" Click="OnChooseImageClick"
+                    IsEnabled="{Binding !IsSending}"
+                    Background="#2a2a2a" Foreground="White" Padding="12,6" Margin="12,0,0,0"/>
+            <Button Content="Calibrate Drive…" Command="{Binding OpenDriveCalibrationCommand}"
+                    Background="#2a2a2a" Foreground="White" Padding="12,6" Margin="4,0,0,0"
+                    ToolTip.Tip="Auto-set the transmit audio drive so the radio's ALC reads clean. Keys the radio with a test tone — use a dummy load."/>
+        </StackPanel>
+
+        <Border Grid.Row="1" Background="#0d0d0d" CornerRadius="6" Padding="10">
+            <Grid>
+                <TextBlock Text="No image chosen. Click &quot;Choose Image…&quot; to pick a picture to send."
+                           Foreground="Gray" HorizontalAlignment="Center" VerticalAlignment="Center"
+                           TextWrapping="Wrap" TextAlignment="Center"
+                           IsVisible="{Binding !HasImage}"/>
+                <Image Source="{Binding Preview}" Stretch="Uniform"
+                       IsVisible="{Binding HasImage}"
+                       ToolTip.Tip="This is exactly what will be transmitted — fit to the mode's frame and letterboxed on black."/>
+            </Grid>
+        </Border>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8" Margin="0,10,0,0"
+                    HorizontalAlignment="Right">
+            <Button Content="Send Image" Command="{Binding SendCommand}"
+                    IsEnabled="{Binding !IsSending}"
+                    Background="#243b5a" Foreground="White" Padding="14,6" FontWeight="Bold">
+                <Button.Styles>
+                    <Style Selector="Button:pointerover /template/ ContentPresenter">
+                        <Setter Property="Background" Value="#3a6ea5"/>
+                    </Style>
+                </Button.Styles>
+            </Button>
+        </StackPanel>
+
+        <TextBlock Grid.Row="3" Text="{Binding Status}" Foreground="#00ff88" FontSize="12"
+                   TextWrapping="Wrap" Margin="0,10,0,0"/>
+    </Grid>
+</Window>

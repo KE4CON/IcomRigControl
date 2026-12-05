@@ -8,6 +8,31 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-05
 
+### SSTV image transmit
+
+Send a still picture over the air as **Slow-Scan Television (SSTV)** audio — no external software,
+no hardware. A new **SSTV Transmit** button in the DECODE & KEYER group opens a window that fits a
+picture to the chosen mode and sends it.
+
+- Three modes, the common HF set: **Martin M1** (320×256, ~114 s), **Scottie S1** (320×256, ~110 s),
+  and **Robot 36** (320×240, ~36 s). Mode choice is persisted; receiving software reads the VIS code
+  at the start and switches itself automatically.
+- Pick any PNG/JPG/BMP/GIF; it is scaled to fit and letterboxed on black (no distortion), and the
+  preview shows **exactly** what will be transmitted.
+- Transmit goes through the shared `AudioTransmitter`, so TX-Inhibit and the SWR guard still gate
+  keying, and the saved auto-drive/ALC gain is applied.
+- **Grounded, not guessed:** all timing, VIS codes, and the 1500–2300 Hz brightness mapping come
+  verbatim from the N7CXI "Proposal for SSTV Mode Specifications" (Dayton 2000). An independent
+  check asserts each mode's rendered body duration against the spec's own published transmission
+  times (Martin 114.3 s, Scottie 109.6 s, Robot 36 36.0 s), and a modulate→demodulate round-trip
+  proves the color mapping and left-to-right scan order.
+- CivEngine DSP: `SstvColor`, `SstvImage`, `SstvMode`, `SstvModulator` (continuous-phase),
+  `SstvDemodulator` (known-timing, 3-point linear-prediction frequency estimator). UI:
+  `SstvImageLoader` (Avalonia decode + fit + BGRA→RGB), `SstvTransmitViewModel`,
+  `SstvTransmitWindow`. 20 tests; suite 933 green; 0-warning build; no new NuGet.
+- **Receive is a later phase** (needs a scrolling image display + off-air sync); this ships transmit.
+- User Manual ch.22.
+
 ### NCDXF beacon propagation map
 
 The "table now, map later" follow-up to the NCDXF Beacon Monitor: a **🗺 World map** button in

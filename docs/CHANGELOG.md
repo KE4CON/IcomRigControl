@@ -8,6 +8,31 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-05
 
+### NCDXF beacon propagation map
+
+The "table now, map later" follow-up to the NCDXF Beacon Monitor: a **🗺 World map** button in
+the Beacons window opens a new **NCDXF Beacon Propagation Map** that shows the same session signal
+survey as a picture instead of a table.
+
+- The 18 International Beacon Project stations are drawn at their real locations on a flat world
+  map (reusing the satellite map's coastline + equirectangular projection — now factored into a
+  shared `WorldMapProjection` so there is one coastline parser, not two).
+- Each beacon's dot is colored by the best signal heard from it this session (green strong / amber
+  fair / red weak / gray not-heard yet — the same traffic-light as the table). The beacon
+  transmitting right now on the tuned band gets a bright white ring and its callsign, and the ring
+  roves around the map every 10 seconds as the schedule steps. Your own station is a red diamond.
+- Beacon coordinates are **grounded, not guessed**: each station carries its published Maidenhead
+  grid locator (from the IBP station list), and a new pure `MaidenheadLocator` converts the grid to
+  latitude/longitude — verified against the Wikipedia worked example (Munich 48°08′N 11°36′E ⇒
+  JN58td decodes back to ≈48.146°N, 11.625°E).
+- Read-only: the map draws, it never tunes or keys. Works fully offline. The window carries the
+  same plain-language explanation in a "What this map shows" panel, and the User Manual chapter
+  explains it in full (§18.6).
+
+15 new tests (Maidenhead decode incl. the Munich anchor, 4-char square center, bad-input null;
+all 18 beacons decode to sane in-hemisphere coordinates). Full suite 913 green, 0 warnings, no new
+NuGet. User Manual ch.18 (new §18.6, limitations/troubleshooting renumbered).
+
 ### RTTY/CW contest operating ergonomics
 
 The QSO Logger's Contest Mode now helps you run faster and cleaner — live feedback as you

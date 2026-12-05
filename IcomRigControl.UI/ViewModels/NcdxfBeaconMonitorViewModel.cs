@@ -21,6 +21,9 @@ public partial class BeaconRow : ObservableObject
     public string Callsign { get; }
     public string Location { get; }
     public string Region { get; }
+    /// Station latitude/longitude (from the beacon's Maidenhead grid), for the world map.
+    public double Latitude { get; }
+    public double Longitude { get; }
 
     /// True while this beacon is the one transmitting on the tuned band right now.
     [ObservableProperty] private bool _isCurrent;
@@ -49,6 +52,8 @@ public partial class BeaconRow : ObservableObject
         Callsign = b.Callsign;
         Location = b.Location;
         Region = b.Region;
+        Latitude = b.Latitude;
+        Longitude = b.Longitude;
     }
 }
 
@@ -67,6 +72,8 @@ public partial class NcdxfBeaconMonitorViewModel : ViewModelBase, IDisposable
 
     public ObservableCollection<BeaconRow> Beacons { get; } = new();
     public ObservableCollection<NcdxfBand> Bands { get; } = new(NcdxfBeacons.Bands);
+    /// The operator's own station location for the world map (empty if not set in Settings).
+    public ObservableCollection<GeoPoint> ObserverPoint { get; } = new();
 
     /// Which band we've tuned to for signal tallying (null = just watching the clock).
     [ObservableProperty] private NcdxfBand? _tunedBand;
@@ -78,10 +85,12 @@ public partial class NcdxfBeaconMonitorViewModel : ViewModelBase, IDisposable
     [ObservableProperty] private int _countdown;
     [ObservableProperty] private string _status = "";
 
-    public NcdxfBeaconMonitorViewModel(Transceiver? transceiver = null)
+    public NcdxfBeaconMonitorViewModel(Transceiver? transceiver = null, double observerLat = 0, double observerLon = 0)
     {
         _transceiver = transceiver;
         foreach (var b in NcdxfBeacons.All) Beacons.Add(new BeaconRow(b));
+        if (observerLat != 0 || observerLon != 0)
+            ObserverPoint.Add(new GeoPoint(observerLat, observerLon));
 
         _timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
         _timer.Tick += (_, _) => Tick();
@@ -155,6 +164,10 @@ public partial class NcdxfBeaconMonitorViewModel : ViewModelBase, IDisposable
         TunedBandLabel = "Not tuned";
         Status = "Stopped signal tallying. Still showing the live schedule.";
     }
+
+    [RelayCommand]
+    private void OpenMap() =>
+        new Views.NcdxfMapWindow { DataContext = this }.Show();
 
     [RelayCommand]
     private void ResetSignals()

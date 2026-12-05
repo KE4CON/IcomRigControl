@@ -1,7 +1,21 @@
 namespace IcomRigControl.Services;
 
-/// <summary>One of the 18 NCDXF/IARU International Beacon Project stations.</summary>
-public sealed record NcdxfBeacon(int Slot, string Callsign, string Location, string Region);
+/// <summary>
+/// One of the 18 NCDXF/IARU International Beacon Project stations. <paramref name="Grid"/>
+/// is the station's Maidenhead locator (grounded against the Wikipedia "International Beacon
+/// Project" station list, never-guess rule); Latitude/Longitude are derived from it so no
+/// coordinate is hand-typed.
+/// </summary>
+public sealed record NcdxfBeacon(int Slot, string Callsign, string Location, string Region, string Grid)
+{
+    private (double Lat, double Lon)? LatLon => MaidenheadLocator.ToLatLon(Grid);
+
+    /// <summary>Station latitude in degrees (from <see cref="Grid"/>), or 0 if the grid is bad.</summary>
+    public double Latitude => LatLon?.Lat ?? 0.0;
+
+    /// <summary>Station longitude in degrees (from <see cref="Grid"/>), or 0 if the grid is bad.</summary>
+    public double Longitude => LatLon?.Lon ?? 0.0;
+}
 
 /// <summary>One of the five beacon transmitting frequencies.</summary>
 public sealed record NcdxfBand(int Index, string Label, long FrequencyHz);
@@ -34,24 +48,24 @@ public static class NcdxfBeacons
 
     public static IReadOnlyList<NcdxfBeacon> All { get; } = new[]
     {
-        new NcdxfBeacon(0,  "4U1UN",  "United Nations", "North America"),
-        new NcdxfBeacon(1,  "VE8AT",  "Canada",         "North America"),
-        new NcdxfBeacon(2,  "W6WX",   "United States",  "North America"),
-        new NcdxfBeacon(3,  "KH6RS",  "Hawaii",         "Oceania"),
-        new NcdxfBeacon(4,  "ZL6B",   "New Zealand",    "Oceania"),
-        new NcdxfBeacon(5,  "VK6RBP", "Australia",      "Oceania"),
-        new NcdxfBeacon(6,  "JA2IGY", "Japan",          "Asia"),
-        new NcdxfBeacon(7,  "RR9O",   "Russia",         "Asia"),
-        new NcdxfBeacon(8,  "VR2B",   "Hong Kong",      "Asia"),
-        new NcdxfBeacon(9,  "4S7B",   "Sri Lanka",      "Asia"),
-        new NcdxfBeacon(10, "ZS6DN",  "South Africa",   "Africa"),
-        new NcdxfBeacon(11, "5Z4B",   "Kenya",          "Africa"),
-        new NcdxfBeacon(12, "4X6TU",  "Israel",         "Asia"),
-        new NcdxfBeacon(13, "OH2B",   "Finland",        "Europe"),
-        new NcdxfBeacon(14, "CS3B",   "Madeira",        "Africa"),
-        new NcdxfBeacon(15, "LU4AA",  "Argentina",      "South America"),
-        new NcdxfBeacon(16, "OA4B",   "Peru",           "South America"),
-        new NcdxfBeacon(17, "YV5B",   "Venezuela",      "South America"),
+        new NcdxfBeacon(0,  "4U1UN",  "United Nations", "North America", "FN30as"),
+        new NcdxfBeacon(1,  "VE8AT",  "Canada",         "North America", "CP38gh"),
+        new NcdxfBeacon(2,  "W6WX",   "United States",  "North America", "CM97bd"),
+        new NcdxfBeacon(3,  "KH6RS",  "Hawaii",         "Oceania",       "BL10ts"),
+        new NcdxfBeacon(4,  "ZL6B",   "New Zealand",    "Oceania",       "RE78tw"),
+        new NcdxfBeacon(5,  "VK6RBP", "Australia",      "Oceania",       "OF87av"),
+        new NcdxfBeacon(6,  "JA2IGY", "Japan",          "Asia",          "PM84jk"),
+        new NcdxfBeacon(7,  "RR9O",   "Russia",         "Asia",          "NO14kx"),
+        new NcdxfBeacon(8,  "VR2B",   "Hong Kong",      "Asia",          "OL72bg"),
+        new NcdxfBeacon(9,  "4S7B",   "Sri Lanka",      "Asia",          "MJ96wv"),
+        new NcdxfBeacon(10, "ZS6DN",  "South Africa",   "Africa",        "KG44dc"),
+        new NcdxfBeacon(11, "5Z4B",   "Kenya",          "Africa",        "KI88ks"),
+        new NcdxfBeacon(12, "4X6TU",  "Israel",         "Asia",          "KM72jb"),
+        new NcdxfBeacon(13, "OH2B",   "Finland",        "Europe",        "KP20eh"),
+        new NcdxfBeacon(14, "CS3B",   "Madeira",        "Africa",        "IM12or"),
+        new NcdxfBeacon(15, "LU4AA",  "Argentina",      "South America", "GF05tj"),
+        new NcdxfBeacon(16, "OA4B",   "Peru",           "South America", "FH17mw"),
+        new NcdxfBeacon(17, "YV5B",   "Venezuela",      "South America", "FJ69cc"),
     };
 
     public static IReadOnlyList<NcdxfBand> Bands { get; } = new[]

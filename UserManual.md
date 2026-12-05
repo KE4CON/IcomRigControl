@@ -1071,20 +1071,42 @@ The **Best signal** value is color-coded like a traffic light, matching the lege
 
 To avoid false readings from the Morse callsign at the start of each slot, the window only samples your S-meter during the steady middle of a beacon's 10-second turn. It keeps the *best* reading, so a brief fade does not erase a good measurement.
 
-### 18.6 How to Use It in Practice
+### 18.6 The Propagation World Map
+
+The table tells you propagation by *region* in words. The **World map** button turns that same information into a picture. Click **🗺 World map** at the bottom of the Beacons window to open the **NCDXF Beacon Propagation Map**.
+
+What you are looking at is a map of the world with the 18 beacon stations drawn where they actually sit on the globe. The same thing the table measures - the best signal you have heard from each beacon this session - is shown as the *color of each beacon's dot*:
+
+| Dot | Meaning |
+|---|---|
+| **Green dot** | Strong path - you are hearing that part of the world well |
+| **Amber dot** | Fair opening |
+| **Red dot** | Weak, marginal |
+| **Gray dot** | Not heard from that beacon yet |
+| **White ring + callsign** | The beacon transmitting *right now* on the band you are tuned to |
+| **Red diamond** | Your own station (from the latitude/longitude in Settings) |
+
+The white ring is the live part: every 10 seconds it jumps to the next beacon, so it travels around the map as the rotation steps through all 18 stations. The colored dots fill in as you listen - after a full 3-minute cycle (or a few), the map shows your propagation footprint at a glance: which continents are green (open), which are red (marginal), and which are gray (closed) right now, on that band.
+
+The map window carries the same explanation in a panel at the bottom ("What this map shows"), so it explains itself even away from this manual. The window is read-only - it draws the picture, it never tunes or keys the radio. The coastline is real public-domain map data, drawn plainly so it reads the same under every app theme; the map works entirely offline (there is nothing to download and no internet map service involved).
+
+> **How to read it in one glance:** leave the Beacons window tuned to a band, open the World map, and let it run. A map that turns green across Europe and Asia means the band is open long-distance to the east; a map that stays gray except near your own red diamond means the band is short or closed.
+
+### 18.7 How to Use It in Practice
 
 1. Open **Beacons** and pick the band you're thinking of operating - say **15m**.
 2. Let it run for one full 3-minute cycle so every beacon has had a turn.
 3. Look down the **Region** and color columns. Lots of green in "Europe" and "Asia" means 15 meters is open long-distance to the east; all gray except North America means the band is short or closed.
 4. Switch bands and compare. If 20m shows green everywhere but 10m is all gray, work the lower band.
 
-### 18.7 Honest Limitations
+### 18.8 Honest Limitations
 
 - **The S-meter reading is relative.** It tells you strong-versus-weak-versus-nothing reliably, which is all you need to judge an opening; the exact dBm number depends on the radio's meter calibration and should not be treated as a laboratory measurement.
 - **One band at a time.** The table measures signals only on the band you have tuned. The schedule display (who's on the air) is always live for all bands, but the colored signal survey applies to the tuned band.
-- **A visual world map** of the same data - colored dots on a map that brighten with signal - is a planned future addition. This version presents the information as a region table.
+- **The map colors come from what you have heard.** The world map shows the same session signal survey as the table, so a dot is only as good as the listening you have done on that band - give it a full cycle before reading too much into the gray dots.
+- **Beacon positions are approximate to the station's grid square.** Each dot is placed from the beacon's published Maidenhead grid locator, which is accurate to within a few miles - fine for a world propagation picture.
 
-### 18.8 Troubleshooting
+### 18.9 Troubleshooting
 
 | Symptom | What to do |
 |---|---|

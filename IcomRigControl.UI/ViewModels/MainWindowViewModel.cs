@@ -806,7 +806,8 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     [RelayCommand]
     private void OpenNcdxfBeacons()
     {
-        var vm = new NcdxfBeaconMonitorViewModel(_transceiver);
+        var s = _settingsService.Load();
+        var vm = new NcdxfBeaconMonitorViewModel(_transceiver, s.AprsLatitude, s.AprsLongitude);
         new Views.NcdxfBeaconWindow { DataContext = vm }.Show();
     }
 

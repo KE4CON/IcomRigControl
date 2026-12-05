@@ -1028,9 +1028,17 @@ Feld Hell (in-app transmit) — IMPLEMENTED 2026-12-04 (the last mode on the roa
   the SWR guard gate keying, echoes ">> text". 8 tests (GetColumn 'I' shape+width + blank/
   out-of-range; full-ASCII coverage = 95; exact raster round-trip "HELLO 73" @44.1k/48k +
   "CQ de KE4CON"; 245-baud/180-spp timing). Full suite 690 green. Docs: User Manual ch.17.
-  ROADMAP COMPLETE: Feld Hell was the last in-app digital mode on [[rig-server-roadmap]]. NEXT
-  (user-approved, its own session, after this merges): the standalone Digital Modes Operating
-  Guide [[digital-modes-guide]]. Remaining mode backlog: SSTV TRANSMIT and RTTY-contesting
+  ROADMAP COMPLETE: Feld Hell was the last in-app digital mode on [[rig-server-roadmap]]. The
+  standalone Digital Modes Operating Guide [[digital-modes-guide]] SHIPPED 2026-12-04 (PR #36) and
+  was EXTENDED 2026-12-05 (PR #56) to add the SSTV + RTTY-contest-aids chapters so it covers the
+  complete final mode set. ACRONYM-HIGHLIGHT CONVENTION (user decision 2026-12-05): the Digital
+  Modes Guide and the other python-docx core docs (Installation Guide, User Manual, Programming
+  Guide) use BOLD for each acronym's first-use definition — NOT the yellow `<mark class="acro">`
+  highlight. Bold is this project's established, consistent convention for the python-docx pipeline
+  (the yellow-highlight rule took hold on the Markdown→PDF side). Do NOT retrofit one guide to
+  yellow — that makes it the odd one out; if ever wanted, it's a single deliberate pass across ALL
+  four core docs at the shared style.py level, and the user judged that not worth doing now.
+  Remaining mode backlog: SSTV TRANSMIT and RTTY-contesting
   ergonomics are now both IMPLEMENTED 2026-12-05 (see the backlog section); still NOT scheduled are
   SSTV RECEIVE and Feld-Hell RECEIVE (each needs an off-air display/sync phase whenever wanted).
 ## Version 2 List (deferred to v2 by the user 2026-08-15 — "put the rest on the version 2 list")

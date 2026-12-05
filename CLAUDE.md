@@ -1220,6 +1220,18 @@ architectural change. See memory [[feature-expansion-2026-12]].
   style), Overwrite toggle, pickers in code-behind, work off the UI thread. Audio off by default (large);
   credential-privacy warning (Settings backup can hold saved passwords). 11 tests; suite 944 green; 0-warning;
   no new NuGet. User Manual ch.23.
+- W0 #2 Station Programs hub (part A) — IMPLEMENTED 2026-12-05. Grew the existing Companion Programs window
+  (CompanionLauncher + CompanionLauncherViewModel) from 3 programs to 7: added APRS-Command (Aprs.Desktop.exe),
+  ActivationPlanner (ActivationPlanner.UI.exe) — exe names GROUNDED from the real projects (both net10.0, from
+  C:\Dev\APRS-Command + C:\Dev\ActivationPlanner), not guessed — plus fldigi and Pat (Winlink). Per-program
+  coexistence guidance (honest): APRS-Command = TX-Inhibit + CI-V splitter (owns VHF/UHF APRS; this app stays
+  HF); ActivationPlanner = no radio control, runs alongside; fldigi = own CAT only (can't use a network rigctld),
+  needs its own CI-V path; Pat = can use the Rig Server directly (Hamlib rig at the rig address, network=true).
+  AppSettings AprsCommandPath/ActivationPlannerPath/FldigiPath/PatPath (load-then-modify). FieldCommand-IMS
+  (Python/Linux web server) + Direwolf (APRS-Command launches it itself) deliberately NOT exe-launch rows.
+  9 tests; suite 953 green; 0-warning; no new NuGet. User Manual §14.5. REMAINING (part B, next PR): the
+  one-click com0com + hub4com setup helper (detect com0com, generate setupc + hub4com commands, auto-fill the
+  dependent programs' port/baud). Ground the setupc/hub4com syntax from authoritative sources (never-guess).
 
 ## Possible Future Features (backlog — NOT scheduled, do not build without an explicit go)
 - ROTATOR CONTROL: antenna rotator az/el control (Yaesu GS-232 / Hy-Gain protocol over serial, or

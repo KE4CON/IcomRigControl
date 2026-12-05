@@ -11,6 +11,10 @@ public enum CompanionApp
     Wsjtx,
     N1mm,
     Hrd,
+    AprsCommand,
+    ActivationPlanner,
+    Fldigi,
+    Pat,
 }
 
 /// <summary>
@@ -30,6 +34,10 @@ public static class CompanionLauncher
         CompanionApp.Wsjtx => "WSJT-X",
         CompanionApp.N1mm => "N1MM Logger+",
         CompanionApp.Hrd => "Ham Radio Deluxe",
+        CompanionApp.AprsCommand => "APRS-Command",
+        CompanionApp.ActivationPlanner => "ActivationPlanner",
+        CompanionApp.Fldigi => "fldigi",
+        CompanionApp.Pat => "Pat (Winlink)",
         _ => app.ToString(),
     };
 
@@ -39,6 +47,10 @@ public static class CompanionLauncher
         CompanionApp.Wsjtx => "wsjtx",
         CompanionApp.N1mm => "N1MM Logger",
         CompanionApp.Hrd => "Ham Radio Deluxe",
+        CompanionApp.AprsCommand => "Aprs.Desktop",
+        CompanionApp.ActivationPlanner => "ActivationPlanner.UI",
+        CompanionApp.Fldigi => "fldigi",
+        CompanionApp.Pat => "pat",
         _ => app.ToString(),
     };
 
@@ -69,6 +81,35 @@ public static class CompanionLauncher
                 @"%ProgramFiles(x86)%\HRD Software\HRDv6\Ham Radio Deluxe.exe",
                 @"%ProgramFiles%\HRD Software\HRDv6\Ham Radio Deluxe.exe",
                 @"%ProgramFiles(x86)%\HRD Software\Ham Radio Deluxe.exe",
+            },
+            // KE4CON's own apps. The executable names are grounded in their real projects
+            // (Aprs.Desktop / ActivationPlanner.UI, both net10.0). Install locations vary, so
+            // these include the dev-build output paths too — all are candidates to CHECK, and
+            // the user's Browse override wins when none exists.
+            CompanionApp.AprsCommand => new[]
+            {
+                @"%ProgramFiles%\APRS-Command\Aprs.Desktop.exe",
+                @"%LOCALAPPDATA%\Programs\APRS-Command\Aprs.Desktop.exe",
+                @"C:\Dev\APRS-Command\src\Aprs.Desktop\bin\Release\net10.0\Aprs.Desktop.exe",
+                @"C:\Dev\APRS-Command\src\Aprs.Desktop\bin\Debug\net10.0\Aprs.Desktop.exe",
+            },
+            CompanionApp.ActivationPlanner => new[]
+            {
+                @"%ProgramFiles%\ActivationPlanner\ActivationPlanner.UI.exe",
+                @"%LOCALAPPDATA%\Programs\ActivationPlanner\ActivationPlanner.UI.exe",
+                @"C:\Dev\ActivationPlanner\ActivationPlanner.UI\bin\Release\net10.0\ActivationPlanner.UI.exe",
+                @"C:\Dev\ActivationPlanner\ActivationPlanner.UI\bin\Debug\net10.0\ActivationPlanner.UI.exe",
+            },
+            CompanionApp.Fldigi => new[]
+            {
+                @"%ProgramFiles(x86)%\fldigi\fldigi.exe",
+                @"%ProgramFiles%\fldigi\fldigi.exe",
+            },
+            CompanionApp.Pat => new[]
+            {
+                @"%ProgramFiles%\pat\pat.exe",
+                @"%LOCALAPPDATA%\pat\pat.exe",
+                @"%USERPROFILE%\pat\pat.exe",
             },
             _ => Array.Empty<string>(),
         };

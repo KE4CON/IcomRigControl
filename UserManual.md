@@ -756,7 +756,7 @@ In every case the idea is the same: pick the program's **"Hamlib network" / "rig
 
 ### 14.5 The Companion Programs Window (Launch and Point From One Place)
 
-Rather than opening and setting up each program by hand, the dashboard has a **Companion Programs** button (in the REMOTE group) that gathers it all in one window. It finds WSJT-X, N1MM+, and Ham Radio Deluxe on your computer, launches them, and — for WSJT-X — writes its config to point at IcomRigControl automatically.
+Rather than opening and setting up each program by hand, the dashboard has a **Companion Programs** button (in the REMOTE group) that gathers it all in one window. It finds your station programs on your computer, launches them, and — for WSJT-X — writes its config to point at IcomRigControl automatically. As of the 2026-12-05 update it covers seven programs: **WSJT-X**, **N1MM Logger+**, **Ham Radio Deluxe**, **APRS-Command**, **ActivationPlanner**, **fldigi**, and **Pat (Winlink)**. Each has its own card with a short note on how (or whether) it shares the radio with IcomRigControl.
 
 Open it and you will see, at the top, the exact **rig address** to enter in any program (for example `127.0.0.1:4532`), and a reminder to start the Rig Server first. Below that is one card per program:
 
@@ -771,6 +771,17 @@ Open it and you will see, at the top, the exact **rig address** to enter in any 
 **The one manual step for WSJT-X:** the auto-configure button sets the radio and the network port, but it deliberately does **not** change WSJT-X's **PTT Method** (that setting is stored in a format that is unsafe to edit from outside WSJT-X). So the first time, open WSJT-X **Settings → Radio** and set **PTT Method** to **CAT**, then click **Test CAT** and **Test PTT**. You only ever do this once; WSJT-X remembers it.
 
 **N1MM+ and Ham Radio Deluxe** are "launch and guide": the window starts them and shows the exact setting to enter (for N1MM+, the Hamlib/rigctld option and the rig address). For HRD, remember that its own Rig Control cannot take its radio from IcomRigControl, so DM780 and the Satellite program need HRD's own second control path - see section 13.8.
+
+**The other programs, in plain terms:**
+
+| Program | How it shares the radio with IcomRigControl |
+|---|---|
+| **APRS-Command** | Your VHF/UHF APRS program (IcomRigControl stays HF). To run both on one radio, turn on **Receive-Only** (TX-Inhibit) here so APRS-Command owns transmit, and give each program its own control cable using com0com + a splitter. A one-click com0com helper is coming in the next update. See Chapter 13. |
+| **ActivationPlanner** | A planning tool - it does not control the radio at all, so it simply runs alongside with nothing to set up. Launch it and go. |
+| **fldigi** | fldigi controls the radio over its own CAT (RigCAT / Hamlib / flrig), not a network rigctld, so it cannot share the Rig Server. Either give fldigi its own control cable (com0com + a splitter) or let IcomRigControl keep CAT and use fldigi for audio only. See Chapter 13. |
+| **Pat (Winlink)** | Pat *can* use the Rig Server directly: start the Rig Server, then in Pat's configuration add a Hamlib rig whose address is the rig address shown at the top of this window (with "network" turned on). |
+
+As with WSJT-X, if a program's **Program file** box is blank, paste the full path to its program file and click **Re-detect**, then **Launch**. For your own programs (APRS-Command, ActivationPlanner), that path is wherever you installed or built them.
 
 ### 14.6 Running the Rig Server on a Raspberry Pi (Headless)
 

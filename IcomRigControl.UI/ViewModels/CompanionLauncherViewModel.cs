@@ -52,9 +52,11 @@ public partial class CompanionLauncherViewModel : ViewModelBase
         _settingsService = settingsService;
         var s = settingsService.Load();
         _rigServerAddress = $"127.0.0.1:{s.RigServerPort}";
-        _header = $"These programs can use IcomRigControl as their radio over the Rig Server. " +
-                  $"Start the Rig Server first (REMOTE → Rig Server), then launch a program below. " +
-                  $"When a program asks for the radio, choose \"Hamlib NET rigctl\" and enter {_rigServerAddress}.";
+        _header = $"Launch your station programs from here. Programs that use IcomRigControl as their " +
+                  $"radio connect over the Rig Server (start it first: REMOTE → Rig Server), choosing " +
+                  $"\"Hamlib NET rigctl\" at {_rigServerAddress}. Programs that drive the radio themselves " +
+                  $"(APRS-Command, HRD's own rig control) run alongside by giving each its own CI-V path — " +
+                  $"see each program's note below and User Manual chapter 13.";
 
         Programs.Add(new CompanionProgramRow(CompanionApp.Wsjtx,
             "WSJT-X is pointed at IcomRigControl automatically by the button below. " +
@@ -73,6 +75,30 @@ public partial class CompanionLauncherViewModel : ViewModelBase
             "control cable and works alongside with no setup. See User Manual chapter 13.8.")
         { Path = s.HrdPath });
 
+        Programs.Add(new CompanionProgramRow(CompanionApp.AprsCommand,
+            "APRS-Command handles VHF/UHF APRS (IcomRigControl stays HF). To share one radio: turn on " +
+            "Receive-Only (TX-Inhibit) here so APRS-Command owns transmit, and give each program its own " +
+            "CI-V path with com0com + a splitter (a one-click helper is coming in the next update). " +
+            "See User Manual chapter 13.")
+        { Path = s.AprsCommandPath });
+
+        Programs.Add(new CompanionProgramRow(CompanionApp.ActivationPlanner,
+            "A planning tool for activations — it doesn't control the radio, so it just runs alongside " +
+            "with nothing to set up.")
+        { Path = s.ActivationPlannerPath });
+
+        Programs.Add(new CompanionProgramRow(CompanionApp.Fldigi,
+            "fldigi drives the radio over its own CAT (RigCAT / Hamlib / flrig), not a network rigctld, " +
+            "so it can't share the Rig Server. To run it alongside IcomRigControl, give fldigi its own " +
+            "CI-V path with com0com + a splitter (helper coming next update), or let IcomRigControl keep " +
+            "CAT and use fldigi for audio only. See User Manual chapter 13.")
+        { Path = s.FldigiPath });
+
+        Programs.Add(new CompanionProgramRow(CompanionApp.Pat,
+            $"Pat can use the Rig Server directly: in its configuration add a Hamlib rig with address " +
+            $"{_rigServerAddress} (network = true). Start the Rig Server first.")
+        { Path = s.PatPath });
+
         foreach (var row in Programs) Detect(row);
     }
 
@@ -86,6 +112,10 @@ public partial class CompanionLauncherViewModel : ViewModelBase
                 case CompanionApp.Wsjtx: s.WsjtxPath = row.Path; break;
                 case CompanionApp.N1mm: s.N1mmPath = row.Path; break;
                 case CompanionApp.Hrd: s.HrdPath = row.Path; break;
+                case CompanionApp.AprsCommand: s.AprsCommandPath = row.Path; break;
+                case CompanionApp.ActivationPlanner: s.ActivationPlannerPath = row.Path; break;
+                case CompanionApp.Fldigi: s.FldigiPath = row.Path; break;
+                case CompanionApp.Pat: s.PatPath = row.Path; break;
             }
         }
         _settingsService.Save(s);

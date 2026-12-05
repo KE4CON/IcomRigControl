@@ -394,6 +394,33 @@ the file **reloads by itself every time you start the program** - you only impor
 it a few times a year to keep up with new entities). If you never load one, the built-in list keeps
 working.
 
+### 7.6 Logbook Analytics
+Open the **Analytics** window from the top toolbar's LOGGING group to see your logbook as a set
+of numbers and simple charts. Everything here is figured out from **this app's own QSO log** (your
+backup of record); it needs no radio connected, so you can open it any time.
+
+At the top is a row of **stat tiles**: total **QSOs**, **entities** (DXCC countries worked),
+**states**, **grid squares**, and unique **calls**, with the date range of your log underneath. A
+yellow line names your **busiest hour**, shown in both UTC (Coordinated Universal Time, the world
+clock hams log in) and your own local time.
+
+Below that are simple bar charts:
+
+| Chart | What it shows |
+|---|---|
+| **QSOs by year** | How many contacts you made each year. Quiet years in the middle still appear, as empty bars, so the trend is honest. |
+| **Active hours (UTC)** | 24 small bars, one per hour of the day (UTC), showing when you are most active on the air. |
+| **Bands** | How many contacts on each band (for example 20M, 40M), most-used first. |
+| **Modes** | How many contacts in each mode (for example SSB, CW, FT8), most-used first. |
+| **DXCC entities over time** | A running total of how many countries you had worked by the end of each year - your DXCC progress climbing. |
+| **Top entities** | The countries you have worked the most, with a count. |
+
+Click **Refresh** after logging new contacts to update every number and chart. If your log is
+empty, the window says so and invites you to log a contact or import an ADIF first (see 7.3).
+
+Note: these charts cover contacts in IcomRigControl's own log. Contacts that live only in Ham Radio
+Deluxe are counted in the **Awards** window (7.5) but not here yet.
+
 ---
 
 ## 8. External Program Integration

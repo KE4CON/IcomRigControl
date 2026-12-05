@@ -129,6 +129,7 @@
                         <Button Classes="tool" Content="QSO Logger" Command="{Binding OpenQsoLoggerCommand}"/>
                         <Button Classes="tool" Content="Memory Editor" Command="{Binding OpenMemoryEditorCommand}"/>
                         <Button Classes="tool" Content="Awards" Command="{Binding OpenAwardsCommand}"/>
+                        <Button Classes="tool" Content="Analytics" Command="{Binding OpenAnalyticsCommand}"/>
                     </WrapPanel>
                 </StackPanel>
 

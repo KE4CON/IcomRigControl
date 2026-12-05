@@ -1132,11 +1132,10 @@ NCDXF BEACON MONITOR — IMPLEMENTED 2026-12-04 (promoted off this V2 list durin
   red(S1-3)/gray(none) so the 18-row table reads as a propagation snapshot by region. Consumes only
   the Transceiver (Layer 4→Layer 2); the timer stops on window close. New BeaconRowBackgroundConverter
   (dedicated, not shared). No new NuGet. Suite 794 green. User Manual ch.18 (Field/EMCOMM + Revision
-  History renumbered to 19/20). REMAINING/FOLLOW-UP: a
-  VISUAL WORLD MAP of the same per-beacon signal data (colored dots at the 18 beacon locations that
-  brighten with signal) — the user chose "table now, map later" 2026-12-04, consistent with the
-  no-in-app-map stance (HF APRS, Analytics heatmap); see the backlog. Signal tally depends on the
-  pre-existing meter-scaling accuracy item, but "strong vs. weak vs. nothing" is robust regardless.
+  History renumbered to 19/20). The "table now, map later" VISUAL WORLD MAP follow-up is now also
+  IMPLEMENTED 2026-12-05 — see "NCDXF BEACON PROPAGATION MAP — IMPLEMENTED" in the backlog section
+  below. Signal tally depends on the pre-existing meter-scaling accuracy item, but "strong vs. weak
+  vs. nothing" is robust regardless.
 LOGBOOK ANALYTICS DASHBOARD — IMPLEMENTED 2026-12-04 (promoted off this V2 list during the "add
   all of V2" build). LogAnalytics (Services) is a pure tally over this app's QsoLogger.Qsos:
   totals (QSOs, unique calls, DXCC entities via the shared DxccResolver, US states, grids, date
@@ -1280,15 +1279,23 @@ cty.dat IMPORT for full/exact DXCC — IMPLEMENTED 2026-12-04 (promoted off this
   confirm the target ALC + tone params (1500 Hz / 1.2 s, target 0.05 ±0.03) against a real IC-705
   in the hardware session; wire the optional RF-power (14 0A) trim only if drive-only proves
   insufficient.
-- NCDXF BEACON PROPAGATION MAP — SURFACED 2026-12-04 (user asked whether the beacon monitor would
-  draw a propagation map). DECIDED "table now, map later": the NCDXF monitor shipped with a
-  color-coded signal-by-region TABLE (see the implemented entry above). The follow-up is a VISUAL
-  world map — a flat world image/vector with a colored dot at each of the 18 beacon locations that
-  brightens with the best signal heard, a real at-a-glance propagation picture. Deferred because it
-  needs a map asset + drawing work and runs against the project's standing no-in-app-map stance (HF
-  APRS uses aprs.fi links; the Analytics "worked-world heatmap" was deferred for the same reason) —
-  so it's a deliberate, dedicated feature decision, not a quick add. Beacon lat/lon would need
-  adding to NcdxfBeacons (currently location/region strings only). Do not build without a go.
+- NCDXF BEACON PROPAGATION MAP — IMPLEMENTED 2026-12-05 (the "table now, map later" follow-up to
+  the beacon monitor; built during the "do everything except rotator" backlog push). A "🗺 World
+  map" button in the Beacons window opens NcdxfMapWindow: the 18 IBP stations drawn at their real
+  locations on a flat equirectangular world map, each dot colored by the best signal heard this
+  session (green/amber/red/gray — same traffic-light as the table), the beacon transmitting now on
+  the tuned band ringed white + labeled (roves every 10 s), operator's station a red diamond.
+  RECEIVE-ONLY (draws, never tunes/keys). Reuses the satellite map's coastline + projection, now
+  factored into a shared WorldMapProjection (ONE coastline parser for both maps — refactored
+  WorldMapControl onto it too). Beacon coords GROUNDED not guessed: each NcdxfBeacon now carries its
+  published Maidenhead grid (from the IBP station list), decoded by a new pure MaidenheadLocator
+  (grid→lat/lon), VERIFIED against the Wikipedia worked example (Munich 48°08′N 11°36′E ⇒ JN58td ⇒
+  ≈48.146°N,11.625°E). Custom control follows the in-place-collection repaint rule (repaints on
+  CollectionChanged + each row's PropertyChanged, hooked/unhooked on attach/detach). The map window
+  carries the same plain-language explanation in a "What this map shows" panel AND the User Manual
+  (§18.6) explains it in full — both per the user's request. 15 tests; suite 913 green; 0-warning;
+  NO new NuGet. This is a deliberate, documented exception to the no-in-app-map stance (like the
+  satellite map), for propagation where "which part of the world is open" is the whole point.
 - (add other parked ideas here as they come up, with a one-line rationale.)
 ## NuGet Packages (list here BEFORE adding — see "What NOT to do")
 - Avalonia 12.x (UI), CommunityToolkit.Mvvm (MVVM).

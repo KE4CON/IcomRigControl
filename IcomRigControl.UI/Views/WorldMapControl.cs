@@ -2,11 +2,9 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.Specialized;
-using System.Globalization;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
-using Avalonia.Platform;
 using IcomRigControl.UI.ViewModels;
 
 namespace IcomRigControl.UI.Views;
@@ -56,10 +54,6 @@ public sealed class WorldMapControl : Control
 
     private void OnCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e) => InvalidateVisual();
 
-    private static readonly IBrush Ocean = new SolidColorBrush(Color.FromRgb(0x08, 0x16, 0x24));
-    private static readonly IPen CoastPen = new Pen(new SolidColorBrush(Color.FromRgb(0x4a, 0x7a, 0x5a)), 1);
-    private static readonly IPen GridPen = new Pen(new SolidColorBrush(Color.FromArgb(0x55, 0x55, 0x77, 0x88)), 1);
-    private static readonly IPen EquatorPen = new Pen(new SolidColorBrush(Color.FromArgb(0x88, 0x77, 0x88, 0x55)), 1);
     private static readonly IPen TrackPen = new Pen(new SolidColorBrush(Color.FromRgb(0xff, 0xcc, 0x33)), 2);
     private static readonly IBrush FootprintFill = new SolidColorBrush(Color.FromArgb(0x33, 0x66, 0xff, 0xaa));
     private static readonly IPen FootprintPen = new Pen(new SolidColorBrush(Color.FromArgb(0xaa, 0x66, 0xff, 0xaa)), 1.5);
@@ -67,66 +61,13 @@ public sealed class WorldMapControl : Control
     private static readonly IBrush SatGlow = new SolidColorBrush(Color.FromArgb(0x55, 0x66, 0xff, 0xaa));
     private static readonly IBrush ObserverBrush = new SolidColorBrush(Color.FromRgb(0xff, 0x55, 0x55));
 
-    // Coastline polylines in (lon,lat), loaded once from the embedded Natural Earth resource.
-    private static List<(double Lon, double Lat)[]>? _coast;
-    private static readonly object _coastLock = new();
-
-    private static List<(double Lon, double Lat)[]> Coast()
-    {
-        if (_coast != null) return _coast;
-        lock (_coastLock)
-        {
-            if (_coast != null) return _coast;
-            var list = new List<(double, double)[]>();
-            try
-            {
-                using var s = AssetLoader.Open(new Uri("avares://IcomRigControl.UI/Assets/world-coastline.txt"));
-                using var r = new System.IO.StreamReader(s);
-                string? line;
-                while ((line = r.ReadLine()) != null)
-                {
-                    if (line.Length == 0) continue;
-                    string[] pairs = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-                    var pts = new List<(double, double)>(pairs.Length);
-                    foreach (string p in pairs)
-                    {
-                        int comma = p.IndexOf(',');
-                        if (comma <= 0) continue;
-                        if (double.TryParse(p.AsSpan(0, comma), NumberStyles.Float, CultureInfo.InvariantCulture, out double lon) &&
-                            double.TryParse(p.AsSpan(comma + 1), NumberStyles.Float, CultureInfo.InvariantCulture, out double lat))
-                            pts.Add((lon, lat));
-                    }
-                    if (pts.Count >= 2) list.Add(pts.ToArray());
-                }
-            }
-            catch { /* no coastline → the map still draws graticule + overlays */ }
-            _coast = list;
-            return _coast;
-        }
-    }
-
     public override void Render(DrawingContext ctx)
     {
         double w = Bounds.Width, h = Bounds.Height;
         if (w < 20 || h < 10) return;
 
-        ctx.FillRectangle(Ocean, new Rect(0, 0, w, h));
-
-        // Graticule every 30°.
-        for (int lon = -150; lon <= 150; lon += 30)
-        {
-            double x = ProjX(lon, w);
-            ctx.DrawLine(GridPen, new Point(x, 0), new Point(x, h));
-        }
-        for (int lat = -60; lat <= 60; lat += 30)
-        {
-            double y = ProjY(lat, h);
-            ctx.DrawLine(lat == 0 ? EquatorPen : GridPen, new Point(0, y), new Point(w, y));
-        }
-
-        // Coastlines.
-        foreach (var poly in Coast())
-            DrawGeoPolyline(ctx, poly, CoastPen, w, h);
+        // Ocean, graticule, and coastlines (shared with the beacon map).
+        WorldMapProjection.DrawBackdrop(ctx, w, h);
 
         // Footprint (filled small circle around the sub-point).
         var sub = FirstPoint(SubPoint);
@@ -167,30 +108,11 @@ public sealed class WorldMapControl : Control
         }
     }
 
-    private static double ProjX(double lon, double w) => (lon + 180.0) / 360.0 * w;
-    private static double ProjY(double lat, double h) => (90.0 - lat) / 180.0 * h;
-
-    /// Draw a lon/lat polyline, breaking the line where it wraps across the ±180° antimeridian
-    /// (so it doesn't streak all the way across the map).
+    // Projection + polyline drawing are shared with the beacon map (WorldMapProjection).
+    private static double ProjX(double lon, double w) => WorldMapProjection.ProjX(lon, w);
+    private static double ProjY(double lat, double h) => WorldMapProjection.ProjY(lat, h);
     private static void DrawGeoPolyline(DrawingContext ctx, (double Lon, double Lat)[] poly, IPen pen, double w, double h)
-    {
-        var geo = new StreamGeometry();
-        using (var g = geo.Open())
-        {
-            bool open = false;
-            double prevX = 0;
-            for (int i = 0; i < poly.Length; i++)
-            {
-                double x = ProjX(poly[i].Lon, w), y = ProjY(poly[i].Lat, h);
-                if (!open) { g.BeginFigure(new Point(x, y), false); open = true; }
-                else if (Math.Abs(x - prevX) > w / 2.0) { g.EndFigure(false); g.BeginFigure(new Point(x, y), false); }
-                else g.LineTo(new Point(x, y));
-                prevX = x;
-            }
-            if (open) g.EndFigure(false);
-        }
-        ctx.DrawGeometry(null, pen, geo);
-    }
+        => WorldMapProjection.DrawGeoPolyline(ctx, poly, pen, w, h);
 
     /// Draw the footprint as a filled small circle of angular radius (deg) around (lat,lon),
     /// computed with the spherical destination-point formula and split on antimeridian wrap.

@@ -1034,9 +1034,37 @@ Feld Hell (in-app transmit) — IMPLEMENTED 2026-12-04 (the last mode on the roa
   ergonomics — see the backlog section; and Feld-Hell RECEIVE whenever a raster display is wanted.
 ## Version 2 List (deferred to v2 by the user 2026-08-15 — "put the rest on the version 2 list")
 These are the bigger "light years" ideas explicitly deferred to a version 2. Do NOT build in v1.
-- SATELLITE TRACKING + DOPPLER AUTO-TUNE: predict amateur-satellite passes (SGP4 + TLEs from Celestrak)
-  for the operator's grid, and auto-correct Doppler through a pass (range-rate). Flagship for the IC-705
-  (the portable sat radio). Orbital math is unit-testable; only final on-air tuning needs hardware.
+SATELLITE TRACKING + DOPPLER AUTO-TUNE — IN PROGRESS (promoted off this V2 list; user chose to build
+  it next, "top to bottom" through the remaining list, 2026-12-05). Predict amateur-satellite passes for
+  the operator's grid and auto-correct Doppler through a pass (range-rate). Flagship for the IC-705 (the
+  portable sat radio). Built in two PRs (Rule #1 sequencing): PR 1 = orbital core (pure/testable, no UI,
+  no new NuGet); PR 2 = curated amateur-sat catalog + TLE fetch + Satellite window UI + Doppler
+  auto-tune tie-in.
+  PR 1 DONE 2026-12-05 — the orbital core, all in IcomRigControl.Services/Satellites/ (Layer 3, pure
+  computation): Tle (NORAD two-line-element parser — rigid column layout, implied-decimal B* exponent
+  field, epoch→Julian date; flags deep-space via period≥225 min); Sgp4Propagator (HAND-ROLLED near-earth
+  SGP4, user's explicit choice over a NuGet dep — ported faithfully from the Vallado / python-sgp4
+  reference: _initl de-kozai + sgp4init near-earth constants + the sgp4 propagation routine, WGS72
+  gravity constants, TEME r/v km & km/s output; deep-space/SDP4 deliberately NOT implemented — throws
+  NotSupportedException rather than returning wrong numbers, since essentially all workable amateur birds
+  are LEO); SatelliteObserver (observer geodetic→ECI on the WGS72 oblate earth + topocentric SEZ look
+  angles az/el/range/range-rate per T.S. Kelso's Celestrak method, GsTime GMST, plus DownlinkTuneHz/
+  UplinkTuneHz/DopplerShiftHz and a UTC ObserveAt convenience); PassPredictor (coarse 30 s scan for
+  horizon crossings → bisection-refined AOS/LOS + golden-section-refined peak elevation; reports only
+  fully-bounded passes). VERIFICATION (never-guess rule, the authoritative check): Propagate is tested
+  against the OFFICIAL SGP4-VER vectors (Vallado tcppver.out) for three near-earth sats — 00005 (high
+  ecc), 06251 (moderate drag), 28057 (sun-sync LEO) — matching position to <1 m and velocity to <1e-5
+  km/s at multiple tsince points, NOT merely self-consistent. 17 satellite tests (9 official vectors +
+  TLE field/exponent parse + deep-space rejection + zenith/horizon look-angle geometry + Doppler
+  up/down/shift + pass-predictor invariants); full suite 854 green (the one TransceiverMemory full-suite
+  flake passes in isolation — pre-existing, documented). 0-warning build; NO new NuGet. User Manual
+  chapter deferred to PR 2 when the UI lands (PR 1 has no user-visible surface). See [[satellite-tracking]].
+  PR 2 (next): a curated amateur-satellite catalog grounded on AMSAT (name + up/down freqs + mode), a
+  best-effort Celestrak TLE fetch (cached locally, honest manual-import fallback — same posture as
+  cty.dat), the Satellite window (next passes, live az/el/range sky position, countdown), and the
+  Doppler auto-tune tie-in driving the Transceiver through a pass. ROTATOR CONTROL (az/el auto-tracking
+  for a motorized Yagi — user asked about it 2026-12-05) is a FURTHER follow-on built on this same
+  orbital core; see the backlog ROTATOR entry.
 VOICE ANNOUNCEMENTS — IMPLEMENTED 2026-12-04 (promoted off this V2 list during the "add all of
   V2" build). Speaks freq/mode/status + alerts via platform TTS. SpeechPhrases (Services, pure/
   tested): megahertz frequency, modes expanded (USB->"upper sideband"), S-meter, spelled-out
@@ -1110,6 +1138,15 @@ cty.dat IMPORT for full/exact DXCC — IMPLEMENTED 2026-12-04 (promoted off this
   delegate to Hamlib rotctld). From the user's original brainstorm list; deliberately parked here
   2026-08-15 (user: "put on the possible future list"). Apply the same testability principle as the
   radios — only build/claim support for a rotator/protocol that can be tested against real hardware.
+  REVISITED 2026-12-05 (user asked, during satellite work, how hard automatic az/el tracking of a LEO
+  satellite would be so they don't hand-aim the Yagi): architecturally LOW risk and the groundwork is
+  now DONE — the satellite orbital core ([[satellite-tracking]]) already computes the az/el the rotator
+  needs, so this is "feed those angles to a controller a few times a second through the pass." The clean,
+  testable path is a Hamlib NET rotctld bridge (the rotator sibling of the rigctld server we shipped —
+  loopback-testable like it was), with the direct-serial GS-232 path flagged UNVERIFIED until a real
+  rotator is on the bench (user may not own one yet). Elevation capability is required (LEO birds go
+  overhead — azimuth-only TV rotators won't do). Slot as a follow-on AFTER satellite tracking + Doppler
+  (PR 2) lands. Still needs an explicit go before building.
 - IC-705 CAT OVER BLUETOOTH — CONSIDERED AND DROPPED 2026-08-15 (user: "drop the bluetooth idea").
   Rationale: little real advantage in this app's setup — the audio-dependent features (RX-audio
   streaming, CW/RTTY decode, APRS, remote audio) all need the USB sound card, and once USB is connected

@@ -151,6 +151,7 @@
                         <Button Classes="tool" Content="DX Cluster" Command="{Binding OpenDxClusterCommand}"/>
                         <Button Classes="tool" Content="Propagation" Command="{Binding OpenPropagationCommand}"/>
                         <Button Classes="tool" Content="Grey Line" Command="{Binding OpenGreyLineCommand}"/>
+                        <Button Classes="tool" Content="Beacons" Command="{Binding OpenNcdxfBeaconsCommand}"/>
                     </WrapPanel>
                 </StackPanel>
 

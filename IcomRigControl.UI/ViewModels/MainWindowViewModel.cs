@@ -801,6 +801,13 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     }
 
     [RelayCommand]
+    private void OpenNcdxfBeacons()
+    {
+        var vm = new NcdxfBeaconMonitorViewModel(_transceiver);
+        new Views.NcdxfBeaconWindow { DataContext = vm }.Show();
+    }
+
+    [RelayCommand]
     private void OpenScheduler()
     {
         var vm = new SchedulerViewModel(_settingsService, () => _scheduler?.SetTasks(_settingsService.Load().ScheduledTasks));

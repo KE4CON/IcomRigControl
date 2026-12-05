@@ -151,6 +151,14 @@ public partial class CompanionLauncherViewModel : ViewModelBase
     }
 
     [RelayCommand]
+    private void OpenCom0comHelper()
+    {
+        var vm = new Com0comHelperViewModel(_settingsService);
+        var window = new Views.Com0comHelperWindow { DataContext = vm };
+        window.Show();
+    }
+
+    [RelayCommand]
     private void PointWsjtxAtRigServer()
     {
         var row = Programs.FirstOrDefault(p => p.App == CompanionApp.Wsjtx);

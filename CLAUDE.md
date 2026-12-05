@@ -1229,9 +1229,32 @@ architectural change. See memory [[feature-expansion-2026-12]].
   needs its own CI-V path; Pat = can use the Rig Server directly (Hamlib rig at the rig address, network=true).
   AppSettings AprsCommandPath/ActivationPlannerPath/FldigiPath/PatPath (load-then-modify). FieldCommand-IMS
   (Python/Linux web server) + Direwolf (APRS-Command launches it itself) deliberately NOT exe-launch rows.
-  9 tests; suite 953 green; 0-warning; no new NuGet. User Manual §14.5. REMAINING (part B, next PR): the
-  one-click com0com + hub4com setup helper (detect com0com, generate setupc + hub4com commands, auto-fill the
-  dependent programs' port/baud). Ground the setupc/hub4com syntax from authoritative sources (never-guess).
+  9 tests; suite 953 green; 0-warning; no new NuGet. User Manual §14.5.
+- W0 #2 Station Programs hub (part B) — IMPLEMENTED 2026-12-05. The one-click com0com + hub4com CAT-sharing
+  helper for Windows serial-only programs (chiefly HRD Rig Control/DM780/Satellite) that can't use the Rig
+  Server. Com0comHelper (Services, PURE/testable — composes text + locates the two exes, never installs the
+  driver or runs anything): FindSetupc/FindHub4com (reuse CompanionLauncher.FindExecutable; probe Program Files
+  (x86)\com0com + \hub4com), BuildInstallArgs (`install <n> PortName=<COM> -`), BuildHub4comArgs (the splitter),
+  BuildInstallBatch (run-once-as-admin) + BuildStartupBatch (every boot, Startup folder), BuildPlan, and
+  CrossPlatformNote (mac/Linux: use the Rig Server, or socat/tty0tty — com0com is Windows-only). COMMAND SYNTAX
+  GROUNDED, not guessed (never-guess rule), against TWO authoritative sources: (1) the official com0com +
+  hub4com ReadMe.txt — `install <n> PortName=COM# -` (first param set = CNCA/renamed/program side, `-` keeps the
+  default CNCB hub side), `--bi-route=0:1,2` ("Enable route data and signals", two-way, indices in port-list
+  order with endpoint 0 = first port), `--octs=off` before the real port; (2) a verified worked walkthrough
+  (Al Taylor KN3U, "Using com0com and hub4com to Distribute a GPS Data Stream…", mcacs.net 2025) whose verbatim
+  hub4com line confirmed the leading-options-then-`\\.\`-port-list order, `--baud=`, and `--no-default-fc-route=
+  All:All`. KN3U uses one-way `--route` (GPS→apps); CAT must be two-way so we use `--bi-route` (grounded in
+  source 1). Final CAT form: `--baud=<civ> --octs=off --no-default-fc-route=All:All --bi-route=0:1,2,… \\.\<real>
+  \\.\CNCB0 \\.\CNCB1 …`. UI: Com0comHelperViewModel + Com0comHelperWindow ("Advanced: CAT port sharing
+  (com0com)…" button in the Companion Programs window header, + OpenCom0comHelper on the hub VM); editable
+  exe paths + real port + baud + one editable program→COM row each, Generate → two copyable .bat scripts with
+  Save… pickers; on non-Windows shows CrossPlatformNote instead. AppSettings Com0comSetupcPath/Com0comHub4comPath/
+  Com0comRealPort/Com0comBaud (load-then-modify). 15 tests (install/hub4com arg forms incl. endpoint-index
+  scaling + `\\.\` de-doubling + no-pairs throw, both batch scripts, BuildPlan, FindSetupc override, candidate
+  exe names, cross-platform note); suite 966 green; 0-warning; no new NuGet. User Manual §14.10. HONEST
+  LIMITATION: com0com needs a kernel driver the user installs, and the generated commands are byte-correct per
+  the two sources but not end-to-end hardware-verified (Windows virtual-serial setup). This completes W0 #2.
+  NEXT: W0 #3 Operating profiles/presets, then #4 Alerting rules engine, then Wave 1 LICW CW trainer.
 
 ## Possible Future Features (backlog — NOT scheduled, do not build without an explicit go)
 - ROTATOR CONTROL: antenna rotator az/el control (Yaesu GS-232 / Hy-Gain protocol over serial, or

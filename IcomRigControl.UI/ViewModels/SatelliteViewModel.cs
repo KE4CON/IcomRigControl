@@ -15,6 +15,13 @@ namespace IcomRigControl.UI.ViewModels;
 /// <summary>One point on the sky plot: azimuth (0 = north, clockwise) and elevation.</summary>
 public readonly record struct SkyPoint(double AzimuthDeg, double ElevationDeg);
 
+/// <summary>A geographic point (degrees) for the world map: ground track, sub-point, observer.</summary>
+public readonly record struct GeoPoint(double LatitudeDeg, double LongitudeDeg)
+{
+    public double Lat => LatitudeDeg;
+    public double Lon => LongitudeDeg;
+}
+
 /// <summary>One upcoming pass, formatted for the list.</summary>
 public sealed class PassRow
 {
@@ -286,6 +293,19 @@ public partial class SatelliteViewModel : ViewModelBase, IDisposable
             SelectedSatellite = null;
             SelectedSatellite = current; // re-bind to the fresh TLE
         }
+    }
+
+    [RelayCommand]
+    private void OpenWorldMap()
+    {
+        if (_tracker is null)
+        {
+            SkyStatus = "Pick a satellite with loaded elements first, then open the world map.";
+            return;
+        }
+        var obs = ObserverFromSettings(_settingsService.Load());
+        var vm = new WorldMapViewModel(_tracker, obs);
+        new Views.WorldMapWindow { DataContext = vm }.Show();
     }
 
     /// <summary>Import a TLE file the operator downloaded by hand.</summary>

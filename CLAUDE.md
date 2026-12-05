@@ -1081,9 +1081,24 @@ SATELLITE TRACKING + DOPPLER AUTO-TUNE — IMPLEMENTED 2026-12-05 (both PRs done
   Manual ch.21 (Field/EMCOMM → 22, Revision History → 23). REMAINING: live visual confirmation of the
   Satellite window / sky plot in the running app (computer-use couldn't resolve the dev-run window this
   session — the repaint bug the check targets was already fixed by review), and an end-to-end on-air pass
-  on the real IC-705 (hardware session). WORLD GROUND-TRACK MAP (sub-point + footprint on a world map) is
-  the NEXT planned PR — user chose "Sky plot now + world map next" 2026-12-05; a deliberate, documented
-  exception to the no-in-app-map stance. ROTATOR CONTROL (az/el auto-tracking for a motorized Yagi — user
+  on the real IC-705 (hardware session).
+  WORLD GROUND-TRACK MAP — IMPLEMENTED 2026-12-05 (follow-on PR; user chose "Sky plot now + world map
+  next"; a deliberate, documented exception to the no-in-app-map stance). A "World map" button at the top
+  of the Satellite window opens an equirectangular WorldMapWindow for the selected bird: live sub-satellite
+  point (green dot), current footprint small-circle (green), ground track over one orbit (yellow, broken at
+  the antimeridian), and the operator's location (red diamond), with a sub-point lat/lon + altitude +
+  footprint-radius readout. Coastlines are a compact PUBLIC-DOMAIN world outline (Natural Earth 110 m,
+  GROUNDED not hand-drawn) embedded as IcomRigControl.UI/Assets/world-coastline.txt (AvaloniaResource,
+  loaded once via AssetLoader) so it works offline. RECEIVE-ONLY (draws, never tunes/keys). New math in
+  SatelliteObserver (SubPoint: ECI→geodetic iterative + GMST for sub-point longitude; FootprintRadiusDeg =
+  acos(Re/(Re+altKm))), SatelliteTracker.SubPointAt/GroundTrack/PeriodMinutes, custom-drawn WorldMapControl
+  (SAME in-place-collection repaint fix as PolarSkyPlot — subscribes to INotifyCollectionChanged +
+  InvalidateVisual, the custom-control rule), WorldMapViewModel/WorldMapWindow, GeoPoint record. SubPoint
+  VERIFIED by independent cross-check (observer at the sub-point sees the satellite within 1.5° of zenith),
+  NOT just self-consistent. 5 new tests; suite 881 green; 0-warning; NO new NuGet. User Manual §21.10.
+  REMAINING: live visual confirmation of the map window in the running app (computer-use couldn't resolve
+  the dev-run window this session — the repaint bug the check targets was fixed by review), plus the same
+  on-air IC-705 pass. ROTATOR CONTROL (az/el auto-tracking for a motorized Yagi — user
   asked 2026-12-05) is a FURTHER follow-on built on this same orbital core; see the backlog ROTATOR entry.
 VOICE ANNOUNCEMENTS — IMPLEMENTED 2026-12-04 (promoted off this V2 list during the "add all of
   V2" build). Speaks freq/mode/status + alerts via platform TTS. SpeechPhrases (Services, pure/

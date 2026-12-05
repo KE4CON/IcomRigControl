@@ -348,6 +348,25 @@ UserManual.md MUST be updated in the same commit.
   full-suite runs after the fix. When a test relays through more than one background
   task/real socket, prefer generous timeouts with clear failure messages, or polling,
   over a single tight fixed delay.
+  FLAKY-TEST HARDENING 2026-12-05 (the real fix for the recurring CI false-failures): even
+  with generous timeouts, the timing/socket tests kept flaking on CI because xUnit runs test
+  collections IN PARALLEL — while one waited, the other ~900 tests saturated the CI runner's
+  CPU and starved the timing-sensitive work (seen as TcpCivTransportTests.RadioDataReceived…
+  timing out even at 30s, and TransceiverMemoryTests.ReadMemoryChannel… dropping an injected
+  reply). FIX: a single non-parallel xUnit collection "SerialIo"
+  ([CollectionDefinition(..., DisableParallelization = true)] in SerialIoCollection.cs) that
+  every real-socket / background-reader / wall-clock-timing test class is tagged into
+  ([Collection("SerialIo")]) — they run sequentially and NOT concurrently with the parallel
+  unit-test pool, so the timing work gets the machine to itself (same technique as the older
+  "DxccGlobal" collection, which exists for a different reason — a process-wide static).
+  ALSO made the TransceiverMemory read test's reply injection race-free: instead of a fixed
+  Task.Delay guess that the read had reached its await, it polls WrittenFrames until the
+  request frame (0x03/0x04) is actually written, THEN injects. RULE: a new test that binds a
+  real socket, runs a background reader/relay loop, or asserts on something a timer/background
+  task produces MUST be tagged [Collection("SerialIo")]; and inject simulated replies only
+  after confirming the code under test is actually awaiting them (poll for the written request
+  frame), never after a bare fixed delay. Verified: 933 green across three consecutive local
+  full-suite runs after the change.
 - Environment.SpecialFolder.MyDocuments resolves to a cloud-sync-redirected Documents
   path (OneDrive on Windows, potentially iCloud Drive on macOS) — always verify actual
   file output location when debugging file I/O, on either platform.

@@ -6,6 +6,7 @@ using Xunit;
 
 namespace IcomRigControl.Tests;
 
+[Collection("SerialIo")]
 public class TcpCivTransportTests
 {
     [Fact]

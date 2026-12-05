@@ -10,6 +10,7 @@ using Xunit;
 
 namespace IcomRigControl.Tests;
 
+[Collection("SerialIo")]
 public class RadioInfoUdpBroadcasterTests
 {
     [Fact]

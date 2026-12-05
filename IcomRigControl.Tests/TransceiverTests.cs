@@ -4,6 +4,7 @@ using Xunit;
 
 namespace IcomRigControl.Tests;
 
+[Collection("SerialIo")]
 public class TransceiverTests
 {
     [Fact]

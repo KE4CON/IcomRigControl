@@ -8,6 +8,28 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-05
 
+### Flaky CI test hardening (no more false "Build and Test" failures)
+
+The CI "Build and Test" check had begun failing intermittently on unrelated (even docs-only)
+PRs — always one of a small set of timing/networking tests, never a real regression.
+
+- **Root cause:** xUnit runs test collections in parallel, so while a test that waits on a
+  real TCP/UDP socket or a background reader loop was waiting, the other ~900 tests saturated
+  the CI runner's CPU and starved the timing-sensitive work. It then "randomly" timed out
+  (e.g. `TcpCivTransportTests.RadioDataReceived…` even at a 30-second timeout) or dropped an
+  injected reply (`TransceiverMemoryTests.ReadMemoryChannel…`).
+- **Fix #1 — serialize the I/O/timing tests.** A single non-parallel xUnit collection,
+  `SerialIo` (`SerialIoCollection.cs`), now groups every real-socket / background-reader /
+  wall-clock-timing test class (19 classes). They run sequentially and not concurrently with
+  the parallel unit-test pool, so the timing work gets the machine to itself. Same technique
+  as the existing `DxccGlobal` collection.
+- **Fix #2 — remove the one genuine race.** The memory-read test injected its simulated radio
+  replies after a fixed `Task.Delay` guess that the read had reached its await. It now polls
+  until the read's request frame is actually written, then injects — race-free regardless of
+  load.
+- Verified 933 green across three consecutive local full-suite runs. No production code
+  changed; this is test-infrastructure only.
+
 ### Digital Modes Operating Guide — SSTV and RTTY contesting folded in
 
 The standalone **Digital Modes Operating Guide** (the project's fourth core document) was

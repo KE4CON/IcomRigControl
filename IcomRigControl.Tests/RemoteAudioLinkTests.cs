@@ -30,6 +30,7 @@ public class FrameAccumulatorTests
     }
 }
 
+[Collection("SerialIo")]
 public class RemoteAudioLinkTests
 {
     [Fact]

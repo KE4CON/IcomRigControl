@@ -5,6 +5,7 @@ using Xunit;
 
 namespace IcomRigControl.Tests;
 
+[Collection("SerialIo")]
 public class TransceiverMemoryTests
 {
     [Fact]
@@ -14,15 +15,24 @@ public class TransceiverMemoryTests
         var tx = new Transceiver(transport, RadioModel.IC7300);
         await tx.ConnectAsync();
 
-        // Kick off the read (don't await yet, we need to inject responses first)
+        // Kick off the read (don't await yet — we inject each radio reply only once the
+        // read has actually WRITTEN the matching request frame, which is race-free).
         var readTask = tx.ReadMemoryChannelAsync(5);
 
-        // Give the select-channel command time to be "sent"
-        await Task.Delay(100);
+        // Wait until the read has written its ReadFrequency request (0x03). At that point
+        // the transceiver's pending-frequency TaskCompletionSource is already set and
+        // awaiting, so the injected reply cannot arrive before the reader is listening.
+        // (The old fixed 100 ms delay raced under CI load: if the read hadn't reached its
+        // await yet, the injected reply was dropped and the read returned null.)
+        await WaitForWrittenCommand(transport, CivCommands.ReadFrequency);
 
         // Simulate the radio replying to the frequency read: 7.200.000 Hz
         transport.SimulateIncoming(new byte[]
             { 0xFE, 0xFE, 0xE0, 0x94, 0x03, 0x00, 0x00, 0x20, 0x07, 0x00, 0xFD });
+
+        // The mode read (0x04) is written only after the frequency reply is consumed;
+        // wait for it the same way before injecting the mode reply.
+        await WaitForWrittenCommand(transport, CivCommands.ReadMode);
 
         // Simulate the radio replying to the mode read: USB
         transport.SimulateIncoming(new byte[]
@@ -124,5 +134,23 @@ public class TransceiverMemoryTests
         Assert.Equal(7, empty.ChannelNumber);
         Assert.Equal(0, empty.FrequencyHz);
         Assert.Equal(string.Empty, empty.Name);
+    }
+
+    // Poll until the transceiver has written a CI-V frame carrying <paramref name="command"/>
+    // (frame byte 4). Lets a test inject a simulated reply exactly when the reader is ready
+    // for it, instead of guessing with a fixed delay. Snapshots defensively because the
+    // read task appends to WrittenFrames on another continuation.
+    private static async Task WaitForWrittenCommand(FakeCivTransport transport, byte command, int timeoutMs = 5000)
+    {
+        var deadline = DateTime.UtcNow.AddMilliseconds(timeoutMs);
+        while (DateTime.UtcNow < deadline)
+        {
+            byte[][] snapshot;
+            try { snapshot = transport.WrittenFrames.ToArray(); }
+            catch (InvalidOperationException) { await Task.Delay(10); continue; } // mid-mutation; retry
+            if (snapshot.Any(f => f.Length > 4 && f[4] == command)) return;
+            await Task.Delay(10);
+        }
+        throw new TimeoutException($"Timed out waiting for the transceiver to write CI-V command 0x{command:X2}.");
     }
 }

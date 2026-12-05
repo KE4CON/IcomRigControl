@@ -34,6 +34,7 @@ public class WavWriterTests
     }
 }
 
+[Collection("SerialIo")]
 public class BandRecorderTests
 {
     [Fact]

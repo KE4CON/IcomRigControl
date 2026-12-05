@@ -27,6 +27,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     private SwrProtection? _swrProtection;
     private Scheduler? _scheduler;
     private readonly PushNotifier _push = new(new HttpClient());
+    private readonly VoiceAnnouncer _voice;
 
     /// Dashboard clock (local + UTC) and the FCC station-ID reminder.
     public StationClockViewModel Clock { get; }
@@ -43,6 +44,22 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
 
     [ObservableProperty]
     private bool _isAutoBeaconRunning;
+
+    // Voice announcements master switch, bound to the dashboard toggle. The setter
+    // flips the announcer live and persists (load-then-modify).
+    [ObservableProperty]
+    private bool _voiceEnabled;
+
+    partial void OnVoiceEnabledChanged(bool value)
+    {
+        if (_voice is not null) _voice.Enabled = value;
+        var s = _settingsService.Load();
+        if (s.VoiceEnabled != value)
+        {
+            s.VoiceEnabled = value;
+            _settingsService.Save(s);
+        }
+    }
 
     [ObservableProperty]
     private bool _isLogging;
@@ -181,6 +198,21 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
             ? rm
             : RadioModel.IC7300;
         _transceiver = new Transceiver(transport, radioModel);
+
+        // Voice announcements (hands-free / accessibility): speaks freq/mode, status,
+        // and alerts via the platform TTS. Configured from settings below; wired to the
+        // FCC-ID reminder (Clock) and the SWR trip. Off unless enabled in settings.
+        _voice = new VoiceAnnouncer(_transceiver, SpeechServiceFactory.Create());
+        _voice.Configure(settings.VoiceEnabled, settings.VoiceAnnounceFrequency,
+            settings.VoiceAnnounceIdReminder, settings.VoiceAnnounceAlerts);
+        _voiceEnabled = settings.VoiceEnabled;
+
+        // Speak the FCC ID reminder when it falls due (the Clock raises IdDue).
+        Clock.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(StationClockViewModel.IdDue) && Clock.IdDue)
+                _voice.AnnounceIdDue();
+        };
 
         // Build the radio-aware band buttons + the typed-frequency coverage from
         // the selected model (set at startup; the Transceiver is built here too).
@@ -405,6 +437,11 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     {
         _currentSettings = settings;
 
+        // Voice announcements: re-apply the flags whenever settings change.
+        _voice.Configure(settings.VoiceEnabled, settings.VoiceAnnounceFrequency,
+            settings.VoiceAnnounceIdReminder, settings.VoiceAnnounceAlerts);
+        VoiceEnabled = settings.VoiceEnabled;
+
         // SWR rig-saver: created once, reconfigured on every settings apply.
         if (_swrProtection is null)
         {
@@ -413,6 +450,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
             {
                 TransmitInhibited = true; // reflect the guard's inhibit in the UI
                 StatusMessage = $"⚠ SWR guard tripped at {swr:F1}:1 — transmit inhibited. Fix the antenna/tuner, then clear Receive-Only.";
+                _voice.AnnounceSwrTrip(swr);
                 var s = _settingsService.Load();
                 if (s.PushEnabled && !string.IsNullOrWhiteSpace(s.PushTopic))
                     _ = _push.SendAsync(s.PushTopic, "SWR guard tripped",
@@ -738,6 +776,16 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
         new Views.LogAnalyticsWindow { DataContext = vm }.Show();
     }
 
+    /// Speak the current frequency, mode, and signal on demand (the "Announce" button).
+    /// Temporarily honors the master switch via the announcer; if voice is off, this is
+    /// a no-op, so it's safe to leave on the toolbar.
+    [RelayCommand]
+    private async Task AnnounceStatus()
+    {
+        if (!VoiceEnabled) return;
+        await _voice.AnnounceStatusAsync();
+    }
+
     [RelayCommand]
     private void OpenPropagation()
     {
@@ -1029,6 +1077,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
         // subscriptions BEFORE the Transceiver, so their callbacks stop firing first.
         _scheduler?.Dispose();
         _swrProtection?.Dispose();
+        _voice.Dispose();
         _scopeRecorder.Dispose();
         _bandRecorder.Dispose();
         await _transceiver.DisposeAsync();

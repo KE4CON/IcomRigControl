@@ -963,8 +963,19 @@ These are the bigger "light years" ideas explicitly deferred to a version 2. Do 
 - SATELLITE TRACKING + DOPPLER AUTO-TUNE: predict amateur-satellite passes (SGP4 + TLEs from Celestrak)
   for the operator's grid, and auto-correct Doppler through a pass (range-rate). Flagship for the IC-705
   (the portable sat radio). Orbital math is unit-testable; only final on-air tuning needs hardware.
-- VOICE ANNOUNCEMENTS (accessibility + hands-free): speak freq/mode/S-meter/alerts via cross-platform
-  TTS (Windows SAPI, macOS `say`, Linux/Pi `espeak`). Plugs into existing meter/spot/ID events.
+VOICE ANNOUNCEMENTS — IMPLEMENTED 2026-12-04 (promoted off this V2 list during the "add all of
+  V2" build). Speaks freq/mode/status + alerts via platform TTS. SpeechPhrases (Services, pure/
+  tested): megahertz frequency, modes expanded (USB->"upper sideband"), S-meter, spelled-out
+  callsigns, ID/SWR/new-entity lines. ISpeechService + SpeechServiceFactory (same pattern as
+  AudioDevices): Windows SAPI via PowerShell (NO new NuGet), macOS `say`, Linux/Pi `espeak`
+  (install espeak or it's unavailable — IsAvailable false, nothing spoken). Text goes to the child
+  process STDIN, never the command line (no injection). VoiceAnnouncer (Services): freq+mode after
+  tuning settles (debounced 0.7s), on-demand status, ID-due + SWR-trip alerts; consumes only the
+  Transceiver; guarded so TTS never throws into event dispatch; utterances serialized. UI: a Voice
+  toggle + "🔊 Announce" button by the dashboard clock; Settings has the 3 what-to-speak flags.
+  AppSettings VoiceEnabled/VoiceAnnounceFrequency/VoiceAnnounceIdReminder/VoiceAnnounceAlerts
+  (load-then-modify). 20 tests. Suite 784 green. NOTE: new-DXCC-entity voice hook exists
+  (AnnounceNewEntity) but isn't wired from the DX cluster window yet — that's the noted follow-up.
 - NCDXF BEACON MONITOR: auto-follow the 18-beacon international network's deterministic 3-min schedule
   (20/17/15/12/10m) and show real-time propagation by region using our tune + signal read.
 LOGBOOK ANALYTICS DASHBOARD — IMPLEMENTED 2026-12-04 (promoted off this V2 list during the "add

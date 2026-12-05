@@ -114,6 +114,17 @@ public partial class SettingsViewModel : ViewModelBase
     [ObservableProperty]
     private double _swrGuardThreshold = 3.0;
 
+    // ── Voice announcements ──────────────────────────────────────────────
+    // The master on/off lives on the dashboard; these choose WHAT is spoken.
+    [ObservableProperty]
+    private bool _voiceAnnounceFrequency = true;
+
+    [ObservableProperty]
+    private bool _voiceAnnounceIdReminder = true;
+
+    [ObservableProperty]
+    private bool _voiceAnnounceAlerts = true;
+
     // ── Phone push alerts (ntfy.sh) ──────────────────────────────────────
     [ObservableProperty]
     private bool _pushEnabled;
@@ -234,6 +245,9 @@ public partial class SettingsViewModel : ViewModelBase
         RemoteAuthToken = settings.RemoteAuthToken;
         SwrGuardEnabled = settings.SwrGuardEnabled;
         SwrGuardThreshold = settings.SwrGuardThreshold;
+        VoiceAnnounceFrequency = settings.VoiceAnnounceFrequency;
+        VoiceAnnounceIdReminder = settings.VoiceAnnounceIdReminder;
+        VoiceAnnounceAlerts = settings.VoiceAnnounceAlerts;
         PushEnabled = settings.PushEnabled;
         PushTopic = settings.PushTopic;
 
@@ -330,6 +344,9 @@ public partial class SettingsViewModel : ViewModelBase
 
             settings.SwrGuardEnabled = SwrGuardEnabled;
             settings.SwrGuardThreshold = SwrGuardThreshold;
+            settings.VoiceAnnounceFrequency = VoiceAnnounceFrequency;
+            settings.VoiceAnnounceIdReminder = VoiceAnnounceIdReminder;
+            settings.VoiceAnnounceAlerts = VoiceAnnounceAlerts;
             settings.PushEnabled = PushEnabled;
             settings.PushTopic = PushTopic;
 

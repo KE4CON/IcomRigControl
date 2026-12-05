@@ -8,6 +8,28 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-04
 
+### Voice announcements (hands-free / accessibility)
+
+The app can now **speak** — frequency and mode, an on-demand status read, and the important
+alerts — through the platform's built-in text-to-speech. A master **Voice** toggle and an
+**🔊 Announce** button sit by the dashboard clock; off by default.
+
+- **New `SpeechPhrases`** (Services): pure, unit-tested phrasing — frequency in megahertz,
+  modes expanded ("USB" → "upper sideband"), S-meter ("S 9 plus 13"), callsigns spelled out,
+  and the FCC-ID / SWR-trip / new-DXCC alert lines.
+- **New `ISpeechService` + `SpeechServiceFactory`**: platform TTS the same way as the audio
+  factory — Windows SAPI via PowerShell (no new NuGet), macOS `say`, Linux/Pi `espeak`. Text is
+  written to the child process's stdin, never the command line, so there's no injection/quoting
+  risk. Never throws; a missing engine just means nothing is spoken.
+- **New `VoiceAnnouncer`**: speaks freq+mode after tuning settles (debounced ~0.7 s), a full
+  status read on demand, and the ID-due / SWR-trip alerts. Consumes only the Transceiver; every
+  path is guarded so TTS can't throw back into event dispatch; utterances are serialized.
+- **Wiring**: dashboard **Voice** toggle (persisted `VoiceEnabled`, load-then-modify) + **Announce**
+  button; the FCC-ID reminder and SWR-trip now also speak when voice is on. **Settings** gains
+  three choices of what to speak (frequency/mode, ID reminder, alerts) with a note that Linux/Pi
+  needs `espeak`.
+- Tests: +20 (phrasing cases + factory type + empty-text no-op). Suite **784 green**; 0-warning build.
+
 ### Logbook Analytics dashboard
 
 A new **Analytics** window (top toolbar, LOGGING group) that turns your QSO log into a

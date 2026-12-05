@@ -1,5 +1,5 @@
 {
-  "order": 10,
+  "order": 11,
   "title": "Glossary",
   "subtitle": "Every abbreviation and term used in this guide, spelled out in plain language.",
   "in_this_chapter": [
@@ -25,6 +25,10 @@
         ["**QPSK (Quadrature PSK) / QPSK31**", "PSK31 with built-in error correction. Copies better in noise, but is sideband-sensitive — both stations must be on USB and QPSK31."],
         ["**MT63**", "A rugged text mode spread across 63–64 tones with heavy error correction; keeps copying through noise and fading. Comes in 500/1000/2000 Hz widths."],
         ["**Feld-Hell / Hellschreiber**", "A 1920s mode that paints letters as dot pictures (7×7 grid) rather than sending data; read by the human eye off the screen."],
+        ["**SSTV (Slow-Scan Television)**", "Sending a still picture over a normal voice-width channel as audio tones, one scan line at a time. IcomRigControl transmits it; receiving is planned."],
+        ["**Martin M1 / Scottie S1 / Robot 36**", "The three SSTV modes IcomRigControl sends. Martin M1 and Scottie S1 are the common full-color HF modes (~2 minutes a picture); Robot 36 is faster (~36 seconds) with softer color. Both stations must use the same one."],
+        ["**VIS (Vertical Interval Signaling)**", "The short two-tone header at the start of an SSTV transmission that labels which mode is coming, so the receiving program can switch to it automatically."],
+        ["**RGB (Red, Green, Blue)**", "A color picture sent as three passes — one per primary color — which the receiver recombines into full color. The Martin and Scottie SSTV modes are RGB."],
         ["**FT8 / FT4**", "Modern weak-signal data modes with short, automatically-sequenced exchanges, run in WSJT-X. Work the world on tiny signals."],
         ["**OOK (On-Off Keying)**", "Switching a single tone simply on and off. CW and Feld-Hell use OOK."],
         ["**FEC (Forward Error Correction)**", "Extra information woven into a signal so the far end can rebuild characters that noise damaged. Used by MT63 and QPSK31."],
@@ -74,7 +78,11 @@
         ["**EMCOMM**", "Emergency communications — passing messages when normal systems are down. MT63 is popular for EMCOMM traffic nets."],
         ["**NCS / net / traffic**", "Net Control Station (NCS) runs a scheduled on-air meeting (a net); 'traffic' is formal written messages passed on it."],
         ["**Ragchew**", "A relaxed, informal conversation (as opposed to a quick contest exchange)."],
-        ["**Grid / grid square**", "A short code for your location (e.g. EN50) used in FT8 and VHF work."]
+        ["**Grid / grid square**", "A short code for your location (e.g. EN50) used in FT8 and VHF work."],
+        ["**Dupe (duplicate)**", "A station you've already worked on this band — logging it again usually scores nothing. The QSO Logger's contest banner warns you in red."],
+        ["**Multiplier (mult)**", "Something that multiplies your contest score (a new state, country, or zone, depending on the contest). A 'new multiplier' is worth chasing — the contest banner flags it in gold."],
+        ["**Super-check-partial (SCP)**", "A contest aid that, from the partial callsign you've typed, suggests the likely full callsigns to click — drawn from calls you've worked plus an optional master list."],
+        ["**MASTER.SCP**", "A standard master list of active contest callsigns that feeds the super-check-partial suggestions with well-known calls you haven't personally worked yet."]
       ]
     }},
 

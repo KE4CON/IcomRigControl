@@ -91,7 +91,7 @@ def _md_blocks(blocks):
 def to_markdown(chapters):
     parts = [
         "# IcomRigControl Digital Modes Operating Guide\n",
-        "*How to run every in-app digital mode — CW, RTTY, the PSK family, MT63, Feld-Hell, and FT8 via the rig server — step by step, with a worked on-air example for each.*\n",
+        "*How to run every in-app digital mode — CW, RTTY, the PSK family, MT63, Feld-Hell, SSTV, and FT8 via the rig server — step by step, with a worked on-air example for each.*\n",
         f"*Generated {datetime.date.today().strftime('%B %d, %Y')} · Markdown is the living source of truth.*\n",
         "\n---\n",
     ]
@@ -106,7 +106,7 @@ def to_markdown(chapters):
 def build_docx(chapters):
     doc = S.new_document(
         header_title="IcomRigControl — Digital Modes Operating Guide",
-        header_sub="Icom IC-7300 · IC-7300MK2 · IC-705  ·  CW · RTTY · PSK · MT63 · Feld-Hell · FT8",
+        header_sub="Icom IC-7300 · IC-7300MK2 · IC-705  ·  CW · RTTY · PSK · MT63 · Feld-Hell · SSTV · FT8",
         footer_left="IcomRigControl  ·  KE4CON",
     )
     S.cover(
@@ -116,7 +116,7 @@ def build_docx(chapters):
         subtitle="Digital Modes — On-Air Operating Guide",
         doc_kind="DIGITAL MODES GUIDE",
         version="v1.0",
-        tagline="Run CW, RTTY, PSK31/63/125/QPSK, MT63, Feld-Hell, and FT8 — no extra software, no modem, straight off the radio's USB sound card.",
+        tagline="Run CW, RTTY, PSK31/63/125/QPSK, MT63, Feld-Hell, SSTV, and FT8 — no extra software, no modem, straight off the radio's USB sound card.",
         author="Jim  ·  KE4CON",
         date_str=datetime.date.today().strftime("%B %d, %Y"),
     )

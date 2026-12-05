@@ -1,8 +1,8 @@
 # IcomRigControl Digital Modes Operating Guide
 
-*How to run every in-app digital mode — CW, RTTY, the PSK family, MT63, Feld-Hell, and FT8 via the rig server — step by step, with a worked on-air example for each.*
+*How to run every in-app digital mode — CW, RTTY, the PSK family, MT63, Feld-Hell, SSTV, and FT8 via the rig server — step by step, with a worked on-air example for each.*
 
-*Generated December 04, 2026 · Markdown is the living source of truth.*
+*Generated December 05, 2026 · Markdown is the living source of truth.*
 
 
 ---
@@ -12,7 +12,7 @@
 
 *What this guide covers, who it's for, and the one idea that ties every mode together.*
 
-> **In a nutshell** — IcomRigControl can send and (for most modes) read the popular ham-radio **digital modes** — CW (Morse code), RTTY, PSK31 and its faster relatives, MT63, Feld-Hell, and FT8 — using nothing but your radio and its USB cable. There is **no extra program to install and no external modem (TNC) to buy**: the app makes the transmit tones itself and decodes the receive tones itself, straight through the radio's built-in USB sound card. Each mode has its own window, opened from the **DECODE & KEYER** group on the main dashboard (FT8 is the one exception — it runs in WSJT-X through the Rig Server). This guide walks you through every one, step by step, with a real on-air example for each.
+> **In a nutshell** — IcomRigControl can send and (for most modes) read the popular ham-radio **digital modes** — CW (Morse code), RTTY, PSK31 and its faster relatives, MT63, Feld-Hell, SSTV (sending pictures), and FT8 — using nothing but your radio and its USB cable. There is **no extra program to install and no external modem (TNC) to buy**: the app makes the transmit tones itself and decodes the receive tones itself, straight through the radio's built-in USB sound card. Each mode has its own window, opened from the **DECODE & KEYER** group on the main dashboard (FT8 is the one exception — it runs in WSJT-X through the Rig Server). This guide walks you through every one, step by step, with a real on-air example for each.
 
 
 ## What This Guide Is
@@ -30,7 +30,7 @@ The traditional way to operate digital modes needs three things: your radio, a s
 
 Your Icom radio — the IC-7300, IC-7300MK2, or IC-705 — has a **built-in sound card** that appears to your computer over the single USB (Universal Serial Bus) cable. That one cable carries both the control commands (tuning, mode, keying) and the audio (what the radio hears, and what you want the radio to transmit). IcomRigControl uses that audio directly: to **transmit**, it generates the mode's tones and plays them out to the radio; to **receive**, it listens to the radio's receive audio and decodes the tones into text. No TNC. No sound-card interface box. No second program for each mode.
 
-> **Why this matters.** — Because every mode is built on the radio's own USB audio, the setup you do once (in the next chapter) is the **same for every mode**. Get the audio flowing in both directions and set your transmit level correctly one time, and CW, RTTY, PSK, MT63, and Feld-Hell all just work. Learn the setup once; use it everywhere.
+> **Why this matters.** — Because every mode is built on the radio's own USB audio, the setup you do once (in the next chapter) is the **same for every mode**. Get the audio flowing in both directions and set your transmit level correctly one time, and CW, RTTY, PSK, MT63, Feld-Hell, and SSTV all just work. Learn the setup once; use it everywhere.
 
 
 ## Who This Guide Is For
@@ -52,9 +52,10 @@ Each digital mode has its own window, and all of them (except FT8) open from the
 | **PSK31 Decode** | PSK31 / 63 / 125 / QPSK31 | Yes | Yes (keyboard) | PSK family |
 | **MT63 Transmit** | MT63 | No (transmit only) | Yes (keyboard) | MT63 |
 | **Feld-Hell Transmit** | Feld-Hell | No (transmit only) | Yes (keyboard) | Feld-Hell |
+| **SSTV Transmit** | SSTV (pictures) | No (transmit only) | Yes (an image) | SSTV |
 | **Rig Server** (REMOTE group) | FT8 / FT4 / other data modes | In WSJT-X | In WSJT-X | FT8 via the rig server |
 
-So: the modes that both read and send (**CW, RTTY, PSK**) have a decode window with a text display; the modes that only send for now (**MT63, Feld-Hell**) have a transmit-only window; and **FT8** is special — it isn't done inside IcomRigControl at all, but in the well-known program WSJT-X, with IcomRigControl acting as the radio WSJT-X talks to. That last arrangement is what the Rig Server chapter explains.
+So: the modes that both read and send (**CW, RTTY, PSK**) have a decode window with a text display; the modes that only send for now (**MT63, Feld-Hell, SSTV**) have a transmit-only window; and **FT8** is special — it isn't done inside IcomRigControl at all, but in the well-known program WSJT-X, with IcomRigControl acting as the radio WSJT-X talks to. That last arrangement is what the Rig Server chapter explains.
 
 > **Why FT8 is handled differently.** — FT8 is a tightly-timed, automatically-sequenced mode that WSJT-X already does superbly and that nearly every operator in the world runs with WSJT-X. Rather than reinvent it, IcomRigControl lets WSJT-X use your radio *through* IcomRigControl (so your waterfall, meters, and logging keep running). You get the best FT8 software and IcomRigControl's safety and conveniences at the same time.
 
@@ -449,6 +450,20 @@ Turn on the **Live TX** toggle and IcomRigControl keys the radio and *holds it k
 | **Live TX** | Holds the radio keyed and sends characters as you type them, with idle 'diddle' between. Toggle off to unkey. Obeys Receive-Only. |
 
 
+## Contest Aids That Pair with RTTY
+
+RTTY is one of the most popular contest modes, and IcomRigControl has a set of operating aids built specifically to make RTTY contesting fast and error-free. They don't live in the RTTY Decode window — they're in the **QSO Logger's Contest Mode** — but they're designed to work hand-in-hand with RTTY, to the point that the function-key macros tell you to paste their output straight into the RTTY transmit box. To turn them on, open the **QSO Logger** from the dashboard, click the **Contest Mode** toggle, and pick your contest from the dropdown. Three aids then appear.
+
+| Aid | What it does |
+| --- | --- |
+| **Live dupe / new-multiplier banner** | As you type a callsign and exchange, a colored line updates instantly: red **'DUPE — <call> already worked on <band>'** warns you that you've already worked that station on this band (don't log it again); gold **'★ NEW — new multiplier!'** tells you this contact is a new multiplier (worth extra score); green **'✓ new station'** means a plain new contact. It uses the exact same scoring logic that totals your score, so it can't disagree with your final count. |
+| **Super-check-partial suggestions** | As you type part of a callsign, a row of callsign **suggestion buttons** appears — likely full callsigns drawn from stations you've already worked plus an optional master callsign list. Click one to drop it straight into the callsign box, so you don't have to type a call you've already seen. ('Super check partial' is the contester's name for 'show me the calls that match what I've typed so far.') |
+| **Function-key macros (F1–F8)** | An expandable **'Function-key macros (F1-F8)'** panel of eight editable message templates. Each can contain placeholders — **[MYCALL] [CALL] [RST] [SERIAL] [NR] [EXCH] [NAME]** — that fill themselves in from the current contact. Click a key (F1…F8) to expand its macro against the live QSO and copy the finished text to the clipboard; then paste it into the RTTY transmit box and click **Send**. **Save macros** stores your edits for next time. |
+| **Import / Download MASTER.SCP** | Loads a standard master callsign list (MASTER.SCP) so the suggestion buttons can offer well-known contest calls you haven't personally worked yet. **Import MASTER.SCP…** loads a file you already have; **Download MASTER.SCP** fetches the latest. Optional — the suggestions also work from your own log without it. |
+
+> **The contesting rhythm with RTTY.** — Keep the **QSO Logger** (in Contest Mode) and the **RTTY Decode** window open side by side. Read the incoming call in the RTTY window; type it into the logger and let the **dupe/multiplier banner** tell you instantly whether it's worth working; use the **suggestion buttons** so you never mistype a familiar call; click an **F-key macro** to build your exchange, paste it into the RTTY transmit box, and **Send**. You get a fast, low-error contest flow without a separate contest program — though you can also drive a dedicated contest logger through the Rig Server if you prefer.
+
+
 ## Operating Example — A Contest Exchange
 
 It's the ARRL RTTY Roundup and you're working the contest from Illinois as **KE4CON**. In a contest you pass a short, fixed **exchange**: a signal report (always 599 in RTTY contests) and, for a U.S. station, your state. Here's a complete contact.
@@ -481,6 +496,7 @@ It's the ARRL RTTY Roundup and you're working the contest from Illinois as **KE4
 - **"Send does nothing / Live TX won't stay on."** The red **Receive-Only** banner is on (or the SWR guard tripped). Clear it when it's safe to transmit.
 - **"Other stations say my RTTY is wide or distorted."** Your transmit drive is too high. Lower the computer output and/or the radio's audio-input gain until **ALC barely moves** (Setup chapter).
 - **"The profile label still shows the old speed after Auto."** Make sure the signal was actually being received when you clicked Auto; it needs a few seconds of real tones to measure. Try again with the signal tuned in.
+- **"The contest banner, suggestions, and F-keys aren't showing."** Those aids are in the **QSO Logger**, not the RTTY window — open the QSO Logger and turn on the **Contest Mode** toggle, then pick your contest.
 
 Next: the PSK family — PSK31 and its faster and error-correcting relatives.
 
@@ -777,10 +793,137 @@ Feld-Hell has a small, friendly following, and operators gather around known 'wa
 - **"The other station can't find my signal."** Feld-Hell is narrow — make sure you told them the exact frequency. Unlike voice, there's no wide signal to stumble onto.
 - **"My PC speakers chirp but the radio transmits nothing."** The **Audio Output Device** is pointed at your computer speakers, not the radio — fix it in Settings (the Setup chapter).
 
-The last mode chapter is different: FT8 and the other data modes, run through WSJT-X with IcomRigControl as the radio.
+Next comes the one mode in this guide that sends a picture instead of text: SSTV.
 
 
-# 8. FT8 and Other Data Modes — Through the Rig Server
+# 8. SSTV — Sending a Picture
+
+*Slow-Scan Television: turn a photo into sound, send it over the air, and watch it paint onto the other operator's screen. Transmit side.*
+
+> **In a nutshell** — SSTV (Slow-Scan Television) sends a still picture over the air as a stream of audio tones. On the air it sounds like a rising-and-falling warble with a steady 'tick' at the start of each line. IcomRigControl can **send** an SSTV picture with no extra software and no modem. Open **SSTV Transmit** in the DECODE & KEYER group, set the radio to **USB**, pick a **Mode** (Martin M1, Scottie S1, or Robot 36 — both stations must use the same one), click **Choose Image…** to pick a photo, check the preview, and click **Send Image**. A full picture takes from about half a minute to two minutes to send, so do not touch the dial while it transmits. (Reading pictures off the air is planned for a later version; this release sends them.)
+
+
+## What SSTV Is and What It Sounds Like
+
+SSTV stands for **Slow-Scan Television** — a way of sending a single still picture (not moving video) over a normal voice-width radio channel by turning the picture into sound. The picture is scanned one line at a time, left to right and top to bottom, and the brightness and color of each dot is sent as an audio tone: a low tone for dark, a high tone for bright, with separate passes for the red, green, and blue parts of the image. The receiving station turns those tones back into dots and paints the picture onto its screen, line by line, as the sound arrives. Because it is slow — a whole frame takes from roughly 36 seconds to two minutes — it is called *slow-scan*, as opposed to the fast-scan full-motion television you watch at home.
+
+On the air, SSTV is unmistakable once you've heard it: a continuously rising and falling warble (that's the picture brightness sweeping across each line) punctuated by a short, regular **tick** at the very start of every line (that's the line-sync pulse that keeps the two stations lined up). At the very beginning of a transmission you'll hear a brief two-tone 'header' — this is the **VIS (Vertical Interval Signaling)** code, a little digital label that tells the receiving program *which SSTV mode* is coming, so modern SSTV software can switch to the right mode automatically. IcomRigControl sends that header for you, so the station receiving your picture doesn't have to guess the mode.
+
+> **Transmit only, for this release.** — IcomRigControl **sends** SSTV pictures today; receiving them off the air (which needs a scrolling picture display that paints the incoming lines and locks onto the sync) is a planned later version. You can transmit a picture right now and use another SSTV program — or a future IcomRigControl update — to see the pictures other stations send back.
+
+
+## When You'd Reach for SSTV
+
+SSTV is the one mode in this guide that sends a *picture* instead of text, and that's exactly when you'd reach for it: to show something rather than describe it. Operators send a photo of their station ('here's my shack'), a QSL-style card with their callsign and location, a picture of the view out the window, a weather scene, an event banner, or just something fun. It's a sociable, show-and-tell mode with a devoted following, and there are gatherings and on-air nets built entirely around swapping images. The International Space Station even transmits SSTV images down to earth during special events, and hams around the world receive them.
+
+SSTV is also a genuinely useful emergency-communications tool: a picture can carry information that would be slow or error-prone to pass by voice — a map, a handwritten list, a damage photo, a form. For both the fun and the serious uses, the appeal is the same: a single picture, sent over a few watts of radio, painting itself onto a screen hundreds or thousands of miles away. The trade-off is time and bandwidth: a picture takes much longer to send than a line of text and occupies a full voice-width channel, so SSTV is for a deliberate, savored exchange, not for rapid traffic.
+
+
+## The Three Modes — Martin M1, Scottie S1, and Robot 36
+
+SSTV isn't a single format — there are dozens of named modes, differing in how big the picture is, how the color is sent, and how long a frame takes. IcomRigControl sends the three most common modes on HF (High Frequency, the shortwave bands where most SSTV happens). The two best-known of them send the picture in full color as three separate passes — one each for the red, green, and blue parts of the image — a scheme called **RGB (Red, Green, Blue)** that the receiver recombines into the finished color picture. The golden rule is simple: **both stations must use the same mode.** Because IcomRigControl sends the VIS header, a modern receiving program will switch to your mode by itself; you only need to tell a human contact which mode you're about to send so they're ready.
+
+| Mode | Picture size | Color | Time to send | Best for |
+| --- | --- | --- | --- | --- |
+| **Martin M1** | 320 × 256 | Full color (RGB) | About 114 seconds (~2 min) | The most common HF color mode. Best picture quality; the safe default for a clear channel. |
+| **Scottie S1** | 320 × 256 | Full color (RGB) | About 110 seconds (~2 min) | The other very common HF color mode, almost identical in quality to Martin M1. Pick whichever your contact uses. |
+| **Robot 36** | 320 × 240 | Color (lower detail) | About 36 seconds | Fast. A good choice on a busy band, with fading, or when you just want a quick picture through. Color is a little softer than the Martin/Scottie modes. |
+
+> **What the picture sizes mean.** — The sizes (320 × 256, 320 × 240) are the picture's width and height in dots. IcomRigControl automatically fits your chosen photo to the right size for the mode, so you never have to resize anything yourself. The RGB modes (Martin M1 and Scottie S1) carry full color; Robot 36 trades a little color detail for speed.
+
+
+## Opening the SSTV Transmit Window
+
+On the dashboard, in the **DECODE & KEYER** group, click **SSTV Transmit**. A non-modal window titled **SSTV Transmit** opens, so the main dashboard — meters, the transmit indicator, the PTT controls, and the red Receive-Only banner if it's on — stays visible beside it. The window is laid out top to bottom: a **Mode** dropdown with a **Choose Image…** button and a **Calibrate Drive…** button along the top, a large **preview area** in the middle (showing exactly the picture that will be sent), a **Send Image** button at the bottom right, and a green **status line** underneath. There's no decode area, because this window only transmits.
+
+![The SSTV Transmit window: the Mode dropdown, Choose Image… and Calibrate Drive… buttons, the central image preview, the Send Image button, and the status line.](images/08-sstv-transmit-window.png)
+
+
+## Choosing a Mode
+
+Click the **Mode** dropdown at the top left and pick one of the three modes — the dropdown shows each mode's name and picture size, for example **'Martin M1 (320×256)'**. If you've already chosen an image, the preview re-fits to the new mode's shape automatically when you switch. Your choice is saved as your default for next time. If you don't know what your contact wants, **Martin M1** is the safe, high-quality default; switch to **Robot 36** when you want a quick picture through on a busy or fading band.
+
+
+## Choosing an Image
+
+1. Click **Choose Image…**. Your computer's normal file-picker opens.
+2. Browse to any ordinary picture file (a JPEG or PNG photo, for example) and open it.
+3. The preview area fills with your picture, **fit to the mode's frame and letterboxed on a black background** if its shape doesn't exactly match. The status line reads 'Loaded <filename> — ready to send as <mode>.'
+4. Look at the preview carefully: **what you see is exactly what will transmit.** If the framing isn't what you want, crop or rotate the picture in any photo app first, then choose it again.
+
+> **The preview is the truth.** — IcomRigControl shows you the real, letterboxed, mode-fitted image — not a rough approximation — so the preview is precisely what the far station will see painted onto their screen. A picture with text on it (your callsign, a greeting) works beautifully in SSTV; just make the text large and bold, because fine detail softens over the air.
+
+
+## Setting Your Transmit Drive First
+
+SSTV is an audio mode like all the others in this guide, which means the single most important thing you can do for a good-looking picture is keep your transmit audio **low and clean**. If you over-drive the radio, the picture arrives at the far end smeared, streaked, or torn — the SSTV equivalent of a distorted voice. The Setup chapter explains how to set your drive so the radio's **ALC (Automatic Level Control)** meter barely moves; do that once and it applies to SSTV too.
+
+For convenience there is also a **Calibrate Drive…** button right in the SSTV window. It opens the auto-drive helper, which keys the radio with a short test tone and automatically trims your transmit audio until the ALC reads clean. Because it transmits a test tone, do it into a **dummy load** (a device that absorbs your signal so you don't put a test tone on the air), or at least on a clear frequency you're allowed to use. You only need to do this once; the calibrated level is saved and applied to every send.
+
+> **Low drive matters even more for a long picture.** — An SSTV frame can be on the air for up to two minutes straight. A clean, low-drive signal for that whole time is polite to the band and gives the sharpest picture at the far end. If your ALC meter swings up while the picture is sending, stop, turn your audio down, and send again — a wide SSTV signal splatters across a lot of the band for a long time.
+
+
+## Sending the Picture
+
+1. Put the radio in **USB (Upper Sideband)**. SSTV is operated on USB on every band.
+2. Tune to a clear frequency — on 20 meters, the SSTV calling frequency is **14.230 MHz** (see the example below). Listen first and make sure no one is mid-picture.
+3. Pick your **Mode** and your image, and confirm the preview looks right.
+4. Confirm **Receive-Only** is off and your drive is set (ALC barely moves).
+5. Click **Send Image**. IcomRigControl keys the radio, sends the VIS header and then the picture as audio, and unkeys automatically. The status line reads 'Transmitting <mode> (~<n> s)… do not touch the dial.' and the Send button is disabled until it finishes.
+6. **Leave everything alone until it's done.** Don't tune, don't change mode, don't click away. When it finishes, the status reads 'Image sent.' and you're back to receive.
+
+> **Don't touch the dial while it sends.** — An SSTV picture is sent as one continuous transmission that can last up to two minutes. Moving the tuning dial, switching mode, or keying anything else partway through will tear the picture at the far end. Start it, then let it run.
+
+
+## The SSTV Controls Reference
+
+| Control | What it means |
+| --- | --- |
+| **Mode** dropdown | Which SSTV mode to send — Martin M1, Scottie S1, or Robot 36. The far station must use the same mode (the VIS header lets modern software match it automatically). Shows each mode's name and picture size. Saved as your default; locked while sending. |
+| **Choose Image…** | Opens a file-picker to select the picture to send. The preview then shows the picture fit to the mode's frame, letterboxed on black — exactly what will transmit. |
+| **Calibrate Drive…** | Opens the auto-drive / ALC helper, which keys the radio with a test tone and trims your transmit audio to a clean level. Use a dummy load. Done once; saved and applied to every send. |
+| **Preview area** | Shows the exact picture that will be sent (fit and letterboxed). 'No image chosen' until you pick one. The truth about what the far end will see. |
+| **Send Image** | Keys the radio, sends the VIS header and the picture as audio, and unkeys. Disabled while sending. Obeys Receive-Only and the SWR guard. |
+| **Status line** (green) | Plain-language state — the default reminder, 'Loaded <file>…', 'Transmitting <mode> (~<n> s)… do not touch the dial.', 'Image sent.', or why a send was refused. |
+
+
+## Operating Example — Sending a Picture on the SSTV Calling Frequency
+
+SSTV operators gather around a few well-known 'watering-hole' frequencies, and on 20 meters the classic SSTV calling frequency is **14.230 MHz**, USB. You want to send a picture of your station — a photo with your callsign **KE4CON** across the bottom — and see who's about. You've already chosen Martin M1 and loaded the photo, and your drive is set clean.
+
+1. Set the radio to **USB** and tune to **14.230 MHz**. **Listen first** — SSTV stations take turns, and sending over someone mid-picture ruins their image. Wait for a clear gap.
+2. In the SSTV Transmit window, confirm the **Mode** reads **Martin M1 (320×256)** and your photo is in the preview with your callsign readable.
+3. Confirm **Receive-Only** is off. Click **Send Image**.
+4. The status reads 'Transmitting Martin M1 (~114 s)… do not touch the dial.' You hear the brief VIS header, then the warble-and-tick of the picture going out. The radio is keyed for about two minutes.
+5. **Wait it out without touching anything.** At the far end, any station tuned to 14.230 watches your photo paint down their screen, line by line, with your callsign appearing across the bottom. When it finishes, the status reads 'Image sent.'
+6. A station that caught your picture might call you by voice or send a picture back (using their SSTV program). If they send one, you'd receive it in another SSTV program for now — IcomRigControl's own receive is a later version. You'd then swap a signal report and perhaps another picture, taking turns so you never transmit over each other.
+7. When you're done, there's nothing to clean up — just stop sending and tune on.
+
+> **Put your callsign in the picture.** — SSTV operators conventionally overlay their callsign on the image itself, large and legible, so anyone who catches the picture knows instantly who sent it — and so you satisfy station-identification rules with the picture itself. Big, bold, high-contrast text survives the trip; thin, small text softens and can become unreadable.
+
+
+## Honest Limitations
+
+- **Transmit only, for now.** This release sends SSTV pictures; receiving them off the air (which needs a scrolling picture display and sync lock) is a planned later version. Send today; use another SSTV program to see replies until the update lands.
+- **Three modes.** IcomRigControl sends the three most common HF modes — Martin M1, Scottie S1, and Robot 36. Other named SSTV modes (PD modes, other Scottie/Martin variants, and so on) aren't offered yet.
+- **Both stations must use the same mode.** The VIS header lets modern receiving software match your mode automatically, but a contact using a program without auto-mode-detect must set the mode by hand — so tell them which one you're sending.
+- **It's slow and wide.** A picture occupies a full voice-width channel for up to two minutes. Listen first, keep the drive low, and don't tune or key anything else while it sends.
+- **Detail is limited.** The pictures are small (around 320 dots wide) and softened by the trip over the air. Big, bold images and large text work; fine print and tiny detail don't survive.
+
+
+## Troubleshooting
+
+- **"The other station's picture arrived torn, slanted, or in the wrong colors."** They were on a different mode, or their software didn't catch the VIS header. Tell them exactly which mode you sent (for example 'Martin M1') so they can set it by hand.
+- **"My picture arrives smeared, streaked, or with torn lines."** Your transmit drive is too high. Lower your audio until **ALC barely moves** (the Setup chapter, or the **Calibrate Drive…** button), then send again.
+- **"The picture tore partway down."** Something moved mid-transmission — the dial, the mode, or another key-up. Send it again and don't touch anything until the status reads 'Image sent.'
+- **"Send Image does nothing / status says inhibited."** The red **Receive-Only (TX-Inhibit)** banner is on, or the SWR guard tripped. Clear the inhibit once it's safe to transmit.
+- **"My PC speakers warble but the radio transmits nothing."** The **Audio Output Device** is pointed at your computer speakers, not the radio — fix it in Settings (the Setup chapter).
+- **"The picture looks wrong in the preview."** The preview is exactly what will send. Crop or rotate the picture in a photo app first, then click **Choose Image…** again, or switch **Mode** to re-fit it.
+
+That completes the picture mode. The last mode chapter is different again: FT8 and the other weak-signal data modes, run in WSJT-X with IcomRigControl as the radio.
+
+
+# 9. FT8 and Other Data Modes — Through the Rig Server
 
 *Let WSJT-X (and N1MM+, JTDX, fldigi) use this radio through IcomRigControl — the way to run FT8, FT4, and more.*
 
@@ -815,7 +958,7 @@ On the main dashboard, in the **REMOTE** group, click **Rig Server**. A window t
 | **Address list** | The exact address(es) to type into the other program. | Copy the one you need into the other program's rig settings. |
 | **Status line** | Plain-language state (running, stopped, or an error). | Read it if something doesn't connect. |
 
-![The 'Rig Server (Hamlib / rigctl)' window: the Port box (4532), the 'Allow other computers on my network' toggle, Start/Stop, the connected-programs count, the address list to copy, and the status line.](images/08-rig-server-window.png)
+![The 'Rig Server (Hamlib / rigctl)' window: the Port box (4532), the 'Allow other computers on my network' toggle, Start/Stop, the connected-programs count, the address list to copy, and the status line.](images/09-rig-server-window.png)
 
 > **Keep this window open while you operate FT8.** — Closing the Rig Server window **stops the server**, and WSJT-X will lose the radio. Start it, leave it open beside WSJT-X, and stop it (or close it) when you're done.
 
@@ -831,7 +974,7 @@ On the main dashboard, in the **REMOTE** group, click **Rig Server**. A window t
 7. Click **Test CAT**. The button should turn green and WSJT-X should read your radio's frequency. Click **Test PTT** to confirm it can key and unkey (it transmits briefly — make sure your antenna or a dummy load is connected).
 8. Click **OK**. WSJT-X now controls the radio through IcomRigControl.
 
-![WSJT-X's Settings → Radio tab set for IcomRigControl: Rig = 'Hamlib NET rigctl', Network Server = 127.0.0.1:4532, PTT Method = CAT, with Test CAT showing green.](images/08-wsjtx-radio-settings.png)
+![WSJT-X's Settings → Radio tab set for IcomRigControl: Rig = 'Hamlib NET rigctl', Network Server = 127.0.0.1:4532, PTT Method = CAT, with Test CAT showing green.](images/09-wsjtx-radio-settings.png)
 
 
 ## Pointing N1MM+, JTDX, and fldigi
@@ -848,7 +991,7 @@ In every case the idea is the same: pick the program's **'Hamlib network' / 'rig
 
 Rather than opening and setting up each program by hand, the dashboard has a **Companion Programs** button (REMOTE group) that gathers it in one place. It finds WSJT-X, N1MM+, and Ham Radio Deluxe on your computer, launches them, and — for WSJT-X — writes its config to point at IcomRigControl automatically. At the top it shows the exact **rig address** to enter (for example `127.0.0.1:4532`) and a reminder to start the Rig Server first. Below is one card per program with a **Program file** box (auto-filled, or paste the path if not found), a **Re-detect** button, a **Launch** button, and — on the WSJT-X card — a **'Point WSJT-X at IcomRigControl'** button.
 
-![The Companion Programs window: the rig address to enter at the top, and one card per program (WSJT-X, N1MM+, HRD) with its Program file box, Re-detect and Launch buttons, and — on the WSJT-X card — the 'Point WSJT-X at IcomRigControl' button.](images/08-companion-programs-window.png)
+![The Companion Programs window: the rig address to enter at the top, and one card per program (WSJT-X, N1MM+, HRD) with its Program file box, Re-detect and Launch buttons, and — on the WSJT-X card — the 'Point WSJT-X at IcomRigControl' button.](images/09-companion-programs-window.png)
 
 > **The one manual step for WSJT-X.** — The 'Point WSJT-X at IcomRigControl' button sets the radio type and the network address (and makes a dated backup of your WSJT-X.ini first, changing only those two lines). It deliberately does **not** change WSJT-X's **PTT Method**, which is stored in a format unsafe to edit from outside WSJT-X. So the first time, open WSJT-X **Settings → Radio** and set **PTT Method** to **CAT**, then **Test CAT** and **Test PTT**. You do this only once. Also: **close WSJT-X before clicking the button** — WSJT-X rewrites its settings on exit, which would undo the change.
 
@@ -904,7 +1047,7 @@ Crucially, **all your transmit safety still applies**, because the other program
 That completes the mode chapters. The last two chapters are cross-mode references: a combined Troubleshooting & FAQ, and a Glossary.
 
 
-# 9. Troubleshooting & FAQ (All Modes)
+# 10. Troubleshooting & FAQ (All Modes)
 
 *The cross-mode problems — no audio, wrong sideband, over-drive, transmit refused — and how to fix each.*
 
@@ -962,7 +1105,7 @@ If other stations say your signal is wide, splattery, distorted, or (for Feld-He
 - Switch the radio's meter to **ALC** and transmit a test. Reduce the audio until **ALC barely moves** — ideally it stays near zero.
 - Turn down the **computer's output volume** for the radio's USB audio device, and/or the **radio's own audio-input gain** (its DATA/USB MOD LEVEL menu).
 - Remember: drive level (ALC) and output power are separate. Set the audio for clean ALC first, then set power with the radio's RF Power control.
-- This matters most for **MT63** (high peak-to-average level) and the **PSK** family (their narrowness depends on a clean signal).
+- This matters most for **MT63** (high peak-to-average level), the **PSK** family (their narrowness depends on a clean signal), and **SSTV** (a long, up-to-two-minute transmission where over-drive smears the whole picture).
 
 
 ## Transmit Does Nothing (TX-Inhibit / SWR)
@@ -998,8 +1141,10 @@ If a mode was decoding or transmitting fine and then quit:
 | Question | Answer |
 | --- | --- |
 | Do I need a TNC or a sound-card interface box? | No. IcomRigControl uses the radio's built-in USB sound card directly — no external modem or interface. One USB cable does everything. |
-| Do I need any other software? | No, except for **FT8/FT4**, which run in WSJT-X through the Rig Server. CW, RTTY, PSK, MT63, and Feld-Hell are all built in. |
-| Which modes can I receive, and which only transmit? | **Receive + transmit:** CW, RTTY, PSK (31/63/125/QPSK31). **Transmit only (for now):** MT63 and Feld-Hell. Receive for those is planned for a later version. |
+| Do I need any other software? | No, except for **FT8/FT4**, which run in WSJT-X through the Rig Server. CW, RTTY, PSK, MT63, Feld-Hell, and SSTV are all built in. |
+| Which modes can I receive, and which only transmit? | **Receive + transmit:** CW, RTTY, PSK (31/63/125/QPSK31). **Transmit only (for now):** MT63, Feld-Hell, and SSTV. Receive for those is planned for a later version. |
+| Can I send a picture? | Yes — **SSTV (Slow-Scan Television)** sends a still picture as audio. Open **SSTV Transmit**, pick a mode (Martin M1, Scottie S1, or Robot 36), choose an image, and click **Send Image**. Both stations must use the same mode; reading pictures off the air is a planned later version. |
+| My SSTV picture arrived torn or in the wrong colors — why? | The far station was on a different SSTV mode, or their software didn't catch the mode-label header. Tell them exactly which mode you sent. If the picture is smeared or streaked, your transmit drive was too high — lower it until **ALC barely moves**. |
 | What sideband should I use? | **USB** for all data modes on every band. CW uses the radio's own CW mode. |
 | Why is my signal 'wide'? | Too much transmit drive. Turn the audio down until **ALC barely moves**. |
 | Can I keep logging while I run FT8 in WSJT-X? | Yes — that's the whole point of the Rig Server. IcomRigControl keeps its waterfall, meters, and logging running while WSJT-X uses the radio. |
@@ -1009,7 +1154,7 @@ If a mode was decoding or transmitting fine and then quit:
 If a problem isn't here, check the specific mode's chapter — each ends with its own symptom-and-fix table — and the Glossary that follows for any unfamiliar term.
 
 
-# 10. Glossary
+# 11. Glossary
 
 *Every abbreviation and term used in this guide, spelled out in plain language.*
 
@@ -1028,6 +1173,10 @@ If a problem isn't here, check the specific mode's chapter — each ends with it
 | **QPSK (Quadrature PSK) / QPSK31** | PSK31 with built-in error correction. Copies better in noise, but is sideband-sensitive — both stations must be on USB and QPSK31. |
 | **MT63** | A rugged text mode spread across 63–64 tones with heavy error correction; keeps copying through noise and fading. Comes in 500/1000/2000 Hz widths. |
 | **Feld-Hell / Hellschreiber** | A 1920s mode that paints letters as dot pictures (7×7 grid) rather than sending data; read by the human eye off the screen. |
+| **SSTV (Slow-Scan Television)** | Sending a still picture over a normal voice-width channel as audio tones, one scan line at a time. IcomRigControl transmits it; receiving is planned. |
+| **Martin M1 / Scottie S1 / Robot 36** | The three SSTV modes IcomRigControl sends. Martin M1 and Scottie S1 are the common full-color HF modes (~2 minutes a picture); Robot 36 is faster (~36 seconds) with softer color. Both stations must use the same one. |
+| **VIS (Vertical Interval Signaling)** | The short two-tone header at the start of an SSTV transmission that labels which mode is coming, so the receiving program can switch to it automatically. |
+| **RGB (Red, Green, Blue)** | A color picture sent as three passes — one per primary color — which the receiver recombines into full color. The Martin and Scottie SSTV modes are RGB. |
 | **FT8 / FT4** | Modern weak-signal data modes with short, automatically-sequenced exchanges, run in WSJT-X. Work the world on tiny signals. |
 | **OOK (On-Off Keying)** | Switching a single tone simply on and off. CW and Feld-Hell use OOK. |
 | **FEC (Forward Error Correction)** | Extra information woven into a signal so the far end can rebuild characters that noise damaged. Used by MT63 and QPSK31. |
@@ -1074,6 +1223,10 @@ If a problem isn't here, check the specific mode's chapter — each ends with it
 | **NCS / net / traffic** | Net Control Station (NCS) runs a scheduled on-air meeting (a net); 'traffic' is formal written messages passed on it. |
 | **Ragchew** | A relaxed, informal conversation (as opposed to a quick contest exchange). |
 | **Grid / grid square** | A short code for your location (e.g. EN50) used in FT8 and VHF work. |
+| **Dupe (duplicate)** | A station you've already worked on this band — logging it again usually scores nothing. The QSO Logger's contest banner warns you in red. |
+| **Multiplier (mult)** | Something that multiplies your contest score (a new state, country, or zone, depending on the contest). A 'new multiplier' is worth chasing — the contest banner flags it in gold. |
+| **Super-check-partial (SCP)** | A contest aid that, from the partial callsign you've typed, suggests the likely full callsigns to click — drawn from calls you've worked plus an optional master list. |
+| **MASTER.SCP** | A standard master list of active contest callsigns that feeds the super-check-partial suggestions with well-known calls you haven't personally worked yet. |
 
 
 ## The Safety and Control Terms

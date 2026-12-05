@@ -11,6 +11,7 @@
     "Auto — measure the shift and speed",
     "Transmitting — Send and Live TX",
     "The RTTY controls reference",
+    "Contest aids that pair with RTTY",
     "Operating example — a contest exchange",
     "Honest limitations",
     "Troubleshooting"
@@ -73,6 +74,20 @@
       ]
     }},
 
+    {"h1": "Contest Aids That Pair with RTTY"},
+    {"p": "RTTY is one of the most popular contest modes, and IcomRigControl has a set of operating aids built specifically to make RTTY contesting fast and error-free. They don't live in the RTTY Decode window — they're in the **QSO Logger's Contest Mode** — but they're designed to work hand-in-hand with RTTY, to the point that the function-key macros tell you to paste their output straight into the RTTY transmit box. To turn them on, open the **QSO Logger** from the dashboard, click the **Contest Mode** toggle, and pick your contest from the dropdown. Three aids then appear."},
+    {"table": {
+      "headers": ["Aid", "What it does"],
+      "widths": [1.9, 4.6],
+      "rows": [
+        ["**Live dupe / new-multiplier banner**", "As you type a callsign and exchange, a colored line updates instantly: red **'DUPE — <call> already worked on <band>'** warns you that you've already worked that station on this band (don't log it again); gold **'★ NEW — new multiplier!'** tells you this contact is a new multiplier (worth extra score); green **'✓ new station'** means a plain new contact. It uses the exact same scoring logic that totals your score, so it can't disagree with your final count."],
+        ["**Super-check-partial suggestions**", "As you type part of a callsign, a row of callsign **suggestion buttons** appears — likely full callsigns drawn from stations you've already worked plus an optional master callsign list. Click one to drop it straight into the callsign box, so you don't have to type a call you've already seen. ('Super check partial' is the contester's name for 'show me the calls that match what I've typed so far.')"],
+        ["**Function-key macros (F1–F8)**", "An expandable **'Function-key macros (F1-F8)'** panel of eight editable message templates. Each can contain placeholders — **[MYCALL] [CALL] [RST] [SERIAL] [NR] [EXCH] [NAME]** — that fill themselves in from the current contact. Click a key (F1…F8) to expand its macro against the live QSO and copy the finished text to the clipboard; then paste it into the RTTY transmit box and click **Send**. **Save macros** stores your edits for next time."],
+        ["**Import / Download MASTER.SCP**", "Loads a standard master callsign list (MASTER.SCP) so the suggestion buttons can offer well-known contest calls you haven't personally worked yet. **Import MASTER.SCP…** loads a file you already have; **Download MASTER.SCP** fetches the latest. Optional — the suggestions also work from your own log without it."]
+      ]
+    }},
+    {"callout": {"kind": "tip", "label": "The contesting rhythm with RTTY.", "text": "Keep the **QSO Logger** (in Contest Mode) and the **RTTY Decode** window open side by side. Read the incoming call in the RTTY window; type it into the logger and let the **dupe/multiplier banner** tell you instantly whether it's worth working; use the **suggestion buttons** so you never mistype a familiar call; click an **F-key macro** to build your exchange, paste it into the RTTY transmit box, and **Send**. You get a fast, low-error contest flow without a separate contest program — though you can also drive a dedicated contest logger through the Rig Server if you prefer."}},
+
     {"h1": "Operating Example — A Contest Exchange"},
     {"p": "It's the ARRL RTTY Roundup and you're working the contest from Illinois as **KE4CON**. In a contest you pass a short, fixed **exchange**: a signal report (always 599 in RTTY contests) and, for a U.S. station, your state. Here's a complete contact."},
     {"steps": [
@@ -102,7 +117,8 @@
       "**\"Nothing decodes at all.\"** Confirm you clicked **Start**, the radio is on RTTY/USB, and the computer is hearing the radio's audio (the Setup chapter). On a Pi, run one audio feature at a time.",
       "**\"Send does nothing / Live TX won't stay on.\"** The red **Receive-Only** banner is on (or the SWR guard tripped). Clear it when it's safe to transmit.",
       "**\"Other stations say my RTTY is wide or distorted.\"** Your transmit drive is too high. Lower the computer output and/or the radio's audio-input gain until **ALC barely moves** (Setup chapter).",
-      "**\"The profile label still shows the old speed after Auto.\"** Make sure the signal was actually being received when you clicked Auto; it needs a few seconds of real tones to measure. Try again with the signal tuned in."
+      "**\"The profile label still shows the old speed after Auto.\"** Make sure the signal was actually being received when you clicked Auto; it needs a few seconds of real tones to measure. Try again with the signal tuned in.",
+      "**\"The contest banner, suggestions, and F-keys aren't showing.\"** Those aids are in the **QSO Logger**, not the RTTY window — open the QSO Logger and turn on the **Contest Mode** toggle, then pick your contest."
     ]},
     {"p": "Next: the PSK family — PSK31 and its faster and error-correcting relatives."}
   ]

@@ -8,6 +8,22 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-05
 
+### Operating profiles — one-click band/mode favorites (Wave 0 #3)
+
+Added a **Profiles** button (TOOLS & SETUP group) that opens an **Operating Profiles** window: named
+one-click setups that retune the radio to a saved frequency and mode (and optionally an IF filter).
+
+- Three ways to build the list: **Add profile** from a small form, **Save current radio setup** to
+  capture whatever the radio is tuned to right now, and **Add starter FT8 presets** for the standard
+  40/20/15/10m FT8 dial frequencies (7.074 / 14.074 / 21.074 / 28.074 MHz USB — grounded on WSJT-X's
+  conventional frequency list, not guessed).
+- Each row has **Apply** (tunes the live VFO — receive only, never keys) and **Delete**. These are
+  app-side favorites, deliberately separate from the radio's own memory channels.
+- Forgiving frequency entry: type MHz with a dot (`14.074`) or the full grouped form (`14.074.000`).
+- Persisted in settings (load-then-modify). 11 tests (naming, frequency parse/format, description,
+  starter presets, and an AppSettings JSON round-trip). **Full suite 983 green; 0-warning build; no
+  new NuGet.** User Manual new Chapter 24.
+
 ### CAT port sharing helper — com0com + hub4com (Wave 0 #2, part B)
 
 Added a one-click helper that writes the exact commands to share one radio's CAT (CI-V) serial

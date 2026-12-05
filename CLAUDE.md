@@ -1254,7 +1254,23 @@ architectural change. See memory [[feature-expansion-2026-12]].
   exe names, cross-platform note); suite 966 green; 0-warning; no new NuGet. User Manual §14.10. HONEST
   LIMITATION: com0com needs a kernel driver the user installs, and the generated commands are byte-correct per
   the two sources but not end-to-end hardware-verified (Windows virtual-serial setup). This completes W0 #2.
-  NEXT: W0 #3 Operating profiles/presets, then #4 Alerting rules engine, then Wave 1 LICW CW trainer.
+- W0 #3 Operating profiles/presets — IMPLEMENTED 2026-12-05. One-click named freq/mode(/filter) setups the
+  operator recalls instantly ("40m FT8", "20m SSB DX") — APP-SIDE favorites, distinct from Phase 4 radio
+  memory channels (which write radio memory + tones); a profile just retunes the live VFO via the
+  Transceiver and NEVER keys. OperatingProfile positional record (Name, FrequencyHz, Mode, FilterNumber=0
+  meaning leave-filter-alone else FIL1/2/3, Note) persisted in AppSettings.OperatingProfiles (serializes
+  like ScheduledTask). Pure helper OperatingProfiles (Services, 10 tests): MakeUniqueName (case-insensitive
+  dedupe, preserves typed casing), FormatFrequency (Hz→"14.074.000"), Describe, ParseFrequencyHz
+  (UNAMBIGUOUS rule: ≥2 dots = grouped display→Hz; 1 dot = MHz; no dot = plain Hz — the earlier "small
+  number = MHz" heuristic was removed as guessy), and StarterFt8Presets (40/20/15/10m = 7.074/14.074/
+  21.074/28.074 MHz USB, GROUNDED on WSJT-X's conventional FT8 dial frequencies, not guessed — verified
+  7.074 via WSJT-X "Work the World" doc + 14.074/21.074/28.074 via qsl.net). OperatingProfilesViewModel +
+  OperatingProfilesWindow ("Profiles" button, TOOLS & SETUP group): Add-from-form / Save-current-radio-
+  setup / Add-starter-presets, per-row Apply (SetFrequencyAsync+SetModeAsync+optional SetFilterAsync) and
+  Delete, live status; OperatingProfileDescribeConverter renders each row. Modes limited to what
+  Transceiver.StringToModeCode accepts (LSB/USB/CW/CW-R/RTTY/RTTY-R/AM/FM/DV). 11 tests (10 helper + 1
+  AppSettings JSON round-trip); suite 983 green; 0-warning; no new NuGet. User Manual new ch.24 (Field/
+  EMCOMM→25, Revision History→26). NEXT: W0 #4 Alerting rules engine, then Wave 1 LICW CW trainer.
 
 ## Possible Future Features (backlog — NOT scheduled, do not build without an explicit go)
 - ROTATOR CONTROL: antenna rotator az/el control (Yaesu GS-232 / Hy-Gain protocol over serial, or

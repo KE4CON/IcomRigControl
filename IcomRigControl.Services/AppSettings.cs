@@ -173,6 +173,10 @@ public class AppSettings
     // Scheduled station actions (nets, unattended Pi operation).
     public List<ScheduledTask> ScheduledTasks { get; set; } = new();
 
+    // Operating profiles — one-click named freq/mode(/filter) setups the operator recalls
+    // instantly ("40m FT8", "20m SSB DX"). App-side favorites, not radio memory channels.
+    public List<OperatingProfile> OperatingProfiles { get; set; } = new();
+
     // ── Phase 10: APRS beacon settings ──────────────────────────────────
     public string AprsCallsign { get; set; } = "";
     public int AprsSsid { get; set; } = 9; // 9 is the conventional SSID for mobile/HF APRS

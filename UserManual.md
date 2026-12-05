@@ -1273,7 +1273,7 @@ Fill these in and click **Set identity**. Your symbol, SSID, and comment are sav
 
 ## 21. Satellite Tracking and Doppler Auto-Tune
 
-**In a nutshell:** Click **Satellites** on the main dashboard (the **DX & PROPAGATION** group of the top toolbar). A window opens where you pick an amateur satellite from a list. Click **Update elements** once (it needs internet) to download the latest orbit data. The window then shows a round "sky map" of where the satellite is overhead, a list of its next passes over your location, and the exact frequencies to listen on - already corrected for the Doppler shift that moving satellites cause. Turn on **Doppler auto-tune** and IcomRigControl will keep your receiver tuned through the whole pass by itself. It only tunes for listening - it never transmits for you.
+**In a nutshell:** Click **Satellites** on the main dashboard (the **DX & PROPAGATION** group of the top toolbar). A window opens where you pick an amateur satellite from a list. Click **Update elements** once (it needs internet) to download the latest orbit data. The window then shows a round "sky map" of where the satellite is overhead, a list of its next passes over your location, and the exact frequencies to listen on - already corrected for the Doppler shift that moving satellites cause. Turn on **Doppler auto-tune** and IcomRigControl will keep your receiver tuned through the whole pass by itself. It only tunes for listening - it never transmits for you. There is also a **World map** button that draws the satellite's path over the Earth, the area it can currently hear, and your own location (section 21.10).
 
 ### 21.1 What This Does and Why Doppler Matters
 
@@ -1374,7 +1374,6 @@ Turn the toggle off at any time to take the dial back.
 - **LEO satellites only.** The tracker uses the near-earth orbital model, which covers essentially every workable amateur satellite. It deliberately refuses deep-space / geostationary objects (such as the QO-100 transponder, which is out of the IC-705's frequency range anyway) rather than show wrong numbers.
 - **Elements must be fresh.** Orbit data more than a week or two old will point at the wrong place. Click **Update elements** regularly.
 - **Not yet confirmed against a real pass.** The orbital math is verified against the official industry test vectors, and the frequencies against AMSAT's published data, but end-to-end operation against a live satellite is pending a real on-air session.
-- **A world map** showing the satellite's ground track and footprint on a map of the Earth is a planned follow-up; this version shows the overhead sky plot.
 
 ### 21.9 Troubleshooting
 
@@ -1387,6 +1386,36 @@ Turn the toggle off at any time to take the dial back.
 | Auto-tune does nothing | Check the radio is connected, the satellite is above the horizon (the readout shows "UP"), and the satellite actually has a downlink. The status line explains which condition is not met. |
 | The downlink frequency looks a few kHz off the published value | That is the Doppler correction doing its job - the shift is largest at the start and end of a pass and passes through zero at the closest point. |
 | I don't want it tuning my radio | Turn **Doppler auto-tune** off. The sky map, passes, and readouts keep working. |
+
+### 21.10 The World Map
+
+The sky plot (section 21.4) shows the satellite *in your sky* - handy for aiming an antenna. The **World map** shows the bigger picture: where the satellite is **over the Earth**, where it is heading, and whether it can hear you at all. Click the **World map** button at the top of the Satellite window (next to **Import TLE…**). A separate window opens for the satellite you have selected; it updates once a second and is non-modal, so you can leave it open beside everything else.
+
+The map is a flat map of the world (the common "equirectangular" view: longitude left-to-right, latitude top-to-bottom, with the equator across the middle). On it you will see four things, matching the color key at the top of the window:
+
+| On the map | What it is |
+|---|---|
+| **Green dot** | The **sub-satellite point** - the spot on the ground directly beneath the satellite right now. As the satellite orbits, this dot moves. |
+| **Green shaded circle** | The satellite's **footprint** - the area of the Earth that can currently hear it (and that it can hear). If your red diamond is inside this circle, the satellite is above your horizon and workable. |
+| **Yellow line** | The **ground track** - the path the sub-satellite point follows over roughly one full orbit (about 90-100 minutes), so you can see where the satellite is coming from and going to. The line breaks where it runs off one edge of the map and continues on the other - that is the same orbit wrapping around the globe, not a gap. |
+| **Red diamond** | **Your location** (from your latitude and longitude in Settings). If your latitude and longitude are not set, the diamond does not appear. |
+
+The map's coastlines are drawn from public-domain world map data built into the program, so the map works with no internet connection once the orbit data is loaded.
+
+Underneath the map, a line of text gives the exact numbers for this instant: the sub-satellite point's latitude and longitude, the satellite's altitude in kilometers, and the radius of its footprint in kilometers. For example: "Sub-point 12.4°N, 73.9°W   altitude 806 km   footprint radius 3100 km".
+
+**How to use it:** watch the green footprint circle sweep toward your red diamond. When the circle's edge reaches your location, the satellite is rising (this is the AOS time the passes table predicts); when the circle covers you, the satellite is above your horizon and you can work it; when the circle moves past you, the pass is ending. The world map and the sky plot are two views of the same pass - the map answers "is it coming my way?", the sky plot answers "where do I point?".
+
+**This window only draws** - it does not tune or key the radio. Close it any time; it stops updating when closed.
+
+Troubleshooting:
+
+| Symptom | What to do |
+|---|---|
+| Clicking **World map** does nothing / status says to pick a satellite first | Select a satellite that has orbit data loaded first (section 21.2-21.3), then click **World map**. |
+| The map shows the grid and overlays but no continents | The built-in coastline data could not be read. The satellite dot, footprint, and track are still correct; this only affects the background. |
+| My red diamond never appears | Your latitude and longitude are not set. Set them in **Settings** (the APRS location) and reopen the map. |
+| The yellow track looks like it jumps across the map | That break is the orbit crossing the left/right edge of the map (the ±180° line); it is the same continuous orbit, just wrapped. |
 
 ---
 
@@ -1402,6 +1431,7 @@ Turn the toggle off at any time to take the dial back.
 
 ## 23. Revision History
 
+2026-12-05: Added section 21.10, "The World Map" - a new **World map** button at the top of the Satellite window opens a flat world map for the selected satellite showing the sub-satellite point (green dot), the current footprint (green circle), the ground track over one orbit (yellow line, broken at the map edges where the orbit wraps), and the operator's own location (red diamond), with a live readout of sub-point latitude/longitude, altitude, and footprint radius. Coastlines are built-in public-domain world data, so it works offline. Receive-only (draws, never tunes/keys). Updated the chapter nutshell and removed the "world map is a planned follow-up" item from the 21.8 limitations (now shipped). Includes a how-to-use note and a troubleshooting table.
 2026-12-05: Added Chapter 21, "Satellite Tracking and Doppler Auto-Tune" - a new **Satellites** button in the DX & PROPAGATION toolbar group opens a non-modal window that tracks amateur LEO satellites for your location. Documents loading orbit data (Update elements from Celestrak, or Import a TLE file by hand for field use), the curated satellite list with built-in uplink/downlink frequencies (FM voice, inverting linear, and APRS birds), the circular sky plot (current position + next-pass arc), the live Az/El/range and Doppler-corrected downlink/uplink readout, the 24-hour next-passes table, and the receive-only Doppler auto-tune toggle (it tunes the downlink through a pass but never transmits). Includes a first-FM-satellite walkthrough, the honest limitations (no rotator control, receive-only auto-tune, LEO-only, elements must be fresh, pending a live on-air pass, world map is a follow-up), and a troubleshooting table. Chapters 22 (Field / EMCOMM) and 23 (Revision History) renumbered accordingly.
 2026-12-05: Extended Chapter 20 with section 20.6, "Transmitting Your Own Position (D-PRS Beacon)" - the GPS / D-PRS window now also sets up the IC-705 to beacon your own position over D-STAR: a GPS source picker (Off / Internal GPS / Manual position, command 1A 05 0281), a GPS TX Mode picker (Off / D-PRS / NMEA, 1A 05 0287) that is refused while TX-Inhibit is on, a D-PRS identity section (symbol / SSID / comment, 1A 05 0290-0297, persisted), and a manual-position entry (1A 05 0286) with a "Use my GPS fix" helper. Documents the step-by-step to start beaconing, the "this makes the radio transmit" warning, and two new troubleshooting rows. The honest-limitations list dropped "receive only" and now notes the transmit frames are byte-correct per the reference but pending real-hardware confirmation. Section 20.7 (Honest Limitations) and 20.8 (Troubleshooting) renumbered within the chapter.
 2026-12-05: Added Chapter 20, "GPS and D-PRS — IC-705" - a new **GPS / D-PRS** button in the DECODE & KEYER group (shown only when the radio model is IC-705) opens a window that reads the radio's own built-in GPS position (plain latitude/longitude plus altitude, course, speed, and UTC time, with a Show-on-map link to OpenStreetMap) and shows a live list of other stations heard sending D-PRS positions over D-STAR, each with an aprs.fi map link and updated in place as they are heard (Auto RX toggle, or a one-off Read last). Documents what GPS and D-PRS are, reading your own fix, the received-station list, step-by-step use, the honest limitations (IC-705 only, position math byte-correct per the IC-705 CI-V reference but pending real-hardware confirmation, no in-app map by design), and a troubleshooting table. Chapters 21 (Field / EMCOMM) and 22 (Revision History) renumbered accordingly.

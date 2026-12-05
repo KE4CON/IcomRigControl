@@ -8,6 +8,33 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-05
 
+### Satellite world ground-track map (follow-on PR)
+
+A **World map** button at the top of the Satellite window opens a flat world map for the
+selected satellite, so you can see where it is over the earth — not just where it is in your
+sky. It is a deliberate, one-off exception to the project's no-in-app-map stance (the user chose
+"sky plot now, world map next").
+
+- **World map window** — an equirectangular world map that draws, live (updating every second):
+  the **sub-satellite point** (green dot — the spot on the ground directly beneath the satellite),
+  the current **footprint** (green circle — the area that can hear/work the bird right now), the
+  **ground track** over one full orbit (yellow line, broken cleanly where it crosses the map edge),
+  and **your own location** (red diamond). A readout underneath gives the sub-point latitude/
+  longitude, altitude, and footprint radius.
+- **Coastlines are built in** — a compact public-domain world outline (Natural Earth 110 m,
+  grounded, not hand-drawn) is embedded in the app, so the map works with no internet.
+- **Receive-only** — the map only draws; it never tunes or keys the radio.
+- New sub-satellite-point and footprint math in `SatelliteObserver` (ECI→geodetic + GMST for the
+  sub-point longitude; footprint half-angle `acos(Re/(Re+alt))`), a `GroundTrack`/`SubPointAt`
+  helper on `SatelliteTracker`, the custom-drawn `WorldMapControl` (same in-place-collection
+  repaint fix as the sky plot), and `WorldMapViewModel`/`WorldMapWindow`.
+- **5 new tests** — the sub-point math is cross-checked independently (an observer standing at the
+  sub-point must see the satellite within 1.5° of straight up), plus footprint bounds/monotonicity,
+  ground-track sampling, and LEO period. Full suite **881 green**.
+- Honest limitation: the map math is verified against known coordinates, but a live visual pass of
+  the window in the running app is still pending (the dev-run window couldn't be resolved this
+  session), and an on-air pass on the real IC-705 is still pending.
+
 ### Satellite tracking — catalog, window, and Doppler auto-tune (PR 2 of 2)
 
 The user-facing half of satellite tracking, built on the orbital core from PR 1. A new

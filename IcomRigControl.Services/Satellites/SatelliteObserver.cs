@@ -6,6 +6,12 @@ namespace IcomRigControl.Services.Satellites;
 public readonly record struct GeodeticObserver(double LatitudeDeg, double LongitudeDeg, double AltitudeMeters);
 
 /// <summary>
+/// The point on the earth's surface directly beneath a satellite (its sub-satellite point),
+/// plus its height above the surface. Longitude is normalized to [-180, 180].
+/// </summary>
+public readonly record struct SubSatellitePoint(double LatitudeDeg, double LongitudeDeg, double AltitudeKm);
+
+/// <summary>
 /// Where a satellite appears in the observer's sky at one instant: azimuth and elevation
 /// in degrees, slant range in km, and range-rate in km/s (positive = moving away, which
 /// lowers the received frequency).
@@ -110,6 +116,51 @@ public static class SatelliteObserver
     /// <summary>The Doppler shift (Hz) of a received signal: observed minus nominal.</summary>
     public static double DopplerShiftHz(double frequencyHz, double rangeRateKmPerSec) =>
         -frequencyHz * rangeRateKmPerSec / SpeedOfLightKmPerSec;
+
+    /// <summary>
+    /// The sub-satellite point (latitude/longitude on the ground directly below the satellite)
+    /// and its height, from a TEME state and the Julian date. Converts the ECI position to
+    /// geodetic coordinates on the WGS72 oblate earth (the standard iterative method, matching
+    /// the propagator's earth model), then removes earth rotation (GMST) to get longitude.
+    /// </summary>
+    public static SubSatellitePoint SubPoint(TemeState sat, double jdUt1)
+    {
+        double x = sat.X, y = sat.Y, z = sat.Z;
+        double theta = Math.Atan2(y, x);                 // right ascension of the position
+        double lonRad = (theta - Sgp4Propagator.GsTime(jdUt1)) % TwoPi;
+        // Normalize to [-pi, pi].
+        lonRad %= TwoPi;
+        if (lonRad > Math.PI) lonRad -= TwoPi;
+        if (lonRad < -Math.PI) lonRad += TwoPi;
+
+        double r = Math.Sqrt(x * x + y * y);
+        double e2 = Flattening * (2.0 - Flattening);     // first eccentricity squared
+        double latRad = Math.Atan2(z, r);
+        double c = 1.0;
+        for (int i = 0; i < 10; i++)                      // converges in a few iterations
+        {
+            double sinLat = Math.Sin(latRad);
+            c = 1.0 / Math.Sqrt(1.0 - e2 * sinLat * sinLat);
+            double newLat = Math.Atan2(z + RadiusEarthKm * c * e2 * sinLat, r);
+            if (Math.Abs(newLat - latRad) < 1e-10) { latRad = newLat; break; }
+            latRad = newLat;
+        }
+        double altKm = r / Math.Cos(latRad) - RadiusEarthKm * c;
+
+        return new SubSatellitePoint(latRad * Rad2Deg, lonRad * Rad2Deg, altKm);
+    }
+
+    /// <summary>
+    /// The angular radius (degrees of arc, from the earth's center) of a satellite's footprint —
+    /// the circle on the ground from which the satellite is at or above the horizon — for a given
+    /// height above the surface. 0 at the surface, approaching 90° as height grows.
+    /// </summary>
+    public static double FootprintRadiusDeg(double altitudeKm)
+    {
+        if (altitudeKm <= 0) return 0.0;
+        double ratio = RadiusEarthKm / (RadiusEarthKm + altitudeKm);
+        return Math.Acos(Math.Clamp(ratio, -1.0, 1.0)) * Rad2Deg;
+    }
 
     /// <summary>Julian date (UT1) from a UTC DateTime.</summary>
     public static double JulianDate(DateTime utc)

@@ -35,6 +35,9 @@
                 <Button Content="Import TLE…" Click="OnImportTleClick"
                         Background="#2a2a2a" Foreground="White" Padding="10,6"
                         ToolTip.Tip="Load a TLE file you downloaded by hand."/>
+                <Button Content="World map" Command="{Binding OpenWorldMapCommand}"
+                        Background="#2a2a2a" Foreground="White" Padding="10,6"
+                        ToolTip.Tip="Open a world map showing the satellite's ground track, footprint, and your location."/>
             </StackPanel>
             <TextBlock Text="{Binding TleStatus}" Foreground="Gray" FontSize="11" TextWrapping="Wrap" Margin="0,6,0,0"/>
         </StackPanel>

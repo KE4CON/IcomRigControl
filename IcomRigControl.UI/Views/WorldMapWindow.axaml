@@ -1,0 +1,35 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:IcomRigControl.UI.ViewModels"
+        xmlns:views="using:IcomRigControl.UI.Views"
+        mc:Ignorable="d" d:DesignWidth="820" d:DesignHeight="520"
+        x:Class="IcomRigControl.UI.Views.WorldMapWindow"
+        x:DataType="vm:WorldMapViewModel"
+        Title="Satellite World Map"
+        Width="820" Height="520"
+        Background="#1a1a1a">
+
+    <Grid RowDefinitions="Auto,*,Auto" Margin="12">
+        <StackPanel Grid.Row="0" Margin="0,0,0,8">
+            <TextBlock Text="{Binding Title}" Foreground="#88ccff" FontSize="16" FontWeight="Bold"/>
+            <StackPanel Orientation="Horizontal" Spacing="16" Margin="0,4,0,0">
+                <TextBlock Text="● satellite" Foreground="#66ffaa" FontSize="11"/>
+                <TextBlock Text="● footprint" Foreground="#66ffaa" FontSize="11"/>
+                <TextBlock Text="— ground track" Foreground="#ffcc33" FontSize="11"/>
+                <TextBlock Text="◆ your location" Foreground="#ff5555" FontSize="11"/>
+            </StackPanel>
+        </StackPanel>
+
+        <Border Grid.Row="1" Background="#0d0d0d" CornerRadius="6" Padding="2">
+            <views:WorldMapControl TrackPoints="{Binding TrackPoints}"
+                                   SubPoint="{Binding SubPoint}"
+                                   ObserverPoint="{Binding ObserverPoint}"
+                                   FootprintRadiusDeg="{Binding FootprintRadiusDeg}"/>
+        </Border>
+
+        <TextBlock Grid.Row="2" Text="{Binding SubPointText}" Foreground="#aaa"
+                   FontSize="12" FontFamily="Courier New" Margin="2,8,0,0"/>
+    </Grid>
+</Window>

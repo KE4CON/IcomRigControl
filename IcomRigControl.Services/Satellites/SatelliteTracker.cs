@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace IcomRigControl.Services.Satellites;
 
@@ -71,4 +72,31 @@ public sealed class SatelliteTracker
 
     /// <summary>The satellite's position in the sky right now.</summary>
     public SatelliteTrackSample SampleNow() => SampleAt(DateTime.UtcNow);
+
+    /// <summary>The sub-satellite point (ground position + height) at a UTC time.</summary>
+    public SubSatellitePoint SubPointAt(DateTime utc)
+    {
+        double jd = SatelliteObserver.JulianDate(utc);
+        double tsinceMin = (jd - Tle.JulianEpoch) * 1440.0;
+        return SatelliteObserver.SubPoint(_propagator.Propagate(tsinceMin), jd);
+    }
+
+    /// <summary>
+    /// A ground track: sub-satellite points sampled from <paramref name="startUtc"/> over
+    /// <paramref name="span"/> at <paramref name="step"/>. One orbital period's worth draws the
+    /// classic sine-wave track across a world map.
+    /// </summary>
+    public IReadOnlyList<SubSatellitePoint> GroundTrack(DateTime startUtc, TimeSpan span, TimeSpan step)
+    {
+        var pts = new List<SubSatellitePoint>();
+        if (step <= TimeSpan.Zero) step = TimeSpan.FromMinutes(1);
+        startUtc = startUtc.ToUniversalTime();
+        DateTime end = startUtc + span;
+        for (DateTime t = startUtc; t <= end; t += step)
+            pts.Add(SubPointAt(t));
+        return pts;
+    }
+
+    /// <summary>One orbital period in minutes (from the TLE mean motion).</summary>
+    public double PeriodMinutes => Tle.PeriodMinutes;
 }

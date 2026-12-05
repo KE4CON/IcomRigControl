@@ -186,6 +186,12 @@ public class AppSettings
     public List<(string Ip, int Port)> N1mmDestinations { get; set; } = new();
     public int ContactListenPort { get; set; } = 12070;
 
+    // ── DXCC country file (cty.dat) ──────────────────────────────────────
+    /// Set once a full cty.dat has been imported/downloaded, so it reloads on the
+    /// next startup for full (~340-entity) DXCC resolution. Empty = use the built-in
+    /// curated table. Normally the cache path under Documents/IcomRigControl.
+    public string CtyDatPath { get; set; } = "";
+
     // ── DX Cluster ───────────────────────────────────────────────────────
     /// DX cluster telnet host (e.g. "dxc.nc7j.com"), port, and the callsign used
     /// to log in. Saved when you connect from the DX Cluster window.

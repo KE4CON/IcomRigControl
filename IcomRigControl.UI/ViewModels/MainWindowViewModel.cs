@@ -20,6 +20,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
 
     private readonly ActivityLogger _logger;
     private readonly SettingsService _settingsService;
+    private readonly CtyService _ctyService;
     private readonly QsoLogger _qsoLogger;
     private readonly BandRecorder _bandRecorder;
     private readonly ScopeRecorder _scopeRecorder;
@@ -153,6 +154,13 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
 
         _settingsService = new SettingsService(System.IO.Path.Combine(docsFolder, "settings.json"));
         var settings = _settingsService.Load();
+
+        // Full DXCC coverage: if a cty.dat country file was imported before, reload it
+        // now so every entity lookup (Awards, DX cluster, contest scoring) is exact.
+        // Falls back silently to the built-in curated table when none is cached.
+        _ctyService = new CtyService();
+        if (_ctyService.HasCachedFile)
+            _ctyService.LoadCachedIfPresent();
 
         Clock = new StationClockViewModel(_settingsService);
 
@@ -718,7 +726,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     [RelayCommand]
     private void OpenAwards()
     {
-        var awardsViewModel = new AwardsViewModel(_qsoLogger, _settingsService);
+        var awardsViewModel = new AwardsViewModel(_qsoLogger, _settingsService, _ctyService);
         var awardsWindow = new Views.AwardsWindow { DataContext = awardsViewModel };
         awardsWindow.Show();
     }

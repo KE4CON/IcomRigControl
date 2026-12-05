@@ -366,6 +366,34 @@ The score line is honest about what it can compute. Where a contest's real score
 ### 7.4 Per-Contact Audio
 If the Band DVR is monitoring when you log a contact, a short recording of that moment is attached to the contact, and a **♪** button appears on its log row to play it back.
 
+### 7.5 Awards and the DXCC Country File (cty.dat)
+Open the **Awards** window from the top toolbar's LOGGING group. It shows how many **DXCC
+(DX Century Club) entities**, **US states**, and **grid squares** you have worked - counted from
+this app's log plus your Ham Radio Deluxe history (if the HRD bridge is on) - with progress toward
+DXCC (100 entities) and Worked All States (50 states).
+
+To know which entity (country) a callsign belongs to, the program needs a country lookup. Out of
+the box it uses a **built-in list of about 150 common entities**, which is enough for everyday use.
+For full, exact coverage of all ~340 DXCC entities - including the special cases that only an
+official country file gets right - you can load a **cty.dat** file. This is the standard **AD1C
+country file** used across the hobby.
+
+In the Awards window, the **DXCC country file (cty.dat)** section shows which list is in use and
+gives you two buttons:
+
+| Button | What it does |
+|---|---|
+| **Import cty.dat…** | Opens a file picker so you can load a `cty.dat` file you already downloaded. The program copies it into your `Documents\IcomRigControl` folder and loads it right away. This is the reliable path. |
+| **Download latest** | Tries to fetch the newest `cty.dat` automatically from the public country-file sites. If the site blocks automatic downloads (some do), you will see a message telling you to download it by hand and use **Import** instead. |
+
+Where to get the file by hand: open **https://www.country-files.com/cty/cty.dat** in your web
+browser and save the file (the N1MM contest site carries the same data). Then click **Import
+cty.dat…** and pick the file you saved. Once loaded, the status line reads something like
+"Full DXCC: cty.dat loaded", the entity counts and "new one!" DX-cluster alerts become exact, and
+the file **reloads by itself every time you start the program** - you only import it once (refresh
+it a few times a year to keep up with new entities). If you never load one, the built-in list keeps
+working.
+
 ---
 
 ## 8. External Program Integration

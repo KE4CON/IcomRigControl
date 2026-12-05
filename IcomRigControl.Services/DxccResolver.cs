@@ -10,6 +10,17 @@ namespace IcomRigControl.Services;
 /// </summary>
 public static class DxccResolver
 {
+    /// <summary>
+    /// An optional full cty.dat country file. When set (via CtyService on startup or
+    /// an Import), <see cref="Resolve"/> consults it FIRST — exact callsign, then
+    /// longest prefix — and only falls back to the curated table below when cty.dat
+    /// has no answer. Null means "use the built-in curated ~150-entity table only".
+    /// Shared process-wide, so every consumer (AwardTracker, DX cluster, contest
+    /// scoring) upgrades to full DXCC coverage the moment a country file is loaded.
+    /// </summary>
+    public static CtyDatabase? LoadedCty { get; set; }
+
+
     // prefix -> entity. Order doesn't matter; the longest match is chosen at lookup.
     private static readonly Dictionary<string, string> Prefixes = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -106,6 +117,14 @@ public static class DxccResolver
         if (string.IsNullOrWhiteSpace(callsign)) return "Unknown";
         string call = callsign.Trim().ToUpperInvariant();
 
+        CtyDatabase? cty = LoadedCty;
+
+        // A full cty.dat carries exact-callsign entries that include the portable
+        // suffix (e.g. "=NH7RO/M"), so try the WHOLE typed call against those first,
+        // before we reduce the portable away.
+        if (cty is not null && cty.LookupExact(call) is { } exactFull)
+            return exactFull;
+
         // Portable calls: pick the side that indicates the DXCC entity. A trailing
         // qualifier (/P, /M, /MM, /QRP, /digit) doesn't change the entity, so use the
         // base call; otherwise the LOCATION prefix is the shorter side ("F/W1AW" → F;
@@ -114,11 +133,24 @@ public static class DxccResolver
         if (slash > 0)
             call = ChooseEntityPart(call[..slash], call[(slash + 1)..]);
 
-        // KG4 + 2 chars is Guantanamo Bay; KG4 + 3 chars is ordinary mainland US.
-        if (call.Length == 5 && call.StartsWith("KG4", StringComparison.Ordinal))
-            return "Guantanamo Bay";
+        // KG4 special case (per fldigi's parser): KG4 + 2 chars is Guantanamo Bay;
+        // KG4 + 3 chars (total length 6) or a bare "KG4"/4-char is ordinary mainland
+        // US. We apply this before the cty PREFIX lookup so a generic "KG4" prefix in
+        // cty.dat can't wrongly flag a 3-char KG4 call as Guantanamo.
+        if (call.StartsWith("KG4", StringComparison.Ordinal))
+        {
+            if (call.Length == 5) return "Guantanamo Bay";
+            if (call.Length is 3 or 4 or 6) return "United States";
+        }
 
-        // Longest matching prefix wins (up to 4 leading characters).
+        if (cty is not null)
+        {
+            if (cty.LookupExact(call) is { } exactReduced) return exactReduced;
+            if (cty.LookupPrefix(call) is { } prefixHit) return prefixHit;
+        }
+
+        // Fall back to the curated table: longest matching prefix wins (up to 4
+        // leading characters).
         for (int len = Math.Min(4, call.Length); len >= 1; len--)
         {
             string p = call[..len];

@@ -79,11 +79,18 @@ public class Transceiver : IAsyncDisposable
     public string DvTxMessage { get; private set; } = "";
     public DvRxCall? LastDvRxCall { get; private set; }
     public DvRxMessage? LastDvRxMessage { get; private set; }
+    // The radio's own GPS fix (last 23 00 reply) and the most recently received D-PRS station.
+    public MyPosition? LastMyPosition { get; private set; }
+    public DPrsStation? LastDPrsStation { get; private set; }
 
     /// Raised when the radio reports received DV call signs (polled or auto-output).
     public event EventHandler<DvRxCall>? DvRxCallReceived;
     /// Raised when the radio reports a received DV message.
     public event EventHandler<DvRxMessage>? DvRxMessageReceived;
+    /// Raised when the radio reports its own GPS position (reply to 23 00).
+    public event EventHandler<MyPosition>? MyPositionReceived;
+    /// Raised when the radio reports a received D-PRS station (polled or auto-output).
+    public event EventHandler<DPrsStation>? DPrsStationReceived;
 
     public event EventHandler<MeterSnapshot>? MeterUpdated;
     public event EventHandler<long>? FrequencyChanged;
@@ -363,6 +370,16 @@ public class Transceiver : IAsyncDisposable
     /// on, received call signs/messages push to us without polling.
     public Task SetAutoDvRxCallAsync(bool on, CancellationToken ct = default) =>
         _transport.WriteAsync(_builder.SetAutoDvRxCall(on), ct);
+
+    /// Ask the radio for its own GPS position (command 23 00). The reply arrives via
+    /// ApplyFrame and raises MyPositionReceived.
+    public Task ReadMyPositionAsync(CancellationToken ct = default) =>
+        _transport.WriteAsync(_builder.ReadMyPosition(), ct);
+
+    /// Ask the radio for the last received D-PRS Position record (command 20 03 01 00).
+    /// The reply arrives via ApplyFrame and raises DPrsStationReceived.
+    public Task ReadDvRxPositionAsync(CancellationToken ct = default) =>
+        _transport.WriteAsync(_builder.ReadDvRxPosition(), ct);
 
     // ── Radio controls: levels (command 14), functions (command 16), attenuator ──
     // Setting a value updates the cached state optimistically and raises the change
@@ -713,6 +730,32 @@ public class Transceiver : IAsyncDisposable
                         LastDvRxMessage = rx;
                         if (rx.HasData) DvRxMessageReceived?.Invoke(this, rx);
                     }
+                    else if (category == CivCommands.DvRxCategoryGps && block.Length >= 1)
+                    {
+                        // block[0] is the data number (00=position, 01=object, 02=item,
+                        // 03=weather); the record follows. Position/Object/Item share the
+                        // same leading call sign + symbol + position layout.
+                        byte dataNumber = block[0];
+                        if (dataNumber is CivCommands.DvGpsPosition
+                                        or CivCommands.DvGpsObject
+                                        or CivCommands.DvGpsItem)
+                        {
+                            var st = DPrsPositionCodec.DecodeDPrsStation(block.Slice(1));
+                            LastDPrsStation = st;
+                            if (st.HasData) DPrsStationReceived?.Invoke(this, st);
+                        }
+                    }
+                }
+                break;
+
+            // The radio's own GPS fix (command 23 00). The parser leaves 0x23 with no
+            // sub-command, so Data[0] is the 00 sub and the packed position follows.
+            case CivCommands.MyPositionData
+                    when frame.Data.Length >= 1 && frame.Data[0] == CivCommands.MyPositionSub:
+                {
+                    var pos = DPrsPositionCodec.DecodeMyPosition(frame.Data.AsSpan(1));
+                    LastMyPosition = pos;
+                    MyPositionReceived?.Invoke(this, pos);
                 }
                 break;
 

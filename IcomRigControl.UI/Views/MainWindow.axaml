@@ -144,6 +144,8 @@
                         <Button Classes="tool" Content="Keyer" Command="{Binding OpenCwKeyerCommand}"/>
                         <Button Classes="tool" Content="D-STAR" Command="{Binding OpenDStarCommand}"
                                 IsVisible="{Binding IsIc705}"/>
+                        <Button Classes="tool" Content="GPS / D-PRS" Command="{Binding OpenGpsDPrsCommand}"
+                                IsVisible="{Binding IsIc705}"/>
                     </WrapPanel>
                 </StackPanel>
 

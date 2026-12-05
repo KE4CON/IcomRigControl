@@ -309,4 +309,16 @@ public class CivFrameBuilder
     public byte[] SetAutoDvRxCall(bool on) =>
         Build(CivCommands.DvRxData, CivCommands.DvRxCategoryCall,
               new[] { CivCommands.DvRxAuto, on ? (byte)0x01 : (byte)0x00 });
+
+    /// Read the radio's own GPS position (command 23 00): sent with no data, the
+    /// radio replies 23 00 &lt;lat5 lon6 alt4 course2 speed3 date7&gt;.
+    public byte[] ReadMyPosition() =>
+        Build(CivCommands.MyPositionData, CivCommands.MyPositionSub);
+
+    /// Read the last received D-PRS Position record (command 20 03 01 00). The reply
+    /// arrives via ApplyFrame; when the radio's DV data output is on it also pushes
+    /// 20 03 02 00 frames as D-PRS stations are decoded.
+    public byte[] ReadDvRxPosition() =>
+        Build(CivCommands.DvRxData, CivCommands.DvRxCategoryGps,
+              new[] { CivCommands.DvRxRead, CivCommands.DvGpsPosition });
 }

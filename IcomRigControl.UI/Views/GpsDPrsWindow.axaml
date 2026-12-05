@@ -1,0 +1,98 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:IcomRigControl.UI.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="560" d:DesignHeight="640"
+        x:Class="IcomRigControl.UI.Views.GpsDPrsWindow"
+        x:DataType="vm:GpsDPrsViewModel"
+        Title="GPS / D-PRS — IC-705"
+        Width="560" Height="640"
+        Background="#1a1a1a">
+
+    <DockPanel Margin="16" LastChildFill="True">
+
+        <StackPanel DockPanel.Dock="Top" Spacing="12">
+            <TextBlock Text="GPS / D-PRS — IC-705" Foreground="#88ccff" FontSize="16" FontWeight="Bold"/>
+            <TextBlock Text="The radio's own GPS position, and D-PRS stations heard on DV. Each station links to aprs.fi (the map)."
+                       Foreground="Gray" FontSize="11" TextWrapping="Wrap"/>
+
+            <!-- My own GPS position -->
+            <Border Background="#0d0d0d" CornerRadius="6" Padding="10">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="My GPS position" Foreground="#e0e0e0" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding MyPosition}" Foreground="#00ff88" FontFamily="Courier New" FontSize="15"/>
+                    <TextBlock Text="{Binding MyDetails}" Foreground="#b0b0b0" FontSize="11" TextWrapping="Wrap"/>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Content="Read my GPS" Command="{Binding ReadMyGpsCommand}"
+                                Background="#3a6ea5" Foreground="White" Padding="10,5"/>
+                        <Button Content="Show on map" Command="{Binding OpenMyPositionMapCommand}"
+                                IsEnabled="{Binding HasMyFix}"
+                                Background="#2a2a2a" Foreground="White" Padding="10,5"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Received D-PRS stations header -->
+            <Grid ColumnDefinitions="*,Auto,Auto" >
+                <TextBlock Grid.Column="0" Text="Received D-PRS stations" Foreground="#e0e0e0"
+                           FontWeight="Bold" VerticalAlignment="Center"/>
+                <Button Grid.Column="1" Content="Read last" Command="{Binding ReadLastStationCommand}"
+                        Background="#2a2a2a" Foreground="White" Padding="10,5" Margin="0,0,8,0"/>
+                <ToggleButton Grid.Column="2" IsChecked="{Binding AutoRx}" Content="Auto RX" Padding="10,5">
+                    <ToggleButton.Styles>
+                        <Style Selector="ToggleButton">
+                            <Setter Property="Background" Value="#2a2a2a"/>
+                            <Setter Property="Foreground" Value="White"/>
+                            <Setter Property="Padding" Value="10,5"/>
+                        </Style>
+                        <Style Selector="ToggleButton:checked /template/ ContentPresenter">
+                            <Setter Property="Background" Value="#b8860b"/>
+                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                        </Style>
+                        <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
+                            <Setter Property="Background" Value="#3a3a3a"/>
+                        </Style>
+                        <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
+                            <Setter Property="Background" Value="#d4a017"/>
+                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                        </Style>
+                    </ToggleButton.Styles>
+                </ToggleButton>
+            </Grid>
+
+            <TextBlock Text="{Binding Status}" Foreground="Gray" FontSize="11" TextWrapping="Wrap"/>
+        </StackPanel>
+
+        <!-- Station list -->
+        <Border Background="#0d0d0d" CornerRadius="6" Padding="4" Margin="0,10,0,0">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ItemsControl ItemsSource="{Binding Stations}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:DPrsStationRow">
+                            <Border Background="#141414" CornerRadius="4" Padding="8" Margin="4">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <StackPanel Grid.Column="0" Spacing="2">
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <TextBlock Text="{Binding Callsign}" Foreground="#00ff88"
+                                                       FontFamily="Courier New" FontWeight="Bold"/>
+                                            <TextBlock Text="{Binding LastHeard}" Foreground="Gray" FontSize="11"/>
+                                        </StackPanel>
+                                        <TextBlock Text="{Binding Position}" Foreground="#e0e0e0"
+                                                   FontFamily="Courier New" FontSize="12"/>
+                                        <TextBlock Text="{Binding Details}" Foreground="#9a9a9a" FontSize="11"
+                                                   TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                    <Button Grid.Column="1" Content="aprs.fi" VerticalAlignment="Center"
+                                            Background="#2a2a2a" Foreground="#88ccff" Padding="10,5"
+                                            Command="{Binding $parent[ItemsControl].((vm:GpsDPrsViewModel)DataContext).OpenInAprsFiCommand}"
+                                            CommandParameter="{Binding}"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+    </DockPanel>
+</Window>

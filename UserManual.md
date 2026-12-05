@@ -26,8 +26,9 @@
 17. Feld-Hell Digital Mode (Transmit)
 18. NCDXF Beacon Monitor (Propagation by Region)
 19. D-STAR (DV) — IC-705
-20. Field / EMCOMM Deployment Notes
-21. Revision History
+20. GPS and D-PRS — IC-705
+21. Field / EMCOMM Deployment Notes
+22. Revision History
 
 ---
 
@@ -1139,13 +1140,87 @@ A dash (`—`) in a row means nothing has been received for that field yet.
 | Nothing appears in the Received panel | You must be receiving a D-STAR signal in DV mode for anything to show. Click **Read last RX**, or turn on **Auto RX**, while a D-STAR station is actually transmitting. |
 | The other station can't decode me | Confirm the radio is in **DV** mode (use **Switch radio to DV mode**), that your MY call is set, and — for a repeater — that RPT1/RPT2 match the repeater's published call signs. |
 
-### 19.10 Coming Next: GPS and D-PRS
+### 19.10 See Also: GPS and D-PRS
 
-The IC-705 has a built-in GPS receiver and can report its position over D-STAR (**D-PRS**). Reading the radio's own position and showing nearby stations that are sending D-PRS positions is the next planned addition, and will tie into the same station list and per-station map links the HF APRS window already uses.
+The IC-705 also has a built-in GPS receiver and can report its own position and nearby stations' positions over D-STAR. That is covered in its own chapter — see **Chapter 20, "GPS and D-PRS — IC-705."**
 
 ---
 
-## 20. Field / EMCOMM Deployment Notes
+## 20. GPS and D-PRS — IC-705
+
+**In a nutshell:** If your radio is an IC-705, a **GPS / D-PRS** button appears in the **DECODE & KEYER** group of the top toolbar. Click it to open a window that shows two things: **your own GPS position** (click **Read my GPS**), and a live list of **other stations' positions** that the radio hears over D-STAR (turn on **Auto RX**). Each station in the list has an **aprs.fi** button that opens that station on the aprs.fi map in your web browser, and your own position has a **Show on map** button. Like the HF APRS window, there is no map inside the program — the map is the web link. This window appears only for the IC-705 because the IC-7300 and IC-7300MK2 do not have GPS or D-PRS.
+
+### 20.1 What GPS and D-PRS Are
+
+**GPS (Global Positioning System)** is the satellite system that works out where you are on the Earth. The IC-705 has a GPS receiver built in, so it can know its own latitude and longitude without any extra equipment.
+
+**D-PRS (D-STAR Position Reporting System)** is the way a D-STAR radio sends its position to other stations along with its digital voice. It is the D-STAR cousin of **APRS (Automatic Packet Reporting System)**, the long-running ham system for sending positions over the air. When another operator's D-STAR radio sends its position, your IC-705 decodes it, and this window lists that station with where it is. Because D-PRS positions are gatewayed onto the internet by D-STAR repeaters, the same stations usually show up on the public **aprs.fi** map — which is why each station has an aprs.fi link.
+
+This window only **reads** positions — your own and others'. It never transmits, so nothing here can key the radio. Sending your own position as a beacon is a separate, later addition (see "Honest Limitations" below).
+
+### 20.2 Opening the GPS / D-PRS Window
+
+Make sure the program is set to the IC-705 (Settings → the radio model; this takes effect on restart, and the main window's model badge at the top should read "IC-705"). Then click **GPS / D-PRS** in the **DECODE & KEYER** group of the top toolbar. The window is non-modal, so it stays open beside your main dashboard.
+
+### 20.3 Reading Your Own GPS Position
+
+In the **My GPS position** box, click **Read my GPS**. The radio reports its current fix, and the window shows it in plain latitude and longitude, for example:
+
+> `40.44612°N, 87.65000°W`
+
+Below that, a details line shows any of altitude (in meters and feet), course (the direction of travel in degrees), speed, and the GPS time in UTC that the radio reported. Fields the radio does not have are simply left out.
+
+- **Show on map** opens your position on the OpenStreetMap website at those exact coordinates, in your default web browser. This button is greyed out until you have a fix.
+- If the radio has no fix yet, the box reads **"No GPS fix."** Turn the GPS on in the radio's own menu (the IC-705's **GPS** menu) and give it a minute with a clear view of the sky, then click **Read my GPS** again.
+
+### 20.4 Seeing Other Stations (Received D-PRS)
+
+The lower part of the window is a live list of stations the radio has heard sending D-PRS positions over D-STAR. There are two ways to fill it:
+
+| Control | What it does |
+|---|---|
+| **Auto RX** | Turn this toggle on and the radio pushes received positions to the window automatically as D-STAR signals come in, with no clicking. This is the normal way to use the list. Turn it off to stop the automatic updates. |
+| **Read last** | Asks the radio once for the most recent D-PRS station it decoded. Useful for a one-off check without leaving Auto RX on. |
+
+Each row in the list shows:
+
+| Item | What it means |
+|---|---|
+| **Call sign** | The station's call sign and SSID (for example `KE4CON-9`). |
+| **Time** | The local time you last heard this station. The row updates in place each time the station is heard again. |
+| **Position** | The station's latitude and longitude, in the same plain format as your own. |
+| **Details** | Altitude, course, speed, and the station's reported UTC time, when the station sent them. |
+| **aprs.fi** button | Opens that station on the aprs.fi map in your web browser. This is the "map" — there is no map inside the program. |
+
+### 20.5 How to Use It in Practice
+
+1. Confirm the model badge reads **IC-705**, and make sure the radio's GPS is on (radio menu).
+2. Click **GPS / D-PRS**.
+3. Click **Read my GPS** to confirm your own position looks right.
+4. Put the radio on a D-STAR frequency in **DV** mode where D-PRS traffic is active.
+5. Turn on **Auto RX**. As stations are heard, they appear in the list.
+6. Click a station's **aprs.fi** button to see where it is on the map and its track history.
+
+### 20.6 Honest Limitations
+
+- **IC-705 only.** GPS and D-PRS are features of the IC-705; the IC-7300 and MK2 have neither, so the button is hidden for those radios.
+- **Receive only, for now.** This window reads your own position and other stations' positions. **Transmitting** your own position as a D-PRS beacon is a separate, planned addition. (You can already beacon over HF APRS from the HF APRS window; D-PRS-over-DV transmit is the next step here.)
+- **Pending hardware confirmation of the position math.** The position fields are decoded exactly as Icom's official IC-705 CI-V reference specifies, and the decoding was verified against known coordinates, but it has not yet been confirmed end-to-end against a real IC-705's GPS output (that happens in the hardware testing session).
+- **No in-app map — by design.** Like the HF APRS window, positions link out to aprs.fi (for stations) and OpenStreetMap (for your own fix) rather than drawing a map inside the program.
+
+### 20.7 Troubleshooting
+
+| Symptom | What to do |
+|---|---|
+| There is no **GPS / D-PRS** button | The program is not set to the IC-705. Open Settings, choose IC-705 as the radio model, and restart. The top badge should read "IC-705". |
+| Status says "Connect to the radio first" | You are not connected. Connect on the main dashboard (section 1), then try again. |
+| **Read my GPS** shows "No GPS fix" | Turn on GPS in the radio's own menu and let it acquire satellites (a clear view of the sky helps). Then try again. |
+| No stations appear in the list | You must be receiving D-STAR stations that are sending D-PRS positions, in DV mode, for anything to show. Turn on **Auto RX** while D-PRS traffic is actually present. D-STAR/D-PRS activity is sparse in many areas. |
+| The **aprs.fi** page shows no track for a station | Not every D-PRS station is gatewayed to the internet, and a station heard only direct (not through an internet-linked repeater) may not be on aprs.fi. The position in the list is still what your radio decoded. |
+
+---
+
+## 21. Field / EMCOMM Deployment Notes
 
 - Resilient local QSO logging is deliberate EMCOMM-style redundancy - your log is never dependent on any external program being available.
 - The headless server mode (section 9) is designed for exactly this kind of deployment: a Pi at the radio, reachable over 44Net/AMPRNet or a local mesh/VPN, with the operator's desktop app connecting remotely.
@@ -1155,8 +1230,9 @@ The IC-705 has a built-in GPS receiver and can report its position over D-STAR (
 
 ---
 
-## 21. Revision History
+## 22. Revision History
 
+2026-12-05: Added Chapter 20, "GPS and D-PRS — IC-705" - a new **GPS / D-PRS** button in the DECODE & KEYER group (shown only when the radio model is IC-705) opens a receive-only window that reads the radio's own built-in GPS position (plain latitude/longitude plus altitude, course, speed, and UTC time, with a Show-on-map link to OpenStreetMap) and shows a live list of other stations heard sending D-PRS positions over D-STAR, each with an aprs.fi map link and updated in place as they are heard (Auto RX toggle, or a one-off Read last). Documents what GPS and D-PRS are, reading your own fix, the received-station list, step-by-step use, the honest limitations (receive only for now, IC-705 only, position math byte-correct per the IC-705 CI-V reference but pending real-hardware confirmation, no in-app map by design), and a troubleshooting table. Completes the GPS/D-PRS half of the IC-705 D-STAR scope reversal. Chapters 21 (Field / EMCOMM) and 22 (Revision History) renumbered accordingly.
 2026-07-14: Initial manual created, covering Phases 1 through 8f.
 2026-07-17: Full rewrite covering Phase 8's complete state, Phase 9, and Phase 10.
 2026-08-15: Added Section 13, "Running Alongside Other Programs (Sharing One Radio)" - CAT/CI-V port-sharing options (own-the-radio, OmniRig, com0com + splitter, IC-7300MK2 dual ports) and the separate UDP log-sharing path. Named the concrete splitter tools (hub4com, VSPE) and clarified that CT-17/microHAM hardware solves a different problem.

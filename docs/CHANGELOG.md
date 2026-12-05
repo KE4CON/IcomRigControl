@@ -8,6 +8,35 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-05
 
+### RTTY/CW contest operating ergonomics
+
+The QSO Logger's Contest Mode now helps you run faster and cleaner — live feedback as you
+type, callsign completion, and programmable exchange macros. The DSP for RTTY/CW already
+existed; this adds the operating aids on top. All grounded and testable.
+
+- **Live dupe / new-multiplier banner** — as you type a callsign (and the received exchange),
+  a colored line shows where you stand *before* logging: red "DUPE — already worked on 20M",
+  gold "★ NEW — new multiplier!", or green "✓ new station". The multiplier test reuses the
+  exact scoring logic that tallies the finished log (new public `ContestScoreCalculator.
+  ScopedMultiplierKeys` / `WouldBeNewMultiplier`), so the prediction and the score always agree.
+- **Super-Check-Partial (SCP)** — a row of full-callsign suggestions that contain what you've
+  typed, drawn from your own log plus an optional **MASTER.SCP** master list. Click one to fill
+  the callsign box. New pure `SuperCheckPartial` matcher (exact → begins-with → contains, shorter
+  first) and `MasterScpStore` (import/cache/best-effort-download, same honest posture as the
+  cty.dat loader; download-by-hand fallback to supercheckpartial.com).
+- **Function-key macros (F1-F8)** — eight editable canned messages with placeholders
+  ([MYCALL] [CALL] [RST] [SERIAL] [NR] [EXCH] [NAME]) expanded live by the new pure
+  `ContestMacroExpander`; click a key to expand against the current contact and copy to the
+  clipboard, then paste into the RTTY transmit box to send. A misspelled placeholder is left
+  visible rather than silently blanked. Macros persist in settings (load-then-modify).
+- Added a **Callsign** field to Settings → My Station (feeds `[MYCALL]`).
+- Storage is unchanged: every contest contact still writes through to the standard ADIF session
+  log in `Documents\IcomRigControl\Logs\` — these are operating aids, not a new data store.
+
+17 new tests (macro expansion incl. serial padding / unknown-placeholder / empty context; SCP
+ranking + dedup + max; MASTER.SCP parse/import round-trip; new-multiplier matches the scorer).
+Full suite 898 green, 0 warnings, no new NuGet. User Manual §7.3; Settings gains the callsign box.
+
 ### Satellite world ground-track map (follow-on PR)
 
 A **World map** button at the top of the Satellite window opens a flat world map for the

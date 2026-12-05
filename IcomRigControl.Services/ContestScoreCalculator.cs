@@ -39,11 +39,8 @@ public static class ContestScoreCalculator
             totalPoints += contest.PointsForMode(qso.Mode);
             qsoCount++;
 
-            foreach (var key in MultiplierKeys(contest.MultiplierStrategy, qso))
-            {
-                if (string.IsNullOrWhiteSpace(key)) continue;
-                multipliers.Add(ScopeKey(contest.MultiplierScope, qso, key));
-            }
+            foreach (var scopedKey in ScopedMultiplierKeys(contest, qso))
+                multipliers.Add(scopedKey);
         }
 
         int? claimedScore = contest.ClaimedScoreValid
@@ -52,6 +49,40 @@ public static class ContestScoreCalculator
 
         return new ContestScoreResult(
             totalPoints, qsoCount, multipliers, contest.MultiplierLabel, claimedScore, contest.ScoreNote);
+    }
+
+    /// <summary>
+    /// The SCOPED, non-blank multiplier keys a single QSO contributes under a contest's
+    /// strategy and scope — the exact keys <see cref="CalculateScore"/> counts. Public so
+    /// the logger can answer "would working this station be a NEW multiplier?" live, using
+    /// the identical logic that scores the finished log (never a separate, drifting copy).
+    /// </summary>
+    public static IEnumerable<string> ScopedMultiplierKeys(ContestDefinition contest, QsoRecord qso)
+    {
+        foreach (var key in MultiplierKeys(contest.MultiplierStrategy, qso))
+        {
+            if (string.IsNullOrWhiteSpace(key)) continue;
+            yield return ScopeKey(contest.MultiplierScope, qso, key);
+        }
+    }
+
+    /// <summary>
+    /// True when a prospective QSO (callsign/band/mode/received-exchange, already captured
+    /// on <paramref name="prospective"/>) would bring in at least one multiplier key not
+    /// present anywhere in <paramref name="existingQsos"/>. False when the contest has no
+    /// multipliers or the QSO adds none. Used for the live "★ new multiplier" indicator.
+    /// </summary>
+    public static bool WouldBeNewMultiplier(
+        ContestDefinition contest, IEnumerable<QsoRecord> existingQsos, QsoRecord prospective)
+    {
+        var worked = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var qso in existingQsos)
+            foreach (var key in ScopedMultiplierKeys(contest, qso))
+                worked.Add(key);
+
+        foreach (var key in ScopedMultiplierKeys(contest, prospective))
+            if (!worked.Contains(key)) return true;
+        return false;
     }
 
     /// The raw (unscoped) multiplier keys a single QSO contributes under a strategy.

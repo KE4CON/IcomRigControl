@@ -70,6 +70,9 @@ public partial class SettingsViewModel : ViewModelBase
     // Used to pre-fill contest exchanges and for location-derived features. Set
     // explicitly (not inferred from the callsign — a 4-land call can live anywhere).
     [ObservableProperty]
+    private string _myCallsign = "";
+
+    [ObservableProperty]
     private string _myState = "";
 
     [ObservableProperty]
@@ -234,6 +237,7 @@ public partial class SettingsViewModel : ViewModelBase
         if (UseCustomLightBackground)
             CustomLightBackgroundColor = Color.Parse(settings.CustomLightBackground);
 
+        MyCallsign = settings.MyCallsign;
         MyState = settings.MyState;
         MySection = settings.MySection;
         MyGrid = settings.MyGrid;
@@ -302,6 +306,7 @@ public partial class SettingsViewModel : ViewModelBase
             var settings = _settingsService.Load();
             settings.RadioModel = SelectedRadioModel;
 
+            settings.MyCallsign = (MyCallsign ?? "").Trim().ToUpperInvariant();
             settings.MyState = (MyState ?? "").Trim().ToUpperInvariant();
             settings.MySection = (MySection ?? "").Trim().ToUpperInvariant();
             settings.MyGrid = (MyGrid ?? "").Trim();

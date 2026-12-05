@@ -1372,6 +1372,27 @@ architectural change. See memory [[feature-expansion-2026-12]].
   (§18.6) explains it in full — both per the user's request. 15 tests; suite 913 green; 0-warning;
   NO new NuGet. This is a deliberate, documented exception to the no-in-app-map stance (like the
   satellite map), for propagation where "which part of the world is open" is the whole point.
+- MULTI-MANUFACTURER / OTHER-RADIO SUPPORT (Yaesu, Kenwood, Elecraft, non-scope Icoms, etc.) —
+  CONSIDERED AND PARKED 2026-12-05 (user asked "how hard would it be to add other radios?"; user:
+  "we won't be doing it now, but let's not forget it … so we have a record"). NOT scheduled; needs
+  an explicit go, and must obey the testability principle (only claim support for a radio that can
+  be tested on real hardware). Effort by tier: (1) Another SCOPE-CLASS Icom (IC-7610 / IC-9700 /
+  IC-7851) = EASY — same CI-V command/sub-command set incl. the scope commands; work is just the
+  CI-V address + byte-for-byte meter-scaling verification + scope-format check (same never-guess gate
+  as the IC-705). (2) A NON-scope Icom (IC-7100 / IC-718) = EASY to control but NO waterfall (no
+  spectrum stream), so the app's headline feature is absent. (3) Yaesu / Kenwood / Elecraft via
+  HAMLIB = MODERATE and the RIGHT path (matches the existing "delegate the generic tier to Hamlib,
+  don't hand-code untested CAT" decision): introduce an IRig interface seam (today's Transceiver
+  becomes IcomCivRig; add a HamlibRig that is a rigctld CLIENT — the mirror of the rigctld SERVER we
+  already ship), after which each Hamlib-supported radio is ~free. The layered architecture keeps
+  this bounded (the UI/Services would bind to IRig, not the concrete Transceiver). (4) Hand-coding
+  native Yaesu/Kenwood CAT ourselves = HARD and explicitly DISCOURAGED (unverifiable breadth, the
+  opposite of this project's honesty discipline). KEY CAVEAT that changes the product's character:
+  the headline SDR WATERFALL exists only on the scope-class Icoms (CI-V scope commands); most Yaesu/
+  Kenwood HF rigs don't stream a panadapter and Hamlib doesn't carry one, so a Hamlib tier gives
+  control-only (freq/mode/PTT/basic S-meter) with NO waterfall/Band-DVR/click-to-tune on those
+  radios — it would be clearly marked "control only, no scope," sitting BESIDE the three fully-tested,
+  full-waterfall Icoms, never replacing them. See [[multiradio-future]].
 - (add other parked ideas here as they come up, with a one-line rationale.)
 ## NuGet Packages (list here BEFORE adding — see "What NOT to do")
 - Avalonia 12.x (UI), CommunityToolkit.Mvvm (MVVM).

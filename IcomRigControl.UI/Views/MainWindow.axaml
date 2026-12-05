@@ -142,6 +142,8 @@
                         <Button Classes="tool" Content="MT63 Transmit" Command="{Binding OpenMt63TransmitCommand}"/>
                         <Button Classes="tool" Content="Feld-Hell Transmit" Command="{Binding OpenFeldHellTransmitCommand}"/>
                         <Button Classes="tool" Content="Keyer" Command="{Binding OpenCwKeyerCommand}"/>
+                        <Button Classes="tool" Content="D-STAR" Command="{Binding OpenDStarCommand}"
+                                IsVisible="{Binding IsIc705}"/>
                     </WrapPanel>
                 </StackPanel>
 

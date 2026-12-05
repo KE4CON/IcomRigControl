@@ -8,6 +8,35 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-04
 
+### D-STAR (DV) support for the IC-705 — call-sign routing, message, RX decode
+
+The IC-705 now has a **D-STAR** window (dashboard DECODE & KEYER group, shown only when the
+selected radio is an IC-705). This **reverses** the earlier "D-STAR deliberately left out"
+scope note — the user asked for it, and it's testable because the user owns a real IC-705.
+
+- **Grounded, not guessed**: every CI-V byte was extracted from the official IC-705 CI-V
+  Reference ("Command formats," pp. 22-25), not assumed — DV MY call = `1F 00`, TX call signs
+  UR/R1/R2 = `1F 01`, TX message = `1F 02`, RX call-sign data = `20 00`, RX message = `20 01`,
+  auto-RX output = `20 00 00`.
+- **New `DStarCodec`** (CivEngine, pure): ASCII encode/decode for the fixed-width call-sign
+  (8), note (4), and message (20) fields — upper-cased, invalid characters dropped,
+  space-padded; `0xFF` "not received" fill treated as blank.
+- **New `DStarRxDecoder`** (CivEngine, pure): decodes received DV call signs
+  (caller/note/called/RPT1/RPT2) and the received message from the radio's `20 00` / `20 01`
+  blocks; defensive (short/garbled → "no data", never throws).
+- **`CivFrameBuilder`**: `SetDvMyCall`, `SetDvTxCalls`, `SetDvTxMessage`, `ReadDvRxCall`,
+  `ReadDvRxMessage`, `SetAutoDvRxCall`. **`Transceiver`**: the matching async methods, cached
+  DV state, and `DvRxCallReceived` / `DvRxMessageReceived` events (parsed from incoming `20`
+  frames in `ApplyFrame`).
+- **D-STAR window** (`DStarViewModel` + `DStarWindow`): switch to DV mode; set MY call + note,
+  UR/RPT1/RPT2 (with a one-click **Simplex CQ** that sets UR=CQCQCQ), and the TX message; a
+  live **Received** panel (caller / called / repeaters / message) with **Read last RX** and an
+  **Auto RX** toggle. DV routing persists in `AppSettings` (load-then-modify).
+- Tests: +16 (codec round-trips, exact builder frames, RX decode incl. all-0xFF "no data" and
+  short-block safety). Suite **810 green**; 0-warning build. No new NuGet.
+- **Honest limitation** (shown in the window + manual): the TX frames are byte-correct per the
+  reference but are **pending confirmation on real IC-705 hardware**. GPS / D-PRS is the next PR.
+
 ### NCDXF beacon monitor (propagation by region)
 
 A new **Beacons** window (top toolbar, DX & PROPAGATION group) that follows the

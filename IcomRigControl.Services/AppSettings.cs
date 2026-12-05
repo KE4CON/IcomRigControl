@@ -219,4 +219,14 @@ public class AppSettings
         "QRZ? DE MYCALL",
         "", "", "", ""
     };
+
+    // ── D-STAR / DV (IC-705) call-sign routing + message ────────────────
+    /// Last-used DV call signs and TX message, so the D-STAR window restores your
+    /// routing between sessions. UR defaults to CQCQCQ (a simplex/local DV call).
+    public string DStarMyCall { get; set; } = "";
+    public string DStarMyNote { get; set; } = "";
+    public string DStarUrCall { get; set; } = "CQCQCQ";
+    public string DStarRpt1 { get; set; } = "";
+    public string DStarRpt2 { get; set; } = "";
+    public string DStarTxMessage { get; set; } = "";
 }

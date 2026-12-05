@@ -121,4 +121,28 @@ public static class CivCommands
     // Generic function on/off data bytes
     public const byte FuncOff          = 0x00;
     public const byte FuncOn           = 0x01;
+
+    // ── D-STAR / DV (IC-705 only) ──────────────────────────────────────────────
+    // Verified byte-for-byte against the official IC-705 CI-V Reference Guide,
+    // "Command formats" section (pp. 22-25); NOT assumed — see CLAUDE.md "SCOPE
+    // REVERSAL 2026-12-04" for the full grounded command map.
+    public const byte DvCallSign       = 0x1F; // D-STAR call-sign / message set-read
+    public const byte DvMyCall         = 0x00; // 1F 00: MY call (8) + note (4) ASCII
+    public const byte DvTxCalls        = 0x01; // 1F 01: UR(8)+R1(8)+R2(8) ASCII
+    public const byte DvTxMessage      = 0x02; // 1F 02: TX message (<=20 ASCII); FF stops
+    public const byte DvRxData         = 0x20; // D-STAR RX call/message/status + GPS
+    public const byte DvRxCategoryCall = 0x00; // 20 00 xx: RX call-sign data
+    public const byte DvRxCategoryMsg  = 0x01; // 20 01 xx: RX message
+    public const byte DvRxCategoryStat = 0x02; // 20 02 xx: RX status
+    public const byte DvRxCategoryGps  = 0x03; // 20 03 xx: GPS/D-PRS received data
+    public const byte DvRxAuto         = 0x00; // ...00: auto-output on/off (20 00 00)
+    public const byte DvRxRead         = 0x01; // ...01: polled read
+    public const byte DvRxTransceive   = 0x02; // ...02: radio's auto-output frame
+    public const byte MyPositionData   = 0x23; // 23 00: read/write the radio's own GPS position
+    public const byte MyPositionSub    = 0x00;
+
+    // D-STAR ASCII field lengths (fixed, per the reference).
+    public const int DvCallLength      = 8;  // one call sign field
+    public const int DvNoteLength      = 4;  // MY-call note
+    public const int DvMessageLength   = 20; // TX message
 }

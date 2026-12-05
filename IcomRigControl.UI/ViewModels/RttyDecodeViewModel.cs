@@ -20,6 +20,8 @@ public partial class RttyDecodeViewModel : ViewModelBase, IAsyncDisposable
     private const int MaxTextLength = 4000;
 
     private readonly SettingsService _settingsService;
+    private readonly Transceiver _transceiver;
+    private readonly IAudioPlayer _audioPlayer;
     private readonly AudioTransmitter _transmitter;
     private readonly LiveRttyTransmitter _liveTransmitter;
     private RttyDecodeService? _service;
@@ -36,9 +38,20 @@ public partial class RttyDecodeViewModel : ViewModelBase, IAsyncDisposable
     public RttyDecodeViewModel(SettingsService settingsService, Transceiver transceiver, IAudioPlayer audioPlayer)
     {
         _settingsService = settingsService;
+        _transceiver = transceiver;
+        _audioPlayer = audioPlayer;
         _transmitter = new AudioTransmitter(transceiver, audioPlayer);
         _liveTransmitter = new LiveRttyTransmitter(transceiver, AudioDevices.CreateStreamOutput());
         _reverse = settingsService.Load().RttyReverse;
+    }
+
+    /// Open the shared auto-drive / ALC calibration window (sets the TX-audio drive so the
+    /// radio's ALC reads clean for the in-app digital modes).
+    [RelayCommand]
+    private void OpenDriveCalibration()
+    {
+        var vm = new AutoDriveViewModel(_settingsService, _transceiver, _audioPlayer);
+        new Views.AutoDriveWindow { DataContext = vm }.Show();
     }
 
     // Live mode: hold the transmitter keyed and stream characters as they're typed.
@@ -133,6 +146,7 @@ public partial class RttyDecodeViewModel : ViewModelBase, IAsyncDisposable
         {
             var settings = _settingsService.Load();
             string? device = string.IsNullOrWhiteSpace(settings.AudioOutputDeviceName) ? null : settings.AudioOutputDeviceName;
+            _transmitter.Gain = settings.TxDriveGain; // apply the auto-drive/ALC calibration
 
             // "\r\n" idle diddle + message; RttyProfile defaults to 45.45 baud / 170 Hz.
             float[] audio = RttyModulator.Modulate(text + "\r\n", RttyProfile.Hf45Baud);

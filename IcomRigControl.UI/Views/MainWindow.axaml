@@ -489,6 +489,9 @@
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
+                            <Button Classes="tool" Content="Calibrate Drive (ALC)…" Command="{Binding OpenAutoDriveCommand}"
+                                    HorizontalAlignment="Stretch" Margin="0,6,0,0"
+                                    ToolTip.Tip="Auto-set the transmit audio drive for the in-app digital modes so the radio's ALC reads clean. Keys the radio with a test tone — use a dummy load."/>
                         </StackPanel>
                     </Border>
                 </Grid>

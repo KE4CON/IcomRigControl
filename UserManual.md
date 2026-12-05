@@ -183,8 +183,9 @@ close it. Inside the drawer:
 The sliders and buttons show the radio's **current** settings when you connect,
 and moving them sends the change to the radio over CI-V. **ALC is read-only** - it
 is shown on the meter strip (2.8) as a meter, not a knob, because the radio does
-not accept an ALC setting; for digital modes you lower **RF power** or **Mic
-gain** until the ALC meter barely moves.
+not accept an ALC setting; for digital modes you lower the transmit **drive**
+until the ALC meter barely moves. The **Calibrate Drive (ALC)** button (below the
+Transmit sliders) can do that for you automatically - see 2.9.1.
 
 > **Please note (honesty gate).** The level and function commands are sent using
 > the exact CI-V bytes from Icom's official reference, but the full set has not
@@ -192,6 +193,63 @@ gain** until the ALC meter barely moves.
 > particular control does not behave as expected on your rig, that is the item to
 > report - the frequency, mode, PTT, meters, and waterfall paths are already
 > confirmed on real hardware.
+
+### 2.9.1 Calibrate Drive (ALC) - automatic digital-mode drive setting
+**In a nutshell:** for the built-in digital modes (RTTY, PSK, MT63, Feld-Hell),
+one click finds the right transmit audio level for you so your signal is clean,
+instead of nudging a slider by trial and error.
+
+**What "ALC" (Automatic Level Control) means.** ALC is the radio's own meter that
+shows how hard the transmit audio is pushing the transmitter. On a digital mode
+you want that meter **barely moving** - a steady tone of drive with just a flicker
+of ALC. If the ALC swings up, the audio is too loud: the transmitter "flat-tops"
+and splatters across the band, which other operators hear as a wide, dirty signal.
+The fix is to lower the **drive** (the loudness of the audio the app sends to the
+radio) until the ALC settles down. **You do not "set" the ALC** - it is a readout,
+not a control. You set the drive; the ALC just tells you whether you got it right.
+
+**What the button does.** The **Calibrate Drive (ALC)** button - in the Radio
+Controls drawer under the Transmit sliders, and also in each digital-mode window
+(RTTY, PSK31, MT63, Feld-Hell) - opens a small **Auto-Drive / ALC Calibration**
+window. When you click **Start calibration**, the app briefly **keys your radio**
+with a steady test tone, reads the ALC meter, and automatically lowers the drive
+step by step until the ALC reads clean. It then **saves** that drive level, and
+every built-in digital mode uses it from then on.
+
+**Because it transmits, do this safely:**
+
+1. Connect the radio to a **dummy load** (a device that absorbs your transmit
+   power so you are not actually on the air during the test). This is the safe,
+   courteous way to transmit a test tone.
+2. Set the radio to a digital mode (for example **USB** for PSK/RTTY).
+3. Make sure the red **TX-inhibit** banner is **off** (if it is on, the app will
+   refuse to key and tell you so).
+4. Open **Calibrate Drive (ALC)** and read the orange warning.
+5. Click **Start calibration** and wait a few seconds. The window shows each test
+   ("At 50% drive the ALC read 8%...") as it works.
+6. When it finishes it shows the result, for example "Done - drive set to 42%
+   (ALC ~4%)." You are done; the setting is saved.
+
+**The other buttons.** **Cancel** stops a calibration in progress (nothing is
+changed). **Reset to 100%** undoes a calibration and puts the drive back to full,
+in case you want to start over. The **Current drive** number at the top shows the
+level that is saved right now.
+
+**What the results mean (Troubleshooting):**
+
+| What you see | What it means / what to do |
+| --- | --- |
+| "Done - drive set to NN%..." | Success. That drive level is saved and used by all digital modes. |
+| "Even 3% drive still over-drives..." | The audio reaching the radio is too hot even at the lowest setting. Turn **down** the radio's own **USB MOD** (or microphone/data input) level in its menu, then run Calibrate Drive again. |
+| "Couldn't key the radio (TX is inhibited)." | The TX-inhibit guard is on. Turn it off (clear the red banner) and try again. |
+| "Calibration canceled." | You pressed Cancel; nothing changed. |
+
+> **Please note (honesty gate).** The calibration keys the radio and reads the ALC
+> meter using Icom's official CI-V meter command, but the exact target level and
+> test-tone settings have not yet been fine-tuned against a real radio on the
+> bench. Use a dummy load, and if the result looks off for your rig, that is the
+> item to report. The loop only needs to tell "ALC barely moving" from "ALC
+> climbing," so it still does the right thing even before that fine-tuning.
 
 ### 2.10 Activity Log, APRS Beacon, and Integrations
 Also inside the Radio Controls drawer (below the sliders) are:

@@ -8,6 +8,30 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-04
 
+### Auto-drive / ALC calibration — the Calibrate Drive UI (part 2 of 2)
+
+The user-facing half: a one-click **Calibrate Drive (ALC)** that auto-sets the transmit audio
+drive for the in-app digital modes so the radio's ALC reads clean (barely flickering).
+
+- **New Auto-Drive / ALC Calibration window** (`AutoDriveViewModel` + `AutoDriveWindow`): a
+  clear "this keys your transmitter — use a dummy load" warning, a **Start calibration** button
+  that runs the part-1 search loop (keys a test tone, reads ALC, lowers drive until clean) with
+  live per-step status, **Cancel**, and **Reset to 100%** (undo). On success it saves the drive
+  gain to `AppSettings.TxDriveGain` (load-then-modify) and shows the result; it refuses when
+  TX-inhibit is on. Reports Converged / FloorReached (lower the radio's USB MOD level) /
+  Inhibited / Aborted.
+- **Entry points (both, per the plan):** a **Calibrate Drive (ALC)…** button in the control
+  panel's Transmit section AND in each digital-mode window — RTTY, PSK31, MT63, Feld-Hell.
+- **The calibrated drive actually applies:** each digital-mode transmit now sets
+  `AudioTransmitter.Gain = TxDriveGain` just before sending, so the saved level takes effect
+  live across RTTY/PSK/MT63/Feld-Hell (CW uses the radio's own CI-V keyer, so it has no audio
+  drive to calibrate).
+- Honesty gate carried through to the window and User Manual §2.9.1: byte-correct per the IC-705
+  reference, but the target ALC + tone params aren't yet fine-tuned on real hardware (the loop
+  only needs "barely moving vs. climbing", so it still does the right thing).
+- Full suite 730 green; no new NuGet deps. Docs: User Manual §2.9 + new §2.9.1, this entry,
+  CLAUDE.md roadmap entry marked part-2 done.
+
 ### Auto-drive / ALC calibration — the closed-loop engine (part 1 of 2)
 
 Groundwork for **auto-calibrating the transmit drive** for the in-app digital modes so the

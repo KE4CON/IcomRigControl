@@ -22,6 +22,8 @@ public partial class PskDecodeViewModel : ViewModelBase, IAsyncDisposable
     private const int MaxTextLength = 4000;
 
     private readonly SettingsService _settingsService;
+    private readonly Transceiver _transceiver;
+    private readonly IAudioPlayer _audioPlayer;
     private readonly AudioTransmitter _transmitter;
     private PskDecodeService? _service;
 
@@ -44,10 +46,20 @@ public partial class PskDecodeViewModel : ViewModelBase, IAsyncDisposable
     public PskDecodeViewModel(SettingsService settingsService, Transceiver transceiver, IAudioPlayer audioPlayer)
     {
         _settingsService = settingsService;
+        _transceiver = transceiver;
+        _audioPlayer = audioPlayer;
         _transmitter = new AudioTransmitter(transceiver, audioPlayer);
         var settings = settingsService.Load();
         _centerHz = settings.PskCenterHz;
         _selectedSpeed = LabelFor(settings.PskBaud, settings.PskQpsk);
+    }
+
+    /// Open the shared auto-drive / ALC calibration window.
+    [RelayCommand]
+    private void OpenDriveCalibration()
+    {
+        var vm = new AutoDriveViewModel(_settingsService, _transceiver, _audioPlayer);
+        new Views.AutoDriveWindow { DataContext = vm }.Show();
     }
 
     private static double BaudForLabel(string label) => label switch
@@ -116,6 +128,7 @@ public partial class PskDecodeViewModel : ViewModelBase, IAsyncDisposable
         {
             var settings = _settingsService.Load();
             string? device = string.IsNullOrWhiteSpace(settings.AudioOutputDeviceName) ? null : settings.AudioOutputDeviceName;
+            _transmitter.Gain = settings.TxDriveGain; // apply the auto-drive/ALC calibration
 
             float[] audio = PskModulator.Modulate(text, BuildProfile());
             Status = $"Transmitting {SelectedSpeed}…";

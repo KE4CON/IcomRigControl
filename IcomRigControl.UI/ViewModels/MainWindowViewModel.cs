@@ -880,6 +880,13 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     }
 
     [RelayCommand]
+    private void OpenAutoDrive()
+    {
+        var vm = new AutoDriveViewModel(_settingsService, _transceiver, _audioPlayer);
+        new Views.AutoDriveWindow { DataContext = vm }.Show();
+    }
+
+    [RelayCommand]
     private void OpenAprsReceive()
     {
         if (_aprsBeaconService == null) return;

@@ -21,6 +21,8 @@ public partial class FeldHellTransmitViewModel : ViewModelBase
     private const int MaxTextLength = 4000;
 
     private readonly SettingsService _settingsService;
+    private readonly Transceiver _transceiver;
+    private readonly IAudioPlayer _audioPlayer;
     private readonly AudioTransmitter _transmitter;
 
     [ObservableProperty] private string _sendText = "";
@@ -33,8 +35,18 @@ public partial class FeldHellTransmitViewModel : ViewModelBase
     public FeldHellTransmitViewModel(SettingsService settingsService, Transceiver transceiver, IAudioPlayer audioPlayer)
     {
         _settingsService = settingsService;
+        _transceiver = transceiver;
+        _audioPlayer = audioPlayer;
         _transmitter = new AudioTransmitter(transceiver, audioPlayer);
         _centerHz = settingsService.Load().FeldHellCenterHz;
+    }
+
+    /// Open the shared auto-drive / ALC calibration window.
+    [RelayCommand]
+    private void OpenDriveCalibration()
+    {
+        var vm = new AutoDriveViewModel(_settingsService, _transceiver, _audioPlayer);
+        new Views.AutoDriveWindow { DataContext = vm }.Show();
     }
 
     /// Paints the typed text as Feld-Hell audio and transmits it in one shot (keys PTT, plays,
@@ -52,6 +64,7 @@ public partial class FeldHellTransmitViewModel : ViewModelBase
 
             string? device = string.IsNullOrWhiteSpace(settings.AudioOutputDeviceName)
                 ? null : settings.AudioOutputDeviceName;
+            _transmitter.Gain = settings.TxDriveGain; // apply the auto-drive/ALC calibration
 
             var mod = new FeldHellModulator(new FeldHellProfile(CenterHz));
             float[] audio = mod.Modulate(text, 44100);

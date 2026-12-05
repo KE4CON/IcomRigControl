@@ -1012,7 +1012,7 @@ These are the bigger "light years" ideas explicitly deferred to a version 2. Do 
   The only gap is contest-operating ergonomics on top: sent/received serial-number tracking,
   F-key exchange macros, dupe + multiplier checking, super-check-partial. Small-to-moderate; a
   logging/UI refinement, not new signal work.
-- AUTO-DRIVE / ALC CALIBRATION (for digital modes) — IN PROGRESS 2026-12-04 (user asked
+- AUTO-DRIVE / ALC CALIBRATION (for digital modes) — IMPLEMENTED 2026-12-04 (user asked
   "is there a way to set the ALC automatically for digital modes", approved adding it after the
   control panel landed). CLARIFICATION (never-guess): ALC is a READ-ONLY meter (CI-V 15 13),
   NOT a settable control — you cannot "set the ALC". What this feature does is auto-calibrate
@@ -1035,11 +1035,17 @@ These are the bigger "light years" ideas explicitly deferred to a version 2. Do 
   (keys via AudioTransmitter, reads Transceiver.AlcLevel off the meter poll, refuses when
   TransmitInhibited since a non-transmitting radio reads ~0 ALC and would look falsely clean);
   GenerateTone helper. Reports Converged/FloorReached/Inhibited/Aborted; caps keyings. 11 tests,
-  suite 730. PART 2 TODO: UI — a "Calibrate drive" button in each digital-mode window AND the
-  control panel, with a keys-the-radio warning + progress, that runs the probe loop and
-  applies+persists the resulting gain (seed each window's AudioTransmitter.Gain from
-  AppSettings.TxDriveGain). Confirm target ALC + tone params against real hardware in the live
-  session.
+  suite 730. PART 2 DONE 2026-12-04 (UI): AutoDriveViewModel + AutoDriveWindow — a keys-the-radio
+  warning (use a dummy load), Start (runs the probe loop with live per-step status), Cancel, and
+  Reset-to-100%; on success persists AppSettings.TxDriveGain (load-then-modify) and reports
+  Converged/FloorReached/Inhibited/Aborted; refuses when TransmitInhibited. Entry points BOTH:
+  a "Calibrate Drive (ALC)…" button in the control panel's Transmit section AND in each
+  digital-mode window (RTTY/PSK/MT63/Feld-Hell). Each mode's transmit now sets
+  _transmitter.Gain = TxDriveGain just before sending, so the saved drive applies live (CW is
+  CI-V keyer, no audio drive). Suite 730, no new deps. User Manual §2.9 + new §2.9.1. REMAINING:
+  confirm the target ALC + tone params (1500 Hz / 1.2 s, target 0.05 ±0.03) against a real IC-705
+  in the hardware session; wire the optional RF-power (14 0A) trim only if drive-only proves
+  insufficient.
 - (add other parked ideas here as they come up, with a one-line rationale.)
 ## NuGet Packages (list here BEFORE adding — see "What NOT to do")
 - Avalonia 12.x (UI), CommunityToolkit.Mvvm (MVVM).

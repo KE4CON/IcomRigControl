@@ -20,6 +20,8 @@ public partial class Mt63TransmitViewModel : ViewModelBase
     private const int MaxTextLength = 4000;
 
     private readonly SettingsService _settingsService;
+    private readonly Transceiver _transceiver;
+    private readonly IAudioPlayer _audioPlayer;
     private readonly AudioTransmitter _transmitter;
 
     [ObservableProperty] private string _sendText = "";
@@ -38,10 +40,20 @@ public partial class Mt63TransmitViewModel : ViewModelBase
     public Mt63TransmitViewModel(SettingsService settingsService, Transceiver transceiver, IAudioPlayer audioPlayer)
     {
         _settingsService = settingsService;
+        _transceiver = transceiver;
+        _audioPlayer = audioPlayer;
         _transmitter = new AudioTransmitter(transceiver, audioPlayer);
         var settings = settingsService.Load();
         _selectedBandwidth = settings.Mt63BandwidthHz is 500 or 1000 or 2000 ? settings.Mt63BandwidthHz : 1000;
         _selectedInterleave = settings.Mt63LongInterleave ? "Long" : "Short";
+    }
+
+    /// Open the shared auto-drive / ALC calibration window.
+    [RelayCommand]
+    private void OpenDriveCalibration()
+    {
+        var vm = new AutoDriveViewModel(_settingsService, _transceiver, _audioPlayer);
+        new Views.AutoDriveWindow { DataContext = vm }.Show();
     }
 
     private bool LongInterleave => SelectedInterleave == "Long";
@@ -64,6 +76,7 @@ public partial class Mt63TransmitViewModel : ViewModelBase
 
             string? device = string.IsNullOrWhiteSpace(settings.AudioOutputDeviceName)
                 ? null : settings.AudioOutputDeviceName;
+            _transmitter.Gain = settings.TxDriveGain; // apply the auto-drive/ALC calibration
 
             float[] audio = Mt63Transmit.TextToAudio(text, BuildProfile(), 44100, out _);
             IsSending = true;

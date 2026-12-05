@@ -26,6 +26,9 @@
 
             <Button Content="Clear" Command="{Binding ClearCommand}"
                     Background="#2a2a2a" Foreground="White" Padding="12,6" Margin="12,0,0,0"/>
+            <Button Content="Calibrate Drive…" Command="{Binding OpenDriveCalibrationCommand}"
+                    Background="#2a2a2a" Foreground="White" Padding="12,6" Margin="4,0,0,0"
+                    ToolTip.Tip="Auto-set the transmit audio drive so the radio's ALC reads clean. Keys the radio with a test tone — use a dummy load."/>
         </StackPanel>
 
         <Border Grid.Row="1" Background="#0d0d0d" CornerRadius="6" Padding="10">

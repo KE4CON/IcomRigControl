@@ -43,6 +43,26 @@ public class Transceiver : IAsyncDisposable
     public double SupplyVoltage { get; private set; }
     public double CurrentDraw { get; private set; }
 
+    // ── Radio control state (command 14 levels, command 16 functions, attenuator) ──
+    // Last-known value of each settable level (CI-V command 14 sub-command -> raw
+    // 0-255) and function (command 16 sub-command -> value), updated both when we
+    // set one and when a read reply arrives. The UI binds to these so a slider or
+    // toggle reflects the radio's real state and stays in sync with front-panel
+    // changes. Keyed by the verified CivCommands sub-command constants.
+    private readonly Dictionary<byte, int> _levels = new();
+    private readonly Dictionary<byte, int> _functions = new();
+
+    public IReadOnlyDictionary<byte, int> Levels => _levels;
+    public IReadOnlyDictionary<byte, int> Functions => _functions;
+    public bool AttenuatorOn { get; private set; }
+
+    /// Raised when a level value changes (set or read back): (sub-command, raw 0-255).
+    public event EventHandler<(byte Sub, int Raw)>? LevelChanged;
+    /// Raised when a function value changes (set or read back): (sub-command, value).
+    public event EventHandler<(byte Sub, int Value)>? FunctionChanged;
+    /// Raised when the attenuator on/off state changes.
+    public event EventHandler<bool>? AttenuatorChanged;
+
     public bool IsScopeRunning { get; private set; }
 
     public long CurrentSpanHz { get; private set; } = 50_000;
@@ -281,6 +301,87 @@ public class Transceiver : IAsyncDisposable
         byte modeCode = StringToModeCode(Mode);
         var frame = _builder.SetMode(modeCode, filterNumber);
         return _transport.WriteAsync(frame, ct);
+    }
+
+    // ── Radio controls: levels (command 14), functions (command 16), attenuator ──
+    // Setting a value updates the cached state optimistically and raises the change
+    // event (same pattern as SetFrequencyAsync); a later read reply reconfirms it.
+    // None of these KEY the radio, so no TransmitInhibited guard is needed.
+
+    /// Set a level (AF/RF/SQL/power/mic/NR/NB/comp/CW pitch/etc.) to a raw 0-255
+    /// value. Use the CivCommands.* level sub-command constants (AfGain, RfGain …).
+    public async Task SetLevelAsync(byte sub, int raw, CancellationToken ct = default)
+    {
+        if (raw < 0) raw = 0;
+        if (raw > 255) raw = 255;
+        await _transport.WriteAsync(_builder.SetLevel(sub, raw), ct);
+        _levels[sub] = raw;
+        LevelChanged?.Invoke(this, (sub, raw));
+    }
+
+    /// Request the current value of a level; the reply updates Levels and raises
+    /// LevelChanged through the normal parse path.
+    public Task ReadLevelAsync(byte sub, CancellationToken ct = default) =>
+        _transport.WriteAsync(_builder.ReadLevel(sub), ct);
+
+    /// Set a stepped function (preamp 0/1/2, AGC 1/2/3, break-in 0/1/2).
+    public async Task SetFunctionAsync(byte sub, byte value, CancellationToken ct = default)
+    {
+        await _transport.WriteAsync(_builder.SetFunction(sub, value), ct);
+        _functions[sub] = value;
+        FunctionChanged?.Invoke(this, (sub, value));
+    }
+
+    /// Set a simple on/off function (NB, NR, auto-notch, comp, VOX, TPF, dial lock …).
+    public Task SetFunctionAsync(byte sub, bool on, CancellationToken ct = default) =>
+        SetFunctionAsync(sub, on ? CivCommands.FuncOn : CivCommands.FuncOff, ct);
+
+    /// Request the current value of a function; the reply updates Functions and
+    /// raises FunctionChanged.
+    public Task ReadFunctionAsync(byte sub, CancellationToken ct = default) =>
+        _transport.WriteAsync(_builder.ReadFunction(sub), ct);
+
+    /// Turn the attenuator on (20 dB) or off.
+    public async Task SetAttenuatorAsync(bool on, CancellationToken ct = default)
+    {
+        await _transport.WriteAsync(_builder.SetAttenuator(on), ct);
+        AttenuatorOn = on;
+        AttenuatorChanged?.Invoke(this, on);
+    }
+
+    /// Request the current attenuator setting; the reply updates AttenuatorOn.
+    public Task ReadAttenuatorAsync(CancellationToken ct = default) =>
+        _transport.WriteAsync(_builder.ReadAttenuator(), ct);
+
+    /// Read the common control set (the levels and functions the panel shows) so the
+    /// UI can populate on connect and reflect the radio's real state. Reads are spaced
+    /// slightly so the CI-V bus isn't flooded; replies arrive asynchronously and fill
+    /// Levels/Functions via the parse path. Errors are swallowed (never crash a caller).
+    public async Task RefreshControlsAsync(CancellationToken ct = default)
+    {
+        byte[] levelSubs =
+        {
+            CivCommands.AfGain, CivCommands.RfGain, CivCommands.SqlLevel, CivCommands.NrLevel,
+            CivCommands.CwPitch, CivCommands.RfPower, CivCommands.MicGain, CivCommands.CwSpeed,
+            CivCommands.CompLevel, CivCommands.BreakInDelay, CivCommands.NbLevel,
+            CivCommands.MonitorLevel, CivCommands.VoxGain,
+        };
+        byte[] funcSubs =
+        {
+            CivCommands.FuncPreamp, CivCommands.FuncAgc, CivCommands.FuncNoiseBlanker,
+            CivCommands.FuncNoiseReduct, CivCommands.FuncAutoNotch, CivCommands.FuncCompressor,
+            CivCommands.FuncMonitor, CivCommands.FuncVox, CivCommands.FuncBreakIn,
+            CivCommands.FuncManualNotch, CivCommands.FuncTwinPeak, CivCommands.FuncDialLock,
+        };
+
+        try
+        {
+            foreach (var s in levelSubs) { await ReadLevelAsync(s, ct); await Task.Delay(20, ct); }
+            foreach (var s in funcSubs) { await ReadFunctionAsync(s, ct); await Task.Delay(20, ct); }
+            await ReadAttenuatorAsync(ct);
+        }
+        catch (OperationCanceledException) { throw; }
+        catch { /* never crash the caller on a transient control-read error */ }
     }
 
     private static byte StringToModeCode(string mode) => mode switch
@@ -530,6 +631,32 @@ public class Transceiver : IAsyncDisposable
             case CivCommands.ScopeControl when frame.SubCommand == 0x00:
                 LastWaveform = ScopeDataDecoder.Decode(frame.Data);
                 WaveformUpdated?.Invoke(this, LastWaveform);
+                break;
+
+            // Level reply (command 14 <sub> <2-byte BCD>): update the cached level.
+            case CivCommands.SetReadLevel when frame.SubCommand.HasValue && frame.Data.Length >= 2:
+                {
+                    byte sub = frame.SubCommand.Value;
+                    int raw = BcdCodec.DecodeLevel(frame.Data);
+                    _levels[sub] = raw;
+                    LevelChanged?.Invoke(this, (sub, raw));
+                }
+                break;
+
+            // Function reply (command 16 <sub> <value>): update the cached function.
+            case CivCommands.SetReadFunction when frame.SubCommand.HasValue && frame.Data.Length >= 1:
+                {
+                    byte sub = frame.SubCommand.Value;
+                    int val = frame.Data[0];
+                    _functions[sub] = val;
+                    FunctionChanged?.Invoke(this, (sub, val));
+                }
+                break;
+
+            // Attenuator reply (command 11 <dB>): 00 = off, non-zero = on.
+            case CivCommands.Attenuator when frame.Data.Length >= 1:
+                AttenuatorOn = frame.Data[0] != CivCommands.AttOff;
+                AttenuatorChanged?.Invoke(this, AttenuatorOn);
                 break;
         }
     }

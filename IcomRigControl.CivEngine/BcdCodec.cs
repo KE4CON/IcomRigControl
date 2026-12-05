@@ -29,6 +29,36 @@ public static class BcdCodec
         return freq;
     }
 
+    /// Encode a 0-255 level value as the Icom 2-byte BCD used by command 14
+    /// (level set/read): byte0 = the hundreds digit (0, 1 or 2), byte1 = the
+    /// remaining two digits as BCD. Examples: 0 -&gt; 00 00; 40 -&gt; 00 40;
+    /// 128 -&gt; 01 28; 255 -&gt; 02 55. This is the exact inverse of
+    /// MeterDecoder.DecodeRawLevel. Values are clamped to 0-255.
+    public static byte[] EncodeLevel(int raw)
+    {
+        if (raw < 0) raw = 0;
+        if (raw > 255) raw = 255;
+        int hundreds = raw / 100;       // 0, 1 or 2
+        int rem      = raw % 100;
+        int tens     = rem / 10;
+        int ones     = rem % 10;
+        return new byte[]
+        {
+            (byte)hundreds,
+            (byte)((tens << 4) | ones),
+        };
+    }
+
+    /// Decode a 2-byte command-14 level reply back to its 0-255 raw value
+    /// (mirror of EncodeLevel; same math as MeterDecoder.DecodeRawLevel).
+    public static int DecodeLevel(ReadOnlySpan<byte> bcd)
+    {
+        if (bcd.Length < 2) throw new ArgumentException("Level data must be at least 2 bytes.");
+        int hi = ((bcd[0] >> 4) & 0x0F) * 10 + (bcd[0] & 0x0F);
+        int lo = ((bcd[1] >> 4) & 0x0F) * 10 + (bcd[1] & 0x0F);
+        return hi * 100 + lo;
+    }
+
     /// Encode a CTCSS (PL) tone frequency, in Hz, as the Icom 3-byte BCD used by
     /// command 1B 00 (repeater tone) and 1B 01 (tone squelch). Byte layout, per
     /// the official IC-705 / IC-7300 CI-V reference (extracted from the reference

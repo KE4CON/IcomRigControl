@@ -412,6 +412,25 @@ assuming. (RESOLVED 2026-12-04: the earlier doc debt — UserManual.md missing s
 and 9.1-9.2 from a pre-existing truncation — was already fixed by PR #20; verified all 15
 top-level sections present and in order, 440 lines, 6 / 7.1-7.4 / 8.1-8.4 / 9.1-9.4 all with
 real content.)
+MAIN-WINDOW REDESIGN — transceiver front panel + full radio controls (DECIDED + IN PROGRESS
+2026-12-04). The user flagged that the dashboard had no way to adjust the radio's functions
+(volume/squelch/RF gain/power/mic/etc.) and wanted a tuning dial. After a mockup, the user
+chose: the MAIN WINDOW becomes a transceiver-style FRONT PANEL; the WATERFALL is the hero (as
+big as possible); the CONTROLS are COLLAPSIBLE so the waterfall can expand to nearly the whole
+window; include a tuning dial. Build order (Rule #1): (1) DONE — ground every CI-V byte/scale
+vs the IC-705 CI-V reference (command 14 levels, command 16 functions, attenuator 11); existing
+CivCommands constants verified correct. (2) DONE — the control API: BcdCodec.EncodeLevel/
+DecodeLevel, CivFrameBuilder SetLevel/ReadLevel/SetFunction/ReadFunction/SetAttenuator, and
+Transceiver SetLevelAsync/SetFunctionAsync/SetAttenuatorAsync (+ reads, RefreshControlsAsync)
+with Levels/Functions/AttenuatorOn state + LevelChanged/FunctionChanged/AttenuatorChanged
+events; 29 tests, suite 719 green. Landing as PR part 1 (API only — no user-visible change).
+(3) TODO — rebuild MainWindow/MainWindowViewModel as the panel (collapsible controls,
+expandable waterfall, tuning dial) wired to the API; keep every existing tool/logging button
+reachable via the grouped top toolbar; PR part 2. ALC stays a READ-ONLY meter (15 13), never a
+knob; auto-drive to a target ALC for digital modes is a roadmap follow-up (see the backlog).
+Controls that send but aren't hardware-confirmed must say so (same honesty gate as the ICS-205
+tone/split write). This supersedes the "clarify direction first" note above for THIS pass —
+direction is now set; the Comprehensive User Manual gate is still separately pending.
 ## Feature Priorities (build in this order)
 Phase 1: CI-V engine + serial connection + frequency read/set + mode read/set — COMPLETE (23 tests)
 Phase 2: Meter polling — COMPLETE (43 tests)
@@ -989,6 +1008,22 @@ These are the bigger "light years" ideas explicitly deferred to a version 2. Do 
   The only gap is contest-operating ergonomics on top: sent/received serial-number tracking,
   F-key exchange macros, dupe + multiplier checking, super-check-partial. Small-to-moderate; a
   logging/UI refinement, not new signal work.
+- AUTO-DRIVE / ALC CALIBRATION (for digital modes) — ON THE ROADMAP 2026-12-04 (user asked
+  "is there a way to set the ALC automatically for digital modes", approved adding it; keep
+  building the control panel first, this is the follow-up). CLARIFICATION (never-guess): ALC
+  is a READ-ONLY meter (CI-V 15 13), NOT a settable control — you cannot "set the ALC". What
+  this feature does is auto-calibrate TRANSMIT DRIVE so the measured ALC sits at the digital
+  target (near zero / just flickering; more than that = overdrive/splatter). Closed loop: key
+  a steady calibration tone (through the TransmitInhibited + SWR guard; best into a dummy
+  load, with the user's OK since it keys), read ALC (15 13), lower drive until ALC hits the
+  target, remember that level. THE DRIVE KNOB IS OUR OWN PC TX-AUDIO AMPLITUDE (the
+  AudioTransmitter path that all in-app digital modes use) — so this needs NO radio-menu
+  write; optionally also trim RF power (14 0A). PLACEMENT (user decision 2026-12-04: "both"):
+  a button in the digital-mode windows (CW/RTTY/PSK/MT63/Feld-Hell) AND in the new control
+  panel. CAVEAT: the ALC meter's absolute scaling is the pre-existing meter-accuracy item
+  (MeterDecoder.DecodePercent uses /255 but ALC maxes ~120 per the IC-705 reference) — the
+  loop only needs "near zero vs. moving", so it works regardless, but fix the scaling when
+  the control panel's read-back lands. See [[auto-drive-alc]].
 - (add other parked ideas here as they come up, with a one-line rationale.)
 ## NuGet Packages (list here BEFORE adding — see "What NOT to do")
 - Avalonia 12.x (UI), CommunityToolkit.Mvvm (MVVM).

@@ -200,6 +200,44 @@ public class CivFrameBuilder
     public byte[] SetUnselectedVfoFrequency(long frequencyHz) =>
         Build(CivCommands.UnselVfoFreq, CivCommands.VfoUnselected, BcdCodec.EncodeFrequency(frequencyHz));
 
+    // ── Levels (command 14) and functions (command 16) ──────────────────────
+    // Generic get/set over the verified command-14 level table and command-16
+    // function table (see CivCommands). Transceiver wraps these with named
+    // properties; keeping the builder generic avoids one method per sub-command.
+
+    /// Set a level (command 14 + sub-command + 2-byte BCD 0000-0255). The value
+    /// is clamped to 0-255 by BcdCodec.EncodeLevel.
+    public byte[] SetLevel(byte subCommand, int raw) =>
+        Build(CivCommands.SetReadLevel, subCommand, BcdCodec.EncodeLevel(raw));
+
+    /// Read a level (command 14 + sub-command, no data). The radio replies with
+    /// the same sub-command followed by the 2-byte BCD value.
+    public byte[] ReadLevel(byte subCommand) =>
+        Build(CivCommands.SetReadLevel, subCommand);
+
+    /// Set a function (command 16 + sub-command + 1 data byte). Use for stepped
+    /// functions (preamp 00/01/02, AGC 01/02/03, break-in 00/01/02).
+    public byte[] SetFunction(byte subCommand, byte value) =>
+        Build(CivCommands.SetReadFunction, subCommand, new[] { value });
+
+    /// Set a simple on/off function (command 16 + sub-command + 00/01).
+    public byte[] SetFunction(byte subCommand, bool on) =>
+        Build(CivCommands.SetReadFunction, subCommand,
+              new[] { on ? CivCommands.FuncOn : CivCommands.FuncOff });
+
+    /// Read a function's current value (command 16 + sub-command, no data).
+    public byte[] ReadFunction(byte subCommand) =>
+        Build(CivCommands.SetReadFunction, subCommand);
+
+    /// Set the attenuator (command 11). IC-705/IC-7300 use a single 20 dB step:
+    /// data 00 = OFF, 20h = 20 dB ON.
+    public byte[] SetAttenuator(bool on) =>
+        Build(CivCommands.Attenuator, data: new[] { on ? CivCommands.Att20dB : CivCommands.AttOff });
+
+    /// Read the attenuator setting (command 11, no data).
+    public byte[] ReadAttenuator() =>
+        Build(CivCommands.Attenuator);
+
     // ── Spectrum Scope ──────────────────────────────────────────────────────
 
     /// Turn the spectrum scope on or off (command 27h 10h).

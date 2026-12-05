@@ -47,12 +47,27 @@ public static class CivCommands
     public const byte VfoSwap        = 0xB0;
     public const byte PttRx          = 0x00;
     public const byte PttTx          = 0x01;
-    public const byte AfGain         = 0x01;
-    public const byte RfGain         = 0x02;
-    public const byte SqlLevel       = 0x03;
-    public const byte RfPower        = 0x0A;
-    public const byte MicGain        = 0x0B;
-    public const byte CwSpeed        = 0x0C;
+    // Command 14 (level set/read) sub-commands. All carry a 2-byte BCD value
+    // 0000-0255. Verified against the official IC-705 CI-V Reference Guide (the
+    // level-settings command table), not assumed — see the grounded inventory.
+    public const byte AfGain         = 0x01; // AF level (volume)
+    public const byte RfGain         = 0x02; // RF gain
+    public const byte SqlLevel       = 0x03; // squelch level
+    public const byte NrLevel        = 0x06; // noise-reduction level (0-100%)
+    public const byte PbtInner       = 0x07; // Twin PBT 1 position (0=CCW,128=center,255=CW)
+    public const byte PbtOuter       = 0x08; // Twin PBT 2 position
+    public const byte CwPitch        = 0x09; // CW pitch (0=300Hz,128=600Hz,255=900Hz)
+    public const byte RfPower        = 0x0A; // RF output power
+    public const byte MicGain        = 0x0B; // microphone gain
+    public const byte CwSpeed        = 0x0C; // keying speed (0=6WPM,255=48WPM)
+    public const byte NotchPosition  = 0x0D; // manual notch filter position
+    public const byte CompLevel      = 0x0E; // speech compressor level (0-10)
+    public const byte BreakInDelay   = 0x0F; // CW break-in delay (0=2.0d,255=13.0d)
+    public const byte NbLevel        = 0x12; // noise-blanker level (0-100%)
+    public const byte MonitorLevel   = 0x15; // TX monitor audio level (0-100%)
+    public const byte VoxGain        = 0x16; // VOX gain (0-100%)
+    public const byte AntiVoxGain    = 0x17; // anti-VOX gain (0-100%)
+    public const byte BacklightLevel = 0x19; // LCD backlight brightness (0-100%)
     public const byte MeterSql       = 0x01;
     public const byte MeterSMeter    = 0x02;
     public const byte MeterPower     = 0x11;
@@ -65,9 +80,38 @@ public static class CivCommands
     // Command 0F (split) data bytes
     public const byte SplitOff         = 0x00;
     public const byte SplitOn          = 0x01;
-    // Command 16 (set/read function) sub-commands — repeater tone / tone squelch on-off
+    // Command 16 (set/read function) sub-commands. Verified against the official
+    // IC-705 CI-V Reference Guide (the function-settings command table).
+    public const byte FuncPreamp       = 0x02; // 00=OFF,01=P.AMP1,02=P.AMP2 (VHF: 00/01)
+    public const byte FuncAgc          = 0x12; // 01=FAST,02=MID,03=SLOW
+    public const byte FuncNoiseBlanker = 0x22; // NB on/off
+    public const byte FuncNoiseReduct  = 0x40; // NR on/off
+    public const byte FuncAutoNotch    = 0x41; // ANF on/off
     public const byte FuncRepeaterTone = 0x42;
     public const byte FuncToneSquelch  = 0x43;
+    public const byte FuncCompressor   = 0x44; // speech compressor on/off
+    public const byte FuncMonitor      = 0x45; // TX monitor on/off
+    public const byte FuncVox          = 0x46; // VOX on/off
+    public const byte FuncBreakIn      = 0x47; // 00=OFF,01=Semi,02=Full
+    public const byte FuncManualNotch  = 0x48; // manual notch on/off
+    public const byte FuncTwinPeak     = 0x4F; // RTTY twin-peak filter on/off
+    public const byte FuncDialLock     = 0x50; // dial lock on/off
+
+    // Preamp (16 02) values
+    public const byte PreampOff        = 0x00;
+    public const byte PreampAmp1       = 0x01;
+    public const byte PreampAmp2       = 0x02;
+    // AGC (16 12) values
+    public const byte AgcFast          = 0x01;
+    public const byte AgcMid           = 0x02;
+    public const byte AgcSlow          = 0x03;
+    // Break-in (16 47) values
+    public const byte BreakInOff       = 0x00;
+    public const byte BreakInSemi      = 0x01;
+    public const byte BreakInFull      = 0x02;
+    // Attenuator (command 11) data bytes: 00=OFF, 20=20 dB ON (IC-705 single step)
+    public const byte AttOff           = 0x00;
+    public const byte Att20dB          = 0x20;
     // Command 1B (tone frequency) sub-commands
     public const byte ToneRepeater     = 0x00; // repeater (TX) tone frequency
     public const byte ToneSquelch      = 0x01; // tone squelch (RX) frequency

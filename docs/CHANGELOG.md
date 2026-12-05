@@ -8,6 +8,32 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-04
 
+### Radio control API — the groundwork for the new front-panel controls (part 1 of 2)
+
+First half of the **radio controls** work the user asked for (volume, squelch, RF gain, RF
+power, mic gain, a tuning dial, and the rest of the radio's settable functions — there was
+nothing on screen to adjust them before). This part is the **CI-V plumbing**; the visible
+front-panel UI follows in part 2.
+
+- **Grounded, not guessed (standing rule):** every command-14 (level) and command-16
+  (function) sub-command byte and value range was verified against the official **IC-705
+  CI-V Reference Guide** (extracted with `pdftotext -table`, each entry cross-checked by its
+  value range). The existing byte constants checked out correct.
+- **Levels (command 14, 0–255):** `BcdCodec.EncodeLevel`/`DecodeLevel` (the exact inverse of
+  the meter decoder) plus `CivFrameBuilder.SetLevel`/`ReadLevel`. Covers AF/volume, RF gain,
+  squelch, RF power, mic gain, NR, NB, comp, CW pitch/speed, notch, monitor, VOX/anti-VOX, PBT.
+- **Functions (command 16):** `SetFunction`/`ReadFunction` (on/off and stepped) for preamp,
+  AGC, NB, NR, auto-notch, comp, monitor, VOX, break-in, manual notch, twin-peak filter, dial
+  lock; plus attenuator (`SetAttenuator`/`ReadAttenuator`, command 11).
+- **`Transceiver` API:** `SetLevelAsync`/`SetFunctionAsync`/`SetAttenuatorAsync` (+ read
+  variants and `RefreshControlsAsync`), with `Levels`/`Functions`/`AttenuatorOn` state and
+  `LevelChanged`/`FunctionChanged`/`AttenuatorChanged` events, so a slider/toggle both drives
+  the radio and reflects its real state (including front-panel changes).
+- **Honest note:** ALC stays a **read-only meter** (15 13) — you tune drive to a target ALC,
+  you don't set ALC. Auto-drive to a near-zero ALC for digital modes is on the roadmap.
+- 29 new tests (frame bytes, level BCD round-trip, set/read + reply parse); full suite 719 green.
+  No new NuGet deps. No user-visible change yet — the panel UI is part 2.
+
 ### Feld-Hell transmit — the classic dot-raster mode, no extra software
 
 Added in-app **Feld-Hell transmit**. A new **Feld-Hell Transmit** button in the DECODE &

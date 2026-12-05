@@ -103,6 +103,13 @@ public class AppSettings
     public string ActivationPlannerPath { get; set; } = "";
     public string FldigiPath { get; set; } = "";
     public string PatPath { get; set; } = "";
+    // com0com CAT-port-sharing helper (2026-12-05). Overrides for the two Windows-only
+    // executables when auto-detection misses them, plus the last real radio CAT port and
+    // baud the user planned a split for. Empty/zero = use defaults.
+    public string Com0comSetupcPath { get; set; } = "";
+    public string Com0comHub4comPath { get; set; } = "";
+    public string Com0comRealPort { get; set; } = "";
+    public int Com0comBaud { get; set; } = 115200;
 
     // ── CW decode / zero beat ────────────────────────────────────────────
     // The receiver's CW pitch (Hz) — the tone the reader decodes and the target

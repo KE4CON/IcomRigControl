@@ -21,6 +21,14 @@
                     <SelectableTextBlock Text="{Binding RigServerAddress}" Foreground="#00ff88"
                                          FontFamily="Courier New" FontSize="16" VerticalAlignment="Center"/>
                 </StackPanel>
+                <Button Content="Advanced: CAT port sharing (com0com)&#x2026;"
+                        Command="{Binding OpenCom0comHelperCommand}"
+                        Background="#2a2a2a" Foreground="White" Padding="12,4" HorizontalAlignment="Left">
+                    <ToolTip.Tip>
+                        <TextBlock Text="For serial-only programs (mainly HRD Rig Control / DM780 / Satellite) that cannot use the Rig Server. Windows only."
+                                   TextWrapping="Wrap" MaxWidth="320"/>
+                    </ToolTip.Tip>
+                </Button>
             </StackPanel>
         </Border>
 

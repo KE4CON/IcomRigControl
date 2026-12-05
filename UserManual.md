@@ -776,9 +776,9 @@ Open it and you will see, at the top, the exact **rig address** to enter in any 
 
 | Program | How it shares the radio with IcomRigControl |
 |---|---|
-| **APRS-Command** | Your VHF/UHF APRS program (IcomRigControl stays HF). To run both on one radio, turn on **Receive-Only** (TX-Inhibit) here so APRS-Command owns transmit, and give each program its own control cable using com0com + a splitter. A one-click com0com helper is coming in the next update. See Chapter 13. |
+| **APRS-Command** | Your VHF/UHF APRS program (IcomRigControl stays HF). To run both on one radio, turn on **Receive-Only** (TX-Inhibit) here so APRS-Command owns transmit, and give each program its own control cable using com0com + a splitter. The one-click com0com helper that writes those commands for you is in this window - see section 14.10. |
 | **ActivationPlanner** | A planning tool - it does not control the radio at all, so it simply runs alongside with nothing to set up. Launch it and go. |
-| **fldigi** | fldigi controls the radio over its own CAT (RigCAT / Hamlib / flrig), not a network rigctld, so it cannot share the Rig Server. Either give fldigi its own control cable (com0com + a splitter) or let IcomRigControl keep CAT and use fldigi for audio only. See Chapter 13. |
+| **fldigi** | fldigi controls the radio over its own CAT (RigCAT / Hamlib / flrig), not a network rigctld, so it cannot share the Rig Server. Either give fldigi its own control cable (com0com + a splitter - see section 14.10) or let IcomRigControl keep CAT and use fldigi for audio only. See Chapter 13. |
 | **Pat (Winlink)** | Pat *can* use the Rig Server directly: start the Rig Server, then in Pat's configuration add a Hamlib rig whose address is the rig address shown at the top of this window (with "network" turned on). |
 
 As with WSJT-X, if a program's **Program file** box is blank, paste the full path to its program file and click **Re-detect**, then **Launch**. For your own programs (APRS-Command, ActivationPlanner), that path is wherever you installed or built them.
@@ -822,6 +822,60 @@ So you can safely leave TX-Inhibit on to let another program control tuning whil
 | A program on another computer cannot connect | LAN access is off, or a firewall is blocking it | Turn on **Allow other computers on my network**, use the network address shown in the window, and allow the app through your firewall for that port. |
 | Companion Programs says WSJT-X was "not found" | It is installed somewhere unusual | Paste the full path to `wsjtx.exe` in the Program file box (for example `C:\Program Files\WSJT-X\bin\wsjtx.exe`), click **Re-detect**, then use the buttons. |
 | "Point WSJT-X at IcomRigControl" says it could not change the file | WSJT-X is open, or it has not been run yet | Close WSJT-X and try again (it overwrites its settings on exit). If it says there is no `[Configuration]` section, run WSJT-X once so it writes its settings, then try again. Your original is always backed up first. |
+
+### 14.10 CAT Port Sharing for Serial-Only Programs (com0com)
+
+**In a nutshell:** Most programs should share the radio through the Rig Server (the rest of this chapter). A few older programs can only talk to a **serial COM port** and cannot use a network connection - on Windows the main one is **Ham Radio Deluxe's** own Rig Control, DM780, and Satellite. For those, this helper writes the exact commands to split your one radio cable into several virtual COM ports using two free Windows tools, **com0com** and **hub4com**. You open it from the Companion Programs window with the **Advanced: CAT port sharing (com0com)...** button.
+
+**Important - try the Rig Server first.** Virtual COM ports are fiddly and are a last resort. If a program offers a **"Hamlib NET rigctl"** or network radio option, use that with the Rig Server instead (sections 14.1-14.4) - it is simpler, needs no extra software, and works on every operating system. Use com0com only when a program genuinely has no network radio option.
+
+**Mac and Linux:** com0com and hub4com do **not** exist on macOS or Linux (com0com is a Windows-only driver). On those computers you do not need them - use the Rig Server, or, for a serial-only program, the `socat` tool to make virtual serial ports. If you open this window on a Mac or Linux machine, it shows that advice instead of the Windows setup.
+
+#### What com0com and hub4com do, in plain words
+
+Your radio shows up as one COM port on your PC (for example **COM5**). Only one program can open that port at a time. These two tools get around that:
+
+- **com0com** creates pairs of "virtual" COM ports that are wired together inside Windows - whatever goes into one end comes out the other. You give each program its own virtual port to open (for example COM14, COM15).
+- **hub4com** is the traffic cop: it opens the **real** radio port once and copies everything between it and all the virtual ports, in both directions. So every program thinks it has the radio to itself, while hub4com quietly shares the one real cable.
+
+Because every program's commands and the radio's replies all travel down one real cable, this sharing is not perfect - programs can see each other's traffic. It works for CI-V (each command is addressed), but it is exactly why the Rig Server is the better choice when a program supports it.
+
+#### Before you start
+
+1. Download **com0com** (choose the **signed** version) and **hub4com** from the com0com project on SourceForge, and install com0com. Installing com0com adds a Windows driver, so Windows will ask for permission - that part is yours to do; IcomRigControl never installs drivers for you.
+2. Find the COM port Windows gave your radio. Open Windows **Device Manager**, expand **Ports (COM & LPT)**, and read the radio's port (for example **COM5**). Also note the radio's CI-V **baud rate** (on the radio, **Menu → Set → Connectors → CI-V**).
+
+#### Step by step in the helper window
+
+| Control | What it means | What to do |
+|---|---|---|
+| **setupc.exe** box | Where com0com's setup program is. Filled in automatically if com0com is installed in the normal place. | If it is blank, paste the full path, for example `C:\Program Files (x86)\com0com\setupc.exe`, then click **Re-detect**. |
+| **hub4com.exe** box | Where the hub4com program is. hub4com installs to its own folder. | If blank, paste the full path, for example `C:\Program Files (x86)\hub4com\hub4com.exe`. |
+| **Re-detect** button | Looks again for both programs on disk. | Click after installing them or after pasting a path. |
+| **Radio CAT port** box | The real COM port your radio is on. | Type it exactly as Device Manager shows it, for example `COM5`. |
+| **Baud** box | The CI-V speed of the radio. | Set it to match your radio's CI-V menu setting. The default, 115200, is the usual setting for these radios over USB. |
+| **Program rows** | One row per program that needs its own virtual port. Each has the program's name and the virtual COM number it will open. | Edit the names, change the COM numbers if they clash with real ports you already have (COM14 and up are usually safe), and use **Add a program** / **Remove** to get one row per program. |
+| **Generate the setup scripts** button | Builds the two ready-to-run scripts from your choices. | Click it. The scripts appear below. |
+
+#### Running the two scripts
+
+The helper makes **two** scripts, because the two tools are used differently:
+
+1. **Install script** - creates the virtual COM port pairs. You run this **once**; the ports are then remembered by Windows forever. Because it adds ports to the system, you must run it **as Administrator**: click **Save install script (.bat)...**, then in Windows right-click the saved file and choose **Run as administrator**.
+2. **Startup script** - starts hub4com, the traffic cop. This must run **every time Windows starts**, so after saving it with **Save startup script (.bat)...**, put a shortcut to it (or the file itself) in your Windows **Startup** folder. To open that folder, press **Windows key + R**, type `shell:startup`, and press Enter. While hub4com is running it keeps a small black window open; closing that window stops the sharing.
+
+After both scripts are set up, open each program and set its radio COM port to the virtual port you gave it in the list (for example set Ham Radio Deluxe to COM14). They can then all use the radio at the same time.
+
+#### Troubleshooting (com0com sharing)
+
+| Symptom | What it means | What to do |
+|---|---|---|
+| The helper says com0com / hub4com were "not found" | They are not installed, or are in an unusual place | Install com0com (signed version) and hub4com from SourceForge, then paste the full paths to `setupc.exe` and `hub4com.exe` and click **Re-detect**. |
+| The install script window flashes and closes with an error | It was not run as Administrator | Right-click the saved `.bat` file and choose **Run as administrator**. Creating COM ports needs admin rights. |
+| A program says its COM port is "in use" or cannot open it | Two programs were pointed at the same virtual port, or the real radio port is still open in another program | Give each program its **own** virtual port (its own row in the list), and make sure nothing else (including IcomRigControl) is holding the real radio port - hub4com must be the only thing that opens the real port. |
+| No program can control the radio | hub4com is not running | Start the startup script (the small black window must stay open). Confirm the **Radio CAT port** and **Baud** match the radio exactly. |
+| It worked, then stopped after a reboot | The startup script did not run | Put the startup script (or a shortcut to it) in the `shell:startup` folder so it runs at every login. The install step does **not** need repeating - only hub4com must restart. |
+| A Mac or Linux machine | com0com does not exist there | Use the Rig Server, or `socat` for serial-only programs, as the window explains. |
 
 ---
 

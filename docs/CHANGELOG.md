@@ -8,6 +8,29 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-05
 
+### CAT port sharing helper — com0com + hub4com (Wave 0 #2, part B)
+
+Added a one-click helper that writes the exact commands to share one radio's CAT (CI-V) serial
+port among several Windows programs that can **only** talk to a serial port and can't use the Rig
+Server — chiefly **Ham Radio Deluxe's** Rig Control, DM780, and Satellite. Open it from the
+Companion Programs window with **Advanced: CAT port sharing (com0com)…**.
+
+- **What it does:** you pick the radio's real COM port, its baud, and one virtual COM port per
+  program; it generates two ready-to-run `.bat` scripts — an **install** script (run once, as
+  Administrator, to create the com0com virtual port pairs) and a **startup** script (runs hub4com,
+  the splitter, at every boot). It never installs the driver or runs anything itself.
+- **Grounded, not guessed:** every `setupc` and `hub4com` command form was taken verbatim from two
+  authoritative sources — the official com0com/hub4com ReadMe and a verified KN3U walkthrough — so
+  the generated commands match the real tools (`install <n> PortName=COM# -`; `hub4com --baud=…
+  --octs=off --no-default-fc-route=All:All --bi-route=0:1,2 \\.\COM5 \\.\CNCB0 \\.\CNCB1`).
+- **Cross-platform:** com0com/hub4com are Windows-only, so on macOS/Linux the window shows the right
+  answer instead — use the Rig Server, or `socat` for serial-only programs.
+- `Com0comSetupcPath` / `Com0comHub4comPath` / `Com0comRealPort` / `Com0comBaud` persisted
+  (load-then-modify). 15 new tests (command forms, endpoint-index scaling, both scripts, the
+  cross-platform note). **Full suite 966 green; 0-warning build; no new NuGet.** User Manual §14.10.
+- Honest limitation: com0com needs a kernel driver you install, and the commands are byte-correct
+  per the two sources but not yet end-to-end hardware-verified. This completes Wave 0 #2.
+
 ### Station Programs hub — launch your other apps (Wave 0 #2)
 
 Grew the **Companion Programs** window (REMOTE group) from three programs to seven, so it can

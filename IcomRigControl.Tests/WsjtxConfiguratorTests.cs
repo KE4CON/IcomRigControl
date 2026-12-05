@@ -149,6 +149,32 @@ public class CompanionLauncherTests
     [InlineData(CompanionApp.Wsjtx, "WSJT-X")]
     [InlineData(CompanionApp.N1mm, "N1MM Logger+")]
     [InlineData(CompanionApp.Hrd, "Ham Radio Deluxe")]
+    [InlineData(CompanionApp.AprsCommand, "APRS-Command")]
+    [InlineData(CompanionApp.ActivationPlanner, "ActivationPlanner")]
+    [InlineData(CompanionApp.Fldigi, "fldigi")]
+    [InlineData(CompanionApp.Pat, "Pat (Winlink)")]
     public void DisplayName_IsHumanReadable(CompanionApp app, string expected)
         => Assert.Equal(expected, CompanionLauncher.DisplayName(app));
+
+    [Theory]
+    [InlineData(CompanionApp.AprsCommand)]
+    [InlineData(CompanionApp.ActivationPlanner)]
+    [InlineData(CompanionApp.Fldigi)]
+    [InlineData(CompanionApp.Pat)]
+    public void EveryApp_HasDisplayProcessAndCandidates(CompanionApp app)
+    {
+        Assert.False(string.IsNullOrWhiteSpace(CompanionLauncher.DisplayName(app)));
+        Assert.False(string.IsNullOrWhiteSpace(CompanionLauncher.ProcessName(app)));
+        Assert.NotEmpty(CompanionLauncher.CandidatePaths(app));
+    }
+
+    [Fact]
+    public void CandidatePaths_GroundedExecutableNames_ForOwnApps()
+    {
+        // The user's own apps' executables are grounded in their real projects.
+        Assert.Contains(CompanionLauncher.CandidatePaths(CompanionApp.AprsCommand),
+            p => p.EndsWith(@"\Aprs.Desktop.exe", StringComparison.OrdinalIgnoreCase));
+        Assert.Contains(CompanionLauncher.CandidatePaths(CompanionApp.ActivationPlanner),
+            p => p.EndsWith(@"\ActivationPlanner.UI.exe", StringComparison.OrdinalIgnoreCase));
+    }
 }

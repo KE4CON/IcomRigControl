@@ -8,6 +8,28 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-05
 
+### Station Programs hub — launch your other apps (Wave 0 #2)
+
+Grew the **Companion Programs** window (REMOTE group) from three programs to seven, so it can
+launch your whole station from one place and tell you how each one shares the radio.
+
+- **Added:** APRS-Command, ActivationPlanner, fldigi, and Pat (Winlink), alongside the existing
+  WSJT-X / N1MM+ / HRD. Executable names for your own apps are grounded in their real projects
+  (`Aprs.Desktop.exe`, `ActivationPlanner.UI.exe`, both net10.0), not guessed; detection still
+  falls back to a Browse/paste override.
+- **Per-program coexistence guidance (honest, not over-claimed):** APRS-Command → TX-Inhibit +
+  a CI-V splitter (it owns VHF/UHF APRS; IcomRigControl stays HF); ActivationPlanner → no radio
+  control, just runs alongside; fldigi → its own CAT (can't use a network rigctld), so give it
+  its own CI-V path; Pat → can use the Rig Server directly (add a Hamlib rig at the rig address,
+  network=true). WSJT-X auto-config is unchanged.
+- `AprsCommandPath` / `ActivationPlannerPath` / `FldigiPath` / `PatPath` persisted
+  (load-then-modify). 9 new tests (display/process/candidate coverage + grounded exe names).
+  **Full suite 953 green; 0-warning build; no new NuGet.**
+- Note: FieldCommand-IMS (a Python/Linux web server) and Direwolf (a dependency APRS-Command
+  launches itself) are deliberately not exe-launch rows. The one-click **com0com + hub4com**
+  setup helper is the next PR.
+- Docs: User Manual §14.5 expanded with a per-program table.
+
 ### Backup & Restore (Wave 0 #1 of the feature expansion)
 
 First feature of the ~29-feature expansion the user approved (build all, continuously, one PR

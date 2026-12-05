@@ -98,6 +98,11 @@ public class AppSettings
     public string N1mmPath { get; set; } = "";
     public string HrdPath { get; set; } = "";
     public string WsjtxIniPath { get; set; } = "";
+    // Station Programs hub (2026-12-05): the user's own + other station apps.
+    public string AprsCommandPath { get; set; } = "";
+    public string ActivationPlannerPath { get; set; } = "";
+    public string FldigiPath { get; set; } = "";
+    public string PatPath { get; set; } = "";
 
     // ── CW decode / zero beat ────────────────────────────────────────────
     // The receiver's CW pitch (Hz) — the tone the reader decodes and the target

@@ -28,8 +28,9 @@
 19. D-STAR (DV) — IC-705
 20. GPS and D-PRS — IC-705
 21. Satellite Tracking and Doppler Auto-Tune
-22. Field / EMCOMM Deployment Notes
-23. Revision History
+22. SSTV Image Mode (Transmit)
+23. Field / EMCOMM Deployment Notes
+24. Revision History
 
 ---
 
@@ -1481,7 +1482,80 @@ Troubleshooting:
 
 ---
 
-## 22. Field / EMCOMM Deployment Notes
+## 22. SSTV Image Mode (Transmit)
+
+**Quick version:** SSTV stands for **Slow-Scan Television (SSTV)** — a classic ham-radio way to send a *picture* over the radio as sound. It does not send video; it sends one still image, slowly, as a stream of audio tones, the way an old fax machine sends a page. IcomRigControl can **send** an SSTV image with no extra software and no external hardware. Open the **SSTV Transmit** button in the DECODE & KEYER group on the main dashboard, set your radio to Upper Sideband (USB), pick a mode, choose a picture from your computer, and click **Send Image**. The picture goes out over the air in anywhere from about half a minute to two minutes, depending on the mode. (Receiving SSTV pictures off the air is planned for a later version; this release sends them.)
+
+SSTV turns the brightness of each dot in the picture into an audio pitch (a low tone for dark, a high tone for bright) and sweeps across the image one line at a time, top to bottom — exactly like the electron beam in an old television set, only much slower, which is why it is called "slow-scan." A whole picture is 240 or 256 lines tall, and each line takes a fraction of a second, so the complete image takes up to about two minutes. Any ham running SSTV software (the popular free program MMSSTV, or a phone app like Robot36) can receive and display your picture.
+
+### 22.1 What SSTV Is and How It Works
+
+A short vocabulary, in plain words:
+
+- **SSTV (Slow-Scan Television):** sending a single still picture over the radio as audio tones. "Slow-scan" because one image takes tens of seconds to a couple of minutes, versus ordinary (fast-scan) television's many frames per second.
+- **Mode:** the exact recipe for how the picture is turned into tones — how many lines, how wide, how the colors are sent, and how fast. Both stations must use the **same mode** or the picture comes out scrambled. IcomRigControl sends the three most common amateur modes (below).
+- **VIS code (Vertical Interval Signaling):** a short burst of tones at the very start of every SSTV transmission that announces which mode is coming. Receiving software reads it and switches itself to the right mode automatically, so the other operator usually does not have to pick the mode by hand.
+
+The three modes IcomRigControl can send:
+
+| Mode | Size (dots) | Time to send | Good for |
+|---|---|---|---|
+| **Martin M1** | 320 × 256 | about 1 minute 54 seconds | The most common color mode on the HF bands; excellent quality. |
+| **Scottie S1** | 320 × 256 | about 1 minute 50 seconds | The other very common HF color mode; equally good quality. |
+| **Robot 36** | 320 × 240 | about 36 seconds | Fast — handy when the band is busy or conditions are marginal; slightly lower color detail. |
+
+All three are grounded on the published SSTV mode specification (JL Barber, N7CXI, "Proposal for SSTV Mode Specifications," Dayton 2000), so the tones and timing match what every other SSTV program expects.
+
+### 22.2 Opening the SSTV Window
+
+On the main dashboard, in the **DECODE & KEYER** group, click **SSTV Transmit**. A non-modal window opens, so the main dashboard — meters, the transmit indicator, the PTT (Push-To-Talk) controls, and the red TX-Inhibit banner if it is on — stays visible beside it.
+
+### 22.3 The Controls
+
+| Control | What it does |
+|---|---|
+| **Mode** (drop-down) | Picks which SSTV mode to send — Martin M1, Scottie S1, or Robot 36 — with each mode's pixel size shown in parentheses. The other station must use the same mode; most SSTV software reads the mode automatically from the VIS code at the start. Your choice is saved as your default. |
+| **Choose Image…** | Opens a file picker to pick a picture from your computer (PNG, JPG, BMP, or GIF). The picture is scaled to fit the mode's frame and centered on black — see "Letterboxing" below. |
+| **Calibrate Drive…** | Opens the shared **Auto-Drive / ALC Calibration** helper (see section 2.9.1) to set the transmit audio level so the radio's ALC reads clean. It keys the radio with a test tone — use a dummy load. |
+| **Preview** (the large area) | After you choose an image, this shows **exactly** what will be transmitted, already fit to the mode and letterboxed, so there are no surprises. |
+| **Send Image** | Keys the radio, sends the picture as SSTV tones, and unkeys automatically. Disabled while a picture is going out. |
+| **Status line** (green text at the bottom) | Tells you what is happening — which file is loaded, how long the transmission will take, and when it has finished. |
+
+### 22.4 Sending a Picture, Step by Step
+
+1. Put the radio in **USB** (Upper Sideband). SSTV is operated on USB on the HF bands. Common SSTV calling frequencies include 14.230 MHz and 14.233 MHz on 20 meters; tune to a clear spot and listen first.
+2. Pick a **Mode**. If you are answering someone, use the mode they are using. If you are calling, Martin M1 or Scottie S1 are the usual choices on HF; Robot 36 is a good fast option.
+3. Click **Choose Image…** and pick a picture. It appears in the preview, fit to the frame. If it looks right, you are ready.
+4. (First time, or after changing your audio setup) click **Calibrate Drive…** into a dummy load to set a clean transmit level. This is shared with the other digital modes, so if you have already calibrated, you can skip it.
+5. Click **Send Image**. IcomRigControl keys the radio, sends the VIS code and then the picture line by line, and unkeys automatically. The status line shows roughly how long it will take.
+6. **Do not touch the dial or the mode while it is sending.** SSTV is sensitive to timing; changing frequency mid-picture will tear the image at the receiving end.
+
+### 22.5 Letterboxing (Why Your Picture May Have Black Bars)
+
+SSTV pictures are a fixed shape — 320 dots wide by 240 or 256 tall, which is roughly a 4:3 "squarish" rectangle. Most photos from a phone or camera are a different shape (wider, or taller). Rather than stretch and distort your picture, IcomRigControl scales it to fit **inside** the frame without changing its proportions and fills the leftover space with black. This is called **letterboxing**, and it is exactly what dedicated SSTV programs do. The preview shows the final letterboxed result, so what you see is what the other station receives. If you want the picture to fill the whole frame, crop it to a 4:3 shape in any photo editor before you load it.
+
+### 22.6 Honest Limitations
+
+- **Transmit only, for now.** This release sends SSTV pictures; receiving and displaying incoming pictures (which needs a scrolling image display and off-air synchronization) is planned for a later version. You can send pictures today, but you will need another program (MMSSTV on a computer, or Robot36 on a phone) to see pictures sent back to you.
+- **Three modes.** Martin M1, Scottie S1, and Robot 36 cover the great majority of HF SSTV activity. Other modes (Scottie S2, PD120, and so on) are not sent in this version.
+- **Keep the drive low.** As with every audio mode, set the computer's output and the radio's audio-input gain so the radio's ALC (Automatic Level Control) is barely moving. Over-driving smears the tones and makes the received picture noisy and streaky. Use **Calibrate Drive…** to set this.
+- **It ties up the radio for up to two minutes.** A picture is a long transmission. Make sure the frequency is clear and that you have identified your station per the rules before and after.
+- **Pending a live on-air check.** The tones and timing are built to the published SSTV specification and verified by sending a test image through the app's own decoder, but sending to a real SSTV program over the air is the final confirmation and is on the hardware-testing list.
+
+### 22.7 Troubleshooting
+
+| Symptom | What to do |
+|---|---|
+| The received picture is scrambled or shows the wrong colors | The other station is decoding in a different mode. Tell them which mode you are sending, or ask them to let their software read the VIS code automatically (do not send until their program is ready). |
+| The received picture is slanted or torn diagonally | Either the dial was moved during the transmission, or the two computers' sound cards differ slightly in speed. Do not touch the dial while sending; a slight slant at the far end is normal and the receiving software usually has a "slant correction" adjustment. |
+| The received picture is grainy, streaky, or washed out | The transmit audio is over-driven. Lower the computer's output level or use **Calibrate Drive…** so the radio's ALC barely moves. |
+| Nothing is transmitted and the status line mentions TX-Inhibit | The red **Receive-Only / TX-Inhibit** banner is on. Turn it off on the main dashboard to allow transmitting. |
+| My photo has black bars around it | That is normal letterboxing (see section 22.5). Crop the photo to a 4:3 shape first if you want it to fill the frame. |
+| The file will not load | Use a common image format — PNG, JPG, BMP, or GIF. Very large images load fine (they are scaled down to the mode size), but an unusual or corrupt file may not; try saving it as a PNG first. |
+
+---
+
+## 23. Field / EMCOMM Deployment Notes
 
 - Resilient local QSO logging is deliberate EMCOMM-style redundancy - your log is never dependent on any external program being available.
 - The headless server mode (section 9) is designed for exactly this kind of deployment: a Pi at the radio, reachable over 44Net/AMPRNet or a local mesh/VPN, with the operator's desktop app connecting remotely.
@@ -1491,8 +1565,9 @@ Troubleshooting:
 
 ---
 
-## 23. Revision History
+## 24. Revision History
 
+2026-12-05: Added Chapter 22, "SSTV Image Mode (Transmit)" - a new **SSTV Transmit** button in the DECODE & KEYER group opens a non-modal window that sends a still picture over the air as Slow-Scan Television audio, with no external software or hardware. Documents what SSTV is, the three supported modes (Martin M1, Scottie S1, Robot 36) with their sizes and send times, the Mode / Choose Image / Calibrate Drive / Send controls, a step-by-step send, how letterboxing fits a photo to the frame, the honest limitations (transmit only for now, three modes, low-drive requirement, pending a live on-air check), and a troubleshooting table. Transmit honors TX-Inhibit and the SWR guard, and the tones/timing are grounded on the N7CXI Dayton SSTV specification. Chapters 23 (Field / EMCOMM) and 24 (Revision History) renumbered accordingly.
 2026-12-05: Added section 7.3, "Contest Operating Aids" - documents the new RTTY/CW contesting ergonomics in the QSO Logger's Contest Mode: a live **dupe / new-multiplier** banner that updates as you type the callsign and received exchange (red for a duplicate, gold for a new multiplier, green for a new station), **super-check-partial** callsign suggestions drawn from your own log plus an optional MASTER.SCP master list (with Import / Download buttons and the download-by-hand fallback), and eight editable **function-key macros (F1-F8)** with placeholders ([MYCALL] [CALL] [RST] [SERIAL] [NR] [EXCH] [NAME]) that expand against the live contact and copy to the clipboard to paste into the RTTY transmit box. Added a **Callsign** field to Settings → My Station (used by [MYCALL]). Renumbered the following Chapter 7 subsections (Exporting/Importing → 7.4, Per-Contact Audio → 7.5, Awards → 7.6).
 2026-12-05: Added section 21.10, "The World Map" - a new **World map** button at the top of the Satellite window opens a flat world map for the selected satellite showing the sub-satellite point (green dot), the current footprint (green circle), the ground track over one orbit (yellow line, broken at the map edges where the orbit wraps), and the operator's own location (red diamond), with a live readout of sub-point latitude/longitude, altitude, and footprint radius. Coastlines are built-in public-domain world data, so it works offline. Receive-only (draws, never tunes/keys). Updated the chapter nutshell and removed the "world map is a planned follow-up" item from the 21.8 limitations (now shipped). Includes a how-to-use note and a troubleshooting table.
 2026-12-05: Added Chapter 21, "Satellite Tracking and Doppler Auto-Tune" - a new **Satellites** button in the DX & PROPAGATION toolbar group opens a non-modal window that tracks amateur LEO satellites for your location. Documents loading orbit data (Update elements from Celestrak, or Import a TLE file by hand for field use), the curated satellite list with built-in uplink/downlink frequencies (FM voice, inverting linear, and APRS birds), the circular sky plot (current position + next-pass arc), the live Az/El/range and Doppler-corrected downlink/uplink readout, the 24-hour next-passes table, and the receive-only Doppler auto-tune toggle (it tunes the downlink through a pass but never transmits). Includes a first-FM-satellite walkthrough, the honest limitations (no rotator control, receive-only auto-tune, LEO-only, elements must be fresh, pending a live on-air pass, world map is a follow-up), and a troubleshooting table. Chapters 22 (Field / EMCOMM) and 23 (Revision History) renumbered accordingly.

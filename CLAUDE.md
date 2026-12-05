@@ -603,8 +603,28 @@ IC-705 GPS / D-PRS (receive) — IMPLEMENTED 2026-12-05 (completes the GPS/D-PRS
   (N 40°26.767′ → 40 26 76 70 01; W 087°39.000′ → 00 87 39 00 00 00) as the required second pass.
   15 tests; 0-warning build; no new NuGet. User Manual ch.20. HONEST LIMITATION: position math is
   byte-correct per the reference + verified against known coords, but NOT yet confirmed end-to-end
-  against a real IC-705's GPS output (hardware session). D-PRS position TRANSMIT (beacon own
-  position over DV) is the next step. [[ic705-gps-dstar]]
+  against a real IC-705's GPS output (hardware session). [[ic705-gps-dstar]]
+IC-705 D-PRS position TRANSMIT — IMPLEMENTED 2026-12-05 (completes the D-PRS half). The GPS / D-PRS
+  window gained a "Transmit — D-PRS beacon setup" section: GPS source (1A 05 0281: 00=OFF/01=ON-
+  internal/02=Manual), GPS TX Mode (1A 05 0287: 00=OFF/01=D-PRS/02=NMEA), D-PRS identity — symbol
+  (write No.1 1A 05 0291 + select 0290), SSID (0295; code = ssid+1, i.e. 01=(-0)..16=-15), comment
+  (write No.1 0297 + select 0296) — and a manual position write (1A 05 0286, 15 bytes lat5+lon6+
+  alt4, alt FF when absent) with a "Use my GPS fix" helper. SAFETY: enabling a non-OFF GPS TX Mode
+  lets the radio beacon on its own schedule, so SetGpsTxModeAsync is gated by TransmitInhibited
+  (returns bool; refused + picker snaps to OFF when Receive-Only is on); OFF always allowed. The
+  position ENCODER (DPrsPositionCodec.Encode{Latitude,Longitude,AltitudeMeters,ManualPosition}) is
+  the exact inverse of the receive decoder — round-trip tested AND its byte output matches the same
+  verified vectors (N 40°26.767′ → 40 26 76 70 01; W 087°39.000′ → 00 87 39 00 00 00). Every item
+  number/value code GROUNDED on the IC-705 CI-V Reference GPS Set table pp.18-21 (never-guess).
+  CivFrameBuilder SetGpsSelect/SetGpsTxMode/SetManualPosition/SetDPrsSymbolNo1/SelectDPrsSymbol/
+  SetDPrsSsid/SetDPrsCommentNo1/SelectDPrsComment via a BuildGpsSet(1A 05 02 xx) helper; Transceiver
+  SetGpsSelectAsync/SetGpsTxModeAsync/SetManualPositionAsync/SetDPrsSymbolAsync/SetDPrsSsidAsync/
+  SetDPrsCommentAsync; AppSettings DPrsSymbol(default "/>")/DPrsSsid(9)/DPrsComment (load-then-
+  modify). 12 new tests; suite 837 green; 0-warning build; no new NuGet. User Manual ch.20 §20.6.
+  HONEST LIMITATION: TX-setup frames byte-correct per the reference but PENDING real-IC-705
+  confirmation; the radio runs its own beacon timer (no "send one now" button). This completes the
+  IC-705 GPS/D-STAR section; REMAINING across the 705: meter-scaling byte-for-byte verification, and
+  the whole set of "pending hardware confirmation" items in the live IC-705 session. [[ic705-gps-dstar]]
 CW decode + Zero Beat — IMPLEMENTED 2026-08-15 (see the CW DECODE entry above). RTTY decode —
   IMPLEMENTED 2026-08-15 (see the RTTY DECODE entry). macOS audio capture/stream output —
   IMPLEMENTED 2026-08-15 via SoX rec/play (pending live Mac confirmation). APRS message auto-ACK —

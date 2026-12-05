@@ -9,6 +9,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using IcomRigControl.CivEngine;
 using IcomRigControl.RigModel;
+using IcomRigControl.Services;
 
 namespace IcomRigControl.UI.ViewModels;
 
@@ -23,6 +24,7 @@ namespace IcomRigControl.UI.ViewModels;
 public partial class GpsDPrsViewModel : ViewModelBase
 {
     private readonly Transceiver _transceiver;
+    private readonly SettingsService _settings;
     private readonly Dictionary<string, DPrsStationRow> _byCall = new();
 
     public ObservableCollection<DPrsStationRow> Stations { get; } = new();
@@ -34,11 +36,27 @@ public partial class GpsDPrsViewModel : ViewModelBase
     [ObservableProperty] private string _status =
         "IC-705 GPS / D-PRS. Click \"Read my GPS\" for your own fix, or turn on Auto RX to collect D-PRS stations as they are heard on DV.";
 
+    // ── Transmit (D-PRS beacon) ──────────────────────────────────────────────────
+    // GPS source: 0=OFF, 1=Internal GPS, 2=Manual. GPS TX mode: 0=OFF, 1=D-PRS, 2=NMEA.
+    [ObservableProperty] private int _gpsSourceIndex;
+    [ObservableProperty] private int _gpsTxModeIndex;
+    [ObservableProperty] private string _dprsSymbol = "/>";
+    [ObservableProperty] private int _dprsSsid = 9;
+    [ObservableProperty] private string _dprsComment = "";
+    [ObservableProperty] private string _manualLat = "";
+    [ObservableProperty] private string _manualLon = "";
+    [ObservableProperty] private string _txStatus = "";
+
     private double? _myLat, _myLon;
 
-    public GpsDPrsViewModel(Transceiver transceiver)
+    public GpsDPrsViewModel(Transceiver transceiver, SettingsService settings)
     {
         _transceiver = transceiver;
+        _settings = settings;
+        var s = settings.Load();
+        _dprsSymbol = string.IsNullOrEmpty(s.DPrsSymbol) ? "/>" : s.DPrsSymbol;
+        _dprsSsid = s.DPrsSsid;
+        _dprsComment = s.DPrsComment;
         _transceiver.MyPositionReceived += OnMyPosition;
         _transceiver.DPrsStationReceived += OnStation;
     }
@@ -113,6 +131,100 @@ public partial class GpsDPrsViewModel : ViewModelBase
         row.Details = DetailLine(st.AltitudeMeters, st.CourseDegrees, st.SpeedKmh, st.TimestampUtc);
         Status = $"Heard {st.Callsign} at {now}.";
     });
+
+    // ── Transmit (D-PRS beacon) commands ─────────────────────────────────────────
+
+    /// Apply the GPS source (OFF / Internal GPS / Manual) — command 1A 05 0281.
+    [RelayCommand]
+    private async Task ApplyGpsSource()
+    {
+        if (!Require()) return;
+        byte v = GpsSourceIndex switch
+        {
+            1 => CivCommands.GpsSelectOn,
+            2 => CivCommands.GpsSelectManual,
+            _ => CivCommands.GpsSelectOff,
+        };
+        await _transceiver.SetGpsSelectAsync(v);
+        TxStatus = $"GPS source set to {(GpsSourceIndex switch { 1 => "Internal GPS", 2 => "Manual", _ => "OFF" })}.";
+    }
+
+    /// Apply the GPS TX mode (OFF / D-PRS / NMEA) — command 1A 05 0287. Enabling a
+    /// non-OFF mode lets the radio beacon on its own, so it is refused while TX-Inhibit
+    /// is on; the picker snaps back to OFF if refused.
+    [RelayCommand]
+    private async Task ApplyGpsTxMode()
+    {
+        if (!Require()) return;
+        byte v = GpsTxModeIndex switch
+        {
+            1 => CivCommands.GpsTxDPrs,
+            2 => CivCommands.GpsTxNmea,
+            _ => CivCommands.GpsTxOff,
+        };
+        bool ok = await _transceiver.SetGpsTxModeAsync(v);
+        if (!ok)
+        {
+            GpsTxModeIndex = 0;
+            TxStatus = "Refused: Receive-Only (TX-Inhibit) is on, so position beaconing can't be enabled. Clear TX-Inhibit on the dashboard first.";
+            return;
+        }
+        TxStatus = GpsTxModeIndex == 0
+            ? "GPS TX Mode OFF — the radio will not beacon its position."
+            : $"GPS TX Mode set to {(GpsTxModeIndex == 1 ? "D-PRS" : "NMEA")}. In DV mode the radio will now beacon its position.";
+    }
+
+    /// Write the D-PRS identity (symbol + SSID + comment) to the radio.
+    [RelayCommand]
+    private async Task SetIdentity()
+    {
+        if (!Require()) return;
+        int ssid = Math.Clamp(DprsSsid, 0, 15);
+        await _transceiver.SetDPrsSymbolAsync(string.IsNullOrEmpty(DprsSymbol) ? "/>" : DprsSymbol);
+        await _transceiver.SetDPrsSsidAsync((byte)(ssid + 1));   // code: 01=(-0), 02=-1 … 16=-15
+        await _transceiver.SetDPrsCommentAsync(DprsComment ?? "");
+        Persist(s => { s.DPrsSymbol = DprsSymbol; s.DPrsSsid = ssid; s.DPrsComment = DprsComment ?? ""; });
+        TxStatus = $"D-PRS identity set (symbol \"{DprsSymbol}\", SSID -{ssid}).";
+    }
+
+    /// Copy the last read GPS fix into the manual-position boxes.
+    [RelayCommand]
+    private void UseMyFixAsManual()
+    {
+        if (_myLat is not { } lat || _myLon is not { } lon) { TxStatus = "Read your GPS fix first (top of the window)."; return; }
+        ManualLat = lat.ToString("F5", CultureInfo.InvariantCulture);
+        ManualLon = lon.ToString("F5", CultureInfo.InvariantCulture);
+        TxStatus = "Filled the manual position from your current GPS fix.";
+    }
+
+    /// Write the manually-entered position (1A 05 0286) from the Lat/Lon boxes.
+    [RelayCommand]
+    private async Task SetManualPosition()
+    {
+        if (!Require()) return;
+        if (!TryParseLatLon(ManualLat, out double lat, -90, 90) ||
+            !TryParseLatLon(ManualLon, out double lon, -180, 180))
+        {
+            TxStatus = "Enter a latitude (-90..90) and longitude (-180..180) in decimal degrees, e.g. 41.85 and -87.65.";
+            return;
+        }
+        await _transceiver.SetManualPositionAsync(lat, lon);
+        TxStatus = $"Manual position written ({lat:F5}, {lon:F5}). Set GPS source to Manual for the radio to beacon it.";
+    }
+
+    private static bool TryParseLatLon(string? text, out double value, double min, double max)
+    {
+        value = 0;
+        return double.TryParse((text ?? "").Trim(), System.Globalization.NumberStyles.Float,
+                   CultureInfo.InvariantCulture, out value) && value >= min && value <= max;
+    }
+
+    private void Persist(Action<AppSettings> mutate)
+    {
+        var s = _settings.Load();
+        mutate(s);
+        _settings.Save(s);
+    }
 
     /// Open the radio's own position on OpenStreetMap at those coordinates.
     [RelayCommand]

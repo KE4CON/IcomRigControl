@@ -3,18 +3,18 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="using:IcomRigControl.UI.ViewModels"
-        mc:Ignorable="d" d:DesignWidth="560" d:DesignHeight="640"
+        mc:Ignorable="d" d:DesignWidth="560" d:DesignHeight="760"
         x:Class="IcomRigControl.UI.Views.GpsDPrsWindow"
         x:DataType="vm:GpsDPrsViewModel"
         Title="GPS / D-PRS — IC-705"
-        Width="560" Height="640"
+        Width="560" Height="760"
         Background="#1a1a1a">
 
-    <DockPanel Margin="16" LastChildFill="True">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="16" Spacing="12">
 
-        <StackPanel DockPanel.Dock="Top" Spacing="12">
             <TextBlock Text="GPS / D-PRS — IC-705" Foreground="#88ccff" FontSize="16" FontWeight="Bold"/>
-            <TextBlock Text="The radio's own GPS position, and D-PRS stations heard on DV. Each station links to aprs.fi (the map)."
+            <TextBlock Text="The radio's own GPS position, D-PRS stations heard on DV, and D-PRS beacon setup. Each station links to aprs.fi (the map)."
                        Foreground="Gray" FontSize="11" TextWrapping="Wrap"/>
 
             <!-- My own GPS position -->
@@ -34,7 +34,7 @@
             </Border>
 
             <!-- Received D-PRS stations header -->
-            <Grid ColumnDefinitions="*,Auto,Auto" >
+            <Grid ColumnDefinitions="*,Auto,Auto">
                 <TextBlock Grid.Column="0" Text="Received D-PRS stations" Foreground="#e0e0e0"
                            FontWeight="Bold" VerticalAlignment="Center"/>
                 <Button Grid.Column="1" Content="Read last" Command="{Binding ReadLastStationCommand}"
@@ -62,37 +62,100 @@
             </Grid>
 
             <TextBlock Text="{Binding Status}" Foreground="Gray" FontSize="11" TextWrapping="Wrap"/>
-        </StackPanel>
 
-        <!-- Station list -->
-        <Border Background="#0d0d0d" CornerRadius="6" Padding="4" Margin="0,10,0,0">
-            <ScrollViewer VerticalScrollBarVisibility="Auto">
-                <ItemsControl ItemsSource="{Binding Stations}">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate x:DataType="vm:DPrsStationRow">
-                            <Border Background="#141414" CornerRadius="4" Padding="8" Margin="4">
-                                <Grid ColumnDefinitions="*,Auto">
-                                    <StackPanel Grid.Column="0" Spacing="2">
-                                        <StackPanel Orientation="Horizontal" Spacing="8">
-                                            <TextBlock Text="{Binding Callsign}" Foreground="#00ff88"
-                                                       FontFamily="Courier New" FontWeight="Bold"/>
-                                            <TextBlock Text="{Binding LastHeard}" Foreground="Gray" FontSize="11"/>
+            <!-- Station list -->
+            <Border Background="#0d0d0d" CornerRadius="6" Padding="4" MinHeight="120" MaxHeight="260">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding Stations}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:DPrsStationRow">
+                                <Border Background="#141414" CornerRadius="4" Padding="8" Margin="4">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <StackPanel Grid.Column="0" Spacing="2">
+                                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                                <TextBlock Text="{Binding Callsign}" Foreground="#00ff88"
+                                                           FontFamily="Courier New" FontWeight="Bold"/>
+                                                <TextBlock Text="{Binding LastHeard}" Foreground="Gray" FontSize="11"/>
+                                            </StackPanel>
+                                            <TextBlock Text="{Binding Position}" Foreground="#e0e0e0"
+                                                       FontFamily="Courier New" FontSize="12"/>
+                                            <TextBlock Text="{Binding Details}" Foreground="#9a9a9a" FontSize="11"
+                                                       TextWrapping="Wrap"/>
                                         </StackPanel>
-                                        <TextBlock Text="{Binding Position}" Foreground="#e0e0e0"
-                                                   FontFamily="Courier New" FontSize="12"/>
-                                        <TextBlock Text="{Binding Details}" Foreground="#9a9a9a" FontSize="11"
-                                                   TextWrapping="Wrap"/>
-                                    </StackPanel>
-                                    <Button Grid.Column="1" Content="aprs.fi" VerticalAlignment="Center"
-                                            Background="#2a2a2a" Foreground="#88ccff" Padding="10,5"
-                                            Command="{Binding $parent[ItemsControl].((vm:GpsDPrsViewModel)DataContext).OpenInAprsFiCommand}"
-                                            CommandParameter="{Binding}"/>
-                                </Grid>
-                            </Border>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-            </ScrollViewer>
-        </Border>
-    </DockPanel>
+                                        <Button Grid.Column="1" Content="aprs.fi" VerticalAlignment="Center"
+                                                Background="#2a2a2a" Foreground="#88ccff" Padding="10,5"
+                                                Command="{Binding $parent[ItemsControl].((vm:GpsDPrsViewModel)DataContext).OpenInAprsFiCommand}"
+                                                CommandParameter="{Binding}"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Border>
+
+            <!-- Transmit: D-PRS beacon setup -->
+            <Border Background="#0d0d0d" CornerRadius="6" Padding="10">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Transmit — D-PRS beacon setup" Foreground="#e0e0e0" FontWeight="Bold"/>
+                    <TextBlock Text="Set up the radio to beacon your position over D-STAR. Turning GPS TX Mode on makes the radio transmit on its own schedule while in DV mode — it is blocked while Receive-Only (TX-Inhibit) is on."
+                               Foreground="Gray" FontSize="11" TextWrapping="Wrap"/>
+
+                    <!-- GPS source + TX mode -->
+                    <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="6">
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="GPS source" Foreground="Gray" VerticalAlignment="Center" Width="90"/>
+                        <ComboBox Grid.Row="0" Grid.Column="1" SelectedIndex="{Binding GpsSourceIndex}" HorizontalAlignment="Stretch">
+                            <ComboBoxItem>Off</ComboBoxItem>
+                            <ComboBoxItem>Internal GPS</ComboBoxItem>
+                            <ComboBoxItem>Manual position</ComboBoxItem>
+                        </ComboBox>
+                        <Button Grid.Row="0" Grid.Column="2" Content="Apply" Command="{Binding ApplyGpsSourceCommand}"
+                                Background="#2a2a2a" Foreground="White" Padding="10,5"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="GPS TX Mode" Foreground="Gray" VerticalAlignment="Center"/>
+                        <ComboBox Grid.Row="1" Grid.Column="1" SelectedIndex="{Binding GpsTxModeIndex}" HorizontalAlignment="Stretch">
+                            <ComboBoxItem>Off (no beacon)</ComboBoxItem>
+                            <ComboBoxItem>D-PRS</ComboBoxItem>
+                            <ComboBoxItem>NMEA</ComboBoxItem>
+                        </ComboBox>
+                        <Button Grid.Row="1" Grid.Column="2" Content="Apply" Command="{Binding ApplyGpsTxModeCommand}"
+                                Background="#3a6ea5" Foreground="White" Padding="10,5"/>
+                    </Grid>
+
+                    <!-- Identity -->
+                    <TextBlock Text="My D-PRS identity" Foreground="#c0c0c0" FontSize="12" Margin="0,4,0,0"/>
+                    <Grid ColumnDefinitions="90,*,90,Auto" ColumnSpacing="8">
+                        <TextBlock Grid.Column="0" Text="Symbol" Foreground="Gray" VerticalAlignment="Center"/>
+                        <TextBox Grid.Column="1" Text="{Binding DprsSymbol}" MaxLength="2" FontFamily="Courier New"
+                                 PlaceholderText="/&gt; car, /- house, /[ person"/>
+                        <TextBlock Grid.Column="2" Text="SSID" Foreground="Gray" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+                        <NumericUpDown Grid.Column="3" Value="{Binding DprsSsid}" Minimum="0" Maximum="15" Increment="1"
+                                       FormatString="0" Width="90"/>
+                    </Grid>
+                    <TextBox Text="{Binding DprsComment}" MaxLength="43" PlaceholderText="Comment / status (up to 43 characters)"/>
+                    <Button Content="Set identity" Command="{Binding SetIdentityCommand}"
+                            Background="#2a2a2a" Foreground="White" Padding="10,5" HorizontalAlignment="Left"/>
+
+                    <!-- Manual position -->
+                    <TextBlock Text="Manual position (fixed station / no GPS fix)" Foreground="#c0c0c0" FontSize="12" Margin="0,4,0,0"/>
+                    <Grid ColumnDefinitions="90,*,90,*" ColumnSpacing="8">
+                        <TextBlock Grid.Column="0" Text="Latitude" Foreground="Gray" VerticalAlignment="Center"/>
+                        <TextBox Grid.Column="1" Text="{Binding ManualLat}" FontFamily="Courier New" PlaceholderText="e.g. 41.85"/>
+                        <TextBlock Grid.Column="2" Text="Longitude" Foreground="Gray" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+                        <TextBox Grid.Column="3" Text="{Binding ManualLon}" FontFamily="Courier New" PlaceholderText="e.g. -87.65"/>
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Content="Use my GPS fix" Command="{Binding UseMyFixAsManualCommand}"
+                                Background="#2a2a2a" Foreground="White" Padding="10,5"/>
+                        <Button Content="Set manual position" Command="{Binding SetManualPositionCommand}"
+                                Background="#2a2a2a" Foreground="White" Padding="10,5"/>
+                    </StackPanel>
+
+                    <TextBlock Text="{Binding TxStatus}" Foreground="#d4a017" FontSize="11" TextWrapping="Wrap"/>
+                    <TextBlock Text="Note: these D-PRS transmit frames are byte-correct per the IC-705 CI-V reference but are pending confirmation on real IC-705 hardware."
+                               Foreground="#6a6a6a" FontSize="10" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
 </Window>

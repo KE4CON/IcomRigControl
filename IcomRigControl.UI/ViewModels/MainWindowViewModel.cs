@@ -820,7 +820,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     [RelayCommand]
     private void OpenGpsDPrs()
     {
-        var vm = new GpsDPrsViewModel(_transceiver);
+        var vm = new GpsDPrsViewModel(_transceiver, _settingsService);
         new Views.GpsDPrsWindow { DataContext = vm }.Show();
     }
 

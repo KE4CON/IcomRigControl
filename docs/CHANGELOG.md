@@ -8,6 +8,37 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-05
 
+### D-PRS position transmit (beacon your own position) for the IC-705
+
+The IC-705 **GPS / D-PRS** window now also sets up the radio to beacon your own position over
+D-STAR. New **Transmit — D-PRS beacon setup** section:
+
+- **GPS source** (command `1A 05 0281`) — Off / Internal GPS / Manual position.
+- **GPS TX Mode** (`1A 05 0287`) — Off / D-PRS / NMEA. Enabling a non-Off mode lets the radio
+  beacon on its own schedule, so it is **refused while TX-Inhibit is on** (the picker snaps back
+  to Off and says why) — Receive-Only genuinely means it.
+- **D-PRS identity** — symbol (`1A 05 0291` + select `0290`), SSID (`0295`), comment
+  (`1A 05 0297` + select `0296`); persisted in AppSettings and restored next session.
+- **Manual position** (`1A 05 0286`) — type a lat/lon (or **Use my GPS fix** to copy the last
+  read fix), for a fixed station or no-sky-view use.
+- **Grounded, not guessed**: every item number and value code comes from the IC-705 CI-V
+  Reference GPS Set table (pp. 18-21). The position **encoder** is the exact inverse of the
+  receive decoder — round-trip tested, and the lat/lon byte output matches the same verified
+  vectors (N 40°26.767′ → `40 26 76 70 01`; W 087°39.000′ → `00 87 39 00 00 00`).
+- **Layers**: `DPrsPositionCodec.Encode{Latitude,Longitude,AltitudeMeters,ManualPosition}`;
+  `CivFrameBuilder` `SetGpsSelect`/`SetGpsTxMode`/`SetManualPosition`/`SetDPrsSymbolNo1`/
+  `SelectDPrsSymbol`/`SetDPrsSsid`/`SetDPrsCommentNo1`/`SelectDPrsComment`; `Transceiver`
+  `SetGpsSelectAsync`/`SetGpsTxModeAsync` (bool, TX-Inhibit-gated)/`SetManualPositionAsync`/
+  `SetDPrsSymbolAsync`/`SetDPrsSsidAsync`/`SetDPrsCommentAsync`; `GpsDPrsViewModel` +
+  `GpsDPrsWindow` transmit section; AppSettings `DPrsSymbol`/`DPrsSsid`/`DPrsComment`.
+- 12 new tests (encode round-trips incl. S/E and sub-1° longitude, vector match, builder frames,
+  and the TX-Inhibit gate on GPS TX Mode). Full suite 837 green; 0-warning build; no new NuGet.
+- **Honest limitation**: the transmit frames are byte-correct per the reference but not yet
+  confirmed against a real IC-705 (hardware session). The radio runs its own beacon timer — there
+  is no "send one beacon now" button.
+
+Docs: User Manual ch.20 (new §20.6); CLAUDE.md; memory. PR: `claude/ic705-dprs-tx`.
+
 ### GPS and D-PRS (receive) for the IC-705
 
 The IC-705 now has a **GPS / D-PRS** window (dashboard DECODE & KEYER group, shown only when the

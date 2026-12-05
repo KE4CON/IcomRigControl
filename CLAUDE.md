@@ -440,6 +440,12 @@ knob; auto-drive to a target ALC for digital modes is a roadmap follow-up (see t
 Controls that send but aren't hardware-confirmed must say so (same honesty gate as the ICS-205
 tone/split write). This supersedes the "clarify direction first" note above for THIS pass —
 direction is now set; the Comprehensive User Manual gate is still separately pending.
+RADIO MODEL BADGE at the top of the main window — IMPLEMENTED 2026-12-04 (user asked for the
+selected model to be shown "at the top of the program … so people know they're using the program
+for the correct model"). MainWindowViewModel.RadioModelName (set once at construction from
+BandPlan.DisplayName(radioModel), like BandsHeader — changing the model in Settings applies on
+restart); an accent-colored badge in MainWindow.axaml's VFO head above the frequency readout.
+User Manual §2.3. Suite 730 green.
 ## Feature Priorities (build in this order)
 Phase 1: CI-V engine + serial connection + frequency read/set + mode read/set — COMPLETE (23 tests)
 Phase 2: Meter polling — COMPLETE (43 tests)

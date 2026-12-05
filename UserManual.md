@@ -70,7 +70,8 @@ IC-705: CI-V address 0xA4
 
 **In a nutshell.** The main window is now a **transceiver front panel**. Across
 the top is a grouped toolbar of buttons that open every tool window (logging,
-decoders, DX, remote, setup). Below that is the **VFO head**: the big frequency
+decoders, DX, remote, setup). Below that is the **VFO head**: a colored badge showing which radio
+model the program is set up for, the big frequency
 readout, the mode, a frequency-entry box, the transmit/power buttons, and a
 round **tuning dial** on the right. The **spectrum waterfall** is the large
 "hero" panel in the middle. A compact **meter strip** sits under it. At the
@@ -105,7 +106,15 @@ clock against internet time and reports the difference. An optional FCC
 orange reminder banner appears across the top of the panel with an "Identified"
 button to reset it.
 
-### 2.3 Frequency Display and Mode
+### 2.3 Radio Model Badge, Frequency Display, and Mode
+At the top of the VFO head, just above the frequency, a small colored badge
+shows **which radio model the program is set up for** - it reads `IC-7300`,
+`IC-7300MK2`, or `IC-705`. This is there so you can tell at a glance that you are
+running the program for the correct radio. The badge follows the model you pick
+in **Settings** (see 11); if you change the model there, the new name appears on
+the badge the next time you start the program. (The model also decides which band
+buttons and frequency coverage you get - see 2.9.)
+
 The large digital readout shows the current frequency (its color follows the
 chosen theme). Just beneath it the current **mode** (for example USB) is shown
 next to the connection status. To **change** the mode or jump to a **band**, open

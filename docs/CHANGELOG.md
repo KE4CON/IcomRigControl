@@ -8,6 +8,41 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-05
 
+### Satellite tracking — orbital core (PR 1 of 2)
+
+Groundwork for working amateur satellites with the IC-705: predicting passes and
+auto-correcting Doppler. This PR is the **orbital engine only** — pure, tested math with no
+user-visible window yet (that lands in PR 2 with the catalog and the Satellite window).
+
+- **Hand-rolled SGP4** (your call over adding an orbital-mechanics NuGet package), ported
+  faithfully from the standard Vallado / python-sgp4 reference, **near-earth path**. All in
+  `IcomRigControl.Services/Satellites/`:
+  - `Tle` — parses a NORAD two-line element set (the standard way satellite orbits are
+    published), including the quirky implied-decimal drag field and the epoch → Julian date
+    conversion. Flags a **deep-space** orbit (period ≥ 225 min).
+  - `Sgp4Propagator` — given a TLE and minutes-since-epoch, returns the satellite's position
+    and velocity in space. Deep-space orbits are **rejected with a clear error** rather than
+    propagated with wrong numbers — essentially every workable amateur satellite is low-earth-
+    orbit, so this covers them all honestly.
+  - `SatelliteObserver` — turns that space position into **what you point at**: azimuth,
+    elevation, range, and range-rate from your grid, plus the **Doppler** tuning math (which
+    frequency to listen on and transmit on as the bird approaches and recedes).
+  - `PassPredictor` — finds upcoming **passes**: when the satellite rises (AOS), its highest
+    point, and when it sets (LOS), each with the compass bearing.
+- **Verified against the OFFICIAL SGP4 test vectors** (never-guess rule): the propagator is
+  checked against the published Vallado reference output for three satellites — matching
+  position to **under a meter** and velocity to a hair — not just "looks self-consistent."
+- **17 new satellite tests** (9 official vectors + TLE parsing + deep-space rejection +
+  zenith/horizon geometry + Doppler + pass-predictor sanity). Full suite **854 green**,
+  0-warning build, **no new packages**.
+- **Rotator groundwork**: you asked how hard automatic az/el antenna tracking of a LEO
+  satellite would be — this same core computes the pointing angles a motorized rotator needs,
+  so that future feature now has its foundation. Captured in the backlog.
+
+PR 2 (next): a curated amateur-satellite list (names + up/down frequencies), a Celestrak TLE
+download with a manual-import fallback, the Satellite window (next passes, live sky position,
+countdown), and the Doppler auto-tune tie-in.
+
 ### D-PRS position transmit (beacon your own position) for the IC-705
 
 The IC-705 **GPS / D-PRS** window now also sets up the radio to beacon your own position over

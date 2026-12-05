@@ -967,8 +967,19 @@ These are the bigger "light years" ideas explicitly deferred to a version 2. Do 
   TTS (Windows SAPI, macOS `say`, Linux/Pi `espeak`). Plugs into existing meter/spot/ID events.
 - NCDXF BEACON MONITOR: auto-follow the 18-beacon international network's deterministic 3-min schedule
   (20/17/15/12/10m) and show real-time propagation by region using our tune + signal read.
-- LOGBOOK ANALYTICS DASHBOARD: QSOs over time, band/mode breakdown, active hours, DXCC growth, worked-
-  world heatmap — pure computation over HRD + local log (testable, no hardware).
+LOGBOOK ANALYTICS DASHBOARD — IMPLEMENTED 2026-12-04 (promoted off this V2 list during the "add
+  all of V2" build). LogAnalytics (Services) is a pure tally over this app's QsoLogger.Qsos:
+  totals (QSOs, unique calls, DXCC entities via the shared DxccResolver, US states, grids, date
+  range), QSOs per band/mode (ranked), QSOs per year (gap years zero-filled), a 24-slot UTC
+  active-hours histogram, cumulative DXCC-entity growth by year, and top entities. Fully unit-
+  tested (7 tests), in the DxccGlobal non-parallel collection since it uses DxccResolver.
+  LogAnalyticsViewModel + LogAnalyticsWindow ("Analytics" button, LOGGING group) draw stat tiles +
+  simple bar charts with plain Avalonia primitives (ItemsControl + UniformGrid, bar pixel-lengths
+  precomputed in the VM — NO chart library, no new NuGet). Suite 764 green. SCOPE: v1 is over this
+  app's own log only (QsoRecord has the timestamps/mode the time/hour/mode charts need; HRD's
+  WorkedContact lacks them). Folding HRD history into the entity/band totals is the noted
+  refinement. "Worked-world heatmap" (the map) deliberately deferred — no in-app map (same stance
+  as HF APRS); a per-entity count list stands in.
   (NOTE: the Hamlib NET rigctld server was on this list, was PROMOTED off and IMPLEMENTED
   2026-12-04, and now lives under Feature Priorities as "Rig Server (Hamlib NET rigctl)" — it
   is no longer a deferred v2 item.)

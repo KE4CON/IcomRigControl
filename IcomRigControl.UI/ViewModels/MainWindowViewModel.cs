@@ -732,6 +732,13 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     }
 
     [RelayCommand]
+    private void OpenAnalytics()
+    {
+        var vm = new LogAnalyticsViewModel(_qsoLogger);
+        new Views.LogAnalyticsWindow { DataContext = vm }.Show();
+    }
+
+    [RelayCommand]
     private void OpenPropagation()
     {
         var propWindow = new Views.PropagationWindow { DataContext = new PropagationViewModel() };

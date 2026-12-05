@@ -8,6 +8,24 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-04
 
+### Logbook Analytics dashboard
+
+A new **Analytics** window (top toolbar, LOGGING group) that turns your QSO log into a
+picture: totals, breakdowns, and trends over time — pure computation over this app's own log
+(the backup of record), no hardware needed.
+
+- **New `LogAnalytics`** (Services) computes, from a set of QSOs: total QSOs, unique callsigns,
+  DXCC entities, US states, grid squares, the date range; QSOs per band and per mode (ranked);
+  QSOs per year (gap years filled with zero); a 24-slot active-hours histogram (UTC); cumulative
+  DXCC-entity growth by year; and the top entities. Pure tally — fully unit-tested (7 new tests).
+  Entities use the shared `DxccResolver`, so a loaded cty.dat makes these figures exact too.
+- **New `LogAnalyticsViewModel` + `LogAnalyticsWindow`**: stat tiles plus simple bar charts drawn
+  with plain Avalonia primitives (ItemsControl + UniformGrid; bar pixel-lengths precomputed in the
+  view-model) — no chart library, no new dependency. Horizontal bars for year/band/mode/growth/top
+  entities; a 24-column vertical histogram for active hours; a Refresh button; and a "busiest hour"
+  line shown in both UTC and local time.
+- Suite **764 green**; 0-warning build.
+
 ### Full, exact DXCC via cty.dat country-file import
 
 DXCC entity resolution (Awards, DX Cluster "new one!" alerts, contest scoring) can now use

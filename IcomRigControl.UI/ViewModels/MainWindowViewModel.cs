@@ -811,6 +811,13 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     }
 
     [RelayCommand]
+    private void OpenSatellite()
+    {
+        var vm = new SatelliteViewModel(_settingsService, _transceiver);
+        new Views.SatelliteWindow { DataContext = vm }.Show();
+    }
+
+    [RelayCommand]
     private void OpenDStar()
     {
         var vm = new DStarViewModel(_settingsService, _transceiver);

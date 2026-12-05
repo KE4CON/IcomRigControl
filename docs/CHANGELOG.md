@@ -8,6 +8,42 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-05
 
+### Satellite tracking — catalog, window, and Doppler auto-tune (PR 2 of 2)
+
+The user-facing half of satellite tracking, built on the orbital core from PR 1. A new
+**Satellites** button in the DX & PROPAGATION toolbar group opens a window that tracks amateur
+low-earth-orbit satellites for your location and can keep the receiver tuned through a pass.
+
+- **Curated satellite catalog** (`SatelliteCatalog`) — the amateur birds an IC-705 (2 m / 70 cm)
+  can actually work, with uplink/downlink frequencies, mode, and CTCSS tone built in: FM voice
+  (SO-50, AO-91, ISS FM, PO-101, AO-123, TEVEL-2), inverting linear SSB/CW (RS-44, FO-29, AO-7,
+  AO-73, JO-97, TO-108), and ISS APRS. Frequencies **grounded on AMSAT's live pages** (never-
+  guess). Each entry matches its orbit data by name tokens taken from the **real Celestrak name
+  lines** — which caught a genuine bug: the token "AO-7" is a substring of "AO-73", so AO-7 was
+  shadowing AO-73; fixed by matching AO-7 on "OSCAR 7"/"(AO-7)" and covered by a test.
+- **TLE source** (`TleStore`) — downloads the current amateur element set from Celestrak and
+  caches it, with a by-hand **Import** fallback for field use (same honest posture as the
+  cty.dat country-file loader). Never throws; parses both named and bare two-line forms.
+- **Tracker** (`SatelliteTracker`) — pure, tested: ties catalog + elements + your location into a
+  live sky position and the **Doppler-corrected downlink and uplink frequencies** for any instant.
+- **Satellite window** — a circular **sky plot** (overhead radar: current position + next-pass
+  arc), a live Az/El/range and Doppler readout, a 24-hour **next-passes** table (start, max
+  elevation, direction, length), and a **Doppler auto-tune** toggle that keeps the receiver on
+  the moving downlink through a pass. **Receive-only by design** — it never keys the transmitter;
+  the uplink is shown for manual tuning, so TX-Inhibit and the SWR guard are never in question.
+- A review of the sky-plot control caught a real repaint bug before it shipped: the bound point
+  collections are mutated in place each tick, so `AffectsRender` alone never fires — the control
+  now also listens for collection changes and calls `InvalidateVisual()` (the CLAUDE.md custom-
+  control rule).
+- Your location comes from the APRS latitude/longitude in Settings; the last-selected satellite
+  is remembered (`SatelliteLastSelected`).
+- **22 new tests** (catalog + name matching incl. the AO-7/AO-73 collision, TLE parse/import,
+  tracker Doppler sign relationships). Full suite **876 green**, 0-warning build, **no new
+  packages**. User Manual chapter 21 added.
+- **Honest limitations** documented: no antenna-rotator control yet (planned follow-on on this
+  same orbital core), receive-only auto-tune, LEO-only, elements must be kept fresh, and not yet
+  confirmed against a live on-air pass. A **world ground-track map** is the next planned PR.
+
 ### Satellite tracking — orbital core (PR 1 of 2)
 
 Groundwork for working amateur satellites with the IC-705: predicting passes and

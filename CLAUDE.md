@@ -1034,12 +1034,12 @@ Feld Hell (in-app transmit) — IMPLEMENTED 2026-12-04 (the last mode on the roa
   ergonomics — see the backlog section; and Feld-Hell RECEIVE whenever a raster display is wanted.
 ## Version 2 List (deferred to v2 by the user 2026-08-15 — "put the rest on the version 2 list")
 These are the bigger "light years" ideas explicitly deferred to a version 2. Do NOT build in v1.
-SATELLITE TRACKING + DOPPLER AUTO-TUNE — IN PROGRESS (promoted off this V2 list; user chose to build
-  it next, "top to bottom" through the remaining list, 2026-12-05). Predict amateur-satellite passes for
-  the operator's grid and auto-correct Doppler through a pass (range-rate). Flagship for the IC-705 (the
-  portable sat radio). Built in two PRs (Rule #1 sequencing): PR 1 = orbital core (pure/testable, no UI,
-  no new NuGet); PR 2 = curated amateur-sat catalog + TLE fetch + Satellite window UI + Doppler
-  auto-tune tie-in.
+SATELLITE TRACKING + DOPPLER AUTO-TUNE — IMPLEMENTED 2026-12-05 (both PRs done; promoted off this V2
+  list; user chose to build it next, "top to bottom" through the remaining list). Predict amateur-
+  satellite passes for the operator's grid and auto-correct Doppler through a pass (range-rate). Flagship
+  for the IC-705 (the portable sat radio). Built in two PRs (Rule #1 sequencing): PR 1 = orbital core
+  (pure/testable, no UI, no new NuGet); PR 2 = curated amateur-sat catalog + TLE fetch + Satellite window
+  UI + Doppler auto-tune tie-in.
   PR 1 DONE 2026-12-05 — the orbital core, all in IcomRigControl.Services/Satellites/ (Layer 3, pure
   computation): Tle (NORAD two-line-element parser — rigid column layout, implied-decimal B* exponent
   field, epoch→Julian date; flags deep-space via period≥225 min); Sgp4Propagator (HAND-ROLLED near-earth
@@ -1059,12 +1059,32 @@ SATELLITE TRACKING + DOPPLER AUTO-TUNE — IN PROGRESS (promoted off this V2 lis
   up/down/shift + pass-predictor invariants); full suite 854 green (the one TransceiverMemory full-suite
   flake passes in isolation — pre-existing, documented). 0-warning build; NO new NuGet. User Manual
   chapter deferred to PR 2 when the UI lands (PR 1 has no user-visible surface). See [[satellite-tracking]].
-  PR 2 (next): a curated amateur-satellite catalog grounded on AMSAT (name + up/down freqs + mode), a
-  best-effort Celestrak TLE fetch (cached locally, honest manual-import fallback — same posture as
-  cty.dat), the Satellite window (next passes, live az/el/range sky position, countdown), and the
-  Doppler auto-tune tie-in driving the Transceiver through a pass. ROTATOR CONTROL (az/el auto-tracking
-  for a motorized Yagi — user asked about it 2026-12-05) is a FURTHER follow-on built on this same
-  orbital core; see the backlog ROTATOR entry.
+  PR 2 DONE 2026-12-05 — catalog + TLE source + Satellite window + Doppler auto-tune. SatelliteCatalog
+  (Services/Satellites): curated amateur birds an IC-705 can work (FM voice SO-50/AO-91/ISS-FM/PO-101/
+  AO-123/TEVEL-2; inverting linear RS-44/FO-29/AO-7/AO-73/JO-97/TO-108; ISS APRS) with up/down Hz + mode
+  + CTCSS, frequencies GROUNDED on AMSAT live pages (never-guess). MatchByTleName tokens taken from the
+  REAL Celestrak amateur name lines (fetched + verified) — this caught a genuine bug: token "AO-7" is a
+  substring of "AO-73" so AO-7 shadowed AO-73; fixed by matching AO-7 on "OSCAR 7"/"(AO-7)" with a
+  regression test. TleStore: best-effort Celestrak amateur-group download (cached at Documents/
+  IcomRigControl/tle/amateur.tle) + by-hand Import fallback (same posture as [[cty-dat-dxcc]]); never
+  throws; parses named + bare 2-line forms. SatelliteTracker (pure, tested): catalog+TLE+observer →
+  SatelliteTrackSample(LookAngle + Doppler-corrected downlink/uplink Hz + shift). SatelliteViewModel +
+  SatelliteWindow + PolarSkyPlot (a custom-drawn Control: circular az/el sky plot, current-position dot +
+  next-pass arc). CRITICAL FIX found by review before ship: the sky-plot's bound point collections are
+  MUTATED IN PLACE each tick, so AffectsRender alone never repaints — PolarSkyPlot also subscribes to
+  INotifyCollectionChanged and calls InvalidateVisual (the CLAUDE.md custom-control rule). "Satellites"
+  button in the DX & PROPAGATION toolbar group; observer from AprsLatitude/Longitude; last pick persisted
+  (AppSettings.SatelliteLastSelected; StationAltitudeMeters added). Doppler auto-tune is RECEIVE-ONLY by
+  design — it tunes the downlink + sets the mode through a pass, NEVER keys (uplink shown for manual TX),
+  so TX-Inhibit/SWR-guard are never in question. 22 new tests (catalog + AO-7/AO-73 collision + TLE
+  parse/import + tracker Doppler sign relationships); suite 876 green; 0-warning; NO new NuGet. User
+  Manual ch.21 (Field/EMCOMM → 22, Revision History → 23). REMAINING: live visual confirmation of the
+  Satellite window / sky plot in the running app (computer-use couldn't resolve the dev-run window this
+  session — the repaint bug the check targets was already fixed by review), and an end-to-end on-air pass
+  on the real IC-705 (hardware session). WORLD GROUND-TRACK MAP (sub-point + footprint on a world map) is
+  the NEXT planned PR — user chose "Sky plot now + world map next" 2026-12-05; a deliberate, documented
+  exception to the no-in-app-map stance. ROTATOR CONTROL (az/el auto-tracking for a motorized Yagi — user
+  asked 2026-12-05) is a FURTHER follow-on built on this same orbital core; see the backlog ROTATOR entry.
 VOICE ANNOUNCEMENTS — IMPLEMENTED 2026-12-04 (promoted off this V2 list during the "add all of
   V2" build). Speaks freq/mode/status + alerts via platform TTS. SpeechPhrases (Services, pure/
   tested): megahertz frequency, modes expanded (USB->"upper sideband"), S-meter, spelled-out

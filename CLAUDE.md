@@ -1195,6 +1195,32 @@ cty.dat IMPORT for full/exact DXCC — IMPLEMENTED 2026-12-04 (promoted off this
   collection (LoadedCty is process-wide). Suite 757 green. The DxccResolver curated ~150-entity
   table remains the always-available fallback when no cty.dat is loaded.
 
+## Feature Expansion 2026-12-05 (IN PROGRESS — user approved building ALL ~29 brainstormed features)
+After the backlog build-out finished (PRs #53–#58), the user approved a large new expansion: "I'd
+like to put all of them in." Building them ALL, continuously, one PR each into main, merge each when
+the single "Build and Test" CI check is green (same authorization as the last run); UserManual chapter
+in the same commit. Waves (Rule #1, foundations first; CW trainer pulled to Wave 1 per user): W0 (1)
+Settings & log backup/restore, (2) Station Programs hub (grow CompanionLauncher to launch/guide ALL the
+user's apps + wire CAT coexistence), (3) Operating profiles/presets, (4) Alerting rules engine; W1 LICW
+CW trainer then SSTV/MT63/Feld-Hell receive + WSPR TX/RX; W2 Bandmap, FT8/WSJT-X traffic monitor, Voice
+keyer, Contest rate meter + Cabrillo; W3 ICS-309 export, Net control, Radiogram/NTS, Go-kit banks, 705
+battery telemetry, Auto-grid from GPS; W4 VUCC grid map, QRZ/eQSL/ClubLog uploads, Analytics expansion,
+Propagation prediction; W5 Waterfall peak-hold/persistence/markers, RX EQ/notch, Per-QSO transcription;
+W6 (biggest, last) Macro/scripting, MQTT/Home Assistant, Two-radio simultaneous. CAT sharing design
+(answered for user): prefer the already-shipped Rig Server (rigctld) over com0com; com0com+hub4com only
+for concurrent serial-only (HRD rig control/DM780/Sat); the Station Programs hub will detect com0com and
+generate the setupc+hub4com config + auto-fill dependent programs. FLAGS: 705 battery telemetry (verify
+CI-V exposes it, drop if not); transcription (Windows SAPI vs Whisper dep — confirm); two-radio is a real
+architectural change. See memory [[feature-expansion-2026-12]].
+- W0 #1 Settings & log backup/restore — IMPLEMENTED 2026-12-05. BackupService (Services, pure/testable):
+  [Flags] BackupCategory {Settings,Logs,ReferenceData,Decoded,Audio}; CreateBackup → one ZIP (atomic
+  temp+move, JSON manifest), RestoreBackup (safe-merge default / overwrite option, zip-slip guard),
+  InspectBackup; never throws (per-file issues are warnings). BackupRestoreViewModel + BackupRestoreWindow
+  ("Backup & Restore" button in the TOOLS & SETUP group); include-toggles (ToggleButtons, shared 3-selector
+  style), Overwrite toggle, pickers in code-behind, work off the UI thread. Audio off by default (large);
+  credential-privacy warning (Settings backup can hold saved passwords). 11 tests; suite 944 green; 0-warning;
+  no new NuGet. User Manual ch.23.
+
 ## Possible Future Features (backlog — NOT scheduled, do not build without an explicit go)
 - ROTATOR CONTROL: antenna rotator az/el control (Yaesu GS-232 / Hy-Gain protocol over serial, or
   delegate to Hamlib rotctld). From the user's original brainstorm list; deliberately parked here

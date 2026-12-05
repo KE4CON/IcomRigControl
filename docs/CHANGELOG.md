@@ -8,6 +8,29 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-05
 
+### Backup & Restore (Wave 0 #1 of the feature expansion)
+
+First feature of the ~29-feature expansion the user approved (build all, continuously, one PR
+each). A new **Backup & Restore** button in the TOOLS & SETUP group saves the whole
+IcomRigControl data folder into one standard ZIP and restores it later — the operator's
+backup-of-record discipline applied to the program itself.
+
+- **`BackupService` (Services, Layer 3):** pure filesystem, no radio layers, fully unit-testable
+  by pointing it at a temp root. Categories (`[Flags] BackupCategory`): Settings, Logs,
+  ReferenceData, Decoded, Audio. `CreateBackup` writes a ZIP (atomically via a temp file +
+  move) with a small JSON manifest; `RestoreBackup` extracts selected categories with a
+  **safe-merge default** (keep existing files unless Overwrite is on) and a **zip-slip guard**
+  (entries that resolve outside the data root are refused); `InspectBackup` reads a backup's
+  contents without extracting. Never throws — per-file problems are warnings, not failures.
+- **UI:** `BackupRestoreViewModel` + `BackupRestoreWindow` — include-toggles (ToggleButtons with
+  the full three-selector style set), an Overwrite toggle, Create/Restore buttons (file pickers
+  in the code-behind, work runs off the UI thread), and a status line. Audio is off by default
+  (large); a credential-privacy warning is shown because a Settings backup can contain saved
+  passwords.
+- 11 new tests (round-trip, category filtering, merge vs. overwrite, invalid/missing file,
+  path-traversal rejection, inspect). **Full suite 944 green; 0-warning build; no new NuGet.**
+- Docs: User Manual Chapter 23; Field/EMCOMM → 24, Revision History → 25.
+
 ### Flaky CI test hardening (no more false "Build and Test" failures)
 
 The CI "Build and Test" check had begun failing intermittently on unrelated (even docs-only)

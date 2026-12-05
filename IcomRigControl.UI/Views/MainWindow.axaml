@@ -177,6 +177,7 @@
                         <Button Classes="tool" Content="Band DVR" Command="{Binding OpenBandDvrCommand}"/>
                         <Button Classes="tool" Content="Scheduler" Command="{Binding OpenSchedulerCommand}"/>
                         <Button Classes="tool" Content="HF APRS" Command="{Binding OpenAprsReceiveCommand}"/>
+                        <Button Classes="tool" Content="Backup &amp; Restore" Command="{Binding OpenBackupRestoreCommand}"/>
                         <Button Classes="tool" Content="Settings" Command="{Binding OpenSettingsCommand}"/>
                     </WrapPanel>
                 </StackPanel>

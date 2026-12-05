@@ -11,8 +11,43 @@ public partial class QsoLoggerViewModel : ViewModelBase
     private readonly ICallsignLookupSource? _lookupSource;
     private readonly LotwBridge? _lotwBridge;
     private readonly AppSettings _settings;
+    private readonly SettingsService? _settingsService;
+    private readonly MasterScpStore _masterScp = new();
 
     public ObservableCollection<QsoRecord> Qsos { get; } = new();
+
+    /// Super-check-partial suggestions for the callsign being typed (contest mode):
+    /// full callsigns from your own log and the optional MASTER.SCP master list that
+    /// contain what you've typed so far. Click one to fill the callsign box.
+    public ObservableCollection<string> ScpSuggestions { get; } = new();
+
+    /// Editable contest function-key macros (F1-F8). Persisted via Save Macros.
+    public ObservableCollection<ContestMacroSlot> MacroSlots { get; } = new();
+
+    /// Raised with the expanded macro text so the window can copy it to the clipboard.
+    public event Action<string>? MacroExpandedToClipboard;
+
+    /// The most recently expanded macro, shown read-only so the operator can see /
+    /// select / re-copy it (and paste it into the RTTY transmit box to send).
+    [ObservableProperty]
+    private string _macroPreview = "";
+
+    /// Live "is this a dupe / a new multiplier?" line, updated as the callsign and
+    /// received exchange are typed in contest mode. Empty outside contest mode.
+    [ObservableProperty]
+    private string _liveQsoStatus = "";
+
+    /// True when LiveQsoStatus reports a duplicate (drives red coloring in the UI).
+    [ObservableProperty]
+    private bool _liveQsoIsDupe;
+
+    /// True when working the typed station would be a new multiplier (gold coloring).
+    [ObservableProperty]
+    private bool _liveQsoIsNewMultiplier;
+
+    /// Status line for MASTER.SCP import/download.
+    [ObservableProperty]
+    private string _masterScpStatus = "";
 
     /// Callsigns confirmed via LoTW download-and-match (Phase 8d). A QSO's
     /// callsign appearing here means at least one contact with that station
@@ -94,15 +129,34 @@ public partial class QsoLoggerViewModel : ViewModelBase
     private int _nextSerialNumber = 1;
 
     public QsoLoggerViewModel(QsoLogger qsoLogger, ICallsignLookupSource? lookupSource,
-        LotwBridge? lotwBridge = null, AppSettings? settings = null)
+        LotwBridge? lotwBridge = null, AppSettings? settings = null,
+        SettingsService? settingsService = null)
     {
         _qsoLogger = qsoLogger;
         _lookupSource = lookupSource;
         _lotwBridge = lotwBridge;
         _settings = settings ?? new AppSettings();
+        _settingsService = settingsService;
 
         AvailableContests = ContestCatalog.Load();
         _selectedContest = AvailableContests.Count > 0 ? AvailableContests[0] : ContestCatalog.FieldDay;
+
+        // Load the F1-F8 contest macros from settings.
+        for (int i = 0; i < 8; i++)
+            MacroSlots.Add(new ContestMacroSlot(i + 1,
+                i < _settings.ContestMacros.Count ? _settings.ContestMacros[i] : ""));
+
+        // Load the optional MASTER.SCP master list for super-check-partial.
+        if (!string.IsNullOrWhiteSpace(_settings.MasterScpPath))
+        {
+            var r = _masterScp.LoadFromFile(_settings.MasterScpPath);
+            MasterScpStatus = r.Success ? r.Message : "";
+        }
+        else if (_masterScp.HasCachedFile)
+        {
+            var r = _masterScp.LoadCachedIfPresent();
+            MasterScpStatus = r.Success ? r.Message : "";
+        }
 
         foreach (var qso in _qsoLogger.Qsos)
         {
@@ -351,6 +405,7 @@ public partial class QsoLoggerViewModel : ViewModelBase
             UpdateScoreDisplay();
             UpdateRulesDisplay();
         }
+        RefreshContestLive();
     }
 
     partial void OnSelectedContestChanged(ContestDefinition value)
@@ -358,7 +413,151 @@ public partial class QsoLoggerViewModel : ViewModelBase
         PrefillSentExchange();
         UpdateScoreDisplay();
         UpdateRulesDisplay();
+        RefreshContestLive();
     }
+
+    // Live dupe / new-multiplier feedback and super-check-partial update as the
+    // operator types the callsign and received exchange (contest mode only).
+    partial void OnCallsignInputChanged(string value) => RefreshContestLive();
+    partial void OnContestExchangeReceivedInputChanged(string value) => RefreshContestLive();
+    partial void OnStateInputChanged(string value) => RefreshContestLive();
+
+    /// Recomputes the SCP suggestion list and the live dupe/new-multiplier banner.
+    private void RefreshContestLive()
+    {
+        if (!IsContestMode)
+        {
+            ScpSuggestions.Clear();
+            LiveQsoStatus = "";
+            LiveQsoIsDupe = false;
+            LiveQsoIsNewMultiplier = false;
+            return;
+        }
+
+        // Super-check-partial: candidates = calls already in the log ∪ the master list.
+        var candidates = _qsoLogger.Qsos.Select(q => q.Callsign).Concat(_masterScp.Calls);
+        ScpSuggestions.Clear();
+        foreach (var match in SuperCheckPartial.Match(CallsignInput, candidates, 12))
+            ScpSuggestions.Add(match);
+
+        string call = (CallsignInput ?? "").Trim();
+        if (call.Length < 3)
+        {
+            LiveQsoStatus = "";
+            LiveQsoIsDupe = false;
+            LiveQsoIsNewMultiplier = false;
+            return;
+        }
+
+        string band = GetCurrentBand();
+        string mode = GetCurrentMode();
+
+        if (SelectedContest.IsDuplicate(_qsoLogger.Qsos, call, band, mode))
+        {
+            LiveQsoStatus = string.IsNullOrEmpty(band)
+                ? $"DUPE — {call.ToUpperInvariant()} already worked"
+                : $"DUPE — {call.ToUpperInvariant()} already worked on {band}";
+            LiveQsoIsDupe = true;
+            LiveQsoIsNewMultiplier = false;
+            return;
+        }
+
+        // Build a prospective QSO carrying what's been typed, and ask the same scorer
+        // that tallies the finished log whether it would add a new multiplier.
+        var prospective = new QsoRecord(call, 0, band, mode, DateTime.UtcNow, "", "",
+            ContestExchangeReceived: string.IsNullOrWhiteSpace(ContestExchangeReceivedInput) ? null : ContestExchangeReceivedInput,
+            State: string.IsNullOrWhiteSpace(StateInput) ? null : StateInput);
+
+        bool newMult = ContestScoreCalculator.WouldBeNewMultiplier(SelectedContest, _qsoLogger.Qsos, prospective);
+        LiveQsoIsDupe = false;
+        LiveQsoIsNewMultiplier = newMult;
+        LiveQsoStatus = newMult ? "★ NEW — new multiplier!" : "✓ new station";
+    }
+
+    /// Fills the callsign box from a super-check-partial suggestion (clicked in the UI).
+    [RelayCommand]
+    private void UseSuggestion(string? call)
+    {
+        if (!string.IsNullOrWhiteSpace(call)) CallsignInput = call.Trim();
+    }
+
+    /// Expands a contest macro against the live QSO context and makes the result
+    /// available (shown in the preview box and copied to the clipboard, so it can be
+    /// pasted into the RTTY transmit box). Empty macros do nothing.
+    [RelayCommand]
+    private void ExpandMacro(ContestMacroSlot? slot)
+    {
+        if (slot is null || string.IsNullOrWhiteSpace(slot.Text)) return;
+
+        string myCall = FirstNonBlank(_settings.MyCallsign, _settings.AprsCallsign, _settings.DxClusterLoginCall);
+        var ctx = new ContestMacroContext(
+            MyCall: myCall,
+            TheirCall: CallsignInput,
+            RstSent: RstSentInput,
+            SerialSent: SerialNumberSentInput,
+            ExchangeSent: ContestExchangeSentInput,
+            TheirName: NameInput);
+
+        string expanded = ContestMacroExpander.Expand(slot.Text, ctx);
+        MacroPreview = expanded;
+        MacroExpandedToClipboard?.Invoke(expanded);
+    }
+
+    /// Saves the F1-F8 macros back to settings (load-then-modify so no other setting is reset).
+    [RelayCommand]
+    private void SaveMacros()
+    {
+        var macros = MacroSlots.Select(m => m.Text ?? "").ToList();
+        _settings.ContestMacros = macros;
+        if (_settingsService is not null)
+        {
+            var s = _settingsService.Load();
+            s.ContestMacros = macros;
+            _settingsService.Save(s);
+        }
+        MacroPreview = "Macros saved.";
+    }
+
+    /// Imports a MASTER.SCP file the operator supplies (window file picker → here).
+    public void ImportMasterScp(string path)
+    {
+        var r = _masterScp.Import(path);
+        MasterScpStatus = r.Message;
+        if (r.Success)
+        {
+            _settings.MasterScpPath = _masterScp.CachePath;
+            if (_settingsService is not null)
+            {
+                var s = _settingsService.Load();
+                s.MasterScpPath = _masterScp.CachePath;
+                _settingsService.Save(s);
+            }
+            RefreshContestLive();
+        }
+    }
+
+    /// Best-effort download of the latest MASTER.SCP master list.
+    [RelayCommand]
+    private async Task DownloadMasterScp()
+    {
+        MasterScpStatus = "Downloading master list…";
+        var r = await _masterScp.DownloadLatestAsync();
+        MasterScpStatus = r.Message;
+        if (r.Success)
+        {
+            _settings.MasterScpPath = _masterScp.CachePath;
+            if (_settingsService is not null)
+            {
+                var s = _settingsService.Load();
+                s.MasterScpPath = _masterScp.CachePath;
+                _settingsService.Save(s);
+            }
+            RefreshContestLive();
+        }
+    }
+
+    private static string FirstNonBlank(params string?[] values)
+        => values.FirstOrDefault(v => !string.IsNullOrWhiteSpace(v))?.Trim() ?? "";
 
     /// Opens the selected contest's official rules page in the default browser.
     /// Contest rules change year to year, so this is the way to confirm the
@@ -466,4 +665,22 @@ public partial class QsoLoggerViewModel : ViewModelBase
     // the live radio at log time, so we don't have direct radio access here).
     private string GetCurrentBand() => _qsoLogger.Qsos.Count > 0 ? _qsoLogger.Qsos[^1].Band : "";
     private string GetCurrentMode() => _qsoLogger.Qsos.Count > 0 ? _qsoLogger.Qsos[^1].Mode : "";
+}
+
+/// A single editable contest function-key macro slot (F1-F8).
+public partial class ContestMacroSlot : ObservableObject
+{
+    public int Index { get; }
+
+    /// Button label, e.g. "F1".
+    public string Label => $"F{Index}";
+
+    [ObservableProperty]
+    private string _text;
+
+    public ContestMacroSlot(int index, string text)
+    {
+        Index = index;
+        _text = text;
+    }
 }

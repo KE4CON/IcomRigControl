@@ -382,15 +382,55 @@ The score line is honest about what it can compute. Where a contest's real score
 
 **For a serious contest,** N1MM+ (free) is the mature choice; turn on **Settings → N1MM Receive** and the contacts you make there mirror into this log automatically, so IcomRigControl stays your backup of record either way.
 
-### 7.3 Exporting, Importing, and Confirmations
+### 7.3 Contest Operating Aids (dupe check, multiplier check, super-check-partial, macros)
+**In a nutshell:** when Contest Mode is on, the logger helps you run faster and cleaner - it tells you *as you type* whether you have already worked a station and whether it would be a new multiplier, it suggests full callsigns from a partial copy, and it gives you eight programmable "function-key" messages so you don't retype your exchange on every contact.
+
+These aids appear only while the **Contesting (optional)** toggle is on, so the window stays a plain logger the rest of the time.
+
+**Live dupe and multiplier check.** As you type a callsign (and the received exchange), a colored line appears just under the exchange boxes telling you where you stand with that station *before* you log it:
+
+| What you see | Color | What it means |
+|---|---|---|
+| **DUPE - W1AW already worked on 20M** | Red | You have already logged this station on this band in this contest. Most contests give no credit for a duplicate, so you can skip it. |
+| **★ NEW - new multiplier!** | Gold | You have not worked this station, **and** it would bring in a new multiplier (a new section, state, grid, prefix, or country, depending on the contest). These are the contacts worth chasing. |
+| **✓ new station** | Green | A new station that is not a new multiplier - still a point, just not a new mult. |
+
+The band and mode used for this check come from your most recently logged contact (the logger fills those from the live radio when you log), so it reflects the band you are actually running. The multiplier test uses the exact same scoring logic as the running score line, so what it predicts and what the score shows always agree.
+
+**Super-Check-Partial (SCP).** Under the live line, a row of callsign buttons appears as you type. These are full callsigns that contain what you have typed so far, drawn from two places: every station already in your own log, and - if you load one - a **MASTER.SCP** master list of tens of thousands of active contest callsigns. Click a suggestion to drop it straight into the callsign box. This is how you finish a weak or partial copy ("I got W1A...") without guessing. One typed letter is ignored (it would match almost everything); suggestions start at two characters, exact and begins-with matches first.
+
+To load the master list, open the **Function-key macros (F1-F8)** panel (below) and use its two buttons:
+
+| Button | What it does |
+|---|---|
+| **Import MASTER.SCP…** | Opens a file picker to load a `MASTER.SCP` file you already downloaded. It is copied into your `Documents\IcomRigControl` folder and loaded right away, and remembered for next time. This is the reliable path. |
+| **Download MASTER.SCP** | Tries to fetch the latest master list automatically from the public super-check-partial site. If the site blocks automatic downloads, you will see a message telling you to download it by hand and use **Import** instead. |
+
+Where to get the file by hand: open **https://www.supercheckpartial.com/MASTER.SCP** in your web browser and save it, then use **Import MASTER.SCP…**. Super-check-partial still works with no master list at all - it just suggests from your own log until you load one.
+
+**Function-key macros (F1-F8).** Open the **Function-key macros (F1-F8)** panel to set up eight canned messages - your CQ call, your exchange, a "thank you", a repeat-the-exchange, and so on. Each macro is plain text with **placeholders** that are filled in from the contact in front of you:
+
+| Placeholder | Fills in with |
+|---|---|
+| **[MYCALL]** | Your own callsign (from **Settings → My Station → Callsign**). |
+| **[CALL]** | The callsign you have typed into the callsign box. |
+| **[RST]** | The signal report you are sending (the **RST Sent** box). |
+| **[SERIAL]** | The serial number you are sending, zero-padded to three digits (for example `007`). |
+| **[NR]** | The same serial number, *not* padded (for example `7`). |
+| **[EXCH]** | Your sent exchange (the **Exch Sent** box - your section, state, or grid). |
+| **[NAME]** | The other operator's name, if you have looked it up or typed it. |
+
+So a macro typed as `[CALL] 599 [SERIAL] [EXCH]` becomes, for a contact with W1AW while you are sending serial 7 from Illinois, `W1AW 599 007 IL`. Click a macro's **F-key button** to expand it and **copy the finished text to your clipboard**; it also appears in the read-only preview box. Paste it into the **RTTY Decode/Transmit** window's send box to transmit it on the air (the macros build the message; the RTTY window sends it). A placeholder you misspell - say `[CAL]` - is left exactly as typed so you can see the mistake instead of sending a blank. Edit any macro's text and click **Save macros** to keep your set between sessions.
+
+### 7.4 Exporting, Importing, and Confirmations
 - **Export ADIF** writes your log to a standard ADIF (Amateur Data Interchange Format) file that any other logging program can import; the export includes the worked state.
 - **Import ADIF…** reads a log another program wrote (N1MM+, Ham Radio Deluxe, WSJT-X, or anything that exports ADIF) and adds those contacts to your own log, skipping any that are already there (same callsign, band, and mode within a minute). This keeps IcomRigControl your master record even for contacts made elsewhere, and fills the gap that the live N1MM/WSJT-X mirror can't - contacts made while this app wasn't running.
 - **Upload Log** and **Check Confirmations** handle Logbook of the World (see section 8.2).
 
-### 7.4 Per-Contact Audio
+### 7.5 Per-Contact Audio
 If the Band DVR is monitoring when you log a contact, a short recording of that moment is attached to the contact, and a **♪** button appears on its log row to play it back.
 
-### 7.5 Awards and the DXCC Country File (cty.dat)
+### 7.6 Awards and the DXCC Country File (cty.dat)
 Open the **Awards** window from the top toolbar's LOGGING group. It shows how many **DXCC
 (DX Century Club) entities**, **US states**, and **grid squares** you have worked - counted from
 this app's log plus your Ham Radio Deluxe history (if the HRD bridge is on) - with progress toward
@@ -1431,6 +1471,7 @@ Troubleshooting:
 
 ## 23. Revision History
 
+2026-12-05: Added section 7.3, "Contest Operating Aids" - documents the new RTTY/CW contesting ergonomics in the QSO Logger's Contest Mode: a live **dupe / new-multiplier** banner that updates as you type the callsign and received exchange (red for a duplicate, gold for a new multiplier, green for a new station), **super-check-partial** callsign suggestions drawn from your own log plus an optional MASTER.SCP master list (with Import / Download buttons and the download-by-hand fallback), and eight editable **function-key macros (F1-F8)** with placeholders ([MYCALL] [CALL] [RST] [SERIAL] [NR] [EXCH] [NAME]) that expand against the live contact and copy to the clipboard to paste into the RTTY transmit box. Added a **Callsign** field to Settings → My Station (used by [MYCALL]). Renumbered the following Chapter 7 subsections (Exporting/Importing → 7.4, Per-Contact Audio → 7.5, Awards → 7.6).
 2026-12-05: Added section 21.10, "The World Map" - a new **World map** button at the top of the Satellite window opens a flat world map for the selected satellite showing the sub-satellite point (green dot), the current footprint (green circle), the ground track over one orbit (yellow line, broken at the map edges where the orbit wraps), and the operator's own location (red diamond), with a live readout of sub-point latitude/longitude, altitude, and footprint radius. Coastlines are built-in public-domain world data, so it works offline. Receive-only (draws, never tunes/keys). Updated the chapter nutshell and removed the "world map is a planned follow-up" item from the 21.8 limitations (now shipped). Includes a how-to-use note and a troubleshooting table.
 2026-12-05: Added Chapter 21, "Satellite Tracking and Doppler Auto-Tune" - a new **Satellites** button in the DX & PROPAGATION toolbar group opens a non-modal window that tracks amateur LEO satellites for your location. Documents loading orbit data (Update elements from Celestrak, or Import a TLE file by hand for field use), the curated satellite list with built-in uplink/downlink frequencies (FM voice, inverting linear, and APRS birds), the circular sky plot (current position + next-pass arc), the live Az/El/range and Doppler-corrected downlink/uplink readout, the 24-hour next-passes table, and the receive-only Doppler auto-tune toggle (it tunes the downlink through a pass but never transmits). Includes a first-FM-satellite walkthrough, the honest limitations (no rotator control, receive-only auto-tune, LEO-only, elements must be fresh, pending a live on-air pass, world map is a follow-up), and a troubleshooting table. Chapters 22 (Field / EMCOMM) and 23 (Revision History) renumbered accordingly.
 2026-12-05: Extended Chapter 20 with section 20.6, "Transmitting Your Own Position (D-PRS Beacon)" - the GPS / D-PRS window now also sets up the IC-705 to beacon your own position over D-STAR: a GPS source picker (Off / Internal GPS / Manual position, command 1A 05 0281), a GPS TX Mode picker (Off / D-PRS / NMEA, 1A 05 0287) that is refused while TX-Inhibit is on, a D-PRS identity section (symbol / SSID / comment, 1A 05 0290-0297, persisted), and a manual-position entry (1A 05 0286) with a "Use my GPS fix" helper. Documents the step-by-step to start beaconing, the "this makes the radio transmit" warning, and two new troubleshooting rows. The honest-limitations list dropped "receive only" and now notes the transmit frames are byte-correct per the reference but pending real-hardware confirmation. Section 20.7 (Honest Limitations) and 20.8 (Troubleshooting) renumbered within the chapter.

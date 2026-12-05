@@ -46,6 +46,10 @@ public class AppSettings
     // rather than inferred from the callsign. State is the 2-letter US state
     // (e.g. "IL"); Section is the ARRL/RAC section abbreviation (e.g. "IL");
     // Grid is the Maidenhead locator (e.g. "EN52").
+    /// The operator's own callsign, used for the [MYCALL] contest-macro placeholder
+    /// and anywhere the station call is wanted. Set explicitly (not inferred from any
+    /// other field). Blank is fine — macros then expand [MYCALL] to nothing.
+    public string MyCallsign { get; set; } = "";
     public string MyState { get; set; } = "";
     public string MySection { get; set; } = "";
     public string MyGrid { get; set; } = "";
@@ -219,6 +223,26 @@ public class AppSettings
         "QRZ? DE MYCALL",
         "", "", "", ""
     };
+
+    // ── Contest ergonomics (RTTY/CW keyboard contesting) ───────────────
+    /// Up to 8 editable contest "function-key" macros (F1-F8). Each is free text with
+    /// bracketed placeholders expanded live by ContestMacroExpander: [MYCALL] [CALL]
+    /// [RST] [SERIAL] [NR] [EXCH] [NAME]. Used from the QSO Logger's contest panel; the
+    /// expanded text can be pasted into the RTTY transmit box to send the exchange.
+    public List<string> ContestMacros { get; set; } = new()
+    {
+        "CQ TEST [MYCALL] [MYCALL] TEST",
+        "[CALL] 599 [SERIAL] [EXCH]",
+        "[CALL] TU [MYCALL]",
+        "[CALL] AGN 599 [SERIAL] [EXCH] [SERIAL] [EXCH]",
+        "QRZ? [MYCALL]",
+        "[CALL] R 599 [SERIAL] [EXCH]",
+        "", ""
+    };
+
+    /// Path to an optional MASTER.SCP master callsign list for super-check-partial.
+    /// Empty = none imported (SCP then suggests from your own log only).
+    public string MasterScpPath { get; set; } = "";
 
     // ── D-STAR / DV (IC-705) call-sign routing + message ────────────────
     /// Last-used DV call signs and TX message, so the D-STAR window restores your

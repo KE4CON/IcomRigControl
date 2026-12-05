@@ -1015,7 +1015,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     [RelayCommand]
     private void OpenQsoLogger()
     {
-        var loggerViewModel = new QsoLoggerViewModel(_qsoLogger, _callsignLookupSource, _lotwBridge, _settingsService.Load());
+        var loggerViewModel = new QsoLoggerViewModel(_qsoLogger, _callsignLookupSource, _lotwBridge, _settingsService.Load(), _settingsService);
         var loggerWindow = new Views.QsoLoggerWindow
         {
             DataContext = loggerViewModel

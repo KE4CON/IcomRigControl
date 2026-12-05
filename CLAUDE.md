@@ -1219,11 +1219,33 @@ cty.dat IMPORT for full/exact DXCC — IMPLEMENTED 2026-12-04 (promoted off this
   decode for RX; image -> audio encode for TX; Avalonia renders/saves the images) and round-trip
   testable, but the BIGGEST of the three because of the image pipeline + a display window. Same
   radio-agnostic, decode-from-audio approach as CW/RTTY/PSK31. Lower priority than PSK31.
-- RTTY CONTESTING ergonomics — SURFACED 2026-12-03 (same Xiegu G7250 firmware prompt). The DSP is
-  already DONE: RTTY RX/TX + RTTY Auto (shift/baud) + ARRL RTTY Roundup contest logging all exist.
-  The only gap is contest-operating ergonomics on top: sent/received serial-number tracking,
-  F-key exchange macros, dupe + multiplier checking, super-check-partial. Small-to-moderate; a
-  logging/UI refinement, not new signal work.
+- RTTY CONTESTING ergonomics — IMPLEMENTED 2026-12-05 (promoted off this backlog during the
+  "do everything except rotator" build). The DSP was already DONE (RTTY RX/TX + RTTY Auto + the
+  contest-logging/scoring infrastructure); this added the operating aids ON TOP, all in the QSO
+  Logger's Contest Mode. (1) LIVE dupe + new-multiplier banner that updates as the call + received
+  exchange are typed (red DUPE / gold ★ new-mult / green new-station); the new-mult test reuses the
+  EXACT scorer via two new PUBLIC helpers on ContestScoreCalculator — ScopedMultiplierKeys(contest,
+  qso) (refactored out of the private MultiplierKeys+ScopeKey, so CalculateScore and the live check
+  can never drift) and WouldBeNewMultiplier(contest, existing, prospective). (2) SUPER-CHECK-PARTIAL
+  (new pure SuperCheckPartial.Match — exact→begins-with→contains, shorter-first, dedup, ≥2 chars):
+  candidates = own-log calls ∪ an optional MASTER.SCP list; new MasterScpStore (Parse/Import/cache/
+  best-effort DownloadLatestAsync, mirrors CtyService; supercheckpartial.com, Import primary +
+  download-by-hand fallback). (3) F1-F8 FUNCTION-KEY MACROS (new pure ContestMacroExpander; bracketed
+  placeholders [MYCALL] [CALL] [RST] [SERIAL](0-padded 3) [NR] [EXCH] [NAME]; unknown placeholder left
+  visible, never blanked) — click a key to expand against the live QSO + copy to clipboard (window
+  code-behind via IClipboard.SetTextAsync, Avalonia.Input.Platform) to paste into the RTTY TX box;
+  macros persist in AppSettings.ContestMacros. Also added AppSettings.MyCallsign + MasterScpPath
+  (load-then-modify) and a Callsign box in Settings → My Station (feeds [MYCALL]; falls back to
+  AprsCallsign/DxClusterLoginCall if blank). QsoLoggerViewModel ctor gained an OPTIONAL SettingsService
+  param (backward-compatible; existing tests/callers unaffected) so macro/SCP edits persist. New
+  dedicated ContestLiveStatusBrushConverter (IMultiValueConverter, [IsDupe,IsNewMult]→brush). STORAGE
+  UNCHANGED — contest QSOs still write through to the ADIF session log; these are operating aids, not a
+  new store (answered a user question 2026-12-05: the log is plain-text ADIF in Documents\IcomRigControl\
+  Logs\, one write-through qsolog_<ts>.adi per session, NOT a database; the in-app view is per-session,
+  the durable history is the pile of .adi files; transfer to HRD = Export ADIF → HRD import; the HRD
+  bridge is read-only the other way). 17 tests; suite 898 green; 0-warning; NO new NuGet. User Manual
+  §7.3. HONEST LIMITATION: band/mode for the live dupe/mult check come from the most-recent logged QSO
+  (best-effort, same basis as the pre-existing log-time dupe check).
 - AUTO-DRIVE / ALC CALIBRATION (for digital modes) — IMPLEMENTED 2026-12-04 (user asked
   "is there a way to set the ALC automatically for digital modes", approved adding it after the
   control panel landed). CLARIFICATION (never-guess): ALC is a READ-ONLY meter (CI-V 15 13),

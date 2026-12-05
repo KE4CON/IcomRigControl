@@ -91,6 +91,11 @@
                            Foreground="Gray" FontSize="10" TextWrapping="Wrap"/>
                 <StackPanel Orientation="Horizontal" Spacing="12">
                     <StackPanel Spacing="4">
+                        <TextBlock Text="Callsign" Foreground="Gray" FontSize="11"/>
+                        <TextBox Text="{Binding MyCallsign}" Width="110" PlaceholderText="KE4CON"
+                                 ToolTip.Tip="Your own callsign — used for the [MYCALL] contest macro."/>
+                    </StackPanel>
+                    <StackPanel Spacing="4">
                         <TextBlock Text="State" Foreground="Gray" FontSize="11"/>
                         <TextBox Text="{Binding MyState}" Width="70" MaxLength="2" PlaceholderText="IL"/>
                     </StackPanel>

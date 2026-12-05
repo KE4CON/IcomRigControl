@@ -229,4 +229,11 @@ public class AppSettings
     public string DStarRpt1 { get; set; } = "";
     public string DStarRpt2 { get; set; } = "";
     public string DStarTxMessage { get; set; } = "";
+
+    /// Last-used D-PRS (GPS-over-D-STAR) transmit identity, restored in the GPS/D-PRS
+    /// window. Symbol is the 2-character APRS symbol; SSID 0-15 (-1..-15, 0 = none shown);
+    /// comment is a short free-text status up to 43 characters.
+    public string DPrsSymbol { get; set; } = "/>";    // car (a sensible mobile default)
+    public int DPrsSsid { get; set; } = 9;             // matches the HF-APRS mobile default
+    public string DPrsComment { get; set; } = "";
 }

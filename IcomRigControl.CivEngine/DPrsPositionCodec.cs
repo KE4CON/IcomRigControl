@@ -138,6 +138,90 @@ public static class DPrsPositionCodec
         return new MyPosition(lat, lon, alt, course, speed, when, hasFix);
     }
 
+    // ── Encode side (for transmitting a manually-entered position, 1A 05 0286) ──
+    // The exact inverse of the latitude/longitude/altitude decoders above, same
+    // nibble layout. Degrees-minutes with .mmm minutes; altitude in 0.1 m steps.
+
+    private static byte Pack(int hiNibble, int loNibble) =>
+        (byte)(((hiNibble & 0x0F) << 4) | (loNibble & 0x0F));
+
+    /// <summary>Encode a signed latitude (N positive) as the 5-byte dd°mm.mmm field.</summary>
+    public static byte[] EncodeLatitude(double latitude)
+    {
+        int sign = latitude >= 0 ? 1 : 0;                 // S=0 / N=1
+        SplitDegMin(Math.Abs(latitude), out int deg, out int minInt, out int frac);
+        return new[]
+        {
+            Pack(deg / 10, deg % 10),
+            Pack(minInt / 10, minInt % 10),
+            Pack(frac / 100, (frac / 10) % 10),
+            Pack(frac % 10, 0),
+            Pack(0, sign),
+        };
+    }
+
+    /// <summary>Encode a signed longitude (E positive) as the 6-byte ddd°mm.mmm field.</summary>
+    public static byte[] EncodeLongitude(double longitude)
+    {
+        int sign = longitude >= 0 ? 1 : 0;                // W=0 / E=1
+        SplitDegMin(Math.Abs(longitude), out int deg, out int minInt, out int frac);
+        return new[]
+        {
+            Pack(0, deg / 100),
+            Pack((deg / 10) % 10, deg % 10),
+            Pack(minInt / 10, minInt % 10),
+            Pack(frac / 100, (frac / 10) % 10),
+            Pack(frac % 10, 0),
+            Pack(0, sign),
+        };
+    }
+
+    /// <summary>Encode a signed altitude in meters as the 4-byte 0.1 m field.</summary>
+    public static byte[] EncodeAltitudeMeters(double meters)
+    {
+        int sign = meters >= 0 ? 0 : 1;                   // +=0 / -=1
+        double m = Math.Abs(meters);
+        int whole = (int)Math.Floor(m);
+        int tenths = (int)Math.Round((m - whole) * 10);
+        if (tenths == 10) { tenths = 0; whole += 1; }
+        return new[]
+        {
+            Pack((whole / 10000) % 10, (whole / 1000) % 10),
+            Pack((whole / 100) % 10, (whole / 10) % 10),
+            Pack(whole % 10, tenths),
+            Pack(0, sign),
+        };
+    }
+
+    /// <summary>
+    /// Build the 15-byte "Manually entered position data" payload (1A 05 0286):
+    /// latitude(5) longitude(6) altitude(4). With no altitude the 4 altitude bytes
+    /// are sent as "FF" (as the reference specifies).
+    /// </summary>
+    public static byte[] EncodeManualPosition(double latitude, double longitude, double? altitudeMeters)
+    {
+        var buf = new byte[15];
+        EncodeLatitude(latitude).CopyTo(buf, 0);
+        EncodeLongitude(longitude).CopyTo(buf, 5);
+        if (altitudeMeters is { } alt)
+            EncodeAltitudeMeters(alt).CopyTo(buf, 11);
+        else
+            for (int i = 11; i < 15; i++) buf[i] = 0xFF;
+        return buf;
+    }
+
+    // degrees + minutes(.mmm) split, with carry so 59.9996' rounds cleanly to the
+    // next degree rather than producing an out-of-range minute.
+    private static void SplitDegMin(double absDegrees, out int deg, out int minInt, out int frac)
+    {
+        deg = (int)Math.Floor(absDegrees);
+        double minutes = (absDegrees - deg) * 60.0;
+        minInt = (int)Math.Floor(minutes);
+        frac = (int)Math.Round((minutes - minInt) * 1000.0);
+        if (frac == 1000) { frac = 0; minInt += 1; }
+        if (minInt == 60) { minInt = 0; deg += 1; }
+    }
+
     /// <summary>
     /// Decode a received D-PRS Position/Object/Item record (the bytes after the
     /// 20 03 data-number): call sign(9) symbol(2) latitude(5) longitude(6) altitude(4)

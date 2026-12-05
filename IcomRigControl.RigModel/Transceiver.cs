@@ -381,6 +381,50 @@ public class Transceiver : IAsyncDisposable
     public Task ReadDvRxPositionAsync(CancellationToken ct = default) =>
         _transport.WriteAsync(_builder.ReadDvRxPosition(), ct);
 
+    // ── D-PRS transmit setup (command 1A 05 02 xx, IC-705) ───────────────────────
+    // These configure D-PRS beaconing; they do not key the radio themselves. The one
+    // exception is enabling GPS TX Mode, which lets the radio beacon on its own
+    // schedule — that is gated by TransmitInhibited so Receive-Only genuinely means it.
+
+    /// Set GPS Select (00=OFF, 01=ON/internal GPS, 02=Manual). Use CivCommands.GpsSelect*.
+    public Task SetGpsSelectAsync(byte value, CancellationToken ct = default) =>
+        _transport.WriteAsync(_builder.SetGpsSelect(value), ct);
+
+    /// Set GPS TX Mode (00=OFF, 01=D-PRS, 02=NMEA). Enabling a non-OFF mode means the
+    /// radio will transmit position beacons on its own schedule, so it is refused while
+    /// TransmitInhibited is set; turning it OFF is always allowed. Returns false if refused.
+    public async Task<bool> SetGpsTxModeAsync(byte value, CancellationToken ct = default)
+    {
+        if (value != CivCommands.GpsTxOff && TransmitInhibited) return false; // receive-only
+        await _transport.WriteAsync(_builder.SetGpsTxMode(value), ct);
+        return true;
+    }
+
+    /// Write the radio's manually-entered position (1A 05 0286). Does not key the radio;
+    /// it only beacons this when GPS Select is set to Manual and GPS TX Mode is on.
+    public Task SetManualPositionAsync(double latitude, double longitude, double? altitudeMeters = null,
+                                       CancellationToken ct = default) =>
+        _transport.WriteAsync(_builder.SetManualPosition(latitude, longitude, altitudeMeters), ct);
+
+    /// Set the D-PRS symbol (writes Symbol No.1 and selects it). A symbol is 2 ASCII
+    /// characters, e.g. "/>" (car), "/-" (house), "/[" (person).
+    public async Task SetDPrsSymbolAsync(string symbol, CancellationToken ct = default)
+    {
+        await _transport.WriteAsync(_builder.SetDPrsSymbolNo1(symbol), ct);
+        await _transport.WriteAsync(_builder.SelectDPrsSymbol(0x00), ct);
+    }
+
+    /// Set the D-PRS SSID code (1A 05 0295). Use CivCommands or the UI mapping.
+    public Task SetDPrsSsidAsync(byte code, CancellationToken ct = default) =>
+        _transport.WriteAsync(_builder.SetDPrsSsid(code), ct);
+
+    /// Set the D-PRS comment (writes Comment No.1 and selects it), up to 43 characters.
+    public async Task SetDPrsCommentAsync(string comment, CancellationToken ct = default)
+    {
+        await _transport.WriteAsync(_builder.SetDPrsCommentNo1(comment), ct);
+        await _transport.WriteAsync(_builder.SelectDPrsComment(0x00), ct);
+    }
+
     // ── Radio controls: levels (command 14), functions (command 16), attenuator ──
     // Setting a value updates the cached state optimistically and raises the change
     // event (same pattern as SetFrequencyAsync); a later read reply reconfirms it.

@@ -162,6 +162,88 @@ public class DPrsFrameBuilderTests
         // FE FE A4 E0 20 03 01 00 FD
         Assert.Equal(new byte[] { 0xFE, 0xFE, 0xA4, 0xE0, 0x20, 0x03, 0x01, 0x00, 0xFD }, f);
     }
+
+    [Fact]
+    public void SetGpsTxMode_BuildsCommand1A05_0287()
+    {
+        byte[] f = _b.SetGpsTxMode(CivCommands.GpsTxDPrs);
+        // FE FE A4 E0 1A 05 02 87 01 FD
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0xA4, 0xE0, 0x1A, 0x05, 0x02, 0x87, 0x01, 0xFD }, f);
+    }
+
+    [Fact]
+    public void SetGpsSelect_BuildsCommand1A05_0281()
+    {
+        byte[] f = _b.SetGpsSelect(CivCommands.GpsSelectManual);
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0xA4, 0xE0, 0x1A, 0x05, 0x02, 0x81, 0x02, 0xFD }, f);
+    }
+
+    [Fact]
+    public void SetManualPosition_BuildsCommand1A05_0286_WithPackedPosition()
+    {
+        byte[] f = _b.SetManualPosition(40.446116, -87.65, null);
+        // header + 1A 05 02 86 + 15-byte payload + FD
+        Assert.Equal(CivCommands.MemorySetMenu, f[4]);
+        Assert.Equal(CivCommands.GpsSetSub, f[5]);
+        Assert.Equal(CivCommands.GpsItemHi, f[6]);
+        Assert.Equal(CivCommands.GpsManualPosLo, f[7]);
+        // lat/lon match the verified vectors; altitude FF (null)
+        Assert.Equal(new byte[] { 0x40, 0x26, 0x76, 0x70, 0x01 }, f[8..13]);
+        Assert.Equal(new byte[] { 0x00, 0x87, 0x39, 0x00, 0x00, 0x00 }, f[13..19]);
+        Assert.Equal(new byte[] { 0xFF, 0xFF, 0xFF, 0xFF }, f[19..23]);
+        Assert.Equal(CivCommands.EndOfMessage, f[^1]);
+    }
+
+    [Fact]
+    public void SetDPrsSsid_BuildsCommand1A05_0295()
+    {
+        byte[] f = _b.SetDPrsSsid(0x0A);
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0xA4, 0xE0, 0x1A, 0x05, 0x02, 0x95, 0x0A, 0xFD }, f);
+    }
+
+    [Fact]
+    public void SetDPrsSymbolNo1_KeepsSymbolCharacters()
+    {
+        byte[] f = _b.SetDPrsSymbolNo1("/>");
+        // FE FE A4 E0 1A 05 02 91 '/' '>' FD
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0xA4, 0xE0, 0x1A, 0x05, 0x02, 0x91, 0x2F, 0x3E, 0xFD }, f);
+    }
+}
+
+/// <summary>Encode side (transmitting a manually-entered position) — the exact inverse
+/// of the decoders, verified by round-tripping and by matching the known byte vectors.</summary>
+public class DPrsEncodeTests
+{
+    [Theory]
+    [InlineData(40.446116, -87.65)]
+    [InlineData(-33.8688, 151.2093)]   // Sydney (S, E)
+    [InlineData(51.5074, -0.1278)]     // London (N, W, sub-1° longitude)
+    [InlineData(0.0, 0.0)]
+    public void EncodeThenDecode_RoundTripsLatLon(double lat, double lon)
+    {
+        double? rtLat = DPrsPositionCodec.DecodeLatitude(DPrsPositionCodec.EncodeLatitude(lat));
+        double? rtLon = DPrsPositionCodec.DecodeLongitude(DPrsPositionCodec.EncodeLongitude(lon));
+        Assert.Equal(lat, rtLat!.Value, 4);   // 0.001 minute ≈ ~1.8 m; 4 dp is well within
+        Assert.Equal(lon, rtLon!.Value, 4);
+    }
+
+    [Fact]
+    public void EncodeLatLon_MatchesVerifiedVectors()
+    {
+        Assert.Equal(new byte[] { 0x40, 0x26, 0x76, 0x70, 0x01 }, DPrsPositionCodec.EncodeLatitude(40.446116));
+        Assert.Equal(new byte[] { 0x00, 0x87, 0x39, 0x00, 0x00, 0x00 }, DPrsPositionCodec.EncodeLongitude(-87.65));
+    }
+
+    [Fact]
+    public void EncodeManualPosition_FfAltitudeWhenNull_EncodedWhenGiven()
+    {
+        byte[] noAlt = DPrsPositionCodec.EncodeManualPosition(10, 20, null);
+        Assert.Equal(15, noAlt.Length);
+        Assert.Equal(new byte[] { 0xFF, 0xFF, 0xFF, 0xFF }, noAlt[11..15]);
+
+        byte[] withAlt = DPrsPositionCodec.EncodeManualPosition(10, 20, 123.4);
+        Assert.Equal(123.4, DPrsPositionCodec.DecodeAltitudeMeters(withAlt.AsSpan(11, 4))!.Value, 3);
+    }
 }
 
 /// <summary>End-to-end dispatch: a 23 00 / 20 03 reply from the radio flows through
@@ -223,6 +305,26 @@ public class DPrsTransceiverTests
         Assert.Equal("JA1ABC", got!.Callsign);
         Assert.Equal(40.446116, got.Latitude!.Value, 5);
         Assert.Same(got, tx.LastDPrsStation);
+    }
+
+    [Fact]
+    public async System.Threading.Tasks.Task SetGpsTxMode_RefusedWhileTransmitInhibited_ButOffAllowed()
+    {
+        var transport = new FakeCivTransport();
+        var tx = new Transceiver(transport, RadioModel.IC705) { TransmitInhibited = true };
+        await tx.ConnectAsync();
+
+        // Enabling D-PRS beaconing is refused (it would let the radio key).
+        bool enabled = await tx.SetGpsTxModeAsync(CivCommands.GpsTxDPrs);
+        Assert.False(enabled);
+        Assert.DoesNotContain(transport.WrittenFrames,
+            f => f.Length > 7 && f[4] == CivCommands.MemorySetMenu && f[7] == CivCommands.GpsTxModeLo);
+
+        // Turning it OFF is always allowed.
+        bool off = await tx.SetGpsTxModeAsync(CivCommands.GpsTxOff);
+        Assert.True(off);
+        Assert.Contains(transport.WrittenFrames,
+            f => f.Length > 8 && f[7] == CivCommands.GpsTxModeLo && f[8] == CivCommands.GpsTxOff);
     }
 
     private static byte[] Concat(params byte[][] parts)

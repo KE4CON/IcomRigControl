@@ -321,4 +321,44 @@ public class CivFrameBuilder
     public byte[] ReadDvRxPosition() =>
         Build(CivCommands.DvRxData, CivCommands.DvRxCategoryGps,
               new[] { CivCommands.DvRxRead, CivCommands.DvGpsPosition });
+
+    // ── D-PRS transmit: GPS Set menu items (command 1A 05 02 xx) ─────────────────
+    // A GPS-Set write is 1A 05 <item hi> <item lo> <data>. Item numbers and value
+    // codes are grounded on the IC-705 CI-V Reference GPS Set table (pp. 18-21).
+    private byte[] BuildGpsSet(byte itemLo, params byte[] data)
+    {
+        var d = new byte[2 + data.Length];
+        d[0] = CivCommands.GpsItemHi;
+        d[1] = itemLo;
+        data.CopyTo(d, 2);
+        return Build(CivCommands.MemorySetMenu, CivCommands.GpsSetSub, d);
+    }
+
+    /// Set GPS Select (1A 05 0281): 00=OFF, 01=ON (internal GPS), 02=Manual.
+    public byte[] SetGpsSelect(byte value) => BuildGpsSet(CivCommands.GpsSelectLo, value);
+
+    /// Set GPS TX Mode (1A 05 0287): 00=OFF, 01=D-PRS, 02=NMEA.
+    public byte[] SetGpsTxMode(byte value) => BuildGpsSet(CivCommands.GpsTxModeLo, value);
+
+    /// Write the manually-entered position (1A 05 0286): lat(5) lon(6) alt(4).
+    public byte[] SetManualPosition(double latitude, double longitude, double? altitudeMeters) =>
+        BuildGpsSet(CivCommands.GpsManualPosLo,
+                    DPrsPositionCodec.EncodeManualPosition(latitude, longitude, altitudeMeters));
+
+    /// Set the D-PRS Position symbol to Symbol No.1 and write it (1A 05 0291 then 0290=00).
+    public byte[] SetDPrsSymbolNo1(string symbol) =>
+        BuildGpsSet(CivCommands.GpsSymbol1Lo, DStarCodec.EncodeText(symbol, 2));
+
+    /// Select which stored D-PRS symbol (No.1-4) is used (1A 05 0290): 00=No.1..03=No.4.
+    public byte[] SelectDPrsSymbol(byte which) => BuildGpsSet(CivCommands.GpsSymbolSelLo, which);
+
+    /// Set the D-PRS SSID code (1A 05 0295).
+    public byte[] SetDPrsSsid(byte code) => BuildGpsSet(CivCommands.GpsSsidLo, code);
+
+    /// Write D-PRS Comment No.1 (1A 05 0297, up to 43 ASCII).
+    public byte[] SetDPrsCommentNo1(string comment) =>
+        BuildGpsSet(CivCommands.GpsComment1Lo, DStarCodec.EncodeText(comment, 43));
+
+    /// Select which stored D-PRS comment (No.1-4) is used (1A 05 0296): 00=No.1..03=No.4.
+    public byte[] SelectDPrsComment(byte which) => BuildGpsSet(CivCommands.GpsCommentSelLo, which);
 }

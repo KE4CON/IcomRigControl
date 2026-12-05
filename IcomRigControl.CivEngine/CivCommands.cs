@@ -145,6 +145,28 @@ public static class CivCommands
     public const byte MyPositionData   = 0x23; // 23 00: read/write the radio's own GPS position
     public const byte MyPositionSub    = 0x00;
 
+    // ── D-PRS transmit: GPS Set menu items (command 1A 05 <2-byte item>) ──────────
+    // All item numbers and value codes grounded on the IC-705 CI-V Reference GPS Set
+    // table (pp. 18-21), never guessed.
+    public const byte GpsSetSub        = 0x05; // 1A 05: the GPS Set menu group
+    public const byte GpsItemHi        = 0x02; // every GPS-Set item below is 02 xx
+    public const byte GpsSelectLo      = 0x81; // 1A 05 0281: GPS Select (00=OFF,01=ON,02=Manual)
+    public const byte GpsManualPosLo   = 0x86; // 1A 05 0286: Manual Position (lat5 lon6 alt4)
+    public const byte GpsTxModeLo      = 0x87; // 1A 05 0287: GPS TX Mode (00=OFF,01=D-PRS,02=NMEA)
+    public const byte GpsSymbolSelLo   = 0x90; // 1A 05 0290: D-PRS symbol select (00=No.1..03=No.4)
+    public const byte GpsSymbol1Lo     = 0x91; // 1A 05 0291: D-PRS Symbol No.1 (2 ASCII)
+    public const byte GpsSsidLo        = 0x95; // 1A 05 0295: D-PRS SSID code
+    public const byte GpsCommentSelLo  = 0x96; // 1A 05 0296: D-PRS comment select (00=No.1..03=No.4)
+    public const byte GpsComment1Lo    = 0x97; // 1A 05 0297: D-PRS Comment No.1 (<=43 ASCII)
+    // GPS Select values
+    public const byte GpsSelectOff     = 0x00;
+    public const byte GpsSelectOn      = 0x01; // internal GPS
+    public const byte GpsSelectManual  = 0x02;
+    // GPS TX Mode values
+    public const byte GpsTxOff         = 0x00;
+    public const byte GpsTxDPrs        = 0x01;
+    public const byte GpsTxNmea        = 0x02;
+
     // D-STAR ASCII field lengths (fixed, per the reference).
     public const int DvCallLength      = 8;  // one call sign field
     public const int DvNoteLength      = 4;  // MY-call note

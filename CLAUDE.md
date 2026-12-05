@@ -1180,8 +1180,11 @@ cty.dat IMPORT for full/exact DXCC — IMPLEMENTED 2026-12-04 (promoted off this
   testable path is a Hamlib NET rotctld bridge (the rotator sibling of the rigctld server we shipped —
   loopback-testable like it was), with the direct-serial GS-232 path flagged UNVERIFIED until a real
   rotator is on the bench (user may not own one yet). Elevation capability is required (LEO birds go
-  overhead — azimuth-only TV rotators won't do). Slot as a follow-on AFTER satellite tracking + Doppler
-  (PR 2) lands. Still needs an explicit go before building.
+  overhead — azimuth-only TV rotators won't do). CONFIRMED PARKED AS A FUTURE PROJECT 2026-12-05 (user,
+  after the satellite world map merged: "put the rotor control as a future project"): all the satellite
+  groundwork it builds on has now landed (orbital core #49, catalog/window/Doppler #50, world map #51),
+  so this is ready to pick up whenever the user gives the go — but it is NOT scheduled and needs an
+  explicit go before building.
 - IC-705 CAT OVER BLUETOOTH — CONSIDERED AND DROPPED 2026-08-15 (user: "drop the bluetooth idea").
   Rationale: little real advantage in this app's setup — the audio-dependent features (RX-audio
   streaming, CW/RTTY decode, APRS, remote audio) all need the USB sound card, and once USB is connected

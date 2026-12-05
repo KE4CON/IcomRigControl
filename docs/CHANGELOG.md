@@ -8,6 +8,30 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-05
 
+### Digital Modes Operating Guide — SSTV and RTTY contesting folded in
+
+The standalone **Digital Modes Operating Guide** (the project's fourth core document) was
+brought up to the complete, final mode set now that SSTV and the RTTY contesting aids have
+shipped. It had been written just before those two landed, so it covered everything *except*
+them.
+
+- **New chapter 8 — SSTV.** A full house-depth chapter on sending a picture: what SSTV is and
+  sounds like, when to use it, the three modes (Martin M1, Scottie S1, Robot 36) tabulated,
+  opening the **SSTV Transmit** window, choosing a mode and an image, setting drive, sending,
+  a controls reference, a worked on-air example on 14.230 MHz, honest limitations, and a
+  troubleshooting table. The old FT8 chapter is now chapter 9; Troubleshooting and Glossary
+  followed to 10 and 11.
+- **RTTY chapter — contesting aids.** A new "Contest aids that pair with RTTY" section covering
+  the QSO Logger's Contest Mode: the live dupe / new-multiplier banner, super-check-partial
+  suggestions, the F1–F8 function-key macros (whose output pastes into the RTTY transmit box),
+  and MASTER.SCP import/download.
+- Intro mode map, the cross-mode Troubleshooting & FAQ, and the Glossary all updated for SSTV
+  and the contest terms (dupe, multiplier, super-check-partial, MASTER.SCP, VIS, RGB). Cover,
+  headers, README, and the screenshot-placeholder list updated to list SSTV.
+- Every instruction is grounded in the real app UI (`SstvTransmitViewModel`/`SstvTransmitWindow`
+  and the QSO Logger contest controls), not guessed labels. Rebuilt to `.docx`/`.pdf` in
+  `docs/published/`.
+
 ### SSTV image transmit
 
 Send a still picture over the air as **Slow-Scan Television (SSTV)** audio — no external software,

@@ -23,9 +23,10 @@ automatically. Crop to just the window or the relevant part of the dashboard.
 | 6 | `05-psk-decode-window.png` | 5 — PSK | The **PSK31 Decode** window: Start/Stop/Clear/Save, the Mode picker and Center (Hz) box, the green tuning hint, the scrolling text, and the transmit box with Send. |
 | 7 | `06-mt63-transmit-window.png` | 6 — MT63 | The **MT63 Transmit** window: the Bandwidth and Interleave pickers, the sent-text log, and the type-to-transmit box with Send. |
 | 8 | `07-feldhell-transmit-window.png` | 7 — Feld-Hell | The **Feld-Hell Transmit** window: the single Tone (Hz) box, the sent-text log, and the type-to-transmit box with Send. |
-| 9 | `08-rig-server-window.png` | 8 — FT8 / Rig Server | The **Rig Server (Hamlib / rigctl)** window: the Port box (4532), the "Allow other computers on my network" toggle, Start/Stop, the connected-programs count, the address list, and the status line. |
-| 10 | `08-wsjtx-radio-settings.png` | 8 — FT8 / Rig Server | WSJT-X **Settings → Radio** set for IcomRigControl: Rig = "Hamlib NET rigctl", Network Server = `127.0.0.1:4532`, PTT Method = CAT, Test CAT green. |
-| 11 | `08-companion-programs-window.png` | 8 — FT8 / Rig Server | The **Companion Programs** window: the rig address at the top and one card per program (WSJT-X, N1MM+, HRD) with its Program file box, Re-detect/Launch, and the WSJT-X "Point at IcomRigControl" button. |
+| 9 | `08-sstv-transmit-window.png` | 8 — SSTV | The **SSTV Transmit** window: the Mode dropdown, the Choose Image… and Calibrate Drive… buttons, the central image preview, the Send Image button, and the status line. |
+| 10 | `09-rig-server-window.png` | 9 — FT8 / Rig Server | The **Rig Server (Hamlib / rigctl)** window: the Port box (4532), the "Allow other computers on my network" toggle, Start/Stop, the connected-programs count, the address list, and the status line. |
+| 11 | `09-wsjtx-radio-settings.png` | 9 — FT8 / Rig Server | WSJT-X **Settings → Radio** set for IcomRigControl: Rig = "Hamlib NET rigctl", Network Server = `127.0.0.1:4532`, PTT Method = CAT, Test CAT green. |
+| 12 | `09-companion-programs-window.png` | 9 — FT8 / Rig Server | The **Companion Programs** window: the rig address at the top and one card per program (WSJT-X, N1MM+, HRD) with its Program file box, Re-detect/Launch, and the WSJT-X "Point at IcomRigControl" button. |
 
 ## Notes
 

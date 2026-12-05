@@ -1,5 +1,5 @@
 {
-  "order": 9,
+  "order": 10,
   "title": "Troubleshooting & FAQ (All Modes)",
   "subtitle": "The cross-mode problems — no audio, wrong sideband, over-drive, transmit refused — and how to fix each.",
   "in_this_chapter": [
@@ -65,7 +65,7 @@
       "Switch the radio's meter to **ALC** and transmit a test. Reduce the audio until **ALC barely moves** — ideally it stays near zero.",
       "Turn down the **computer's output volume** for the radio's USB audio device, and/or the **radio's own audio-input gain** (its DATA/USB MOD LEVEL menu).",
       "Remember: drive level (ALC) and output power are separate. Set the audio for clean ALC first, then set power with the radio's RF Power control.",
-      "This matters most for **MT63** (high peak-to-average level) and the **PSK** family (their narrowness depends on a clean signal)."
+      "This matters most for **MT63** (high peak-to-average level), the **PSK** family (their narrowness depends on a clean signal), and **SSTV** (a long, up-to-two-minute transmission where over-drive smears the whole picture)."
     ]},
 
     {"h1": "Transmit Does Nothing (TX-Inhibit / SWR)"},
@@ -99,8 +99,10 @@
       "widths": [2.3, 4.2],
       "rows": [
         ["Do I need a TNC or a sound-card interface box?", "No. IcomRigControl uses the radio's built-in USB sound card directly — no external modem or interface. One USB cable does everything."],
-        ["Do I need any other software?", "No, except for **FT8/FT4**, which run in WSJT-X through the Rig Server. CW, RTTY, PSK, MT63, and Feld-Hell are all built in."],
-        ["Which modes can I receive, and which only transmit?", "**Receive + transmit:** CW, RTTY, PSK (31/63/125/QPSK31). **Transmit only (for now):** MT63 and Feld-Hell. Receive for those is planned for a later version."],
+        ["Do I need any other software?", "No, except for **FT8/FT4**, which run in WSJT-X through the Rig Server. CW, RTTY, PSK, MT63, Feld-Hell, and SSTV are all built in."],
+        ["Which modes can I receive, and which only transmit?", "**Receive + transmit:** CW, RTTY, PSK (31/63/125/QPSK31). **Transmit only (for now):** MT63, Feld-Hell, and SSTV. Receive for those is planned for a later version."],
+        ["Can I send a picture?", "Yes — **SSTV (Slow-Scan Television)** sends a still picture as audio. Open **SSTV Transmit**, pick a mode (Martin M1, Scottie S1, or Robot 36), choose an image, and click **Send Image**. Both stations must use the same mode; reading pictures off the air is a planned later version."],
+        ["My SSTV picture arrived torn or in the wrong colors — why?", "The far station was on a different SSTV mode, or their software didn't catch the mode-label header. Tell them exactly which mode you sent. If the picture is smeared or streaked, your transmit drive was too high — lower it until **ALC barely moves**."],
         ["What sideband should I use?", "**USB** for all data modes on every band. CW uses the radio's own CW mode."],
         ["Why is my signal 'wide'?", "Too much transmit drive. Turn the audio down until **ALC barely moves**."],
         ["Can I keep logging while I run FT8 in WSJT-X?", "Yes — that's the whole point of the Rig Server. IcomRigControl keeps its waterfall, meters, and logging running while WSJT-X uses the radio."],

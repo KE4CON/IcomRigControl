@@ -83,6 +83,6 @@
       "**\"The other station can't find my signal.\"** Feld-Hell is narrow — make sure you told them the exact frequency. Unlike voice, there's no wide signal to stumble onto.",
       "**\"My PC speakers chirp but the radio transmits nothing.\"** The **Audio Output Device** is pointed at your computer speakers, not the radio — fix it in Settings (the Setup chapter)."
     ]},
-    {"p": "The last mode chapter is different: FT8 and the other data modes, run through WSJT-X with IcomRigControl as the radio."}
+    {"p": "Next comes the one mode in this guide that sends a picture instead of text: SSTV."}
   ]
 }

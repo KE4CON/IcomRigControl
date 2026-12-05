@@ -26,8 +26,8 @@ docs/
 
   digital-modes-guide/      Digital Modes Operating Guide — build pipeline. Covers every
     build.py                  in-app digital mode (CW, RTTY, PSK31/63/125/QPSK31, MT63,
-    chapters/*.json           Feld-Hell) plus FT8 via the rig server, with a worked on-air
-    *.md                      operating example per mode. Builds ../published/
+    chapters/*.json           Feld-Hell, SSTV) plus FT8 via the rig server, with a worked
+    *.md                      on-air operating example per mode. Builds ../published/
                               IcomRigControl_Digital_Modes_Guide.{docx,pdf}.
 
   changelog/                Change-log / diary builder.
@@ -59,6 +59,12 @@ per-chapter JSON by that guide's `build.py` using the shared `docs_generators/st
 - The **Installation Guide** and **User Manual** are Word documents **with screenshot
   placeholders**, so real screenshots can be dropped in.
 - The **Programming Guide** is a code book with **no screenshots**.
+
+This project also ships a **fourth** core document specific to it — the **Digital Modes
+Operating Guide** (`digital-modes-guide/`) — built by the same shared pipeline. It is a
+standalone, on-air operating book for every in-app digital mode (CW, RTTY, the PSK family,
+MT63, Feld-Hell, and SSTV) plus FT8 via the rig server, with a worked example per mode, and
+uses the same screenshot-placeholder mechanism as the Installation Guide and User Manual.
 
 ## Building a guide
 

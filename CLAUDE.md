@@ -58,9 +58,26 @@ its spectrum scope, per Icom's own compatibility chart — see RS-BA1 Comparison
 which is a good real-world signal the IC-705's CI-V implementation is solid for this kind
 of use. STATUS: first pass IMPLEMENTED 2026-08-15 — IC705 added to the RadioModel enum
 (address 0xA4), a persisted radio-model picker in Settings, both construction sites wired,
-address verified by test for all three radios. GPS/D-PRS and D-STAR deliberately left out.
+address verified by test for all three radios. GPS/D-PRS and D-STAR were deliberately left
+out of the first pass.
+SCOPE REVERSAL 2026-12-04 (user asked to add "the IC-705 GPS and D-STAR work" — this REVERSES
+the earlier "deliberately left out" decision). Both are now being BUILT, grounded byte-for-byte
+against the official IC-705 CI-V Reference (never-guess rule — the real command tables were
+extracted from the PDF, not assumed). This is testable per the project's own principle: the user
+owns a real IC-705. Order of work (Rule #1): D-STAR DV configuration first (ASCII, unambiguous),
+GPS/D-PRS second (BCD position packing needs its own verification pass). GROUNDED COMMAND MAP
+(IC-705 CI-V Reference pp.22-25): DV MY call sign = 1F 00 (12 ASCII: 8 call + 4 note); DV TX
+call signs = 1F 01 (24 ASCII: 8 UR + 8 R1 + 8 R2); DV TX message = 1F 02 (up to 20 ASCII, "FF"
+stops); DV RX call sign data = 20 00 01/02 (read; header flags + caller/called/R1/R2, 8 ASCII
+each); DV RX message = 20 01 01/02 (read; 20-char msg + 8 caller + 4 note); DV RX status = 20 02
+01/02; Auto DV RX Call output on/off = 20 00 00; GPS/D-PRS received data = 20 03 (position/object/
+item/weather); MY position data (own GPS) = 23 00 (lat dd°mm.mmm 5-byte BCD + S=0/N=1 sign nibble,
+lon ddd°mm.mmm 6-byte BCD + W=0/E=1, altitude 0.1m, course 1°, speed 0.1km/h, date UTC
+yyyymmddHHMMSS); position sign/nibble layout from the "Manually entered position data" block
+(1A 05 0286 / 23 02). NOTE: the parser's hasSubCommand list does NOT include 1F/20/22/23, so those
+frames arrive with SubCommand=null and the sub bytes live in Data[0]/Data[1] — dispatch on Data.
 REMAINING: verify meter scaling byte-for-byte against a real IC-705 (currently shares the
-IC-7300 decoder), and confirm the full app on real IC-705 hardware.
+IC-7300 decoder), and confirm the full app on real IC-705 hardware. See [[ic705-gps-dstar]].
 ## RS-BA1 Comparison and Planned Additions (researched — Remote Power ON/OFF and Remote
 ## Audio identified as the two genuine capability gaps vs. Icom's own remote software)
 Researched Icom's official RS-BA1 Version 2 product page and compatibility chart directly
@@ -548,9 +565,27 @@ Remote Power ON/OFF — IMPLEMENTED 2026-08-15 (CI-V command 0x18; PowerOn wake-
 IC-705 support — IMPLEMENTED (first pass, 2026-08-15). Added IC705 to the RadioModel enum
   (address 0xA4), a persisted radio-model picker in Settings, and wired both the desktop
   and headless construction sites to it. Covers freq/mode/PTT/meters/scope/logging via the
-  shared CI-V command set. GPS/D-PRS and D-STAR deliberately OUT of this pass. REMAINING:
+  shared CI-V command set. GPS/D-PRS and D-STAR were OUT of the first pass. REMAINING:
   verify meter scaling byte-for-byte against the real IC-705 (currently shares the IC-7300
   decoder); confirm the full app on real IC-705 hardware.
+IC-705 D-STAR (DV) — IMPLEMENTED 2026-12-04 (scope REVERSAL; user asked to add it — see the
+  "SCOPE REVERSAL 2026-12-04" note under "IC-705 Support Research" for the full grounded command
+  map). A D-STAR window (dashboard DECODE & KEYER group, gated on IsIc705 so it shows only for
+  the IC-705): switch to DV mode, set MY call+note (1F 00), TX call signs UR/R1/R2 (1F 01,
+  Simplex CQ helper = UR CQCQCQ), TX message (1F 02), and a live Received panel (caller/called/
+  repeaters/message) via ReadDvRxCall/Message (20 00 01 / 20 01 01) + an Auto-RX toggle (20 00
+  00). CivEngine: DStarCodec (ASCII fixed-width call/note/message encode+decode, 0xFF=blank),
+  DStarRxDecoder (DvRxCall/DvRxMessage records from the 20 00/01 blocks, defensive). Transceiver:
+  SetDvMyCallAsync/SetDvTxCallsAsync/SetDvTxMessageAsync/ReadDvRxCallAsync/ReadDvRxMessageAsync/
+  SetAutoDvRxCallAsync + cached DV state + DvRxCallReceived/DvRxMessageReceived events (parsed in
+  ApplyFrame; the parser leaves 0x20 as no-subcommand so the sub bytes are Data[0]/Data[1]). DV
+  routing persisted in AppSettings (DStar* fields, load-then-modify). Bytes GROUNDED against the
+  IC-705 CI-V Reference pp.22-25 (never-guess), NOT assumed. 16 tests; suite 810 green; 0-warning
+  build; no new NuGet. User Manual ch.19. HONEST LIMITATION: TX frames are byte-correct per the
+  reference but PENDING real-IC-705 hardware confirmation (same gate as the ICS-205 tone/split
+  write). NEXT PR: GPS/D-PRS — own position read (23 00) + received D-PRS stations (20 03) into
+  the HF-APRS-style station list; BCD position packing needs its own verification pass. See the
+  grounded GPS layout in the SCOPE REVERSAL note. [[ic705-gps-dstar]]
 CW decode + Zero Beat — IMPLEMENTED 2026-08-15 (see the CW DECODE entry above). RTTY decode —
   IMPLEMENTED 2026-08-15 (see the RTTY DECODE entry). macOS audio capture/stream output —
   IMPLEMENTED 2026-08-15 via SoX rec/play (pending live Mac confirmation). APRS message auto-ACK —

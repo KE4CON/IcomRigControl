@@ -277,4 +277,36 @@ public class CivFrameBuilder
     /// signal-level data points for the current span.
     public byte[] ReadWaveformData() =>
         Build(CivCommands.ScopeControl, 0x00);
+
+    // ── D-STAR / DV (IC-705) ───────────────────────────────────────────────────
+    // Bytes grounded against the IC-705 CI-V Reference "Command formats" (pp.22-25).
+    // 1F/20 carry a 2-byte sub group, so these pass the first sub byte as the Build
+    // subCommand and the second sub byte as the first data byte.
+
+    /// Set the DV MY call sign + note (command 1F 00): 8-char call + 4-char note.
+    public byte[] SetDvMyCall(string? call, string? note) =>
+        Build(CivCommands.DvCallSign, CivCommands.DvMyCall, DStarCodec.EncodeMyCall(call, note));
+
+    /// Set the DV TX call signs UR / R1 / R2 (command 1F 01): 8 ASCII chars each.
+    public byte[] SetDvTxCalls(string? ur, string? r1, string? r2) =>
+        Build(CivCommands.DvCallSign, CivCommands.DvTxCalls, DStarCodec.EncodeTxCalls(ur, r1, r2));
+
+    /// Set the DV TX message (command 1F 02): up to 20 ASCII characters.
+    public byte[] SetDvTxMessage(string? message) =>
+        Build(CivCommands.DvCallSign, CivCommands.DvTxMessage,
+              DStarCodec.EncodeText(message, CivCommands.DvMessageLength));
+
+    /// Read the last received DV call-sign data (command 20 00 01).
+    public byte[] ReadDvRxCall() =>
+        Build(CivCommands.DvRxData, CivCommands.DvRxCategoryCall, new[] { CivCommands.DvRxRead });
+
+    /// Read the last received DV message (command 20 01 01).
+    public byte[] ReadDvRxMessage() =>
+        Build(CivCommands.DvRxData, CivCommands.DvRxCategoryMsg, new[] { CivCommands.DvRxRead });
+
+    /// Turn the radio's automatic DV-RX-call output on or off (command 20 00 00).
+    /// When on, the radio pushes 20 00 02 / 20 01 02 frames as DV signals are decoded.
+    public byte[] SetAutoDvRxCall(bool on) =>
+        Build(CivCommands.DvRxData, CivCommands.DvRxCategoryCall,
+              new[] { CivCommands.DvRxAuto, on ? (byte)0x01 : (byte)0x00 });
 }

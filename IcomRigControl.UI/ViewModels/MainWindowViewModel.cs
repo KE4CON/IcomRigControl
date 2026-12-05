@@ -119,6 +119,8 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     /// program for the correct radio. Set at startup from the model chosen in
     /// Settings (like BandsHeader); changing the model takes effect on restart.
     public string RadioModelName { get; private set; } = "IC-7300";
+    /// True only for the IC-705 — gates the D-STAR panel (a 705-only feature).
+    public bool IsIc705 { get; private set; }
 
     // The selected radio and its tuning coverage — used to interpret a typed
     // frequency (MHz / kHz / Hz) so trailing zeros can't make a bad frequency.
@@ -217,6 +219,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
         // Build the radio-aware band buttons + the typed-frequency coverage from
         // the selected model (set at startup; the Transceiver is built here too).
         _radioModel = radioModel;
+        IsIc705 = radioModel == RadioModel.IC705;
         _coverage = BandPlan.CoverageHz(radioModel);
         RadioModelName = BandPlan.DisplayName(radioModel);
         BandsHeader = $"Bands — {BandPlan.DisplayName(radioModel)}";
@@ -805,6 +808,13 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     {
         var vm = new NcdxfBeaconMonitorViewModel(_transceiver);
         new Views.NcdxfBeaconWindow { DataContext = vm }.Show();
+    }
+
+    [RelayCommand]
+    private void OpenDStar()
+    {
+        var vm = new DStarViewModel(_settingsService, _transceiver);
+        new Views.DStarWindow { DataContext = vm }.Show();
     }
 
     [RelayCommand]

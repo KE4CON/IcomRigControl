@@ -68,6 +68,23 @@ public class Transceiver : IAsyncDisposable
     public long CurrentSpanHz { get; private set; } = 50_000;
     public int[] LastWaveform { get; private set; } = Array.Empty<int>();
 
+    // ── D-STAR / DV state (IC-705) ──────────────────────────────────────────────
+    // Last call signs / message we sent to the radio (cached so the UI reflects what
+    // was set), plus the most recently decoded received call signs and message.
+    public string DvMyCall { get; private set; } = "";
+    public string DvMyNote { get; private set; } = "";
+    public string DvUrCall { get; private set; } = "";
+    public string DvRpt1 { get; private set; } = "";
+    public string DvRpt2 { get; private set; } = "";
+    public string DvTxMessage { get; private set; } = "";
+    public DvRxCall? LastDvRxCall { get; private set; }
+    public DvRxMessage? LastDvRxMessage { get; private set; }
+
+    /// Raised when the radio reports received DV call signs (polled or auto-output).
+    public event EventHandler<DvRxCall>? DvRxCallReceived;
+    /// Raised when the radio reports a received DV message.
+    public event EventHandler<DvRxMessage>? DvRxMessageReceived;
+
     public event EventHandler<MeterSnapshot>? MeterUpdated;
     public event EventHandler<long>? FrequencyChanged;
     public event EventHandler<string>? ModeChanged;
@@ -302,6 +319,50 @@ public class Transceiver : IAsyncDisposable
         var frame = _builder.SetMode(modeCode, filterNumber);
         return _transport.WriteAsync(frame, ct);
     }
+
+    // ── D-STAR / DV (IC-705) ────────────────────────────────────────────────────
+    // Writing a call sign / message updates the cached state optimistically (the UI
+    // reflects what was set); reads of received data arrive through ApplyFrame and
+    // raise the DvRx* events. None of these KEY the radio.
+
+    /// Set the DV MY call sign and 4-char note (command 1F 00).
+    public async Task SetDvMyCallAsync(string call, string note, CancellationToken ct = default)
+    {
+        await _transport.WriteAsync(_builder.SetDvMyCall(call, note), ct);
+        DvMyCall = call ?? "";
+        DvMyNote = note ?? "";
+    }
+
+    /// Set the DV TX call signs UR / R1 / R2 (command 1F 01). For a simplex DV call,
+    /// use UR="CQCQCQ" with R1/R2 blank.
+    public async Task SetDvTxCallsAsync(string ur, string rpt1, string rpt2, CancellationToken ct = default)
+    {
+        await _transport.WriteAsync(_builder.SetDvTxCalls(ur, rpt1, rpt2), ct);
+        DvUrCall = ur ?? "";
+        DvRpt1 = rpt1 ?? "";
+        DvRpt2 = rpt2 ?? "";
+    }
+
+    /// Set the DV TX message, up to 20 characters (command 1F 02).
+    public async Task SetDvTxMessageAsync(string message, CancellationToken ct = default)
+    {
+        await _transport.WriteAsync(_builder.SetDvTxMessage(message), ct);
+        DvTxMessage = message ?? "";
+    }
+
+    /// Ask the radio for the last received DV call signs (command 20 00 01). The reply
+    /// arrives via ApplyFrame and raises DvRxCallReceived.
+    public Task ReadDvRxCallAsync(CancellationToken ct = default) =>
+        _transport.WriteAsync(_builder.ReadDvRxCall(), ct);
+
+    /// Ask the radio for the last received DV message (command 20 01 01).
+    public Task ReadDvRxMessageAsync(CancellationToken ct = default) =>
+        _transport.WriteAsync(_builder.ReadDvRxMessage(), ct);
+
+    /// Turn the radio's automatic DV-RX-call output on or off (command 20 00 00). When
+    /// on, received call signs/messages push to us without polling.
+    public Task SetAutoDvRxCallAsync(bool on, CancellationToken ct = default) =>
+        _transport.WriteAsync(_builder.SetAutoDvRxCall(on), ct);
 
     // ── Radio controls: levels (command 14), functions (command 16), attenuator ──
     // Setting a value updates the cached state optimistically and raises the change
@@ -631,6 +692,28 @@ public class Transceiver : IAsyncDisposable
             case CivCommands.ScopeControl when frame.SubCommand == 0x00:
                 LastWaveform = ScopeDataDecoder.Decode(frame.Data);
                 WaveformUpdated?.Invoke(this, LastWaveform);
+                break;
+
+            // D-STAR received data (command 20). The parser leaves 0x20 with no
+            // sub-command, so the two sub bytes are Data[0] (category) and Data[1]
+            // (read/auto form); the decoded block follows at Data[2..].
+            case CivCommands.DvRxData when frame.Data.Length >= 2:
+                {
+                    byte category = frame.Data[0];
+                    var block = frame.Data.AsSpan(2);
+                    if (category == CivCommands.DvRxCategoryCall)
+                    {
+                        var rx = DStarRxDecoder.DecodeCall(block);
+                        LastDvRxCall = rx;
+                        if (rx.HasData) DvRxCallReceived?.Invoke(this, rx);
+                    }
+                    else if (category == CivCommands.DvRxCategoryMsg)
+                    {
+                        var rx = DStarRxDecoder.DecodeMessage(block);
+                        LastDvRxMessage = rx;
+                        if (rx.HasData) DvRxMessageReceived?.Invoke(this, rx);
+                    }
+                }
                 break;
 
             // Level reply (command 14 <sub> <2-byte BCD>): update the cached level.

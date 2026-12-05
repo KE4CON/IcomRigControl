@@ -25,8 +25,9 @@
 16. MT63 Digital Mode (Transmit)
 17. Feld-Hell Digital Mode (Transmit)
 18. NCDXF Beacon Monitor (Propagation by Region)
-19. Field / EMCOMM Deployment Notes
-20. Revision History
+19. D-STAR (DV) — IC-705
+20. Field / EMCOMM Deployment Notes
+21. Revision History
 
 ---
 
@@ -1053,7 +1054,98 @@ To avoid false readings from the Morse callsign at the start of each slot, the w
 
 ---
 
-## 19. Field / EMCOMM Deployment Notes
+## 19. D-STAR (DV) — IC-705
+
+**In a nutshell:** If your radio is an IC-705, a **D-STAR** button appears in the **DECODE & KEYER** group of the top toolbar. Click it to open a window where you type in your call signs and a short message, send them to the radio, switch the radio to **DV** (Digital Voice) mode, and see who is calling you. For a simple local D-STAR contact, click **Simplex CQ**, then **Set TX Calls**, then **Switch radio to DV mode**, and talk. This window appears only for the IC-705 because the IC-7300 and IC-7300MK2 do not have D-STAR.
+
+### 19.1 What D-STAR Is
+
+**D-STAR (Digital Smart Technologies for Amateur Radio)** is a digital voice-and-data mode. Instead of your voice going out as an analog signal, the radio turns it into digital data. Along with your voice, the radio also sends four **call signs** that tell the D-STAR network who you are and where you want your signal to go:
+
+| Field | Full name | What it means |
+|---|---|---|
+| **MY** | My call sign | Your own call sign (plus an optional 4-character note, like a short location or radio name). |
+| **UR** | Your call sign | Who you are calling. For a general call this is the special word **CQCQCQ** (a D-STAR "calling anyone"). |
+| **RPT1** | Repeater 1 (access repeater) | The D-STAR repeater your radio talks to directly. Leave blank for a direct (simplex) contact. |
+| **RPT2** | Repeater 2 (gateway / link) | The repeater's internet gateway or linked repeater. Leave blank for a direct contact. |
+
+For a **direct (simplex) contact** — two radios talking to each other with no repeater — you only need MY set and UR = CQCQCQ, with RPT1 and RPT2 blank. For a **repeater contact**, you also fill in RPT1 and RPT2 (your local D-STAR repeater's documentation lists these).
+
+### 19.2 Opening the D-STAR Window
+
+Make sure the program is set to the IC-705 (Settings → the radio model; this takes effect on restart, and the main window's model badge at the top should read "IC-705"). Then click **D-STAR** in the **DECODE & KEYER** group. The window is non-modal, so it stays open beside your main dashboard.
+
+At the very top is a **Switch radio to DV mode** button. D-STAR only works when the radio is in DV mode, so click this once you have your call signs set (you can also set DV mode from the main dashboard's mode controls).
+
+### 19.3 Setting Your MY Call Sign
+
+In the **MY call sign (your own)** box, type your call sign (for example, `KE4CON`). In the small box beside it you may type a 4-character **note** — a short label such as your state (`IL`) or radio name; it is optional and can be left blank. Click **Set MY Call**. The status line at the bottom confirms "MY call set to …".
+
+You only need to do this once; the program remembers your entries between sessions.
+
+### 19.4 Setting the TX Routing Call Signs
+
+In the **TX routing call signs** area:
+
+- **UR** — type `CQCQCQ` for a general call, or the call sign of the specific station you want to reach.
+- **RPT1** — the access repeater's call sign, or leave blank for a direct/simplex contact.
+- **RPT2** — the gateway/link repeater's call sign, or leave blank.
+
+For the common case — a local simplex D-STAR contact — just click **Simplex CQ**. It fills UR with `CQCQCQ` and clears RPT1 and RPT2 for you. Then click **Set TX Calls**. The status line confirms "TX call signs set (UR=…)".
+
+### 19.5 Setting the TX Message
+
+In the **TX message** box, type a short message of up to 20 characters (for example, `KE4CON Illinois`). Click **Set Message**. This message rides along with your D-STAR transmissions so the stations hearing you can see it on their radios. To clear it, empty the box and click **Set Message** again.
+
+### 19.6 Seeing Who Is Calling You (Received)
+
+The **Received (DV)** panel shows the call signs and message from the last D-STAR signal the radio decoded:
+
+| Row | What it shows |
+|---|---|
+| **Caller** | The call sign (and note) of the station transmitting. |
+| **Called** | Who they were calling (often `CQCQCQ`). |
+| **Repeaters** | The repeaters the call came through, if any. |
+| **Message** | The short text message the calling station set. |
+
+There are two ways to fill this in:
+
+- **Read last RX** — click it to ask the radio for the most recently received call signs and message right now.
+- **Auto RX** — turn this toggle on and the radio will push received call signs to the window automatically as D-STAR signals come in, with no clicking. Turn it off to stop the automatic updates.
+
+A dash (`—`) in a row means nothing has been received for that field yet.
+
+### 19.7 A Typical Simplex D-STAR Contact, Step by Step
+
+1. Confirm the model badge reads **IC-705**, and click **D-STAR**.
+2. Type your call in **MY call sign** and click **Set MY Call**.
+3. Click **Simplex CQ**, then **Set TX Calls**.
+4. (Optional) Type a short **TX message** and click **Set Message**.
+5. Click **Switch radio to DV mode**.
+6. Tune to a D-STAR simplex frequency, key up, and talk. Turn on **Auto RX** to watch who answers.
+
+### 19.8 Honest Limitations
+
+- **IC-705 only.** D-STAR is a feature of the IC-705; the IC-7300 and MK2 do not have it, so the button is hidden for those radios.
+- **Pending hardware confirmation.** The call-sign and message commands are built exactly as Icom's official IC-705 CI-V reference specifies, but they have not yet been confirmed against a real IC-705 (that happens in the hardware testing session). The window shows a reminder of this at the bottom.
+- **Repeater/reflector linking** (the DR function, linking to reflectors, gateway routing) is set up on the radio itself; this window sets the raw call signs, which covers simplex and basic repeater use. Receiving station **positions** (D-PRS) and the radio's own **GPS** are a separate, planned addition (see below).
+
+### 19.9 Troubleshooting
+
+| Symptom | What to do |
+|---|---|
+| There is no **D-STAR** button | The program is not set to the IC-705. Open Settings, choose IC-705 as the radio model, and restart. The top badge should read "IC-705". |
+| Status says "Connect to the radio first" | You are not connected. Connect on the main dashboard (section 1), then try again. |
+| Nothing appears in the Received panel | You must be receiving a D-STAR signal in DV mode for anything to show. Click **Read last RX**, or turn on **Auto RX**, while a D-STAR station is actually transmitting. |
+| The other station can't decode me | Confirm the radio is in **DV** mode (use **Switch radio to DV mode**), that your MY call is set, and — for a repeater — that RPT1/RPT2 match the repeater's published call signs. |
+
+### 19.10 Coming Next: GPS and D-PRS
+
+The IC-705 has a built-in GPS receiver and can report its position over D-STAR (**D-PRS**). Reading the radio's own position and showing nearby stations that are sending D-PRS positions is the next planned addition, and will tie into the same station list and per-station map links the HF APRS window already uses.
+
+---
+
+## 20. Field / EMCOMM Deployment Notes
 
 - Resilient local QSO logging is deliberate EMCOMM-style redundancy - your log is never dependent on any external program being available.
 - The headless server mode (section 9) is designed for exactly this kind of deployment: a Pi at the radio, reachable over 44Net/AMPRNet or a local mesh/VPN, with the operator's desktop app connecting remotely.
@@ -1063,7 +1155,7 @@ To avoid false readings from the Morse callsign at the start of each slot, the w
 
 ---
 
-## 20. Revision History
+## 21. Revision History
 
 2026-07-14: Initial manual created, covering Phases 1 through 8f.
 2026-07-17: Full rewrite covering Phase 8's complete state, Phase 9, and Phase 10.
@@ -1072,6 +1164,7 @@ To avoid false readings from the Morse callsign at the start of each slot, the w
 2026-12-03: UI theming + dashboard updates. Documented the new Settings → Appearance section (11 theme styles, Light/Dark mode, 10 accents, and the optional custom Light-mode background color wheel); the forgiving frequency entry and radio-aware one-click band buttons (2.2); the station clock with day/date/time on a readable panel (2.1); the renamed "Start Activity Log" button (2.7, 4); and the IC-705 CI-V address (1.4). Also restored sections 6, 7, 8, and 9.1-9.2, which a prior truncation had silently dropped (section 5.3 had been spliced onto the tail of 9.2): section 6 (EMMCOM Field Comms Server Integration) is restored as a short note that the integration was retired 2026-08-15, and sections 7 (QSO Logging and Contest Mode), 8 (External Program Integration), and 9.1-9.2 (Remote/Network Mode overview and starting the headless server) are rewritten from the current app and source.
 2026-07-18: Discovered the prior revision had been silently truncated (missing sections 1 through most of 9, both locally and on GitHub) - full rewrite from scratch to restore complete content, plus updates for Phase 10's macOS completion (afplay-based audio, confirmed working live) and the ARRL RTTY Roundup contest addition.
 2026-12-04: Added Chapter 14, "Rig Server (Use This Radio From WSJT-X, N1MM+, and Other Programs)" - IcomRigControl can now act as a Hamlib NET rigctl server (default `127.0.0.1:4532`, localhost-only by default), so WSJT-X, N1MM+, JTDX, fldigi, Log4OM, and similar programs can use it as their radio while it keeps running its waterfall, logging, and decoders. Documents the Rig Server window, the step-by-step setup for WSJT-X and N1MM+, the headless `--rigctldport` Pi option, the localhost-default security posture, and that TX-Inhibit / the SWR guard still protect transmit. Also added section 13.8 on using HRD's DM780, Satellite, and Logbook alongside IcomRigControl (Logbook needs no control cable; DM780/Satellite need HRD's own second CAT path via the MK2's dual ports or com0com + a splitter), and a new "Approach E" in 13.3 pointing to the rig server as the recommended way to share the radio with WSJT-X/N1MM+.
+2026-12-04: Added Chapter 19, "D-STAR (DV) — IC-705" - a new **D-STAR** button in the DECODE & KEYER group (shown only when the radio model is IC-705) opens a window to set the DV MY / UR / RPT1 / RPT2 call signs and TX message, switch the radio to DV mode, and watch the received call signs + message (Read last RX, or an Auto RX toggle). Documents what D-STAR and the four call signs are, the simplex and repeater cases, the step-by-step for a simplex contact, the honest limitation that the transmit frames are byte-correct per the IC-705 CI-V reference but pending real-hardware confirmation, and that GPS/D-PRS is the next addition. This reverses the earlier "D-STAR left out" scope note at the user's request. Chapters 20 (Field / EMCOMM) and 21 (Revision History) renumbered accordingly.
 2026-12-04: Added Chapter 18, "NCDXF Beacon Monitor (Propagation by Region)" - a new **Beacons** button in the DX & PROPAGATION toolbar group opens a non-modal window that follows the 18-station NCDXF/IARU International Beacon Project on its UTC-synced 3-minute schedule. Documents the five frequencies and 18 beacons, the live "transmitting now" display with countdown, one-click band tuning (tunes the radio to the beacon frequency in CW), and the color-coded best-signal-by-region table (green strong / amber fair / red weak / gray none) that reads as a propagation snapshot. Notes the honest limitations (relative S-meter, one band at a time) and that a visual world map is a planned follow-up. Chapters 19 (Field / EMCOMM) and 20 (Revision History) renumbered accordingly.
 2026-12-04: Added Chapter 17, "Feld-Hell Digital Mode (Transmit)" - a new **Feld-Hell Transmit** button in the DECODE & KEYER group opens a non-modal keyboard-transmit window that sends classic Feld-Hell (the dot-raster "fuzzy" mode) off the radio's transmit audio with no external software or modem. Documents the single Tone (Hz) control, the send steps, the honest limitations (transmit only for now - receive needs a picture display and is a later version - whole-buffer Send, low-drive requirement), and a troubleshooting table. Transmit honors TX-Inhibit and the SWR guard. Chapters 18 (Field / EMCOMM) and 19 (Revision History) renumbered accordingly.
 2026-12-04: Added Chapter 16, "MT63 Digital Mode (Transmit)" - a new **MT63 Transmit** button in the DECODE & KEYER group opens a non-modal keyboard-transmit window that sends MT63 (the rugged 64-tone EMCOMM text mode) off the radio's transmit audio with no external software or modem. Documents the Bandwidth (500/1000/2000 Hz) and Interleave (Short/Long) pickers that must match the other station, the send steps, the honest limitations (transmit only for now - receive is a later version - whole-buffer Send, high peak-to-average drive, wide signal), and a troubleshooting table. Transmit honors TX-Inhibit and the SWR guard. Chapters 17 (Field / EMCOMM) and 18 (Revision History) renumbered accordingly.

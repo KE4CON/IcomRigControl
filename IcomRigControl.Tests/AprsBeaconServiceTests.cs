@@ -27,6 +27,7 @@ public class FakeAudioPlayer : IAudioPlayer
     public List<string> GetAvailableDevices() => new() { "Fake Device" };
 }
 
+[Collection("SerialIo")]
 public class AprsBeaconServiceTests
 {
     [Fact]

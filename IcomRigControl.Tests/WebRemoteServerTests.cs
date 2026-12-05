@@ -23,6 +23,7 @@ public class WebSocketHandshakeTests
     }
 }
 
+[Collection("SerialIo")]
 public class WebRemoteServerTests
 {
     private static int FreePort()

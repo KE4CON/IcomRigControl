@@ -9,6 +9,7 @@ namespace IcomRigControl.Tests;
 /// Transceiver-level tests for the radio-control API: setting a level/function sends
 /// the right CI-V frame and caches the value, and a read reply from the radio updates
 /// the cached state and raises the change event.
+[Collection("SerialIo")]
 public class RadioControlsTransceiverTests
 {
     [Fact]

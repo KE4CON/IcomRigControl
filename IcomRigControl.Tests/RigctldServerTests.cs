@@ -11,6 +11,7 @@ using Xunit;
 
 namespace IcomRigControl.Tests;
 
+[Collection("SerialIo")]
 public class RigctldServerTests
 {
     private static int FreePort()

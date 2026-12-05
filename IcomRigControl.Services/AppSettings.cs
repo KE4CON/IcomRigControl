@@ -186,6 +186,15 @@ public class AppSettings
     public List<(string Ip, int Port)> N1mmDestinations { get; set; } = new();
     public int ContactListenPort { get; set; } = 12070;
 
+    // ── Voice announcements (accessibility / hands-free) ─────────────────
+    /// Master switch for spoken announcements (off by default). The sub-flags choose
+    /// what gets spoken; all speak via the platform TTS (Windows SAPI, macOS say,
+    /// Linux/Pi espeak).
+    public bool VoiceEnabled { get; set; } = false;
+    public bool VoiceAnnounceFrequency { get; set; } = true;   // speak freq+mode after tuning settles
+    public bool VoiceAnnounceIdReminder { get; set; } = true;  // speak the FCC 10-minute ID reminder
+    public bool VoiceAnnounceAlerts { get; set; } = true;      // speak SWR-trip / new-DXCC alerts
+
     // ── DXCC country file (cty.dat) ──────────────────────────────────────
     /// Set once a full cty.dat has been imported/downloaded, so it reloads on the
     /// next startup for full (~340-entity) DXCC resolution. Empty = use the built-in

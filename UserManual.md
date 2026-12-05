@@ -106,6 +106,26 @@ clock against internet time and reports the difference. An optional FCC
 orange reminder banner appears across the top of the panel with an "Identified"
 button to reset it.
 
+### 2.2.1 Voice Announcements
+Below the clock are a **Voice** toggle and a **🔊 Announce** button. They let the program
+**speak** out loud - useful hands-free (you're not looking at the screen) or if reading the
+display is hard.
+
+- **Voice** (toggle) turns spoken announcements on or off. It is **off** until you turn it on,
+  and your choice is remembered. While it is on, the program speaks your frequency and mode a
+  moment after you finish tuning, and speaks the important alerts (see below).
+- **🔊 Announce** (button) speaks your **current frequency, mode, and signal strength** right now,
+  on demand. It does nothing while Voice is off.
+
+In **Settings** (see 11) you choose *what* gets spoken: frequency and mode after tuning, the FCC
+10-minute ID reminder, and alerts (the SWR-protection trip and a new DXCC entity). All three are on
+by default once Voice itself is on.
+
+How the speaking works on each system: **Windows** and **macOS** speak out of the box (they have a
+built-in voice). On **Linux or a Raspberry Pi**, install the free `espeak` voice first - open a
+terminal and run `sudo apt install espeak` - otherwise Voice has nothing to speak with and stays
+silent.
+
 ### 2.3 Radio Model Badge, Frequency Display, and Mode
 At the top of the VFO head, just above the frequency, a small colored badge
 shows **which radio model the program is set up for** - it reads `IC-7300`,
@@ -523,6 +543,10 @@ Open via the Settings button on the main dashboard. Settings auto-close the wind
 - **Logbook of the World**: TQSL executable path.
 - **Ham Radio Deluxe**: direct-write bridge toggle and database path.
 - **N1MM / WSJT-X Integration**: send/receive toggles, destination, listen port.
+- **Voice announcements**: three toggles choosing what the spoken-announcement feature says -
+  *Speak frequency & mode after tuning*, *Speak the FCC 10-minute ID reminder*, and *Speak alerts
+  (SWR trip, new DXCC entity)*. These only have an effect once you turn Voice on with the **Voice**
+  button on the dashboard (2.2.1). A note reminds Linux/Raspberry Pi users to install `espeak`.
 
 ---
 

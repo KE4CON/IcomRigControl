@@ -142,6 +142,60 @@
                 <TextBlock Text="Remote Auth Token" Foreground="Gray" FontSize="11"/>
                 <TextBox Text="{Binding RemoteAuthToken}" PasswordChar="*"/>
 
+                <TextBlock Text="Voice announcements (turn on with the Voice button on the dashboard)" Foreground="Gray" FontSize="11" Margin="0,8,0,0"/>
+                <StackPanel Spacing="6">
+                    <ToggleButton IsChecked="{Binding VoiceAnnounceFrequency}" Content="Speak frequency &amp; mode after tuning" HorizontalAlignment="Left">
+                        <ToggleButton.Styles>
+                            <Style Selector="ToggleButton">
+                                <Setter Property="Background" Value="#2a2a2a"/><Setter Property="Foreground" Value="White"/><Setter Property="Padding" Value="8,6"/>
+                            </Style>
+                            <Style Selector="ToggleButton:checked /template/ ContentPresenter">
+                                <Setter Property="Background" Value="#00ff88"/><Setter Property="TextBlock.Foreground" Value="Black"/>
+                            </Style>
+                            <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
+                                <Setter Property="Background" Value="#3a3a3a"/>
+                            </Style>
+                            <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
+                                <Setter Property="Background" Value="#33ffa2"/><Setter Property="TextBlock.Foreground" Value="Black"/>
+                            </Style>
+                        </ToggleButton.Styles>
+                    </ToggleButton>
+                    <ToggleButton IsChecked="{Binding VoiceAnnounceIdReminder}" Content="Speak the FCC 10-minute ID reminder" HorizontalAlignment="Left">
+                        <ToggleButton.Styles>
+                            <Style Selector="ToggleButton">
+                                <Setter Property="Background" Value="#2a2a2a"/><Setter Property="Foreground" Value="White"/><Setter Property="Padding" Value="8,6"/>
+                            </Style>
+                            <Style Selector="ToggleButton:checked /template/ ContentPresenter">
+                                <Setter Property="Background" Value="#00ff88"/><Setter Property="TextBlock.Foreground" Value="Black"/>
+                            </Style>
+                            <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
+                                <Setter Property="Background" Value="#3a3a3a"/>
+                            </Style>
+                            <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
+                                <Setter Property="Background" Value="#33ffa2"/><Setter Property="TextBlock.Foreground" Value="Black"/>
+                            </Style>
+                        </ToggleButton.Styles>
+                    </ToggleButton>
+                    <ToggleButton IsChecked="{Binding VoiceAnnounceAlerts}" Content="Speak alerts (SWR trip, new DXCC entity)" HorizontalAlignment="Left">
+                        <ToggleButton.Styles>
+                            <Style Selector="ToggleButton">
+                                <Setter Property="Background" Value="#2a2a2a"/><Setter Property="Foreground" Value="White"/><Setter Property="Padding" Value="8,6"/>
+                            </Style>
+                            <Style Selector="ToggleButton:checked /template/ ContentPresenter">
+                                <Setter Property="Background" Value="#00ff88"/><Setter Property="TextBlock.Foreground" Value="Black"/>
+                            </Style>
+                            <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
+                                <Setter Property="Background" Value="#3a3a3a"/>
+                            </Style>
+                            <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
+                                <Setter Property="Background" Value="#33ffa2"/><Setter Property="TextBlock.Foreground" Value="Black"/>
+                            </Style>
+                        </ToggleButton.Styles>
+                    </ToggleButton>
+                    <TextBlock Text="On Linux/Raspberry Pi, install espeak for voice (sudo apt install espeak). Windows and macOS speak out of the box."
+                               Foreground="#777" FontSize="10" TextWrapping="Wrap"/>
+                </StackPanel>
+
                 <TextBlock Text="SWR protection (rig-saver)" Foreground="Gray" FontSize="11" Margin="0,8,0,0"/>
                 <StackPanel Orientation="Horizontal" Spacing="8">
                     <ToggleButton IsChecked="{Binding SwrGuardEnabled}" Content="Auto-inhibit TX above" VerticalAlignment="Center">

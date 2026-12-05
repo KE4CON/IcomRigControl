@@ -208,6 +208,27 @@
                         </ToggleButton.Styles>
                     </ToggleButton>
                 </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right">
+                    <Button Classes="tool" Content="🔊 Announce" Command="{Binding AnnounceStatusCommand}"
+                            IsEnabled="{Binding VoiceEnabled}" Padding="8,2"
+                            ToolTip.Tip="Speak the current frequency, mode, and signal aloud."/>
+                    <ToggleButton IsChecked="{Binding VoiceEnabled}" Content="Voice"
+                                  Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeButtonText}"
+                                  ToolTip.Tip="Spoken announcements (freq/mode on tuning, FCC-ID reminder, SWR trip). Choose what's spoken in Settings.">
+                        <ToggleButton.Styles>
+                            <Style Selector="ToggleButton"><Setter Property="Padding" Value="8,4"/></Style>
+                            <Style Selector="ToggleButton:checked /template/ ContentPresenter">
+                                <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/><Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
+                            </Style>
+                            <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
+                                <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/><Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
+                            </Style>
+                            <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
+                                <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/><Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
+                            </Style>
+                        </ToggleButton.Styles>
+                    </ToggleButton>
+                </StackPanel>
             </StackPanel>
         </Grid>
 

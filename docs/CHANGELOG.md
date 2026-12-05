@@ -8,6 +8,32 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-04
 
+### Full, exact DXCC via cty.dat country-file import
+
+DXCC entity resolution (Awards, DX Cluster "new one!" alerts, contest scoring) can now use
+the full AD1C **cty.dat** country file — all ~340 entities with exact-callsign and prefix
+overrides — instead of only the built-in curated ~150-entity table. The built-in table stays
+as the always-available fallback.
+
+- **New `CtyDatabase`** (CivEngine-free, in Services): parses cty.dat. Format grounded against
+  fldigi's `src/misc/dxcc.cxx` parser and a real WSJT-X cty.dat (not assumed — per the
+  never-guess rule): records split on `;`; eight colon-terminated header fields; comma-separated
+  alias list; the `(n)` CQ / `[n]` ITU / `<lat/lon>` / `{aa}` / `~n~` override markers stripped to
+  recover the bare prefix; `=CALL` exact callsigns. Lookup matches an exact callsign first, then
+  the longest prefix. Never throws — a bad record is skipped and reported as a warning.
+- **New `CtyService`**: Import a cty.dat you supply (cached under `Documents/IcomRigControl/cty.dat`
+  so it reloads on startup), or a best-effort **Download latest** from country-files.com / N1MM
+  with a clear fall-back to manual download if the host refuses automated requests.
+- **`DxccResolver`** gains an optional loaded country file it consults first (exact, then longest
+  prefix), falling back to the curated table — so every existing consumer upgrades with no change.
+- **Startup**: a previously imported cty.dat reloads automatically.
+- **UI**: a "DXCC country file (cty.dat)" section in the Awards window — current status, an
+  **Import cty.dat…** file picker, and **Download latest**.
+- **Settings**: `CtyDatPath` (load-then-modify).
+- Tests: +27 (parser markers/exact/prefix/malformed-record; resolver priority + curated fallback;
+  service import/cache/download success + graceful failure). Suite **757 green**; 0-warning build.
+  DXCC tests serialized in a non-parallel collection since the loaded country file is process-wide.
+
 ### Radio model name shown at the top of the main window
 
 The main window's VFO head now shows a colored badge with the **radio model the program is set

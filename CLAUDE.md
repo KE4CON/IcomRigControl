@@ -969,10 +969,23 @@ These are the bigger "light years" ideas explicitly deferred to a version 2. Do 
   (20/17/15/12/10m) and show real-time propagation by region using our tune + signal read.
 - LOGBOOK ANALYTICS DASHBOARD: QSOs over time, band/mode breakdown, active hours, DXCC growth, worked-
   world heatmap — pure computation over HRD + local log (testable, no hardware).
-- cty.dat IMPORT for full/exact DXCC (the DxccResolver is a curated ~150-entity subset in v1).
   (NOTE: the Hamlib NET rigctld server was on this list, was PROMOTED off and IMPLEMENTED
   2026-12-04, and now lives under Feature Priorities as "Rig Server (Hamlib NET rigctl)" — it
   is no longer a deferred v2 item.)
+cty.dat IMPORT for full/exact DXCC — IMPLEMENTED 2026-12-04 (promoted off this V2 list during the
+  "add all of V2" build program). CtyDatabase (Services) parses the full AD1C cty.dat — format
+  grounded against fldigi's src/misc/dxcc.cxx parser + a real WSJT-X cty.dat, NOT assumed (never-
+  guess rule): records split on ';', 8 colon-terminated header fields, comma-separated alias list,
+  the (n)/[n]/<lat/lon>/{aa}/~n~ markers stripped to the bare prefix, '=CALL' exact callsigns;
+  lookup is exact-first then longest-prefix; never throws. CtyService imports a supplied file
+  (cached at Documents/IcomRigControl/cty.dat, reloaded on startup) or best-effort downloads from
+  country-files.com / N1MM (clear manual-download fallback — country-files.com 403s automated
+  fetches, so the honest path is Import). DxccResolver gained an optional LoadedCty consulted
+  before the curated table, so AwardTracker, DX cluster, and contest scoring all upgrade with no
+  change. UI: a "DXCC country file" section in the Awards window (status + Import + Download).
+  AppSettings.CtyDatPath (load-then-modify). 27 tests; DXCC tests serialized in a non-parallel
+  collection (LoadedCty is process-wide). Suite 757 green. The DxccResolver curated ~150-entity
+  table remains the always-available fallback when no cty.dat is loaded.
 
 ## Possible Future Features (backlog — NOT scheduled, do not build without an explicit go)
 - ROTATOR CONTROL: antenna rotator az/el control (Yaesu GS-232 / Hy-Gain protocol over serial, or

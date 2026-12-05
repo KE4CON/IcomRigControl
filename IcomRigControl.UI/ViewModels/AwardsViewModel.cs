@@ -18,6 +18,7 @@ public partial class AwardsViewModel : ViewModelBase
 {
     private readonly QsoLogger _qsoLogger;
     private readonly SettingsService _settingsService;
+    private readonly CtyService _ctyService;
 
     [ObservableProperty] private int _entityCount;
     [ObservableProperty] private int _gridCount;
@@ -26,17 +27,72 @@ public partial class AwardsViewModel : ViewModelBase
     [ObservableProperty] private string _wasStatus = "";
     [ObservableProperty] private string _status = "Loading…";
 
+    // The DXCC country file (cty.dat) section.
+    [ObservableProperty] private string _ctyStatus = "";
+    [ObservableProperty] private bool _ctyBusy;
+
     public ObservableCollection<string> Entities { get; } = new();
 
-    public AwardsViewModel(QsoLogger qsoLogger, SettingsService settingsService)
+    public AwardsViewModel(QsoLogger qsoLogger, SettingsService settingsService, CtyService ctyService)
     {
         _qsoLogger = qsoLogger;
         _settingsService = settingsService;
+        _ctyService = ctyService;
+        UpdateCtyStatus();
         _ = RefreshAsync();
     }
 
     [RelayCommand]
     private async Task Refresh() => await RefreshAsync();
+
+    /// The cty.dat country file path to persist (empty = built-in list), so it reloads
+    /// on the next startup. Load-then-modify to preserve other windows' settings.
+    private void PersistCtyPath(string path)
+    {
+        var s = _settingsService.Load();
+        s.CtyDatPath = path;
+        _settingsService.Save(s);
+    }
+
+    private void UpdateCtyStatus() =>
+        CtyStatus = DxccResolver.LoadedCty is { } cty
+            ? $"Full DXCC: cty.dat loaded ({cty.PrefixCount:N0} prefixes, {cty.ExactCount:N0} exact callsigns)."
+            : "Using the built-in country list (~150 common entities). Import a cty.dat for full, exact DXCC.";
+
+    /// Called by the window's file picker with the chosen cty.dat path.
+    public void ImportCty(string path)
+    {
+        CtyBusy = true;
+        try
+        {
+            CtyLoadResult r = _ctyService.Import(path);
+            CtyStatus = r.Message;
+            if (r.Success)
+            {
+                PersistCtyPath(_ctyService.CachePath);
+                _ = RefreshAsync();   // re-resolve entities with the fuller table
+            }
+        }
+        finally { CtyBusy = false; }
+    }
+
+    [RelayCommand]
+    private async Task DownloadCty()
+    {
+        CtyBusy = true;
+        CtyStatus = "Downloading the latest country file…";
+        try
+        {
+            CtyLoadResult r = await _ctyService.DownloadLatestAsync();
+            CtyStatus = r.Message;
+            if (r.Success)
+            {
+                PersistCtyPath(_ctyService.CachePath);
+                await RefreshAsync();
+            }
+        }
+        finally { CtyBusy = false; }
+    }
 
     private async Task RefreshAsync()
     {

@@ -424,9 +424,18 @@ DecodeLevel, CivFrameBuilder SetLevel/ReadLevel/SetFunction/ReadFunction/SetAtte
 Transceiver SetLevelAsync/SetFunctionAsync/SetAttenuatorAsync (+ reads, RefreshControlsAsync)
 with Levels/Functions/AttenuatorOn state + LevelChanged/FunctionChanged/AttenuatorChanged
 events; 29 tests, suite 719 green. Landing as PR part 1 (API only — no user-visible change).
-(3) TODO — rebuild MainWindow/MainWindowViewModel as the panel (collapsible controls,
-expandable waterfall, tuning dial) wired to the API; keep every existing tool/logging button
-reachable via the grouped top toolbar; PR part 2. ALC stays a READ-ONLY meter (15 13), never a
+(3) DONE 2026-12-04 — MainWindow/MainWindowViewModel rebuilt as the panel: VFO head with a
+draggable rotary tuning dial (+ ◄/► nudge + 10/100/1k step selector, clamped to radio
+coverage), the spectrum waterfall as the hero (ClipToBounds), a 6-up meter strip, and a
+COLLAPSIBLE Radio Controls drawer (collapsed by default so the waterfall fills the window)
+holding mode buttons, radio-aware band buttons, stepped preamp/AGC, function toggles
+(NB/NR/ANF/notch/COMP/MONI/VOX/TPF/dial-lock/ATT), and RX/TX level sliders — all wired to
+the part-1 Transceiver API with live two-way state (RefreshControlsAsync on connect +
+Level/Function/Attenuator Changed events). Every existing tool/logging button stays reachable
+via the grouped top toolbar. New VM members: BuildControls(), NudgeFrequency/SetTuningStep/
+ToggleControlsExpanded commands; new files RadioControlViewModels.cs + TuningStepConverter.cs;
+MainWindow.axaml(.cs) front-panel layout + rotary-dial pointer handlers. Suite 719 green.
+Landing as PR part 2. User Manual ch.2 rewritten to document the panel. ALC stays a READ-ONLY meter (15 13), never a
 knob; auto-drive to a target ALC for digital modes is a roadmap follow-up (see the backlog).
 Controls that send but aren't hardware-confirmed must say so (same honesty gate as the ICS-205
 tone/split write). This supersedes the "clarify direction first" note above for THIS pass —

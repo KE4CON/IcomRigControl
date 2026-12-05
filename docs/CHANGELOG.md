@@ -8,6 +8,33 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-04
 
+### Radio control front panel — the new main window (part 2 of 2)
+
+The visible half of the **radio controls** work. The main window is now a transceiver-style
+**front panel**: the spectrum **waterfall is the hero** (as large as the window allows), the
+**radio controls collapse** into a drawer so the waterfall can expand to nearly the whole
+window, and there is a **tuning dial** you can spin with the mouse.
+
+- **Tuning dial:** a round dial in the VFO head — drag it like a knob (clockwise tunes up,
+  counter-clockwise down) — plus ◄ / ► nudge buttons and a 10 Hz / 100 Hz / 1 kHz **step**
+  selector. Tuning is clamped to the selected radio's frequency coverage.
+- **Collapsible Radio Controls drawer:** one bar toggles the whole control surface. Inside:
+  mode buttons, the radio-aware band buttons, stepped preamp (OFF/AMP1/AMP2) and AGC
+  (FAST/MID/SLOW), function toggles (NB, NR, ANF, notch, COMP, MONI, VOX, TPF, dial lock,
+  20 dB attenuator), and sliders for the RX levels (AF, RF gain, squelch, NR, NB) and TX
+  levels (RF power, mic, comp, monitor, CW speed, CW pitch). Drawer starts **collapsed** so
+  the waterfall fills the screen on open.
+- **Live two-way:** every control reflects the radio's real state and updates when you change
+  something on the radio's own front panel (`RefreshControlsAsync` runs on connect; the
+  `LevelChanged`/`FunctionChanged`/`AttenuatorChanged` events feed the sliders/toggles).
+- **Honest note (unchanged from part 1):** the level/function frames are byte-correct per the
+  IC-705 CI-V reference but are **not yet confirmed knob-for-knob on real hardware** — noted
+  in the drawer and in User Manual ch. 2.9. ALC stays a read-only meter.
+- Wires `MainWindowViewModel.BuildControls()`, the `NudgeFrequency`/`SetTuningStep`/
+  `ToggleControlsExpanded` commands, the rotary-dial pointer handlers, and the
+  `TuningStepConverter`. Full suite 719 green; no new NuGet deps. User Manual ch. 2 rewritten
+  to document the panel.
+
 ### Radio control API — the groundwork for the new front-panel controls (part 1 of 2)
 
 First half of the **radio controls** work the user asked for (volume, squelch, RF gain, RF

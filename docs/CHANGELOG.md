@@ -8,6 +8,18 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-06
 
+### Voice keyer (Wave 2)
+
+A software voice keyer added to the DECODE & KEYER tools. Record short spoken messages — your
+CQ call, a contest exchange, a quick "73" — once in your own voice, then transmit any of them
+with a single click. Recordings are saved as ordinary WAV files under
+`Documents\IcomRigControl\VoiceKeyer\`, so there is no slot limit (unlike the radio's own handful
+of built-in voice memories) and they travel with the computer. Every send goes through the shared
+safe-transmit path, so Receive-Only (TX-Inhibit) and the SWR guard gate all keying and the radio
+is never left keyed; the transmit level follows the shared digital-mode drive/ALC calibration. New
+"Voice Keyer" window and dashboard button; four starter messages (CQ, My Call, Exchange, 73). New
+User Manual chapter 48. _(PR to follow)_
+
 ### Contest rate meter + Cabrillo export (Wave 2)
 
 Two operating aids added to the QSO Logger's Contest Mode. A **live rate meter** shows, as a gold

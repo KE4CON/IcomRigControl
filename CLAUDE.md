@@ -1512,6 +1512,27 @@ architectural change. See memory [[feature-expansion-2026-12]].
   unchanged (contest QSOs still write through to the ADIF session log; this is an export, not a new store).
   2 new test files (ContestRateMeterTests, CabrilloWriterTests). 0-warning build; no new NuGet. User Manual
   ch.9 (two new sections + troubleshooting rows). NEXT in W2: Voice keyer, FT8/WSJT-X traffic monitor, Bandmap.
+- W2 (b) Voice keyer — IMPLEMENTED 2026-12-06 (second Wave 2 feature). A software voice keyer: record
+  spoken messages (CQ, exchange, 73, or any the operator adds) to WAV files on the PC and transmit any
+  with one click — the voice analogue of the CW keyer's text memories, and distinct from the radio's own
+  built-in voice memories (CI-V 0x28, in the Keyer window): no slot limit, portable files. Services:
+  WavAudio.cs (pure — reads a 16-bit mono PCM WAV back to float[], the inverse of WavWriter; walks RIFF
+  chunks so it tolerates extra chunks / a placeholder size; ToPcm16 clamp; WriteFloatMono) and VoiceKeyer.cs
+  (record VoiceKeyerMessage(Name, FilePath) + enum VoiceKeyerResult; SendAsync reads the WAV and transmits
+  via the shared AudioTransmitter — so TransmitInhibited + the SWR guard gate keying and PTT is always
+  released — applying TxDriveGain; StartRecording/StopRecording capture the operator's mic via an injected
+  IAudioCapture to a WavWriter, one recorder at a time, resilient/never throws to the capture thread).
+  SendAsync returns Inhibited when Receive-Only is on (checked before keying), NoRecording for a missing/
+  empty file, Busy when a send is already in flight, Sent otherwise. UI: VoiceKeyerViewModel +
+  VoiceKeyerWindow ("Voice Keyer" button in DECODE & KEYER) — mic picker, add/delete named messages,
+  per-row Record/Stop + Send + Delete, four starter messages (CQ/My Call/Exchange/73); dedicated
+  VoiceKeyer{RecordButton,HasRecording}Converters; messages persisted in AppSettings.VoiceKeyerMessages +
+  VoiceKeyerCaptureDevice (load-then-modify). Recordings in Documents\IcomRigControl\VoiceKeyer. 16 tests
+  (WavAudio round-trip 44.1/48/11k + clamp + extra-chunk parse + non-WAV reject; VoiceKeyer send plays+keys+
+  unkeys, refuses when inhibited, NoRecording on missing file, applies drive gain, AppSettings JSON round-
+  trip). 0-warning build; suite green; no new NuGet. User Manual new ch.48 (reference chapters renumbered
+  48-53 -> 49-54). NEXT: the main-window menu-bar conversion as its own PR (see [[menu-bar-redesign]]),
+  THEN resume W2 (FT8/WSJT-X traffic monitor, Bandmap).
 
 ## Possible Future Features (backlog — NOT scheduled, do not build without an explicit go)
 - ROTATOR CONTROL: antenna rotator az/el control (Yaesu GS-232 / Hy-Gain protocol over serial, or

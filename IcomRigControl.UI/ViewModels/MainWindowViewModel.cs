@@ -1030,6 +1030,15 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     }
 
     [RelayCommand]
+    private void OpenVoiceKeyer()
+    {
+        var vm = new VoiceKeyerViewModel(_settingsService, _transceiver, _audioPlayer);
+        var window = new Views.VoiceKeyerWindow { DataContext = vm };
+        window.Closed += (_, _) => vm.Dispose();
+        window.Show();
+    }
+
+    [RelayCommand]
     private void OpenMt63Transmit()
     {
         var mt63ViewModel = new Mt63TransmitViewModel(_settingsService, _transceiver, _audioPlayer);

@@ -218,6 +218,12 @@ public class AppSettings
     // the engine only reads meters and notifies, it never keys or tunes.
     public List<AlertRule> AlertRules { get; set; } = new();
 
+    // Voice keyer — software voice memories recorded to WAV files on the PC and played
+    // into the radio's transmit audio on one click (honoring TX-Inhibit + the SWR guard).
+    public List<VoiceKeyerMessage> VoiceKeyerMessages { get; set; } = new();
+    // The input (capture) device used to record voice-keyer messages ("" = system default).
+    public string VoiceKeyerCaptureDevice { get; set; } = "";
+
     // ── Phase 10: APRS beacon settings ──────────────────────────────────
     public string AprsCallsign { get; set; } = "";
     public int AprsSsid { get; set; } = 9; // 9 is the conventional SSID for mobile/HF APRS

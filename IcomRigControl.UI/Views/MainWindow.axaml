@@ -149,6 +149,7 @@
                         <Button Classes="tool" Content="SSTV Receive" Command="{Binding OpenSstvReceiveCommand}"/>
                         <Button Classes="tool" Content="WSPR Transmit" Command="{Binding OpenWsprTransmitCommand}"/>
                         <Button Classes="tool" Content="Keyer" Command="{Binding OpenCwKeyerCommand}"/>
+                        <Button Classes="tool" Content="Voice Keyer" Command="{Binding OpenVoiceKeyerCommand}"/>
                         <Button Classes="tool" Content="D-STAR" Command="{Binding OpenDStarCommand}"
                                 IsVisible="{Binding IsIc705}"/>
                         <Button Classes="tool" Content="GPS / D-PRS" Command="{Binding OpenGpsDPrsCommand}"

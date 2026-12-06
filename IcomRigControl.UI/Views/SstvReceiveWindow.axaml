@@ -1,0 +1,61 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:IcomRigControl.UI.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="560" d:DesignHeight="580"
+        x:Class="IcomRigControl.UI.Views.SstvReceiveWindow"
+        x:DataType="vm:SstvReceiveViewModel"
+        Title="SSTV Receive"
+        Width="560" Height="580"
+        Background="#1a1a1a">
+
+    <Grid RowDefinitions="Auto,*,Auto,Auto" Margin="16">
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8" Margin="0,0,0,10"
+                    VerticalAlignment="Center">
+            <Button Content="Start" Command="{Binding StartReceiveCommand}"
+                    IsEnabled="{Binding !IsReceiving}"
+                    Background="#243b5a" Foreground="White" Padding="14,6" FontWeight="Bold">
+                <Button.Styles>
+                    <Style Selector="Button:pointerover /template/ ContentPresenter">
+                        <Setter Property="Background" Value="#3a6ea5"/>
+                    </Style>
+                </Button.Styles>
+            </Button>
+            <Button Content="Stop" Command="{Binding StopReceiveCommand}"
+                    IsEnabled="{Binding IsReceiving}"
+                    Background="#2a2a2a" Foreground="White" Padding="14,6"/>
+
+            <TextBlock Text="Mode" Foreground="Gray" VerticalAlignment="Center" Margin="12,0,0,0"/>
+            <TextBlock Text="{Binding ModeName}" Foreground="#00ff88" FontWeight="Bold"
+                       VerticalAlignment="Center"
+                       ToolTip.Tip="Detected automatically from the incoming signal's VIS header — you do not set it."/>
+            <TextBlock Text="{Binding Progress}" Foreground="#9fd0ff" VerticalAlignment="Center"
+                       Margin="12,0,0,0"/>
+        </StackPanel>
+
+        <Border Grid.Row="1" Background="#0d0d0d" CornerRadius="6" Padding="10">
+            <Grid>
+                <TextBlock Text="No picture received yet. Click Start, then tune in an SSTV signal — the image will build here as it arrives."
+                           Foreground="Gray" HorizontalAlignment="Center" VerticalAlignment="Center"
+                           TextWrapping="Wrap" TextAlignment="Center"
+                           IsVisible="{Binding !HasImage}"/>
+                <Image Source="{Binding Image}" Stretch="Uniform"
+                       IsVisible="{Binding HasImage}"
+                       ToolTip.Tip="The received picture, built scan line by scan line as the audio arrives."/>
+            </Grid>
+        </Border>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8" Margin="0,10,0,0"
+                    HorizontalAlignment="Right">
+            <Button Content="Save Image…" Command="{Binding SaveCommand}"
+                    IsEnabled="{Binding HasImage}"
+                    Background="#2a2a2a" Foreground="White" Padding="12,6"
+                    ToolTip.Tip="Save the received picture as a PNG in Documents/IcomRigControl/SSTV."/>
+        </StackPanel>
+
+        <TextBlock Grid.Row="3" Text="{Binding Status}" Foreground="#00ff88" FontSize="12"
+                   TextWrapping="Wrap" Margin="0,10,0,0"/>
+    </Grid>
+</Window>

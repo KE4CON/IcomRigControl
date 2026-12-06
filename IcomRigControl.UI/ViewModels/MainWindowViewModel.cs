@@ -1063,6 +1063,18 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     }
 
     [RelayCommand]
+    private void OpenSstvReceive()
+    {
+        var sstvViewModel = new SstvReceiveViewModel(_settingsService);
+        var sstvWindow = new Views.SstvReceiveWindow
+        {
+            DataContext = sstvViewModel
+        };
+        sstvWindow.Closed += async (_, _) => await sstvViewModel.DisposeAsync();
+        sstvWindow.Show();
+    }
+
+    [RelayCommand]
     private void OpenAutoDrive()
     {
         var vm = new AutoDriveViewModel(_settingsService, _transceiver, _audioPlayer);

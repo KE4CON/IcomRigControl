@@ -8,6 +8,25 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-05
 
+### SSTV Receive — receive and display pictures off the air (Wave 1)
+
+Added an **SSTV Receive** button (DECODE & KEYER group) — the off-air receive companion to SSTV Transmit.
+
+- **No mode picker — it detects the mode for you.** The receiver listens for the VIS tone burst at the
+  start of every SSTV transmission, locks to the announced mode (Martin M1, Scottie S1, or Robot 36), and
+  paints the picture line by line as it arrives. Click **Start**, tune an SSTV signal in on USB, and watch.
+- **Per-line sync.** Each scan line is re-aligned to its own 1200 Hz sync pulse — whose position is read
+  from that mode's own timeline, so the line-leading sync (Martin/Robot) and Scottie's mid-line sync are
+  handled the same way — so pictures stay straight under normal conditions.
+- **Save** writes the received picture as a PNG to `Documents/IcomRigControl/SSTV`.
+- **Receive-only** — nothing here keys the radio. New `SstvFreq` (shared tone estimator), `SstvVisDecoder`,
+  `SstvReceiver` (CivEngine), `SstvReceiveService` (Services), and the receive view/window. Decoding is
+  grounded on the N7CXI Dayton SSTV spec and verified by receiving the app's own test images with the mode
+  hidden and lead-in silence. **Honest limitation:** within-line slant from a sound-card speed mismatch is
+  not auto-corrected yet, and a real over-the-air receive is the final confirmation (hardware session).
+- 10 new tests; full suite **1044 green**; 0-warning build; no new NuGet. User Manual new Chapter 28 (also
+  fixed the Table of Contents, which was missing the CW Send Trainer entry). _(Wave 1; PR pending.)_
+
 ### CW Send Trainer — practice sending, graded strictly (Wave 1)
 
 Added a **CW Send Trainer** button (DECODE & KEYER group) — the sending companion to the CW Trainer.

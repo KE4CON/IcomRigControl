@@ -20,7 +20,7 @@
       "callout": {
         "kind": "tip",
         "label": "In a nutshell",
-        "text": "SSTV sends a still picture over the radio as sound. To **send** one, open **SSTV Transmit**, set the radio to USB, pick a **Mode**, click **Choose Image…**, then click **Send Image** — the picture goes out over about half a minute to two minutes. To **receive**, open **SSTV Receive**, tune in a signal, and click **Start** — the program detects the mode by itself and paints the picture on screen as it arrives; click **Save Image…** to keep it. Both windows open from the **DECODE & KEYER** group on the main dashboard."
+        "text": "SSTV sends a still picture over the radio as sound. To **send** one, open **SSTV Transmit**, set the radio to USB, pick a **Mode**, click **Choose Image…**, then click **Send Image** — the picture goes out over about half a minute to two minutes. To **receive**, open **SSTV Receive**, tune in a signal, and click **Start** — the program detects the mode by itself and paints the picture on screen as it arrives; click **Save Image…** to keep it. Both windows open from the **DECODE & KEYER** menu on the main dashboard."
       }
     },
     {
@@ -84,7 +84,7 @@
       "h1": "Opening the Two Windows"
     },
     {
-      "p": "On the main dashboard, in the **DECODE & KEYER** group of the toolbar across the top, there are two SSTV buttons. **SSTV Transmit** opens the sending window; **SSTV Receive** opens the receiving window. Both open as non-modal windows, so the main dashboard — the meters, the waterfall, the transmit indicator, and the red TX-Inhibit banner if it is on — stays visible beside them. You can even leave both windows open at once."
+      "p": "On the main dashboard, in the **DECODE & KEYER** menu, there are two SSTV buttons. **SSTV Transmit** opens the sending window; **SSTV Receive** opens the receiving window. Both open as non-modal windows, so the main dashboard — the meters, the waterfall, the transmit indicator, and the red TX-Inhibit banner if it is on — stays visible beside them. You can even leave both windows open at once."
     },
     {
       "screenshot": "The SSTV Transmit window: the Mode drop-down, the Choose Image… and Calibrate Drive… buttons, the large preview area showing the letterboxed picture, the Send Image button, and the green status line at the bottom."

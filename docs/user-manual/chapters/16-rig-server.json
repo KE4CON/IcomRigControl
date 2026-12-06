@@ -39,7 +39,7 @@
       "h1": "Opening The Window"
     },
     {
-      "p": "On the main dashboard, find the **REMOTE** group of buttons on the top toolbar and click **Rig Server**. A window titled **Rig Server (Hamlib / rigctl)** opens. At the top is a one-line summary and a short explanation, then the **Port** box and the **Allow other computers on my network (not just this PC)** toggle. Below those are the **Start** and **Stop** buttons and a **Connected programs** count. A dark panel in the middle lists the exact address(es) to type into the other program, and a green status line runs along the bottom."
+      "p": "On the main dashboard, find the **REMOTE** menu and click **Rig Server**. A window titled **Rig Server (Hamlib / rigctl)** opens. At the top is a one-line summary and a short explanation, then the **Port** box and the **Allow other computers on my network (not just this PC)** toggle. Below those are the **Start** and **Stop** buttons and a **Connected programs** count. A dark panel in the middle lists the exact address(es) to type into the other program, and a green status line runs along the bottom."
     },
     {
       "screenshot": "The Rig Server (Hamlib / rigctl) window: the Port box (4532), the Allow other computers on my network toggle, the Start and Stop buttons with the Connected programs count, the address list panel, and the status line."
@@ -107,7 +107,7 @@
     {
       "steps": [
         "Start IcomRigControl, connect to your radio as usual, and confirm the frequency reads correctly.",
-        "Open the **Rig Server** window from the **REMOTE** group.",
+        "Open the **Rig Server** window from the **REMOTE** menu.",
         "Check the **Port** box (leave it at **4532** unless you have a reason to change it) and decide whether you need the **Allow other computers on my network** toggle (usually leave it off).",
         "Click **Start**. The address list fills in — for example **127.0.0.1:4532 (this computer)** — and the status line turns green and reads that it is running.",
         "When you are finished, click **Stop**, or simply close the window (closing it also stops the server)."
@@ -163,7 +163,7 @@
       "callout": {
         "kind": "tip",
         "label": "One window does it for you.",
-        "text": "Rather than setting up each program by hand, the dashboard's **Companion Programs** button (also in the **REMOTE** group) can find your station programs, launch them, and — for WSJT-X — write its settings to point here automatically. That window is covered in its own chapter."
+        "text": "Rather than setting up each program by hand, the dashboard's **Companion Programs** menu item (also in the **REMOTE** menu) can find your station programs, launch them, and — for WSJT-X — write its settings to point here automatically. That window is covered in its own chapter."
       }
     },
     {

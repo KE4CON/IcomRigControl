@@ -8,6 +8,19 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-06
 
+### Top toolbar replaced with a single menu bar
+
+The grouped rows of feature buttons across the top of the dashboard were replaced with one **menu
+bar**: the five groups (LOGGING, DECODE & KEYER, DX & PROPAGATION, REMOTE, TOOLS & SETUP) are now
+menus, and every feature is an item on its menu. This keeps the top of the window to a single line
+no matter how many features are added, so the spectrum waterfall — the hero — keeps its space as
+the feature set grows. The menu bar is sized to match the height of the clock chip beside it, so
+the two read as a matched pair. The IC-705-only items (D-STAR, GPS / D-PRS) still appear only for
+that radio. Separately, the bottom **Radio Controls** drawer bar now spells out what it does — it
+reads "▸ Show Radio Controls … click to expand" when closed and "▾ Hide Radio Controls …" when open,
+with an accent outline — so it's obvious it is a control you click, not a header. User Manual
+chapters updated throughout (toolbar → menu wording). _(PR to follow)_
+
 ### Voice keyer (Wave 2)
 
 A software voice keyer added to the DECODE & KEYER tools. Record short spoken messages — your

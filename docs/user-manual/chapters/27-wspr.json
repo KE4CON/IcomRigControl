@@ -59,7 +59,7 @@
       "h1": "Opening The Window"
     },
     {
-      "p": "On the main dashboard, in the **DECODE & KEYER** group of the top toolbar, click **WSPR Transmit**. A window titled **WSPR Transmit** opens. At the top is a one-line reminder — \"WSPR beacon — reports your signal to weak-signal monitors worldwide.\" Below it are the fields: **Callsign**, **Grid (4)**, **Power**, a **Tone (Hz)** box, and a **Start on even minute** toggle. Under those is the **Beacon message** preview box, and at the bottom are the **Transmit**, **Cancel**, and **Calibrate Drive…** buttons with a green status line beneath them."
+      "p": "On the main dashboard, in the **DECODE & KEYER** menu, click **WSPR Transmit**. A window titled **WSPR Transmit** opens. At the top is a one-line reminder — \"WSPR beacon — reports your signal to weak-signal monitors worldwide.\" Below it are the fields: **Callsign**, **Grid (4)**, **Power**, a **Tone (Hz)** box, and a **Start on even minute** toggle. Under those is the **Beacon message** preview box, and at the bottom are the **Transmit**, **Cancel**, and **Calibrate Drive…** buttons with a green status line beneath them."
     },
     {
       "p": "The window is non-modal, so the main dashboard — the meters, the waterfall, and the tuning controls you need to get on the right frequency — stays visible beside it. You can tune the radio on the dashboard while the WSPR window is open."

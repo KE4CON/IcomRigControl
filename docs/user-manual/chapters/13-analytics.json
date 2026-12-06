@@ -22,7 +22,7 @@
       "callout": {
         "kind": "tip",
         "label": "In a nutshell",
-        "text": "Click **Analytics** in the **LOGGING** group of the top toolbar to see your logbook as numbers and simple charts — a row of stat tiles (total contacts, countries, states, grids, unique calls), then bar charts for **QSOs by year**, **Active hours (UTC)**, **Bands**, **Modes**, **DXCC entities over time (cumulative)**, and **Top entities**. Everything is figured from this app's own log, so no radio needs to be connected. Click **Refresh** after logging new contacts to update every number."
+        "text": "Click **Analytics** in the **LOGGING** menu to see your logbook as numbers and simple charts — a row of stat tiles (total contacts, countries, states, grids, unique calls), then bar charts for **QSOs by year**, **Active hours (UTC)**, **Bands**, **Modes**, **DXCC entities over time (cumulative)**, and **Top entities**. Everything is figured from this app's own log, so no radio needs to be connected. Click **Refresh** after logging new contacts to update every number."
       }
     },
     {
@@ -58,7 +58,7 @@
       "h1": "Opening The Window"
     },
     {
-      "p": "On the main dashboard, find the grouped toolbar across the top. In the **LOGGING** group, click **Analytics**. A window titled **Logbook Analytics** opens. You do not need to be connected to a radio."
+      "p": "On the main dashboard, find the menu bar across the top. In the **LOGGING** menu, click **Analytics**. A window titled **Logbook Analytics** opens. You do not need to be connected to a radio."
     },
     {
       "screenshot": "The Logbook Analytics window: the Logbook Analytics header with a one-line summary and date range, a Refresh button, a row of stat tiles (QSOs, entities, states, grids, calls), the yellow busiest-hour line, and the stacked bar charts for QSOs by year, Active hours (UTC), Bands, Modes, DXCC entities over time (cumulative), and Top entities."

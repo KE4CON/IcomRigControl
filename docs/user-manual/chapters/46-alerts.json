@@ -21,7 +21,7 @@
       "callout": {
         "kind": "tip",
         "label": "In a nutshell",
-        "text": "An **alert rule** watches one of the radio's meters and tells you the instant a value crosses a limit you choose — a rising Standing Wave Ratio, a sagging battery, a strong signal. It can warn you three ways at once: a message **on-screen**, a push to your **phone**, or a **spoken** announcement. Open the window with the **Alerts** button in the **TOOLS & SETUP** group of the toolbar, fill in the **Add a rule** form, and click **Add rule**. Alert rules only *watch and warn* — they never key the transmitter or change a single radio setting."
+        "text": "An **alert rule** watches one of the radio's meters and tells you the instant a value crosses a limit you choose — a rising Standing Wave Ratio, a sagging battery, a strong signal. It can warn you three ways at once: a message **on-screen**, a push to your **phone**, or a **spoken** announcement. Open the window with the **Alerts** item in the **TOOLS & SETUP** menu, fill in the **Add a rule** form, and click **Add rule**. Alert rules only *watch and warn* — they never key the transmitter or change a single radio setting."
       }
     },
     {
@@ -50,7 +50,7 @@
       "h1": "Opening The Window"
     },
     {
-      "p": "On the toolbar across the top of the dashboard, find the **TOOLS & SETUP** group and click **Alerts**. A window titled **Alerts** opens. It has four parts, top to bottom: a short explanation, an **Add a rule** form, your list of rules, and an **Alerts fired this session** log that fills in as rules trigger. A green status line sits at the very bottom and reports what just happened."
+      "p": "On the menu bar across the top of the dashboard, find the **TOOLS & SETUP** menu and click **Alerts**. A window titled **Alerts** opens. It has four parts, top to bottom: a short explanation, an **Add a rule** form, your list of rules, and an **Alerts fired this session** log that fills in as rules trigger. A green status line sits at the very bottom and reports what just happened."
     },
     {
       "screenshot": "The Alerts window: the Add a rule form (Name box, the When metric and comparison drop-downs, threshold box, the On-screen / Phone / Voice notify toggles, Cooldown (s) box, Message box, and the Add rule and Add starter rules buttons), the scrolling rule list with each row's Enable/Disable and Delete buttons, and the Alerts fired this session log at the bottom."

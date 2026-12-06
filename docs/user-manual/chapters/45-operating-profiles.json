@@ -19,7 +19,7 @@
       "callout": {
         "kind": "tip",
         "label": "In a nutshell",
-        "text": "An **operating profile** is a one-click favorite — a name, a frequency, a mode, and (if you want) a filter. Open the **Operating Profiles** window from the **Profiles** button in the **TOOLS & SETUP** group of the toolbar, build a short list of the spots you visit often, and click **Apply** on any row to jump the radio straight there. Profiles only retune the radio for listening — they never key the transmitter — so they are always safe to click. They live inside IcomRigControl and change the live dial; they are not the radio's own memory channels."
+        "text": "An **operating profile** is a one-click favorite — a name, a frequency, a mode, and (if you want) a filter. Open the **Operating Profiles** window from the **Profiles** item in the **TOOLS & SETUP** menu, build a short list of the spots you visit often, and click **Apply** on any row to jump the radio straight there. Profiles only retune the radio for listening — they never key the transmitter — so they are always safe to click. They live inside IcomRigControl and change the live dial; they are not the radio's own memory channels."
       }
     },
     {
@@ -48,7 +48,7 @@
       "h1": "Opening The Window"
     },
     {
-      "p": "On the main dashboard toolbar, find the **TOOLS & SETUP** group and click **Profiles**. A window titled **Operating Profiles** opens. It has two parts stacked top to bottom: an **Add a profile** form at the top for building new entries, and your saved profile list below it. A status line runs along the very bottom and confirms each action in green. The window is non-modal, so you can leave it open beside the dashboard and click **Apply** whenever you like."
+      "p": "On the main dashboard menu bar, find the **TOOLS & SETUP** menu and click **Profiles**. A window titled **Operating Profiles** opens. It has two parts stacked top to bottom: an **Add a profile** form at the top for building new entries, and your saved profile list below it. A status line runs along the very bottom and confirms each action in green. The window is non-modal, so you can leave it open beside the dashboard and click **Apply** whenever you like."
     },
     {
       "screenshot": "The Operating Profiles window: the Add a profile form with Name, Frequency (MHz), Mode, Filter, and Note fields and the Add profile / Save current radio setup / Add starter FT8 presets buttons, above the scrolling profile list where each row shows the name, a one-line summary, and Apply and Delete buttons, with the green status line at the bottom."

@@ -19,7 +19,7 @@
       "callout": {
         "kind": "tip",
         "label": "In a nutshell",
-        "text": "MT63 is a tough text mode for noisy bands. To send: open the **MT63 Transmit** window from the **DECODE & KEYER** group, put the radio in **USB**, set **Bandwidth** and **Interleave** to match the net, type a line, and click **Send**. To read: open the **MT63 Receive** window from the same group, set the same **Bandwidth** and **Interleave**, tune the signal in, and click **Start** — when the **LOCKED** indicator lights, decoded text scrolls in, and **Save…** keeps it. Both stations must use the exact same bandwidth and interleave or nothing decodes."
+        "text": "MT63 is a tough text mode for noisy bands. To send: open the **MT63 Transmit** window from the **DECODE & KEYER** menu, put the radio in **USB**, set **Bandwidth** and **Interleave** to match the net, type a line, and click **Send**. To read: open the **MT63 Receive** window from the same menu, set the same **Bandwidth** and **Interleave**, tune the signal in, and click **Start** — when the **LOCKED** indicator lights, decoded text scrolls in, and **Save…** keeps it. Both stations must use the exact same bandwidth and interleave or nothing decodes."
       }
     },
     {
@@ -80,7 +80,7 @@
       "h1": "Transmitting MT63"
     },
     {
-      "p": "On the main dashboard, in the **DECODE & KEYER** group, click **MT63 Transmit**. A window titled **MT63 Transmit** opens. It is non-modal, so the main dashboard — meters, the transmit indicator, the Push-To-Talk (PTT) controls, and the red TX-Inhibit banner if it is on — stays visible beside it."
+      "p": "On the main dashboard, in the **DECODE & KEYER** menu, click **MT63 Transmit**. A window titled **MT63 Transmit** opens. It is non-modal, so the main dashboard — meters, the transmit indicator, the Push-To-Talk (PTT) controls, and the red TX-Inhibit banner if it is on — stays visible beside it."
     },
     {
       "screenshot": "The MT63 Transmit window: the Bandwidth and Interleave pickers and the Clear and Calibrate Drive… buttons across the top, the scrolling sent-text area, and the type box with its Send button along the bottom."
@@ -161,7 +161,7 @@
       "h1": "Receiving MT63"
     },
     {
-      "p": "On the main dashboard, in the **DECODE & KEYER** group, click **MT63 Receive**. A window titled **MT63 Receive** opens, also non-modal, so you can keep tuning the radio on the dashboard while the receive window listens. Receiving never transmits, so it is always safe to leave running."
+      "p": "On the main dashboard, in the **DECODE & KEYER** menu, click **MT63 Receive**. A window titled **MT63 Receive** opens, also non-modal, so you can keep tuning the radio on the dashboard while the receive window listens. Receiving never transmits, so it is always safe to leave running."
     },
     {
       "screenshot": "The MT63 Receive window: the Start, Stop, Clear, and Save… buttons and the Bandwidth and Interleave pickers across the top, the large scrolling decoded-text area, and the LOCKED indicator, tuning hint, and status line along the bottom."

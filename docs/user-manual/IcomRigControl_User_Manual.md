@@ -78,7 +78,7 @@ To use IcomRigControl with a real radio you need one of the three supported radi
 To keep things clear, this manual uses one consistent name for each part of the program:
 
 - The main screen you land on is the **dashboard**.
-- A feature that opens in its own movable window (the logger, the keyer, the DX cluster, and so on) is a **window**, opened from a labeled **button** in the grouped tool toolbar across the top of the dashboard (the buttons are sorted into groups: **LOGGING**, **DECODE & KEYER**, **DX & PROPAGATION**, **REMOTE**, and **TOOLS & SETUP**).
+- A feature that opens in its own movable window (the logger, the keyer, the DX cluster, and so on) is a **window**, opened from a labeled **item** in the menu bar across the top of the dashboard (the items are sorted into menus: **LOGGING**, **DECODE & KEYER**, **DX & PROPAGATION**, **REMOTE**, and **TOOLS & SETUP**).
 - A **toggle** (or toggle button) is a button that stays pushed in when on and pops out when off — its label usually tells you its state, such as 'HRD Bridge: ON'.
 - A **field** is a box you type into; a **dropdown** is a box you pick a value from.
 
@@ -110,16 +110,16 @@ With the introductions done, the next chapter gives you a guided tour of the das
 
 *Every region and control on the transceiver-style front panel, named top to bottom, so the rest of the manual always makes sense.*
 
-> **In a nutshell** — The dashboard is laid out like the front panel of a real radio. Across the **top** is a toolbar of buttons — sorted into five groups — that opens every other feature in its own window, with the clock and a couple of toggles on the right. Below that is the **VFO head**: a colored badge naming your radio, the big frequency readout, the mode, a round **tuning dial**, a frequency-entry box, and the transmit/power buttons. The large **spectrum waterfall** is the centerpiece and takes up most of the window. Under it is a strip of six meters. At the very bottom is a collapsible **Radio Controls** drawer holding modes, bands, levels, and function switches; collapse it and the waterfall grows to fill nearly the whole window. This chapter names every one of these.
+> **In a nutshell** — The dashboard is laid out like the front panel of a real radio. Across the **top** is a **menu bar** — five menus, one per group — that opens every other feature in its own window, with the clock and a couple of toggles on the right. Below that is the **VFO head**: a colored badge naming your radio, the big frequency readout, the mode, a round **tuning dial**, a frequency-entry box, and the transmit/power buttons. The large **spectrum waterfall** is the centerpiece and takes up most of the window. Under it is a strip of six meters. At the very bottom is a collapsible **Radio Controls** drawer holding modes, bands, levels, and function switches; collapse it and the waterfall grows to fill nearly the whole window. This chapter names every one of these.
 
 
 ## The Dashboard at a Glance
 
 When IcomRigControl opens, you land on the **dashboard** — the main screen, styled like a transceiver's front panel. Unlike an ordinary scrolling form, it is arranged in fixed rows so the parts you watch while operating — the frequency, the waterfall, and the meters — are always on screen. The **waterfall is the hero**: it is given every spare pixel, and the radio's knobs and switches live in a drawer at the bottom that you can collapse to let the waterfall grow even larger.
 
-The reading order from top to bottom is: warning banners, the grouped tool toolbar (with the clock on its right), the **VFO head** (model badge, frequency, mode, tuning dial, frequency entry, and the transmit/power buttons), the spectrum scope, the meter strip, and the collapsible **Radio Controls** drawer.
+The reading order from top to bottom is: warning banners, the menu bar (with the clock on its right), the **VFO head** (model badge, frequency, mode, tuning dial, frequency entry, and the transmit/power buttons), the spectrum scope, the meter strip, and the collapsible **Radio Controls** drawer.
 
-> _[Figure: The full front-panel dashboard with each region labeled from top to bottom: the warning-banner area, the grouped tool toolbar with the clock at its right, the VFO head (radio-model badge, big frequency readout, mode, the round tuning dial, the frequency-entry box, and the PTT/Power/Receive-Only buttons), the large spectrum waterfall, the six-meter strip, the Radio Controls drawer toggle, and the open drawer]_
+> _[Figure: The full front-panel dashboard with each region labeled from top to bottom: the warning-banner area, the menu bar with the clock chip at its right, the VFO head (radio-model badge, big frequency readout, mode, the round tuning dial, the frequency-entry box, and the PTT/Power/Receive-Only buttons), the large spectrum waterfall, the six-meter strip, the Radio Controls drawer toggle, and the open drawer]_
 
 > **The colors mean something.** — Across the dashboard, bright **accent-colored** numbers are live readings from the radio, blue text is secondary information, and gray text is a label or a quiet status message. **Red** always means transmit is blocked; **orange** means 'do something now' (identify). The exact accent and background colors depend on the theme you choose in Settings, but the meaning of each color stays the same.
 
@@ -132,13 +132,13 @@ At the very top, two banners appear only when they are relevant — most of the 
 - **The orange identify banner** reads **📢 IDENTIFY YOUR STATION — 10-minute FCC ID is due** and carries an **Identified** button. It appears when the station-identification timer counts down to zero. Click **Identified** once you have given your callsign, and it resets. (**FCC** is the United States Federal Communications Commission; its rule §97.119 requires you to identify at least every ten minutes.)
 
 
-## The Grouped Tool Toolbar
+## The Menu Bar
 
-Across the top of the window is the **tool toolbar** — the doorways to every feature that opens in its own window. The buttons are sorted into five labeled groups so you can find things by what they do. Each button opens a **non-modal** window, meaning the dashboard stays visible and working beside it, so your meters, the waterfall, and the Receive-Only banner are always in view while you use another feature.
+Across the top of the window is the **menu bar** — the doorways to every feature that opens in its own window. The features are sorted into five labeled menus so you can find things by what they do. Click a menu to drop it down, then click an item to open that feature in a **non-modal** window, meaning the dashboard stays visible and working beside it, so your meters, the waterfall, and the Receive-Only banner are always in view while you use another feature.
 
-Here is every button, by group, and the chapter that covers it. Two of them — **D-STAR** and **GPS / D-PRS** — appear only when the selected radio is an IC-705, because they use that radio's hardware.
+Here is every item, by menu, and the chapter that covers it. Two of them — **D-STAR** and **GPS / D-PRS** — appear in the **DECODE & KEYER** menu only when the selected radio is an IC-705, because they use that radio's hardware.
 
-| Group | Button | What it opens |
+| Menu | Item | What it opens |
 | --- | --- | --- |
 | LOGGING | QSO Logger | Your contact logbook |
 | LOGGING | Memory Editor | The bulk editor for the radio's memory channels |
@@ -173,12 +173,12 @@ Here is every button, by group, and the chapter that covers it. Two of them — 
 | TOOLS & SETUP | Backup & Restore | Save and restore your settings and logs |
 | TOOLS & SETUP | Settings | All program settings (including the theme) |
 
-> **You can open several at once.** — Because each feature opens in its own window and the dashboard keeps running, you can have, say, the DX Cluster, the QSO Logger, and the Band DVR all open together and arrange them around your screen however suits you. If a feature window slips behind the dashboard, bring it back with your system's window switcher, or close and reopen it from its button.
+> **You can open several at once.** — Because each feature opens in its own window and the dashboard keeps running, you can have, say, the DX Cluster, the QSO Logger, and the Band DVR all open together and arrange them around your screen however suits you. If a feature window slips behind the dashboard, bring it back with your system's window switcher, or close and reopen it from its menu item.
 
 
 ## The Clock, ID Timer, and Voice Row
 
-At the right end of the toolbar row is a small stack of time and voice controls.
+At the right of the menu bar sits the **clock chip** (local time over UTC); directly beneath it is a small row of time and voice controls. The clock chip is sized so the menu bar on its left matches its height, keeping the top of the window a tidy pair of equal bars.
 
 | Control | What it shows / does |
 | --- | --- |
@@ -195,7 +195,7 @@ The clock, the ID timer, and the voice announcer each have their own section or 
 
 ## The VFO Head: Model Badge, Frequency, and Mode
 
-Below the toolbar is the **VFO head** — the panel that shows where the radio is tuned. (**VFO** stands for Variable Frequency Oscillator, radio shorthand for the current operating frequency.) Reading down the left side:
+Below the menu bar is the **VFO head** — the panel that shows where the radio is tuned. (**VFO** stands for Variable Frequency Oscillator, radio shorthand for the current operating frequency.) Reading down the left side:
 
 - **The radio-model badge** — a small accent-colored tag naming the radio the program is set up for, such as **IC-705** or **IC-7300**. It is there so you can see at a glance that you are running the program for the correct radio. You choose the model in Settings; changing it takes effect on restart.
 - **The frequency readout** — your frequency in large digits, in the theme's accent color. This is the headline number.
@@ -253,7 +253,7 @@ Just under the waterfall is a compact strip of six live meters, always visible b
 
 ## The Radio Controls Drawer
 
-At the very bottom is a wide toggle button reading **⚙  Radio Controls  ·  modes · bands · levels · functions**. Click it to open or close the **Radio Controls drawer** — the panel that holds the radio's knobs and switches. It starts collapsed so the waterfall fills the window; open it when you want to change a setting, then collapse it again. If the drawer is taller than its space, it scrolls on its own, so it never swallows the whole window.
+At the very bottom is a wide toggle bar that spells out what it does. While the drawer is closed it reads **▸  Show Radio Controls  ·  modes · bands · levels · functions   —   click to expand**; once open it reads **▾  Hide Radio Controls  ·  modes · bands · levels · functions**. Click it to open or close the **Radio Controls drawer** — the panel that holds the radio's knobs and switches. It has an accent-colored outline so it's clear it is a control you click, not just a label. It starts collapsed so the waterfall fills the window; open it when you want to change a setting, then collapse it again. If the drawer is taller than its space, it scrolls on its own, so it never swallows the whole window.
 
 Inside the drawer, from top to bottom:
 
@@ -278,11 +278,11 @@ The colors you see — the background, the accent used for live numbers, light o
 
 - **"The numbers are all zero or not moving."** You're either in Demo mode without a radio, or not connected. Check the status message by the mode, and see the Getting Connected chapter.
 - **"A transmit control seems dead."** If the red **TRANSMIT INHIBITED** banner is showing, Receive-Only is on and all transmit is blocked — turn it off in the transmit row.
-- **"The waterfall is tiny / I can't see a control."** The Radio Controls drawer may be open and crowding the window; collapse it with the **⚙ Radio Controls** toggle to give the waterfall room, or open it to reach a control that's hidden.
+- **"The waterfall is tiny / I can't see a control."** The Radio Controls drawer may be open and crowding the window; collapse it with the **Hide Radio Controls** toggle bar to give the waterfall room, or click **Show Radio Controls** to reach a control that's hidden.
 - **"The tuning dial doesn't do anything."** Drag around the knob rather than clicking once, confirm you're connected to a real radio (not Demo mode), and check the step size (10 Hz moves very slowly).
 - **"The frequency box didn't change the radio."** Type the frequency (megahertz with a decimal is easiest, e.g. `14.074`) and click **Set Freq**; confirm you're connected to a real radio and that the frequency is one the selected radio can reach.
 - **"The badge shows the wrong radio."** Open **Settings**, pick the correct model, and restart the program — the badge and the band list follow the model you choose.
-- **"A feature button is missing."** The **D-STAR** and **GPS / D-PRS** buttons appear only when the selected radio is an IC-705; choose the IC-705 in Settings to see them.
+- **"A feature is missing from a menu."** The **D-STAR** and **GPS / D-PRS** items (in the **DECODE & KEYER** menu) appear only when the selected radio is an IC-705; choose the IC-705 in Settings to see them.
 
 Now that every part of the dashboard has a name, the next chapter makes sure you're connected to your radio — or comfortable in Demo mode — before we start operating.
 
@@ -1609,7 +1609,7 @@ The next chapter covers Logbook Analytics — statistics and charts drawn from y
 
 *A dashboard of totals and simple charts drawn from your own station log.*
 
-> **In a nutshell** — Click **Analytics** in the **LOGGING** group of the top toolbar to see your logbook as numbers and simple charts — a row of stat tiles (total contacts, countries, states, grids, unique calls), then bar charts for **QSOs by year**, **Active hours (UTC)**, **Bands**, **Modes**, **DXCC entities over time (cumulative)**, and **Top entities**. Everything is figured from this app's own log, so no radio needs to be connected. Click **Refresh** after logging new contacts to update every number.
+> **In a nutshell** — Click **Analytics** in the **LOGGING** menu to see your logbook as numbers and simple charts — a row of stat tiles (total contacts, countries, states, grids, unique calls), then bar charts for **QSOs by year**, **Active hours (UTC)**, **Bands**, **Modes**, **DXCC entities over time (cumulative)**, and **Top entities**. Everything is figured from this app's own log, so no radio needs to be connected. Click **Refresh** after logging new contacts to update every number.
 
 
 ## What Logbook Analytics Is
@@ -1630,7 +1630,7 @@ Everything on this screen is computed from **IcomRigControl's own QSO log** — 
 
 ## Opening The Window
 
-On the main dashboard, find the grouped toolbar across the top. In the **LOGGING** group, click **Analytics**. A window titled **Logbook Analytics** opens. You do not need to be connected to a radio.
+On the main dashboard, find the menu bar across the top. In the **LOGGING** menu, click **Analytics**. A window titled **Logbook Analytics** opens. You do not need to be connected to a radio.
 
 > _[Figure: The Logbook Analytics window: the Logbook Analytics header with a one-line summary and date range, a Refresh button, a row of stat tiles (QSOs, entities, states, grids, calls), the yellow busiest-hour line, and the stacked bar charts for QSOs by year, Active hours (UTC), Bands, Modes, DXCC entities over time (cumulative), and Top entities.]_
 
@@ -1958,7 +1958,7 @@ This is the clean way to run FT8 in WSJT-X, or a contest in N1MM+, at the same t
 
 ## Opening The Window
 
-On the main dashboard, find the **REMOTE** group of buttons on the top toolbar and click **Rig Server**. A window titled **Rig Server (Hamlib / rigctl)** opens. At the top is a one-line summary and a short explanation, then the **Port** box and the **Allow other computers on my network (not just this PC)** toggle. Below those are the **Start** and **Stop** buttons and a **Connected programs** count. A dark panel in the middle lists the exact address(es) to type into the other program, and a green status line runs along the bottom.
+On the main dashboard, find the **REMOTE** menu and click **Rig Server**. A window titled **Rig Server (Hamlib / rigctl)** opens. At the top is a one-line summary and a short explanation, then the **Port** box and the **Allow other computers on my network (not just this PC)** toggle. Below those are the **Start** and **Stop** buttons and a **Connected programs** count. A dark panel in the middle lists the exact address(es) to type into the other program, and a green status line runs along the bottom.
 
 > _[Figure: The Rig Server (Hamlib / rigctl) window: the Port box (4532), the Allow other computers on my network toggle, the Start and Stop buttons with the Connected programs count, the address list panel, and the status line.]_
 
@@ -1981,7 +1981,7 @@ Here is every control in the window and what it does.
 ## Turning The Server On And Off
 
 1. Start IcomRigControl, connect to your radio as usual, and confirm the frequency reads correctly.
-2. Open the **Rig Server** window from the **REMOTE** group.
+2. Open the **Rig Server** window from the **REMOTE** menu.
 3. Check the **Port** box (leave it at **4532** unless you have a reason to change it) and decide whether you need the **Allow other computers on my network** toggle (usually leave it off).
 4. Click **Start**. The address list fills in — for example **127.0.0.1:4532 (this computer)** — and the status line turns green and reads that it is running.
 5. When you are finished, click **Stop**, or simply close the window (closing it also stops the server).
@@ -2014,7 +2014,7 @@ The idea is always the same: in the other program, pick its **Hamlib network / r
 - **Log4OM and most other loggers** — choose their **Hamlib / rigctld (network)** radio option and enter the host and port.
 - **Pat (Winlink)** — in Pat's configuration, add a Hamlib rig whose address is the one shown here, with its network option turned on.
 
-> **One window does it for you.** — Rather than setting up each program by hand, the dashboard's **Companion Programs** button (also in the **REMOTE** group) can find your station programs, launch them, and — for WSJT-X — write its settings to point here automatically. That window is covered in its own chapter.
+> **One window does it for you.** — Rather than setting up each program by hand, the dashboard's **Companion Programs** menu item (also in the **REMOTE** menu) can find your station programs, launch them, and — for WSJT-X — write its settings to point here automatically. That window is covered in its own chapter.
 
 
 ## Running It On A Raspberry Pi (Headless)
@@ -2072,7 +2072,7 @@ The next chapter covers the Companion Programs window, which can launch your oth
 
 *Running IcomRigControl alongside WSJT-X, N1MM+, Ham Radio Deluxe, and your other station software — and the helpers that make them share one radio.*
 
-> **In a nutshell** — Your radio has one control cable, and only one program can hold it at a time. The easiest fix is to let IcomRigControl own the radio and serve it to the others over the network (the **Rig Server**). The **Companion Programs** window — the **Companion Programs** button in the **REMOTE** group of the top toolbar — finds your station software, launches it, and for WSJT-X writes its settings to point at IcomRigControl automatically. A few old Windows programs can only talk to a serial port; for those, the **Advanced: CAT port sharing (com0com)…** button writes the exact scripts to split one cable into several. Sharing your *log* between programs needs none of this.
+> **In a nutshell** — Your radio has one control cable, and only one program can hold it at a time. The easiest fix is to let IcomRigControl own the radio and serve it to the others over the network (the **Rig Server**). The **Companion Programs** window — the **Companion Programs** menu item in the **REMOTE** menu — finds your station software, launches it, and for WSJT-X writes its settings to point at IcomRigControl automatically. A few old Windows programs can only talk to a serial port; for those, the **Advanced: CAT port sharing (com0com)…** button writes the exact scripts to split one cable into several. Sharing your *log* between programs needs none of this.
 
 
 ## The One-Cable Problem In Plain Words
@@ -2102,7 +2102,7 @@ IcomRigControl’s safety net for this is the **Receive-Only / TX-Inhibit** swit
 
 ## The Companion Programs Window
 
-Rather than opening and setting up each program by hand, the dashboard gathers it all in one place. On the top toolbar, find the **REMOTE** group and click **Companion Programs**. A window titled **Companion Programs** opens. It finds your station software on your computer, launches it, and — for WSJT-X — writes its settings to point at IcomRigControl automatically.
+Rather than opening and setting up each program by hand, the dashboard gathers it all in one place. On the menu bar, find the **REMOTE** menu and click **Companion Programs**. A window titled **Companion Programs** opens. It finds your station software on your computer, launches it, and — for WSJT-X — writes its settings to point at IcomRigControl automatically.
 
 > _[Figure: The Companion Programs window: a header with the “Rig address to enter” (for example 127.0.0.1:4532) and the “Advanced: CAT port sharing (com0com)…” button at the top, then one card per program, each with a Program file box, a Re-detect button, a Launch button, the per-program note, and a status line.]_
 
@@ -2137,7 +2137,7 @@ As of this build the window covers seven programs. Each card’s note tells you 
 
 The WSJT-X card has an extra button, **Point WSJT-X at IcomRigControl**. It edits WSJT-X’s settings file so its radio becomes “Hamlib NET rigctl” at the rig address shown at the top of the window. It makes a **dated backup of your WSJT-X settings first**, and changes only the two rig lines — it never touches your other WSJT-X settings.
 
-1. Start IcomRigControl, connect to your radio, and open the **Rig Server** window (REMOTE group) and click Start so the server is actually running.
+1. Start IcomRigControl, connect to your radio, and open the **Rig Server** window (REMOTE menu) and click Start so the server is actually running.
 2. **Close WSJT-X** if it is open. WSJT-X rewrites its settings when it closes, which would undo the change.
 3. On the WSJT-X card, click **Point WSJT-X at IcomRigControl**. The status line reports the backup file name, or what to fix.
 4. Start WSJT-X. Open **Settings → Radio** and set **PTT Method** to **CAT** (the one thing the button deliberately does not change).
@@ -2448,7 +2448,7 @@ To make this possible at slow overall speeds, the trainer uses **Farnsworth timi
 
 ## Opening The Window
 
-On the dashboard toolbar, find the **DECODE & KEYER** group and click **CW Trainer**. A window titled **CW Trainer (LICW method)** opens. It is non-modal, so you can leave it open or close it freely while you do other things. At the top are the **Lesson** and **Mode** drop-downs and the **Characters so far** line; below them a row of speed and shape controls; then the large **Type what you hear** box; and at the bottom the **Play**, **Play again**, **Reveal & check**, and **Practice my misses** buttons with a status line and a short tip.
+On the dashboard menu bar, find the **DECODE & KEYER** menu and click **CW Trainer**. A window titled **CW Trainer (LICW method)** opens. It is non-modal, so you can leave it open or close it freely while you do other things. At the top are the **Lesson** and **Mode** drop-downs and the **Characters so far** line; below them a row of speed and shape controls; then the large **Type what you hear** box; and at the bottom the **Play**, **Play again**, **Reveal & check**, and **Practice my misses** buttons with a status line and a short tip.
 
 > _[Figure: The CW Trainer (LICW method) window: the Lesson and Mode drop-downs with the Characters so far line, the Character WPM / Effective WPM / Pitch (Hz) / Groups / Group length controls, the Type what you hear box, and the Play, Play again, Reveal & check, and Practice my misses buttons.]_
 
@@ -2583,7 +2583,7 @@ The trainer does **not** use a gentle, forgiving checker that rounds your sendin
 
 ## Opening The Window
 
-On the main dashboard's top toolbar, find the **DECODE & KEYER** group and click **CW Send Trainer**. A window titled **CW Send Trainer (LICW method)** opens. It is non-modal, so you can leave it open beside other windows. At the top is a short reminder of what the trainer does; below that are the **Lesson** and **Input** pickers, the speed controls, the **Send this** target box, the keying area, the result display, and a row of buttons.
+On the main dashboard's menu bar, find the **DECODE & KEYER** menu and click **CW Send Trainer**. A window titled **CW Send Trainer (LICW method)** opens. It is non-modal, so you can leave it open beside other windows. At the top is a short reminder of what the trainer does; below that are the **Lesson** and **Input** pickers, the speed controls, the **Send this** target box, the keying area, the result display, and a row of buttons.
 
 > _[Figure: The CW Send Trainer window: the Lesson and Input drop-downs with the 'Characters so far' line, the Character WPM / Pitch (Hz) / Characters per target boxes, the gold 'Send this' target, the blue KEY pad, the result area, and the New target / Hear it again / Check my sending / Start over buttons]_
 
@@ -2798,7 +2798,7 @@ The next chapter covers PSK31 — a narrow, keyboard-to-keyboard digital mode yo
 
 *Reading and sending the popular keyboard-to-keyboard PSK31 chat mode straight off the radio's sound card, with no extra software.*
 
-> **In a nutshell** — Open the **PSK31 Decode** window from the **DECODE & KEYER** group on the main dashboard, set the radio to **USB** (Upper Sideband), tune a PSK31 signal, and click **Start** — the decoded text scrolls across the screen. Set the **Center** tone (Hz) near where the signal sits and watch the green **tuning hint** line it up. To transmit, type in the box at the bottom and click **Send**. There is nothing extra to install: the program decodes the radio's receive audio itself and makes the transmit audio itself.
+> **In a nutshell** — Open the **PSK31 Decode** window from the **DECODE & KEYER** menu on the main dashboard, set the radio to **USB** (Upper Sideband), tune a PSK31 signal, and click **Start** — the decoded text scrolls across the screen. Set the **Center** tone (Hz) near where the signal sits and watch the green **tuning hint** line it up. To transmit, type in the box at the bottom and click **Send**. There is nothing extra to install: the program decodes the radio's receive audio itself and makes the transmit audio itself.
 
 
 ## What PSK31 Is
@@ -2828,7 +2828,7 @@ The window has a **Mode** picker with four choices: **PSK31**, **PSK63**, **PSK1
 
 ## Opening the Window
 
-On the main dashboard, in the **DECODE & KEYER** group of the toolbar across the top, click **PSK31 Decode**. A window titled **PSK31 Decode** opens. It is non-modal, so the main dashboard — the meters, the transmit indicator, the PTT controls, and the red TX-Inhibit banner if it is on — stays visible beside it. You can leave the PSK31 window open while you operate normally.
+On the main dashboard, in the **DECODE & KEYER** menu across the top, click **PSK31 Decode**. A window titled **PSK31 Decode** opens. It is non-modal, so the main dashboard — the meters, the transmit indicator, the PTT controls, and the red TX-Inhibit banner if it is on — stays visible beside it. You can leave the PSK31 window open while you operate normally.
 
 > _[Figure: The PSK31 Decode window: the top row with Start, Stop, Clear and Save buttons, the Mode picker and Center (Hz) box with the green tuning hint; the large black scrolling decoded-text area; and the bottom row with the type-to-transmit box, the Send button, and the Calibrate Drive button.]_
 
@@ -2927,7 +2927,7 @@ The next chapter covers MT63 — the rugged, wide, 64-tone text mode used for em
 
 *Sending and reading the rugged 64-tone EMCOMM text mode, straight through the radio's USB sound card with no extra software.*
 
-> **In a nutshell** — MT63 is a tough text mode for noisy bands. To send: open the **MT63 Transmit** window from the **DECODE & KEYER** group, put the radio in **USB**, set **Bandwidth** and **Interleave** to match the net, type a line, and click **Send**. To read: open the **MT63 Receive** window from the same group, set the same **Bandwidth** and **Interleave**, tune the signal in, and click **Start** — when the **LOCKED** indicator lights, decoded text scrolls in, and **Save…** keeps it. Both stations must use the exact same bandwidth and interleave or nothing decodes.
+> **In a nutshell** — MT63 is a tough text mode for noisy bands. To send: open the **MT63 Transmit** window from the **DECODE & KEYER** menu, put the radio in **USB**, set **Bandwidth** and **Interleave** to match the net, type a line, and click **Send**. To read: open the **MT63 Receive** window from the same menu, set the same **Bandwidth** and **Interleave**, tune the signal in, and click **Start** — when the **LOCKED** indicator lights, decoded text scrolls in, and **Save…** keeps it. Both stations must use the exact same bandwidth and interleave or nothing decodes.
 
 
 ## What MT63 Is
@@ -2955,7 +2955,7 @@ A common shorthand you will hear on the air is "MT63-1000L" (1000 Hz bandwidth, 
 
 ## Transmitting MT63
 
-On the main dashboard, in the **DECODE & KEYER** group, click **MT63 Transmit**. A window titled **MT63 Transmit** opens. It is non-modal, so the main dashboard — meters, the transmit indicator, the Push-To-Talk (PTT) controls, and the red TX-Inhibit banner if it is on — stays visible beside it.
+On the main dashboard, in the **DECODE & KEYER** menu, click **MT63 Transmit**. A window titled **MT63 Transmit** opens. It is non-modal, so the main dashboard — meters, the transmit indicator, the Push-To-Talk (PTT) controls, and the red TX-Inhibit banner if it is on — stays visible beside it.
 
 > _[Figure: The MT63 Transmit window: the Bandwidth and Interleave pickers and the Clear and Calibrate Drive… buttons across the top, the scrolling sent-text area, and the type box with its Send button along the bottom.]_
 
@@ -2991,7 +2991,7 @@ On the main dashboard, in the **DECODE & KEYER** group, click **MT63 Transmit**.
 
 ## Receiving MT63
 
-On the main dashboard, in the **DECODE & KEYER** group, click **MT63 Receive**. A window titled **MT63 Receive** opens, also non-modal, so you can keep tuning the radio on the dashboard while the receive window listens. Receiving never transmits, so it is always safe to leave running.
+On the main dashboard, in the **DECODE & KEYER** menu, click **MT63 Receive**. A window titled **MT63 Receive** opens, also non-modal, so you can keep tuning the radio on the dashboard while the receive window listens. Receiving never transmits, so it is always safe to leave running.
 
 > _[Figure: The MT63 Receive window: the Start, Stop, Clear, and Save… buttons and the Bandwidth and Interleave pickers across the top, the large scrolling decoded-text area, and the LOCKED indicator, tuning hint, and status line along the bottom.]_
 
@@ -3060,7 +3060,7 @@ The next chapter covers Feld-Hell — another rugged mode, this one painting let
 
 *Sending and reading Hellschreiber, the old-fashioned "fuzzy" mode that paints letters as a picture you read by eye.*
 
-> **In a nutshell** — Feld-Hell paints letters as a picture instead of sending them as data, so you read it with your own eyes. To send, open **Feld-Hell Transmit** from the **DECODE & KEYER** group, set the radio to **USB**, type a line, and click **Send**. To read, open **Feld-Hell Receive**, tune the signal onto the **Center (Hz)** tone, and click **Start** — the text scrolls across a grey strip as a picture. There is no decoded-text box and no **Save** on the receive side, because Feld-Hell is a picture mode by design.
+> **In a nutshell** — Feld-Hell paints letters as a picture instead of sending them as data, so you read it with your own eyes. To send, open **Feld-Hell Transmit** from the **DECODE & KEYER** menu, set the radio to **USB**, type a line, and click **Send**. To read, open **Feld-Hell Receive**, tune the signal onto the **Center (Hz)** tone, and click **Start** — the text scrolls across a grey strip as a picture. There is no decoded-text box and no **Save** on the receive side, because Feld-Hell is a picture mode by design.
 
 
 ## What Feld-Hell Is
@@ -3079,7 +3079,7 @@ IcomRigControl can both **send** and **read** Feld-Hell straight through the rad
 
 ## Transmit: Opening The Window
 
-On the main dashboard, in the **DECODE & KEYER** group of the top toolbar, click **Feld-Hell Transmit**. A window titled **Feld-Hell Transmit** opens. It is non-modal, so the main dashboard — the meters, the transmit indicator, the **PTT (Push-To-Talk)** controls, and the red TX-Inhibit banner if it is on — stays visible beside it. Across the top are the **Tone** box with its **Hz** label, a **Clear** button, and a **Calibrate Drive…** button. The large dark panel below echoes what you have sent. At the bottom is the type box and the **Send** button, with a green status line underneath.
+On the main dashboard, in the **DECODE & KEYER** menu, click **Feld-Hell Transmit**. A window titled **Feld-Hell Transmit** opens. It is non-modal, so the main dashboard — the meters, the transmit indicator, the **PTT (Push-To-Talk)** controls, and the red TX-Inhibit banner if it is on — stays visible beside it. Across the top are the **Tone** box with its **Hz** label, a **Clear** button, and a **Calibrate Drive…** button. The large dark panel below echoes what you have sent. At the bottom is the type box and the **Send** button, with a green status line underneath.
 
 > _[Figure: The Feld-Hell Transmit window: the Tone (Hz) box, the Clear and Calibrate Drive buttons, the echoed sent-text panel, the type box with the Send button, and the green status line.]_
 
@@ -3116,7 +3116,7 @@ The **Calibrate Drive…** button opens a shared tool that sets the transmit aud
 
 ## Receive: Opening The Window
 
-On the main dashboard, in the **DECODE & KEYER** group, click **Feld-Hell Receive**. A window titled **Feld-Hell Receive** opens. It is non-modal, so the dashboard — the meters, the waterfall, and the tuning controls you need to find the signal — stays visible beside it, and you can tune the radio while the receive window keeps listening. Receiving never transmits, so it is always safe to leave running. Across the top are the **Start**, **Stop**, and **Clear** buttons, the **Center (Hz)** box, and a green signal hint. The large light panel below is the strip the picture scrolls across.
+On the main dashboard, in the **DECODE & KEYER** menu, click **Feld-Hell Receive**. A window titled **Feld-Hell Receive** opens. It is non-modal, so the dashboard — the meters, the waterfall, and the tuning controls you need to find the signal — stays visible beside it, and you can tune the radio while the receive window keeps listening. Receiving never transmits, so it is always safe to leave running. Across the top are the **Start**, **Stop**, and **Clear** buttons, the **Center (Hz)** box, and a green signal hint. The large light panel below is the strip the picture scrolls across.
 
 > _[Figure: The Feld-Hell Receive window: the Start, Stop, and Clear buttons, the Center (Hz) box, the green "Signal present / No signal" hint, and the light strip where the dot-raster text scrolls.]_
 
@@ -3184,7 +3184,7 @@ That completes Feld-Hell in both directions. Open the Transmit and Receive windo
 
 *Sending still pictures over the air as sound, and receiving incoming pictures that build on the screen line by line.*
 
-> **In a nutshell** — SSTV sends a still picture over the radio as sound. To **send** one, open **SSTV Transmit**, set the radio to USB, pick a **Mode**, click **Choose Image…**, then click **Send Image** — the picture goes out over about half a minute to two minutes. To **receive**, open **SSTV Receive**, tune in a signal, and click **Start** — the program detects the mode by itself and paints the picture on screen as it arrives; click **Save Image…** to keep it. Both windows open from the **DECODE & KEYER** group on the main dashboard.
+> **In a nutshell** — SSTV sends a still picture over the radio as sound. To **send** one, open **SSTV Transmit**, set the radio to USB, pick a **Mode**, click **Choose Image…**, then click **Send Image** — the picture goes out over about half a minute to two minutes. To **receive**, open **SSTV Receive**, tune in a signal, and click **Start** — the program detects the mode by itself and paints the picture on screen as it arrives; click **Save Image…** to keep it. Both windows open from the **DECODE & KEYER** menu on the main dashboard.
 
 
 ## What SSTV Is and How It Works
@@ -3211,7 +3211,7 @@ All three are built to the published SSTV mode specification (JL Barber, N7CXI, 
 
 ## Opening the Two Windows
 
-On the main dashboard, in the **DECODE & KEYER** group of the toolbar across the top, there are two SSTV buttons. **SSTV Transmit** opens the sending window; **SSTV Receive** opens the receiving window. Both open as non-modal windows, so the main dashboard — the meters, the waterfall, the transmit indicator, and the red TX-Inhibit banner if it is on — stays visible beside them. You can even leave both windows open at once.
+On the main dashboard, in the **DECODE & KEYER** menu, there are two SSTV buttons. **SSTV Transmit** opens the sending window; **SSTV Receive** opens the receiving window. Both open as non-modal windows, so the main dashboard — the meters, the waterfall, the transmit indicator, and the red TX-Inhibit banner if it is on — stays visible beside them. You can even leave both windows open at once.
 
 > _[Figure: The SSTV Transmit window: the Mode drop-down, the Choose Image… and Calibrate Drive… buttons, the large preview area showing the letterboxed picture, the Send Image button, and the green status line at the bottom.]_
 
@@ -3335,7 +3335,7 @@ Under the hood the app turns those three items into a fixed sequence of **162 to
 
 ## Opening The Window
 
-On the main dashboard, in the **DECODE & KEYER** group of the top toolbar, click **WSPR Transmit**. A window titled **WSPR Transmit** opens. At the top is a one-line reminder — "WSPR beacon — reports your signal to weak-signal monitors worldwide." Below it are the fields: **Callsign**, **Grid (4)**, **Power**, a **Tone (Hz)** box, and a **Start on even minute** toggle. Under those is the **Beacon message** preview box, and at the bottom are the **Transmit**, **Cancel**, and **Calibrate Drive…** buttons with a green status line beneath them.
+On the main dashboard, in the **DECODE & KEYER** menu, click **WSPR Transmit**. A window titled **WSPR Transmit** opens. At the top is a one-line reminder — "WSPR beacon — reports your signal to weak-signal monitors worldwide." Below it are the fields: **Callsign**, **Grid (4)**, **Power**, a **Tone (Hz)** box, and a **Start on even minute** toggle. Under those is the **Beacon message** preview box, and at the bottom are the **Transmit**, **Cancel**, and **Calibrate Drive…** buttons with a green status line beneath them.
 
 The window is non-modal, so the main dashboard — the meters, the waterfall, and the tuning controls you need to get on the right frequency — stays visible beside it. You can tune the radio on the dashboard while the WSPR window is open.
 
@@ -4104,7 +4104,7 @@ That completes the DX and propagation tools so far. The next chapter covers the 
 
 *Watch 18 worldwide beacon stations take turns on five bands, and let the program show you which parts of the world you can reach right now.*
 
-> **In a nutshell** — Click **Beacons** in the **DX & PROPAGATION** group of the top toolbar. A window opens that always knows which of 18 worldwide beacon stations is transmitting this very second. Click a band button — **20m**, **17m**, **15m**, **12m**, or **10m** — and IcomRigControl tunes your radio to that beacon frequency in CW so you can listen. As each beacon comes around, the window reads your S-meter and colors a table: green means you're hearing that part of the world strongly, red means barely, gray means not at all. Click **🗺 World map** to see the same thing drawn on a map of the globe. In plain terms, it tells you where on Earth the band is open right now.
+> **In a nutshell** — Click **Beacons** in the **DX & PROPAGATION** menu. A window opens that always knows which of 18 worldwide beacon stations is transmitting this very second. Click a band button — **20m**, **17m**, **15m**, **12m**, or **10m** — and IcomRigControl tunes your radio to that beacon frequency in CW so you can listen. As each beacon comes around, the window reads your S-meter and colors a table: green means you're hearing that part of the world strongly, red means barely, gray means not at all. Click **🗺 World map** to see the same thing drawn on a map of the globe. In plain terms, it tells you where on Earth the band is open right now.
 
 
 ## What The Beacon System Is
@@ -4156,7 +4156,7 @@ Each beacon transmits for **10 seconds** on a band, then steps up to the next ba
 
 ## Opening The Window
 
-On the main dashboard, find the **DX & PROPAGATION** group in the top toolbar and click **Beacons**. A window titled **NCDXF Beacon Monitor** opens. It is non-modal — it stays open beside your main dashboard, so your meters, PTT indicator, and TX-Inhibit banner all stay visible while you watch the beacons.
+On the main dashboard, find the **DX & PROPAGATION** menu and click **Beacons**. A window titled **NCDXF Beacon Monitor** opens. It is non-modal — it stays open beside your main dashboard, so your meters, PTT indicator, and TX-Inhibit banner all stay visible while you watch the beacons.
 
 > _[Figure: The NCDXF Beacon Monitor window: the “Transmitting now” banner with its “Next in” countdown, the 20m/17m/15m/12m/10m band buttons, the color legend (strong/fair/weak/none), the 18-row beacon table with its #, Call, Location, Region and Best signal (session) columns, and the Stop tuning, Reset signals and 🗺 World map buttons along the bottom.]_
 
@@ -4596,7 +4596,7 @@ The next chapter covers D-STAR digital voice on the IC-705.
 
 *Setting your digital-voice call signs and message, switching to DV mode, and seeing who is calling you — on the IC-705.*
 
-> **In a nutshell** — If your radio is an IC-705, a **D-STAR** button appears in the **DECODE & KEYER** group of the top toolbar. Click it to open a window where you type your call signs and a short message, send them to the radio, switch the radio to **DV** mode, and watch who is calling you. For a simple local contact, click **Simplex CQ**, then **Set TX Calls**, then **Switch radio to DV mode**, and talk. This window appears only for the IC-705 — the IC-7300 and IC-7300MK2 do not have D-STAR.
+> **In a nutshell** — If your radio is an IC-705, a **D-STAR** item appears in the **DECODE & KEYER** menu. Click it to open a window where you type your call signs and a short message, send them to the radio, switch the radio to **DV** mode, and watch who is calling you. For a simple local contact, click **Simplex CQ**, then **Set TX Calls**, then **Switch radio to DV mode**, and talk. This window appears only for the IC-705 — the IC-7300 and IC-7300MK2 do not have D-STAR.
 
 
 ## What D-STAR Is
@@ -4622,7 +4622,7 @@ For a **direct (simplex) contact** — two radios talking to each other with no 
 
 ## Opening The Window
 
-First, make sure the program is set to the IC-705. The radio model is chosen in **Settings**, and it takes effect after you restart the program; the model badge at the top of the main window should read **IC-705**. Then click **D-STAR** in the **DECODE & KEYER** group of the top toolbar. A window titled **D-STAR (DV) — IC-705** opens. It is non-modal, so it stays open beside your main dashboard and you can keep using everything else.
+First, make sure the program is set to the IC-705. The radio model is chosen in **Settings**, and it takes effect after you restart the program; the model badge at the top of the main window should read **IC-705**. Then click **D-STAR** in the **DECODE & KEYER** menu. A window titled **D-STAR (DV) — IC-705** opens. It is non-modal, so it stays open beside your main dashboard and you can keep using everything else.
 
 > _[Figure: The D-STAR (DV) — IC-705 window: the Switch radio to DV mode button at top, the MY call sign box with its note box and Set MY Call button, the TX routing call signs area with UR/RPT1/RPT2 and the Set TX Calls and Simplex CQ buttons, the TX message box with Set Message, and the Received (DV) panel with Caller/Called/Repeaters/Message, Read last RX, and the Auto RX toggle]_
 
@@ -4687,7 +4687,7 @@ A dash (—) in a row means nothing has been received for that field yet. There 
 
 ## A Typical Simplex D-STAR Contact, Step By Step
 
-1. Confirm the model badge at the top of the main window reads **IC-705**, then click **D-STAR** in the **DECODE & KEYER** group.
+1. Confirm the model badge at the top of the main window reads **IC-705**, then click **D-STAR** in the **DECODE & KEYER** menu.
 2. Type your call sign in the **MY call sign (your own)** box (and an optional note), then click **Set MY Call**.
 3. Click **Simplex CQ**, then click **Set TX Calls**.
 4. Optional: type a short **TX message** and click **Set Message**.
@@ -4719,7 +4719,7 @@ The next chapter covers GPS and D-PRS on the IC-705 — showing your own positio
 
 *Reading your own GPS fix, seeing other stations' positions over D-STAR, and setting up a position beacon.*
 
-> **In a nutshell** — If your radio is an IC-705, a **GPS / D-PRS** button appears in the **DECODE & KEYER** group of the top toolbar. Click it to open a window that does three things: shows **your own GPS position** (click **Read my GPS**); lists **other stations' positions** heard over D-STAR (turn on **Auto RX**); and sets up the radio to **beacon your own position** (the **Transmit — D-PRS beacon setup** section at the bottom). Each heard station has an **aprs.fi** button that opens it on a web map, and your own fix has a **Show on map** button. Reading never keys the radio; turning the beacon on does, so that one control is blocked while Receive-Only is on.
+> **In a nutshell** — If your radio is an IC-705, a **GPS / D-PRS** item appears in the **DECODE & KEYER** menu. Click it to open a window that does three things: shows **your own GPS position** (click **Read my GPS**); lists **other stations' positions** heard over D-STAR (turn on **Auto RX**); and sets up the radio to **beacon your own position** (the **Transmit — D-PRS beacon setup** section at the bottom). Each heard station has an **aprs.fi** button that opens it on a web map, and your own fix has a **Show on map** button. Reading never keys the radio; turning the beacon on does, so that one control is blocked while Receive-Only is on.
 
 
 ## What GPS and D-PRS Are
@@ -4740,7 +4740,7 @@ GPS and D-PRS are features of the **IC-705**. The IC-7300 and IC-7300MK2 do not 
 
 ## Opening the Window
 
-Make sure the program is set to the IC-705. Open **Settings**, choose the IC-705 as the radio model (this takes effect on restart), and confirm the model badge at the top of the main window reads **IC-705**. Then click **GPS / D-PRS** in the **DECODE & KEYER** group of the top toolbar. A window titled **GPS / D-PRS — IC-705** opens. It is non-modal, so it stays open beside your main dashboard.
+Make sure the program is set to the IC-705. Open **Settings**, choose the IC-705 as the radio model (this takes effect on restart), and confirm the model badge at the top of the main window reads **IC-705**. Then click **GPS / D-PRS** in the **DECODE & KEYER** menu. A window titled **GPS / D-PRS — IC-705** opens. It is non-modal, so it stays open beside your main dashboard.
 
 > _[Figure: The GPS / D-PRS window: the My GPS position box with Read my GPS and Show on map buttons; the Received D-PRS stations list with Read last and Auto RX; and the Transmit — D-PRS beacon setup section with GPS source, GPS TX Mode, identity, and manual position controls.]_
 
@@ -4782,7 +4782,7 @@ Each row in the list shows the station and where it is:
 ## How to Use It in Practice
 
 1. Confirm the model badge reads **IC-705**, and make sure the radio's GPS is on in its own menu.
-2. Click **GPS / D-PRS** in the **DECODE & KEYER** toolbar group.
+2. Click **GPS / D-PRS** in the **DECODE & KEYER** menu.
 3. Click **Read my GPS** to confirm your own position looks right.
 4. Put the radio on a D-STAR frequency in **DV** mode where D-PRS traffic is active.
 5. Turn on **Auto RX**. As stations are heard, they appear in the list below.
@@ -4854,14 +4854,14 @@ The transmit section has four parts, top to bottom. **GPS source** tells the rad
 - **"Enabling GPS TX Mode is refused."** Receive-Only (TX-Inhibit) is on. Clear the red TX-Inhibit banner on the main dashboard, then try again.
 - **"The radio is set to D-PRS but is not beaconing."** Confirm the radio is in **DV** mode, that **GPS source** is set (Internal GPS with a fix, or Manual with a position written), and give the radio's beacon timer time to fire.
 
-The next chapters cover the satellite tracking and propagation tools in the **DX & PROPAGATION** group of the toolbar.
+The next chapters cover the satellite tracking and propagation tools in the **DX & PROPAGATION** menu.
 
 
 # 39. Satellite Tracking and Doppler Auto-Tune
 
 *Predict amateur-satellite passes over your location, see where a bird is in the sky, and let the program keep your receiver tuned through a pass by itself.*
 
-> **In a nutshell** — Click **Satellites** on the main dashboard (the **DX & PROPAGATION** group of the top toolbar). Pick an amateur satellite from the list, click **Update elements** once (it needs internet) to download the latest orbit data, and the window shows a round sky map, a list of the satellite's next passes over your location, and the exact frequencies to listen on — already corrected for Doppler. Turn on **Doppler auto-tune** and the program keeps your receiver tuned through the whole pass by itself. It only tunes for listening — it never transmits for you. A **World map** button draws the satellite's path over the Earth.
+> **In a nutshell** — Click **Satellites** on the main dashboard (the **DX & PROPAGATION** menu). Pick an amateur satellite from the list, click **Update elements** once (it needs internet) to download the latest orbit data, and the window shows a round sky map, a list of the satellite's next passes over your location, and the exact frequencies to listen on — already corrected for Doppler. Turn on **Doppler auto-tune** and the program keeps your receiver tuned through the whole pass by itself. It only tunes for listening — it never transmits for you. A **World map** button draws the satellite's path over the Earth.
 
 
 ## What This Does and Why Doppler Matters
@@ -4875,7 +4875,7 @@ The frequency is the tricky part. Because the satellite is moving fast — thous
 
 ## Opening the Window
 
-On the main dashboard, click **Satellites** in the **DX & PROPAGATION** group of the top toolbar. A window titled **Satellite Tracking** opens. It is non-modal — it stays open beside your main dashboard, so your meters, PTT indicator, and TX-Inhibit banner remain visible. Across the top are the satellite picker and the **Update elements**, **Import TLE…**, and **World map** buttons; below them a line showing your location and a status line about the orbit data. Below that, a green status line tells you what the selected satellite is doing. The left side holds the round sky plot; the right side holds the live readout and the next-passes list; and along the bottom is the **Doppler auto-tune** toggle.
+On the main dashboard, click **Satellites** in the **DX & PROPAGATION** menu. A window titled **Satellite Tracking** opens. It is non-modal — it stays open beside your main dashboard, so your meters, PTT indicator, and TX-Inhibit banner remain visible. Across the top are the satellite picker and the **Update elements**, **Import TLE…**, and **World map** buttons; below them a line showing your location and a status line about the orbit data. Below that, a green status line tells you what the selected satellite is doing. The left side holds the round sky plot; the right side holds the live readout and the next-passes list; and along the bottom is the **Doppler auto-tune** toggle.
 
 > _[Figure: The Satellite Tracking window: the satellite drop-down with Update elements, Import TLE and World map buttons, the location and element-status lines, the green sky-status line, the circular sky plot on the left, the Az/El/Range/Downlink/Uplink readout and the next-passes table on the right, and the Doppler auto-tune toggle along the bottom.]_
 
@@ -5613,7 +5613,7 @@ The next chapter covers Operating Profiles — one-click saved frequency-and-mod
 
 *One-click saved setups that jump the radio to a favorite frequency and mode in an instant.*
 
-> **In a nutshell** — An **operating profile** is a one-click favorite — a name, a frequency, a mode, and (if you want) a filter. Open the **Operating Profiles** window from the **Profiles** button in the **TOOLS & SETUP** group of the toolbar, build a short list of the spots you visit often, and click **Apply** on any row to jump the radio straight there. Profiles only retune the radio for listening — they never key the transmitter — so they are always safe to click. They live inside IcomRigControl and change the live dial; they are not the radio's own memory channels.
+> **In a nutshell** — An **operating profile** is a one-click favorite — a name, a frequency, a mode, and (if you want) a filter. Open the **Operating Profiles** window from the **Profiles** item in the **TOOLS & SETUP** menu, build a short list of the spots you visit often, and click **Apply** on any row to jump the radio straight there. Profiles only retune the radio for listening — they never key the transmitter — so they are always safe to click. They live inside IcomRigControl and change the live dial; they are not the radio's own memory channels.
 
 
 ## What An Operating Profile Is
@@ -5632,7 +5632,7 @@ It is easy to confuse operating profiles with the radio's **memory channels**, b
 
 ## Opening The Window
 
-On the main dashboard toolbar, find the **TOOLS & SETUP** group and click **Profiles**. A window titled **Operating Profiles** opens. It has two parts stacked top to bottom: an **Add a profile** form at the top for building new entries, and your saved profile list below it. A status line runs along the very bottom and confirms each action in green. The window is non-modal, so you can leave it open beside the dashboard and click **Apply** whenever you like.
+On the main dashboard menu bar, find the **TOOLS & SETUP** menu and click **Profiles**. A window titled **Operating Profiles** opens. It has two parts stacked top to bottom: an **Add a profile** form at the top for building new entries, and your saved profile list below it. A status line runs along the very bottom and confirms each action in green. The window is non-modal, so you can leave it open beside the dashboard and click **Apply** whenever you like.
 
 > _[Figure: The Operating Profiles window: the Add a profile form with Name, Frequency (MHz), Mode, Filter, and Note fields and the Add profile / Save current radio setup / Add starter FT8 presets buttons, above the scrolling profile list where each row shows the name, a one-line summary, and Apply and Delete buttons, with the green status line at the bottom.]_
 
@@ -5728,7 +5728,7 @@ The next chapter covers Alerts — rules that watch the radio's meters and warn 
 
 *Rules that watch a radio meter and warn you — on screen, on your phone, or out loud — the moment a value crosses a limit you set.*
 
-> **In a nutshell** — An **alert rule** watches one of the radio's meters and tells you the instant a value crosses a limit you choose — a rising Standing Wave Ratio, a sagging battery, a strong signal. It can warn you three ways at once: a message **on-screen**, a push to your **phone**, or a **spoken** announcement. Open the window with the **Alerts** button in the **TOOLS & SETUP** group of the toolbar, fill in the **Add a rule** form, and click **Add rule**. Alert rules only *watch and warn* — they never key the transmitter or change a single radio setting.
+> **In a nutshell** — An **alert rule** watches one of the radio's meters and tells you the instant a value crosses a limit you choose — a rising Standing Wave Ratio, a sagging battery, a strong signal. It can warn you three ways at once: a message **on-screen**, a push to your **phone**, or a **spoken** announcement. Open the window with the **Alerts** item in the **TOOLS & SETUP** menu, fill in the **Add a rule** form, and click **Add rule**. Alert rules only *watch and warn* — they never key the transmitter or change a single radio setting.
 
 
 ## What An Alert Rule Is
@@ -5747,7 +5747,7 @@ IcomRigControl has a second, separate safety feature called the **SWR guard** (i
 
 ## Opening The Window
 
-On the toolbar across the top of the dashboard, find the **TOOLS & SETUP** group and click **Alerts**. A window titled **Alerts** opens. It has four parts, top to bottom: a short explanation, an **Add a rule** form, your list of rules, and an **Alerts fired this session** log that fills in as rules trigger. A green status line sits at the very bottom and reports what just happened.
+On the menu bar across the top of the dashboard, find the **TOOLS & SETUP** menu and click **Alerts**. A window titled **Alerts** opens. It has four parts, top to bottom: a short explanation, an **Add a rule** form, your list of rules, and an **Alerts fired this session** log that fills in as rules trigger. A green status line sits at the very bottom and reports what just happened.
 
 > _[Figure: The Alerts window: the Add a rule form (Name box, the When metric and comparison drop-downs, threshold box, the On-screen / Phone / Voice notify toggles, Cooldown (s) box, Message box, and the Add rule and Add starter rules buttons), the scrolling rule list with each row's Enable/Disable and Delete buttons, and the Alerts fired this session log at the bottom.]_
 
@@ -5862,7 +5862,7 @@ The next chapter covers Backup and Restore — saving your settings and logs to 
 
 *Save your settings, logs, reference files, decoded text, and recordings into one ZIP file, and bring them all back later.*
 
-> **In a nutshell** — Open the **Backup and Restore** window from the **Backup & Restore** button in the **TOOLS & SETUP** group. To save a copy of everything, tick the parts you want in **What to include** and click **Create Backup…** — you get one **ZIP** file you can keep on a USB stick or in a cloud folder. To bring it back on a new computer or after a mishap, click **Restore from Backup…** and pick that file. By default a restore only fills in what's missing; turn on **Overwrite my current files** for a true put-it-back-exactly restore.
+> **In a nutshell** — Open the **Backup and Restore** window from the **Backup & Restore** item in the **TOOLS & SETUP** menu. To save a copy of everything, tick the parts you want in **What to include** and click **Create Backup…** — you get one **ZIP** file you can keep on a USB stick or in a cloud folder. To bring it back on a new computer or after a mishap, click **Restore from Backup…** and pick that file. By default a restore only fills in what's missing; turn on **Overwrite my current files** for a true put-it-back-exactly restore.
 
 
 ## What Backup And Restore Is For
@@ -5876,7 +5876,7 @@ It is the same "always have a backup plan" habit that good operators keep for th
 
 ## Opening The Window
 
-On the main dashboard, look at the grouped toolbar across the top. In the **TOOLS & SETUP** group, click **Backup & Restore** (it sits right next to **Settings**). A window titled **Backup and Restore** opens.
+On the main dashboard, look at the menu bar across the top. In the **TOOLS & SETUP** menu, click **Backup & Restore** (it sits right next to **Settings**). A window titled **Backup and Restore** opens.
 
 Across the window, from top to bottom, you will see: a **Data folder:** line showing where your data lives; a **What to include** box with five toggle buttons; a **Create a backup** box with the **Create Backup…** button; a **Restore from a backup** box with an **Overwrite my current files** toggle and the **Restore from Backup…** button; and a green status line at the very bottom that tells you what happened.
 
@@ -5916,7 +5916,7 @@ The window shows a short reminder in amber text under the toggles, and it is wor
 
 ## Making A Backup, Step By Step
 
-1. Click **Backup & Restore** in the **TOOLS & SETUP** group. The window opens.
+1. Click **Backup & Restore** in the **TOOLS & SETUP** menu. The window opens.
 2. In **What to include**, leave the four defaults on (or turn **Recorded audio (large)** on too if you want your recordings).
 3. Click **Create Backup…**. A standard "Save backup as" window appears, with a file name already filled in like `IcomRigControl-backup-20261205-143000.ircbackup.zip`. The numbers are the date and time, so every backup gets its own unique name.
 4. Choose where to save it. A USB (Universal Serial Bus) flash drive, an external drive, or a cloud-synced folder (OneDrive, iCloud Drive, Dropbox) is ideal — the whole point of a backup is that it survives if your computer does not. Click **Save**.
@@ -5990,7 +5990,7 @@ Your radio also has a few of its own built-in voice memories, which the **Keyer*
 
 ## Opening the Voice Keyer
 
-On the dashboard, find the **DECODE & KEYER** group of buttons on the top toolbar and click **Voice Keyer**. A window titled **Voice Keyer** opens. It stays open alongside the dashboard, so you can watch your meters, the transmit indicator, and the waterfall while you send.
+On the dashboard, find the **DECODE & KEYER** menu and click **Voice Keyer**. A window titled **Voice Keyer** opens. It stays open alongside the dashboard, so you can watch your meters, the transmit indicator, and the waterfall while you send.
 
 > _[Figure: The Voice Keyer window: the microphone picker at the top, the 'New message name' box with its Add message button, and the list of messages — each with its name, a recorded/not-recorded note, and Record, Send, and Delete buttons]_
 

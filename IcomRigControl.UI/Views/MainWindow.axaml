@@ -51,11 +51,13 @@
         <Style Selector="ToggleButton.drawer">
             <Setter Property="Background" Value="{DynamicResource ThemeButton}"/>
             <Setter Property="Foreground" Value="{DynamicResource ThemeButtonText}"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource ThemeButtonBorder}"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Padding" Value="12,7"/>
+            <Setter Property="FontWeight" Value="Bold"/>
             <Setter Property="HorizontalAlignment" Value="Stretch"/>
             <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="Cursor" Value="Hand"/>
         </Style>
         <Style Selector="ToggleButton.drawer:checked /template/ ContentPresenter">
             <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
@@ -105,104 +107,118 @@
             </Border>
         </StackPanel>
 
-        <!-- Row 1: grouped tool toolbar (always reachable) + clock / ID timer -->
-        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Margin="0,0,0,8">
-            <WrapPanel Grid.Column="0">
-                <WrapPanel.Styles>
-                    <Style Selector="WrapPanel > StackPanel">
-                        <Setter Property="Margin" Value="0,0,14,6"/>
+        <!-- Row 1: the top bar. A single bar-line pairs the menu (left) with the
+             clock chip (right) at matched height; the station's secondary controls
+             (time check, ID timer, voice) sit on a line beneath, right-aligned. -->
+        <Grid Grid.Row="1" RowDefinitions="Auto,Auto" Margin="0,0,0,8">
+
+          <!-- Bar line: the two-line LCD clock chip drives the line height; the menu
+               is wrapped in a matching chip that STRETCHES to the same height, so the
+               two read as a matched pair whatever the theme's font metrics are. -->
+          <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+            <!-- one menu bar (group = menu, feature = item) keeps the top to a single
+                 line so the waterfall keeps its space no matter how many features are
+                 added. Themed via DynamicResource so it tracks all theme styles. -->
+            <Border Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Stretch"
+                    Background="{DynamicResource ThemeButton}"
+                    BorderBrush="{DynamicResource ThemeButtonBorder}" BorderThickness="1"
+                    CornerRadius="4">
+            <Menu VerticalAlignment="Center" Background="Transparent">
+                <Menu.Styles>
+                    <Style Selector="Menu">
+                        <Setter Property="CornerRadius" Value="4"/>
+                        <Setter Property="Padding" Value="2"/>
                     </Style>
-                    <Style Selector="WrapPanel > StackPanel > TextBlock">
-                        <Setter Property="Foreground" Value="{DynamicResource ThemeMuted}"/>
-                        <Setter Property="FontSize" Value="10"/>
+                    <Style Selector="Menu > MenuItem">
+                        <Setter Property="Foreground" Value="{DynamicResource ThemeButtonText}"/>
                         <Setter Property="FontWeight" Value="Bold"/>
-                        <Setter Property="Margin" Value="2,0,0,3"/>
+                        <Setter Property="FontSize" Value="11"/>
                     </Style>
-                    <Style Selector="WrapPanel > StackPanel > WrapPanel > Button">
-                        <Setter Property="Margin" Value="0,0,5,5"/>
+                    <Style Selector="MenuItem">
+                        <Setter Property="Foreground" Value="{DynamicResource ThemeButtonText}"/>
                     </Style>
-                </WrapPanel.Styles>
+                    <Style Selector="MenuItem:selected /template/ Border#PART_LayoutRoot">
+                        <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                    </Style>
+                    <Style Selector="MenuItem:selected">
+                        <Setter Property="Foreground" Value="{DynamicResource ThemeOnAccent}"/>
+                    </Style>
+                    <Style Selector="MenuFlyoutPresenter">
+                        <Setter Property="Background" Value="{DynamicResource ThemeBg}"/>
+                        <Setter Property="BorderBrush" Value="{DynamicResource ThemeButtonBorder}"/>
+                        <Setter Property="BorderThickness" Value="1"/>
+                    </Style>
+                </Menu.Styles>
 
-                <StackPanel>
-                    <TextBlock Text="LOGGING"/>
-                    <WrapPanel>
-                        <Button Classes="tool" Content="QSO Logger" Command="{Binding OpenQsoLoggerCommand}"/>
-                        <Button Classes="tool" Content="Memory Editor" Command="{Binding OpenMemoryEditorCommand}"/>
-                        <Button Classes="tool" Content="Awards" Command="{Binding OpenAwardsCommand}"/>
-                        <Button Classes="tool" Content="Analytics" Command="{Binding OpenAnalyticsCommand}"/>
-                    </WrapPanel>
+                <MenuItem Header="LOGGING">
+                    <MenuItem Header="QSO Logger" Command="{Binding OpenQsoLoggerCommand}"/>
+                    <MenuItem Header="Memory Editor" Command="{Binding OpenMemoryEditorCommand}"/>
+                    <MenuItem Header="Awards" Command="{Binding OpenAwardsCommand}"/>
+                    <MenuItem Header="Analytics" Command="{Binding OpenAnalyticsCommand}"/>
+                </MenuItem>
+
+                <MenuItem Header="DECODE &amp; KEYER">
+                    <MenuItem Header="CW Trainer" Command="{Binding OpenCwTrainerCommand}"/>
+                    <MenuItem Header="CW Send Trainer" Command="{Binding OpenCwSendTrainerCommand}"/>
+                    <MenuItem Header="CW Decode" Command="{Binding OpenCwDecodeCommand}"/>
+                    <MenuItem Header="RTTY Decode" Command="{Binding OpenRttyDecodeCommand}"/>
+                    <MenuItem Header="PSK31 Decode" Command="{Binding OpenPskDecodeCommand}"/>
+                    <MenuItem Header="MT63 Transmit" Command="{Binding OpenMt63TransmitCommand}"/>
+                    <MenuItem Header="MT63 Receive" Command="{Binding OpenMt63ReceiveCommand}"/>
+                    <MenuItem Header="Feld-Hell Transmit" Command="{Binding OpenFeldHellTransmitCommand}"/>
+                    <MenuItem Header="Feld-Hell Receive" Command="{Binding OpenFeldHellReceiveCommand}"/>
+                    <MenuItem Header="SSTV Transmit" Command="{Binding OpenSstvTransmitCommand}"/>
+                    <MenuItem Header="SSTV Receive" Command="{Binding OpenSstvReceiveCommand}"/>
+                    <MenuItem Header="WSPR Transmit" Command="{Binding OpenWsprTransmitCommand}"/>
+                    <MenuItem Header="Keyer" Command="{Binding OpenCwKeyerCommand}"/>
+                    <MenuItem Header="Voice Keyer" Command="{Binding OpenVoiceKeyerCommand}"/>
+                    <MenuItem Header="D-STAR" Command="{Binding OpenDStarCommand}"
+                              IsVisible="{Binding IsIc705}"/>
+                    <MenuItem Header="GPS / D-PRS" Command="{Binding OpenGpsDPrsCommand}"
+                              IsVisible="{Binding IsIc705}"/>
+                </MenuItem>
+
+                <MenuItem Header="DX &amp; PROPAGATION">
+                    <MenuItem Header="DX Cluster" Command="{Binding OpenDxClusterCommand}"/>
+                    <MenuItem Header="Propagation" Command="{Binding OpenPropagationCommand}"/>
+                    <MenuItem Header="Grey Line" Command="{Binding OpenGreyLineCommand}"/>
+                    <MenuItem Header="Beacons" Command="{Binding OpenNcdxfBeaconsCommand}"/>
+                    <MenuItem Header="Satellites" Command="{Binding OpenSatelliteCommand}"/>
+                </MenuItem>
+
+                <MenuItem Header="REMOTE">
+                    <MenuItem Header="Phone / Tablet" Command="{Binding OpenWebRemoteCommand}"/>
+                    <MenuItem Header="Remote Audio" Command="{Binding OpenRemoteAudioCommand}"/>
+                    <MenuItem Header="Rig Server" Command="{Binding OpenRigServerCommand}"/>
+                    <MenuItem Header="Companion Programs" Command="{Binding OpenCompanionLauncherCommand}"/>
+                </MenuItem>
+
+                <MenuItem Header="TOOLS &amp; SETUP">
+                    <MenuItem Header="Band DVR" Command="{Binding OpenBandDvrCommand}"/>
+                    <MenuItem Header="Profiles" Command="{Binding OpenOperatingProfilesCommand}"/>
+                    <MenuItem Header="Alerts" Command="{Binding OpenAlertsCommand}"/>
+                    <MenuItem Header="Scheduler" Command="{Binding OpenSchedulerCommand}"/>
+                    <MenuItem Header="HF APRS" Command="{Binding OpenAprsReceiveCommand}"/>
+                    <MenuItem Header="Backup &amp; Restore" Command="{Binding OpenBackupRestoreCommand}"/>
+                    <MenuItem Header="Settings" Command="{Binding OpenSettingsCommand}"/>
+                </MenuItem>
+            </Menu>
+            </Border>
+
+            <!-- Local over UTC (stacked) keeps the clock chip narrow; being two lines
+                 tall, it sets the bar-line height the menu stretches to match. -->
+            <Border Grid.Column="1" Background="{DynamicResource ThemeLcd}"
+                    BorderBrush="{DynamicResource ThemeButtonBorder}" BorderThickness="1"
+                    CornerRadius="4" Padding="10,4" HorizontalAlignment="Right" VerticalAlignment="Top">
+                <StackPanel Spacing="1">
+                    <TextBlock Text="{Binding Clock.LocalTime}" Foreground="{DynamicResource ThemeFreq}" FontFamily="Courier New" FontSize="13" FontWeight="Bold" HorizontalAlignment="Right"/>
+                    <TextBlock Text="{Binding Clock.UtcTime, StringFormat='UTC {0}'}" Foreground="{DynamicResource ThemeText}" FontFamily="Courier New" FontSize="13" FontWeight="Bold" HorizontalAlignment="Right"/>
                 </StackPanel>
+            </Border>
+          </Grid>
 
-                <StackPanel>
-                    <TextBlock Text="DECODE &amp; KEYER"/>
-                    <WrapPanel>
-                        <Button Classes="tool" Content="CW Trainer" Command="{Binding OpenCwTrainerCommand}"/>
-                        <Button Classes="tool" Content="CW Send Trainer" Command="{Binding OpenCwSendTrainerCommand}"/>
-                        <Button Classes="tool" Content="CW Decode" Command="{Binding OpenCwDecodeCommand}"/>
-                        <Button Classes="tool" Content="RTTY Decode" Command="{Binding OpenRttyDecodeCommand}"/>
-                        <Button Classes="tool" Content="PSK31 Decode" Command="{Binding OpenPskDecodeCommand}"/>
-                        <Button Classes="tool" Content="MT63 Transmit" Command="{Binding OpenMt63TransmitCommand}"/>
-                        <Button Classes="tool" Content="MT63 Receive" Command="{Binding OpenMt63ReceiveCommand}"/>
-                        <Button Classes="tool" Content="Feld-Hell Transmit" Command="{Binding OpenFeldHellTransmitCommand}"/>
-                        <Button Classes="tool" Content="Feld-Hell Receive" Command="{Binding OpenFeldHellReceiveCommand}"/>
-                        <Button Classes="tool" Content="SSTV Transmit" Command="{Binding OpenSstvTransmitCommand}"/>
-                        <Button Classes="tool" Content="SSTV Receive" Command="{Binding OpenSstvReceiveCommand}"/>
-                        <Button Classes="tool" Content="WSPR Transmit" Command="{Binding OpenWsprTransmitCommand}"/>
-                        <Button Classes="tool" Content="Keyer" Command="{Binding OpenCwKeyerCommand}"/>
-                        <Button Classes="tool" Content="Voice Keyer" Command="{Binding OpenVoiceKeyerCommand}"/>
-                        <Button Classes="tool" Content="D-STAR" Command="{Binding OpenDStarCommand}"
-                                IsVisible="{Binding IsIc705}"/>
-                        <Button Classes="tool" Content="GPS / D-PRS" Command="{Binding OpenGpsDPrsCommand}"
-                                IsVisible="{Binding IsIc705}"/>
-                    </WrapPanel>
-                </StackPanel>
-
-                <StackPanel>
-                    <TextBlock Text="DX &amp; PROPAGATION"/>
-                    <WrapPanel>
-                        <Button Classes="tool" Content="DX Cluster" Command="{Binding OpenDxClusterCommand}"/>
-                        <Button Classes="tool" Content="Propagation" Command="{Binding OpenPropagationCommand}"/>
-                        <Button Classes="tool" Content="Grey Line" Command="{Binding OpenGreyLineCommand}"/>
-                        <Button Classes="tool" Content="Beacons" Command="{Binding OpenNcdxfBeaconsCommand}"/>
-                        <Button Classes="tool" Content="Satellites" Command="{Binding OpenSatelliteCommand}"/>
-                    </WrapPanel>
-                </StackPanel>
-
-                <StackPanel>
-                    <TextBlock Text="REMOTE"/>
-                    <WrapPanel>
-                        <Button Classes="tool" Content="Phone / Tablet" Command="{Binding OpenWebRemoteCommand}"/>
-                        <Button Classes="tool" Content="Remote Audio" Command="{Binding OpenRemoteAudioCommand}"/>
-                        <Button Classes="tool" Content="Rig Server" Command="{Binding OpenRigServerCommand}"/>
-                        <Button Classes="tool" Content="Companion Programs" Command="{Binding OpenCompanionLauncherCommand}"/>
-                    </WrapPanel>
-                </StackPanel>
-
-                <StackPanel>
-                    <TextBlock Text="TOOLS &amp; SETUP"/>
-                    <WrapPanel>
-                        <Button Classes="tool" Content="Band DVR" Command="{Binding OpenBandDvrCommand}"/>
-                        <Button Classes="tool" Content="Profiles" Command="{Binding OpenOperatingProfilesCommand}"/>
-                        <Button Classes="tool" Content="Alerts" Command="{Binding OpenAlertsCommand}"/>
-                        <Button Classes="tool" Content="Scheduler" Command="{Binding OpenSchedulerCommand}"/>
-                        <Button Classes="tool" Content="HF APRS" Command="{Binding OpenAprsReceiveCommand}"/>
-                        <Button Classes="tool" Content="Backup &amp; Restore" Command="{Binding OpenBackupRestoreCommand}"/>
-                        <Button Classes="tool" Content="Settings" Command="{Binding OpenSettingsCommand}"/>
-                    </WrapPanel>
-                </StackPanel>
-            </WrapPanel>
-
-            <StackPanel Grid.Column="1" Spacing="4" HorizontalAlignment="Right">
-                <Border Background="{DynamicResource ThemeLcd}"
-                        BorderBrush="{DynamicResource ThemeButtonBorder}" BorderThickness="1"
-                        CornerRadius="4" Padding="10,4" HorizontalAlignment="Right">
-                    <!-- Local over UTC (stacked) keeps the clock narrow so the top row
-                         fits without crowding the toolbar at smaller window widths. -->
-                    <StackPanel Spacing="1">
-                        <TextBlock Text="{Binding Clock.LocalTime}" Foreground="{DynamicResource ThemeFreq}" FontFamily="Courier New" FontSize="13" FontWeight="Bold" HorizontalAlignment="Right"/>
-                        <TextBlock Text="{Binding Clock.UtcTime, StringFormat='UTC {0}'}" Foreground="{DynamicResource ThemeText}" FontFamily="Courier New" FontSize="13" FontWeight="Bold" HorizontalAlignment="Right"/>
-                    </StackPanel>
-                </Border>
+          <!-- Secondary station controls, on their own line under the clock chip -->
+          <StackPanel Grid.Row="1" Spacing="4" HorizontalAlignment="Right" Margin="0,6,0,0">
                 <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right">
                     <Button Classes="tool" Content="⟳" Command="{Binding Clock.CheckTimeCommand}" Padding="6,0"
                             ToolTip.Tip="Check the PC clock against internet time"/>
@@ -420,10 +436,12 @@
             </UniformGrid>
         </Border>
 
-        <!-- Row 5: the collapsible drawer toggle -->
+        <!-- Row 5: the collapsible drawer toggle. The label is dynamic (dedicated
+             converter) so collapsed it reads "▸ Show … click to expand" and expanded
+             "▾ Hide …" — making it obvious the bar is a control you click, not a header. -->
         <ToggleButton Grid.Row="5" Classes="drawer" Margin="0,8,0,0"
                       IsChecked="{Binding ControlsExpanded}"
-                      Content="⚙  Radio Controls  ·  modes · bands · levels · functions"
+                      Content="{Binding ControlsExpanded, Converter={x:Static vm:DrawerToggleTextConverter.Instance}}"
                       ToolTip.Tip="Show or hide the radio-control drawer. Collapse it to give the waterfall nearly the whole window."/>
 
         <!-- Row 6: the collapsible radio-control drawer. Scrolls if it's taller than

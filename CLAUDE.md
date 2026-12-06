@@ -509,6 +509,19 @@ for the correct model"). MainWindowViewModel.RadioModelName (set once at constru
 BandPlan.DisplayName(radioModel), like BandsHeader — changing the model in Settings applies on
 restart); an accent-colored badge in MainWindow.axaml's VFO head above the frequency readout.
 User Manual §2.3. Suite 730 green.
+MENU BAR — IMPLEMENTED 2026-12-06 (own PR, structural, done BEFORE more Wave 2 buttons per Rule #1 and
+[[menu-bar-redesign]]). The grouped WrapPanels of feature buttons across the top became ONE Avalonia
+`Menu`: five top-level menus (LOGGING, DECODE & KEYER, DX & PROPAGATION, REMOTE, TOOLS & SETUP), every
+feature a `MenuItem` with its existing Open*Command; pure menu, no favorites kept out (user's choice).
+So the top stays one line no matter how many features land — the waterfall hero keeps its space. Themed
+via DynamicResource (Menu/MenuItem/MenuFlyoutPresenter styles track all 11 themes); IsVisible IC-705
+gating preserved on D-STAR / GPS-D-PRS. The menu is wrapped in a ThemeButton chip and the top row is a
+bar-line Grid where the two-line clock chip drives the height and the menu chip STRETCHES to match it
+(the clock's secondary controls — ⟳, ID timer, Announce, Voice — moved to a line beneath), so the two
+read as a matched pair at any theme's font metrics. Also: the bottom Radio-Controls drawer toggle now
+uses a dedicated DrawerToggleTextConverter (▸ Show … click to expand / ▾ Hide …) + an accent outline so
+it's obviously clickable (user flagged it looked like a header). User Manual ch.2 rewritten (menu bar +
+new drawer label) and the toolbar→menu wording updated across ~19 chapters. Solution builds 0-warning.
 ## Feature Priorities (build in this order)
 Phase 1: CI-V engine + serial connection + frequency read/set + mode read/set — COMPLETE (23 tests)
 Phase 2: Meter polling — COMPLETE (43 tests)

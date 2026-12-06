@@ -20,7 +20,7 @@
       "callout": {
         "kind": "tip",
         "label": "In a nutshell",
-        "text": "Open the **PSK31 Decode** window from the **DECODE & KEYER** group on the main dashboard, set the radio to **USB** (Upper Sideband), tune a PSK31 signal, and click **Start** — the decoded text scrolls across the screen. Set the **Center** tone (Hz) near where the signal sits and watch the green **tuning hint** line it up. To transmit, type in the box at the bottom and click **Send**. There is nothing extra to install: the program decodes the radio's receive audio itself and makes the transmit audio itself."
+        "text": "Open the **PSK31 Decode** window from the **DECODE & KEYER** menu on the main dashboard, set the radio to **USB** (Upper Sideband), tune a PSK31 signal, and click **Start** — the decoded text scrolls across the screen. Set the **Center** tone (Hz) near where the signal sits and watch the green **tuning hint** line it up. To transmit, type in the box at the bottom and click **Send**. There is nothing extra to install: the program decodes the radio's receive audio itself and makes the transmit audio itself."
       }
     },
     {
@@ -91,7 +91,7 @@
       "h1": "Opening the Window"
     },
     {
-      "p": "On the main dashboard, in the **DECODE & KEYER** group of the toolbar across the top, click **PSK31 Decode**. A window titled **PSK31 Decode** opens. It is non-modal, so the main dashboard — the meters, the transmit indicator, the PTT controls, and the red TX-Inhibit banner if it is on — stays visible beside it. You can leave the PSK31 window open while you operate normally."
+      "p": "On the main dashboard, in the **DECODE & KEYER** menu across the top, click **PSK31 Decode**. A window titled **PSK31 Decode** opens. It is non-modal, so the main dashboard — the meters, the transmit indicator, the PTT controls, and the red TX-Inhibit banner if it is on — stays visible beside it. You can leave the PSK31 window open while you operate normally."
     },
     {
       "screenshot": "The PSK31 Decode window: the top row with Start, Stop, Clear and Save buttons, the Mode picker and Center (Hz) box with the green tuning hint; the large black scrolling decoded-text area; and the bottom row with the type-to-transmit box, the Send button, and the Calibrate Drive button."

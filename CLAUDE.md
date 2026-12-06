@@ -1058,9 +1058,9 @@ Feld Hell (in-app transmit) — IMPLEMENTED 2026-12-04 (the last mode on the roa
   yellow — that makes it the odd one out; if ever wanted, it's a single deliberate pass across ALL
   four core docs at the shared style.py level, and the user judged that not worth doing now.
   Remaining mode backlog: SSTV TRANSMIT and RTTY-contesting
-  ergonomics are now both IMPLEMENTED 2026-12-05 (see the backlog section); SSTV RECEIVE is now also
-  IMPLEMENTED 2026-12-05 (Wave 1 — see "SSTV RECEIVE" below); still NOT scheduled is Feld-Hell RECEIVE
-  (needs its own off-air raster display/sync phase whenever wanted).
+  ergonomics are now both IMPLEMENTED 2026-12-05 (see the backlog section); SSTV RECEIVE and MT63 RECEIVE are now
+  also IMPLEMENTED 2026-12-05 (Wave 1 — see "W1 (c) SSTV RECEIVE" and "W1 (d) MT63 RECEIVE" below); still NOT
+  scheduled is Feld-Hell RECEIVE (needs its own off-air raster display/sync phase whenever wanted), then WSPR TX/RX.
 ## Version 2 List (deferred to v2 by the user 2026-08-15 — "put the rest on the version 2 list")
 These are the bigger "light years" ideas explicitly deferred to a version 2. Do NOT build in v1.
 SATELLITE TRACKING + DOPPLER AUTO-TUNE — IMPLEMENTED 2026-12-05 (both PRs done; promoted off this V2
@@ -1372,8 +1372,40 @@ architectural change. See memory [[feature-expansion-2026-12]].
   signal at a time; within-line clock-offset SLANT is NOT corrected yet (per-line snapping re-zeroes at each line's sync,
   but a sample-rate mismatch still shears a line — slant correction is the future refinement); noise shows as picture
   speckle; decoding is spec-correct + self-verified but a real over-the-air receive is the final confirmation (hardware
-  session). The known-timing SstvDemodulator is untouched (still the transmit round-trip's decode half). NEXT in W1:
-  MT63 receive, Feld-Hell receive, WSPR TX/RX.
+  session). The known-timing SstvDemodulator is untouched (still the transmit round-trip's decode half).
+- W1 (d) MT63 RECEIVE — IMPLEMENTED 2026-12-05 (fourth Wave 1 feature; its own PR per Rule #1). The off-air RECEIVE
+  companion to the MT63 TRANSMIT window: decodes MT63 text straight off the radio's USB sound card, radio-agnostic
+  (7300/MK2/705), no external program/modem, no new NuGet. MT63 carries NO start-of-message marker, so the receiver
+  does its own BLIND ACQUISITION before the existing known-timing core can run. Mt63Receiver (CivEngine, stateful
+  streaming): (1) SIGNAL ONSET via block-RMS (rejects leading silence + an absolute floor so silence never locks);
+  (2) SYMBOL TIMING by a matched-filter energy search — Σ|Z|² over one symbol period peaks at grid alignment (unique
+  per period because each carrier is correlated at its own freq → no half-symbol-stagger ambiguity), with a CIRCULAR
+  parabolic refine since the energy curve is periodic in the symbol phase; (3) CARRIER OFFSET by SQUARING the
+  differential-BPSK (the classic trick that removes the 0/π data phase → arg/2 = per-symbol rotation → Hz), capture
+  ≈ ±SymbolRate/4 (±2.5 Hz @1000BW); (4) a COHERENCE gate (ΣRe(d)²/Σ|d|² ≥0.6, ~1 for real MT63, ~0.5 for noise) so
+  it won't false-lock. Acquisition runs on a ~11 kHz DECIMATED copy (signal <2.5 kHz) to keep the grid search cheap;
+  steady state correlates full-rate. Then it STREAMS: Feed(float[]) appends, locks once, and DrainSymbols correlates
+  each whole symbol as it arrives (reusing the EXACT differential-BPSK maths of Mt63Demodulator — soft[i] =
+  Re(Z·conj(Zprev))), feeds Mt63Decoder (Walsh/interleave, untouched), emits printable text. CRITICAL BUG found + fixed
+  during the chunked-streaming test (do NOT regress): the correlation's incremental oscillator must reference
+  STREAM-ABSOLUTE time, not the buffer index — when the live buffer is trimmed between symbols, a buffer-relative phase
+  shifts the per-carrier reference and the DBPSK differential (which only cancels a CONSTANT per-carrier phase) picks up
+  a spurious rotation → garbled symbols straddling a trim boundary. Fixed with an _absBase (total samples trimmed)
+  added into the oscillator's starting phase; a pre-lock buffer cap (8 s) bounds silence, and the static Decode() feeds
+  in 0.5 s chunks so it behaves like live capture. Mt63ReceiveService (Services): IAudioCapture → Feed → TextDecoded /
+  LockChanged / CarrierOffsetMeasured; resilient, never throws to the capture thread; receive-only. UI:
+  Mt63ReceiveViewModel + Mt63ReceiveWindow ("MT63 Receive" button in DECODE & KEYER) — Start/Stop, Bandwidth +
+  Interleave pickers (must match the sender — NO auto-detect for these), a LOCKED indicator + tuning hint, Save… (txt
+  to Documents/IcomRigControl/Decoded via DecodeLog). AppSettings reuses Mt63BandwidthHz/Mt63LongInterleave. VERIFIED
+  (never-guess): round-trips the modulator's OWN output back blind — acquires + copies across 500/1000/2000 BW ×
+  44.1/48k + long interleave after lead-in silence, measures+corrects a deliberate +2 Hz offset, copies when fed in
+  200 ms chunks (the live case), rejects silence; a SerialIo service test streams + locks + copies. 9 tests; suite 1053
+  green; 0-warning; no new NuGet. User Manual new ch.29 (Field/EMCOMM→30, Revision History→31). HONEST LIMITATIONS:
+  bandwidth+interleave must match the sender (no auto-detect); tune within the capture range; LOCKS ONCE and holds (no
+  steady-state clock/AFC re-tracking yet — Stop/Start to re-lock); one signal at a time; weak/garbled signal garbles;
+  spec-correct + self-verified but a real over-the-air receive is the final confirmation (hardware session). The
+  known-timing Mt63Demodulator is untouched (still the transmit round-trip's decode half). NEXT in W1: Feld-Hell
+  receive, WSPR TX/RX.
 
 ## Possible Future Features (backlog — NOT scheduled, do not build without an explicit go)
 - ROTATOR CONTROL: antenna rotator az/el control (Yaesu GS-232 / Hy-Gain protocol over serial, or

@@ -31,8 +31,9 @@
 22. SSTV Image Mode (Transmit)
 23. Backup and Restore
 24. Operating Profiles
-25. Field / EMCOMM Deployment Notes
-26. Revision History
+25. Alerts
+26. Field / EMCOMM Deployment Notes
+27. Revision History
 
 ---
 
@@ -1750,7 +1751,74 @@ Each row in the list shows the profile's **Name** in bold and, underneath, a pla
 
 ---
 
-## 25. Field / EMCOMM Deployment Notes
+## 25. Alerts
+
+**In a nutshell:** An **alert rule** watches one of the radio's meters and tells you the moment a value crosses a limit you set — a rising SWR, a sagging battery, a strong signal on the band. It can warn you three ways: a message **on-screen**, a push to your **phone**, or a **spoken** announcement. Open the window with the **Alerts** button in the TOOLS & SETUP group of the toolbar. Alert rules only *watch and warn* — they never key the transmitter or change a single radio setting.
+
+This is different from the **SWR guard** (Settings → Protection). The SWR guard is a safety cutout: if SWR goes dangerously high while you are transmitting, it instantly unkeys the radio and locks out transmit to protect the finals. An alert rule does not act on the radio at all; it just notifies you. Use the SWR guard to *protect* the radio and an alert rule to *keep an eye* on things you care about.
+
+### 25.1 Opening the Window
+
+On the toolbar, find the **TOOLS & SETUP** group and click **Alerts**. A window titled **Alerts** opens. It has three parts: an **Add a rule** form at the top, your list of **rules** in the middle, and an **Alerts fired this session** log at the bottom that fills in as rules trigger. The window is non-modal — leave it open beside the dashboard, or close it; your rules keep working either way, because the watching happens in the background, not in the window.
+
+### 25.2 What a Rule Holds
+
+| Field | What it means |
+|---|---|
+| **Name** | A label you choose, shown in bold in the list. If you leave it blank when adding, IcomRigControl names the rule after the meter it watches (for example "SWR"). |
+| **When** (metric) | Which meter value to watch: **SWR**, **Signal (dBm)**, **S-meter (S-units)**, **Power (%)**, **ALC**, **Supply voltage**, or **Current draw**. |
+| **When** (comparison) | **at or above (≥)** fires when the value rises to the threshold or higher; **at or below (≤)** fires when it falls to the threshold or lower. |
+| **Threshold** | The number the value is compared against — for example **2.0** for an SWR rule, or **11.0** for a low-supply-voltage rule (in volts). |
+| **Notify** | How you want to be told, one or more of: **On-screen** (a message on the dashboard status line), **Phone** (a push via ntfy — see below), **Voice** (spoken aloud). |
+| **Cooldown (s)** | The shortest time, in seconds, before the same rule can fire again. This stops a value that hovers right at the limit from alerting over and over. The default is 60 seconds. |
+| **Message** | Optional free text shown and spoken when the rule fires. If you leave it blank, IcomRigControl writes a plain-language line for you, such as "SWR at or above 2.0 — now 2.3". |
+
+### 25.3 How a Rule Fires
+
+A rule fires **once** when the value first crosses into the alerting range — not continuously while it stays there. For example, an "SWR ≥ 2.0" rule fires the instant SWR climbs past 2.0; it will not fire again until SWR has dropped back below 2.0 and then crossed up again (and never sooner than the cooldown). This is deliberate: you get told when something *changes*, without a storm of repeat alerts while the condition persists.
+
+### 25.4 Getting Notified
+
+- **On-screen** shows the alert on the main dashboard's status line with a 🔔 bell. This needs nothing set up.
+- **Phone** sends a push notification through **ntfy** (a free, no-signup push service). You must first turn on push in **Settings** and set your ntfy **topic** there, and install the ntfy app on your phone subscribed to that same topic. If push is off or no topic is set, a Phone alert simply does nothing (the on-screen and voice parts still work).
+- **Voice** speaks the alert aloud. This uses the same **Voice announcements** feature as the rest of the app, so the Voice toggle (by the dashboard clock) must be on and its "alerts" option enabled, and your computer must have a working text-to-speech voice.
+
+### 25.5 Adding and Managing Rules
+
+Two buttons sit under the form:
+
+| Button | What it does |
+|---|---|
+| **Add rule** | Creates a rule from what you typed (name, metric, comparison, threshold, notify choices, cooldown, message). If the threshold box is blank or not a number, it reminds you. |
+| **Add starter rules** | Adds two ready-made, editable rules — **High SWR** (SWR ≥ 2.0, spoken) and **Low supply voltage** (supply ≤ 11.0 V, pushed to phone). It skips any whose name you already have. These thresholds are sensible starting points for a 12-volt station, not fixed rules — edit them to taste. |
+
+Each row in the list shows the rule's **Name** in bold and, underneath, a plain-language summary of what it watches and how it notifies. A rule you have switched off shows "(disabled)". Two buttons sit on the right of each row:
+
+- **Enable / Disable** — switches the rule on or off without deleting it. A disabled rule never fires.
+- **Delete** — removes the rule for good (no undo, but you can add it again).
+
+Every change is saved automatically and takes effect on the live radio immediately — you do not have to restart the app.
+
+### 25.6 Honest Limitations
+
+- Alert rules watch the radio's **meters**, which the app reads a few times a second. A very brief spike between readings can be missed; this is a monitor, not a protection circuit. For transmit safety, use the SWR guard, which acts on the radio.
+- Threshold values are your own preferences. The starter rules assume a nominal 12-volt station and a 2:1 SWR concern; your radio and setup may call for different numbers.
+- Meter *scaling* (the exact numbers behind SWR, ALC, and so on) depends on the radio; alerts on "crosses a level" are reliable, but treat an exact ALC or dBm figure as approximate until confirmed on your hardware.
+- Phone alerts need Settings → push turned on with a topic; voice alerts need the Voice feature on. Without those, the matching notify choice silently does nothing.
+
+### 25.7 Troubleshooting
+
+| Symptom | What it means | What to do |
+|---|---|---|
+| A rule never fires | The value never actually crosses the threshold, or the rule is disabled, or it is still inside its cooldown | Check the live meter on the dashboard against your threshold; confirm the row does not say "(disabled)"; lower the cooldown if you are testing. |
+| "Enter a threshold number" | The threshold box was blank or unreadable when you clicked **Add rule** | Type a plain number such as **2.0** or **11.0**, then click **Add rule** again. |
+| On-screen alerts appear but my phone gets nothing | Push is off, no ntfy topic is set, or the phone is not subscribed | In **Settings**, turn on push and set a topic; install the ntfy app and subscribe to the same topic. |
+| Nothing is spoken for a voice alert | The Voice feature is off, or the computer has no text-to-speech voice | Turn on the **Voice** toggle by the dashboard clock and enable its alerts option; confirm your OS has a working voice. |
+| The same rule keeps alerting repeatedly | The cooldown is very short and the value is flapping around the threshold | Raise the **Cooldown (s)** value for that rule, or move the threshold away from where the value normally sits. |
+
+---
+
+## 26. Field / EMCOMM Deployment Notes
 
 - Resilient local QSO logging is deliberate EMCOMM-style redundancy - your log is never dependent on any external program being available.
 - The headless server mode (section 9) is designed for exactly this kind of deployment: a Pi at the radio, reachable over 44Net/AMPRNet or a local mesh/VPN, with the operator's desktop app connecting remotely.
@@ -1760,8 +1828,9 @@ Each row in the list shows the profile's **Name** in bold and, underneath, a pla
 
 ---
 
-## 26. Revision History
+## 27. Revision History
 
+2026-12-05: Added Chapter 25, "Alerts" - a new **Alerts** button in the TOOLS & SETUP toolbar group opens a window for operator-defined meter watchers. Each rule watches one meter value (SWR, signal dBm, S-units, power %, ALC, supply voltage, or current draw) and, when it crosses an at-or-above / at-or-below threshold, notifies on-screen, by phone push (ntfy), and/or by spoken voice. Documents what a rule holds, the fire-once-on-the-edge behavior with a cooldown, the three notify paths and what each needs set up, **Add rule** / **Add starter rules** (editable High SWR ≥2.0 and Low supply voltage ≤11.0 V), per-row Enable/Disable and Delete, a live "alerts fired this session" log, how this differs from the transmit-protecting SWR guard, the honest limitations, and a troubleshooting table. Rules are read-only — they only watch and warn, never key or tune. Chapters 26 (Field / EMCOMM) and 27 (Revision History) renumbered accordingly.
 2026-12-05: Added Chapter 24, "Operating Profiles" - a new **Profiles** button in the TOOLS & SETUP toolbar group opens a window for one-click saved operating setups (name + frequency + mode + optional filter). Documents what a profile holds versus a radio memory channel, the three ways to add one (**Add profile** from the form, **Save current radio setup** to capture the live VFO, and **Add starter FT8 presets** for the standard 40/20/15/10m FT8 dial frequencies), using **Apply** (receive-only, never keys) and **Delete**, the honest limitations, and a troubleshooting table. Chapters 25 (Field / EMCOMM) and 26 (Revision History) renumbered accordingly.
 2026-12-05: Added Chapter 23, "Backup and Restore" - a new **Backup & Restore** button in the TOOLS & SETUP group opens a window that saves the whole IcomRigControl data folder (settings, QSO logs + CSVs, reference files, decoded text, and optionally the large recorded-audio folders) into one standard ZIP file you can copy to a USB stick, cloud folder, or another PC, and restores it later. Documents what each include-toggle covers, the keep-your-backup-private warning for Settings (saved passwords), the safe-merge vs. overwrite choice on restore, step-by-step backup and restore, the honest limitations (data not the program, large audio, restart needed for settings), and a troubleshooting table. Chapters 24 (Field / EMCOMM) and 25 (Revision History) renumbered accordingly.
 2026-12-05: Added Chapter 22, "SSTV Image Mode (Transmit)" - a new **SSTV Transmit** button in the DECODE & KEYER group opens a non-modal window that sends a still picture over the air as Slow-Scan Television audio, with no external software or hardware. Documents what SSTV is, the three supported modes (Martin M1, Scottie S1, Robot 36) with their sizes and send times, the Mode / Choose Image / Calibrate Drive / Send controls, a step-by-step send, how letterboxing fits a photo to the frame, the honest limitations (transmit only for now, three modes, low-drive requirement, pending a live on-air check), and a troubleshooting table. Transmit honors TX-Inhibit and the SWR guard, and the tones/timing are grounded on the N7CXI Dayton SSTV specification. Chapters 23 (Field / EMCOMM) and 24 (Revision History) renumbered accordingly.

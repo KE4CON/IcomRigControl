@@ -177,6 +177,11 @@ public class AppSettings
     // instantly ("40m FT8", "20m SSB DX"). App-side favorites, not radio memory channels.
     public List<OperatingProfile> OperatingProfiles { get; set; } = new();
 
+    // Alert rules — operator-defined meter watchers that notify on-screen / phone / voice
+    // when a value (SWR, supply voltage, S-meter, etc.) crosses a threshold. Read-only:
+    // the engine only reads meters and notifies, it never keys or tunes.
+    public List<AlertRule> AlertRules { get; set; } = new();
+
     // ── Phase 10: APRS beacon settings ──────────────────────────────────
     public string AprsCallsign { get; set; } = "";
     public int AprsSsid { get; set; } = 9; // 9 is the conventional SSID for mobile/HF APRS

@@ -1271,6 +1271,27 @@ architectural change. See memory [[feature-expansion-2026-12]].
   Transceiver.StringToModeCode accepts (LSB/USB/CW/CW-R/RTTY/RTTY-R/AM/FM/DV). 11 tests (10 helper + 1
   AppSettings JSON round-trip); suite 983 green; 0-warning; no new NuGet. User Manual new ch.24 (Field/
   EMCOMM→25, Revision History→26). NEXT: W0 #4 Alerting rules engine, then Wave 1 LICW CW trainer.
+- W0 #4 Alerting rules engine — IMPLEMENTED 2026-12-05 (last Wave 0 foundation). Operator-defined meter
+  watchers: each AlertRule watches one meter value (SWR/Signal dBm/S-units/Power%/ALC/Supply V/Current A)
+  and, when it crosses an at-or-above / at-or-below threshold, notifies via three optional sinks — on-screen
+  (dashboard status 🔔), phone push (ntfy, reusing PushEnabled/PushTopic), and spoken voice (VoiceAnnouncer).
+  READ-ONLY by design: it only reads meters and notifies, NEVER keys/tunes (that is the separate SWR guard's
+  job). CivEngine-free, all in Services. AlertRule.cs: AlertMetric/AlertOp enums; AlertRule positional record
+  (Name, Metric, Op, Threshold, Enabled, NotifyOnScreen, Push, Speak, CooldownSeconds, Message) persisted in
+  AppSettings.AlertRules like ScheduledTask/OperatingProfile; Alert record (fired alert + action flags);
+  static AlertRules helpers (MetricValue, Matches, ShouldFire [edge-trigger + cooldown], MetricLabel, Describe,
+  ComposeText, StarterRules = editable High SWR ≥2.0 + Low supply ≤11.0 V) — all PURE/unit-tested. The pure
+  AlertRuleEvaluator holds the rule set + per-rule edge/cooldown state and returns the alerts a MeterSnapshot
+  fires (fire-ONCE on the rising edge, re-arm on drop-out, cooldown gates re-fire). AlertRulesEngine (thin):
+  subscribes Transceiver.MeterUpdated, feeds the evaluator, fans out each Alert to Alerted event + PushSink +
+  SpeakSink (each best-effort, never throws into the meter loop); Raise(Alert) lets other features reuse the
+  same fan-out. VoiceAnnouncer gained a public AnnounceAlert(text) (gated by Enabled && AnnounceAlerts). UI:
+  AlertRulesViewModel + AlertRulesWindow ("Alerts" button, TOOLS & SETUP group) — add form (metric/op combos,
+  threshold, cooldown, 3 notify ToggleButtons, message), per-row Enable/Disable + Delete, Add-starter-rules,
+  live fired-alerts log; AlertRule{Describe,MetricLabel,OpLabel,ToggleText}Converters. MainWindowViewModel
+  creates the engine once in ApplySettings (wired to the same _push + _voice sinks the SWR trip uses),
+  reloads rules on every settings apply, disposes it. 20 tests; suite 1003 green; 0-warning; no new NuGet.
+  User Manual new ch.25 (Field/EMCOMM→26, Revision History→27). Wave 0 COMPLETE. NEXT: Wave 1 LICW CW trainer.
 
 ## Possible Future Features (backlog — NOT scheduled, do not build without an explicit go)
 - ROTATOR CONTROL: antenna rotator az/el control (Yaesu GS-232 / Hy-Gain protocol over serial, or

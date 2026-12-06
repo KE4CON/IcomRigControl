@@ -24,7 +24,7 @@
     {"p": "Your radio also has a few of its own built-in voice memories, which the **Keyer** window can trigger (see that chapter). The Voice Keyer here is different and complements them: it stores the recordings as ordinary sound files on your computer, so you can keep **as many messages as you like** — there is no small fixed number of slots — and the recordings travel with your computer, not the radio."},
 
     {"h1": "Opening the Voice Keyer"},
-    {"p": "On the dashboard, find the **DECODE & KEYER** group of buttons on the top toolbar and click **Voice Keyer**. A window titled **Voice Keyer** opens. It stays open alongside the dashboard, so you can watch your meters, the transmit indicator, and the waterfall while you send."},
+    {"p": "On the dashboard, find the **DECODE & KEYER** menu and click **Voice Keyer**. A window titled **Voice Keyer** opens. It stays open alongside the dashboard, so you can watch your meters, the transmit indicator, and the waterfall while you send."},
     {"screenshot": "The Voice Keyer window: the microphone picker at the top, the 'New message name' box with its Add message button, and the list of messages — each with its name, a recorded/not-recorded note, and Record, Send, and Delete buttons"},
 
     {"h1": "Set the Radio First"},

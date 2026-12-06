@@ -62,7 +62,7 @@
     {"p": "To keep things clear, this manual uses one consistent name for each part of the program:"},
     {"bullets": [
       "The main screen you land on is the **dashboard**.",
-      "A feature that opens in its own movable window (the logger, the keyer, the DX cluster, and so on) is a **window**, opened from a labeled **button** in the grouped tool toolbar across the top of the dashboard (the buttons are sorted into groups: **LOGGING**, **DECODE & KEYER**, **DX & PROPAGATION**, **REMOTE**, and **TOOLS & SETUP**).",
+      "A feature that opens in its own movable window (the logger, the keyer, the DX cluster, and so on) is a **window**, opened from a labeled **item** in the menu bar across the top of the dashboard (the items are sorted into menus: **LOGGING**, **DECODE & KEYER**, **DX & PROPAGATION**, **REMOTE**, and **TOOLS & SETUP**).",
       "A **toggle** (or toggle button) is a button that stays pushed in when on and pops out when off — its label usually tells you its state, such as 'HRD Bridge: ON'.",
       "A **field** is a box you type into; a **dropdown** is a box you pick a value from."
     ]},

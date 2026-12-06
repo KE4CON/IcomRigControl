@@ -21,7 +21,7 @@
       "callout": {
         "kind": "tip",
         "label": "In a nutshell",
-        "text": "Feld-Hell paints letters as a picture instead of sending them as data, so you read it with your own eyes. To send, open **Feld-Hell Transmit** from the **DECODE & KEYER** group, set the radio to **USB**, type a line, and click **Send**. To read, open **Feld-Hell Receive**, tune the signal onto the **Center (Hz)** tone, and click **Start** — the text scrolls across a grey strip as a picture. There is no decoded-text box and no **Save** on the receive side, because Feld-Hell is a picture mode by design."
+        "text": "Feld-Hell paints letters as a picture instead of sending them as data, so you read it with your own eyes. To send, open **Feld-Hell Transmit** from the **DECODE & KEYER** menu, set the radio to **USB**, type a line, and click **Send**. To read, open **Feld-Hell Receive**, tune the signal onto the **Center (Hz)** tone, and click **Start** — the text scrolls across a grey strip as a picture. There is no decoded-text box and no **Save** on the receive side, because Feld-Hell is a picture mode by design."
       }
     },
     {
@@ -50,7 +50,7 @@
       "h1": "Transmit: Opening The Window"
     },
     {
-      "p": "On the main dashboard, in the **DECODE & KEYER** group of the top toolbar, click **Feld-Hell Transmit**. A window titled **Feld-Hell Transmit** opens. It is non-modal, so the main dashboard — the meters, the transmit indicator, the **PTT (Push-To-Talk)** controls, and the red TX-Inhibit banner if it is on — stays visible beside it. Across the top are the **Tone** box with its **Hz** label, a **Clear** button, and a **Calibrate Drive…** button. The large dark panel below echoes what you have sent. At the bottom is the type box and the **Send** button, with a green status line underneath."
+      "p": "On the main dashboard, in the **DECODE & KEYER** menu, click **Feld-Hell Transmit**. A window titled **Feld-Hell Transmit** opens. It is non-modal, so the main dashboard — the meters, the transmit indicator, the **PTT (Push-To-Talk)** controls, and the red TX-Inhibit banner if it is on — stays visible beside it. Across the top are the **Tone** box with its **Hz** label, a **Clear** button, and a **Calibrate Drive…** button. The large dark panel below echoes what you have sent. At the bottom is the type box and the **Send** button, with a green status line underneath."
     },
     {
       "screenshot": "The Feld-Hell Transmit window: the Tone (Hz) box, the Clear and Calibrate Drive buttons, the echoed sent-text panel, the type box with the Send button, and the green status line."
@@ -130,7 +130,7 @@
       "h1": "Receive: Opening The Window"
     },
     {
-      "p": "On the main dashboard, in the **DECODE & KEYER** group, click **Feld-Hell Receive**. A window titled **Feld-Hell Receive** opens. It is non-modal, so the dashboard — the meters, the waterfall, and the tuning controls you need to find the signal — stays visible beside it, and you can tune the radio while the receive window keeps listening. Receiving never transmits, so it is always safe to leave running. Across the top are the **Start**, **Stop**, and **Clear** buttons, the **Center (Hz)** box, and a green signal hint. The large light panel below is the strip the picture scrolls across."
+      "p": "On the main dashboard, in the **DECODE & KEYER** menu, click **Feld-Hell Receive**. A window titled **Feld-Hell Receive** opens. It is non-modal, so the dashboard — the meters, the waterfall, and the tuning controls you need to find the signal — stays visible beside it, and you can tune the radio while the receive window keeps listening. Receiving never transmits, so it is always safe to leave running. Across the top are the **Start**, **Stop**, and **Clear** buttons, the **Center (Hz)** box, and a green signal hint. The large light panel below is the strip the picture scrolls across."
     },
     {
       "screenshot": "The Feld-Hell Receive window: the Start, Stop, and Clear buttons, the Center (Hz) box, the green \"Signal present / No signal\" hint, and the light strip where the dot-raster text scrolls."

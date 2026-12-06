@@ -19,7 +19,7 @@
       "callout": {
         "kind": "tip",
         "label": "In a nutshell",
-        "text": "Open the **Backup and Restore** window from the **Backup & Restore** button in the **TOOLS & SETUP** group. To save a copy of everything, tick the parts you want in **What to include** and click **Create Backup…** — you get one **ZIP** file you can keep on a USB stick or in a cloud folder. To bring it back on a new computer or after a mishap, click **Restore from Backup…** and pick that file. By default a restore only fills in what's missing; turn on **Overwrite my current files** for a true put-it-back-exactly restore."
+        "text": "Open the **Backup and Restore** window from the **Backup & Restore** item in the **TOOLS & SETUP** menu. To save a copy of everything, tick the parts you want in **What to include** and click **Create Backup…** — you get one **ZIP** file you can keep on a USB stick or in a cloud folder. To bring it back on a new computer or after a mishap, click **Restore from Backup…** and pick that file. By default a restore only fills in what's missing; turn on **Overwrite my current files** for a true put-it-back-exactly restore."
       }
     },
     {
@@ -42,7 +42,7 @@
       "h1": "Opening The Window"
     },
     {
-      "p": "On the main dashboard, look at the grouped toolbar across the top. In the **TOOLS & SETUP** group, click **Backup & Restore** (it sits right next to **Settings**). A window titled **Backup and Restore** opens."
+      "p": "On the main dashboard, look at the menu bar across the top. In the **TOOLS & SETUP** menu, click **Backup & Restore** (it sits right next to **Settings**). A window titled **Backup and Restore** opens."
     },
     {
       "p": "Across the window, from top to bottom, you will see: a **Data folder:** line showing where your data lives; a **What to include** box with five toggle buttons; a **Create a backup** box with the **Create Backup…** button; a **Restore from a backup** box with an **Overwrite my current files** toggle and the **Restore from Backup…** button; and a green status line at the very bottom that tells you what happened."
@@ -138,7 +138,7 @@
     },
     {
       "steps": [
-        "Click **Backup & Restore** in the **TOOLS & SETUP** group. The window opens.",
+        "Click **Backup & Restore** in the **TOOLS & SETUP** menu. The window opens.",
         "In **What to include**, leave the four defaults on (or turn **Recorded audio (large)** on too if you want your recordings).",
         "Click **Create Backup…**. A standard \"Save backup as\" window appears, with a file name already filled in like `IcomRigControl-backup-20261205-143000.ircbackup.zip`. The numbers are the date and time, so every backup gets its own unique name.",
         "Choose where to save it. A USB (Universal Serial Bus) flash drive, an external drive, or a cloud-synced folder (OneDrive, iCloud Drive, Dropbox) is ideal — the whole point of a backup is that it survives if your computer does not. Click **Save**.",

@@ -20,7 +20,7 @@
       "callout": {
         "kind": "tip",
         "label": "In a nutshell",
-        "text": "Click **Beacons** in the **DX & PROPAGATION** group of the top toolbar. A window opens that always knows which of 18 worldwide beacon stations is transmitting this very second. Click a band button — **20m**, **17m**, **15m**, **12m**, or **10m** — and IcomRigControl tunes your radio to that beacon frequency in CW so you can listen. As each beacon comes around, the window reads your S-meter and colors a table: green means you're hearing that part of the world strongly, red means barely, gray means not at all. Click **🗺 World map** to see the same thing drawn on a map of the globe. In plain terms, it tells you where on Earth the band is open right now."
+        "text": "Click **Beacons** in the **DX & PROPAGATION** menu. A window opens that always knows which of 18 worldwide beacon stations is transmitting this very second. Click a band button — **20m**, **17m**, **15m**, **12m**, or **10m** — and IcomRigControl tunes your radio to that beacon frequency in CW so you can listen. As each beacon comes around, the window reads your S-meter and colors a table: green means you're hearing that part of the world strongly, red means barely, gray means not at all. Click **🗺 World map** to see the same thing drawn on a map of the globe. In plain terms, it tells you where on Earth the band is open right now."
       }
     },
     {
@@ -218,7 +218,7 @@
       "h1": "Opening The Window"
     },
     {
-      "p": "On the main dashboard, find the **DX & PROPAGATION** group in the top toolbar and click **Beacons**. A window titled **NCDXF Beacon Monitor** opens. It is non-modal — it stays open beside your main dashboard, so your meters, PTT indicator, and TX-Inhibit banner all stay visible while you watch the beacons."
+      "p": "On the main dashboard, find the **DX & PROPAGATION** menu and click **Beacons**. A window titled **NCDXF Beacon Monitor** opens. It is non-modal — it stays open beside your main dashboard, so your meters, PTT indicator, and TX-Inhibit banner all stay visible while you watch the beacons."
     },
     {
       "screenshot": "The NCDXF Beacon Monitor window: the “Transmitting now” banner with its “Next in” countdown, the 20m/17m/15m/12m/10m band buttons, the color legend (strong/fair/weak/none), the 18-row beacon table with its #, Call, Location, Region and Best signal (session) columns, and the Stop tuning, Reset signals and 🗺 World map buttons along the bottom."

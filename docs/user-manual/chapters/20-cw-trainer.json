@@ -52,7 +52,7 @@
       "h1": "Opening The Window"
     },
     {
-      "p": "On the dashboard toolbar, find the **DECODE & KEYER** group and click **CW Trainer**. A window titled **CW Trainer (LICW method)** opens. It is non-modal, so you can leave it open or close it freely while you do other things. At the top are the **Lesson** and **Mode** drop-downs and the **Characters so far** line; below them a row of speed and shape controls; then the large **Type what you hear** box; and at the bottom the **Play**, **Play again**, **Reveal & check**, and **Practice my misses** buttons with a status line and a short tip."
+      "p": "On the dashboard menu bar, find the **DECODE & KEYER** menu and click **CW Trainer**. A window titled **CW Trainer (LICW method)** opens. It is non-modal, so you can leave it open or close it freely while you do other things. At the top are the **Lesson** and **Mode** drop-downs and the **Characters so far** line; below them a row of speed and shape controls; then the large **Type what you hear** box; and at the bottom the **Play**, **Play again**, **Reveal & check**, and **Practice my misses** buttons with a status line and a short tip."
     },
     {
       "screenshot": "The CW Trainer (LICW method) window: the Lesson and Mode drop-downs with the Characters so far line, the Character WPM / Effective WPM / Pitch (Hz) / Groups / Group length controls, the Type what you hear box, and the Play, Play again, Reveal & check, and Practice my misses buttons."

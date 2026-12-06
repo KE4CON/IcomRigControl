@@ -20,7 +20,7 @@
       "callout": {
         "kind": "tip",
         "label": "In a nutshell",
-        "text": "Your radio has one control cable, and only one program can hold it at a time. The easiest fix is to let IcomRigControl own the radio and serve it to the others over the network (the **Rig Server**). The **Companion Programs** window — the **Companion Programs** button in the **REMOTE** group of the top toolbar — finds your station software, launches it, and for WSJT-X writes its settings to point at IcomRigControl automatically. A few old Windows programs can only talk to a serial port; for those, the **Advanced: CAT port sharing (com0com)…** button writes the exact scripts to split one cable into several. Sharing your __log__ between programs needs none of this."
+        "text": "Your radio has one control cable, and only one program can hold it at a time. The easiest fix is to let IcomRigControl own the radio and serve it to the others over the network (the **Rig Server**). The **Companion Programs** window — the **Companion Programs** menu item in the **REMOTE** menu — finds your station software, launches it, and for WSJT-X writes its settings to point at IcomRigControl automatically. A few old Windows programs can only talk to a serial port; for those, the **Advanced: CAT port sharing (com0com)…** button writes the exact scripts to split one cable into several. Sharing your __log__ between programs needs none of this."
       }
     },
     {
@@ -64,7 +64,7 @@
       "h1": "The Companion Programs Window"
     },
     {
-      "p": "Rather than opening and setting up each program by hand, the dashboard gathers it all in one place. On the top toolbar, find the **REMOTE** group and click **Companion Programs**. A window titled **Companion Programs** opens. It finds your station software on your computer, launches it, and — for WSJT-X — writes its settings to point at IcomRigControl automatically."
+      "p": "Rather than opening and setting up each program by hand, the dashboard gathers it all in one place. On the menu bar, find the **REMOTE** menu and click **Companion Programs**. A window titled **Companion Programs** opens. It finds your station software on your computer, launches it, and — for WSJT-X — writes its settings to point at IcomRigControl automatically."
     },
     {
       "screenshot": "The Companion Programs window: a header with the “Rig address to enter” (for example 127.0.0.1:4532) and the “Advanced: CAT port sharing (com0com)…” button at the top, then one card per program, each with a Program file box, a Re-detect button, a Launch button, the per-program note, and a status line."
@@ -158,7 +158,7 @@
     },
     {
       "steps": [
-        "Start IcomRigControl, connect to your radio, and open the **Rig Server** window (REMOTE group) and click Start so the server is actually running.",
+        "Start IcomRigControl, connect to your radio, and open the **Rig Server** window (REMOTE menu) and click Start so the server is actually running.",
         "**Close WSJT-X** if it is open. WSJT-X rewrites its settings when it closes, which would undo the change.",
         "On the WSJT-X card, click **Point WSJT-X at IcomRigControl**. The status line reports the backup file name, or what to fix.",
         "Start WSJT-X. Open **Settings → Radio** and set **PTT Method** to **CAT** (the one thing the button deliberately does not change).",

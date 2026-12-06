@@ -5,7 +5,7 @@
   "in_this_chapter": [
     "The dashboard at a glance",
     "The two warning banners",
-    "The grouped tool toolbar",
+    "The menu bar",
     "The clock, ID timer, and Voice row",
     "The VFO head: model badge, frequency, and mode",
     "The tuning dial and frequency entry",
@@ -17,12 +17,12 @@
     "Troubleshooting"
   ],
   "blocks": [
-    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "The dashboard is laid out like the front panel of a real radio. Across the **top** is a toolbar of buttons — sorted into five groups — that opens every other feature in its own window, with the clock and a couple of toggles on the right. Below that is the **VFO head**: a colored badge naming your radio, the big frequency readout, the mode, a round **tuning dial**, a frequency-entry box, and the transmit/power buttons. The large **spectrum waterfall** is the centerpiece and takes up most of the window. Under it is a strip of six meters. At the very bottom is a collapsible **Radio Controls** drawer holding modes, bands, levels, and function switches; collapse it and the waterfall grows to fill nearly the whole window. This chapter names every one of these."}},
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "The dashboard is laid out like the front panel of a real radio. Across the **top** is a **menu bar** — five menus, one per group — that opens every other feature in its own window, with the clock and a couple of toggles on the right. Below that is the **VFO head**: a colored badge naming your radio, the big frequency readout, the mode, a round **tuning dial**, a frequency-entry box, and the transmit/power buttons. The large **spectrum waterfall** is the centerpiece and takes up most of the window. Under it is a strip of six meters. At the very bottom is a collapsible **Radio Controls** drawer holding modes, bands, levels, and function switches; collapse it and the waterfall grows to fill nearly the whole window. This chapter names every one of these."}},
 
     {"h1": "The Dashboard at a Glance"},
     {"p": "When IcomRigControl opens, you land on the **dashboard** — the main screen, styled like a transceiver's front panel. Unlike an ordinary scrolling form, it is arranged in fixed rows so the parts you watch while operating — the frequency, the waterfall, and the meters — are always on screen. The **waterfall is the hero**: it is given every spare pixel, and the radio's knobs and switches live in a drawer at the bottom that you can collapse to let the waterfall grow even larger."},
-    {"p": "The reading order from top to bottom is: warning banners, the grouped tool toolbar (with the clock on its right), the **VFO head** (model badge, frequency, mode, tuning dial, frequency entry, and the transmit/power buttons), the spectrum scope, the meter strip, and the collapsible **Radio Controls** drawer."},
-    {"screenshot": "The full front-panel dashboard with each region labeled from top to bottom: the warning-banner area, the grouped tool toolbar with the clock at its right, the VFO head (radio-model badge, big frequency readout, mode, the round tuning dial, the frequency-entry box, and the PTT/Power/Receive-Only buttons), the large spectrum waterfall, the six-meter strip, the Radio Controls drawer toggle, and the open drawer"},
+    {"p": "The reading order from top to bottom is: warning banners, the menu bar (with the clock on its right), the **VFO head** (model badge, frequency, mode, tuning dial, frequency entry, and the transmit/power buttons), the spectrum scope, the meter strip, and the collapsible **Radio Controls** drawer."},
+    {"screenshot": "The full front-panel dashboard with each region labeled from top to bottom: the warning-banner area, the menu bar with the clock chip at its right, the VFO head (radio-model badge, big frequency readout, mode, the round tuning dial, the frequency-entry box, and the PTT/Power/Receive-Only buttons), the large spectrum waterfall, the six-meter strip, the Radio Controls drawer toggle, and the open drawer"},
     {"callout": {"kind": "note", "label": "The colors mean something.", "text": "Across the dashboard, bright **accent-colored** numbers are live readings from the radio, blue text is secondary information, and gray text is a label or a quiet status message. **Red** always means transmit is blocked; **orange** means 'do something now' (identify). The exact accent and background colors depend on the theme you choose in Settings, but the meaning of each color stays the same."}},
 
     {"h1": "The Two Warning Banners"},
@@ -32,11 +32,11 @@
       "**The orange identify banner** reads **📢 IDENTIFY YOUR STATION — 10-minute FCC ID is due** and carries an **Identified** button. It appears when the station-identification timer counts down to zero. Click **Identified** once you have given your callsign, and it resets. (**FCC** is the United States Federal Communications Commission; its rule §97.119 requires you to identify at least every ten minutes.)"
     ]},
 
-    {"h1": "The Grouped Tool Toolbar"},
-    {"p": "Across the top of the window is the **tool toolbar** — the doorways to every feature that opens in its own window. The buttons are sorted into five labeled groups so you can find things by what they do. Each button opens a **non-modal** window, meaning the dashboard stays visible and working beside it, so your meters, the waterfall, and the Receive-Only banner are always in view while you use another feature."},
-    {"p": "Here is every button, by group, and the chapter that covers it. Two of them — **D-STAR** and **GPS / D-PRS** — appear only when the selected radio is an IC-705, because they use that radio's hardware."},
+    {"h1": "The Menu Bar"},
+    {"p": "Across the top of the window is the **menu bar** — the doorways to every feature that opens in its own window. The features are sorted into five labeled menus so you can find things by what they do. Click a menu to drop it down, then click an item to open that feature in a **non-modal** window, meaning the dashboard stays visible and working beside it, so your meters, the waterfall, and the Receive-Only banner are always in view while you use another feature."},
+    {"p": "Here is every item, by menu, and the chapter that covers it. Two of them — **D-STAR** and **GPS / D-PRS** — appear in the **DECODE & KEYER** menu only when the selected radio is an IC-705, because they use that radio's hardware."},
     {"table": {
-      "headers": ["Group", "Button", "What it opens"],
+      "headers": ["Menu", "Item", "What it opens"],
       "widths": [1.4, 1.7, 3.4],
       "rows": [
         ["LOGGING", "QSO Logger", "Your contact logbook"],
@@ -73,10 +73,10 @@
         ["TOOLS & SETUP", "Settings", "All program settings (including the theme)"]
       ]
     }},
-    {"callout": {"kind": "tip", "label": "You can open several at once.", "text": "Because each feature opens in its own window and the dashboard keeps running, you can have, say, the DX Cluster, the QSO Logger, and the Band DVR all open together and arrange them around your screen however suits you. If a feature window slips behind the dashboard, bring it back with your system's window switcher, or close and reopen it from its button."}},
+    {"callout": {"kind": "tip", "label": "You can open several at once.", "text": "Because each feature opens in its own window and the dashboard keeps running, you can have, say, the DX Cluster, the QSO Logger, and the Band DVR all open together and arrange them around your screen however suits you. If a feature window slips behind the dashboard, bring it back with your system's window switcher, or close and reopen it from its menu item."}},
 
     {"h1": "The Clock, ID Timer, and Voice Row"},
-    {"p": "At the right end of the toolbar row is a small stack of time and voice controls."},
+    {"p": "At the right of the menu bar sits the **clock chip** (local time over UTC); directly beneath it is a small row of time and voice controls. The clock chip is sized so the menu bar on its left matches its height, keeping the top of the window a tidy pair of equal bars."},
     {"table": {
       "headers": ["Control", "What it shows / does"],
       "widths": [2.1, 4.4],
@@ -93,7 +93,7 @@
     {"p": "The clock, the ID timer, and the voice announcer each have their own section or chapter later; here you only need to know where they live."},
 
     {"h1": "The VFO Head: Model Badge, Frequency, and Mode"},
-    {"p": "Below the toolbar is the **VFO head** — the panel that shows where the radio is tuned. (**VFO** stands for Variable Frequency Oscillator, radio shorthand for the current operating frequency.) Reading down the left side:"},
+    {"p": "Below the menu bar is the **VFO head** — the panel that shows where the radio is tuned. (**VFO** stands for Variable Frequency Oscillator, radio shorthand for the current operating frequency.) Reading down the left side:"},
     {"bullets": [
       "**The radio-model badge** — a small accent-colored tag naming the radio the program is set up for, such as **IC-705** or **IC-7300**. It is there so you can see at a glance that you are running the program for the correct radio. You choose the model in Settings; changing it takes effect on restart.",
       "**The frequency readout** — your frequency in large digits, in the theme's accent color. This is the headline number.",
@@ -149,7 +149,7 @@
     }},
 
     {"h1": "The Radio Controls Drawer"},
-    {"p": "At the very bottom is a wide toggle button reading **⚙  Radio Controls  ·  modes · bands · levels · functions**. Click it to open or close the **Radio Controls drawer** — the panel that holds the radio's knobs and switches. It starts collapsed so the waterfall fills the window; open it when you want to change a setting, then collapse it again. If the drawer is taller than its space, it scrolls on its own, so it never swallows the whole window."},
+    {"p": "At the very bottom is a wide toggle bar that spells out what it does. While the drawer is closed it reads **▸  Show Radio Controls  ·  modes · bands · levels · functions   —   click to expand**; once open it reads **▾  Hide Radio Controls  ·  modes · bands · levels · functions**. Click it to open or close the **Radio Controls drawer** — the panel that holds the radio's knobs and switches. It has an accent-colored outline so it's clear it is a control you click, not just a label. It starts collapsed so the waterfall fills the window; open it when you want to change a setting, then collapse it again. If the drawer is taller than its space, it scrolls on its own, so it never swallows the whole window."},
     {"p": "Inside the drawer, from top to bottom:"},
     {"bullets": [
       "**MODE** — a row of mode buttons (USB, LSB, CW, FM, and so on); click one to switch the radio's mode.",
@@ -170,11 +170,11 @@
     {"bullets": [
       "**\"The numbers are all zero or not moving.\"** You're either in Demo mode without a radio, or not connected. Check the status message by the mode, and see the Getting Connected chapter.",
       "**\"A transmit control seems dead.\"** If the red **TRANSMIT INHIBITED** banner is showing, Receive-Only is on and all transmit is blocked — turn it off in the transmit row.",
-      "**\"The waterfall is tiny / I can't see a control.\"** The Radio Controls drawer may be open and crowding the window; collapse it with the **⚙ Radio Controls** toggle to give the waterfall room, or open it to reach a control that's hidden.",
+      "**\"The waterfall is tiny / I can't see a control.\"** The Radio Controls drawer may be open and crowding the window; collapse it with the **Hide Radio Controls** toggle bar to give the waterfall room, or click **Show Radio Controls** to reach a control that's hidden.",
       "**\"The tuning dial doesn't do anything.\"** Drag around the knob rather than clicking once, confirm you're connected to a real radio (not Demo mode), and check the step size (10 Hz moves very slowly).",
       "**\"The frequency box didn't change the radio.\"** Type the frequency (megahertz with a decimal is easiest, e.g. `14.074`) and click **Set Freq**; confirm you're connected to a real radio and that the frequency is one the selected radio can reach.",
       "**\"The badge shows the wrong radio.\"** Open **Settings**, pick the correct model, and restart the program — the badge and the band list follow the model you choose.",
-      "**\"A feature button is missing.\"** The **D-STAR** and **GPS / D-PRS** buttons appear only when the selected radio is an IC-705; choose the IC-705 in Settings to see them."
+      "**\"A feature is missing from a menu.\"** The **D-STAR** and **GPS / D-PRS** items (in the **DECODE & KEYER** menu) appear only when the selected radio is an IC-705; choose the IC-705 in Settings to see them."
     ]},
     {"p": "Now that every part of the dashboard has a name, the next chapter makes sure you're connected to your radio — or comfortable in Demo mode — before we start operating."}
   ]

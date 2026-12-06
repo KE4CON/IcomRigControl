@@ -21,7 +21,7 @@
       "callout": {
         "kind": "tip",
         "label": "In a nutshell",
-        "text": "If your radio is an IC-705, a **D-STAR** button appears in the **DECODE & KEYER** group of the top toolbar. Click it to open a window where you type your call signs and a short message, send them to the radio, switch the radio to **DV** mode, and watch who is calling you. For a simple local contact, click **Simplex CQ**, then **Set TX Calls**, then **Switch radio to DV mode**, and talk. This window appears only for the IC-705 — the IC-7300 and IC-7300MK2 do not have D-STAR."
+        "text": "If your radio is an IC-705, a **D-STAR** item appears in the **DECODE & KEYER** menu. Click it to open a window where you type your call signs and a short message, send them to the radio, switch the radio to **DV** mode, and watch who is calling you. For a simple local contact, click **Simplex CQ**, then **Set TX Calls**, then **Switch radio to DV mode**, and talk. This window appears only for the IC-705 — the IC-7300 and IC-7300MK2 do not have D-STAR."
       }
     },
     {
@@ -86,7 +86,7 @@
       "h1": "Opening The Window"
     },
     {
-      "p": "First, make sure the program is set to the IC-705. The radio model is chosen in **Settings**, and it takes effect after you restart the program; the model badge at the top of the main window should read **IC-705**. Then click **D-STAR** in the **DECODE & KEYER** group of the top toolbar. A window titled **D-STAR (DV) — IC-705** opens. It is non-modal, so it stays open beside your main dashboard and you can keep using everything else."
+      "p": "First, make sure the program is set to the IC-705. The radio model is chosen in **Settings**, and it takes effect after you restart the program; the model badge at the top of the main window should read **IC-705**. Then click **D-STAR** in the **DECODE & KEYER** menu. A window titled **D-STAR (DV) — IC-705** opens. It is non-modal, so it stays open beside your main dashboard and you can keep using everything else."
     },
     {
       "screenshot": "The D-STAR (DV) — IC-705 window: the Switch radio to DV mode button at top, the MY call sign box with its note box and Set MY Call button, the TX routing call signs area with UR/RPT1/RPT2 and the Set TX Calls and Simplex CQ buttons, the TX message box with Set Message, and the Received (DV) panel with Caller/Called/Repeaters/Message, Read last RX, and the Auto RX toggle"
@@ -229,7 +229,7 @@
     },
     {
       "steps": [
-        "Confirm the model badge at the top of the main window reads **IC-705**, then click **D-STAR** in the **DECODE & KEYER** group.",
+        "Confirm the model badge at the top of the main window reads **IC-705**, then click **D-STAR** in the **DECODE & KEYER** menu.",
         "Type your call sign in the **MY call sign (your own)** box (and an optional note), then click **Set MY Call**.",
         "Click **Simplex CQ**, then click **Set TX Calls**.",
         "Optional: type a short **TX message** and click **Set Message**.",

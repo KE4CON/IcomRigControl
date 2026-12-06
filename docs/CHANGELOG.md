@@ -8,6 +8,24 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-05
 
+### Alerts — operator-defined meter watchers (Wave 0 #4)
+
+Added an **Alerts** button (TOOLS & SETUP group) that opens an **Alerts** window where you set rules that
+watch the radio's meters and warn you when a value crosses a limit.
+
+- Each rule watches one meter value — **SWR**, signal (dBm), S-units, power %, ALC, **supply voltage**, or
+  current draw — and fires when it rises **at or above** or falls **at or below** your threshold.
+- Three ways to be told: **on-screen** (dashboard status line), **phone** (push via ntfy, using the topic
+  set in Settings), and **voice** (spoken aloud using the Voice feature). Pick any combination per rule.
+- A rule fires **once** when the value first crosses the limit and re-arms when it drops back; a per-rule
+  **cooldown** (default 60 s) stops repeat alerts while a value hovers at the threshold.
+- Per-row **Enable / Disable** and **Delete**, an **Add starter rules** button (editable High SWR ≥ 2.0 and
+  Low supply voltage ≤ 11.0 V), and a live log of alerts fired this session.
+- Read-only by design: alert rules only watch and warn — they never key or tune the radio. (That is the
+  separate SWR guard's job, which acts on the radio to protect the finals.)
+- Completes **Wave 0** of the feature expansion. Documented in User Manual Chapter 25. 20 new tests
+  (1003 total green); 0-warning build; no new dependencies.
+
 ### Operating profiles — one-click band/mode favorites (Wave 0 #3)
 
 Added a **Profiles** button (TOOLS & SETUP group) that opens an **Operating Profiles** window: named

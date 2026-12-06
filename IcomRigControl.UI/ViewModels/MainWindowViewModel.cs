@@ -26,6 +26,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     private readonly BandRecorder _bandRecorder;
     private readonly ScopeRecorder _scopeRecorder;
     private SwrProtection? _swrProtection;
+    private AlertRulesEngine? _alertEngine;
     private Scheduler? _scheduler;
     private readonly PushNotifier _push = new(new HttpClient());
     private readonly VoiceAnnouncer _voice;
@@ -465,6 +466,26 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
         _swrProtection.Enabled = settings.SwrGuardEnabled;
         _swrProtection.Threshold = settings.SwrGuardThreshold;
 
+        // Operator alert rules: a read-only meter watcher that notifies on-screen / phone /
+        // voice. Created once, wired to the same push + voice sinks the SWR guard uses, then
+        // reloaded with the current rule set on every settings apply.
+        if (_alertEngine is null)
+        {
+            _alertEngine = new AlertRulesEngine(_transceiver);
+            _alertEngine.Alerted += a => Dispatcher.UIThread.Post(() =>
+            {
+                if (a.NotifyOnScreen) StatusMessage = $"🔔 {a.Text}";
+            });
+            _alertEngine.SpeakSink = a => _voice.AnnounceAlert(a.Text);
+            _alertEngine.PushSink = async a =>
+            {
+                var s = _settingsService.Load();
+                if (s.PushEnabled && !string.IsNullOrWhiteSpace(s.PushTopic))
+                    await _push.SendAsync(s.PushTopic, a.RuleName, a.Text);
+            };
+        }
+        _alertEngine.SetRules(settings.AlertRules);
+
         // Scheduled station actions (nets / unattended operation).
         if (_scheduler is null)
         {
@@ -855,6 +876,23 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
         new Views.OperatingProfilesWindow { DataContext = vm }.Show();
     }
 
+    [RelayCommand]
+    private void OpenAlerts()
+    {
+        // The engine is created in ApplySettings; ensure it exists before opening.
+        if (_alertEngine is null) ApplySettings(_settingsService.Load());
+
+        var vm = new AlertRulesViewModel(_settingsService, rules => _alertEngine?.SetRules(rules));
+        var window = new Views.AlertRulesWindow { DataContext = vm };
+
+        // Bridge live alerts into the window's log while it is open.
+        void OnAlerted(Alert a) => Dispatcher.UIThread.Post(() => vm.OnAlertFired(a));
+        if (_alertEngine is not null) _alertEngine.Alerted += OnAlerted;
+        window.Closed += (_, _) => { if (_alertEngine is not null) _alertEngine.Alerted -= OnAlerted; };
+
+        window.Show();
+    }
+
     // Executes a scheduled task's action against the live services.
     private async Task RunScheduledTaskAsync(ScheduledTask t)
     {
@@ -1136,6 +1174,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
         // subscriptions BEFORE the Transceiver, so their callbacks stop firing first.
         _scheduler?.Dispose();
         _swrProtection?.Dispose();
+        _alertEngine?.Dispose();
         _voice.Dispose();
         _scopeRecorder.Dispose();
         _bandRecorder.Dispose();

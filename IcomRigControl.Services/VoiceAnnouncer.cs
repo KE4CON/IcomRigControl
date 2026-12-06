@@ -89,6 +89,12 @@ public sealed class VoiceAnnouncer : IDisposable
         if (Enabled && AnnounceAlerts) Say(SpeechPhrases.NewEntity(entity, callsign));
     }
 
+    /// <summary>Speak an operator alert-rule line (gated by the alerts flag).</summary>
+    public void AnnounceAlert(string text)
+    {
+        if (Enabled && AnnounceAlerts && !string.IsNullOrWhiteSpace(text)) Say(text);
+    }
+
     // Fire-and-forget speak (for event handlers); never throws.
     private void Say(string text) => _ = SayAsync(text);
 

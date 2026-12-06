@@ -1,0 +1,166 @@
+{
+  "order": 35,
+  "title": "The HF APRS Station",
+  "subtitle": "Decoding HF APRS packets off the air, seeing who's beaconing, and exchanging short text messages — all from the radio's receive audio.",
+  "in_this_chapter": [
+    "What HF APRS is",
+    "What this window does (and doesn't)",
+    "Setting the radio up first",
+    "Opening the window",
+    "Starting and stopping receive",
+    "The station list",
+    "The aprs.fi button — your map",
+    "The Messages panel",
+    "Sending a message",
+    "Auto-ACK",
+    "Phone alerts for messages",
+    "The status line",
+    "Why HF APRS is different from VHF",
+    "VHF/UHF APRS and the IC-705 (use APRS-Command)",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Put the radio on an HF APRS frequency in **USB** (for example **10.1476 MHz** on 30 meters or **14.1000 MHz** on 20 meters), open the **HF APRS** window, and click **Start Receive**. IcomRigControl listens to the radio's receive audio, decodes the 300-baud packets, and lists each station it hears — callsign, position, and comment. Click a station's **aprs.fi** button to see it on a map in your browser, and use the **Messages** panel to send and receive short text messages. It's a receive-and-message monitor; it has no radio controls of its own (the main dashboard still drives the radio)."}},
+
+    {"h1": "What HF APRS Is"},
+    {"p": "APRS stands for **Automatic Packet Reporting System** — a ham-radio mode where stations send short digital bursts carrying their position, a symbol (car, home, weather station, and so on), and a brief comment, so everyone listening can see who's out there and where. On VHF it's the familiar '2-meter APRS' with its maps and trackers. On HF it works the same way but slower — **300 baud** instead of 1200 — so the weak, fluttery signals that HF delivers can still be decoded. HF APRS lets position reports travel hundreds or thousands of miles, far beyond VHF's local range, which is why it's valued for long-haul tracking and emergency communications."},
+    {"p": "IcomRigControl includes a complete, self-contained HF APRS **receiver** and simple **messaging** terminal. It needs no external TNC (terminal node controller) or separate modem program — it decodes the packets itself from the radio's receive audio, using the same software modem that sends the APRS beacon (covered in the next chapter)."},
+
+    {"h1": "What This Window Does (and Doesn't)"},
+    {"p": "It helps to be clear up front about this window's role:"},
+    {"bullets": [
+      "**It does** decode HF APRS packets off the air and list the stations it hears, show each station's position and comment, link each one to a map, and let you send and receive short APRS text messages.",
+      "**It doesn't** have any radio controls of its own — no tuning, no mode buttons, no meters. Those live on the main dashboard, which stays open beside this window and drives the same radio.",
+      "**It doesn't** include an in-app map, digipeating, an internet gateway (igate), or telemetry. On HF those aren't needed; the per-station **aprs.fi** link is the map, and the heavy APRS-network machinery belongs on VHF."
+    ]},
+    {"callout": {"kind": "note", "label": "It's a monitor you keep open alongside the dashboard.", "text": "The window opens non-modal — the main dashboard (big frequency readout, meters, PTT, the red transmit-inhibit banner) stays fully visible and usable next to it. Tune and set the mode on the dashboard; watch and message here."}},
+
+    {"h1": "Setting the Radio Up First"},
+    {"p": "Because this window decodes the radio's **receive audio**, the radio has to be tuned to an HF APRS frequency and set to the right mode before anything will decode. Do this on the main dashboard:"},
+    {"steps": [
+      "Tune to an HF APRS calling frequency. The window's own reminder lists the common ones: **30 m — 10.1476 MHz** and **20 m — 14.1000 MHz**. (30 meters is the busiest HF APRS band in much of the world.)",
+      "Set the mode to **USB** (upper sideband). HF APRS uses USB, like most HF digital modes.",
+      "Make sure the radio's receive audio is reaching the computer over the USB sound-card connection (the same connection the CW and RTTY decoders use)."
+    ]},
+    {"callout": {"kind": "important", "label": "Right frequency, right mode, or nothing decodes.", "text": "If the radio is on the wrong frequency, in the wrong mode (LSB, AM, CW instead of USB), or tuned even a little off, the packets won't decode and the station list stays empty — exactly as a human couldn't read a signal that isn't tuned in. Confirm **USB** and the exact APRS frequency on the dashboard first. HF APRS is also a quiet mode: you may wait a while between packets even when everything is set correctly."}},
+
+    {"h1": "Opening the Window"},
+    {"p": "On the dashboard, click **HF APRS**. A window titled **HF APRS** opens. Across the top are the **Start Receive** and **Stop** buttons with a frequency reminder; the large middle area is the live **station list**; below that is the **Messages** panel; and a status line runs along the bottom."},
+    {"screenshot": "The HF APRS window: the Start Receive / Stop buttons with the frequency reminder, the station list (Heard / Station / Position / Info-Comment columns with an aprs.fi button per row), the Messages panel with the To/Message boxes, Send, and Auto-ACK, and the green status line at the bottom"},
+
+    {"h1": "Starting and Stopping Receive"},
+    {"steps": [
+      "With the radio tuned and in USB, click **Start Receive**. The status line changes to **'Receiving HF APRS. Decoded stations appear below.'** and the button grays out (you're now receiving).",
+      "Leave it running. As packets come in and decode, stations appear in the list and messages in the Messages panel.",
+      "Click **Stop** when you're done; the status line reads **'Stopped.'** and Start Receive becomes available again."
+    ]},
+    {"callout": {"kind": "note", "label": "Before you start, the status line tells you what to do.", "text": "Until you click Start Receive, the status reads: 'Not receiving. Put the radio on an HF APRS frequency (e.g. 10.1476 or 14.1000 MHz USB) and Start.' — a built-in reminder of the two things that have to be right (frequency and mode) for decoding to work."}},
+
+    {"h1": "The Station List"},
+    {"p": "The large table in the middle is the heart of the window: **one row per station**, updated in place each time that station is heard again (so the list doesn't fill with duplicates). Newly heard stations appear at the top. The columns are:"},
+    {"table": {
+      "headers": ["Column", "Shows"],
+      "widths": [1.4, 5.1],
+      "rows": [
+        ["Heard", "The local time the station was last decoded (HH:MM:SS) — so you can tell who's active now versus heard a while ago."],
+        ["Station", "The station's callsign, including its SSID if it has one (for example KE4CON-9). Shown in green."],
+        ["Position", "The decoded latitude and longitude, if the packet carried a position (for example 35.1234, -84.5678). Blank for a station that sent only a message or status."],
+        ["Info / Comment", "The station's comment text (for a position report) or the raw information field (for other packet types) — often a name, a note, or equipment info."],
+        ["aprs.fi", "A button that opens that station on the aprs.fi map website in your browser (see below)."]
+      ]
+    }},
+    {"p": "As a station beacons repeatedly, its row's **Heard** time ticks forward and its position and comment update, so the list always reflects the latest you've decoded from each one."},
+
+    {"h1": "The aprs.fi Button — Your Map"},
+    {"p": "IcomRigControl deliberately has no built-in map. Instead, each station row has an **aprs.fi** button. Click it and your web browser opens **aprs.fi** — the popular public APRS map website — zoomed to that exact callsign, so you can see where the station is, its track, and its history on a real map."},
+    {"callout": {"kind": "tip", "label": "Why aprs.fi works for HF too.", "text": "You might expect a website to only know about VHF APRS, but HF APRS stations are gatewayed onto the internet by the same igate stations that handle VHF — so aprs.fi genuinely shows HF stations. That's why the per-station link is a real, useful map substitute, not a compromise: it gives you a full world map, with zero map code to maintain in the app and nothing to load when you're offline in the field."}},
+    {"steps": [
+      "Find the station you want in the list.",
+      "Click its **aprs.fi** button.",
+      "Your default browser opens aprs.fi focused on that callsign. (This needs an internet connection; the decoding itself does not.)"
+    ]},
+
+    {"h1": "The Messages Panel"},
+    {"p": "Below the station list is the **Messages** panel — a simple two-way APRS text terminal. Incoming text messages appear in the list at the top of the panel, each showing the time, the sender's callsign, and the message text. Below the list are the controls for sending a message of your own."},
+    {"callout": {"kind": "note", "label": "Which messages you see.", "text": "If you've set your callsign in Settings, the panel shows messages **addressed to you**. If you haven't set a callsign yet, it shows all messages it decodes, so you can still watch the traffic. Setting your callsign (in the APRS Beacon section of Settings) is what lets the program know which messages are yours — and is required before you can send."}},
+
+    {"h1": "Sending a Message"},
+    {"steps": [
+      "In the **To (call)** box, type the recipient's callsign (for example `W1AW`).",
+      "In the **Message text** box, type your short message.",
+      "Click **Send**. The message is built into a proper APRS message packet, modulated to audio, and transmitted (keying the radio's PTT automatically). The status line confirms **'Sent message to …'** and clears the text box.",
+      "If the radio is momentarily busy transmitting something else, the status reads 'Busy transmitting — try again in a moment'; just send again."
+    ]},
+    {"callout": {"kind": "important", "label": "You must set your own callsign first — and transmit must be allowed.", "text": "Sending requires a valid callsign set in Settings (APRS Beacon section); if it's missing, the status line says so and nothing is sent. And because sending transmits, it respects the **Receive-Only / TX-Inhibit** guard: if transmit is inhibited (the red banner is showing), the message won't go out. Turn the inhibit off when you actually want to transmit. Keep HF APRS messages short — it's a slow (300-baud) mode, so a long message takes a noticeably long time to send."}},
+
+    {"h1": "Auto-ACK"},
+    {"p": "APRS text messages can carry a line number, and the polite thing to do when you receive a numbered message is to send back an **acknowledgement** (an 'ACK') so the sender knows it arrived. The **Auto-ACK** toggle, next to the Send button, does this for you automatically: when someone sends you a numbered message addressed to you, IcomRigControl transmits an ACK back without you lifting a finger."},
+    {"table": {
+      "headers": ["Auto-ACK", "Behavior"],
+      "widths": [1.3, 5.2],
+      "rows": [
+        ["On (default)", "Automatically replies with an ACK to a numbered message addressed to you. Your setting is remembered between sessions."],
+        ["Off", "No automatic ACKs — you'd acknowledge manually if you wanted to."]
+      ]
+    }},
+    {"callout": {"kind": "note", "label": "It won't create an ACK storm.", "text": "The auto-ACK only fires for a numbered message actually addressed to you, and never in reply to an ACK itself (ACKs carry no line number), so there's no risk of two stations endlessly acknowledging each other. It also respects the transmit-inhibit guard — if transmit is blocked, no ACK goes out."}},
+
+    {"h1": "Phone Alerts for Messages"},
+    {"p": "If you've set up **phone push alerts** (the ntfy setup covered in the Phone Push Alerts chapter), an incoming APRS message addressed to you also sends a notification to your phone — 'APRS message from <call>' with the text. So you can leave the HF APRS window running and still know the moment someone messages you, even from another room. This uses the same free ntfy topic you configured for DX alerts."},
+
+    {"h1": "The Status Line"},
+    {"p": "The green line along the bottom is your running feedback. It tells you whether you're receiving, confirms messages sent, reports auto-ACKs ('Auto-ACK sent to … (msg …)'), and surfaces any error (for example if receive couldn't start because the audio device is busy). Glance at it whenever you're unsure what the window just did."},
+
+    {"h1": "Why HF APRS Is Different from VHF"},
+    {"p": "If you've used VHF APRS, a few differences are worth understanding so your expectations match reality:"},
+    {"bullets": [
+      "**It's slow.** 300 baud is a quarter of VHF's 1200, so packets take longer to send and the band carries far fewer of them. Patience is normal — minutes can pass between decodes.",
+      "**It's long-range.** The payoff for the slow speed is distance: a 30-meter HF APRS packet can be heard across a continent, something VHF can't do without a chain of digipeaters.",
+      "**There's no local repeater network.** On HF everyone shares one calling frequency and hears each other directly (propagation permitting), so there's no digipeating to configure — which is exactly why this window has none.",
+      "**Tuning matters more.** HF signals drift and fade; being precisely on frequency and in USB is essential, where VHF FM is more forgiving.",
+      "**One frequency at a time.** Because all the action is on the single calling frequency you're monitoring, there's no per-station 'tune to it' — everyone's already on your frequency. (That's also why this window, unlike the DX Cluster, has no Tune buttons.)"
+    ]},
+
+    {"h1": "VHF/UHF APRS and the IC-705 (Use APRS-Command)"},
+    {"p": "IcomRigControl's APRS is deliberately **HF-only** — the 300-baud position beacon and receive monitor for the HF bands described in this chapter and the next. The IC-7300 and IC-7300MK2 are HF and 6-meter radios, so HF APRS is all they could do anyway. The **IC-705 is different**: it also transmits and receives on the **2-meter (144 MHz)** and **70-centimeter (430/440 MHz)** VHF/UHF bands — and VHF/UHF is where the familiar, fast **1200-baud APRS** lives: the local trackers, the digipeater network, and the dense APRS map coverage most hams picture when they hear the word 'APRS.'"},
+    {"callout": {"kind": "important", "label": "IcomRigControl does not do VHF/UHF APRS — for that, use APRS-Command.", "text": "By deliberate design, IcomRigControl handles HF APRS only. It does not beacon, receive, digipeat, or igate on 2 meters or 70 centimeters. If you want to run VHF or UHF APRS with your IC-705, use a program built for it. The companion application **APRS-Command** is made for exactly that — it is the VHF/UHF half of the picture, where IcomRigControl is the HF half."}},
+    {"p": "**APRS-Command** is a free, open-source, cross-platform APRS client written by the same author as IcomRigControl (KE4CON). Like IcomRigControl it runs on Windows, macOS, Linux, and the Raspberry Pi from one code base. Where IcomRigControl is a radio-control program that happens to include HF APRS, APRS-Command is a full VHF/UHF APRS **situational-awareness** client in the tradition of the classic UI-View32 — a live map and the complete APRS network picture. The two are companions, not competitors: each does the APRS job the other deliberately leaves alone."},
+    {"p": "Here is what APRS-Command gives you on 2 meters and 70 centimeters that IcomRigControl's HF APRS window does not:"},
+    {"table": {
+      "headers": ["APRS-Command feature", "What it does for you"],
+      "widths": [1.7, 4.8],
+      "rows": [
+        ["Live map", "OpenStreetMap, topographic, and satellite-imagery tile layers, cached for offline field use, with every heard station plotted and a click-to-center station list."],
+        ["APRS-IS", "Connects to the worldwide internet APRS backbone so you can see and send traffic globally, with configurable server, port, and filter."],
+        ["iGate", "Gateways packets heard on the radio up to the internet (APRS-IS), so your local VHF/UHF stations appear on the global network."],
+        ["Digipeater", "Fill-in or full digipeating — relays other stations' packets to extend coverage."],
+        ["Messages & objects", "A full APRS messaging inbox and composer with toast and sound alerts, plus create-and-transmit APRS objects with a visual symbol picker."],
+        ["Alert rules", "Sound and visual alerts triggered by a specific callsign being heard, a weather threshold, an APRS-IS disconnect, and more."],
+        ["Exercise mode", "Hard-blocks all transmit for drills, with a red TX badge — the same emergency-communications discipline as IcomRigControl's own transmit-inhibit guard."]
+      ]
+    }},
+    {"callout": {"kind": "note", "label": "Why the HF-here, VHF/UHF-there split?", "text": "This is a deliberate division of labor, not a missing feature. VHF/UHF APRS needs a map, digipeating, igating, and an APRS-IS connection — a large, specialized program in its own right. Building a second one inside IcomRigControl would just duplicate APRS-Command for no benefit. So IcomRigControl owns **HF** APRS, which APRS-Command does not do, and APRS-Command owns **VHF/UHF** APRS, which IcomRigControl does not do. Between the two, your IC-705 is covered on every band it can reach."}},
+    {"h2": "How to Get APRS-Command"},
+    {"steps": [
+      "APRS-Command lives on the author's GitHub page at **github.com/KE4CON/APRS-Command** (type that address into your web browser, substituting nothing — that is the real, complete address).",
+      "It is released under the **GNU General Public License v3** — free and open source, so you may download it, run it, and even modify it.",
+      "Build it from source using the free **.NET 10 SDK** — the repository's README gives the exact `git clone` and `dotnet build` commands — or download a packaged release from that GitHub page when one is posted there.",
+      "Install and start it the same way you start IcomRigControl. Connect it to your IC-705, set the radio to 2 meters or 70 centimeters, and you have full VHF/UHF APRS."
+    ]},
+    {"callout": {"kind": "tip", "label": "Running both programs on one IC-705.", "text": "IcomRigControl and APRS-Command can share the same radio. Use IcomRigControl's **Receive-Only / Transmit-Inhibit** guard (the red-banner master switch covered in the Settings and coexistence sections) to hand transmit control to whichever program should own the air at a given moment, and share the radio's CAT control port with an external CI-V splitter (or, on the MK2, its second COM port). IcomRigControl's HF APRS and APRS-Command's VHF/UHF APRS then run side by side without fighting over the radio."}},
+
+    {"h1": "Troubleshooting"},
+    {"bullets": [
+      "**\"No stations ever appear.\"** First confirm the radio is on an HF APRS frequency (10.1476 or 14.1000 MHz) in **USB**, and that receive audio is reaching the computer. Then remember HF APRS is sparse — even when everything is right, you may wait a while for a packet. Leave it running.",
+      "**\"It won't start — 'Could not start receive'.\"** The audio capture device may be in use by another feature (CW/RTTY decode, the Band DVR, or the web remote can each open capture). On a Raspberry Pi especially, the sound device may report busy; stop the other audio feature and try again.",
+      "**\"Stations show but no position.\"** That station sent a message or status packet, not a position report — the Position column is blank for those. It's normal.",
+      "**\"The aprs.fi button did nothing.\"** That link needs an internet connection and a default browser. Check you're online; the decoding itself works offline, only the map link needs the internet.",
+      "**\"My message won't send.\"** Confirm your callsign is set in Settings (APRS Beacon section) and that transmit isn't inhibited (no red banner). Check the status line — it names the reason (missing callsign, busy, or inhibited).",
+      "**\"I'm not getting ACKs back when I message someone.\"** The other station has to be running software that auto-ACKs (or ACK manually); not everyone does. Your own Auto-ACK only governs replies *you* send.",
+      "**\"Decoding seems to stop after a while.\"** Propagation on the band may have faded, or the radio drifted off frequency. Re-check the dashboard frequency and mode; HF conditions change through the day (see the Propagation and Grey-Line chapters).",
+      "**\"Can I transmit a position from here?\"** This window sends text messages; your position beacon is sent from the dashboard's APRS beacon controls — the next chapter covers it.",
+      "**\"Can I do 2-meter or 70-centimeter APRS on my IC-705 from this window?\"** No — this window and IcomRigControl's beacon are HF-only by design. For VHF/UHF APRS on the IC-705, use the companion program APRS-Command (see 'VHF/UHF APRS and the IC-705' above)."
+    ]},
+    {"p": "The next chapter covers the APRS beacon — sending your own position out over HF, manually or automatically."}
+  ]
+}

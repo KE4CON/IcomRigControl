@@ -1,0 +1,316 @@
+{
+  "order": 38,
+  "title": "GPS and D-PRS — IC-705 Only",
+  "subtitle": "Reading your own GPS fix, seeing other stations' positions over D-STAR, and setting up a position beacon.",
+  "in_this_chapter": [
+    "What GPS and D-PRS are",
+    "Who has this feature",
+    "Opening the window",
+    "Reading your own GPS position",
+    "Seeing other stations (received D-PRS)",
+    "How to use it in practice",
+    "Transmitting your own position (D-PRS beacon)",
+    "GPS source, TX mode, identity, and manual position",
+    "Honest limitations",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "In a nutshell",
+        "text": "If your radio is an IC-705, a **GPS / D-PRS** button appears in the **DECODE & KEYER** group of the top toolbar. Click it to open a window that does three things: shows **your own GPS position** (click **Read my GPS**); lists **other stations' positions** heard over D-STAR (turn on **Auto RX**); and sets up the radio to **beacon your own position** (the **Transmit — D-PRS beacon setup** section at the bottom). Each heard station has an **aprs.fi** button that opens it on a web map, and your own fix has a **Show on map** button. Reading never keys the radio; turning the beacon on does, so that one control is blocked while Receive-Only is on."
+      }
+    },
+    {
+      "h1": "What GPS and D-PRS Are"
+    },
+    {
+      "p": "The **Global Positioning System (GPS)** is the satellite system that works out where you are on the Earth. The IC-705 has a GPS receiver built in, so it can know its own latitude and longitude with no extra equipment."
+    },
+    {
+      "p": "**D-PRS (D-STAR Packet Reporting System)** is the way a D-STAR radio sends its position to other stations along with its digital voice. It is the D-STAR cousin of **APRS (Automatic Packet Reporting System)**, the long-running ham system for sending positions over the air. When another operator's D-STAR radio sends its position, your IC-705 decodes it, and this window lists that station with where it is. Because D-PRS positions are gatewayed onto the internet by many D-STAR repeaters, the same stations usually show up on the public aprs.fi map — which is why each station has an aprs.fi link."
+    },
+    {
+      "p": "This window can both **read** positions (your own and others') and **set up transmitting** your own position as a D-PRS beacon. Reading never keys the radio. Turning the beacon on (**GPS TX Mode**) does cause the radio to transmit on its own schedule, so that one control is blocked while Receive-Only (TX-Inhibit) is on — see the Transmitting section below."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "D-STAR voice has its own window.",
+        "text": "This window is only for positions. For D-STAR digital-voice call-sign routing (MY, UR, RPT1/RPT2 call signs and messages), see the D-STAR chapter — that is a separate window, also IC-705 only."
+      }
+    },
+    {
+      "h1": "Who Has This Feature"
+    },
+    {
+      "p": "GPS and D-PRS are features of the **IC-705**. The IC-7300 and IC-7300MK2 do not have a GPS receiver or D-STAR, so the **GPS / D-PRS** button is hidden for those radios. The button, and this whole window, appear only when the selected radio model is the IC-705."
+    },
+    {
+      "h1": "Opening the Window"
+    },
+    {
+      "p": "Make sure the program is set to the IC-705. Open **Settings**, choose the IC-705 as the radio model (this takes effect on restart), and confirm the model badge at the top of the main window reads **IC-705**. Then click **GPS / D-PRS** in the **DECODE & KEYER** group of the top toolbar. A window titled **GPS / D-PRS — IC-705** opens. It is non-modal, so it stays open beside your main dashboard."
+    },
+    {
+      "screenshot": "The GPS / D-PRS window: the My GPS position box with Read my GPS and Show on map buttons; the Received D-PRS stations list with Read last and Auto RX; and the Transmit — D-PRS beacon setup section with GPS source, GPS TX Mode, identity, and manual position controls."
+    },
+    {
+      "p": "From top to bottom the window has three stacked sections: **My GPS position**, **Received D-PRS stations**, and **Transmit — D-PRS beacon setup**. A status line under the station list reports what just happened, and a separate status line at the bottom of the transmit section reports the result of each transmit-setup action."
+    },
+    {
+      "h1": "Reading Your Own GPS Position"
+    },
+    {
+      "p": "In the **My GPS position** box, click **Read my GPS**. The radio reports its current fix and the window shows it in plain latitude and longitude, for example `40.44612°N, 87.65000°W`. North and east show as `N`/`E`; south and west show as `S`/`W`."
+    },
+    {
+      "p": "Below the coordinates, a details line shows any of the following that the radio reported: altitude (in meters and feet), course (direction of travel in degrees), speed (in kilometers per hour), and the GPS time in **Coordinated Universal Time (UTC)**. Fields the radio does not send are simply left out."
+    },
+    {
+      "bullets": [
+        "**Show on map** opens your position on the OpenStreetMap website at those exact coordinates, in your default web browser. This button is greyed out until you actually have a fix.",
+        "If the radio has no fix yet, the box reads **No GPS fix**. Turn GPS on in the radio's own menu, give it a minute with a clear view of the sky, then click **Read my GPS** again."
+      ]
+    },
+    {
+      "h1": "Seeing Other Stations (Received D-PRS)"
+    },
+    {
+      "p": "The middle section, **Received D-PRS stations**, is a live list of stations the radio has heard sending D-PRS positions over D-STAR. One row appears per call sign, and each row updates in place every time that station is heard again. There are two ways to fill the list."
+    },
+    {
+      "table": {
+        "headers": [
+          "Control",
+          "What it does"
+        ],
+        "rows": [
+          [
+            "Auto RX",
+            "Turn this toggle on and the radio pushes received positions to the window automatically as D-STAR signals come in, with no clicking. This is the normal way to use the list. Turn it off to stop the automatic updates."
+          ],
+          [
+            "Read last",
+            "Asks the radio once for the most recent D-PRS station it decoded. Useful for a one-off check without leaving Auto RX on."
+          ]
+        ],
+        "widths": [
+          1.5,
+          5.0
+        ]
+      }
+    },
+    {
+      "p": "Each row in the list shows the station and where it is:"
+    },
+    {
+      "table": {
+        "headers": [
+          "Item",
+          "What it means"
+        ],
+        "rows": [
+          [
+            "Call sign",
+            "The station's call sign (for example KE4CON-9). Shown in green monospace at the top of the row."
+          ],
+          [
+            "Time",
+            "The local time you last heard this station. The row's time updates each time the station is heard again."
+          ],
+          [
+            "Position",
+            "The station's latitude and longitude, in the same plain format as your own fix."
+          ],
+          [
+            "Details",
+            "Altitude, course, speed, and the station's reported UTC time, when the station sent them."
+          ],
+          [
+            "aprs.fi button",
+            "Opens that station on the aprs.fi map in your web browser. This is the map — there is no map inside the program."
+          ]
+        ],
+        "widths": [
+          1.5,
+          5.0
+        ]
+      }
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "The map is a web link, by design.",
+        "text": "Like the HF APRS window, this window does not draw a map inside the program. Your own fix links out to OpenStreetMap (**Show on map**) and each heard station links out to **aprs.fi**. That keeps the window simple and uses the full, up-to-date public maps your browser already knows."
+      }
+    },
+    {
+      "h1": "How to Use It in Practice"
+    },
+    {
+      "steps": [
+        "Confirm the model badge reads **IC-705**, and make sure the radio's GPS is on in its own menu.",
+        "Click **GPS / D-PRS** in the **DECODE & KEYER** toolbar group.",
+        "Click **Read my GPS** to confirm your own position looks right.",
+        "Put the radio on a D-STAR frequency in **DV** mode where D-PRS traffic is active.",
+        "Turn on **Auto RX**. As stations are heard, they appear in the list below.",
+        "Click a station's **aprs.fi** button to see where it is on the map and its track history."
+      ]
+    },
+    {
+      "h1": "Transmitting Your Own Position (D-PRS Beacon)"
+    },
+    {
+      "p": "The bottom section, **Transmit — D-PRS beacon setup**, configures the radio to send your own position over D-STAR, the same way the stations in the list above are sending theirs. Once it is set up and the radio is in **DV** mode, the radio beacons your position automatically on its own schedule — you do not press a key each time."
+    },
+    {
+      "callout": {
+        "kind": "warning",
+        "label": "This makes the radio transmit.",
+        "text": "Turning **GPS TX Mode** to anything other than **Off (no beacon)** lets the radio key up on its own. If **Receive-Only (TX-Inhibit)** is on (the red banner on the main dashboard), the program refuses to enable it, snaps the picker back to **Off**, and tells you why. Clear TX-Inhibit on the dashboard first if you really want to beacon."
+      }
+    },
+    {
+      "h1": "GPS Source, TX Mode, Identity, and Manual Position"
+    },
+    {
+      "p": "The transmit section has four parts, top to bottom. **GPS source** tells the radio where its position comes from — pick one and click the **Apply** next to it."
+    },
+    {
+      "table": {
+        "headers": [
+          "GPS source",
+          "What it means"
+        ],
+        "rows": [
+          [
+            "Off",
+            "The radio has no position source, so it will not beacon a position."
+          ],
+          [
+            "Internal GPS",
+            "Use the radio's own built-in GPS receiver. This is the normal choice if your IC-705 has a GPS fix."
+          ],
+          [
+            "Manual position",
+            "Use a fixed position you type in (see below). Use this for a home or fixed station, or when there is no sky view for GPS."
+          ]
+        ],
+        "widths": [
+          1.8,
+          4.7
+        ]
+      }
+    },
+    {
+      "p": "**GPS TX Mode** is the beacon on/off switch. Pick a choice and click its **Apply**."
+    },
+    {
+      "table": {
+        "headers": [
+          "GPS TX Mode",
+          "What it means"
+        ],
+        "rows": [
+          [
+            "Off (no beacon)",
+            "The radio does not transmit its position."
+          ],
+          [
+            "D-PRS",
+            "The radio beacons your position as D-PRS — the amateur position format, so you show up on aprs.fi and on other operators' radios. This is the usual choice."
+          ],
+          [
+            "NMEA",
+            "The radio sends raw NMEA GPS sentences instead. Rarely needed; D-PRS is the usual choice."
+          ]
+        ],
+        "widths": [
+          1.8,
+          4.7
+        ]
+      }
+    },
+    {
+      "p": "**My D-PRS identity** is how you appear to other stations. Fill these in and click **Set identity**. Your symbol, SSID, and comment are saved and restored the next time you open the window."
+    },
+    {
+      "table": {
+        "headers": [
+          "Field",
+          "What it means"
+        ],
+        "rows": [
+          [
+            "Symbol",
+            "The two-character map symbol that stands for your station (the same symbols APRS uses). Examples: /> a car, /- a house, /[ a person on foot."
+          ],
+          [
+            "SSID",
+            "A number from 0 to 15 that tells your stations apart (for example, -9 is the usual number for a mobile or portable station)."
+          ],
+          [
+            "Comment",
+            "A short status message, up to 43 characters (for example, KE4CON portable)."
+          ]
+        ],
+        "widths": [
+          1.5,
+          5.0
+        ]
+      }
+    },
+    {
+      "p": "**Manual position** is only needed when **GPS source** is set to **Manual position**. Type a **Latitude** and **Longitude** in decimal degrees — north and east are positive, south and west are negative (for example, `41.85` and `-87.65`). If you have already read your GPS fix at the top of the window, click **Use my GPS fix** to copy it into these boxes. Then click **Set manual position**."
+    },
+    {
+      "h2": "Putting It Together — Beacon With the Internal GPS"
+    },
+    {
+      "steps": [
+        "Make sure Receive-Only (TX-Inhibit) is off and the radio is (or will be) in **DV** mode.",
+        "Set your identity: fill in **Symbol**, **SSID**, and **Comment**, then click **Set identity**.",
+        "Set **GPS source** to **Internal GPS** and click its **Apply**.",
+        "Set **GPS TX Mode** to **D-PRS** and click its **Apply**.",
+        "The radio now beacons your position over D-STAR on its own schedule. To stop, set **GPS TX Mode** back to **Off (no beacon)** and click **Apply**."
+      ]
+    },
+    {
+      "h1": "Honest Limitations"
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "Built to the reference, not yet confirmed on a real radio.",
+        "text": "Both the position decoding and the transmit-setup commands are built exactly as Icom's official IC-705 CI-V reference specifies, and the position math was verified against known coordinates — but they have not yet been confirmed end-to-end against a real IC-705 (that happens in the hardware testing session). The transmit section shows a small reminder of this at the bottom of the window."
+      }
+    },
+    {
+      "bullets": [
+        "**IC-705 only.** The IC-7300 and MK2 have no GPS and no D-STAR, so the button is hidden for them.",
+        "**The radio runs the beacon.** The program sets the radio up; the radio decides exactly when to transmit, using its own beacon timer. There is no \"send one beacon right now\" button here — that is simply how the IC-705's D-PRS works.",
+        "**Reading is receive-only.** Nothing in the top two sections ever keys the radio; only enabling **GPS TX Mode** does, and that is gated by Receive-Only.",
+        "**D-PRS activity is sparse.** In many areas there is little or no D-STAR/D-PRS traffic, so an empty station list is often normal, not a fault."
+      ]
+    },
+    {
+      "h1": "Troubleshooting"
+    },
+    {
+      "bullets": [
+        "**\"There is no GPS / D-PRS button.\"** The program is not set to the IC-705. Open **Settings**, choose IC-705 as the radio model, and restart. The top badge should then read \"IC-705\".",
+        "**\"Status says Connect to the radio first.\"** You are not connected. Connect on the main dashboard, then try again.",
+        "**\"Read my GPS shows No GPS fix.\"** Turn GPS on in the radio's own menu and let it acquire satellites (a clear view of the sky helps), then click **Read my GPS** again.",
+        "**\"No stations appear in the list.\"** You must be receiving D-STAR stations that are actually sending D-PRS positions, in **DV** mode. Turn on **Auto RX** while D-PRS traffic is present. In many areas this traffic is sparse.",
+        "**\"The aprs.fi page shows no track for a station.\"** Not every D-PRS station is gatewayed to the internet; one heard only direct (not through an internet-linked repeater) may not be on aprs.fi. The position in the list is still what your radio decoded.",
+        "**\"Enabling GPS TX Mode is refused.\"** Receive-Only (TX-Inhibit) is on. Clear the red TX-Inhibit banner on the main dashboard, then try again.",
+        "**\"The radio is set to D-PRS but is not beaconing.\"** Confirm the radio is in **DV** mode, that **GPS source** is set (Internal GPS with a fix, or Manual with a position written), and give the radio's beacon timer time to fire."
+      ]
+    },
+    {
+      "p": "The next chapters cover the satellite tracking and propagation tools in the **DX & PROPAGATION** group of the toolbar."
+    }
+  ]
+}

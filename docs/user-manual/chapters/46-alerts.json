@@ -1,0 +1,306 @@
+{
+  "order": 46,
+  "title": "Alerts (Meter Watch Rules)",
+  "subtitle": "Rules that watch a radio meter and warn you — on screen, on your phone, or out loud — the moment a value crosses a limit you set.",
+  "in_this_chapter": [
+    "What an alert rule is",
+    "Alerts versus the SWR guard",
+    "Opening the window",
+    "What a rule holds",
+    "The meters you can watch",
+    "How a rule fires",
+    "The three ways to be told",
+    "Adding and managing rules",
+    "Starter rules",
+    "The fired-alerts log",
+    "Honest limitations",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "In a nutshell",
+        "text": "An **alert rule** watches one of the radio's meters and tells you the instant a value crosses a limit you choose — a rising Standing Wave Ratio, a sagging battery, a strong signal. It can warn you three ways at once: a message **on-screen**, a push to your **phone**, or a **spoken** announcement. Open the window with the **Alerts** button in the **TOOLS & SETUP** group of the toolbar, fill in the **Add a rule** form, and click **Add rule**. Alert rules only *watch and warn* — they never key the transmitter or change a single radio setting."
+      }
+    },
+    {
+      "h1": "What An Alert Rule Is"
+    },
+    {
+      "p": "An alert rule is a little watcher you set up once and forget. You tell it which meter to watch, which direction to care about, and the number that matters — for example, \"tell me when the **Standing Wave Ratio (SWR)** reaches 2.0 or higher.\" From then on, IcomRigControl keeps an eye on that meter in the background. The moment the value crosses your limit, it fires the alert and tells you however you asked to be told."
+    },
+    {
+      "p": "You can have as many rules as you like, each watching a different meter or the same meter with a different limit. Rules keep working whether or not the Alerts window is open, because the watching happens in the background, not in the window."
+    },
+    {
+      "h1": "Alerts Versus The SWR Guard"
+    },
+    {
+      "p": "IcomRigControl has a second, separate safety feature called the **SWR guard** (in **Settings**, under Protection). It is important not to confuse the two."
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "A rule warns you; the SWR guard protects the radio.",
+        "text": "The **SWR guard** is a safety cutout: if SWR climbs dangerously high while you are transmitting, it instantly unkeys the radio and blocks transmit to protect the finals (the output transistors). An **alert rule** does not touch the radio at all — it only notifies you. Use the SWR guard to *protect* the radio, and an alert rule to *keep an eye* on anything you care about. They are independent; you can run both."
+      }
+    },
+    {
+      "h1": "Opening The Window"
+    },
+    {
+      "p": "On the toolbar across the top of the dashboard, find the **TOOLS & SETUP** group and click **Alerts**. A window titled **Alerts** opens. It has four parts, top to bottom: a short explanation, an **Add a rule** form, your list of rules, and an **Alerts fired this session** log that fills in as rules trigger. A green status line sits at the very bottom and reports what just happened."
+    },
+    {
+      "screenshot": "The Alerts window: the Add a rule form (Name box, the When metric and comparison drop-downs, threshold box, the On-screen / Phone / Voice notify toggles, Cooldown (s) box, Message box, and the Add rule and Add starter rules buttons), the scrolling rule list with each row's Enable/Disable and Delete buttons, and the Alerts fired this session log at the bottom."
+    },
+    {
+      "p": "The window is non-modal — leave it open beside the dashboard, or close it; your rules keep working either way."
+    },
+    {
+      "h1": "What A Rule Holds"
+    },
+    {
+      "p": "The **Add a rule** form at the top of the window has one box or control for each part of a rule. Here is what each one means."
+    },
+    {
+      "table": {
+        "headers": [
+          "Control",
+          "What it means"
+        ],
+        "rows": [
+          [
+            "**Name**",
+            "A label you choose, shown in bold in the list. Leave it blank and IcomRigControl names the rule after the meter it watches (for example \"SWR\"). The box even hints \"e.g. High SWR (optional — auto-named)\"."
+          ],
+          [
+            "**When** (first drop-down)",
+            "Which meter value to watch. The choices are listed in the next section."
+          ],
+          [
+            "**When** (second drop-down)",
+            "The comparison: **at or above  ≥** fires when the value rises to the threshold or higher; **at or below  ≤** fires when it falls to the threshold or lower."
+          ],
+          [
+            "**Threshold** (the box after the drop-downs)",
+            "The number the value is compared against — for example 2.0 for an SWR rule, or 11.0 for a low-supply-voltage rule (in volts). Type a plain number; the box shows a faint 2.0 as a hint."
+          ],
+          [
+            "**Notify**",
+            "How you want to be told, one or more of three toggles: **On-screen**, **Phone**, and **Voice**. Turn on any combination."
+          ],
+          [
+            "**Cooldown (s)**",
+            "The shortest time, in seconds, before the same rule can fire again. This stops a value hovering right at the limit from alerting over and over. The box hints 60; that is the default if you leave it blank or type something that is not a number."
+          ],
+          [
+            "**Message**",
+            "Optional free text shown and spoken when the rule fires. Leave it blank and IcomRigControl writes a plain-language line for you, such as \"SWR at or above 2.0 — now 2.3\"."
+          ]
+        ],
+        "widths": [
+          2.3,
+          4.2
+        ]
+      }
+    },
+    {
+      "h1": "The Meters You Can Watch"
+    },
+    {
+      "p": "The first **When** drop-down lists the seven meter values a rule can watch. These are the same readings the dashboard meters show."
+    },
+    {
+      "table": {
+        "headers": [
+          "Choice (as shown)",
+          "What it watches"
+        ],
+        "rows": [
+          [
+            "**SWR**",
+            "Standing Wave Ratio — how well the antenna is matched. A rising SWR warns of an antenna or feedline problem."
+          ],
+          [
+            "**Signal (dBm)**",
+            "Received signal strength in decibels-milliwatts. Useful for catching a strong signal appearing on a quiet band."
+          ],
+          [
+            "**S-meter (S-units)**",
+            "Received signal strength on the traditional S-unit scale (S1 through S9 and beyond)."
+          ],
+          [
+            "**Power (%)**",
+            "Transmit power output, as a percentage of full power."
+          ],
+          [
+            "**ALC**",
+            "Automatic Level Control — the radio's own drive-level reading on transmit. High ALC can mean you are overdriving."
+          ],
+          [
+            "**Supply voltage**",
+            "The radio's DC supply voltage. A sagging value warns of a weak battery or power supply."
+          ],
+          [
+            "**Current draw**",
+            "The current the radio is pulling, in amps."
+          ]
+        ],
+        "widths": [
+          2.1,
+          4.4
+        ]
+      }
+    },
+    {
+      "h1": "How A Rule Fires"
+    },
+    {
+      "p": "A rule fires **once** when the value first crosses into the alerting range — not continuously while it stays there. For example, an \"SWR at or above 2.0\" rule fires the instant SWR climbs past 2.0. It will not fire again until SWR has dropped back below 2.0 and then crossed up again (and never sooner than the cooldown allows). This is deliberate: you get told when something *changes*, without a storm of repeat alerts while the condition lingers."
+    },
+    {
+      "p": "Plainly: the rule arms itself when the value is on the safe side of the limit, fires when the value crosses to the other side, then re-arms once the value comes back. The **Cooldown (s)** value is a backstop on top of that — even after a cross-and-return, the same rule will not fire again until the cooldown seconds have passed."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "Disabling a rule re-arms it.",
+        "text": "If you switch a rule off and back on, it starts fresh — it re-arms, so it will fire the next time the value crosses the limit even if the value was already over the limit when you re-enabled it."
+      }
+    },
+    {
+      "h1": "The Three Ways To Be Told"
+    },
+    {
+      "p": "Each rule's **Notify** toggles decide how you hear about it. You can turn on any combination of the three."
+    },
+    {
+      "bullets": [
+        "**On-screen** shows the alert on the main dashboard's status line with a bell. This needs nothing set up — it always works.",
+        "**Phone** sends a push notification through **ntfy** (a free, no-signup push service). You must first turn on push in **Settings** and set your ntfy topic there, and install the ntfy app on your phone subscribed to that same topic. If push is off or no topic is set, a Phone alert simply does nothing — the on-screen and voice parts still work.",
+        "**Voice** speaks the alert aloud. This uses the same **Voice** announcements feature as the rest of the app, so the Voice toggle (by the dashboard clock) must be on with its alerts option enabled, and your computer must have a working text-to-speech voice."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "Phone and Voice need their features switched on elsewhere.",
+        "text": "A Phone alert needs **Settings** → push turned on with a topic. A Voice alert needs the **Voice** feature on. Without those, the matching notify choice silently does nothing — the rule still fires and still shows on-screen, but the phone stays quiet or the computer stays silent. Turn those features on first if you want those channels."
+      }
+    },
+    {
+      "h1": "Adding And Managing Rules"
+    },
+    {
+      "p": "Fill in the form, then use the buttons underneath it."
+    },
+    {
+      "table": {
+        "headers": [
+          "Button",
+          "What it does"
+        ],
+        "rows": [
+          [
+            "**Add rule**",
+            "Creates a rule from what you typed. If the threshold box is blank or not a number, it reminds you instead and no rule is added."
+          ],
+          [
+            "**Add starter rules**",
+            "Adds two ready-made, editable rules (see the next section). It skips any whose name you already have."
+          ]
+        ],
+        "widths": [
+          1.8,
+          4.7
+        ]
+      }
+    },
+    {
+      "p": "Each row in the rule list shows the rule's **Name** in bold and, underneath in blue, a plain-language summary of what it watches and how it notifies — for example \"SWR ≥ 2 → on-screen + voice.\" A rule you have switched off also shows \"(disabled)\" in gray. Two buttons sit on the right of each row:"
+    },
+    {
+      "bullets": [
+        "**Disable** / **Enable** — switches the rule off or on without deleting it. The button reads **Disable** when the rule is on and **Enable** when it is off. A disabled rule never fires.",
+        "**Delete** — removes the rule for good. There is no undo, but you can always add it again."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "Changes save and apply instantly.",
+        "text": "Every add, delete, enable, or disable is saved automatically and pushed to the live watcher right away. You do not have to restart the app, and your rules are still there the next time you open it."
+      }
+    },
+    {
+      "h1": "Starter Rules"
+    },
+    {
+      "p": "If you are not sure where to begin, click **Add starter rules**. IcomRigControl adds two sensible rules you can then edit freely:"
+    },
+    {
+      "table": {
+        "headers": [
+          "Rule",
+          "What it does"
+        ],
+        "rows": [
+          [
+            "**High SWR**",
+            "Fires when SWR reaches 2.0 or higher. Notifies on-screen and by voice, with a 30-second cooldown."
+          ],
+          [
+            "**Low supply voltage**",
+            "Fires when the supply voltage falls to 11.0 volts or lower. Notifies on-screen and by phone, with a 120-second cooldown."
+          ]
+        ],
+        "widths": [
+          1.8,
+          4.7
+        ]
+      }
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "These numbers are starting points, not rules of physics.",
+        "text": "The starter thresholds assume a nominal 12-volt station and a 2-to-1 SWR concern. They are operator *preferences*, not claims about your particular radio's limits. Edit them to taste — your setup may call for different numbers."
+      }
+    },
+    {
+      "h1": "The Fired-Alerts Log"
+    },
+    {
+      "p": "Near the bottom of the window is a box labeled **Alerts fired this session**. Each time any rule fires, a line is added here, newest at the top, showing the local time and the alert text — for example \"14:32:07  High SWR (2.3).\" It is a running record of what has tripped while the app has been open, handy for spotting a meter that keeps flapping. The log holds the most recent couple of hundred entries and clears when you close and reopen the app."
+    },
+    {
+      "h1": "Honest Limitations"
+    },
+    {
+      "bullets": [
+        "Alert rules watch the radio's **meters**, which the app reads only a few times a second. A very brief spike between readings can be missed — this is a monitor, not a protection circuit. For transmit safety, rely on the SWR guard, which acts on the radio.",
+        "Threshold values are your own preferences; the starter values assume a 12-volt station and a 2-to-1 SWR concern. Your radio and setup may call for different numbers.",
+        "Meter *scaling* — the exact numbers behind SWR, ALC, dBm, and so on — depends on the radio. Alerts on \"crosses a level\" are reliable, but treat an exact ALC or dBm figure as approximate until you have confirmed it against your own hardware.",
+        "Phone and voice alerts depend on features switched on elsewhere (push with a topic, and the Voice feature). Without them, that notify choice quietly does nothing."
+      ]
+    },
+    {
+      "h1": "Troubleshooting"
+    },
+    {
+      "bullets": [
+        "**\"A rule never fires.\"** The value may never actually cross the threshold, the rule may be disabled, or it may still be inside its cooldown. Check the live meter on the dashboard against your threshold, confirm the row does not say \"(disabled)\", and lower the **Cooldown (s)** value if you are testing.",
+        "**\"It says to enter a threshold number.\"** The **Threshold** box was blank or unreadable when you clicked **Add rule**. Type a plain number such as 2.0 or 11.0, then click **Add rule** again.",
+        "**\"On-screen alerts appear but my phone gets nothing.\"** Push is off, no ntfy topic is set, or the phone is not subscribed. In **Settings**, turn on push and set a topic; install the ntfy app and subscribe to that same topic.",
+        "**\"Nothing is spoken for a voice alert.\"** The **Voice** feature is off, or the computer has no text-to-speech voice. Turn on the **Voice** toggle by the dashboard clock, enable its alerts option, and confirm your operating system has a working voice.",
+        "**\"The same rule keeps alerting over and over.\"** The cooldown is very short and the value is flapping around the threshold. Raise the **Cooldown (s)** value for that rule, or move the threshold away from where the value normally sits.",
+        "**\"A rule fires but my radio does something unexpected.\"** That cannot be an alert rule — rules never touch the radio. Check the SWR guard (Settings → Protection), which does act on transmit."
+      ]
+    },
+    {
+      "p": "The next chapter covers Backup and Restore — saving your settings and logs to a single file you can keep safe or move to another computer."
+    }
+  ]
+}

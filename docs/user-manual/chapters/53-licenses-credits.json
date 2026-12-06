@@ -1,0 +1,78 @@
+{
+  "order": 53,
+  "title": "Licenses & Credits",
+  "subtitle": "The open-source components the program is built on, the services it uses, and the acknowledgments.",
+  "in_this_chapter": [
+    "About the program itself",
+    "Open-source components",
+    "A note on the licenses",
+    "Online services the program uses",
+    "External tools it works with",
+    "Standards and specifications",
+    "Thanks"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "IcomRigControl is free and open-source. It's built on a small set of well-regarded open-source libraries — Avalonia (the cross-platform user interface), the CommunityToolkit MVVM helpers, NAudio (Windows audio), Microsoft.Data.Sqlite with SQLitePCLRaw (for the Ham Radio Deluxe bridge), and Concentus (a pure-C# Opus audio codec for remote audio). It also uses a few free online services (solar data, aprs.fi, ntfy) and works alongside ARRL's TQSL. The authoritative license text for each component ships with it; this chapter credits them."}},
+
+    {"h1": "About the Program Itself"},
+    {"p": "IcomRigControl is free to use and open-source, written by Jim, KE4CON. Being open-source means the source code is available to read, learn from, and extend — in the author's words, if you want it to do something more, you (or anyone) can add it. The program costs nothing and carries no subscription."},
+
+    {"h1": "Open-Source Components"},
+    {"p": "The program stands on the shoulders of these open-source libraries. Each is the property of its respective authors and is used under its own license:"},
+    {"table": {
+      "headers": ["Component", "What it provides", "License"],
+      "widths": [1.8, 3.1, 1.6],
+      "rows": [
+        ["Avalonia", "The cross-platform user interface framework — the same app runs on Windows, macOS, Linux, and Raspberry Pi.", "MIT"],
+        ["CommunityToolkit.Mvvm", "Helpers for the app's Model-View-ViewModel structure.", "MIT"],
+        ["NAudio", "Windows audio capture and playback.", "MIT"],
+        ["Microsoft.Data.Sqlite", "Reading and writing SQLite databases (used for the Ham Radio Deluxe logbook bridge).", "MIT"],
+        ["SQLitePCLRaw", "The native SQLite engine that Microsoft.Data.Sqlite builds on.", "Apache-2.0"],
+        ["Concentus", "A fully-managed (pure C#) implementation of the Opus audio codec, used for remote audio — chosen because it needs no native library, so it runs on every platform including the Raspberry Pi.", "Opus/BSD-style"]
+      ]
+    }},
+
+    {"h1": "A Note on the Licenses"},
+    {"p": "The licenses listed above are the standard terms these widely-used components are distributed under. The MIT and Apache-2.0 licenses are permissive open-source licenses that allow the software to be used freely, including in a program given away for free like this one. Concentus is a C# port of the Opus codec and carries Opus's permissive, BSD-style license (with copyright held by the Xiph.Org Foundation, Skype Limited, and the Opus contributors)."},
+    {"callout": {"kind": "important", "label": "The shipped license file is authoritative.", "text": "License terms can change between versions, and the definitive text for each component is the license file distributed with that component (and in its source repository). If you need the exact, current terms — for example to redistribute the program yourself — read the license files that accompany these libraries rather than relying on the summary here."}},
+
+    {"h1": "Online Services the Program Uses"},
+    {"p": "Several optional features reach out to free online services. None is required for core operation (control, scope, decode, logging work offline), and each is used only when you enable or invoke the feature:"},
+    {"table": {
+      "headers": ["Service", "Used for"],
+      "widths": [1.9, 4.6],
+      "rows": [
+        ["A public ham solar-data feed", "The Propagation window's solar numbers and band outlook."],
+        ["aprs.fi", "The per-station map link in the HF APRS window (opened in your browser)."],
+        ["ntfy.sh", "Free, no-signup phone push notifications (new-one alerts, APRS messages)."],
+        ["QRZ.com / HamQTH / callsign sources", "Callsign lookups (with your own account where the source requires one)."],
+        ["DX cluster servers", "The live DX spot feed (you choose which cluster)."]
+      ]
+    }},
+    {"callout": {"kind": "note", "label": "Your data stays yours.", "text": "These services receive only what each feature needs — a callsign to look up, a topic to notify, a cluster login. The program doesn't send your personal details anywhere beyond what the feature you chose requires. Credentials you enter (QRZ, HamQTH) are stored locally and used only to log in to the service you picked."}},
+
+    {"h1": "External Tools It Works With"},
+    {"p": "IcomRigControl cooperates with other programs rather than reimplementing them. It credits and relies on:"},
+    {"bullets": [
+      "**TQSL (Trusted QSL)** — ARRL's own program for digitally signing Logbook of the World uploads. IcomRigControl delegates all certificate handling to TQSL and never touches your LoTW certificate itself. TQSL is provided by the ARRL.",
+      "**Ham Radio Deluxe** — the popular logging suite. IcomRigControl reads from (and can write to) its logbook database as a one-way, best-effort bonus, never a dependency. HRD is a separate commercial product.",
+      "**N1MM Logger+ and WSJT-X** — IcomRigControl exchanges logged-contact information with these over their standard UDP messages.",
+      "**Direwolf / APRS-Command** — related projects in the author's ecosystem (APRS-Command handles VHF APRS; IcomRigControl handles self-contained HF APRS)."
+    ]},
+
+    {"h1": "Standards and Specifications"},
+    {"p": "The program implements several open amateur-radio standards, with thanks to the organizations that publish them:"},
+    {"bullets": [
+      "**Icom CI-V** — the radio-control protocol, per Icom's published CI-V reference guides for the IC-7300, IC-7300MK2, and IC-705.",
+      "**ADIF (Amateur Data Interchange Format)** — the log file format, per the ADIF specification.",
+      "**APRS** — the Automatic Packet Reporting System specification, and the AX.25 packet protocol beneath it.",
+      "**Baudot/ITA2** — the RTTY character code.",
+      "**ARRL contest and award rules** — ARRL Field Day and RTTY Roundup contest support follows the official ARRL rules; DXCC and WAS follow ARRL award definitions.",
+      "**RFC 6455 (WebSocket)** — used by the phone/tablet web remote."
+    ]},
+
+    {"h1": "Thanks"},
+    {"p": "Thanks to the authors and maintainers of every open-source component above, to the amateur-radio organizations that publish the open standards the program relies on, and to the operators whose feedback shapes it. Above all, IcomRigControl exists in the spirit of amateur radio's long tradition of building, sharing, and helping — a free tool, openly built, for the community that inspired it. 73."},
+    {"callout": {"kind": "note", "label": "This completes the manual.", "text": "You've reached the end of the IcomRigControl User Manual. From here, the best teacher is operating: connect the radio, watch the waterfall, make a contact, and let the features reveal their value in use. Keep this manual handy for the details, and refer to the Installation Guide for setup and the Programming Guide if you want to understand (or extend) how it all works. 73 and good DX."}}
+  ]
+}

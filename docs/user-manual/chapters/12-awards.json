@@ -17,86 +17,198 @@
     "Troubleshooting"
   ],
   "blocks": [
-    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Click the **Awards** button to see three live tiles — **DXCC entities**, **US states**, and **grid squares** — plus goal lines for DXCC (100 entities) and Worked All States (50 states), and a list of the entities you've worked. The totals come from your own IcomRigControl log, and from Ham Radio Deluxe too if you've enabled the HRD bridge. Click **Refresh** to recount after logging."}},
-
-    {"h1": "What These Awards Are"},
-    {"p": "Chasing awards is a big part of the hobby. IcomRigControl tracks progress toward the common ones:"},
-    {"bullets": [
-      "**DXCC** (DX Century Club) — work 100 different **DXCC entities** (countries/territories, by the ARRL's list). The classic HF achievement.",
-      "**WAS** (Worked All States) — work all **50 US states**.",
-      "**Grid squares** — the count of distinct Maidenhead grid squares you've worked, the basis of VHF/UHF grid awards like VUCC and a fun number to watch grow."
-    ]},
-    {"p": "The Awards window doesn't apply for awards for you or replace the official confirmation process (that's LoTW and the awarding body) — it tells you where you stand, so you know what you still need and which new ones to chase."},
-
-    {"h1": "Opening the Awards Window"},
-    {"p": "On the dashboard, click **Awards**. A window titled **Awards** opens, headed **Award progress**. At the top are three big number tiles, below them two goal lines, then a **Refresh** button and a scrolling list of the entities you've worked, with a status line at the bottom."},
-    {"screenshot": "The Awards window: three tiles (DXCC entities, US states, grid squares) across the top, the DXCC and WAS goal lines below, a Refresh button, and the worked-entities list"},
-
-    {"h1": "The Three Progress Tiles"},
-    {"p": "Each tile is a big green number with a label:"},
-    {"table": {
-      "headers": ["Tile", "Counts", "Toward"],
-      "widths": [1.6, 2.9, 2.0],
-      "rows": [
-        ["DXCC entities", "How many distinct DXCC entities (countries) you've worked.", "DXCC (goal 100)"],
-        ["US states", "How many of the 50 US states you've worked.", "Worked All States (goal 50)"],
-        ["grid squares", "How many distinct Maidenhead grid squares you've worked.", "Grid awards (VUCC, etc.)"]
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "In a nutshell",
+        "text": "Click the **Awards** button to see three live tiles — **DXCC entities**, **US states**, and **grid squares** — plus goal lines for DXCC (100 entities) and Worked All States (50 states), and a list of the entities you've worked. The totals come from your own IcomRigControl log, and from Ham Radio Deluxe too if you've enabled the HRD bridge. Click **Refresh** to recount after logging."
+      }
+    },
+    {
+      "h1": "What These Awards Are"
+    },
+    {
+      "p": "Chasing awards is a big part of the hobby. IcomRigControl tracks progress toward the common ones:"
+    },
+    {
+      "bullets": [
+        "**DXCC** (DX Century Club) — work 100 different **DXCC entities** (countries/territories, by the ARRL's list). The classic HF achievement.",
+        "**WAS** (Worked All States) — work all **50 US states**.",
+        "**Grid squares** — the count of distinct Maidenhead grid squares you've worked, the basis of VHF/UHF grid awards like VUCC and a fun number to watch grow."
       ]
-    }},
-
-    {"h1": "The DXCC and WAS Goal Lines"},
-    {"p": "Just below the tiles, two gold status lines turn the raw counts into plain progress against the goals:"},
-    {"bullets": [
-      "**DXCC** — reads like **'72 / 100 entities for DXCC (28 to go)'** while you're working toward it, and **'100 / 100 entities — DXCC achieved! 🎉'** once you reach 100.",
-      "**WAS** — reads like **'38 / 50 states for WAS (12 to go)'**, and **'50 / 50 states — WAS achieved! 🎉'** when you complete all fifty."
-    ]},
-    {"callout": {"kind": "note", "label": "The 'to go' number is your shopping list.", "text": "The '(N to go)' tells you exactly how many more entities or states you need — a handy nudge when you're deciding whether to chase a particular station on the DX cluster. The 'new one!' highlighting in the DX Cluster window is the live companion to these totals."}},
-
-    {"h1": "The Worked-Entities List"},
-    {"p": "Below the goal lines is a scrolling list of the DXCC entities you've already worked. It's your at-a-glance record of what's in the bag — scan it to see whether you still need a particular country before you spend time chasing a spot for it."},
-
-    {"h1": "Where the Numbers Come From"},
-    {"p": "The totals are computed from your logged contacts — specifically from each contact's callsign (which gives the DXCC entity), its grid square, and its US state. Two sources feed in:"},
-    {"bullets": [
-      "**IcomRigControl's own log** — every contact you've logged here.",
-      "**Ham Radio Deluxe (HRD)** — your HRD logbook history too, **if** you've turned on the HRD bridge in Settings."
-    ]},
-    {"p": "The status line at the bottom tells you which sources were counted — for example 'From 1,240 contacts (this app + 1,100 from HRD).' If the HRD bridge is off, it says so and invites you to enable it to include your HRD history."},
-
-    {"h1": "Including Your HRD History"},
-    {"p": "If most of your operating history lives in Ham Radio Deluxe, enable the **HRD bridge** so the Awards window counts those contacts too — otherwise it only sees contacts logged in IcomRigControl. Turn it on in **Settings → Ham Radio Deluxe** (set the HRD Bridge toggle on and point it at your HRD logbook file); the Installation Guide's HRD chapter walks through it. Then your Awards totals reflect your whole operating life, not just contacts made in this program."},
-    {"callout": {"kind": "important", "label": "Your own log always counts; HRD is a bonus.", "text": "IcomRigControl's own log is always included. Adding HRD simply folds in your HRD history on top. If HRD is off, unavailable, or its database can't be read, the Awards window still works — it just counts this app's contacts only."}},
-
-    {"h1": "How a Contact Earns Credit"},
-    {"p": "For a contact to count toward each award, the relevant detail has to be in the log:"},
-    {"bullets": [
-      "**DXCC entity** is worked out from the **callsign's prefix**, so every logged contact contributes automatically.",
-      "**Grid square** counts only if the contact has a **grid** logged — so fill in the Grid field (callsign lookup does this for you) when you log.",
-      "**US state** counts toward WAS only if the contact has a **state** logged — use the logger's two-letter **St** field for US contacts."
-    ]},
-    {"callout": {"kind": "tip", "label": "Log the grid and state to get the credit.", "text": "The DXCC count takes care of itself from callsigns, but grids and states only count if you record them. Let callsign lookup fill in the grid, and type the two-letter state for US stations, and your WAS and grid totals will climb as they should."}},
-
-    {"h1": "Refreshing"},
-    {"p": "The **Refresh** button recounts everything from the current log(s). Click it after logging new contacts (or after enabling the HRD bridge) to bring the tiles, goal lines, and list up to date. The window loads your worked history when it opens, and Refresh re-reads it on demand."},
-
-    {"h1": "A Little About DXCC, WAS, and Grids"},
-    {"p": "**DXCC** — the DX Century Club — is amateur radio's best-known operating award: contact 100 different 'DXCC entities' and you've earned it. An entity is usually a country, but the list also counts certain islands, territories, and other separately-recognized places, so it's a bit larger and more particular than a simple country count. Working the first hundred is a milestone many operators chase for years; after that, people pursue DXCC 'Honor Roll' by working nearly all of the roughly 340 entities."},
-    {"p": "**Worked All States (WAS)** is exactly what it sounds like: confirm contacts with all 50 US states. It's a popular, achievable goal on HF — and a satisfying first award for many operators — because every state is active, so it's more about patience and band conditions than chasing rare DX."},
-    {"p": "**Grid squares** come from the Maidenhead locator system, which carves the world into lettered-and-numbered squares (like `FN31`). On VHF and UHF especially, working many grids is its own pursuit — the VUCC award counts them — and even on HF the running total is a fun measure of your reach. This is why logging the grid for each contact matters: it's the raw material for these totals."},
-    {"callout": {"kind": "tip", "label": "Use the window to plan, not just to admire.", "text": "Before a contest or a band opening, glance at the goal lines and the worked-entities list to see what you still need. Then the DX cluster's 'new one!' highlighting points you straight at spots that would advance a total — the Awards window and the cluster are designed to work hand in hand."}},
-
-    {"h1": "A Note on the Entity List"},
-    {"callout": {"kind": "note", "label": "The DXCC country list is a curated set.", "text": "IcomRigControl identifies DXCC entities from a built-in prefix table covering the common entities — not yet the full, exception-perfect official list. For everyday tracking this matches what you'd expect, but a few unusual prefixes or special cases may resolve differently than the official DXCC list. Treat the count as an excellent running guide; the official award still comes from the awarding body's confirmation. (A full country-file import is on the future list.)"}},
-
-    {"h1": "Troubleshooting"},
-    {"bullets": [
-      "**\"The numbers look low / don't include my old contacts.\"** Those contacts are probably in HRD, not IcomRigControl's log. Enable the **HRD bridge** (Settings → Ham Radio Deluxe) and click **Refresh**; the status line will then show the HRD count.",
-      "**\"My grid or state total isn't going up.\"** Grids and states only count when logged. Fill in the **Grid** (lookup does this) and the two-letter **St** field when you log, then **Refresh**.",
-      "**\"I just logged a new one but the tile didn't change.\"** Click **Refresh** to recount.",
-      "**\"A country I worked isn't shown / an entity looks wrong.\"** The entity list is a curated set (see the note above); unusual prefixes can resolve differently. The official award relies on LoTW/awarding-body confirmation regardless.",
-      "**\"The status line says it couldn't read HRD.\"** Check the HRD Logbook database path and that the bridge is on — see the Installation Guide's HRD chapter. Your own log still counts in the meantime.",
-      "**\"My worked total is higher than my confirmed total elsewhere.\"** That's normal and expected: this window counts what you've **worked** from your log, while confirmations (for the official award) come from LoTW once the other station uploads too. Use this window to see what you've worked; use LoTW to turn those into confirmed credit."
-    ]},
-    {"p": "The next chapter covers uploading your contacts to ARRL's Logbook of the World for award confirmation."}
+    },
+    {
+      "p": "The Awards window doesn't apply for awards for you or replace the official confirmation process (that's LoTW and the awarding body) — it tells you where you stand, so you know what you still need and which new ones to chase."
+    },
+    {
+      "h1": "Opening the Awards Window"
+    },
+    {
+      "p": "On the dashboard, click **Awards**. A window titled **Awards** opens, headed **Award progress**. At the top are three big number tiles, below them two goal lines, then a **Refresh** button and a scrolling list of the entities you've worked, with a status line at the bottom."
+    },
+    {
+      "screenshot": "The Awards window: three tiles (DXCC entities, US states, grid squares) across the top, the DXCC and WAS goal lines below, a Refresh button, and the worked-entities list"
+    },
+    {
+      "h1": "The Three Progress Tiles"
+    },
+    {
+      "p": "Each tile is a big green number with a label:"
+    },
+    {
+      "table": {
+        "headers": [
+          "Tile",
+          "Counts",
+          "Toward"
+        ],
+        "widths": [
+          1.6,
+          2.9,
+          2.0
+        ],
+        "rows": [
+          [
+            "DXCC entities",
+            "How many distinct DXCC entities (countries) you've worked.",
+            "DXCC (goal 100)"
+          ],
+          [
+            "US states",
+            "How many of the 50 US states you've worked.",
+            "Worked All States (goal 50)"
+          ],
+          [
+            "grid squares",
+            "How many distinct Maidenhead grid squares you've worked.",
+            "Grid awards (VUCC, etc.)"
+          ]
+        ]
+      }
+    },
+    {
+      "h1": "The DXCC and WAS Goal Lines"
+    },
+    {
+      "p": "Just below the tiles, two gold status lines turn the raw counts into plain progress against the goals:"
+    },
+    {
+      "bullets": [
+        "**DXCC** — reads like **'72 / 100 entities for DXCC (28 to go)'** while you're working toward it, and **'100 / 100 entities — DXCC achieved! 🎉'** once you reach 100.",
+        "**WAS** — reads like **'38 / 50 states for WAS (12 to go)'**, and **'50 / 50 states — WAS achieved! 🎉'** when you complete all fifty."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "The 'to go' number is your shopping list.",
+        "text": "The '(N to go)' tells you exactly how many more entities or states you need — a handy nudge when you're deciding whether to chase a particular station on the DX cluster. The 'new one!' highlighting in the DX Cluster window is the live companion to these totals."
+      }
+    },
+    {
+      "h1": "The Worked-Entities List"
+    },
+    {
+      "p": "Below the goal lines is a scrolling list of the DXCC entities you've already worked. It's your at-a-glance record of what's in the bag — scan it to see whether you still need a particular country before you spend time chasing a spot for it."
+    },
+    {
+      "h1": "Where the Numbers Come From"
+    },
+    {
+      "p": "The totals are computed from your logged contacts — specifically from each contact's callsign (which gives the DXCC entity), its grid square, and its US state. Two sources feed in:"
+    },
+    {
+      "bullets": [
+        "**IcomRigControl's own log** — every contact you've logged here.",
+        "**Ham Radio Deluxe (HRD)** — your HRD logbook history too, **if** you've turned on the HRD bridge in Settings."
+      ]
+    },
+    {
+      "p": "The status line at the bottom tells you which sources were counted — for example 'From 1,240 contacts (this app + 1,100 from HRD).' If the HRD bridge is off, it says so and invites you to enable it to include your HRD history."
+    },
+    {
+      "h1": "Including Your HRD History"
+    },
+    {
+      "p": "If most of your operating history lives in Ham Radio Deluxe, enable the **HRD bridge** so the Awards window counts those contacts too — otherwise it only sees contacts logged in IcomRigControl. Turn it on in **Settings → Ham Radio Deluxe** (set the HRD Bridge toggle on and point it at your HRD logbook file); the Installation Guide's HRD chapter walks through it. Then your Awards totals reflect your whole operating life, not just contacts made in this program."
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "Your own log always counts; HRD is a bonus.",
+        "text": "IcomRigControl's own log is always included. Adding HRD simply folds in your HRD history on top. If HRD is off, unavailable, or its database can't be read, the Awards window still works — it just counts this app's contacts only."
+      }
+    },
+    {
+      "h1": "How a Contact Earns Credit"
+    },
+    {
+      "p": "For a contact to count toward each award, the relevant detail has to be in the log:"
+    },
+    {
+      "bullets": [
+        "**DXCC entity** is worked out from the **callsign's prefix**, so every logged contact contributes automatically.",
+        "**Grid square** counts only if the contact has a **grid** logged — so fill in the Grid field (callsign lookup does this for you) when you log.",
+        "**US state** counts toward WAS only if the contact has a **state** logged — use the logger's two-letter **St** field for US contacts."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "Log the grid and state to get the credit.",
+        "text": "The DXCC count takes care of itself from callsigns, but grids and states only count if you record them. Let callsign lookup fill in the grid, and type the two-letter state for US stations, and your WAS and grid totals will climb as they should."
+      }
+    },
+    {
+      "h1": "Refreshing"
+    },
+    {
+      "p": "The **Refresh** button recounts everything from the current log(s). Click it after logging new contacts (or after enabling the HRD bridge) to bring the tiles, goal lines, and list up to date. The window loads your worked history when it opens, and Refresh re-reads it on demand."
+    },
+    {
+      "h1": "A Little About DXCC, WAS, and Grids"
+    },
+    {
+      "p": "**DXCC** — the DX Century Club — is amateur radio's best-known operating award: contact 100 different 'DXCC entities' and you've earned it. An entity is usually a country, but the list also counts certain islands, territories, and other separately-recognized places, so it's a bit larger and more particular than a simple country count. Working the first hundred is a milestone many operators chase for years; after that, people pursue DXCC 'Honor Roll' by working nearly all of the roughly 340 entities."
+    },
+    {
+      "p": "**Worked All States (WAS)** is exactly what it sounds like: confirm contacts with all 50 US states. It's a popular, achievable goal on HF — and a satisfying first award for many operators — because every state is active, so it's more about patience and band conditions than chasing rare DX."
+    },
+    {
+      "p": "**Grid squares** come from the Maidenhead locator system, which carves the world into lettered-and-numbered squares (like `FN31`). On VHF and UHF especially, working many grids is its own pursuit — the VUCC award counts them — and even on HF the running total is a fun measure of your reach. This is why logging the grid for each contact matters: it's the raw material for these totals."
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "Use the window to plan, not just to admire.",
+        "text": "Before a contest or a band opening, glance at the goal lines and the worked-entities list to see what you still need. Then the DX cluster's 'new one!' highlighting points you straight at spots that would advance a total — the Awards window and the cluster are designed to work hand in hand."
+      }
+    },
+    {
+      "h1": "A Note on the Entity List"
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "The DXCC country list is a curated set.",
+        "text": "IcomRigControl identifies DXCC entities from a built-in prefix table covering the common entities — not yet the full, exception-perfect official list. For everyday tracking this matches what you'd expect, but a few unusual prefixes or special cases may resolve differently than the official DXCC list. Treat the count as an excellent running guide; the official award still comes from the awarding body's confirmation. (A full country-file import is on the future list.)"
+      }
+    },
+    {
+      "h1": "Troubleshooting"
+    },
+    {
+      "bullets": [
+        "**\"The numbers look low / don't include my old contacts.\"** Those contacts are probably in HRD, not IcomRigControl's log. Enable the **HRD bridge** (Settings → Ham Radio Deluxe) and click **Refresh**; the status line will then show the HRD count.",
+        "**\"My grid or state total isn't going up.\"** Grids and states only count when logged. Fill in the **Grid** (lookup does this) and the two-letter **St** field when you log, then **Refresh**.",
+        "**\"I just logged a new one but the tile didn't change.\"** Click **Refresh** to recount.",
+        "**\"A country I worked isn't shown / an entity looks wrong.\"** The entity list is a curated set (see the note above); unusual prefixes can resolve differently. The official award relies on LoTW/awarding-body confirmation regardless.",
+        "**\"The status line says it couldn't read HRD.\"** Check the HRD Logbook database path and that the bridge is on — see the Installation Guide's HRD chapter. Your own log still counts in the meantime.",
+        "**\"My worked total is higher than my confirmed total elsewhere.\"** That's normal and expected: this window counts what you've **worked** from your log, while confirmations (for the official award) come from LoTW once the other station uploads too. Use this window to see what you've worked; use LoTW to turn those into confirmed credit."
+      ]
+    },
+    {
+      "p": "The next chapter covers Logbook Analytics — statistics and charts drawn from your own contact log."
+    }
   ]
 }

@@ -1,0 +1,135 @@
+{
+  "order": 50,
+  "title": "Glossary",
+  "subtitle": "Plain-language definitions of the ham-radio and program terms used in this manual.",
+  "in_this_chapter": [
+    "How to use the glossary",
+    "Radio and operating terms",
+    "Digital-mode and decoding terms",
+    "APRS terms",
+    "Logging and awards terms",
+    "Network and remote terms",
+    "Program-specific terms"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "This is a quick reference for the terms and abbreviations used throughout the manual, written in plain language. Terms are grouped by topic. If you meet an unfamiliar word in another chapter, look it up here."}},
+
+    {"h1": "How to Use the Glossary"},
+    {"p": "The entries are grouped by subject so related terms sit together. Each definition is written for a newcomer — no prior jargon assumed. Where a term has its own chapter, the definition points you there for the full story."},
+
+    {"h1": "Radio and Operating Terms"},
+    {"table": {
+      "headers": ["Term", "Meaning"],
+      "widths": [1.7, 4.8],
+      "rows": [
+        ["HF (High Frequency)", "The shortwave bands, roughly 3-30 MHz, where signals bounce off the ionosphere for long-distance contacts."],
+        ["VHF/UHF", "Very/Ultra High Frequency — higher bands (above 30 MHz) that are mostly line-of-sight and local."],
+        ["Band", "A range of frequencies set aside for a purpose (e.g. the 20-meter band around 14 MHz)."],
+        ["Mode", "How the signal carries information: USB/LSB (voice sidebands), CW (Morse), FM, AM, and data modes."],
+        ["USB / LSB", "Upper / Lower Sideband — the two single-sideband voice modes. HF digital modes use USB."],
+        ["CW (Continuous Wave)", "Morse code sent by switching a carrier on and off."],
+        ["VFO (Variable Frequency Oscillator)", "The radio's main tuning — the frequency you're listening to or transmitting on."],
+        ["PTT (Push To Talk)", "The control that keys the transmitter. In this app, PTT is sent to the radio over CI-V."],
+        ["SWR (Standing Wave Ratio)", "A measure of how well the antenna matches the radio; high SWR can damage the transmitter."],
+        ["S-meter", "The meter showing received signal strength, in S-units and often dBm."],
+        ["QSY", "Ham shorthand for 'change frequency.'"],
+        ["Split", "Transmitting on a different frequency than you receive on — common for working rare DX pileups."],
+        ["Grey line", "The twilight band circling the Earth at sunrise/sunset, where low-band propagation is briefly enhanced. See the Grey-Line chapter."]
+      ]
+    }},
+
+    {"h1": "Digital-Mode and Decoding Terms"},
+    {"table": {
+      "headers": ["Term", "Meaning"],
+      "widths": [1.7, 4.8],
+      "rows": [
+        ["AFSK (Audio Frequency-Shift Keying)", "Sending data as audio tones through the radio's microphone/data input — how this app does APRS and RTTY."],
+        ["RTTY (Radioteletype)", "A classic text mode using two shifting tones (mark and space). See the RTTY chapters."],
+        ["Baudot / ITA2", "The 5-bit code RTTY uses for letters and figures."],
+        ["Baud", "Symbols per second — RTTY is typically 45.45 baud; HF APRS is 300 baud."],
+        ["Mark / Space", "The two RTTY tones. 'Reverse' swaps which is which when a signal is tuned on the wrong sideband."],
+        ["Shift", "The frequency gap between mark and space (170 Hz is standard RTTY)."],
+        ["Zero beat", "Tuning so your transmit frequency exactly matches another station's — important in CW. See CW Decode."],
+        ["Pitch", "The audio tone (in Hz) at which you hear a CW signal; the decoder listens at this pitch."],
+        ["WPM (Words Per Minute)", "CW sending speed. The decoder tracks it automatically."],
+        ["FT8", "A popular weak-signal digital mode handled by WSJT-X, not decoded in-app (see the Digital-modes note)."],
+        ["Waterfall", "A scrolling display of the spectrum over time, showing signals as colored streaks. See the Scope & Waterfall chapter."]
+      ]
+    }},
+
+    {"h1": "APRS Terms"},
+    {"table": {
+      "headers": ["Term", "Meaning"],
+      "widths": [1.7, 4.8],
+      "rows": [
+        ["APRS (Automatic Packet Reporting System)", "A mode for sending position, status, and short messages as data packets."],
+        ["Beacon", "A short transmission announcing your position/status. See the APRS Beacon chapter."],
+        ["SSID", "A number 0-15 after a callsign distinguishing a station's roles (e.g. KE4CON-9)."],
+        ["Symbol", "The icon you appear as on APRS maps, set by a symbol table + code (e.g. a car)."],
+        ["AX.25", "The packet protocol frame that carries APRS data."],
+        ["igate", "An internet gateway that relays received APRS packets onto the internet (so they reach aprs.fi)."],
+        ["aprs.fi", "A public website that maps APRS stations; the app links to it per station instead of a built-in map."],
+        ["ACK (acknowledgement)", "A reply confirming a numbered APRS message was received. See Auto-ACK in the HF APRS chapter."]
+      ]
+    }},
+
+    {"h1": "Logging and Awards Terms"},
+    {"table": {
+      "headers": ["Term", "Meaning"],
+      "widths": [1.7, 4.8],
+      "rows": [
+        ["QSO", "A two-way contact between stations — the thing you log."],
+        ["RST", "A signal report: Readability, Strength, Tone (e.g. 599)."],
+        ["ADIF (Amateur Data Interchange Format)", "The standard file format for exchanging logs between programs."],
+        ["Grid square", "A Maidenhead locator (e.g. EM85) giving a station's approximate location."],
+        ["DXCC (DX Century Club)", "The award for contacting 100+ 'entities' (countries/territories). See the Awards chapter."],
+        ["Entity", "A DXCC country/territory. 'A new one' means an entity you haven't worked."],
+        ["WAS (Worked All States)", "The award for contacting all 50 US states."],
+        ["LoTW (Logbook of The World)", "ARRL's online system for confirming contacts toward awards. See the LoTW chapter."],
+        ["TQSL", "ARRL's program that digitally signs log uploads for LoTW; the app delegates signing to it."],
+        ["DX cluster", "A live network of 'spots' reporting stations heard on the air. See the DX Cluster chapter."],
+        ["Spot", "A posted report that a station is active on a frequency."],
+        ["Contest exchange", "The required information swapped in a contest QSO (varies by contest)."]
+      ]
+    }},
+
+    {"h1": "Network and Remote Terms"},
+    {"table": {
+      "headers": ["Term", "Meaning"],
+      "widths": [1.7, 4.8],
+      "rows": [
+        ["CI-V", "Icom's Communication Interface-V — the serial command protocol this app uses to control the radio."],
+        ["Serial / COM port", "The connection a USB radio appears as on the computer (COM3 on Windows, /dev/tty… on macOS/Linux)."],
+        ["Headless server", "The app run with --headless-server (no window), sharing the radio over the network — ideal on a Raspberry Pi."],
+        ["Client", "The computer running the full UI against a remote radio."],
+        ["Auth token", "The shared secret that protects the remote-control link; required and must match on both ends."],
+        ["TCP / UDP", "Network protocols — control uses TCP; audio uses UDP."],
+        ["Latency", "The delay between something happening and you hearing/seeing it over a network link."],
+        ["Jitter buffer", "A small buffer that smooths out network timing so remote audio plays without breaking up."],
+        ["Opus", "The audio-compression codec used for remote audio."],
+        ["44Net / AMPRNet", "The amateur-radio IP network (44.x.x.x addresses), a natural fit for remote links."],
+        ["HTTPS / self-signed certificate", "Encrypted web access; the app makes its own certificate, so browsers show a one-time warning. Needed for phone-microphone transmit."],
+        ["VPN (Virtual Private Network)", "A secure tunnel into your home network — the recommended way to operate remotely over the internet."],
+        ["ntfy", "A free, no-signup push-notification service used for phone alerts. See Phone Push Alerts."]
+      ]
+    }},
+
+    {"h1": "Program-Specific Terms"},
+    {"table": {
+      "headers": ["Term", "Meaning"],
+      "widths": [1.9, 4.6],
+      "rows": [
+        ["Backup of record", "The program's principle that its own local log always captures every QSO, independent of any external program."],
+        ["Transmit-inhibit / Receive-Only (TX-Inhibit)", "A master safety toggle that blocks every transmit path; shown as a red dashboard banner. See Transmitting Safely."],
+        ["SWR protection (rig-saver)", "The feature that auto-inhibits transmit if SWR exceeds a threshold while transmitting."],
+        ["Demo mode", "A simulated radio for trying the app with no hardware."],
+        ["Memory channel", "A saved frequency/mode/name entry in the Memory bulk editor — the program's 'memory.'"],
+        ["Band DVR", "The record-and-rewind feature for the radio's receive audio and waterfall."],
+        ["Per-QSO clip", "A short audio recording automatically attached to a logged contact when the Band DVR is monitoring."],
+        ["Web remote", "The phone/tablet browser control page the app serves. See the Web Remote chapter."],
+        ["ID timer", "The FCC §97.119 identification reminder on the dashboard clock."]
+      ]
+    }},
+    {"p": "The next chapter covers keyboard and navigation — how to get around the program by keyboard and mouse."}
+  ]
+}

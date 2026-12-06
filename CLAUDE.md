@@ -262,7 +262,8 @@ explicit decision on the UI redesign question (see "UI Design" note below): eith
 user consciously decides to keep the current layout and move on. Once triggered: dedicate session(s) specifically to this —
 walk through every window in the running app together, capture real screenshots, verify
 every instruction against live behavior, and fold in every known quirk as troubleshooting
-entries. The existing UserManual.md remains the current, functional reference meanwhile.
+entries. The generated User Manual (from the `docs/user-manual/chapters/*.json` pipeline — see
+"Generated Artifacts / Source-of-Truth Manifest") is the current, functional reference meanwhile.
 ## Cross-Platform Lesson: Platform-Specific Services Must Be Selected at EVERY
 ## Construction Site, Not Just One (learned the hard way, Phase 10 macOS session)
 When a service has multiple platform-specific implementations behind a shared interface
@@ -310,12 +311,38 @@ Consume RigModel only.
 Layer 4 — UI: Avalonia views and view-models. Consume Services and RigModel only. Never
 touches CivEngine directly.
 ## Documentation Requirements
-Two documents must be kept current, together, as a single discipline:
+Two things must be kept current, together, as a single discipline:
 - CLAUDE.md (this file) — the developer/AI-facing project rules and phase status.
-- UserManual.md (project root) — the end-user-facing manual covering everything a
-  completed phase adds or changes for the person actually using the app.
-Whenever a phase (or sub-phase) is marked COMPLETE in Feature Priorities below,
-UserManual.md MUST be updated in the same commit.
+- The end-user documentation, which is GENERATED from the per-chapter JSON pipeline — see
+  "Generated Artifacts / Source-of-Truth Manifest" immediately below. The legacy root
+  `UserManual.md` has been RETIRED (reconciled into the pipeline 2026-12-06); do not recreate it.
+Whenever a phase (or sub-phase) is marked COMPLETE in Feature Priorities below, the relevant
+`docs/<doc>/chapters/*.json` (or `docs/CHANGELOG.md`) MUST be updated AND the published docs
+regenerated (`python docs/build_all.py`) in the SAME commit.
+
+## Generated Artifacts / Source-of-Truth Manifest (LOCKED 2026-12-06)
+Every published document is GENERATED from exactly one source of truth and is NEVER hand-edited.
+Do not edit the published `.docx`/`.pdf` or the generated `.md` mirrors directly — edit the source
+and regenerate.
+
+| Published artifact | Single source of truth | Regen |
+| --- | --- | --- |
+| `docs/published/IcomRigControl_User_Manual.docx` / `.pdf` + `docs/user-manual/IcomRigControl_User_Manual.md` | `docs/user-manual/chapters/*.json` | `python docs/build_all.py` |
+| `docs/published/IcomRigControl_Programming_Guide.docx` / `.pdf` + `docs/programming-guide/IcomRigControl_Programming_Guide.md` | `docs/programming-guide/chapters/*.json` | `python docs/build_all.py` |
+| `docs/published/IcomRigControl_Installation_Guide.docx` / `.pdf` + `docs/installation-guide/IcomRigControl_Installation_Guide.md` | `docs/installation-guide/chapters/*.json` | `python docs/build_all.py` |
+| `docs/published/IcomRigControl_Digital_Modes_Guide.docx` / `.pdf` + `docs/digital-modes-guide/IcomRigControl_Digital_Modes_Guide.md` | `docs/digital-modes-guide/chapters/*.json` | `python docs/build_all.py` |
+| `docs/published/IcomRigControl_Changelog.docx` / `.pdf` | `docs/CHANGELOG.md` (hand-written diary — ITS the source) | `python docs/build_all.py` |
+
+- **One regen command:** `python docs/build_all.py` rebuilds all five (`.md` + `.docx`, plus `.pdf`
+  on Windows with Microsoft Word). Needs `python-docx` installed.
+- **Drift guard (CI):** `python docs/build_all.py --check` rebuilds the deterministic Markdown mirrors
+  and FAILS if any committed mirror differs from a fresh build. It runs in `.github/workflows/ci.yml`
+  (the `docs-drift` job). The four JSON-pipeline guides have generated `.md` mirrors that ARE
+  drift-checked; the changelog's source IS its `.md`, so it has no separate mirror.
+- **PDFs/.docx are NOT drift-checked** — they are byte-non-deterministic and the `.pdf` needs Word
+  (GitHub runners have none). They are locally-built release artifacts: build them on a Windows machine
+  with Word via `python docs/build_all.py` and commit the refreshed `docs/published/*` alongside the
+  source change.
 ## Coding Standards
 - C# 12 features are fine (.NET 10 target)
 - async/await everywhere I/O is involved — no blocking calls on the UI thread
@@ -1665,7 +1692,9 @@ architectural change. See memory [[feature-expansion-2026-12]].
   explicitly user-configured LAN address
 - Do not make any external integration a dependency that could prevent a QSO from being
   recorded in IcomRigControl's own local log
-- Do not mark a phase COMPLETE without also updating UserManual.md in the same commit
+- Do not mark a phase COMPLETE without also updating the relevant `docs/<doc>/chapters/*.json`
+  (or `docs/CHANGELOG.md`) and regenerating the published docs (`python docs/build_all.py`) in the
+  same commit. Never hand-edit the generated docs, and never recreate the retired root `UserManual.md`
 - Do not let any ICallsignLookupSource implementation throw an exception under any condition
 - Do not reimplement ARRL's TQSL signing/certificate logic
 - Do not remove the SQLitePCLRaw.lib.e_sqlite3 version pin without confirming the CVE is
@@ -1720,7 +1749,9 @@ IC-705: 0xA4 (controller default: 0xE0) — implemented (first pass); meter scal
   AprsPositionFormatterTests
 - ARRL RTTY Roundup rules: contests.arrl.org/ContestRules/RTTY-RU-Rules.pdf
 - macOS afplay reference: ss64.com/mac/afplay.html
-- UserManual.md (project root): end-user documentation
+- End-user documentation: generated from the per-chapter JSON pipeline under `docs/`
+  (see "Generated Artifacts / Source-of-Truth Manifest"); published to `docs/published/`.
+  The legacy root `UserManual.md` was retired 2026-12-06.
 ## Related Projects
 - APRS-Command (formerly CrossPlatformAPRS, KE4CON): originally the intended Phase 10
   beacon target; Phase 10 was ultimately built as a self-contained pipeline within
@@ -1740,7 +1771,9 @@ IC-705: 0xA4 (controller default: 0xE0) — implemented (first pass); meter scal
 3. Confirm which Phase is active
 4. Check that the layer being touched matches the Phase
 5. Do not refactor other layers unless the current Phase explicitly requires it
-6. When completing a phase this session, update UserManual.md in the same commit
+6. When completing a phase this session, update the relevant `docs/<doc>/chapters/*.json`
+   (or `docs/CHANGELOG.md`) AND regenerate the published docs with `python docs/build_all.py`
+   in the same commit — the legacy root `UserManual.md` is retired; never recreate it
 7. On Windows: scroll to bottom before copying large blocks; switch to File -> New File
    -> Save As if a same-tab paste doesn't verifiably take. On macOS: use terminal
    heredoc/sed for file writes, in SMALL chunks (large heredocs can also fail to paste

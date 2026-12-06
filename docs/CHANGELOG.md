@@ -8,6 +8,34 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-06
 
+### Documentation reconciled — the JSON pipeline is now the single source of truth
+
+Closed a long-standing drift between the documentation that actually ships and the features the
+program has. For months, new feature chapters were written into the old root `UserManual.md`, but the
+**published** User Manual is built only from the per-chapter JSON pipeline (`docs/user-manual/chapters/*.json`),
+which never received them — so the shipped manual was missing every recent feature, while also carrying
+foundational and reference chapters the root file lacked (and a retired "EMMCOM" chapter). Both files had
+drifted, in opposite directions.
+
+- **Ported every missing feature into the JSON pipeline**, each at full house depth (every control named and
+  tabulated, honest limitations, a troubleshooting section): Logbook Analytics, Rig Server, Companion Programs
+  (with sharing-one-radio and com0com CAT port sharing), CW Trainer, CW Send Trainer, PSK31, MT63, Feld-Hell,
+  SSTV, WSPR, NCDXF Beacon Monitor, D-STAR, GPS / D-PRS, Satellite tracking, Operating Profiles, Alerts, and
+  Backup & Restore. The User Manual went from 36 to **53 chapters**.
+- **Reconciled the stale early chapters** to the real app: the tool buttons are a grouped toolbar **across the
+  top** (LOGGING, DECODE & KEYER, DX & PROPAGATION, REMOTE, TOOLS & SETUP), and the main window is now a
+  transceiver **front panel** (rotary tuning dial, hero waterfall, collapsible Radio Controls drawer, six-meter
+  strip, radio-model badge). Rewrote the Dashboard Tour accordingly and fixed the chapter-to-chapter pointers
+  after re-ordering.
+- **Retired the root `UserManual.md`.** It was explicitly legacy; all references now point at the pipeline.
+- **One command, one source of truth, a drift guard.** Added `docs/build_all.py` to regenerate every document,
+  a source-of-truth manifest in `CLAUDE.md`, and a CI check (`python docs/build_all.py --check`) that rebuilds
+  the deterministic Markdown mirrors and fails if any committed mirror differs from a fresh build — so the
+  published docs can never silently fall behind their source again. The published `.docx`/`.pdf` are
+  locally-built release artifacts (the `.pdf` needs Microsoft Word) and are not drift-checked.
+
+PR (this change).
+
 ### WSPR Transmit — beacon your signal worldwide (Wave 1)
 
 Added a **WSPR Transmit** button (DECODE & KEYER group) — WSPR ("whisper," Weak Signal Propagation Reporter)

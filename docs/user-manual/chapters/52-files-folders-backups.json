@@ -1,0 +1,89 @@
+{
+  "order": 52,
+  "title": "Files, Folders & Backups",
+  "subtitle": "Where the program keeps everything, and how to keep it safe.",
+  "in_this_chapter": [
+    "The one folder that holds it all",
+    "What's in each folder",
+    "settings.json — your configuration",
+    "The Logs folder — your contacts",
+    "Recordings and QSO audio",
+    "Decoded text",
+    "Cloud-sync folders (OneDrive / iCloud)",
+    "Backing up",
+    "Restoring and moving to a new computer",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Everything IcomRigControl saves lives in one place: **Documents → IcomRigControl**. Inside are your settings file, your logs, your recordings, and your decoded text, in clearly named subfolders. To back the program up completely, copy that one folder somewhere safe. Your contacts (the log) are the most important thing in it — this program treats its own log as the backup of record, so guarding that folder guards your logging."}},
+
+    {"h1": "The One Folder That Holds It All"},
+    {"p": "IcomRigControl keeps all of its data under a single folder in your Documents: **Documents → IcomRigControl**. There's nothing scattered across the system — no registry entries to worry about, no hidden application-data caches you need to know about. If you can find that one folder, you can see, copy, and back up everything the program has saved."},
+    {"callout": {"kind": "note", "label": "How to open it quickly.", "text": "Several windows have an Open folder button that jumps straight to the relevant location — the Band DVR's recordings manager is one. You can also open your Documents folder in your file browser and look for the IcomRigControl folder inside it."}},
+
+    {"h1": "What's in Each Folder"},
+    {"table": {
+      "headers": ["Item", "What it is"],
+      "widths": [1.9, 4.6],
+      "rows": [
+        ["settings.json", "Your entire configuration — every setting from the Settings window and the other windows."],
+        ["Logs\\", "Your QSO logs (ADIF files) and the CSV activity log."],
+        ["Recordings\\", "Continuous Band DVR recordings (WAV)."],
+        ["QsoAudio\\", "Short per-QSO audio clips attached to logged contacts (WAV)."],
+        ["Decoded\\", "Saved CW and RTTY decoded-text files (TXT)."]
+      ]
+    }},
+    {"p": "Folders are created as needed — if you've never used the Band DVR, for example, you may not have a Recordings folder yet. That's normal."},
+
+    {"h1": "settings.json — Your Configuration"},
+    {"p": "This single file holds everything you've configured: radio model and connection, APRS beacon details, callsign-lookup credentials, LoTW and HRD paths, N1MM/WSJT-X settings, and the preferences owned by other windows (CW pitch, web-remote port, scheduled tasks, and so on). The program reads it at startup and writes it when you save."},
+    {"callout": {"kind": "important", "label": "It contains secrets — handle it accordingly.", "text": "settings.json includes your QRZ/HamQTH passwords and your remote auth token in order to use them. It's stored only on your computer and is deliberately kept out of any shared location, but if you copy it for a backup, treat that copy as sensitive — don't post it publicly or email it around. If it's ever lost or corrupted, the program simply starts with defaults; you lose your settings, not the ability to run."}},
+
+    {"h1": "The Logs Folder — Your Contacts"},
+    {"p": "This is the most valuable folder. Each session creates a timestamped **ADIF** log file (named like qsolog_YYYYMMDD_HHMMSS.adi) containing the contacts from that session, written through as you log so nothing is held only in memory. ADIF is the universal log format, so these files import into any other logging program, LoTW, or an online logbook. The CSV activity log here is a plain, spreadsheet-friendly record as well."},
+    {"callout": {"kind": "important", "label": "This is the backup of record.", "text": "The whole program is built around the idea that this local log always captures every QSO, no matter what any external program (HRD, N1MM, LoTW) is doing. That means these files are your authoritative record. Of everything in the IcomRigControl folder, the Logs folder is the one to be most sure you're backing up."}},
+
+    {"h1": "Recordings and QSO Audio"},
+    {"p": "The **Recordings** folder holds the continuous Band DVR recordings you made with Record to file, and the **QsoAudio** folder holds the short clips automatically saved for logged contacts (when the DVR was monitoring). Both are standard WAV files any media player opens. They're stored at a reduced sample rate to keep them compact (about 1.3 MB per minute), but recordings still add up over time — the Band DVR's recordings manager lets you review, play, and delete them, and shows the total size."},
+    {"p": "These are the one part of the folder that can grow large. If disk space is a concern, prune old recordings periodically (or leave continuous recording off and rely on instant replay, which uses no disk)."},
+
+    {"h1": "Decoded Text"},
+    {"p": "When you click Save in the CW Decode or RTTY Decode window, the decoded text is written here as a timestamped TXT file (for example CW_… or RTTY_…). These are plain text you can open, print, or paste elsewhere — the cross-platform way to keep a copy of what you copied off the air."},
+
+    {"h1": "Cloud-Sync Folders (OneDrive / iCloud)"},
+    {"callout": {"kind": "warning", "label": "Your Documents folder may already be in the cloud.", "text": "On Windows, Documents is often redirected into OneDrive; on a Mac it may be in iCloud Drive. That means your IcomRigControl folder — logs, recordings, settings — may be syncing to the cloud automatically. This can be a convenient free backup, but be aware of two things: (1) your recordings (which can be large) will upload, and (2) your settings.json, which holds passwords, will too. If you'd rather keep recordings or secrets off the cloud, check where the folder actually lives (the Open folder buttons show you) and adjust your cloud-sync settings."}},
+    {"p": "There's a related, purely practical point: because the real location can be a cloud-redirected path, if you're ever hunting for a file by hand, use the in-app Open folder buttons rather than assuming a fixed path — they take you to exactly where the files are on your system."},
+
+    {"h1": "Backing Up"},
+    {"p": "A complete backup is simple: copy the whole **Documents → IcomRigControl** folder to another drive, a USB stick, or a cloud location you control. That single copy preserves your logs, recordings, decoded text, and settings together."},
+    {"steps": [
+      "Close IcomRigControl (so files aren't being written during the copy).",
+      "Open your Documents folder and find the **IcomRigControl** folder.",
+      "Copy it to your backup location (external drive, USB stick, or a cloud folder).",
+      "For logs specifically, you can also back up just the **Logs** folder more often — it's small and it's the thing that matters most.",
+      "Do this on a schedule that matches how active you are — after a big contest or a busy week, at least."
+    ]},
+    {"callout": {"kind": "tip", "label": "Export to LoTW/other logs is a backup too.", "text": "Uploading your contacts to LoTW, or importing the ADIF files into another logger, effectively creates additional off-machine copies of your log. That doesn't replace a folder backup, but it means your contacts exist in more than one place — exactly the resilience this program is built to encourage."}},
+
+    {"h1": "Restoring and Moving to a New Computer"},
+    {"steps": [
+      "Install IcomRigControl on the new computer (see the Installation Guide).",
+      "Run it once and close it, so it creates the Documents → IcomRigControl folder.",
+      "Copy your backed-up folder's contents into that folder, replacing what's there (especially Logs and settings.json).",
+      "Start the program — your settings, logs, and recordings are now present.",
+      "Re-check the Serial Port setting (port names differ between computers) and any absolute paths like the TQSL or HRD paths, which may be different on the new machine."
+    ]},
+    {"callout": {"kind": "note", "label": "Paths may need a quick re-check.", "text": "Most settings carry over verbatim, but a few point to locations on the specific machine — the radio's serial port, the TQSL executable path, and the HRD database path. After restoring, open Settings and confirm those three match the new computer."}},
+
+    {"h1": "Troubleshooting"},
+    {"bullets": [
+      "**\"I can't find the IcomRigControl folder.\"** Use an in-app Open folder button (e.g. in the Band DVR), or search your computer for 'IcomRigControl'. On Windows it may be under OneDrive\\Documents; on a Mac under iCloud Drive.",
+      "**\"My settings disappeared.\"** settings.json was likely deleted or corrupted; the app falls back to defaults. Restore it from a backup, or re-enter and Save.",
+      "**\"My log files aren't where I expected.\"** They're in the Logs subfolder of the IcomRigControl folder — which may be a cloud-redirected Documents path. Let an Open folder button take you there.",
+      "**\"Recordings are filling my disk (and my cloud).\"** Prune them in the Band DVR recordings manager, and consider turning off continuous recording. Remember a cloud-synced Documents folder uploads them automatically.",
+      "**\"I restored a backup but the radio won't connect / TQSL won't run.\"** Re-check the machine-specific paths (Serial Port, TQSL path, HRD database path) in Settings on the new computer.",
+      "**\"Is it safe to copy settings.json to another machine?\"** Yes, but it contains your passwords and auth token — treat the copy as sensitive and don't share it."
+    ]},
+    {"p": "The final chapter lists the open-source components the program is built on, and the credits."}
+  ]
+}

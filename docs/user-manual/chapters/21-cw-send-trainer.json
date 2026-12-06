@@ -1,0 +1,276 @@
+{
+  "order": 21,
+  "title": "CW Send Trainer (Practice Sending, Graded Strictly)",
+  "subtitle": "Key a Morse target back by hand and have the program's own code reader tell you honestly what it heard.",
+  "in_this_chapter": [
+    "What the CW Send Trainer is",
+    "Why the grading is strict",
+    "Opening the window",
+    "Choosing a lesson and an input",
+    "Setting the speed and target",
+    "A practice round on the keyboard key",
+    "Using a real key or paddle (sound card)",
+    "Reading the result",
+    "Fist quality explained",
+    "Honest limitations",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "In a nutshell",
+        "text": "Open the **CW Send Trainer**, pick a **Lesson**, and click **New target**. You see a character (or short group) and hear its rhythm. You then **key it back** — hold the on-screen **KEY** pad or the space bar, or use a real straight key or paddle into your sound card. The program reads your keying with the very same Morse reader it uses on real signals, so the grade is honest: sloppy keying decodes to the wrong letters and is shown that way. It never keys the radio."
+      }
+    },
+    {
+      "h1": "What The CW Send Trainer Is"
+    },
+    {
+      "p": "The **CW Send Trainer** is the sending companion to the CW copy trainer. **Continuous Wave (CW)** is Morse code. Where the copy trainer plays Morse for you to read, this one checks the Morse you send. It hands you a target, plays it so you hear exactly how it should sound, and then you key the same thing back by hand. Your keying is turned into letters and compared against the target."
+    },
+    {
+      "p": "It is built on the **Long Island CW Club (LICW)** method, a popular, friendly way to learn Morse. The LICW teaches that you should learn to **send** on a straight key first — keying every dot and dash by hand builds the timing into your muscle memory — and move to a paddle later. So the trainer's default input is a straight key, and it measures your timing against the real Morse standard."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "Nothing is transmitted.",
+        "text": "This trainer uses your computer's speakers, and optionally its microphone or line input, only. It does **not** transmit and never keys the radio. You can practice any time, on any band condition, with the radio off."
+      }
+    },
+    {
+      "h1": "Why The Grading Is Strict"
+    },
+    {
+      "p": "The trainer does **not** use a gentle, forgiving checker that rounds your sending up to the nearest letter. It feeds your keying through the identical reader the program uses to copy live CW off the air. That means your sending is judged exactly the way a real contact would hear it."
+    },
+    {
+      "bullets": [
+        "If a dash is too short, the reader hears a **dot**, and the letter changes — just as a human operator at the other end would mishear it. The letter **R** (dot-dash-dot) sent with a short middle element becomes a different letter, and the trainer tells you so.",
+        "Only when your sending decodes to the **exact** target does the trainer then measure your timing and give you a **Fist quality** score (explained later).",
+        "The result is never nudged to let bad code pass. A clean copy is earned, not given."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "Strict on purpose.",
+        "text": "Being told the truth about your sending is the whole point. A trainer that pretends your sloppy code is fine teaches you nothing. When the reader shows a wrong letter, that is real, useful feedback — fix the element that was the wrong length and send it again."
+      }
+    },
+    {
+      "h1": "Opening The Window"
+    },
+    {
+      "p": "On the main dashboard's top toolbar, find the **DECODE & KEYER** group and click **CW Send Trainer**. A window titled **CW Send Trainer (LICW method)** opens. It is non-modal, so you can leave it open beside other windows. At the top is a short reminder of what the trainer does; below that are the **Lesson** and **Input** pickers, the speed controls, the **Send this** target box, the keying area, the result display, and a row of buttons."
+    },
+    {
+      "screenshot": "The CW Send Trainer window: the Lesson and Input drop-downs with the 'Characters so far' line, the Character WPM / Pitch (Hz) / Characters per target boxes, the gold 'Send this' target, the blue KEY pad, the result area, and the New target / Hear it again / Check my sending / Start over buttons"
+    },
+    {
+      "h1": "Choosing A Lesson And An Input"
+    },
+    {
+      "p": "The first panel holds two drop-downs and a reminder line."
+    },
+    {
+      "table": {
+        "headers": [
+          "Control",
+          "What it does"
+        ],
+        "rows": [
+          [
+            "**Lesson**",
+            "The same Long Island CW Club (LICW) learning order the copy trainer uses (its Beginner course lessons, then a review set). Targets are drawn only from the characters unlocked up to the lesson you pick, so you practice sending exactly what you are learning to hear."
+          ],
+          [
+            "**Input**",
+            "How you key. **Keyboard (straight key)** — hold the on-screen **KEY** pad or the space bar. **Sound card (real key / paddle)** — key a real straight key or paddle into a code-practice oscillator or the radio's CW sidetone, with that audio reaching your selected input device."
+          ]
+        ],
+        "widths": [
+          1.8,
+          4.7
+        ]
+      }
+    },
+    {
+      "p": "Under the two drop-downs, a **Characters so far** line lists the letters, numbers, and signals unlocked up to the lesson you chose — in plain letters, never as dot-dash patterns, because this is a sending trainer and you are meant to recall the pattern yourself."
+    },
+    {
+      "h1": "Setting The Speed And Target"
+    },
+    {
+      "p": "The second panel sets how fast and how much you send."
+    },
+    {
+      "table": {
+        "headers": [
+          "Control",
+          "Range",
+          "What it does"
+        ],
+        "rows": [
+          [
+            "**Character WPM**",
+            "8 to 40",
+            "The speed, in words per minute, the target is **played** at, and the speed the reader expects you to send near. Start where you are comfortable — **18** is a good default."
+          ],
+          [
+            "**Pitch (Hz)**",
+            "300 to 1000",
+            "The tone pitch of the played target. In **Sound card** mode, set this to the tone of your oscillator or the radio's CW sidetone so the reader can hear your keying. **600** is typical."
+          ],
+          [
+            "**Characters per target**",
+            "1 to 7",
+            "How many characters are in each target you are asked to send. Start at **1** (one character at a time) and raise it as you get comfortable."
+          ]
+        ],
+        "widths": [
+          1.9,
+          1.1,
+          3.5
+        ]
+      }
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "Your settings are remembered.",
+        "text": "The lesson, input, speed, pitch, and target length are all saved, so the trainer reopens right where you left off."
+      }
+    },
+    {
+      "h1": "A Practice Round On The Keyboard Key"
+    },
+    {
+      "p": "This is the simplest way to start — no extra hardware, just your mouse or the space bar."
+    },
+    {
+      "steps": [
+        "Pick a **Lesson**, leave **Input** on **Keyboard (straight key)**, and set **Character WPM** to a speed you can keep up with.",
+        "Click **New target**. A character (or short group) appears in the gold **Send this** line, and you hear it played at your chosen speed and pitch. Click **Hear it again** to replay it as many times as you like.",
+        "Key it back: press and hold the blue **KEY** pad with the mouse or a touchscreen, or hold the **space bar**. Holding makes a dot or a dash; releasing ends it. Send the same rhythm you heard — a dash is three times as long as a dot, with a short gap inside a letter and a longer gap between letters.",
+        "When you stop keying, the trainer checks your sending automatically after a short pause (about 1.3 seconds of silence). You can also click **Check my sending** to grade it right away.",
+        "Read the result (see below). Click **Start over** to resend the same target, or **New target** for a fresh one."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "Click the window first if the space bar misbehaves.",
+        "text": "If a button still has keyboard focus, the space bar may click it instead of keying. Click an empty part of the window once, then use the space bar — the trainer intercepts it for keying."
+      }
+    },
+    {
+      "h1": "Using A Real Key Or Paddle (Sound Card)"
+    },
+    {
+      "p": "For the most realistic practice, send on a real straight key or paddle and let the trainer listen through your sound card."
+    },
+    {
+      "steps": [
+        "Set **Input** to **Sound card (real key / paddle)**. The KEY pad is replaced by a short instruction and a **Start listening** / **Stop** pair of buttons.",
+        "Key your straight key or paddle into a **code-practice oscillator** (a small tone box), or into the radio so you hear its **CW sidetone**, and make sure that audio reaches the computer on the input device the app uses (the same input CW Decode uses).",
+        "Set **Pitch (Hz)** to match the oscillator or sidetone tone you hear.",
+        "Click **New target**, then **Start listening**. A green **Listening…** indicator appears.",
+        "Send the target on your key, then **pause**. After the pause the trainer grades the attempt the same way the keyboard path does and shows what the reader heard. Get a **New target** or **Start over** to send again. Click **Stop** when you are done."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "The sound card path needs a clean tone.",
+        "text": "The reader listens at the **Pitch** you set, so that number must match the tone of your oscillator or sidetone, and background noise on the input makes copy harder. The keyboard path times your presses directly and so is the most precise; the sound card path is the realistic one."
+      }
+    },
+    {
+      "h1": "Reading The Result"
+    },
+    {
+      "p": "After a grade, the result area fills in from top to bottom:"
+    },
+    {
+      "table": {
+        "headers": [
+          "Line",
+          "What it shows"
+        ],
+        "rows": [
+          [
+            "**The reader heard:**",
+            "Exactly what your keying decoded to, in plain letters. This is the heart of the honesty — if it is not the target, your sending was off."
+          ],
+          [
+            "The difference line",
+            "A marked line (in amber) pointing out where your sending differed from the target, character by character."
+          ],
+          [
+            "The summary",
+            "A **green** line if your sending matched the target exactly, or a **red** line naming what the reader heard instead. Green means you nailed it; red means try again."
+          ],
+          [
+            "**Fist quality:**",
+            "A score out of 100 with a short plain-language timing note — shown only when your sending matched the target (see below)."
+          ]
+        ],
+        "widths": [
+          1.9,
+          4.6
+        ]
+      }
+    },
+    {
+      "p": "The status line at the bottom of the window echoes the outcome and tells you what to do next — get a new target to move on, or **Start over** to send the same one again, cleanly this time."
+    },
+    {
+      "h1": "Fist Quality Explained"
+    },
+    {
+      "p": "Your **fist** is your personal sending style — the exact lengths and spacing of your dots and dashes, as individual as handwriting. A good fist is even and correctly proportioned so anyone can read it; a poor fist is uneven and hard to copy."
+    },
+    {
+      "p": "When (and only when) your sending decodes to the exact target, the trainer measures your timing against the Morse standard — a dash should be **3** times the length of a dot, the gap inside a letter **1** dot long, the gap between letters **3** dots long — and turns how close you came into a **Fist quality** score out of 100, plus a specific note such as a reminder that your dashes ran a touch short. Aim for a steady 3-to-1 dash-to-dot ratio and even spacing, and the score climbs."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "The score only appears on a match.",
+        "text": "Fist quality is about **how** you sent the right letters, so it is calculated only after your sending matches the target. If the letters are wrong, there is nothing to score yet — fix the sending first, then chase a high fist-quality number."
+      }
+    },
+    {
+      "h1": "Honest Limitations"
+    },
+    {
+      "p": "This is a focused practice tool, and a few things are worth knowing up front so nothing surprises you."
+    },
+    {
+      "bullets": [
+        "There is **no live sidetone** for the on-screen keyboard key yet — you do not hear your own KEY-pad or space-bar keying as you send. If you want to hear yourself, use the sound card path with a real key and an oscillator. Hearing-your-own-keying is a planned refinement.",
+        "As with any CW reader, a single **very short** character can occasionally misread until the reader locks onto your speed. If a one-character target reads wrong no matter how carefully you send, raise **Characters per target** and send a slightly longer group so the reader has more to lock onto.",
+        "The grading is **deliberately strict** and will not pass code it cannot cleanly copy — that is the design, not a fault.",
+        "The **Fist quality** ratios (3-to-1 dash-to-dot, even spacing) come straight from the Morse timing standard, but how harshly a small deviation is marked is a chosen teaching tuning, not a physical law."
+      ]
+    },
+    {
+      "h1": "Troubleshooting"
+    },
+    {
+      "bullets": [
+        "**\"The KEY pad does nothing.\"** There is no target yet, or the last attempt was already graded. Click **New target** first; after a grade, click **Start over** to key again.",
+        "**\"It graded before I finished.\"** You paused mid-send long enough to look like the end — the auto-check waits about 1.3 seconds of silence. Send more steadily, or click **Start over** and key the whole target without a long gap. You can also turn off the auto-check habit by keying first and clicking **Check my sending** when you are done.",
+        "**\"The space bar clicks a button instead of keying.\"** A button has keyboard focus. Click an empty part of the window once, then use the space bar.",
+        "**\"Sound card mode hears nothing.\"** The oscillator or sidetone tone is not reaching the input device, or **Pitch (Hz)** does not match the tone. Set **Pitch** to the exact tone you hear and confirm the key's audio reaches the same input device CW Decode uses, then click **Start listening** again.",
+        "**\"Everything reads as the wrong letter.\"** Your dots and dashes are the wrong length, or your speed is far from **Character WPM**. Match the played rhythm closely, set **Character WPM** near the speed you can actually send, and watch the Fist quality notes for which element to fix.",
+        "**\"I never see a Fist quality score.\"** It only appears when your sending matches the target exactly. Keep sending the same target with **Start over** until **The reader heard** shows the right letters; the score appears then."
+      ]
+    },
+    {
+      "p": "The next chapter covers RTTY — decoding radioteletype and transmitting it from the keyboard."
+    }
+  ]
+}

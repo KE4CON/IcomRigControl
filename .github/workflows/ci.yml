@@ -34,3 +34,27 @@ jobs:
 
       - name: Test
         run: dotnet test IcomRigControl.Tests/IcomRigControl.Tests.csproj -c Release -v minimal
+
+  docs-drift:
+    name: Docs drift guard
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Install doc builder dependency
+        run: python -m pip install --upgrade python-docx
+
+      # Every published document is generated from a single source of truth
+      # (docs/<doc>/chapters/*.json, or docs/CHANGELOG.md for the change log) — never
+      # hand-edited. This rebuilds the deterministic Markdown mirrors and fails if any
+      # committed mirror differs from a fresh build, so the published docs can never
+      # silently fall behind their source. The .docx/.pdf are non-deterministic
+      # (and the .pdf needs Microsoft Word), so they are NOT checked here.
+      - name: Check docs are regenerated from source (no drift)
+        run: python docs/build_all.py --check

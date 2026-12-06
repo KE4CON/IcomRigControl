@@ -54,6 +54,12 @@ public class AppSettings
     public string MySection { get; set; } = "";
     public string MyGrid { get; set; } = "";
 
+    // ── Cabrillo export defaults (QSO Logger → Export Cabrillo) ──────────
+    // The operator's usual entry class, pre-filled into the Cabrillo header and
+    // editable at export time. Valid Cabrillo values per the WWROF spec.
+    public string CabrilloCategoryOperator { get; set; } = "SINGLE-OP";
+    public string CabrilloCategoryPower { get; set; } = "LOW";
+
     // ── Phase 9: Radio connection mode ──────────────────────────────────
     /// "Demo" (default, no hardware needed), "Serial" (local USB-connected
     /// radio), or "Remote" (connect over TCP to a CivTcpServer, e.g. a Pi

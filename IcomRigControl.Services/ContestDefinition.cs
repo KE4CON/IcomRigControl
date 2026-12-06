@@ -51,6 +51,14 @@ public class ContestDefinition
     /// (YYYY-MM-DD), shown as "Rules verified &lt;date&gt;" so stale rules are obvious.
     public string RulesVerifiedOn { get; init; } = "";
 
+    /// The contest's Cabrillo CONTEST: identifier for log submission. These are
+    /// SPONSOR-defined and explicitly NOT part of the Cabrillo spec, so this is only
+    /// filled where it has been grounded against an authoritative source; left empty
+    /// otherwise. The Cabrillo export pre-fills an editable contest-ID box from this
+    /// (or a sanitized fallback derived from the name) that the operator confirms
+    /// before submitting — the app never silently asserts a guessed identifier.
+    public string CabrilloName { get; init; } = "";
+
     /// When true, a contact counts as a duplicate only if the same station was
     /// already worked on the same band AND the same mode-family (phone vs digital);
     /// when false, same call + same band is a dupe regardless of mode (Field Day).

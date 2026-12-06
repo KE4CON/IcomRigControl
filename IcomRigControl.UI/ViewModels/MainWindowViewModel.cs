@@ -1052,6 +1052,18 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     }
 
     [RelayCommand]
+    private void OpenWsprTransmit()
+    {
+        var vm = new WsprTransmitViewModel(_settingsService, _transceiver, _audioPlayer);
+        var window = new Views.WsprTransmitWindow
+        {
+            DataContext = vm
+        };
+        window.Closed += (_, _) => vm.Dispose();
+        window.Show();
+    }
+
+    [RelayCommand]
     private void OpenSstvTransmit()
     {
         var sstvViewModel = new SstvTransmitViewModel(_settingsService, _transceiver, _audioPlayer);

@@ -52,4 +52,22 @@ public static class MorseCode
     /// the character has no Morse representation.
     public static string? Encode(char c) =>
         CharToPattern.TryGetValue(char.ToUpperInvariant(c), out string? p) ? p : null;
+
+    // Prosigns — run-together letter combinations keyed as a single sound, with no
+    // inter-character gap. Names are the conventional two letters; the pattern is the
+    // concatenation of the component letters' elements. Used by the CW trainer, which
+    // teaches these by sound (LICW BC2). Written in text as <AR>, <SK>, <BT>, <BK>.
+    private static readonly Dictionary<string, string> ProsignToPattern = new()
+    {
+        ["AR"] = ".-.-.",   // end of message (AR)
+        ["SK"] = "...-.-",  // end of contact (SK / VA)
+        ["BT"] = "-...-",   // break / new section (BT), also "="
+        ["BK"] = "-...-.-", // break-in (BK)
+        ["KN"] = "-.--.",   // go ahead, named station only (KN), also "("
+    };
+
+    /// Encodes a prosign name (e.g. "AR", case-insensitive) to its run-together dot/dash
+    /// pattern, or null if unknown.
+    public static string? EncodeProsign(string name) =>
+        name is not null && ProsignToPattern.TryGetValue(name.ToUpperInvariant(), out string? p) ? p : null;
 }

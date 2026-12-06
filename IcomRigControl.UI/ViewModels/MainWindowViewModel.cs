@@ -978,6 +978,13 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     }
 
     [RelayCommand]
+    private void OpenCwTrainer()
+    {
+        var vm = new CwTrainerViewModel(_settingsService, _audioPlayer);
+        new Views.CwTrainerWindow { DataContext = vm }.Show();
+    }
+
+    [RelayCommand]
     private void OpenCwDecode()
     {
         var cwViewModel = new CwDecodeViewModel(_transceiver, _settingsService);

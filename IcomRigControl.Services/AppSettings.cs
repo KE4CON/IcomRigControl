@@ -121,6 +121,16 @@ public class AppSettings
     // FIL2, the radio's normally-narrower factory filter slot for CW.
     public int CwAutoFilterNumber { get; set; } = 2;
 
+    // CW copy trainer (LICW method) — practice settings, persisted so a session resumes
+    // where the operator left off. Character speed (Farnsworth element speed) and the
+    // slower effective copy speed; the practice tone; the last lesson; group shape.
+    public double CwTrainerCharWpm { get; set; } = 18;
+    public double CwTrainerEffectiveWpm { get; set; } = 9;
+    public double CwTrainerPitchHz { get; set; } = 600;
+    public string CwTrainerLastLesson { get; set; } = "BC1-1";
+    public int CwTrainerGroupCount { get; set; } = 5;
+    public int CwTrainerGroupLength { get; set; } = 5;
+
     // RTTY decode: swap mark/space (wrong-sideband / reversed signal).
     public bool RttyReverse { get; set; } = false;
 

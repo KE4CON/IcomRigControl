@@ -1292,6 +1292,32 @@ architectural change. See memory [[feature-expansion-2026-12]].
   creates the engine once in ApplySettings (wired to the same _push + _voice sinks the SWR trip uses),
   reloads rules on every settings apply, disposes it. 20 tests; suite 1003 green; 0-warning; no new NuGet.
   User Manual new ch.25 (Field/EMCOMM→26, Revision History→27). Wave 0 COMPLETE. NEXT: Wave 1 LICW CW trainer.
+- W1 (a) LICW CW copy trainer — IMPLEMENTED 2026-12-05 (first Wave 1 feature). A sound-first Morse COPY
+  trainer built on the Long Island CW Club method: plays characters (NEVER shows dits/dashes), student types
+  what they hear, Reveal & check scores it. Characters introduced in the LICW order, Farnsworth timing (fast
+  character speed, slow effective speed). Uses the PC speakers only via IAudioPlayer — NO radio, NO transmit.
+  CivEngine: FarnsworthModulator (Farnsworth OOK audio; timing GROUNDED on the ARRL/KE3Z "A Standard for Morse
+  Timing Using the Farnsworth Technique" — tf = (60/s − 37.2/c)/19, VERIFIED against the published worked
+  example c=18,s=5 → dit 66.7ms / letter-gap 1568.4ms / word-gap 3659.6ms; degenerates to standard when s≥c;
+  renders <AR>/<SK>/<BT>/<BK> prosigns run-together). MorseCode gained EncodeProsign (AR/SK/BT/BK/KN run-together
+  patterns). Services: CwTrainer (pure — BuildGroups random Koch-style groups, BuildFromList, Score position-by-
+  position with a per-char diff), LicwCurriculum (the GROUNDED LICW order: BC1 L1-6 = 18 letters 3/lesson starting
+  R E A; BC2 L1-9 = remaining letters + digits + punctuation + prosigns AR/SK/BT/BK; BC3 = review, no new chars;
+  CharsUnlockedThrough cumulative). SOURCE + ONE DOCUMENTED TYPO FIX: per-lesson order from the official LICW⇄
+  Morse Code Ninja partnership page (morsecode.ninja/licw — the old v7.1 Student&Instructor PDF is now 404;
+  current Curriculum Guide v5.1 confirms structure/counts but publishes no per-lesson table). That page lists Y
+  twice (BC2 L1 + L3) and V never — impossible since both LICW sources state all 26 letters are covered by end of
+  BC2; the 8 letters BC2 adds beyond BC1's 18 are J K M Q V X Y Z, so BC2 L3 "Q X Y" is the only-consistent "Q X V".
+  Used Q X V, flagged to the user + documented in-code + locked by a test (all 26 letters once, all 10 digits).
+  AppSettings CwTrainer* (CharWpm 18 / EffectiveWpm 9 / PitchHz 600 / LastLesson / GroupCount 5 / GroupLength 5,
+  load-then-modify). UI: CwTrainerViewModel + CwTrainerWindow ("CW Trainer" button, DECODE & KEYER group) — lesson
+  picker + "characters so far" (letters only, never patterns), Echo/Groups/Words-&-signals modes, speed/shape
+  controls, Play / Play again / Reveal & check / Practice-my-misses, 90%-to-advance hint, LICW sound-first +
+  straight-key-first-when-sending tips. 23 tests (Farnsworth incl. KE3Z worked example + prosign render; CwTrainer
+  scorer/generator; LicwCurriculum order+invariants). Suite 1026 green; 0-warning; no new NuGet. User Manual new
+  ch.26 (Field/EMCOMM→27, Revision History→28). NEXT in W1: the SENDING trainer (its own PR) — grade the student's
+  keying STRICTLY through the existing MorseDecoder/CwDecodeService (keyboard straight key timing + real key/paddle
+  via sound-card capture); user's reference bar = the Morserino-32 (OE1WKL). Then SSTV/MT63/Feld-Hell receive + WSPR.
 
 ## Possible Future Features (backlog — NOT scheduled, do not build without an explicit go)
 - ROTATOR CONTROL: antenna rotator az/el control (Yaesu GS-232 / Hy-Gain protocol over serial, or

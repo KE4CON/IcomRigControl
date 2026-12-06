@@ -8,6 +8,29 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-05
 
+### CW Trainer — learn Morse by sound, LICW method (Wave 1)
+
+Added a **CW Trainer** button (DECODE & KEYER group) that opens a sound-first Morse **copy** trainer built
+on the Long Island CW Club (LICW) method.
+
+- **Learn by sound, never by sight:** it plays characters and you type what you hear — the dots and dashes
+  are never shown. Characters are introduced a few at a time in the LICW learning order (Beginners
+  Carousels 1–3).
+- **Farnsworth timing:** a fast per-character speed with slower spacing, so you learn each letter's rhythm
+  while still having thinking time. Character WPM, effective WPM, and tone pitch are all adjustable.
+- **Three modes:** Echo (one character at a time), Groups (random character groups), and Words & signals
+  (common on-air words, abbreviations, and the prosigns AR/SK/BT/BK, heard as whole sounds).
+- **Reveal & check** scores each round position-by-position and marks your mistakes; **Practice my misses**
+  drills just the characters you got wrong; a 90% target is suggested before advancing.
+- Uses the computer's speakers only — it never touches the radio and never transmits.
+- **Grounding (never-guess):** the Farnsworth timing is the ARRL/KE3Z standard, verified against that
+  standard's own worked example; the LICW character order is from the club's published curriculum, with one
+  obvious source typo corrected to the only ordering consistent with the club's own "all letters covered"
+  statement (documented in code and flagged for confirmation).
+- A strict **sending** trainer (grading your keying through the app's own CW reader) is the planned
+  companion — this release is the copy trainer. Documented in User Manual Chapter 26. 23 new tests
+  (1026 total green); 0-warning build; no new dependencies.
+
 ### Alerts — operator-defined meter watchers (Wave 0 #4)
 
 Added an **Alerts** button (TOOLS & SETUP group) that opens an **Alerts** window where you set rules that

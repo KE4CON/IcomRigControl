@@ -32,8 +32,9 @@
 23. Backup and Restore
 24. Operating Profiles
 25. Alerts
-26. Field / EMCOMM Deployment Notes
-27. Revision History
+26. CW Trainer (Learn Morse by Sound)
+27. Field / EMCOMM Deployment Notes
+28. Revision History
 
 ---
 
@@ -1818,7 +1819,90 @@ Every change is saved automatically and takes effect on the live radio immediate
 
 ---
 
-## 26. Field / EMCOMM Deployment Notes
+## 26. CW Trainer (Learn Morse by Sound)
+
+**In a nutshell:** The **CW Trainer** teaches you to copy Morse code (CW) by **sound**, the way the Long Island CW Club (LICW) teaches it. You press **Play**, listen to a few characters, and type what you hear. The dots and dashes are **never shown** — you learn each character as a sound, not as a picture. Characters are introduced a few at a time in the LICW order, and the trainer sends them at a fast per-character speed with extra space between characters (called Farnsworth timing) so you hear each letter's real rhythm while still having time to think. Open it with the **CW Trainer** button in the DECODE & KEYER group of the toolbar. It uses your computer's speakers only — it does not touch the radio and never transmits.
+
+Learning Morse by **sound** is the whole idea. If you memorize a chart of dots and dashes and then try to "decode" each letter in your head, you hit a speed wall almost immediately. If instead you learn what each letter *sounds like* as a single rhythm, you can copy much faster. That is why this trainer never shows you the pattern.
+
+### 26.1 Opening the Window
+
+On the toolbar, find the **DECODE & KEYER** group and click **CW Trainer**. A window titled **CW Trainer (LICW method)** opens. It is non-modal, so you can leave it open or close it freely. Nothing here connects to the radio.
+
+### 26.2 Choosing a Lesson
+
+At the top, the **Lesson** drop-down lists the Long Island CW Club learning order:
+
+| Group | What it covers |
+|---|---|
+| **Beginners Carousel 1 (BC1), Lessons 1–6** | The first 18 letters, three new letters per lesson, in the LICW order (Lesson 1 is R, E, A). |
+| **Beginners Carousel 2 (BC2), Lessons 1–9** | The remaining letters, all ten numbers, the common punctuation (comma, period, question mark, slash), and the four beginner **prosigns** (AR, SK, BT, BK). By the end you have met all 44 characters. |
+| **BC3 — Review & On-Air** | No new characters — a review of everything, used for word and on-air practice. |
+
+Under the drop-down, **Characters so far** lists the letters, numbers, and signals unlocked up to the lesson you picked. This tells you *which* characters to expect — but notice it never shows you their dot/dash pattern. (A **prosign** is two letters run together into one sound, such as **AR** for "end of message"; it is written here in angle brackets, like `<AR>`.)
+
+**The method:** stay on one lesson until you can copy it at about **90%** or better, then move to the next lesson. The trainer tells you your percentage after every group, and says "ready to advance" once you reach 90%.
+
+### 26.3 Choosing a Practice Mode
+
+The **Mode** drop-down picks what the trainer sends:
+
+| Mode | What it sends | When to use it |
+|---|---|---|
+| **Echo (one at a time)** | Single characters, one per group, drawn from the unlocked set. | When a lesson's characters are brand new and you want to name each sound on its own. |
+| **Groups** | Random groups of characters (like "KMRKE MRKKM"). | The main practice. Random groups stop your ear from guessing what comes next. |
+| **Words & signals** | Common on-air words, abbreviations, and prosigns (CQ, DE, 73, RST, 599, `<AR>`, `<SK>`…). | Once you know the characters, to start hearing whole words as single sounds (head-copy). |
+
+### 26.4 Setting the Speed and Shape
+
+| Control | What it means |
+|---|---|
+| **Character WPM** | How fast each individual letter is sent, in words per minute. Keep this **fast** (18–25) even as a beginner — it is what trains the sound. |
+| **Effective WPM** | Your overall copy speed. The trainer adds extra silence between characters to hit this slower number, giving you thinking time. Start low (5–9) and raise it as you improve. |
+| **Pitch (Hz)** | The tone pitch you hear. Set it to whatever is comfortable (many operators like 600 Hz). |
+| **Groups** | How many groups (or words, or single characters) to send in one Play. |
+| **Group length** | How many characters are in each group (used in Groups mode). |
+
+All of these are saved, so the trainer reopens where you left off.
+
+### 26.5 A Practice Round, Step by Step
+
+1. Pick a **Lesson** and a **Mode**, and set the speeds.
+2. Click **▶ Play**. You will hear the characters. **Do not read anything — just listen and type** the letters into the **Type what you hear** box as you recognize them.
+3. If you missed some, click **↻ Play again** to hear the exact same group once more.
+4. When you are done typing, click **Reveal & check**. The trainer shows:
+   - **Sent** — what was actually played.
+   - **Your copy, checked** — your answer with any mistakes marked, for example `KMR[A≠E]T` means you typed E where an A was sent, and `[R?]` means an expected R was not typed.
+   - A **score** line, such as "18 / 20 correct · 90% ✓ ready to advance".
+5. Click **Practice my misses** to immediately drill only the characters you got wrong, or **▶ Play** for a fresh group.
+
+### 26.6 Tips for Learning by Sound
+
+- **Never look up the dots and dashes.** If you catch yourself picturing a pattern, you are not copying by sound. Trust your ear; it learns fast with repetition.
+- **Keep the character speed up.** A slow character speed tempts you to count beeps. A fast character speed forces you to hear the whole letter at once — that is the skill you want.
+- **Aim for 90% before advancing.** It is better to truly own a few characters than to half-know many.
+- **When you start *sending*,** the Long Island CW Club suggests learning on a **straight key** first to build clean timing, and moving to a paddle later. (This trainer is for *copying*; a sending trainer is a planned companion.)
+
+### 26.7 Honest Limitations
+
+- This is a **copy** trainer — you listen and type. It does not yet listen to *you* send (that is the planned sending trainer, which will grade your keying strictly through the app's own CW reader).
+- The lessons cover the LICW Beginners Carousels (the full character set). Intermediate and Advanced LICW work is about speed, head-copy, and real QSOs on the same characters; the **Words & signals** mode and higher effective speeds serve that, but the trainer does not reproduce every Intermediate/Advanced lesson.
+- The LICW per-lesson character order is taken from the club's published curriculum. One lesson's list in the public source had an obvious typo (a repeated letter with another letter missing); the trainer uses the only ordering consistent with the club's own "all letters covered" statement. If a future LICW guide differs, the guide wins.
+- Prosigns (`<AR>`, `<SK>`, `<BT>`, `<BK>`) are practiced by sound in **Words & signals** mode; they are not part of the random-group typing drills.
+
+### 26.8 Troubleshooting
+
+| Symptom | What it means | What to do |
+|---|---|---|
+| I hear nothing when I press Play | The computer has no audio output selected, or the volume is down | Check your system volume and default playback device; other app sounds (the APRS beacon, SSTV) use the same output. |
+| "Nothing to send yet" | A mode needs characters that the chosen lesson has not unlocked | Pick a lesson (BC1 Lesson 1 or later); for Words & signals, any lesson works. |
+| The audio sounds too fast to catch | Character speed is fine, but effective speed is too high for you yet | Lower **Effective WPM** (try 5–7); leave **Character WPM** where it is. |
+| My score seems harsh on one wrong letter | Scoring compares position by position, so one missed letter can shift the rest | Use **Play again** and copy carefully; the per-character marks show exactly where it diverged. |
+| The code looks reversed or clipped | Pitch or speed is uncomfortable | Adjust **Pitch** and the speeds to taste; they are saved for next time. |
+
+---
+
+## 27. Field / EMCOMM Deployment Notes
 
 - Resilient local QSO logging is deliberate EMCOMM-style redundancy - your log is never dependent on any external program being available.
 - The headless server mode (section 9) is designed for exactly this kind of deployment: a Pi at the radio, reachable over 44Net/AMPRNet or a local mesh/VPN, with the operator's desktop app connecting remotely.
@@ -1828,8 +1912,9 @@ Every change is saved automatically and takes effect on the live radio immediate
 
 ---
 
-## 27. Revision History
+## 28. Revision History
 
+2026-12-05: Added Chapter 26, "CW Trainer (Learn Morse by Sound)" - a new **CW Trainer** button in the DECODE & KEYER toolbar group opens a sound-first Morse copy trainer built on the Long Island CW Club (LICW) method. It plays characters (never showing the dots and dashes) and you type what you hear; characters are introduced a few at a time in the LICW learning order (BC1 Lessons 1–6, BC2 Lessons 1–9, BC3 review), sent with Farnsworth timing (fast character speed, slower effective speed). Documents choosing a lesson and the "characters so far" display, the three modes (Echo / Groups / Words & signals), the speed and group controls, a step-by-step practice round with Reveal & check and Practice-my-misses, learn-by-sound tips (including LICW's straight-key-first advice for when you later learn to send), the honest limitations (copy trainer only — a strict sending trainer is the planned companion — and the documented LICW source typo correction), and a troubleshooting table. Uses the computer's speakers only; never touches the radio. Chapters 27 (Field / EMCOMM) and 28 (Revision History) renumbered accordingly.
 2026-12-05: Added Chapter 25, "Alerts" - a new **Alerts** button in the TOOLS & SETUP toolbar group opens a window for operator-defined meter watchers. Each rule watches one meter value (SWR, signal dBm, S-units, power %, ALC, supply voltage, or current draw) and, when it crosses an at-or-above / at-or-below threshold, notifies on-screen, by phone push (ntfy), and/or by spoken voice. Documents what a rule holds, the fire-once-on-the-edge behavior with a cooldown, the three notify paths and what each needs set up, **Add rule** / **Add starter rules** (editable High SWR ≥2.0 and Low supply voltage ≤11.0 V), per-row Enable/Disable and Delete, a live "alerts fired this session" log, how this differs from the transmit-protecting SWR guard, the honest limitations, and a troubleshooting table. Rules are read-only — they only watch and warn, never key or tune. Chapters 26 (Field / EMCOMM) and 27 (Revision History) renumbered accordingly.
 2026-12-05: Added Chapter 24, "Operating Profiles" - a new **Profiles** button in the TOOLS & SETUP toolbar group opens a window for one-click saved operating setups (name + frequency + mode + optional filter). Documents what a profile holds versus a radio memory channel, the three ways to add one (**Add profile** from the form, **Save current radio setup** to capture the live VFO, and **Add starter FT8 presets** for the standard 40/20/15/10m FT8 dial frequencies), using **Apply** (receive-only, never keys) and **Delete**, the honest limitations, and a troubleshooting table. Chapters 25 (Field / EMCOMM) and 26 (Revision History) renumbered accordingly.
 2026-12-05: Added Chapter 23, "Backup and Restore" - a new **Backup & Restore** button in the TOOLS & SETUP group opens a window that saves the whole IcomRigControl data folder (settings, QSO logs + CSVs, reference files, decoded text, and optionally the large recorded-audio folders) into one standard ZIP file you can copy to a USB stick, cloud folder, or another PC, and restores it later. Documents what each include-toggle covers, the keep-your-backup-private warning for Settings (saved passwords), the safe-merge vs. overwrite choice on restore, step-by-step backup and restore, the honest limitations (data not the program, large audio, restart needed for settings), and a troubleshooting table. Chapters 24 (Field / EMCOMM) and 25 (Revision History) renumbered accordingly.

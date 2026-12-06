@@ -8,6 +8,25 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-05
 
+### CW Send Trainer — practice sending, graded strictly (Wave 1)
+
+Added a **CW Send Trainer** button (DECODE & KEYER group) — the sending companion to the CW Trainer.
+
+- **You key, it grades — strictly.** The trainer gives you a target (and plays its rhythm); you key it back
+  and it is decoded by the **same `MorseDecoder` the app uses to copy real CW off the air**. Sloppy keying
+  reads as the wrong letters and is shown honestly — the grade is never fudged to pass.
+- **Two inputs, straight-key-first (LICW):** an on-screen **KEY** pad / the space bar (keyboard straight
+  key), or a real straight key / paddle keyed into a code-practice oscillator or the radio's CW sidetone,
+  captured via the sound card. The keyboard path auto-grades after a short pause; the sound-card path grades
+  on each pause (the Morserino-32 echo model).
+- **Fist quality score:** on an exact match it measures your timing against the Morse standard (dash = 3
+  dots, 1/3/7 spacing) and gives a 0–100 score with plain-language advice ("dahs a touch short").
+- **Receive-only:** uses the speakers and (optionally) the input device — never keys the radio.
+- New: `CivEngine/CwKeyTimer.cs` (straight-key timing → segments), `CivEngine/CwSendGrader.cs` (honest
+  decode + timing analysis), `Services/CwSendTrainerService.cs` (sound-card path), the
+  `CwSendTrainer{ViewModel,Window}`, and four `AppSettings.CwSendTrainer*` fields. 8 new tests; suite 1034
+  green; 0-warning build; no new NuGet. User Manual ch.27.
+
 ### CW Trainer — learn Morse by sound, LICW method (Wave 1)
 
 Added a **CW Trainer** button (DECODE & KEYER group) that opens a sound-first Morse **copy** trainer built

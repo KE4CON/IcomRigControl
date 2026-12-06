@@ -131,6 +131,15 @@ public class AppSettings
     public int CwTrainerGroupCount { get; set; } = 5;
     public int CwTrainerGroupLength { get; set; } = 5;
 
+    // CW SENDING trainer (LICW method) — practice-key your own code and have the app's own
+    // CW reader grade it strictly. The target speed the prompt is played at, the sidetone
+    // the real-key/paddle path listens for, the last lesson, and whether the sound-card
+    // (real key) input is used instead of the on-screen/keyboard straight key.
+    public double CwSendTrainerCharWpm { get; set; } = 18;
+    public double CwSendTrainerPitchHz { get; set; } = 600;
+    public string CwSendTrainerLastLesson { get; set; } = "BC1-1";
+    public bool CwSendTrainerUseSoundCard { get; set; } = false;
+
     // RTTY decode: swap mark/space (wrong-sideband / reversed signal).
     public bool RttyReverse { get; set; } = false;
 

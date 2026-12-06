@@ -147,6 +147,7 @@
                         <Button Classes="tool" Content="Feld-Hell Receive" Command="{Binding OpenFeldHellReceiveCommand}"/>
                         <Button Classes="tool" Content="SSTV Transmit" Command="{Binding OpenSstvTransmitCommand}"/>
                         <Button Classes="tool" Content="SSTV Receive" Command="{Binding OpenSstvReceiveCommand}"/>
+                        <Button Classes="tool" Content="WSPR Transmit" Command="{Binding OpenWsprTransmitCommand}"/>
                         <Button Classes="tool" Content="Keyer" Command="{Binding OpenCwKeyerCommand}"/>
                         <Button Classes="tool" Content="D-STAR" Command="{Binding OpenDStarCommand}"
                                 IsVisible="{Binding IsIc705}"/>

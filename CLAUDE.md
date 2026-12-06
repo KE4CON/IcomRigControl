@@ -1060,7 +1060,8 @@ Feld Hell (in-app transmit) — IMPLEMENTED 2026-12-04 (the last mode on the roa
   Remaining mode backlog: SSTV TRANSMIT and RTTY-contesting
   ergonomics are now both IMPLEMENTED 2026-12-05 (see the backlog section); SSTV RECEIVE, MT63 RECEIVE, and
   FELD-HELL RECEIVE are now also IMPLEMENTED 2026-12-05 (Wave 1 — see "W1 (c) SSTV RECEIVE", "W1 (d) MT63 RECEIVE",
-  and "W1 (e) FELD-HELL RECEIVE" below); the last remaining Wave 1 mode is WSPR TX/RX.
+  and "W1 (e) FELD-HELL RECEIVE" below). WSPR TRANSMIT is now also IMPLEMENTED 2026-12-06 (see "W1 (f) WSPR
+  TRANSMIT"), completing the Wave 1 mode set; WSPR RECEIVE (Fano decoder) is an optional follow-on.
 ## Version 2 List (deferred to v2 by the user 2026-08-15 — "put the rest on the version 2 list")
 These are the bigger "light years" ideas explicitly deferred to a version 2. Do NOT build in v1.
 SATELLITE TRACKING + DOPPLER AUTO-TUNE — IMPLEMENTED 2026-12-05 (both PRs done; promoted off this V2
@@ -1435,6 +1436,33 @@ architectural change. See memory [[feature-expansion-2026-12]].
   onto Center; noise shows as speckle; one signal at a time; spec-grounded + self-verified but a real over-the-air
   receive is the final confirmation (hardware session). The known-timing FeldHellDemodulator is untouched (still the
   transmit round-trip's decode half). NEXT in W1: WSPR TX/RX (the last Wave 1 mode).
+- W1 (f) WSPR TRANSMIT — IMPLEMENTED 2026-12-06 (the last Wave 1 mode; TRANSMIT side, its own PR per Rule #1).
+  WSPR ("whisper" — Weak Signal Propagation Reporter) beacon TX off the USB sound card, radio-agnostic
+  (7300/MK2/705), no external software/modem, no new NuGet. Sends the fixed WSPR message (plain callsign +
+  4-char grid + power dBm) as 162 continuous-phase 4-FSK symbols (~110.6 s), aligned to the even-UTC-minute
+  start window. CivEngine: WsprProfile (standard WSPR-2 constants — 162 symbols, tone spacing/keying rate
+  12000/8192 = 1.4648 Hz, symbol 8192/12000 s, ~110.6 s total, base tone 1500 Hz), WsprEncoder (message →
+  162 symbols), WsprModulator (symbols → continuous-phase 4-FSK audio + a Transmit(call,grid,power,…) helper).
+  EVERYTHING GROUNDED VERBATIM on the WSJT-X WSPR encoder (never-guess): pack_call (28-bit, left-align/shift),
+  pack_grid4_power (22-bit), the 50-bit+31-zero-tail bit layout into 11 bytes, the K=32 rate-1/2 Layland-
+  Lushbaugh convolutional code (POLY1=0xF2D05351, POLY2=0xE4613C47), the 8-bit bit-reversal interleave, and
+  the pr3 162-bit sync vector; symbol = 2*codebit + sync. SOURCE = TLeconte/multi-wspr wsprsim_utils.c + fano.c
+  (faithful WSJT-X copies); pr3 cross-checked against swharden's protocol notes; interleave checked (i=1→128,
+  i=13→176). INDEPENDENT VERIFICATION (the required 2nd check): packing reproduces published values byte-for-
+  byte (9H1SIX → 67152074; "JM75" 37 dBm → 1905381; W8ZLW/AA00/3 → packed bytes F9 72 F2 8F BB 90 C0 re-derived
+  by hand), and the whole chain matches the WsprSharp end-to-end vector (W8ZLW AA00 3 → its exact 162 symbols);
+  a modulator round-trip (per-symbol 4-tone Goertzel) recovers the encoded symbols at 44.1k/48k. COMPOUND/
+  slashed calls (WSPR type-2/3 hashed messages) deliberately OUT of scope — plain calls only, throws a clear
+  message. Services/UI: AppSettings WsprCallsign/WsprGrid/WsprPowerDbm/WsprBaseToneHz/WsprAlignToEvenMinute
+  (load-then-modify; blank call/grid fall back to MyCallsign / MyGrid[:4]); WsprTransmitViewModel +
+  WsprTransmitWindow ("WSPR Transmit" button in DECODE & KEYER) — callsign/grid/power(dBm picker)/tone/even-
+  minute controls, live message preview, Transmit (waits for the next ":01 past an even UTC minute", then keys
+  via AudioTransmitter so TransmitInhibited + SWR guard gate keying) + Cancel + Calibrate Drive. 12 tests;
+  suite 1072 green; 0-warning; no new NuGet. User Manual ch.31 (Field/EMCOMM→32, Revision History→33). HONEST
+  LIMITATIONS: transmit only (RX/decode a later phase — see wsprnet.org to view reports); plain calls only;
+  needs an accurate PC clock; spec-correct + verified against reference vectors but a real on-air WSPRnet decode
+  is the final confirmation (hardware session). WAVE 1 MODE SET COMPLETE (CW copy+send trainers, SSTV RX, MT63
+  RX, Feld-Hell RX, WSPR TX). WSPR RECEIVE (Fano sequential decoder) is the natural follow-on if wanted.
 
 ## Possible Future Features (backlog — NOT scheduled, do not build without an explicit go)
 - ROTATOR CONTROL: antenna rotator az/el control (Yaesu GS-232 / Hy-Gain protocol over serial, or

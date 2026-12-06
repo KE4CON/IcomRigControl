@@ -6,7 +6,30 @@ in, so it can always be traced back in the git history.
 
 ---
 
-## 2026-12-05
+## 2026-12-06
+
+### WSPR Transmit — beacon your signal worldwide (Wave 1)
+
+Added a **WSPR Transmit** button (DECODE & KEYER group) — WSPR ("whisper," Weak Signal Propagation Reporter)
+beacon transmit, with no external software or modem. The last Wave 1 digital mode.
+
+- **What it sends.** The fixed WSPR message — your plain callsign, 4-character grid, and power in dBm — as a
+  162-symbol, four-tone signal about 1 minute 51 seconds long. The worldwide WSPRnet network decodes it and
+  maps who heard you, so you can see which bands are open to where even at a fraction of a watt.
+- **Even-minute timing.** WSPR must start one second into an even UTC minute. Click Transmit and the app shows
+  a countdown, waits for the window, then keys the radio (through the shared AudioTransmitter, so Receive-Only /
+  TX-Inhibit and the SWR guard still gate keying) and beacons.
+- **Controls.** Callsign, 4-char grid, a power picker (dBm with the watt equivalent), the audio tone (default
+  1500 Hz), an even-minute toggle, a live message preview, Transmit / Cancel / Calibrate Drive.
+- **Grounded, not guessed.** Every encoding step is taken verbatim from the WSJT-X WSPR encoder — callsign and
+  grid/power packing, the K=32 rate-1/2 convolutional code (polynomials 0xF2D05351 / 0xE4613C47), the
+  bit-reversal interleave, and the pr3 sync vector. Verified independently against published packing values
+  (9H1SIX → 67152074; "JM75" 37 dBm → 1905381) and a full end-to-end reference vector (W8ZLW AA00 3 → its known
+  162 symbols). 12 tests; full suite 1072 green; 0 warnings; no new dependencies.
+- **Honest limits.** Transmit only for now (to see reports, use wsprnet.org); plain callsigns only; needs an
+  accurate PC clock; a real on-air WSPRnet decode is the final confirmation. User Manual chapter 31.
+
+PR #70.
 
 ### Feld-Hell Receive — read Feld-Hell off the air (Wave 1)
 

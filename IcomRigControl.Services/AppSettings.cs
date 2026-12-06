@@ -170,6 +170,17 @@ public class AppSettings
     // "Robot36"). Martin M1 is the most common HF color mode, so it's the default.
     public string SstvModeName { get; set; } = "MartinM1";
 
+    // WSPR transmit (beacon): the fixed message is callsign + 4-char Maidenhead grid + power in
+    // dBm. Blank callsign/grid fall back to MyCallsign / the first 4 chars of MyGrid at send time.
+    // 37 dBm = 5 W. BaseTone is the audio tone (Hz) of WSPR symbol 0 inside USB — 1500 Hz centers
+    // the signal in a receiver's conventional 1400-1600 Hz WSPR passband. AlignToEvenMinute waits
+    // for the next even UTC minute (+1 s) before keying, as the WSPR protocol requires.
+    public string WsprCallsign { get; set; } = "";
+    public string WsprGrid { get; set; } = "";
+    public int WsprPowerDbm { get; set; } = 37;
+    public double WsprBaseToneHz { get; set; } = 1500;
+    public bool WsprAlignToEvenMinute { get; set; } = true;
+
     // Station-ID reminder (FCC §97.119 — identify at least every 10 minutes).
     public bool IdTimerEnabled { get; set; } = false;
     public int IdTimerMinutes { get; set; } = 10;

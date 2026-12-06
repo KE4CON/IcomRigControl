@@ -37,8 +37,9 @@
 28. SSTV Receive (Receive and Display Pictures)
 29. MT63 Receive (Decode Off the Air)
 30. Feld-Hell Receive (Read Text Off the Air)
-31. Field / EMCOMM Deployment Notes
-32. Revision History
+31. WSPR Transmit (Beacon Your Signal Worldwide)
+32. Field / EMCOMM Deployment Notes
+33. Revision History
 
 ---
 
@@ -2200,7 +2201,90 @@ Feld-Hell receive deliberately has no Save button. Unlike the CW, RTTY, PSK, and
 
 ---
 
-## 31. Field / EMCOMM Deployment Notes
+## 31. WSPR Transmit (Beacon Your Signal Worldwide)
+
+**Quick version:** WSPR (pronounced "whisper," short for Weak Signal Propagation Reporter) is a tiny beacon mode. You send one short, fixed message — your callsign, your 4-character grid square, and how much power you are using — over and over, and automated listening stations all over the world report back where your signal landed and how strong it was. It is the easiest way to see, on a map, which bands are open to where right now, even with a fraction of a watt. IcomRigControl can **send** WSPR with no extra software and no external modem. Open the **WSPR Transmit** button in the DECODE & KEYER group on the main dashboard, set your radio to Upper Sideband (USB) on a WSPR dial frequency, type your callsign, grid, and power, and click **Transmit**. The app waits for the next even minute on the clock and then beacons for about one minute and fifty-one seconds. To see who heard you, open your web browser and go to **wsprnet.org** (click Database, then enter your callsign). This chapter is the transmit side; receiving and decoding other stations' WSPR is a later addition.
+
+### 31.1 What WSPR Transmit Does and How It Works
+
+WSPR is a *one-way* mode. You are not having a conversation — you are putting out a beacon and letting the network tell you where it went. A WSPR transmission is always the same length and always carries the same three pieces of information:
+
+- **Your callsign** — a plain callsign such as K1ABC or W8ZLW. (Callsigns with a slash, like a portable or prefix call, use a different internal format that this transmit window does not build yet. Use your plain callsign.)
+- **Your grid square** — the first **4 characters** of your Maidenhead locator, such as FN42 or EN52. Four characters is all WSPR sends; it is enough to place you on the map to within about 70 miles.
+- **Your power** — the power you are actually feeding the antenna, given in **dBm** (decibels relative to one milliwatt). The window shows the common levels with the watt equivalent next to each, so you do not have to do the math: 37 dBm is 5 watts, 30 dBm is 1 watt, 23 dBm is 200 milliwatts, and so on. Report it honestly — the whole point of WSPR is a fair comparison of how far a known power reaches, and other people's propagation conclusions depend on your number being true.
+
+Under the hood the app turns those three items into a fixed sequence of **162 tones** (a four-tone signal only about six hertz wide) and plays them into the radio's transmit-audio input while it keys the radio, exactly the way the other in-app digital modes work. The whole transmission takes about **1 minute 51 seconds**. WSPR is strict about timing: every transmission must start **one second into an even-numbered minute** on the UTC clock, because the listening stations all line up their decoders to that same boundary. The app handles this for you — when you click Transmit it shows a countdown and waits for the next even minute before it keys the radio.
+
+The message you are about to send is shown in the **Beacon message** box in plain text (for example `K1ABC FN42 37`) so you can check it before you transmit. If the box shows a warning instead, the callsign or grid cannot be encoded — fix it before sending (see Troubleshooting).
+
+### 31.2 Opening the WSPR Transmit Window
+
+On the main dashboard, in the **DECODE & KEYER** group, click **WSPR Transmit**. A non-modal window opens, so the main dashboard — the meters, the waterfall, and the tuning controls you need to get on the right frequency — stays visible beside it. Because the window is non-modal, you can tune the radio on the dashboard while the WSPR window is open.
+
+### 31.3 The Controls
+
+| Control | What it does |
+| --- | --- |
+| **Callsign** | Your plain callsign (for example K1ABC). Lower case is accepted and converted. If you leave it blank, the app uses the callsign from Settings → My Station. Slashed/compound callsigns are not supported here. |
+| **Grid (4)** | The first 4 characters of your Maidenhead grid (for example FN42). If you leave it blank, the app uses the first 4 characters of the grid from Settings → My Station. |
+| **Power** | A dropdown of common power levels, each shown in dBm with the watt equivalent (for example "37 dBm (5 W)"). Pick the one that matches the power you are really transmitting. |
+| **Tone (Hz)** | The audio pitch of the lowest WSPR tone inside USB. Leave this at **1500**, the standard value — it places your ~6 Hz signal in the middle of the 1400–1600 Hz window every WSPR receiver listens across. Only change it if you have a specific reason. |
+| **Start on even minute** | On by default. Leave it on: WSPR transmissions must begin on an even UTC minute or no one will decode them. Turn it off only for a bench test into a dummy load, where you just want to hear the tones. |
+| **Beacon message** | A read-only preview of the exact message that will be sent (callsign, grid, power), or a plain-language warning if it cannot be encoded. |
+| **Transmit** | Builds the message, waits for the next even minute (unless you turned that off), then keys the radio and sends the beacon. Honors Receive-Only (TX-Inhibit) and the SWR guard, so if transmitting is blocked the radio will not key. |
+| **Cancel** | Stops a beacon that is waiting for its even-minute window, or in progress. |
+| **Calibrate Drive…** | Opens the shared ALC/drive calibration window so your transmit audio level is set correctly. Keys the radio with a test tone — use a dummy load. |
+
+### 31.4 Sending a WSPR Beacon, Step by Step
+
+1. **Set the radio to USB on a WSPR dial frequency.** WSPR has a standard dial frequency on each band (see §31.5). For 20 meters, set the radio to **14.0956 MHz, USB**. These are the *dial* frequencies — the actual tones sit about 1500 Hz above them, inside the standard WSPR window.
+2. **Make sure your transmit drive is set.** If you have not already, click **Calibrate Drive…** once (into a dummy load) so the radio's ALC reads clean. WSPR must be a clean, low-distortion signal — do not overdrive it.
+3. **Fill in Callsign, Grid, and Power.** Check the **Beacon message** box shows your message correctly, for example `K1ABC FN42 37`.
+4. **Leave "Start on even minute" on.**
+5. **Click Transmit.** The status line shows a countdown — "Waiting for the even-minute start window — 23 s…" — while it waits. You can click **Cancel** during the wait.
+6. **The beacon sends.** When the even minute arrives the radio keys and the status line shows "Transmitting… (about 1 min 51 s)." Leave it alone until it finishes and unkeys itself.
+7. **See where you were heard.** Open a web browser and go to **wsprnet.org**. Click **Database**, enter your callsign, and look at the list of stations that reported you, with their distances and signal levels. Reports usually appear within a couple of minutes of your transmission.
+
+A common practice is to beacon once every ten or twenty minutes rather than every two, so you are not hogging the frequency — WSPR is shared by many stations taking turns.
+
+### 31.5 WSPR Dial Frequencies (USB)
+
+Set the radio to the **dial** frequency below, in USB. The WSPR activity sits in a 200 Hz window starting 1400 Hz above the dial.
+
+| Band | Dial frequency (USB) |
+| --- | --- |
+| 160 m | 1.836600 MHz |
+| 80 m | 3.568600 MHz |
+| 40 m | 7.038600 MHz |
+| 30 m | 10.138700 MHz |
+| 20 m | 14.095600 MHz |
+| 17 m | 18.104600 MHz |
+| 15 m | 21.094600 MHz |
+| 12 m | 24.924600 MHz |
+| 10 m | 28.124600 MHz |
+
+If you are not sure which band is worth trying, 20 meters (14.0956 MHz) is active almost all day and is the usual place to start.
+
+### 31.6 Honest Limitations
+
+- **Transmit only, for now.** This window sends WSPR. It does not yet decode other stations' WSPR off the air — to see who you reached, use wsprnet.org in a browser. Receiving WSPR in the app is a planned later addition.
+- **Plain callsigns only.** Compound or slashed callsigns (portable, prefix) use WSPR's separate hashed message format, which this window does not build yet. Use your plain home callsign.
+- **Your clock must be right.** WSPR depends on accurate time. If your computer's clock is more than about a second off, your beacon will start in the wrong place and decoders may miss it. Keep your PC clock synced to internet time (Windows does this automatically; the dashboard clock has a check button too).
+- **Keep it clean and low.** WSPR is a weak-signal mode designed for tiny power. Overdriving it spreads the signal and spoils it for everyone on the frequency. Calibrate your drive and resist the urge to run high power.
+- **Grounded but pending a live on-air check.** The message encoding is built exactly to the published WSPR specification and verified against known reference values, but a real over-the-air decode by the WSPRnet network is the final confirmation.
+
+### 31.7 Troubleshooting
+
+| Symptom | Fix |
+| --- | --- |
+| The Beacon message box shows a warning instead of a message. | The callsign or grid cannot be encoded. Use a plain callsign (no slash) whose number is the 2nd or 3rd character, and a 4-character grid (two letters A–R then two digits, for example FN42). |
+| I clicked Transmit but nothing happens for a while. | That is normal — it is waiting for the next even UTC minute. Watch the countdown in the status line. It can be up to two minutes. |
+| The radio never keys when the countdown reaches zero. | Check that Receive-Only (TX-Inhibit) is off and that the SWR guard has not tripped — both block keying on purpose. The dashboard shows a red banner when Receive-Only is on. |
+| No one reports hearing me on wsprnet.org. | Confirm your PC clock is accurate; confirm the radio is in USB on the correct dial frequency for the band; make sure the band is actually open (try 20 m); and check your transmit audio drive is reaching the radio. Low reports in a dead band are normal — try a different band or time of day. |
+| The tones sound distorted or the SWR meter jumps. | Your drive is too high. Click Calibrate Drive… into a dummy load, or lower the transmit audio level, and send again. |
+| I want to beacon automatically on a schedule. | This window sends on demand. For unattended repeated beaconing, leave the window open and click Transmit each cycle, or use the Scheduler for a Beacon action. |
+
+## 32. Field / EMCOMM Deployment Notes
 
 - Resilient local QSO logging is deliberate EMCOMM-style redundancy - your log is never dependent on any external program being available.
 - The headless server mode (section 9) is designed for exactly this kind of deployment: a Pi at the radio, reachable over 44Net/AMPRNet or a local mesh/VPN, with the operator's desktop app connecting remotely.
@@ -2210,8 +2294,9 @@ Feld-Hell receive deliberately has no Save button. Unlike the CW, RTTY, PSK, and
 
 ---
 
-## 32. Revision History
+## 33. Revision History
 
+2026-12-06: Added Chapter 31, "WSPR Transmit (Beacon Your Signal Worldwide)" - a new **WSPR Transmit** button in the DECODE & KEYER toolbar group opens a non-modal window that sends WSPR (Weak Signal Propagation Reporter) beacons off the radio's transmit audio, with no external software or modem. WSPR sends a fixed message — callsign + 4-character grid + power in dBm — as a ≈1 min 51 s four-tone signal that the worldwide WSPRnet network decodes and maps, so the operator can see which bands are open to where even at a fraction of a watt. Documents what WSPR is and the beacon message, the Callsign/Grid/Power/Tone/even-minute controls and the live message preview, a step-by-step send (the app waits for the even-minute start window, then keys and beacons), the standard per-band WSPR dial frequencies, how to see reports on wsprnet.org, the honest limitations (transmit only for now, plain callsigns only, accurate-clock requirement, keep it clean and low, pending a live on-air decode), and a troubleshooting table. Transmit honors TX-Inhibit and the SWR guard. The message encoding is grounded on the WSJT-X WSPR specification (callsign/grid/power packing, the K=32 rate-1/2 convolutional code, the bit-reversal interleave, and the pr3 sync vector) and verified against published reference values (9H1SIX → 67152074, "JM75" 37 dBm → 1905381) and a full end-to-end reference vector (W8ZLW AA00 3 → its known 162-symbol sequence). Chapters 32 (Field / EMCOMM) and 33 (Revision History) renumbered accordingly.
 2026-12-05: Added Chapter 30, "Feld-Hell Receive (Read Text Off the Air)" - a new **Feld-Hell Receive** button in the DECODE & KEYER toolbar group opens a non-modal window that shows incoming Feld-Hell off the radio's receive audio, the companion to the Feld-Hell Transmit window (Chapter 17), with no external software or modem. Feld-Hell is a picture mode with no sync and no character decoder, so the window measures the tone in each 1/245 s slot, turns it into light or dark, and scrolls it across a strip the operator reads by eye; the strip is drawn twice-tall so a full line is always readable whatever the vertical alignment (the same approach fldigi uses). Documents what Feld-Hell receive is and the Center/strip/signal-present vocabulary, the Start/Stop/Clear/Center controls and the signal-present hint, a step-by-step receive, why there is no Save (it is a picture you read — use a screenshot), the honest limitations (shows a picture not text, tune the tone onto Center, noise shows as speckle, one signal at a time, pending a live on-air check), and a troubleshooting table. Receive-only — it never keys the radio. The display timing is grounded on fldigi's Feld-Hell figures (245 dots/second, 14 rows per column) and verified by painting the app's own signal back onto the strip one shot, in live-sized chunks, and after lead-in silence through the AGC. Chapters 31 (Field / EMCOMM) and 32 (Revision History) renumbered accordingly.
 2026-12-05: Added Chapter 29, "MT63 Receive (Decode Off the Air)" - a new **MT63 Receive** button in the DECODE & KEYER toolbar group opens a non-modal window that decodes MT63 text off the radio's receive audio, the companion to the MT63 Transmit window (Chapter 16), with no external software or modem. The receiver acquires the signal on its own — it finds the signal's symbol timing and measures and corrects a few hertz of mistuning before copying (MT63 carries no start marker) — so the operator only matches the Bandwidth + Interleave to the sending station and tunes the signal in; a LOCKED indicator and a tuning hint show when it is copying, and text scrolls into the window. **Save…** keeps the text as a .txt file under Documents/IcomRigControl/Decoded. Documents what MT63 receive is and the bandwidth/interleave/lock vocabulary, the Start/Stop/Bandwidth/Interleave controls plus the lock indicator and tuning hint, a step-by-step receive, where saved text goes, the honest limitations (bandwidth/interleave must match, tune within a few Hz, locks once and holds, one signal at a time, weak signal garbles, pending a live on-air check), and a troubleshooting table. Receive-only — it never keys the radio. Decoding is grounded on Pawel Jałocha (SP9VRC)'s MT63 code as carried in fldigi and verified by decoding the app's own signal after lead-in silence, in live-sized chunks, and with a deliberate tuning offset. Chapters 30 (Field / EMCOMM) and 31 (Revision History) renumbered accordingly.
 2026-12-05: Added Chapter 28, "SSTV Receive (Receive and Display Pictures)" - a new **SSTV Receive** button in the DECODE & KEYER toolbar group opens a non-modal window that receives Slow-Scan Television pictures off the radio's receive audio, the companion to the SSTV Transmit window (Chapter 22), with no external software or hardware. It auto-detects the mode from the incoming VIS header (no mode picker), re-aligns each scan line to its own sync pulse, and paints the picture line by line as it arrives; **Save Image…** keeps it as a PNG under Documents/IcomRigControl/SSTV. Documents what SSTV receive is and the sync/VIS vocabulary, the three supported modes (Martin M1, Scottie S1, Robot 36), the Start/Stop/Mode/Progress/Save controls, a step-by-step receive, where saved pictures go, the honest limitations (three modes, one signal at a time, slant not auto-corrected yet, noise shows as picture speckle, pending a live on-air check), and a troubleshooting table. Receive-only — it never keys the radio. Decoding is grounded on the N7CXI Dayton SSTV specification and verified by receiving the app's own test images with the mode hidden. Also corrected the Table of Contents, which was missing the Chapter 27 (CW Send Trainer) entry. Chapters 29 (Field / EMCOMM) and 30 (Revision History) renumbered accordingly.

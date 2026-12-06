@@ -13,6 +13,8 @@
     "Contest mode",
     "The contests you can log",
     "The contest exchange fields",
+    "Your running rate (the contest rate meter)",
+    "Exporting a Cabrillo file (contest submission)",
     "My Station — pre-filling your sent exchange",
     "Keeping contest rules up to date (the editable catalog)",
     "The logged-contacts table",
@@ -138,6 +140,38 @@
     }},
     {"p": "A bold green **score** line shows your running contest tally, updated as you log, so you always know where you stand. It reads, for example, `ARRL RTTY Roundup: 42 QSOs · 42 pts · 18 states/provinces/countries · claimed 756`. For a contest whose final score can't be computed from the log alone (see 'An honest score, not a wrong one' above) it shows the QSO and multiplier counts plus a short note in place of the claimed total, rather than a misleading number."},
 
+    {"h1": "Your Running Rate (the Contest Rate Meter)"},
+    {"p": "When **Contest Mode** is on, a gold line appears just above the Export Cabrillo panel showing how fast you are working stations — your at-a-glance scoreboard during a contest. Watch it climb when the band is hot, and notice when it sags so you know to change bands or call CQ harder. It stays hidden until you log your first contact, and it only shows in Contest Mode."},
+    {"p": "The line reads something like `Rate: 120/hr (last 10 min) · 14 last hour · 95/hr avg · best hour 52 · 318 total`. Here is what each part means:"},
+    {"table": {
+      "headers": ["Part of the line", "What it means"],
+      "widths": [2.2, 4.3],
+      "rows": [
+        ["**120/hr (last 10 min)**", "Your rate right now: the contacts you made in the last ten minutes, multiplied by six to give an 'if you keep this up' contacts-per-hour figure. This is the number that reacts fastest when a run gets going."],
+        ["**14 last hour**", "How many contacts you actually logged in the last sixty minutes."],
+        ["**95/hr avg**", "Your average rate for the whole session so far — total contacts divided by how long you've been going. A steadier number than the 10-minute rate."],
+        ["**best hour 52**", "The most contacts you managed in any single sixty-minute stretch this session — a personal best to beat."],
+        ["**318 total**", "Every contact in the log this session."]
+      ]
+    }},
+    {"p": "The line refreshes every time you log a contact, import an ADIF file, or switch Contest Mode on. There is nothing to set up — it is always there while you're in Contest Mode."},
+
+    {"h1": "Exporting a Cabrillo File (Contest Submission)"},
+    {"p": "**Cabrillo** is the plain-text log format almost every contest sponsor asks you to send in: one file with your station details at the top and then one line per contact. When the contest is over, IcomRigControl writes this file for you from the contacts already in your log — you then upload or email it to the sponsor."},
+    {"p": "To make one, turn on **Contest Mode**, choose the contest from the dropdown, and open the **Export Cabrillo (contest submission)** section (click its title to expand it). Fill in the three boxes below, then click **Export Cabrillo**."},
+    {"table": {
+      "headers": ["Field / button", "What it is", "What to do"],
+      "widths": [1.7, 2.6, 2.2],
+      "rows": [
+        ["**Contest id**", "The identifier the sponsor expects on the file's `CONTEST:` line — for example `ARRL-10` or `CQ-WW-CW`.", "It's filled in for you. If a small orange **⚠ confirm this id** appears beside it, the program isn't certain the id is right — check the contest's official rules and correct the box before you submit."],
+        ["**Operator**", "Whether you operated alone or with a team.", "Pick **SINGLE-OP**, **MULTI-OP**, or **CHECKLOG**."],
+        ["**Power**", "Your transmit power category.", "Pick **HIGH**, **LOW**, or **QRP** (QRP means five watts or less)."],
+        ["**Export Cabrillo**", "Writes the file.", "Click it. A blue status line tells you how many contacts were written and the file name."]
+      ]
+    }},
+    {"callout": {"kind": "note", "label": "Where the file goes, and what's in it.", "text": "The file is a standard **Cabrillo version 3** `.log`, saved to **Documents\\IcomRigControl\\Logs\\** and named `cabrillo_<id>_<date>_<time>.log`. Your **callsign**, **grid**, and **section** come from **Settings → My Station**, so set your callsign there first (if it's blank, Export Cabrillo will remind you). A **CLAIMED-SCORE** line is added only when this contest's score is honestly points × multipliers and both can be worked out — for other contests the line is left off rather than guessed. **Contest ids are set by each sponsor, not by the Cabrillo standard**, which is why the program asks you to confirm the id rather than inventing one."}},
+    {"p": "The file is finished and ready — IcomRigControl doesn't send it for you. Submit it the way the sponsor asks: usually a web upload page or an email address listed in the contest rules."},
+
     {"h1": "The Logged-Contacts Table"},
     {"p": "Below the entry form, every contact you've logged this session is listed, newest at the top. The columns are:"},
     {"table": {
@@ -191,7 +225,11 @@
       "**\"Import ADIF didn't add anything.\"** If every contact in the file is already in your log, all of them are skipped as duplicates — the status line will say so. Check you picked the right file; a file that can't be read reports an error and changes nothing.",
       "**\"No ♪ button on my contacts.\"** Per-contact audio is saved only while the Band DVR is monitoring. Start monitoring in the Band DVR before working the contacts.",
       "**\"The LoTW column shows no check marks.\"** You must set up LoTW/TQSL, Upload your log, then Check Confirmations — and the other station must also have uploaded. See the LoTW chapter.",
-      "**\"Will closing the program lose my log?\"** No. Every contact is written to your permanent local log as you log it; the 'this session' count just resets to zero next time you open the window."
+      "**\"Will closing the program lose my log?\"** No. Every contact is written to your permanent local log as you log it; the 'this session' count just resets to zero next time you open the window.",
+      "**\"The rate line isn't showing.\"** It only appears when **Contest Mode** is on and you've logged at least one contact. Log a contact and it will appear.",
+      "**\"Export Cabrillo says to set my callsign.\"** A Cabrillo file must carry your callsign. Open **Settings → My Station**, type your callsign, and try again.",
+      "**\"There's an orange ⚠ confirm this id next to the Contest id.\"** The program didn't have a verified id for this contest. Look up the contest's official rules, find the exact `CONTEST:` id they want, and type it into the **Contest id** box before submitting.",
+      "**\"My Cabrillo file has no CLAIMED-SCORE line.\"** That's normal. The line is added only when the contest's score is a clean points × multipliers; for other contests it's deliberately left out so nothing is guessed."
     ]},
     {"p": "The next chapter covers setting up callsign look-ups — Callook, HamQTH, and QRZ — so the Lookup button can fill in names and grids for you."}
   ]

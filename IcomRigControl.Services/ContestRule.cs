@@ -40,6 +40,7 @@ public class ContestRule
     public string ScoreNote { get; set; } = "";
     public string OfficialRulesUrl { get; set; } = "";
     public string RulesVerifiedOn { get; set; } = "";
+    public string CabrilloName { get; set; } = "";
     public string Notes { get; set; } = "";
 
     /// Points for a mode: an explicit per-mode entry wins; otherwise the broad
@@ -76,6 +77,7 @@ public class ContestRule
         ScoreNote = ScoreNote,
         OfficialRulesUrl = OfficialRulesUrl,
         RulesVerifiedOn = RulesVerifiedOn,
+        CabrilloName = CabrilloName,
         DupePerMode = DupePerMode
     };
 

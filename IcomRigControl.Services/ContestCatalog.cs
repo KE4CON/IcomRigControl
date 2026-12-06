@@ -74,6 +74,11 @@ public static class ContestCatalog
             ClaimedScoreValid = true,
             OfficialRulesUrl = "https://contests.arrl.org/ContestRules/10M-Rules.pdf",
             RulesVerifiedOn = "2026-12-03",
+            // Cabrillo contest id per WWROF's published list (wwrof.org/cabrillo). The
+            // other contests' ids are sponsor-defined and were not grounded, so they
+            // are left blank — the Cabrillo export pre-fills an editable id the
+            // operator confirms rather than asserting a guess (never-guess rule).
+            CabrilloName = "ARRL-10",
             Notes = "Phone QSO = 2 pts, CW/digital = 4 pts. Mult = US states+DC, VE prov/terr, XE states, DXCC entities, ITU regions, once per mode. Score = points x mults."
         },
         new ContestRule
@@ -278,6 +283,11 @@ Each contest is one { ... } block. Fields:
   officialRulesUrl     Link to the current official rules (the ""View official
                        rules"" button opens it).
   rulesVerifiedOn      YYYY-MM-DD you last checked these values. Update it when you edit.
+  cabrilloName         The contest's Cabrillo CONTEST: id for log submission (e.g.
+                       ""ARRL-10"", ""CQ-WW-CW""). Sponsor-defined and NOT part of the
+                       Cabrillo spec, so most are left blank; the Cabrillo export lets
+                       you type/confirm the id before saving. Fill this in to have it
+                       pre-filled next time.
   notes                Free text for you; the app ignores it.
 
 To ADD a contest, copy an existing block, change the values, and add a comma

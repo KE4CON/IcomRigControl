@@ -1490,6 +1490,28 @@ architectural change. See memory [[feature-expansion-2026-12]].
   needs an accurate PC clock; spec-correct + verified against reference vectors but a real on-air WSPRnet decode
   is the final confirmation (hardware session). WAVE 1 MODE SET COMPLETE (CW copy+send trainers, SSTV RX, MT63
   RX, Feld-Hell RX, WSPR TX). WSPR RECEIVE (Fano sequential decoder) is the natural follow-on if wanted.
+- W2 (a) Contest rate meter + Cabrillo export — IMPLEMENTED 2026-12-06 (first Wave 2 feature; PR #71). Two
+  operating aids on the QSO Logger's Contest Mode, both PURE/testable in Services. (1) ContestRateMeter.cs
+  (record ContestRate + static Compute(qsos, nowUtc)): last-10-min rate (count×6/hr), last-60-min count,
+  overall rate (total/elapsedHrs with a 1-min floor so a single QSO doesn't divide-by-tiny), best sliding
+  60-min window, first/last UTC; future-dated QSOs excluded from trailing windows but counted in total;
+  order-independent. Shown as a gold line in the logger ("Rate: N/hr (last 10 min) · N last hour · N/hr avg
+  · best hour N · N total"), refreshed on LogQso/ImportAdif/Contest-Mode-on, hidden until the first QSO and
+  only in Contest Mode. (2) CabrilloWriter.cs (record CabrilloStationInfo + static Generate/FormatQso/
+  FrequencyToken/ModeCode/SanitizeContestId): standard Cabrillo v3 — START-OF-LOG: 3.0 first + END-OF-LOG:
+  last, header TAG: lines, one QSO: line each (freq kHz on HF / 50·144·432 designators on VHF+, chronological),
+  mode map CW/PH/RY/DG/FM, serial fills the exchange when no exchange text, CLAIMED-SCORE only when the
+  contest's score is honestly points × multipliers (ContestScoreCalculator), a stronger SOAPBOX "CONFIRM"
+  note when the contest id is unconfirmed. ALL FORMAT RULES GROUNDED on the official WWROF Cabrillo Header +
+  QSO-data spec pages (never-guess); CONTEST ids are sponsor-defined (NOT part of the spec) so the UI
+  pre-fills a grounded id where the catalog has one (new ContestDefinition/ContestRule.CabrilloName, seeded
+  "ARRL-10" on the 10-Meter entry) else a SanitizeContestId fallback flagged ⚠ unconfirmed for the operator
+  to verify. UI: QsoLoggerViewModel rate display + an "Export Cabrillo (contest submission)" Expander
+  (editable Contest id + confirm flag, Operator/Power pickers, Export button writing cabrillo_<id>_<ts>.log to
+  Documents\IcomRigControl\Logs\); AppSettings CabrilloCategoryOperator/Power (load-then-modify). Storage
+  unchanged (contest QSOs still write through to the ADIF session log; this is an export, not a new store).
+  2 new test files (ContestRateMeterTests, CabrilloWriterTests). 0-warning build; no new NuGet. User Manual
+  ch.9 (two new sections + troubleshooting rows). NEXT in W2: Voice keyer, FT8/WSJT-X traffic monitor, Bandmap.
 
 ## Possible Future Features (backlog — NOT scheduled, do not build without an explicit go)
 - ROTATOR CONTROL: antenna rotator az/el control (Yaesu GS-232 / Hy-Gain protocol over serial, or

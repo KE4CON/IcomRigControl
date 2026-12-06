@@ -8,6 +8,18 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-06
 
+### Contest rate meter + Cabrillo export (Wave 2)
+
+Two operating aids added to the QSO Logger's Contest Mode. A **live rate meter** shows, as a gold
+line, your current contacts-per-hour (based on the last ten minutes), how many you logged in the last
+hour, your session average, your best single hour, and your total — refreshed each time you log or
+import a contact. A **Cabrillo export** writes a standard Cabrillo v3 `.log` for contest submission to
+`Documents\IcomRigControl\Logs\`: station details come from Settings → My Station, the contest id is
+pre-filled (and flagged for you to confirm when it isn't a verified id, since contest ids are set by
+each sponsor, not by the Cabrillo standard), with Operator/Power category pickers, and a CLAIMED-SCORE
+line only when the contest's score is honestly points × multipliers. Grounded on the official WWROF
+Cabrillo specification. _(PR #71)_
+
 ### Documentation reconciled — the JSON pipeline is now the single source of truth
 
 Closed a long-standing drift between the documentation that actually ships and the features the

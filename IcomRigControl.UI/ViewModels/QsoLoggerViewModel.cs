@@ -110,6 +110,37 @@ public partial class QsoLoggerViewModel : ViewModelBase
     [ObservableProperty]
     private string _importStatus = "";
 
+    /// Live QSO-rate readout (QSOs/hour) for contesting, recomputed as QSOs are
+    /// logged/imported. Empty when the log is empty.
+    [ObservableProperty]
+    private string _contestRateDisplay = "";
+
+    /// The Cabrillo CONTEST: id for the export, pre-filled from the selected contest
+    /// (or a sanitized fallback) and editable so the operator confirms it — sponsor
+    /// ids are not part of the Cabrillo spec, so the app never asserts a guess.
+    [ObservableProperty]
+    private string _cabrilloContestId = "";
+
+    /// True when CabrilloContestId was pre-filled from a fallback rather than a
+    /// grounded id — drives a "confirm this id" hint and a SOAPBOX note in the file.
+    [ObservableProperty]
+    private bool _cabrilloContestIdUnconfirmed;
+
+    /// Operator's Cabrillo entry class, persisted (load-then-modify) so it sticks.
+    [ObservableProperty]
+    private string _cabrilloCategoryOperator = "SINGLE-OP";
+
+    [ObservableProperty]
+    private string _cabrilloCategoryPower = "LOW";
+
+    /// Status line for the Cabrillo export.
+    [ObservableProperty]
+    private string _cabrilloStatus = "";
+
+    /// Valid Cabrillo category values (WWROF spec) for the export pickers.
+    public List<string> CabrilloOperatorChoices { get; } = new() { "SINGLE-OP", "MULTI-OP", "CHECKLOG" };
+    public List<string> CabrilloPowerChoices { get; } = new() { "HIGH", "LOW", "QRP" };
+
     [ObservableProperty]
     private string _lotwStatus = "";
 
@@ -163,7 +194,16 @@ public partial class QsoLoggerViewModel : ViewModelBase
             Qsos.Add(qso);
         }
 
+        // Cabrillo export defaults from settings; pre-fill the contest id for the
+        // initially-selected contest.
+        _cabrilloCategoryOperator = string.IsNullOrWhiteSpace(_settings.CabrilloCategoryOperator)
+            ? "SINGLE-OP" : _settings.CabrilloCategoryOperator;
+        _cabrilloCategoryPower = string.IsNullOrWhiteSpace(_settings.CabrilloCategoryPower)
+            ? "LOW" : _settings.CabrilloCategoryPower;
+        PrefillCabrilloContestId();
+
         UpdateScoreDisplay();
+        UpdateRateDisplay();
         UpdateRulesDisplay();
 
         if (_lotwBridge == null)
@@ -259,6 +299,7 @@ public partial class QsoLoggerViewModel : ViewModelBase
 
             Qsos.Insert(0, qso);
             LogStatus = $"Logged {qso.Callsign} at {qso.DateTimeUtc:HH:mm} UTC.";
+            UpdateRateDisplay();
 
             CallsignInput = "";
             NameInput = "";
@@ -403,6 +444,7 @@ public partial class QsoLoggerViewModel : ViewModelBase
             RstSentInput = "59";
             PrefillSentExchange();
             UpdateScoreDisplay();
+            UpdateRateDisplay();
             UpdateRulesDisplay();
         }
         RefreshContestLive();
@@ -411,9 +453,27 @@ public partial class QsoLoggerViewModel : ViewModelBase
     partial void OnSelectedContestChanged(ContestDefinition value)
     {
         PrefillSentExchange();
+        PrefillCabrilloContestId();
         UpdateScoreDisplay();
         UpdateRulesDisplay();
         RefreshContestLive();
+    }
+
+    // Persist the Cabrillo entry-class pickers (load-then-modify so nothing else resets).
+    partial void OnCabrilloCategoryOperatorChanged(string value) => PersistCabrilloCategories();
+    partial void OnCabrilloCategoryPowerChanged(string value) => PersistCabrilloCategories();
+
+    private void PersistCabrilloCategories()
+    {
+        _settings.CabrilloCategoryOperator = CabrilloCategoryOperator;
+        _settings.CabrilloCategoryPower = CabrilloCategoryPower;
+        if (_settingsService is not null)
+        {
+            var s = _settingsService.Load();
+            s.CabrilloCategoryOperator = CabrilloCategoryOperator;
+            s.CabrilloCategoryPower = CabrilloCategoryPower;
+            _settingsService.Save(s);
+        }
     }
 
     // Live dupe / new-multiplier feedback and super-check-partial update as the
@@ -595,6 +655,7 @@ public partial class QsoLoggerViewModel : ViewModelBase
             : $"Imported {result.Imported} of {result.Found} ({result.Duplicates} already logged).";
 
         if (IsContestMode) UpdateScoreDisplay();
+        UpdateRateDisplay();
     }
 
     /// Pre-fills the "sent exchange" box from My Station (Settings) so the operator
@@ -658,6 +719,97 @@ public partial class QsoLoggerViewModel : ViewModelBase
             parts.Add(result.ScoreNote);
 
         ContestScoreDisplay = $"{SelectedContest.Name}: {string.Join(" · ", parts)}";
+    }
+
+    /// Recomputes the live QSO-rate readout from the log's timestamps.
+    private void UpdateRateDisplay()
+    {
+        var r = ContestRateMeter.Compute(_qsoLogger.Qsos, DateTime.UtcNow);
+        ContestRateDisplay = r.TotalQsos == 0
+            ? ""
+            : $"Rate: {r.Last10MinRatePerHour:0}/hr (last 10 min) · {r.Last60MinQsos} last hour · " +
+              $"{r.OverallRatePerHour:0}/hr avg · best hour {r.BestHourQsos} · {r.TotalQsos} total";
+    }
+
+    /// Pre-fills the editable Cabrillo contest-id box for the selected contest: the
+    /// grounded id when the catalog has one, otherwise a sanitized fallback flagged
+    /// as unconfirmed so the operator knows to verify it before submitting.
+    private void PrefillCabrilloContestId()
+    {
+        if (!string.IsNullOrWhiteSpace(SelectedContest.CabrilloName))
+        {
+            CabrilloContestId = SelectedContest.CabrilloName.Trim();
+            CabrilloContestIdUnconfirmed = false;
+        }
+        else
+        {
+            CabrilloContestId = CabrilloWriter.SanitizeContestId(SelectedContest.Name);
+            CabrilloContestIdUnconfirmed = true;
+        }
+    }
+
+    /// Exports the current log as a Cabrillo v3 file for contest submission. Builds
+    /// the header from My Station (Settings) + the confirmed contest id/categories,
+    /// includes a claimed score only when this contest's score is honestly points ×
+    /// multipliers, and writes to Documents/IcomRigControl/Logs.
+    [RelayCommand]
+    private void ExportCabrillo()
+    {
+        var qsos = _qsoLogger.Qsos;
+        if (qsos.Count == 0)
+        {
+            CabrilloStatus = "No QSOs to export yet.";
+            return;
+        }
+
+        string myCall = FirstNonBlank(_settings.MyCallsign, _settings.AprsCallsign, _settings.DxClusterLoginCall);
+        if (string.IsNullOrWhiteSpace(myCall))
+        {
+            CabrilloStatus = "Set your callsign in Settings → My Station first (Cabrillo needs CALLSIGN).";
+            return;
+        }
+
+        try
+        {
+            // A claimed score only when the contest's real formula is points × mults
+            // and both are computable (ClaimedScore is null otherwise — see scorer).
+            int? claimed = ContestScoreCalculator.CalculateScore(SelectedContest, qsos).ClaimedScore;
+
+            var info = new CabrilloStationInfo(
+                Callsign: myCall,
+                ContestId: string.IsNullOrWhiteSpace(CabrilloContestId)
+                    ? CabrilloWriter.SanitizeContestId(SelectedContest.Name)
+                    : CabrilloContestId.Trim(),
+                CategoryOperator: CabrilloCategoryOperator,
+                CategoryPower: CabrilloCategoryPower,
+                CategoryBand: "ALL",
+                CategoryMode: "",
+                Location: NullIfBlank(_settings.MySection),
+                GridLocator: NullIfBlank(_settings.MyGrid),
+                Operators: myCall,
+                Name: null,
+                ClaimedScore: claimed,
+                ContestIdUnconfirmed: CabrilloContestIdUnconfirmed);
+
+            string text = CabrilloWriter.Generate(info, qsos);
+
+            var dir = System.IO.Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+                "IcomRigControl", "Logs");
+            System.IO.Directory.CreateDirectory(dir);
+            string idPart = CabrilloWriter.SanitizeContestId(info.ContestId);
+            if (string.IsNullOrEmpty(idPart)) idPart = "LOG";
+            var path = System.IO.Path.Combine(dir, $"cabrillo_{idPart}_{DateTime.Now:yyyyMMdd_HHmmss}.log");
+            System.IO.File.WriteAllText(path, text);
+
+            CabrilloStatus = CabrilloContestIdUnconfirmed
+                ? $"Exported {qsos.Count} QSOs to {System.IO.Path.GetFileName(path)} — confirm the CONTEST id “{info.ContestId}” against the sponsor's rules before submitting."
+                : $"Exported {qsos.Count} QSOs to {System.IO.Path.GetFileName(path)}.";
+        }
+        catch (Exception ex)
+        {
+            CabrilloStatus = $"Cabrillo export error: {ex.Message}";
+        }
     }
 
     // Best-effort current band/mode for dupe checking, based on the most

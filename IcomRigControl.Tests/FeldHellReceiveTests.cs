@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using IcomRigControl.CivEngine;
+using IcomRigControl.Services;
 using Xunit;
 
 namespace IcomRigControl.Tests;
@@ -114,5 +116,68 @@ public class FeldHellReceiveTests
 
         Assert.All(cols, c => Assert.Equal(0, c));
         Assert.False(rx.SignalPresent);
+    }
+}
+
+/// <summary>
+/// The live Feld-Hell receive SERVICE: audio pushed through an IAudioCapture is fed to the
+/// receiver and streamed out as pixel batches, and a clear tone flips "signal present". Tagged
+/// into the non-parallel SerialIo collection because it runs off a background capture callback.
+/// </summary>
+[Collection("SerialIo")]
+public class FeldHellReceiveServiceTests
+{
+    [Fact]
+    public async Task PushedAudio_StreamsPixels_AndReportsSignalPresent()
+    {
+        const int fs = 44100;
+        var profile = FeldHellProfile.Default;
+        var mod = new FeldHellModulator(profile, idleColumns: 0);
+        List<int> cols = mod.BuildColumns("CQ de KE4CON", withIdle: false);
+        float[] body = mod.ModulatePixels(FeldHellModulator.ToPixels(cols), fs);
+        var audio = new float[(int)(0.3 * fs) + body.Length];
+        Array.Copy(body, 0, audio, (int)(0.3 * fs), body.Length);
+
+        var capture = new FakeCapture();
+        var service = new FeldHellReceiveService(capture, profile, fs);
+
+        var pixelCount = 0;
+        var litSeen = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var signal = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        service.PixelsDecoded += (_, px) =>
+        {
+            System.Threading.Interlocked.Add(ref pixelCount, px.Count);
+            if (px.Any(v => v > 0.4)) litSeen.TrySetResult(true);
+        };
+        service.SignalPresentChanged += (_, p) => { if (p) signal.TrySetResult(true); };
+
+        service.Start();
+
+        int chunk = fs / 4; // 0.25 s
+        for (int i = 0; i < audio.Length; i += chunk)
+        {
+            int n = Math.Min(chunk, audio.Length - i);
+            var part = new short[n];
+            for (int j = 0; j < n; j++) part[j] = (short)(audio[i + j] * 32767);
+            capture.Push(part);
+        }
+
+        var litOk = await Task.WhenAny(litSeen.Task, Task.Delay(TimeSpan.FromSeconds(5)));
+        Assert.True(litOk == litSeen.Task, "the receiver should stream lit pixels from the raster");
+        var sigOk = await Task.WhenAny(signal.Task, Task.Delay(TimeSpan.FromSeconds(5)));
+        Assert.True(sigOk == signal.Task, "a clear tone should report signal present");
+        Assert.True(pixelCount > 0);
+
+        service.Stop();
+    }
+
+    private sealed class FakeCapture : IAudioCapture
+    {
+        public bool IsCapturing { get; private set; }
+        public event EventHandler<short[]>? SamplesCaptured;
+        public void Start(int sampleRateHz, string? deviceName = null) => IsCapturing = true;
+        public void Stop() => IsCapturing = false;
+        public List<string> GetAvailableDevices() => new();
+        public void Push(short[] samples) => SamplesCaptured?.Invoke(this, samples);
     }
 }

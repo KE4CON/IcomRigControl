@@ -30,8 +30,9 @@
 21. Satellite Tracking and Doppler Auto-Tune
 22. SSTV Image Mode (Transmit)
 23. Backup and Restore
-24. Field / EMCOMM Deployment Notes
-25. Revision History
+24. Operating Profiles
+25. Field / EMCOMM Deployment Notes
+26. Revision History
 
 ---
 
@@ -1692,7 +1693,64 @@ That file is an ordinary ZIP. You can double-click it to peek inside if you are 
 
 ---
 
-## 24. Field / EMCOMM Deployment Notes
+## 24. Operating Profiles
+
+**In a nutshell:** An **operating profile** is a one-click saved setup — a name, a frequency, a mode, and optionally a filter. Click **Apply** and the radio jumps straight there. Use profiles for the spots you visit often: "40m FT8", "20m SSB DX", "2m FM calling". Open the window with the **Profiles** button in the TOOLS & SETUP group of the toolbar.
+
+Operating profiles are **not** the same as the radio's memory channels (Chapter 3). A memory channel is stored inside the radio and can hold repeater tones and offsets; an operating profile lives in IcomRigControl, takes effect the instant you click Apply, and only changes the live VFO (the frequency and mode you are tuned to). Think of profiles as your personal "favorites" list for jumping around the bands quickly.
+
+### 24.1 Opening the Window
+
+On the toolbar, find the **TOOLS & SETUP** group and click **Profiles**. A window titled **Operating Profiles** opens. It has two parts: an **Add a profile** form at the top, and your saved **profile list** below it. The window is non-modal, so you can leave it open beside the main dashboard and click Apply whenever you want to jump somewhere.
+
+### 24.2 What a Profile Holds
+
+| Field | What it means |
+|---|---|
+| **Name** | A label you choose, shown in bold in the list. If you leave it blank when adding, IcomRigControl names the profile for you from its mode and frequency (for example "USB 14.074.000"). |
+| **Frequency** | The dial frequency, in megahertz (MHz). Type it with a dot, for example **14.074** for 14.074 MHz, or **146.52** for the 2-meter calling frequency. The full grouped form **14.074.000** also works. |
+| **Mode** | The radio mode to switch to: LSB, USB, CW, CW-R, RTTY, RTTY-R, AM, FM, or DV (D-STAR, IC-705 only). For the digital modes that ride on a sideband (FT8, PSK31, RTTY on audio), pick **USB**. |
+| **Filter** | Which receive filter width to select: **0** means "leave the filter alone" (the usual choice), while **1**, **2**, or **3** switch to the radio's FIL1 / FIL2 / FIL3 (whatever widths you set up in the radio's own menus). |
+| **Note** | Optional free text, shown after the frequency in the list — a reminder like "FT8 dial frequency" or "club net". |
+
+### 24.3 Adding a Profile Three Ways
+
+There are three buttons under the form, each a different way to build your list:
+
+| Button | What it does | When to use it |
+|---|---|---|
+| **Add profile** | Creates a profile from what you typed in the form (name, frequency, mode, filter, note). If you did not type a frequency, it reminds you to. | When you know the exact frequency and mode you want to save. |
+| **Save current radio setup** | Captures the radio's **current** frequency and mode as a new profile, right now. Type a name first if you want one; otherwise it auto-names it. | When you have tuned to a good spot on the radio and want to remember it without retyping the numbers. |
+| **Add starter FT8 presets** | Adds four ready-made profiles for the standard FT8 calling frequencies — 40m (7.074 MHz), 20m (14.074 MHz), 15m (21.074 MHz), and 10m (28.074 MHz), all USB. It skips any whose name you already have, so clicking it twice does no harm. | When you are new to the window and want a few useful entries to start from. You can edit or delete them afterward. |
+
+Every change is saved automatically, so your profiles are still there the next time you open IcomRigControl.
+
+### 24.4 Using a Profile
+
+Each row in the list shows the profile's **Name** in bold and, underneath, a plain-language summary — the frequency, the mode, the filter (if any), and your note. Two buttons sit on the right of each row:
+
+- **Apply** — tunes the radio to that profile immediately: it sets the frequency, then the mode, then the filter if the profile specifies one. The status line at the bottom confirms what it did. Applying a profile only **receives** — it never keys the transmitter, so it is always safe to click.
+- **Delete** — removes that profile from the list (after which it is gone; there is no undo, but you can always add it again).
+
+### 24.5 Honest Limitations
+
+- A profile stores a frequency, a mode, and an optional filter — not every radio setting. It does not change power, filter passband edges, or menu items; it is a fast way to get to a spot, not a full station snapshot.
+- The starter FT8 frequencies are the standard dial frequencies used worldwide, but they are only a convenient starting point. They do not know your license privileges or your region's band plan — check that you are allowed to operate there before you transmit.
+- "Save current radio setup" needs the radio connected and tuned; if there is no current frequency yet, the status line tells you to connect first.
+
+### 24.6 Troubleshooting
+
+| Symptom | What it means | What to do |
+|---|---|---|
+| Clicking **Apply** does nothing visible | The radio is not connected, or the command could not be sent | Confirm the radio is connected on the main dashboard (you can see the frequency change there). The status line at the bottom of the window reports any error. |
+| "Enter a frequency, for example 14.074" | The frequency box was blank or unreadable when you clicked **Add profile** | Type the frequency in MHz with a dot, such as **14.074**, then click **Add profile** again. |
+| "No current frequency yet" after **Save current radio setup** | The app has not read a frequency from the radio yet | Connect to the radio and tune it so the dashboard shows a frequency, then click **Save current radio setup** again. |
+| A profile I deleted is gone | Delete is immediate and has no undo | Add it again using the form, or **Save current radio setup** if you are tuned there now. |
+| The mode did not change | The chosen mode name was not one the radio understands | Pick the mode from the drop-down list rather than typing it; the list only shows modes the radio supports. |
+
+---
+
+## 25. Field / EMCOMM Deployment Notes
 
 - Resilient local QSO logging is deliberate EMCOMM-style redundancy - your log is never dependent on any external program being available.
 - The headless server mode (section 9) is designed for exactly this kind of deployment: a Pi at the radio, reachable over 44Net/AMPRNet or a local mesh/VPN, with the operator's desktop app connecting remotely.
@@ -1702,8 +1760,9 @@ That file is an ordinary ZIP. You can double-click it to peek inside if you are 
 
 ---
 
-## 25. Revision History
+## 26. Revision History
 
+2026-12-05: Added Chapter 24, "Operating Profiles" - a new **Profiles** button in the TOOLS & SETUP toolbar group opens a window for one-click saved operating setups (name + frequency + mode + optional filter). Documents what a profile holds versus a radio memory channel, the three ways to add one (**Add profile** from the form, **Save current radio setup** to capture the live VFO, and **Add starter FT8 presets** for the standard 40/20/15/10m FT8 dial frequencies), using **Apply** (receive-only, never keys) and **Delete**, the honest limitations, and a troubleshooting table. Chapters 25 (Field / EMCOMM) and 26 (Revision History) renumbered accordingly.
 2026-12-05: Added Chapter 23, "Backup and Restore" - a new **Backup & Restore** button in the TOOLS & SETUP group opens a window that saves the whole IcomRigControl data folder (settings, QSO logs + CSVs, reference files, decoded text, and optionally the large recorded-audio folders) into one standard ZIP file you can copy to a USB stick, cloud folder, or another PC, and restores it later. Documents what each include-toggle covers, the keep-your-backup-private warning for Settings (saved passwords), the safe-merge vs. overwrite choice on restore, step-by-step backup and restore, the honest limitations (data not the program, large audio, restart needed for settings), and a troubleshooting table. Chapters 24 (Field / EMCOMM) and 25 (Revision History) renumbered accordingly.
 2026-12-05: Added Chapter 22, "SSTV Image Mode (Transmit)" - a new **SSTV Transmit** button in the DECODE & KEYER group opens a non-modal window that sends a still picture over the air as Slow-Scan Television audio, with no external software or hardware. Documents what SSTV is, the three supported modes (Martin M1, Scottie S1, Robot 36) with their sizes and send times, the Mode / Choose Image / Calibrate Drive / Send controls, a step-by-step send, how letterboxing fits a photo to the frame, the honest limitations (transmit only for now, three modes, low-drive requirement, pending a live on-air check), and a troubleshooting table. Transmit honors TX-Inhibit and the SWR guard, and the tones/timing are grounded on the N7CXI Dayton SSTV specification. Chapters 23 (Field / EMCOMM) and 24 (Revision History) renumbered accordingly.
 2026-12-05: Added section 7.3, "Contest Operating Aids" - documents the new RTTY/CW contesting ergonomics in the QSO Logger's Contest Mode: a live **dupe / new-multiplier** banner that updates as you type the callsign and received exchange (red for a duplicate, gold for a new multiplier, green for a new station), **super-check-partial** callsign suggestions drawn from your own log plus an optional MASTER.SCP master list (with Import / Download buttons and the download-by-hand fallback), and eight editable **function-key macros (F1-F8)** with placeholders ([MYCALL] [CALL] [RST] [SERIAL] [NR] [EXCH] [NAME]) that expand against the live contact and copy to the clipboard to paste into the RTTY transmit box. Added a **Callsign** field to Settings → My Station (used by [MYCALL]). Renumbered the following Chapter 7 subsections (Exporting/Importing → 7.4, Per-Contact Audio → 7.5, Awards → 7.6).

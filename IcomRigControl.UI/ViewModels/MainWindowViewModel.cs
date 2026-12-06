@@ -848,6 +848,13 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
         new Views.SchedulerWindow { DataContext = vm }.Show();
     }
 
+    [RelayCommand]
+    private void OpenOperatingProfiles()
+    {
+        var vm = new OperatingProfilesViewModel(_transceiver, _settingsService);
+        new Views.OperatingProfilesWindow { DataContext = vm }.Show();
+    }
+
     // Executes a scheduled task's action against the live services.
     private async Task RunScheduledTaskAsync(ScheduledTask t)
     {

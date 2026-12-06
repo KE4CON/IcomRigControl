@@ -33,8 +33,10 @@
 24. Operating Profiles
 25. Alerts
 26. CW Trainer (Learn Morse by Sound)
-27. Field / EMCOMM Deployment Notes
-28. Revision History
+27. CW Send Trainer (Practice Sending, Graded Strictly)
+28. SSTV Receive (Receive and Display Pictures)
+29. Field / EMCOMM Deployment Notes
+30. Revision History
 
 ---
 
@@ -1978,7 +1980,83 @@ The trainer does **not** use a lenient, forgiving checker. It feeds your keying 
 
 ---
 
-## 28. Field / EMCOMM Deployment Notes
+## 28. SSTV Receive (Receive and Display Pictures)
+
+**Quick version:** This is the other half of SSTV (Slow-Scan Television) — now IcomRigControl can **receive** pictures off the air, not just send them. Open the **SSTV Receive** button in the DECODE & KEYER group on the main dashboard, set your radio to Upper Sideband (USB), tune to an SSTV signal (14.230 MHz on 20 meters is the usual calling spot), and click **Start**. You do **not** pick a mode — the program listens for the short burst of tones at the start of every SSTV transmission and sets itself to the right mode automatically. The picture then builds on screen line by line as it comes in. When it is finished, click **Save Image…** to keep it as a picture file on your computer.
+
+Receiving is a natural companion to the SSTV Transmit window (Chapter 22) and uses the same radio audio the CW, RTTY, and PSK readers use — nothing extra to install and no external hardware. Receiving never transmits, so it is always safe to leave running.
+
+### 28.1 What SSTV Receive Does and How It Works
+
+A short vocabulary, in plain words:
+
+- **SSTV (Slow-Scan Television):** sending or receiving a single still picture over the radio as audio tones, slowly — one image takes from about half a minute to two minutes. "Slow-scan" because, unlike ordinary (fast-scan) television, it sends one frame very slowly rather than many frames a second.
+- **VIS code (Vertical Interval Signaling):** a short burst of tones at the very start of every SSTV transmission that announces which mode is coming. IcomRigControl reads it and switches itself to the right mode automatically, so you never have to guess the mode by hand.
+- **Mode:** the exact recipe for how a picture is turned into tones — how many lines, how wide, how the colors are sent, and how fast. IcomRigControl receives the same three common modes it sends (below).
+- **Sync pulse:** a brief low tone (1200 Hz) at a fixed spot in every scan line. The receiver uses it to keep each line lined up with the one above, so the picture stays straight even if the timing drifts a little.
+
+The receiver turns each incoming audio pitch back into a dot's brightness (a low tone is dark, a high tone is bright), fills the picture one line at a time from the top, and shows it as it arrives. The three modes it can receive:
+
+| Mode | Size (dots) | Time to receive | Notes |
+|---|---|---|---|
+| **Martin M1** | 320 × 256 | about 1 minute 54 seconds | The most common HF color mode. |
+| **Scottie S1** | 320 × 256 | about 1 minute 50 seconds | The other very common HF color mode. |
+| **Robot 36** | 320 × 240 | about 36 seconds | Fast, slightly lower color detail. |
+
+All three are grounded on the published SSTV mode specification (JL Barber, N7CXI, "Proposal for SSTV Mode Specifications," Dayton 2000), so IcomRigControl decodes the same tones and timing every other SSTV program uses.
+
+### 28.2 Opening the SSTV Receive Window
+
+On the main dashboard, in the **DECODE & KEYER** group, click **SSTV Receive**. A non-modal window opens, so the main dashboard — meters, the waterfall, and the tuning controls you need to find the signal — stays visible beside it. Because the window is non-modal, you can tune the radio on the dashboard while the receive window keeps listening.
+
+### 28.3 The Controls
+
+| Control | What it does |
+|---|---|
+| **Start** | Begins listening to the radio's receive audio. The program hunts for an SSTV VIS header and, once it hears one, locks to that mode and starts drawing. |
+| **Stop** | Stops listening. Any picture already on screen stays visible so you can still save it. |
+| **Mode** (green text) | Shows the mode the program detected from the signal — "—" until a picture starts, then "Martin M1," "Scottie S1," or "Robot 36." You do not set this; it is read from the signal. |
+| **Progress** (blue text) | Shows how much of the current picture has arrived, as a line count and percentage (for example "128 / 256 lines (50%)"). |
+| **Picture area** (the large panel) | The received picture, built scan line by scan line from the top as the audio comes in. |
+| **Save Image…** | Saves the picture currently on screen as a PNG file in your Documents, under `IcomRigControl/SSTV`. Enabled once a picture has started. |
+| **Status line** (green text at the bottom) | Tells you what is happening — listening, which mode it locked, when an image is complete, and where a saved file went. |
+
+### 28.4 Receiving a Picture, Step by Step
+
+1. Put the radio in **USB** (Upper Sideband). SSTV is operated on USB on the HF bands. On 20 meters, tune to the SSTV calling frequency **14.230 MHz** (14.233 MHz is also common). You should hear the warbling, fluttering tones of SSTV.
+2. Use the **waterfall** on the dashboard to center the signal — SSTV fills the audio passband, so aim for the signal sitting squarely in the filter, not off to one edge. Good tuning gives the cleanest picture.
+3. Click **Start**. The status line says it is listening. Nothing appears until a transmission actually begins — SSTV pictures start with the VIS header, so the picture only starts drawing when a new one begins. If a picture is already halfway through when you start, wait for the next one.
+4. When a transmission begins, the **Mode** shows what was detected and the picture starts filling from the top. The **Progress** readout climbs toward 100%.
+5. When the picture is complete, the status line says so. Click **Save Image…** to keep it. The window keeps listening for the next picture automatically.
+6. Click **Stop** when you are done.
+
+### 28.5 Where Saved Pictures Go
+
+**Save Image…** writes a PNG file to `Documents/IcomRigControl/SSTV`, named with the mode and the date and time (for example `SSTV_Martin_M1_2026-12-05_143212.png`). You can open these in any picture viewer, email them, or print them. On Windows the Documents folder may be redirected into OneDrive; if you cannot find the file, search your computer for the file name shown in the status line.
+
+### 28.6 Honest Limitations
+
+- **Tune carefully — slant is not auto-corrected.** The receiver re-aligns every line to its own sync pulse, so pictures stay straight under normal conditions. But if your computer's sound card and the sending station's run at slightly different speeds, the picture can lean very slightly (a "slant"). Automatic slant correction is a planned future refinement; for now, a clean signal and careful tuning give the best result.
+- **Three modes.** Martin M1, Scottie S1, and Robot 36 cover the great majority of HF SSTV activity. Other modes (Scottie S2, PD120, and so on) are not received in this version.
+- **One signal at a time.** The receiver locks to the first clear SSTV transmission it hears on the frequency you are tuned to. If several stations are close together, tune the one you want in cleanly.
+- **A noisy or weak signal gives a noisy picture.** Like any SSTV decoder, static, fading, and interference show up as speckles, streaks, or torn lines in the picture. This is inherent to receiving a weak picture over the radio.
+- **Pending a live on-air check.** Decoding is built to the published SSTV specification and verified by receiving the app's own test images (including with lead-in silence and the mode hidden from the decoder), but receiving a real station over the air is the final confirmation and is on the hardware-testing list.
+
+### 28.7 Troubleshooting
+
+| Symptom | What to do |
+|---|---|
+| Nothing appears after clicking Start | The picture only starts drawing when a new SSTV transmission begins (with its VIS header). Wait for the current over to end and the next picture to start. Confirm you actually hear SSTV tones and that the radio is on USB. |
+| The Mode stays "—" and no picture starts | The program is not hearing a clean VIS header. Tune the signal in better on the waterfall, check that the receive audio is reaching the same input device the other decoders use, and make sure the signal is strong enough to copy. |
+| The picture is slanted or leaning | A slight sound-card speed difference between you and the sender. This version does not auto-correct slant (see the limitations); tune carefully and try again on a stronger signal. |
+| The picture is speckled or streaky | The signal is weak or noisy, or there is interference. SSTV shows this as picture noise; there is no fix other than a better signal. |
+| The colors look wrong | Usually a weak or mistuned signal. If the whole picture's colors are swapped, the sender may be using a mode this version does not receive. |
+| **Save Image…** is greyed out | No picture has started yet. It becomes available as soon as a picture begins arriving. |
+| I cannot find the saved picture | It is in `Documents/IcomRigControl/SSTV`. On Windows this may be inside OneDrive; search for the file name shown in the status line. |
+
+---
+
+## 29. Field / EMCOMM Deployment Notes
 
 - Resilient local QSO logging is deliberate EMCOMM-style redundancy - your log is never dependent on any external program being available.
 - The headless server mode (section 9) is designed for exactly this kind of deployment: a Pi at the radio, reachable over 44Net/AMPRNet or a local mesh/VPN, with the operator's desktop app connecting remotely.
@@ -1988,8 +2066,9 @@ The trainer does **not** use a lenient, forgiving checker. It feeds your keying 
 
 ---
 
-## 29. Revision History
+## 30. Revision History
 
+2026-12-05: Added Chapter 28, "SSTV Receive (Receive and Display Pictures)" - a new **SSTV Receive** button in the DECODE & KEYER toolbar group opens a non-modal window that receives Slow-Scan Television pictures off the radio's receive audio, the companion to the SSTV Transmit window (Chapter 22), with no external software or hardware. It auto-detects the mode from the incoming VIS header (no mode picker), re-aligns each scan line to its own sync pulse, and paints the picture line by line as it arrives; **Save Image…** keeps it as a PNG under Documents/IcomRigControl/SSTV. Documents what SSTV receive is and the sync/VIS vocabulary, the three supported modes (Martin M1, Scottie S1, Robot 36), the Start/Stop/Mode/Progress/Save controls, a step-by-step receive, where saved pictures go, the honest limitations (three modes, one signal at a time, slant not auto-corrected yet, noise shows as picture speckle, pending a live on-air check), and a troubleshooting table. Receive-only — it never keys the radio. Decoding is grounded on the N7CXI Dayton SSTV specification and verified by receiving the app's own test images with the mode hidden. Also corrected the Table of Contents, which was missing the Chapter 27 (CW Send Trainer) entry. Chapters 29 (Field / EMCOMM) and 30 (Revision History) renumbered accordingly.
 2026-12-05: Added Chapter 27, "CW Send Trainer (Practice Sending, Graded Strictly)" - a new **CW Send Trainer** button in the DECODE & KEYER toolbar group opens the sending companion to the CW Trainer. It gives you a target, plays its rhythm, and you key it back — on an on-screen KEY pad or the space bar (keyboard straight key), or on a real straight key / paddle through the sound card — and grades your keying through the **same CW reader the app uses to copy real stations**, so sloppy sending decodes to the wrong letters and is shown honestly, never a free pass. Documents choosing a lesson and input, the speed and target-length controls, step-by-step rounds for both the keyboard and sound-card paths, how and why the grading is strict (standard 3:1 dash-to-dot and 1/3/7 spacing, with a Fist quality score), the honest limitations (no transmit, no keyboard sidetone yet, sound-card path needs a clean tone), and a troubleshooting table. Follows LICW's straight-key-first advice and the Morserino-32 strict-echo model. Chapters 28 (Field / EMCOMM) and 29 (Revision History) renumbered accordingly.
 2026-12-05: Added Chapter 26, "CW Trainer (Learn Morse by Sound)" - a new **CW Trainer** button in the DECODE & KEYER toolbar group opens a sound-first Morse copy trainer built on the Long Island CW Club (LICW) method. It plays characters (never showing the dots and dashes) and you type what you hear; characters are introduced a few at a time in the LICW learning order (BC1 Lessons 1–6, BC2 Lessons 1–9, BC3 review), sent with Farnsworth timing (fast character speed, slower effective speed). Documents choosing a lesson and the "characters so far" display, the three modes (Echo / Groups / Words & signals), the speed and group controls, a step-by-step practice round with Reveal & check and Practice-my-misses, learn-by-sound tips (including LICW's straight-key-first advice for when you later learn to send), the honest limitations (copy trainer only — a strict sending trainer is the planned companion — and the documented LICW source typo correction), and a troubleshooting table. Uses the computer's speakers only; never touches the radio. Chapters 27 (Field / EMCOMM) and 28 (Revision History) renumbered accordingly.
 2026-12-05: Added Chapter 25, "Alerts" - a new **Alerts** button in the TOOLS & SETUP toolbar group opens a window for operator-defined meter watchers. Each rule watches one meter value (SWR, signal dBm, S-units, power %, ALC, supply voltage, or current draw) and, when it crosses an at-or-above / at-or-below threshold, notifies on-screen, by phone push (ntfy), and/or by spoken voice. Documents what a rule holds, the fire-once-on-the-edge behavior with a cooldown, the three notify paths and what each needs set up, **Add rule** / **Add starter rules** (editable High SWR ≥2.0 and Low supply voltage ≤11.0 V), per-row Enable/Disable and Delete, a live "alerts fired this session" log, how this differs from the transmit-protecting SWR guard, the honest limitations, and a troubleshooting table. Rules are read-only — they only watch and warn, never key or tune. Chapters 26 (Field / EMCOMM) and 27 (Revision History) renumbered accordingly.

@@ -1058,8 +1058,9 @@ Feld Hell (in-app transmit) — IMPLEMENTED 2026-12-04 (the last mode on the roa
   yellow — that makes it the odd one out; if ever wanted, it's a single deliberate pass across ALL
   four core docs at the shared style.py level, and the user judged that not worth doing now.
   Remaining mode backlog: SSTV TRANSMIT and RTTY-contesting
-  ergonomics are now both IMPLEMENTED 2026-12-05 (see the backlog section); still NOT scheduled are
-  SSTV RECEIVE and Feld-Hell RECEIVE (each needs an off-air display/sync phase whenever wanted).
+  ergonomics are now both IMPLEMENTED 2026-12-05 (see the backlog section); SSTV RECEIVE is now also
+  IMPLEMENTED 2026-12-05 (Wave 1 — see "SSTV RECEIVE" below); still NOT scheduled is Feld-Hell RECEIVE
+  (needs its own off-air raster display/sync phase whenever wanted).
 ## Version 2 List (deferred to v2 by the user 2026-08-15 — "put the rest on the version 2 list")
 These are the bigger "light years" ideas explicitly deferred to a version 2. Do NOT build in v1.
 SATELLITE TRACKING + DOPPLER AUTO-TUNE — IMPLEMENTED 2026-12-05 (both PRs done; promoted off this V2
@@ -1342,7 +1343,37 @@ architectural change. See memory [[feature-expansion-2026-12]].
   "dah" feedback; nothing keyed = no match; service real-CW-push-then-pause raises an attempt that grades to "R").
   Suite 1034 green; 0-warning; no new NuGet. User Manual new ch.27 (Field/EMCOMM→28, Revision History→29). HONEST
   LIMITATIONS: no live keyboard sidetone yet (use the sound-card path to hear yourself); a single very short char
-  can misread until the reader locks (send a longer group). NEXT in W1: SSTV/MT63/Feld-Hell receive + WSPR TX/RX.
+  can misread until the reader locks (send a longer group).
+- W1 (c) SSTV RECEIVE — IMPLEMENTED 2026-12-05 (third Wave 1 feature; its own PR per Rule #1). The off-air RECEIVE
+  companion to the SSTV TRANSMIT window: decodes pictures straight off the radio's USB sound card, radio-agnostic
+  (7300/MK2/705), no external program/modem, no new NuGet. AUTO-DETECTS the mode from the incoming VIS header (the
+  operator never picks a mode) and paints the image line-by-line as it arrives. CivEngine (pure): SstvFreq (the
+  3-point linear-prediction tone estimator lifted out of SstvDemodulator so the VIS detector + receiver share ONE
+  grounded implementation); SstvVisDecoder (finds the sustained 1900 Hz leader, then reads + even-parity-checks the
+  7-bit VIS at its fixed 30 ms offsets → mode id + scan-start sample; VIS structure GROUNDED on the same N7CXI Dayton
+  spec the modulator uses — NOT re-guessed); SstvReceiver (VIS auto-detect + per-line decode with PER-LINE SYNC
+  SNAPPING — each line is re-aligned to its own 1200 Hz sync pulse, whose position is read GENERICALLY from that mode's
+  own element timeline (mode.Line(l)), so Martin/Robot line-leading sync and Scottie mid-line sync are handled the same
+  way without hard-coding; the 1200 Hz sync is the only tone below 1350 Hz so its leading edge is unambiguous). The
+  receiver also decodes INCREMENTALLY (a line limit + "lines actually covered" return) so the live display scrolls in;
+  the last line decodes once ~98% present (modulator trims to the last pixel + VIS start can be a few ms late). Services:
+  SstvReceiveService (IAudioCapture → rolling buffer → ~1 s ticks; pre-lock keeps only ~6 s and hunts for a VIS, then
+  FREEZES the buffer front, anchors scan-start from the buffer END (front-trim-safe), re-decodes the growing audio each
+  tick → VisDetected / ImageProgress / ImageComplete, trims the finished frame + hunts again; resilient, never throws to
+  the capture thread; receive-only, never touches the Transceiver). UI: SstvReceiveViewModel + SstvReceiveWindow ("SSTV
+  Receive" button in the DECODE & KEYER group) — Start/Stop, auto-detected Mode label, line/percent progress, the image
+  via SstvImageLoader.ToPreviewBitmap, Save… (PNG to Documents/IcomRigControl/SSTV via Bitmap.Save + PngBitmapEncoderOptions
+  — the non-obsolete Avalonia 12 overload). VERIFIED (never-guess): the receiver round-trips the modulator's OWN output
+  back with lead-in silence and the mode HIDDEN — it auto-detects Martin/Scottie/Robot + recovers solid colors (tol 10
+  RGB / 18 Robot) and a left-to-right gradient; the VIS detector finds each mode's code + scan start after silence and
+  rejects silence; the service locks + completes a streamed frame. 10 tests (SstvReceiveTests + the SerialIo service
+  test); suite 1044 green; 0-warning; no new NuGet. User Manual new ch.28 (Field/EMCOMM→29, Revision History→30; also
+  fixed the stale TOC that PR #66 left missing the CW Send Trainer entry). HONEST LIMITATIONS: three modes only; one
+  signal at a time; within-line clock-offset SLANT is NOT corrected yet (per-line snapping re-zeroes at each line's sync,
+  but a sample-rate mismatch still shears a line — slant correction is the future refinement); noise shows as picture
+  speckle; decoding is spec-correct + self-verified but a real over-the-air receive is the final confirmation (hardware
+  session). The known-timing SstvDemodulator is untouched (still the transmit round-trip's decode half). NEXT in W1:
+  MT63 receive, Feld-Hell receive, WSPR TX/RX.
 
 ## Possible Future Features (backlog — NOT scheduled, do not build without an explicit go)
 - ROTATOR CONTROL: antenna rotator az/el control (Yaesu GS-232 / Hy-Gain protocol over serial, or

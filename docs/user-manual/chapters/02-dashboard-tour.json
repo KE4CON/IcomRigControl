@@ -56,6 +56,7 @@
         ["DECODE & KEYER", "D-STAR (IC-705)", "D-STAR digital-voice setup and monitoring"],
         ["DECODE & KEYER", "GPS / D-PRS (IC-705)", "GPS position and D-PRS stations"],
         ["DX & PROPAGATION", "DX Cluster", "DX spots, band map, and posting"],
+        ["DX & PROPAGATION", "FT8 Traffic", "Live FT8 decodes from WSJT-X"],
         ["DX & PROPAGATION", "Propagation", "Solar and band-condition data"],
         ["DX & PROPAGATION", "Grey Line", "Sunrise/sunset DX timing"],
         ["DX & PROPAGATION", "Beacons", "The NCDXF beacon monitor and map"],

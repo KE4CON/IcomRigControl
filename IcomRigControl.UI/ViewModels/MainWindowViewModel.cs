@@ -788,6 +788,15 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     }
 
     [RelayCommand]
+    private void OpenFt8Traffic()
+    {
+        var vm = new Ft8TrafficViewModel(_settingsService);
+        var window = new Views.Ft8TrafficWindow { DataContext = vm };
+        window.Closed += (_, _) => vm.Dispose(); // release the UDP socket
+        window.Show();
+    }
+
+    [RelayCommand]
     private void OpenAwards()
     {
         var awardsViewModel = new AwardsViewModel(_qsoLogger, _settingsService, _ctyService);

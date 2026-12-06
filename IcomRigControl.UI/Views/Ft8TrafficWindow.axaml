@@ -1,0 +1,132 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:IcomRigControl.UI.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="820" d:DesignHeight="620"
+        x:Class="IcomRigControl.UI.Views.Ft8TrafficWindow"
+        x:DataType="vm:Ft8TrafficViewModel"
+        Title="FT8 Traffic"
+        Width="820" Height="620"
+        Background="#1a1a1a">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" Margin="16">
+
+        <!-- Listen controls -->
+        <WrapPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="UDP port" Foreground="Gray" FontSize="11" VerticalAlignment="Center" Margin="0,0,4,0"/>
+            <NumericUpDown Value="{Binding Port}" Minimum="1" Maximum="65535" Width="110" Margin="0,0,10,0"
+                           IsEnabled="{Binding !IsRunning}"/>
+            <TextBlock Text="Multicast (optional)" Foreground="Gray" FontSize="11" VerticalAlignment="Center" Margin="0,0,4,0"/>
+            <TextBox Text="{Binding Address}" Width="140" PlaceholderText="224.0.0.1" Margin="0,0,10,0"
+                     IsEnabled="{Binding !IsRunning}"
+                     ToolTip.Tip="Leave blank for a normal localhost listen. Fill in only if WSJT-X is set to a multicast group."/>
+            <Button Content="Start" Command="{Binding StartCommand}"
+                    IsEnabled="{Binding !IsRunning}"
+                    Background="#2a2a2a" Foreground="White" Padding="10,6" Margin="0,0,6,0">
+                <Button.Styles>
+                    <Style Selector="Button:pointerover /template/ ContentPresenter">
+                        <Setter Property="Background" Value="#00ff88"/>
+                        <Setter Property="TextBlock.Foreground" Value="Black"/>
+                    </Style>
+                </Button.Styles>
+            </Button>
+            <Button Content="Stop" Command="{Binding StopCommand}"
+                    IsEnabled="{Binding IsRunning}"
+                    Background="#5a2a2a" Foreground="White" Padding="10,6" Margin="0,0,6,0">
+                <Button.Styles>
+                    <Style Selector="Button:pointerover /template/ ContentPresenter">
+                        <Setter Property="Background" Value="Red"/>
+                        <Setter Property="TextBlock.Foreground" Value="White"/>
+                    </Style>
+                </Button.Styles>
+            </Button>
+            <Button Content="Clear" Command="{Binding ClearCommand}"
+                    Background="#2a2a2a" Foreground="White" Padding="10,6" Margin="0,0,6,0"/>
+            <ToggleButton IsChecked="{Binding CqOnly}" Content="★ CQ only" Margin="0,0,0,0"
+                          ToolTip.Tip="Show only stations calling CQ (looking for a contact).">
+                <ToggleButton.Styles>
+                    <Style Selector="ToggleButton">
+                        <Setter Property="Background" Value="#2a2a2a"/><Setter Property="Foreground" Value="White"/><Setter Property="Padding" Value="10,6"/>
+                    </Style>
+                    <Style Selector="ToggleButton:checked /template/ ContentPresenter">
+                        <Setter Property="Background" Value="#ffcc00"/><Setter Property="TextBlock.Foreground" Value="Black"/>
+                    </Style>
+                    <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
+                        <Setter Property="Background" Value="#3a3a3a"/>
+                    </Style>
+                    <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
+                        <Setter Property="Background" Value="#ffd633"/><Setter Property="TextBlock.Foreground" Value="Black"/>
+                    </Style>
+                </ToggleButton.Styles>
+            </ToggleButton>
+            <TextBlock Text="{Binding CqCount, StringFormat='{}★ {0} CQ'}" Foreground="#ffcc00"
+                       VerticalAlignment="Center" Margin="8,0,0,0" FontWeight="Bold"/>
+        </WrapPanel>
+
+        <!-- WSJT-X context line -->
+        <Border Grid.Row="1" Background="#0d0d0d" CornerRadius="6" Padding="8" Margin="0,0,0,8">
+            <TextBlock Text="{Binding Context}" Foreground="#88ccff" FontSize="12" FontFamily="Courier New"/>
+        </Border>
+
+        <TextBlock Grid.Row="2" Text="This is a live view of what WSJT-X is hearing. CQ callers are highlighted. Click a callsign's QRZ button to look it up."
+                   Foreground="Gray" FontSize="11" Margin="0,0,0,8" TextWrapping="Wrap"/>
+
+        <!-- Decode list -->
+        <ScrollViewer Grid.Row="3">
+            <StackPanel>
+                <Grid ColumnDefinitions="68,46,120,110,66,140,*,66" Background="#2a2a2a" Margin="0,0,0,2">
+                    <TextBlock Grid.Column="0" Text="UTC" Foreground="White" FontWeight="Bold" Padding="6,6"/>
+                    <TextBlock Grid.Column="1" Text="dB" Foreground="White" FontWeight="Bold" Padding="6,6"/>
+                    <TextBlock Grid.Column="2" Text="Frequency" Foreground="White" FontWeight="Bold" Padding="6,6"/>
+                    <TextBlock Grid.Column="3" Text="Call" Foreground="White" FontWeight="Bold" Padding="6,6"/>
+                    <TextBlock Grid.Column="4" Text="Grid" Foreground="White" FontWeight="Bold" Padding="6,6"/>
+                    <TextBlock Grid.Column="5" Text="Entity" Foreground="White" FontWeight="Bold" Padding="6,6"/>
+                    <TextBlock Grid.Column="6" Text="Message" Foreground="White" FontWeight="Bold" Padding="6,6"/>
+                    <TextBlock Grid.Column="7" Text="" Padding="6,6"/>
+                </Grid>
+
+                <ItemsControl ItemsSource="{Binding Decodes}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="68,46,120,110,66,140,*,66"
+                                  Background="{Binding IsCq, Converter={x:Static vm:Ft8CqRowBrushConverter.Instance}}"
+                                  Margin="0,0,0,1">
+                                <TextBlock Grid.Column="0" Text="{Binding TimeUtc}" Foreground="Gray" Padding="6,5" FontFamily="Courier New"/>
+                                <TextBlock Grid.Column="1" Text="{Binding Snr}" Foreground="#88ccff" Padding="6,5" FontFamily="Courier New"/>
+                                <TextBlock Grid.Column="2" Text="{Binding FrequencyDisplay}" Foreground="#00ff88" Padding="6,5" FontFamily="Courier New"/>
+                                <StackPanel Grid.Column="3" Orientation="Horizontal">
+                                    <TextBlock Text="★" Foreground="#ffcc00" Padding="6,5,0,5"
+                                               IsVisible="{Binding IsCq}"
+                                               ToolTip.Tip="Calling CQ"/>
+                                    <TextBlock Text="{Binding Call}" FontWeight="Bold" Padding="4,5,6,5" FontFamily="Courier New"
+                                               Foreground="White"/>
+                                </StackPanel>
+                                <TextBlock Grid.Column="4" Text="{Binding Grid}" Foreground="Gray" Padding="6,5" FontFamily="Courier New"/>
+                                <TextBlock Grid.Column="5" Text="{Binding Entity}" Foreground="#88ccff" Padding="6,5" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Grid.Column="6" Text="{Binding Message}" Foreground="White" Padding="6,5" FontFamily="Courier New" TextTrimming="CharacterEllipsis"/>
+                                <Button Grid.Column="7" Content="QRZ"
+                                        Command="{Binding $parent[ItemsControl].((vm:Ft8TrafficViewModel)DataContext).OpenQrzCommand}"
+                                        CommandParameter="{Binding}"
+                                        IsVisible="{Binding Call, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                        Background="#2a2a2a" Foreground="White" Margin="4,2" HorizontalAlignment="Stretch">
+                                    <Button.Styles>
+                                        <Style Selector="Button:pointerover /template/ ContentPresenter">
+                                            <Setter Property="Background" Value="#00ff88"/>
+                                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                                        </Style>
+                                    </Button.Styles>
+                                </Button>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" Spacing="12" Margin="0,10,0,0">
+            <TextBlock Text="{Binding Decodes.Count, StringFormat='{}{0} shown'}" Foreground="Gray" FontSize="11" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding Status}" Foreground="#00ff88" FontSize="12" TextWrapping="Wrap"/>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,81 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:IcomRigControl.UI.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="660" d:DesignHeight="560"
+        x:Class="IcomRigControl.UI.Views.VoiceKeyerWindow"
+        x:DataType="vm:VoiceKeyerViewModel"
+        x:Name="Root"
+        Title="Voice Keyer"
+        Width="660" Height="560"
+        Background="#1a1a1a">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="16">
+
+        <StackPanel Grid.Row="0" Spacing="4" Margin="0,0,0,12">
+            <TextBlock Text="Voice Keyer" Foreground="White" FontWeight="Bold" FontSize="20"/>
+            <TextBlock Foreground="#b0b0b0" TextWrapping="Wrap" FontSize="12"
+                       Text="Record short spoken messages (your CQ call, a contest exchange, '73') and transmit any of them with one click. Set the radio to a voice mode (USB, LSB, or FM) first. Sending plays the recording into the radio's transmit audio and honors Receive-Only (TX-Inhibit) and the SWR guard."/>
+            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,6,0,0">
+                <TextBlock Text="Microphone (record from):" Foreground="Gray" FontSize="11" VerticalAlignment="Center"/>
+                <ComboBox ItemsSource="{Binding CaptureDevices}" SelectedItem="{Binding SelectedCaptureDevice}"
+                          Width="300" FontSize="11"
+                          ToolTip.Tip="The input device to record voice messages from. Leave blank/first for the system default input."/>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Add a new message -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" Margin="0,0,0,12">
+            <TextBox Text="{Binding NewMessageName}" Width="260"
+                     PlaceholderText="New message name (e.g. CQ Contest)"/>
+            <Button Content="Add message" Command="{Binding AddMessageCommand}"
+                    Background="#243b5a" Foreground="White" Padding="14,6"/>
+        </StackPanel>
+
+        <!-- Message list -->
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+            <ItemsControl ItemsSource="{Binding Messages}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:VoiceKeyerRow">
+                        <Border Background="#0d0d0d" CornerRadius="6" Padding="12" Margin="0,0,0,8">
+                            <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto" VerticalAlignment="Center">
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Name}" Foreground="White" FontWeight="Bold" FontSize="15"/>
+                                    <TextBlock Text="{Binding HasRecording, Converter={x:Static vm:VoiceKeyerHasRecordingConverter.Instance}}"
+                                               Foreground="#88ccaa" FontSize="11"/>
+                                </StackPanel>
+
+                                <Button Grid.Column="1"
+                                        Content="{Binding IsRecording, Converter={x:Static vm:VoiceKeyerRecordButtonConverter.Instance}}"
+                                        Command="{Binding #Root.((vm:VoiceKeyerViewModel)DataContext).RecordToggleCommand}"
+                                        CommandParameter="{Binding}"
+                                        Background="#3a1a1a" Foreground="#ffb0b0" Padding="14,6" Margin="0,0,8,0"/>
+
+                                <Button Grid.Column="2" Content="Send"
+                                        Command="{Binding #Root.((vm:VoiceKeyerViewModel)DataContext).SendCommand}"
+                                        CommandParameter="{Binding}"
+                                        IsEnabled="{Binding HasRecording}"
+                                        Background="#1a3a1a" Foreground="#b0ffb0" Padding="18,6" Margin="0,0,8,0" FontWeight="Bold">
+                                    <Button.Styles>
+                                        <Style Selector="Button:pointerover /template/ ContentPresenter">
+                                            <Setter Property="Background" Value="#00ff88"/>
+                                        </Style>
+                                    </Button.Styles>
+                                </Button>
+
+                                <Button Grid.Column="3" Content="Delete"
+                                        Command="{Binding #Root.((vm:VoiceKeyerViewModel)DataContext).DeleteMessageCommand}"
+                                        CommandParameter="{Binding}"
+                                        Background="#2a2a2a" Foreground="#ffb0b0" Padding="12,6"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <TextBlock Grid.Row="3" Text="{Binding Status}" Foreground="#00ff88" FontSize="12"
+                   TextWrapping="Wrap" Margin="0,10,0,0"/>
+    </Grid>
+</Window>

@@ -5969,10 +5969,130 @@ When Overwrite is off and the backup holds a file you already have, the status l
 - **"I want my backups somewhere automatic."** Save them into a cloud-synced folder (OneDrive, iCloud Drive, Dropbox). Each backup has a date-and-time name, so new ones sit alongside old ones rather than replacing them.
 - **"The buttons are grayed out."** A backup or restore is already running (the status line shows a "…" message). Wait for it to finish; the buttons come back when it is done.
 
-The next chapters are reference material, starting with the full Settings reference.
+The next chapter covers the Voice Keyer — recording spoken messages and sending them with one click — after which the reference chapters begin.
 
 
-# 48. Settings Reference
+# 48. The Voice Keyer
+
+*Record spoken messages once — your CQ call, a contest exchange, a quick 73 — and send any of them with a single click.*
+
+> **In a nutshell** — Open the **Voice Keyer**, pick your **microphone** at the top, click **Record** on a message (for example **CQ**), speak into the microphone, and click **Stop**. From then on, one click of **Send** transmits that recording through the radio — great for calling CQ over and over in a contest without wearing out your voice. Set the radio to a voice mode (**USB**, **LSB**, or **FM**) first. Sending always respects **Receive-Only** and the **SWR** guard, and the radio is never left keyed.
+
+
+## What the Voice Keyer Is
+
+A **voice keyer** plays a pre-recorded spoken message over the air for you, so you don't have to say the same thing again and again. It is the voice equivalent of the CW keyer's text memories. You record each message once in your own voice — 'CQ contest, CQ contest, this is …' — and afterward a single click sends it, keying the radio, playing the recording into its transmit audio, and unkeying when it's done.
+
+This is handy for contesting and calling CQ (where you repeat the same call for hours), for a standard station announcement, or for a net where you give the same instructions each round. It saves your voice and keeps every call sounding exactly the same.
+
+Your radio also has a few of its own built-in voice memories, which the **Keyer** window can trigger (see that chapter). The Voice Keyer here is different and complements them: it stores the recordings as ordinary sound files on your computer, so you can keep **as many messages as you like** — there is no small fixed number of slots — and the recordings travel with your computer, not the radio.
+
+
+## Opening the Voice Keyer
+
+On the dashboard, find the **DECODE & KEYER** group of buttons on the top toolbar and click **Voice Keyer**. A window titled **Voice Keyer** opens. It stays open alongside the dashboard, so you can watch your meters, the transmit indicator, and the waterfall while you send.
+
+> _[Figure: The Voice Keyer window: the microphone picker at the top, the 'New message name' box with its Add message button, and the list of messages — each with its name, a recorded/not-recorded note, and Record, Send, and Delete buttons]_
+
+
+## Set the Radio First
+
+The voice keyer sends your recording the same way your microphone does — as transmit audio — so the radio has to be ready for voice:
+
+- Put the radio in a **voice mode**: **USB** (upper sideband) or **LSB** (lower sideband) on the HF bands, or **FM** on a repeater or simplex channel.
+- Make sure the computer's transmit audio actually reaches the radio (the same USB sound-card connection the other digital modes use). If RTTY or the other in-app modes transmit for you, the voice keyer will too.
+- Tune to a clear frequency and be ready — pressing **Send** transmits immediately.
+
+> **Receive-Only and the SWR guard always win.** — Every Send goes through the same safe-transmit path as the rest of the program. If **Receive-Only (TX-Inhibit)** is on, nothing is transmitted and the status line tells you so. If the **SWR** (Standing Wave Ratio — a measure of how well your antenna is matched) guard trips during a send, the radio is unkeyed to protect it. And the transmitter is **always** released when the message finishes, so the voice keyer can never leave you stuck transmitting.
+
+
+## A Tour of the Window
+
+The window has three parts, top to bottom. Here is what each control does:
+
+| Control | What it does |
+| --- | --- |
+| **Microphone (record from)** | The input device your messages are recorded from. Pick your headset or desk microphone here. Leave it on the first/blank entry to use the computer's default input. |
+| **New message name** box | Type a name for a new message (for example `CQ Contest` or `QRZ`) before clicking Add message. |
+| **Add message** | Creates a new, empty message with the name you typed. It starts out with no recording. |
+| Message **name** | The friendly name of each saved message, shown in bold. |
+| **(not recorded)** / **✓ recorded** | Tells you whether that message has a recording yet. You can't Send one that hasn't been recorded. |
+| **Record** / **Stop ●** | Starts recording that message from your microphone; the button changes to **Stop ●** while recording. Click it again to finish. |
+| **Send** | Transmits that message's recording. Greyed out until the message has been recorded. |
+| **Delete** | Removes the message from the list. The sound file on disk is left in place. |
+
+
+## Recording a Message
+
+Recording captures your voice from the microphone you picked and saves it as the message. Here is the whole process:
+
+1. At the top, choose your **Microphone** from the list. If you only have one microphone, the default is fine.
+2. Find the message you want to record (or add a new one — see below) and click its **Record** button. The button changes to **Stop ●** and the status line says it's recording.
+3. **Speak your message** clearly into the microphone — for example, 'CQ contest, CQ contest, this is Kilo Echo Four Charlie Oscar November.'
+4. Click **Stop ●** when you're done. The row now shows **✓ recorded**, and **Send** becomes available.
+5. Click **Send** to hear it go out (into a dummy load for a test, if you prefer) and confirm it sounds right. Re-record anytime by clicking **Record** again — the new take replaces the old one.
+
+> **One recording at a time.** — You can only record one message at a time. If you click **Record** on a second message while another is still recording, the first one is stopped and saved automatically before the new one starts. Each recording is saved as a sound file the moment you click **Stop**.
+
+
+## The Starter Messages
+
+The first time you open the Voice Keyer it sets up four empty messages to get you going. They have no recordings yet — record each one in your own voice. Suggested uses:
+
+| Message | What to record in it |
+| --- | --- |
+| **CQ** | Your general call, e.g. 'CQ CQ CQ, this is <your call>, calling and standing by.' (**CQ** is the long-standing on-air invitation meaning 'calling any station.') |
+| **My Call** | Just your callsign, phonetically, for quickly identifying or answering. |
+| **Exchange** | Your contest exchange — the standard information you pass in a contest, such as a signal report and your state or section. |
+| **73** | A friendly sign-off. ('**73**' is amateur shorthand for 'best regards.') |
+
+You are free to rename these, delete the ones you don't want, and add your own — they are only a starting point.
+
+
+## Adding and Deleting Messages
+
+To add a message: type a name in the **New message name** box and click **Add message**. The new message appears at the bottom of the list with no recording; click its **Record** button to record it. Names must be unique — if you reuse a name, the status line tells you.
+
+To delete a message: click its **Delete** button. It is removed from the list right away. The sound file it used is left on your computer (in the folder described below), so if you delete a message by mistake you haven't lost the recording — you can add a message with the same name again to re-use the file, or simply re-record.
+
+
+## Sending a Message (Transmitting)
+
+Sending is the whole point: it keys the radio's **push-to-talk (PTT)**, plays the recording into the transmit audio, and releases PTT at the end — all automatically.
+
+1. Make sure the radio is on a clear frequency and in a voice mode (USB/LSB/FM).
+2. Click **Send** on the message you want. The status line shows 'Transmitting …' and the dashboard's transmit indicator lights while it plays.
+3. When the recording finishes, the radio unkeys on its own and the status line shows 'Sent.'
+
+> **What the status line tells you.** — After a Send, the status line reports exactly what happened: **Sent** (it went out), **Busy transmitting** (another send was still in progress — wait a moment and try again), **Receive-Only (TX-Inhibit) is on** (nothing was transmitted — turn Receive-Only off on the dashboard first), or that the message **has no recording yet** (record it first). You never have to wonder whether it keyed.
+
+
+## Setting the Transmit Level (Drive)
+
+The voice keyer plays into the radio at the same calibrated transmit-audio level as the other in-app modes, controlled by the shared transmit **drive** setting. If you have run **Calibrate Drive (ALC)** for digital modes (see the control panel and the digital-mode chapters), the voice keyer uses that same level, so your audio drives the radio cleanly without overdriving it. **ALC** (Automatic Level Control) is the radio's own meter that shows when you are feeding it too much audio; a clean level keeps your signal from splattering onto neighboring frequencies.
+
+If your recorded voice sounds too quiet or too loud on the air, adjust your operating-system microphone level when recording, and/or re-run the drive calibration — the same level applies to voice and to the digital modes.
+
+
+## Where Your Recordings Are Stored
+
+Each message's recording is an ordinary **WAV** sound file saved on your own computer, under your **Documents** folder in **Documents\IcomRigControl\VoiceKeyer**. Backing up that folder (along with the rest of your Documents\IcomRigControl folder) backs up your voice messages too. Because they are standard sound files, you can also listen to them in any media player, or copy them to another computer.
+
+
+## Troubleshooting
+
+- **"Send is greyed out."** That message hasn't been recorded yet. Click its **Record** button, speak, then **Stop** — the row will show **✓ recorded** and Send will light up.
+- **"Nothing was recorded."** The wrong microphone may be selected, or it may be muted in Windows/macOS. Pick the correct device in the **Microphone** box at the top, check your system's input level, and try again.
+- **"It says Receive-Only (TX-Inhibit) is on."** The dashboard's master Receive-Only guard is on, which blocks all transmitting. Turn it off on the dashboard (the red banner), then Send again.
+- **"It says Busy transmitting."** Another transmission — a beacon, another mode, or a previous Send — is still going. Wait a moment and click Send again.
+- **"My voice is too quiet / too loud on the air."** Adjust your microphone level in your operating system when recording, and/or run **Calibrate Drive (ALC)** so the transmit level is set cleanly. The same drive level is shared with the digital modes.
+- **"I deleted a message by mistake."** The recording file is still in Documents\IcomRigControl\VoiceKeyer. Add a message with the same name again to reuse it, or just re-record.
+- **"The radio keyed but no audio went out."** Make sure the computer's transmit audio reaches the radio (the same USB sound-card path the other modes use) and that the radio is in a voice mode. If RTTY/PSK transmit works, voice will too.
+
+The next chapter begins the reference section, starting with the complete Settings reference.
+
+
+# 49. Settings Reference
 
 *Every setting in the Settings window, what it does, and what to enter — in one place.*
 
@@ -6146,7 +6266,7 @@ All settings are kept in a single file, **settings.json**, in **Documents → Ic
 The next chapter is a consolidated Troubleshooting & FAQ covering the whole program.
 
 
-# 49. Troubleshooting & FAQ
+# 50. Troubleshooting & FAQ
 
 *The whole program's common problems and questions, gathered in one place.*
 
@@ -6250,7 +6370,7 @@ Find the area your problem falls under and scan its entries — each is a sympto
 The next chapter is a glossary of the ham-radio and program terms used throughout this manual.
 
 
-# 50. Glossary
+# 51. Glossary
 
 *Plain-language definitions of the ham-radio and program terms used in this manual.*
 
@@ -6366,7 +6486,7 @@ The entries are grouped by subject so related terms sit together. Each definitio
 The next chapter covers keyboard and navigation — how to get around the program by keyboard and mouse.
 
 
-# 51. Keyboard & Navigation Reference
+# 52. Keyboard & Navigation Reference
 
 *How to get around the program — honestly, what the keyboard does and doesn't do.*
 
@@ -6459,7 +6579,7 @@ Because the program uses standard UI controls, it inherits your operating system
 The next chapter covers where the program keeps its files, and how to back them up.
 
 
-# 52. Files, Folders & Backups
+# 53. Files, Folders & Backups
 
 *Where the program keeps everything, and how to keep it safe.*
 
@@ -6555,7 +6675,7 @@ A complete backup is simple: copy the whole **Documents → IcomRigControl** fol
 The final chapter lists the open-source components the program is built on, and the credits.
 
 
-# 53. Licenses & Credits
+# 54. Licenses & Credits
 
 *The open-source components the program is built on, the services it uses, and the acknowledgments.*
 

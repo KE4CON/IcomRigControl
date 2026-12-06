@@ -1,0 +1,273 @@
+{
+  "order": 37,
+  "title": "D-STAR (DV) — IC-705 Only",
+  "subtitle": "Setting your digital-voice call signs and message, switching to DV mode, and seeing who is calling you — on the IC-705.",
+  "in_this_chapter": [
+    "What D-STAR is",
+    "This window is IC-705 only",
+    "Opening the window",
+    "Switching the radio to DV mode",
+    "Setting your MY call sign",
+    "Setting the TX routing call signs",
+    "The Simplex CQ helper",
+    "Setting the TX message",
+    "Seeing who is calling you (Received)",
+    "A typical simplex contact, step by step",
+    "Honest limitations",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "In a nutshell",
+        "text": "If your radio is an IC-705, a **D-STAR** button appears in the **DECODE & KEYER** group of the top toolbar. Click it to open a window where you type your call signs and a short message, send them to the radio, switch the radio to **DV** mode, and watch who is calling you. For a simple local contact, click **Simplex CQ**, then **Set TX Calls**, then **Switch radio to DV mode**, and talk. This window appears only for the IC-705 — the IC-7300 and IC-7300MK2 do not have D-STAR."
+      }
+    },
+    {
+      "h1": "What D-STAR Is"
+    },
+    {
+      "p": "**D-STAR (Digital Smart Technologies for Amateur Radio)** is a **Digital Voice (DV)** mode. Instead of your voice going out as an old-fashioned analog signal, the radio turns it into digital data. Along with your voice, the radio also sends four **call signs** that tell the D-STAR network who you are and where you want your signal to go."
+    },
+    {
+      "p": "This window is where you set those four call signs, set a short text message that rides along with your transmission, put the radio into DV mode, and read back the call signs and message from stations you hear. It does not control audio — you still talk into the microphone and the radio does the digitizing. Think of it as the 'who am I and who am I calling' control panel for D-STAR."
+    },
+    {
+      "table": {
+        "headers": [
+          "Call sign",
+          "Full name",
+          "What it means"
+        ],
+        "rows": [
+          [
+            "MY",
+            "My call sign",
+            "Your own call sign, plus an optional short 4-character note (a location or radio name)."
+          ],
+          [
+            "UR",
+            "Your call sign",
+            "Who you are calling. For a general call this is the special word CQCQCQ (D-STAR for 'calling anyone')."
+          ],
+          [
+            "RPT1",
+            "Repeater 1 (access repeater)",
+            "The D-STAR repeater your radio talks to directly. Leave blank for a direct (simplex) contact."
+          ],
+          [
+            "RPT2",
+            "Repeater 2 (gateway / link)",
+            "The repeater's internet gateway or linked repeater. Leave blank for a direct contact."
+          ]
+        ],
+        "widths": [
+          1.0,
+          2.0,
+          3.5
+        ]
+      }
+    },
+    {
+      "p": "For a **direct (simplex) contact** — two radios talking to each other with no repeater in between — you only need **MY** set and **UR** = CQCQCQ, with RPT1 and RPT2 left blank. For a **repeater contact**, you also fill in RPT1 and RPT2 (your local D-STAR repeater's own documentation lists the exact call signs to use)."
+    },
+    {
+      "h1": "This Window Is IC-705 Only"
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "The button only shows for the IC-705.",
+        "text": "D-STAR is a feature of the IC-705 radio. The IC-7300 and IC-7300MK2 do not have D-STAR, so the **D-STAR** button is hidden when the program is set to one of those radios. If you do not see the button, the program is not set to the IC-705 — see the Troubleshooting section at the end of this chapter."
+      }
+    },
+    {
+      "h1": "Opening The Window"
+    },
+    {
+      "p": "First, make sure the program is set to the IC-705. The radio model is chosen in **Settings**, and it takes effect after you restart the program; the model badge at the top of the main window should read **IC-705**. Then click **D-STAR** in the **DECODE & KEYER** group of the top toolbar. A window titled **D-STAR (DV) — IC-705** opens. It is non-modal, so it stays open beside your main dashboard and you can keep using everything else."
+    },
+    {
+      "screenshot": "The D-STAR (DV) — IC-705 window: the Switch radio to DV mode button at top, the MY call sign box with its note box and Set MY Call button, the TX routing call signs area with UR/RPT1/RPT2 and the Set TX Calls and Simplex CQ buttons, the TX message box with Set Message, and the Received (DV) panel with Caller/Called/Repeaters/Message, Read last RX, and the Auto RX toggle"
+    },
+    {
+      "p": "Across the top of the window is a short reminder line: set your call signs and message, then switch to DV mode, and for a local or simplex contact use **UR = CQCQCQ** with the repeater fields blank. Below that the window is laid out top to bottom in the order you normally use it."
+    },
+    {
+      "h1": "Switching The Radio To DV Mode"
+    },
+    {
+      "p": "At the very top is a **Switch radio to DV mode** button. D-STAR only works when the radio is in DV mode, so click this once — usually after you have your call signs set. The status line at the bottom of the window confirms 'Switched to DV mode.' You can also change to DV from the main dashboard's mode controls; this button is just the handy one right here."
+    },
+    {
+      "h1": "Setting Your MY Call Sign"
+    },
+    {
+      "p": "In the **MY call sign (your own)** box, type your own call sign — for example, KE4CON. In the small box to the right of it you may type a 4-character **note**: a short label such as your state (IL) or a radio name. The note is optional and can be left blank. When you have both the way you want them, click **Set MY Call**. The status line confirms 'MY call set to …'."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "You only set this once.",
+        "text": "The program remembers your MY call sign, note, UR/RPT call signs, and TX message between sessions, so you do not have to retype them every time you open the window. They are filled in for you the next time."
+      }
+    },
+    {
+      "h1": "Setting The TX Routing Call Signs"
+    },
+    {
+      "p": "The **TX routing call signs** area has three boxes, one per line:"
+    },
+    {
+      "table": {
+        "headers": [
+          "Box",
+          "What to type",
+          "What it means"
+        ],
+        "rows": [
+          [
+            "UR",
+            "CQCQCQ for a general call, or a specific station's call sign",
+            "The destination — who you are calling."
+          ],
+          [
+            "RPT1",
+            "Your access repeater's call sign, or blank",
+            "The D-STAR repeater your radio reaches directly. Blank = simplex (no repeater)."
+          ],
+          [
+            "RPT2",
+            "The gateway or link repeater's call sign, or blank",
+            "The repeater's internet gateway or linked repeater."
+          ]
+        ],
+        "widths": [
+          1.0,
+          3.0,
+          2.5
+        ]
+      }
+    },
+    {
+      "p": "After you fill in the boxes, click **Set TX Calls**. The status line confirms 'TX call signs set (UR=…)'. For anything beyond a simple simplex call, your local D-STAR repeater's web page or newsletter will tell you exactly what to put in RPT1 and RPT2 — those values are specific to each repeater, so copy them from the repeater's own documentation rather than guessing."
+    },
+    {
+      "h1": "The Simplex CQ Helper"
+    },
+    {
+      "p": "The most common thing you will do is a local simplex D-STAR call, with no repeater. For that, there is a one-click shortcut: click **Simplex CQ**. It fills **UR** with CQCQCQ and clears **RPT1** and **RPT2** for you, so the call is set to 'calling anyone, directly, no repeater'. The status line reminds you to click **Set TX Calls** afterward to actually send those call signs to the radio."
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "Simplex CQ fills the boxes — Set TX Calls sends them.",
+        "text": "Think of **Simplex CQ** as filling in the form and **Set TX Calls** as the Send button. Clicking **Simplex CQ** alone only sets the boxes on screen; you still have to click **Set TX Calls** so the radio actually gets the new call signs."
+      }
+    },
+    {
+      "h1": "Setting The TX Message"
+    },
+    {
+      "p": "In the **TX message (up to 20 characters)** box, type a short message — for example, KE4CON Illinois. The box will not let you type more than 20 characters, because that is all D-STAR carries. Click **Set Message**. This short text rides along with your D-STAR transmissions, so the stations hearing you can see it on their radios' displays. To clear the message, empty the box and click **Set Message** again."
+    },
+    {
+      "h1": "Seeing Who Is Calling You (Received)"
+    },
+    {
+      "p": "The **Received (DV)** panel shows the call signs and message from the last D-STAR signal the radio decoded. It has four rows:"
+    },
+    {
+      "table": {
+        "headers": [
+          "Row",
+          "What it shows"
+        ],
+        "rows": [
+          [
+            "Caller",
+            "The call sign (and note, in parentheses) of the station transmitting."
+          ],
+          [
+            "Called",
+            "Who they were calling — often CQCQCQ."
+          ],
+          [
+            "Repeaters",
+            "The repeaters the call came through, if any."
+          ],
+          [
+            "Message",
+            "The short text message the calling station set."
+          ]
+        ],
+        "widths": [
+          1.5,
+          5.0
+        ]
+      }
+    },
+    {
+      "p": "A dash (—) in a row means nothing has been received for that field yet. There are two ways to fill the panel in:"
+    },
+    {
+      "bullets": [
+        "**Read last RX** — click it to ask the radio, right now, for the most recently received call signs and message.",
+        "**Auto RX** — turn this toggle on and the radio pushes received call signs to the window automatically as D-STAR signals come in, with no clicking. The toggle turns gold when it is on. Turn it off to stop the automatic updates."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "You must actually be hearing a D-STAR signal.",
+        "text": "The Received panel only fills in when a D-STAR station is really transmitting and your radio is in DV mode. If it stays all dashes, there is simply nothing being decoded yet — it is not a fault. Click **Read last RX**, or turn on **Auto RX**, while a station is on the air."
+      }
+    },
+    {
+      "h1": "A Typical Simplex D-STAR Contact, Step By Step"
+    },
+    {
+      "steps": [
+        "Confirm the model badge at the top of the main window reads **IC-705**, then click **D-STAR** in the **DECODE & KEYER** group.",
+        "Type your call sign in the **MY call sign (your own)** box (and an optional note), then click **Set MY Call**.",
+        "Click **Simplex CQ**, then click **Set TX Calls**.",
+        "Optional: type a short **TX message** and click **Set Message**.",
+        "Click **Switch radio to DV mode**.",
+        "Tune to a D-STAR simplex frequency, key up, and talk. Turn on **Auto RX** to watch who answers in the Received panel."
+      ]
+    },
+    {
+      "h1": "Honest Limitations"
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "TX frames are pending real-hardware confirmation.",
+        "text": "The call-sign and message commands are built exactly as Icom's official IC-705 CI-V reference specifies, but they have not yet been confirmed against a real IC-705 (that happens in the hardware testing session). The window itself shows a small reminder of this at the bottom. Everything is byte-correct on paper; the on-air confirmation is the step still outstanding."
+      }
+    },
+    {
+      "bullets": [
+        "**IC-705 only.** D-STAR is a feature of the IC-705; the IC-7300 and MK2 do not have it, so the button is hidden for those radios.",
+        "**Repeater and reflector linking** (the radio's DR function, linking to reflectors, gateway routing) is set up on the radio itself. This window sets the raw call signs, which covers simplex and basic repeater use.",
+        "**Positions and GPS** (D-PRS and the radio's own built-in GPS) are handled in a separate window — see the next chapter."
+      ]
+    },
+    {
+      "h1": "Troubleshooting"
+    },
+    {
+      "bullets": [
+        "**\"There is no D-STAR button.\"** The program is not set to the IC-705. Open **Settings**, choose IC-705 as the radio model, and restart the program. The badge at the top of the main window should then read **IC-705**.",
+        "**\"The status says 'Connect to the radio first.'\"** You are not connected. Connect on the main dashboard, then try the action again.",
+        "**\"Nothing appears in the Received panel.\"** You must be receiving a D-STAR signal in DV mode for anything to show. Click **Read last RX**, or turn on **Auto RX**, while a D-STAR station is actually transmitting.",
+        "**\"The other station can't decode me.\"** Confirm the radio is in **DV** mode (use **Switch radio to DV mode**), that your **MY** call is set, and — for a repeater — that RPT1 and RPT2 match the repeater's published call signs.",
+        "**\"Simplex CQ didn't seem to do anything on the radio.\"** Simplex CQ only fills the UR/RPT1/RPT2 boxes on screen. You must click **Set TX Calls** afterward to send them to the radio."
+      ]
+    },
+    {
+      "p": "The next chapter covers GPS and D-PRS on the IC-705 — showing your own position, listing nearby stations' positions, and beaconing your location over D-STAR."
+    }
+  ]
+}

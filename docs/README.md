@@ -84,6 +84,7 @@ just the `.docx` for you to convert. Regenerate it whenever `docs/CHANGELOG.md` 
 
 - `CLAUDE.md` — the project rules and phase status (developer/AI facing).
 - `README.md` — the repository README.
-- `UserManual.md` — the current, functional end-user manual (the living reference
-  until the `docs/user-manual/` pipeline supersedes it); kept at the root because the
-  project discipline in `CLAUDE.md` references it there.
+
+The end-user manual is generated from the `docs/user-manual/` pipeline (per-chapter
+JSON → `docs/published/IcomRigControl_User_Manual.docx`/`.pdf` + the Markdown mirror);
+the legacy root `UserManual.md` was retired on 2026-12-06 and must not be recreated.

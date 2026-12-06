@@ -1,0 +1,192 @@
+{
+  "order": 48,
+  "title": "Settings Reference",
+  "subtitle": "Every setting in the Settings window, what it does, and what to enter — in one place.",
+  "in_this_chapter": [
+    "Opening Settings and saving",
+    "My Station",
+    "Radio Connection",
+    "Appearance",
+    "SWR protection",
+    "Phone push alerts",
+    "APRS Beacon",
+    "Callsign Lookup",
+    "Logbook of the World",
+    "Ham Radio Deluxe",
+    "N1MM / WSJT-X Integration",
+    "Settings owned by other windows",
+    "Where settings are stored",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "The **Settings** window (the **Settings** button on the dashboard) holds the station's configuration in labeled sections: **Radio Connection**, **Appearance**, **APRS Beacon**, **Callsign Lookup**, **Logbook of the World**, **Ham Radio Deluxe**, and **N1MM / WSJT-X Integration**, plus **SWR protection** and **Phone push alerts**. Change what you need and click **Save Settings** — one button at the bottom saves everything. This chapter lists every field. Some features (CW pitch, RTTY reverse, web-remote port, and so on) keep their settings in their own windows, listed near the end."}},
+
+    {"h1": "Opening Settings and Saving"},
+    {"p": "Click **Settings** on the dashboard. The window is one long scrolling list of sections. Scroll to find what you want, make your changes, then click the single **Save Settings** button at the bottom. A status line there confirms the save. Some settings (the radio model, for one) take effect only after you restart the program; those say so in their note."},
+    {"callout": {"kind": "important", "label": "Save preserves your other windows' settings too.", "text": "Saving here keeps the settings owned by other windows (CW pitch, RTTY reverse, web-remote port, and the rest) intact — it loads the full configuration, changes only the fields on this page, and writes it all back. You won't lose a setting made elsewhere by opening and saving this window."}},
+
+    {"h1": "My Station"},
+    {"p": "The **My Station** section holds your own location. The QSO Logger uses it to pre-fill the exchange you send in contests, so you don't retype your own state, section, or grid for every contact. Set these once; they are not guessed from your callsign (a callsign issued in one region can belong to an operator who lives in another)."},
+    {"table": {
+      "headers": ["Setting", "What it does / what to enter"],
+      "widths": [1.8, 4.7],
+      "rows": [
+        ["State", "Your two-letter US state (e.g. IL). Used as your sent exchange in state/province contests (10-Meter, International DX, RTTY Roundup)."],
+        ["ARRL/RAC Section", "Your ARRL or RAC section abbreviation (often the same as the state, e.g. IL). Used in Field Day and Winter Field Day, where you add your class in front (e.g. 3A)."],
+        ["Grid square", "Your Maidenhead locator (e.g. EN52). Used as your sent exchange in the ARRL VHF contests."]
+      ]
+    }},
+    {"callout": {"kind": "note", "label": "Pre-fill only, never a lock.", "text": "These values only pre-fill an empty **Exch Sent** box in the QSO Logger's Contest Mode. Anything you've already typed there is left untouched, so you can override the pre-fill for any individual contact. Leaving a field blank simply means that part of the exchange isn't pre-filled."}},
+
+    {"h1": "Radio Connection"},
+    {"table": {
+      "headers": ["Setting", "What it does / what to enter"],
+      "widths": [1.8, 4.7],
+      "rows": [
+        ["Radio Model", "IC-7300, IC-7300MK2, or IC-705 — picks the correct CI-V address (0x94, 0xB6, 0xA4). Takes effect after an app restart."],
+        ["Connection Mode", "Demo (no hardware), Serial (local USB radio), or Remote (connect over the network to a headless server)."],
+        ["Serial Port", "For Serial mode: the radio's port. Pick from the list or type it (COM3 on Windows, /dev/tty.usbserial-… on macOS/Linux). Refresh re-scans."],
+        ["Remote Host", "For Remote mode: the server's address — an IP (e.g. 192.168.1.50), a hostname, or a 44.x.x.x (44Net) address."],
+        ["Remote Port", "For Remote mode: the server's control port (e.g. 7300). Must match the server."],
+        ["Remote Auth Token", "For Remote mode: the shared secret, shown masked. Must match the server's token exactly."]
+      ]
+    }},
+    {"p": "The Serial Port field is an autocomplete box backed by **Refresh** — click Refresh after plugging in the radio and the box lists the available ports so you can pick the right one instead of guessing. Connection modes and the remote fields are covered in depth in the Getting Connected and Operating Over the Network chapters."},
+
+    {"h1": "Appearance"},
+    {"p": "The **Appearance** section, near the top of the Settings window, controls how the whole program looks. It is purely cosmetic — nothing here affects the radio, your log, or any on-air behavior — so you can change it as often as you like with no risk. Every choice is remembered between sessions, and clicking **Save Settings** re-skins every open window at once."},
+    {"table": {
+      "headers": ["Setting", "What it does / what to enter"],
+      "widths": [1.8, 4.7],
+      "rows": [
+        ["Theme Style", "Picks the overall look from **eleven** styles: Modern, SDR console, Hardware, Retro terminal, Minimal flat, High-contrast, Soft raised, Blueprint, Field / tactical, Nord, and Night (red). A fresh install uses **Soft raised**."],
+        ["Mode", "**Light** or **Dark** — a light scheme (lighter page, dark text) or a dark one. A fresh install uses **Light**."],
+        ["Accent Color", "The highlight color used for buttons, active controls, and emphasis — one of ten: Cyan, Blue, Teal, Green, Lime, Amber, Orange, Red, Pink, Purple. A fresh install uses **Amber**."],
+        ["Use my own background color (Light mode)", "A toggle. When on, the page background uses a color you pick from the color wheel below it, instead of the style's own light background. Light mode only."],
+        ["Background color wheel", "The color picker for the custom Light-mode background. Drag around the wheel to choose any shade; it takes effect only while the toggle above is on."]
+      ]
+    }},
+    {"p": "The custom background color deliberately changes **only the page background** — panels, text, buttons, and the accent color keep the chosen style's values, so your pick can never make text unreadable against its own panel. If you leave the color blank or pick something unusable, the program simply falls back to the style's own light background. In Dark mode the custom color is ignored."},
+    {"callout": {"kind": "note", "label": "Two looks that are intentional, not faults.", "text": "The **Retro terminal** style deliberately draws faint CRT scan-lines across the whole screen — including the frequency readout, buttons, and meters — for an old-radio feel. The **Night (red)** style locks the whole program to dim red on black to protect your night vision, and because of that it **ignores the Light/Dark mode, the accent color, and the custom background** entirely. Neither is a display bug; both are on purpose."}},
+
+    {"h1": "SWR Protection"},
+    {"table": {
+      "headers": ["Setting", "What it does / what to enter"],
+      "widths": [1.8, 4.7],
+      "rows": [
+        ["Auto-inhibit TX above", "A toggle: when on, the program automatically blocks transmit if the SWR goes above the threshold while you're transmitting — protecting the radio's finals."],
+        ["Threshold (:1 SWR)", "The SWR value that trips the guard (default 3.0). Set between 1.5 and 10 in half-steps."]
+      ]
+    }},
+    {"p": "When the guard trips, it unkeys the radio and turns on the transmit-inhibit; you clear the inhibit once the antenna problem is fixed. Full details are in the Transmitting Safely chapter."},
+
+    {"h1": "Phone Push Alerts"},
+    {"table": {
+      "headers": ["Setting", "What it does / what to enter"],
+      "widths": [1.8, 4.7],
+      "rows": [
+        ["Push 'new one!' alerts", "A toggle: when on, sends a phone notification (via ntfy.sh) when a needed DXCC country is spotted, and when an APRS message addressed to you arrives."],
+        ["Topic", "A secret topic name — type the same name you subscribe to in the free ntfy phone app."]
+      ]
+    }},
+    {"p": "Setup is covered fully in the Phone Push Alerts chapter. The topic is like a password; choose a long, private one."},
+
+    {"h1": "APRS Beacon"},
+    {"table": {
+      "headers": ["Setting", "What it does / what to enter"],
+      "widths": [1.8, 4.7],
+      "rows": [
+        ["Callsign", "Your amateur callsign (required to beacon or send APRS messages)."],
+        ["SSID", "0-15, a suffix distinguishing your stations; 9 is conventional for mobile/HF APRS."],
+        ["Symbol Table", "Usually '/' (one character) — selects the map-symbol set."],
+        ["Symbol Code", "The symbol itself (one character); '>' is a car/mobile."],
+        ["Comment", "Optional free text sent with your position."],
+        ["Latitude", "Decimal degrees; negative for the Southern Hemisphere."],
+        ["Longitude", "Decimal degrees; negative for the Western Hemisphere."],
+        ["Audio Output Device", "The sound device wired to the radio (its USB audio, or a soundcard on the mic/data port) — used for all AFSK transmit (beacon, APRS messages, RTTY)."],
+        ["Auto-Beacon Interval", "Minutes between automatic beacons; 0 means manual only."]
+      ]
+    }},
+    {"p": "The latitude/longitude here also feed the Grey-Line window. The APRS Beacon and HF APRS Station chapters cover the beacon and messaging in full."},
+
+    {"h1": "Callsign Lookup"},
+    {"table": {
+      "headers": ["Setting", "What it does / what to enter"],
+      "widths": [1.8, 4.7],
+      "rows": [
+        ["Lookup Source", "Which service to look callsigns up from (for example QRZ.com, HamQTH, or a free source)."],
+        ["QRZ.com Username / Password", "Your QRZ.com login (QRZ's detailed data requires a paid subscription). Password shown masked."],
+        ["HamQTH.com Username / Password", "Your HamQTH login (free, but requires registration). Password shown masked."]
+      ]
+    }},
+    {"callout": {"kind": "note", "label": "Credentials stay local.", "text": "Your QRZ/HamQTH passwords (and the remote auth token) are stored only in your local settings file, which is deliberately kept out of any shared/source-controlled location. They never leave your computer except to log in to the service you chose. The Callsign Lookup chapter explains the sources."}},
+
+    {"h1": "Logbook of the World"},
+    {"table": {
+      "headers": ["Setting", "What it does / what to enter"],
+      "widths": [1.8, 4.7],
+      "rows": [
+        ["TQSL executable path", "The full path to ARRL's TQSL program, which you install separately (e.g. C:\\Program Files (x86)\\TrustedQSL\\tqsl.exe). IcomRigControl uses TQSL to sign uploads — it never handles your certificate itself."]
+      ]
+    }},
+    {"p": "The LoTW chapter covers signing and uploading. IcomRigControl deliberately delegates all certificate handling to ARRL's own TQSL tool."},
+
+    {"h1": "Ham Radio Deluxe"},
+    {"table": {
+      "headers": ["Setting", "What it does / what to enter"],
+      "widths": [1.8, 4.7],
+      "rows": [
+        ["HRD Bridge: ON / OFF", "A toggle enabling the read/write bridge to HRD's logbook database — feeds your HRD history into awards and 'new one' detection, and can write QSOs to HRD."],
+        ["HRD Logbook database path", "The full path to your HRD Logbook database file."]
+      ]
+    }},
+    {"callout": {"kind": "note", "label": "The bridge adapts to HRD versions.", "text": "The HRD bridge discovers the right contacts table at runtime, so it keeps working across HRD version changes (such as the v6.9/6.10 rewrite that renamed the table and the file extension). The HRD / N1MM / WSJT-X chapter and the Installation Guide cover finding your database path."}},
+
+    {"h1": "N1MM / WSJT-X Integration"},
+    {"table": {
+      "headers": ["Setting", "What it does / what to enter"],
+      "widths": [1.8, 4.7],
+      "rows": [
+        ["N1MM Send: ON / OFF", "A toggle: when on, IcomRigControl sends your logged contacts out as N1MM-style UDP broadcasts."],
+        ["Destination (IP:Port)", "Where to send them (default 127.0.0.1:12060 — the local machine). Only send to 127.0.0.1 or a LAN address you set on purpose."],
+        ["N1MM Receive: ON / OFF", "A toggle: when on, IcomRigControl listens for logged-contact broadcasts from N1MM / WSJT-X and records them in its own log."],
+        ["Listen Port", "The UDP port to listen on (default 12070)."]
+      ]
+    }},
+    {"callout": {"kind": "important", "label": "This is logging only, not control.", "text": "These UDP links share logged contacts — they do not let N1MM or WSJT-X change IcomRigControl's frequency or mode, and IcomRigControl's own log always records contacts regardless of whether these links are on. See the HRD / N1MM / WSJT-X chapter."}},
+
+    {"h1": "Settings Owned by Other Windows"},
+    {"p": "Not every setting lives in the Settings window. Several features keep their own preferences in their own windows (and those are remembered between sessions just the same). The main ones:"},
+    {"table": {
+      "headers": ["Setting", "Where you set it"],
+      "widths": [2.3, 4.2],
+      "rows": [
+        ["CW pitch, Zero-Beat reverse, CW Auto filter", "CW Decode window"],
+        ["RTTY reverse, RTTY profile (Auto)", "RTTY Decode window"],
+        ["APRS Auto-ACK", "HF APRS window"],
+        ["Web remote port, token, HTTPS", "Phone / Tablet Remote window"],
+        ["Remote audio port, capture device", "Remote Audio window"],
+        ["ID timer on/off and minutes", "Dashboard (clock area)"],
+        ["Auto-beacon running state", "Dashboard (beacon row)"],
+        ["DX cluster host, port, login call", "DX Cluster window (also pre-settable)"],
+        ["Scheduled tasks", "Scheduler window"]
+      ]
+    }},
+    {"callout": {"kind": "note", "label": "They all persist together safely.", "text": "All of these are saved to the same configuration and survive restarts. Because the Settings window loads-then-modifies (rather than rebuilding from scratch), opening and saving Settings never wipes a value you set in one of these other windows."}},
+
+    {"h1": "Where Settings Are Stored"},
+    {"p": "All settings are kept in a single file, **settings.json**, in **Documents → IcomRigControl**. You normally never touch it — the app reads and writes it — but knowing where it is helps for backups (see the Files, Folders & Backups chapter). If the file is missing or damaged, the program simply falls back to sensible defaults rather than failing, so a lost settings file costs you your preferences, not the ability to run."},
+
+    {"h1": "Troubleshooting"},
+    {"bullets": [
+      "**\"I changed the radio model but nothing happened.\"** The radio model takes effect after restarting the program — its note says so. Restart IcomRigControl.",
+      "**\"My settings reset to defaults.\"** The settings file may have been deleted or corrupted (the app falls back to defaults in that case). Re-enter them and Save; keep a backup copy of settings.json if you've invested a lot of configuration.",
+      "**\"I can't see the Serial Port in the list.\"** Plug the radio in, then click Refresh. If it still doesn't appear, the USB driver may not be installed (see the Installation Guide).",
+      "**\"The Save button didn't seem to do anything.\"** Watch the status line under the button — it confirms the save. All sections save at once from that one button.",
+      "**\"A password shows as asterisks — did it save?\"** Yes; password fields are masked on screen but stored. Re-type it if you're unsure and Save again.",
+      "**\"Changing a setting in another window and then saving Settings lost it.\"** This shouldn't happen — Settings preserves other windows' values. If you ever see it, report it; the program is specifically built to load-then-modify to prevent exactly that.",
+      "**\"Where do I set the CW pitch / web port / RTTY reverse?\"** In those features' own windows, not here — see the table above."
+    ]},
+    {"p": "The next chapter is a consolidated Troubleshooting & FAQ covering the whole program."}
+  ]
+}

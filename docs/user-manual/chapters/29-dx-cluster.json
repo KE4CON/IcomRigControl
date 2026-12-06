@@ -1,0 +1,122 @@
+{
+  "order": 29,
+  "title": "The DX Cluster",
+  "subtitle": "A live feed of who's on the air where — with one-click tuning, 'new one!' highlighting, and spot posting.",
+  "in_this_chapter": [
+    "What a DX cluster is",
+    "Opening the window",
+    "Connecting to a cluster",
+    "The connection fields",
+    "The spots table",
+    "Reading a spot",
+    "Click Tune to jump to a spot",
+    "The ★ 'new one!' markers",
+    "Filtering to new ones only",
+    "Reporting a spot of your own",
+    "Clearing and the spot count",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "A **DX cluster** is a shared, live list of stations other operators are hearing right now. Open the **DX Cluster** window, enter a cluster **Host** and your **Login call**, click **Connect**, and spots stream in. Click **Tune** on any spot to jump the radio straight to it. A gold **★** marks spots that would be a 'new one' for you, and you can post your own spots with the **Spot It** button."}},
+
+    {"h1": "What a DX Cluster Is"},
+    {"p": "A DX cluster is a worldwide network where operators post 'spots' — short reports saying 'I'm hearing this station on this frequency right now.' Connect to one and you get a live stream of what's active across the bands, contributed by hams everywhere. It's the fastest way to find rare DX, see which bands are open, and pounce on a station the moment someone hears it — without endlessly tuning around yourself."},
+    {"p": "IcomRigControl connects to a cluster over the internet, shows the spots in a table, lets you click straight onto any of them, highlights the ones you still need, and lets you contribute spots back to the network."},
+
+    {"h1": "Opening the Window"},
+    {"p": "On the dashboard, click **DX Cluster**. A window titled **DX Cluster** opens. Along the top are the connection controls; below them a 'report a spot' row; then the live spots table; and a spot count at the bottom. It stays open beside the dashboard so you can watch the waterfall and your meters while spots roll in."},
+    {"screenshot": "The DX Cluster window: the Host/Port/Login call connection row with Connect, the ★ New only filter and new count, the 'Report a spot' row, and the spots table with UTC/kHz/DX/Comment/Spotter columns and Tune buttons"},
+
+    {"h1": "Connecting to a Cluster"},
+    {"steps": [
+      "In the **Host** box, enter a cluster address (for example `dxc.nc7j.com`), and set the **Port** if needed.",
+      "In **Login call**, enter your callsign — clusters identify you by your call.",
+      "Click **Connect**. Spots begin appearing in the table as they come in.",
+      "Click **Disconnect** when you're done."
+    ]},
+    {"callout": {"kind": "note", "label": "Your cluster settings are remembered.", "text": "The host, port, and login call are saved, so next time you just click Connect. You can also set them ahead of time in Settings. If you don't have a favorite cluster, a public one like the example host is a fine place to start."}},
+
+    {"h1": "The Connection Fields"},
+    {"table": {
+      "headers": ["Field", "What to enter"],
+      "widths": [1.5, 5.0],
+      "rows": [
+        ["Host", "The cluster's internet address (e.g. `dxc.nc7j.com`). This is the server you connect to."],
+        ["Port", "The cluster's port number (clusters use a telnet port; the default is filled in for you)."],
+        ["Login call", "Your callsign — the cluster uses it to log you in and attribute any spots you post."]
+      ]
+    }},
+
+    {"h1": "The Spots Table"},
+    {"p": "Each row is one spot — someone, somewhere, reporting a station they're hearing. The columns are:"},
+    {"table": {
+      "headers": ["Column", "Shows"],
+      "widths": [1.3, 5.2],
+      "rows": [
+        ["UTC", "The time the spot was posted (in UTC)."],
+        ["kHz", "The frequency the spotted station is on, in kilohertz."],
+        ["DX", "The callsign of the station being spotted — with a gold ★ in front if it's a 'new one' for you."],
+        ["Comment", "The spotter's note (mode, signal, split info, and so on)."],
+        ["Spotter", "The callsign of the operator who posted the spot."],
+        ["Tune", "A button that jumps your radio to this spot's frequency."]
+      ]
+    }},
+    {"p": "Spots scroll in newest-first as they arrive, so the top of the table is always the latest activity."},
+
+    {"h1": "Reading a Spot"},
+    {"p": "The **Comment** field is where spotters pack useful detail in shorthand. Learning to read it saves you time and tells you *how* to work the station, not just where:"},
+    {"bullets": [
+      "**A mode** — 'FT8', 'CW', 'SSB', 'RTTY' — tells you what you'll need to be set up for before you tune there.",
+      "**'UP' or 'up 2' / 'QSX 5'** means the DX is working **split** — listening higher than their transmit frequency. You'd transmit up by that amount, not on their frequency. (Rare DX almost always runs split to manage the pileup.)",
+      "**A signal note** — '599', 'loud', 'weak', 'building' — hints at whether it's workable from your area.",
+      "**'NOW', 'QRT', 'gone'** — whether it's active this moment or has stopped.",
+      "**The Spotter's call and location** hint at whether the station is reaching your part of the world — a spotter near you hearing it is encouraging."
+    ]},
+    {"callout": {"kind": "tip", "label": "Split operation, in brief.", "text": "If a comment says 'UP', don't call on the DX's frequency — they're listening higher up. Set your radio to split and transmit in their listening range. Working split correctly is the key to cracking a big pileup; a spot's comment is often how you learn they're running it."}},
+
+    {"h1": "Click Tune to Jump to a Spot"},
+    {"p": "The window's reminder says it all: **'Click Tune on any spot to QSY the radio to it.'** ('QSY' is ham shorthand for 'change frequency.') When a spot looks interesting, click its **Tune** button and the radio jumps straight to that station's frequency — no typing, no dialing. It's the fastest path from 'someone's hearing a rare one' to 'I'm listening to it too.'"},
+    {"steps": [
+      "Spot a station you want in the table.",
+      "Click its **Tune** button.",
+      "The radio QSYs to that frequency; check the big readout and start listening. Fine-tune by ear or with Zero Beat (for CW) as needed."
+    ]},
+    {"callout": {"kind": "tip", "label": "Tune, then look at the waterfall.", "text": "After clicking Tune, glance at the spectrum waterfall — you'll often see the spotted station right there, and can nudge exactly onto it. The cluster tells you where to look; the waterfall confirms it."}},
+
+    {"h1": "The ★ 'New One!' Markers"},
+    {"p": "A gold **★** in front of a spot's callsign means working that station would be a **'new one'** for you — a DXCC entity you haven't worked yet, based on your own log (and your Ham Radio Deluxe history if the HRD bridge is on). It turns the firehose of spots into a focused list: the ★ spots are the ones worth chasing for award progress. The next chapter, 'Smart DX Spot Alerts,' explains this detection in detail."},
+
+    {"h1": "Filtering to New Ones Only"},
+    {"p": "When you're hunting new countries, you don't want to wade through spots for entities you already have. The **★ New only** toggle hides everything except the new ones, so the table shows just what would advance your DXCC. A live count, **'★ N new'**, tells you how many new ones are currently spotted."},
+    {"steps": [
+      "Click the **★ New only** toggle to show only new-one spots.",
+      "Watch the **★ N new** count to see how many are up right now.",
+      "Click the toggle again to go back to all spots."
+    ]},
+
+    {"h1": "Reporting a Spot of Your Own"},
+    {"p": "When you hear something worth sharing, post it to the cluster so others can find it. The 'Report a spot' row has everything you need:"},
+    {"steps": [
+      "Enter the station's **Call** (for example `JA1XYZ`).",
+      "Enter the frequency in **kHz** — or click **Use radio** to fill it in from your current frequency.",
+      "Add a short **Comment** if you like (mode, signal — 'FT8, nice sig').",
+      "Click **Spot It**. Your spot goes out to the cluster, attributed to your login call, and everyone connected can see it."
+    ]},
+    {"callout": {"kind": "tip", "label": "Use radio fills the frequency for you.", "text": "If you're listening to the station you want to spot, just click **Use radio** and the kHz box fills with exactly where you're tuned — no need to read and type the frequency. Then add the call and click Spot It."}},
+
+    {"h1": "Clearing and the Spot Count"},
+    {"p": "The spots table fills up over a session. **Clear** empties it to start fresh — handy after a band change or when the list gets long. A count at the bottom shows how many spots are currently listed (for example '**120 spots**'), so you can see activity at a glance."},
+
+    {"h1": "Troubleshooting"},
+    {"bullets": [
+      "**\"No spots are appearing.\"** Confirm you clicked **Connect**, the **Host** address is correct and reachable, and your **Login call** is filled in. A wrong host or no internet means nothing arrives.",
+      "**\"It connected but then stopped.\"** Clusters occasionally drop connections. Click **Disconnect** then **Connect** again; if one host is flaky, try another cluster address.",
+      "**\"Clicking Tune didn't move the radio.\"** Make sure you're connected to a real radio (not Demo mode), and that the spot's frequency is within the radio's range.",
+      "**\"No ★ markers at all.\"** Either you've worked everything spotted (unlikely on a busy band) or your worked history isn't loaded — enable the HRD bridge to include your full log (see the next chapter and the Awards chapter).",
+      "**\"My Spot It didn't seem to post.\"** Confirm you're connected and your Login call is set; some clusters restrict posting to logged-in users. Check the station call and frequency are valid.",
+      "**\"The table is overwhelming.\"** Turn on **★ New only** to focus on new ones, and use **Clear** to reset the list.",
+      "**\"I tuned to a spot but can't work the station.\"** Check the comment for **split** operation ('UP') — if they're listening off their transmit frequency, calling on top of them won't be heard. Also, a spotted station may have moved on, or there may be a big pileup between you and them."
+    ]},
+    {"p": "The next chapter goes deeper into the 'new one!' detection — how IcomRigControl decides what's new, and the phone alerts it can send when one appears."}
+  ]
+}

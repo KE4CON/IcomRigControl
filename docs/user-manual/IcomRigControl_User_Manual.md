@@ -2,7 +2,7 @@
 
 *The complete guide to operating IcomRigControl — every window, every control, step by step.*
 
-*Generated December 03, 2026 · Markdown is the living source of truth.*
+*Generated December 06, 2026 · Markdown is the living source of truth.*
 
 
 ---
@@ -63,7 +63,7 @@ IcomRigControl can key your transmitter — it can put a real signal on the air.
 
 > **You are the licensed operator.** — When you do enable transmitting, legal operation is your responsibility: your callsign, identifying at least every ten minutes, your frequency privileges, and your local rules. IcomRigControl helps — it has an identification reminder and an SWR safety cut-out — but the responsibility is yours. When in doubt, flip Receive-Only on.
 
-> _[Figure: The main dashboard at first launch (Demo mode), with the big green frequency readout, the spectrum waterfall, the meters panel, and the row of feature buttons across the bottom]_
+> _[Figure: The main dashboard at first launch (Demo mode): the transceiver-style front panel with the radio-model badge and big frequency readout at the top, the rotary tuning dial, the large spectrum waterfall, the meter strip, and the grouped tool buttons (LOGGING, DECODE & KEYER, DX & PROPAGATION, REMOTE, TOOLS & SETUP) across the top]_
 
 
 ## What You Need
@@ -78,7 +78,7 @@ To use IcomRigControl with a real radio you need one of the three supported radi
 To keep things clear, this manual uses one consistent name for each part of the program:
 
 - The main screen you land on is the **dashboard**.
-- A feature that opens in its own movable window (the logger, the keyer, the DX cluster, and so on) is a **window**, opened from a labeled **button** along the bottom of the dashboard.
+- A feature that opens in its own movable window (the logger, the keyer, the DX cluster, and so on) is a **window**, opened from a labeled **button** in the grouped tool toolbar across the top of the dashboard (the buttons are sorted into groups: **LOGGING**, **DECODE & KEYER**, **DX & PROPAGATION**, **REMOTE**, and **TOOLS & SETUP**).
 - A **toggle** (or toggle button) is a button that stays pushed in when on and pops out when off — its label usually tells you its state, such as 'HRD Bridge: ON'.
 - A **field** is a box you type into; a **dropdown** is a box you pick a value from.
 
@@ -108,146 +108,181 @@ With the introductions done, the next chapter gives you a guided tour of the das
 
 # 2. The Main Dashboard — A Guided Tour
 
-*Every region and control on the main screen, named top to bottom, so the rest of the manual always makes sense.*
+*Every region and control on the transceiver-style front panel, named top to bottom, so the rest of the manual always makes sense.*
 
-> **In a nutshell** — The dashboard is one tall, scrolling window. From the top: warning banners, a clock (with the day, date, and 10-minute ID timer), a frequency entry box, the big frequency/mode display with the mode buttons, FT8 Setup, and one-click band buttons, the spectrum scope, the transmit row (PTT, Power On/Off, Receive-Only), the meters panel, a logging row, an APRS beacon row, and finally a row of buttons that open every other feature. This chapter names each one.
+> **In a nutshell** — The dashboard is laid out like the front panel of a real radio. Across the **top** is a toolbar of buttons — sorted into five groups — that opens every other feature in its own window, with the clock and a couple of toggles on the right. Below that is the **VFO head**: a colored badge naming your radio, the big frequency readout, the mode, a round **tuning dial**, a frequency-entry box, and the transmit/power buttons. The large **spectrum waterfall** is the centerpiece and takes up most of the window. Under it is a strip of six meters. At the very bottom is a collapsible **Radio Controls** drawer holding modes, bands, levels, and function switches; collapse it and the waterfall grows to fill nearly the whole window. This chapter names every one of these.
 
 
 ## The Dashboard at a Glance
 
-When IcomRigControl opens, you land on the **dashboard** — the main screen. It is a single window that scrolls top to bottom, so on a shorter display you may need to scroll to see the lower sections. Everything is laid out in the order you tend to use it: what's going on (banners and clock), where you are (frequency and scope), transmitting (PTT and power), how you're doing (meters), logging, beaconing, and then the doorways to every other feature.
+When IcomRigControl opens, you land on the **dashboard** — the main screen, styled like a transceiver's front panel. Unlike an ordinary scrolling form, it is arranged in fixed rows so the parts you watch while operating — the frequency, the waterfall, and the meters — are always on screen. The **waterfall is the hero**: it is given every spare pixel, and the radio's knobs and switches live in a drawer at the bottom that you can collapse to let the waterfall grow even larger.
 
-> _[Figure: The full dashboard from top to bottom with each region labeled: banners, clock/ID row, frequency entry, frequency+mode display, spectrum scope, transmit row, meters panel, logging row, APRS beacon row, and the feature-button grid]_
+The reading order from top to bottom is: warning banners, the grouped tool toolbar (with the clock on its right), the **VFO head** (model badge, frequency, mode, tuning dial, frequency entry, and the transmit/power buttons), the spectrum scope, the meter strip, and the collapsible **Radio Controls** drawer.
 
-> **The colors mean something.** — Across the dashboard, bright green numbers are live readings from the radio, blue text is secondary information, and gray text is a label or a quiet status message. Red always means transmit is blocked; orange means 'do something now' (identify).
+> _[Figure: The full front-panel dashboard with each region labeled from top to bottom: the warning-banner area, the grouped tool toolbar with the clock at its right, the VFO head (radio-model badge, big frequency readout, mode, the round tuning dial, the frequency-entry box, and the PTT/Power/Receive-Only buttons), the large spectrum waterfall, the six-meter strip, the Radio Controls drawer toggle, and the open drawer]_
+
+> **The colors mean something.** — Across the dashboard, bright **accent-colored** numbers are live readings from the radio, blue text is secondary information, and gray text is a label or a quiet status message. **Red** always means transmit is blocked; **orange** means 'do something now' (identify). The exact accent and background colors depend on the theme you choose in Settings, but the meaning of each color stays the same.
 
 
 ## The Two Warning Banners
 
-At the very top, two banners appear only when they're relevant — most of the time you see neither.
+At the very top, two banners appear only when they are relevant — most of the time you see neither.
 
-- **The red Receive-Only banner** reads **TRANSMIT INHIBITED — RECEIVE ONLY** (with a ⛔ symbol on each side). It appears whenever the master Receive-Only switch (down in the transmit row) is on, and it means nothing can key the radio. It is deliberately impossible to miss.
-- **The orange identify banner** reads **📢 IDENTIFY YOUR STATION — 10-minute FCC ID is due** and carries an **Identified** button. It appears when the station-ID timer counts down to zero, reminding you to identify. Click **Identified** once you have, and it resets.
+- **The red Receive-Only banner** reads **TRANSMIT INHIBITED — RECEIVE ONLY** (with a ⛔ symbol on each side). It appears whenever the master Receive-Only switch (in the transmit row) is on, and it means nothing can key the radio. It is deliberately impossible to miss.
+- **The orange identify banner** reads **📢 IDENTIFY YOUR STATION — 10-minute FCC ID is due** and carries an **Identified** button. It appears when the station-identification timer counts down to zero. Click **Identified** once you have given your callsign, and it resets. (**FCC** is the United States Federal Communications Commission; its rule §97.119 requires you to identify at least every ten minutes.)
 
 
-## The Clock and ID-Timer Row
+## The Grouped Tool Toolbar
 
-Just below the banners is a row with the time on the left and the identification timer on the right.
+Across the top of the window is the **tool toolbar** — the doorways to every feature that opens in its own window. The buttons are sorted into five labeled groups so you can find things by what they do. Each button opens a **non-modal** window, meaning the dashboard stays visible and working beside it, so your meters, the waterfall, and the Receive-Only banner are always in view while you use another feature.
+
+Here is every button, by group, and the chapter that covers it. Two of them — **D-STAR** and **GPS / D-PRS** — appear only when the selected radio is an IC-705, because they use that radio's hardware.
+
+| Group | Button | What it opens |
+| --- | --- | --- |
+| LOGGING | QSO Logger | Your contact logbook |
+| LOGGING | Memory Editor | The bulk editor for the radio's memory channels |
+| LOGGING | Awards | DXCC, grid, and Worked All States progress |
+| LOGGING | Analytics | Statistics and charts from your log |
+| DECODE & KEYER | CW Trainer | The learn-Morse-by-sound copy trainer |
+| DECODE & KEYER | CW Send Trainer | The practice-sending trainer, graded strictly |
+| DECODE & KEYER | CW Decode | Live Morse decoding and Zero Beat |
+| DECODE & KEYER | RTTY Decode | Live teleprinter decode and keyboard transmit |
+| DECODE & KEYER | PSK31 Decode | PSK31/63/125/QPSK decode and transmit |
+| DECODE & KEYER | MT63 Transmit / Receive | The MT63 text mode, each direction |
+| DECODE & KEYER | Feld-Hell Transmit / Receive | The Feld-Hell picture-text mode, each direction |
+| DECODE & KEYER | SSTV Transmit / Receive | Slow-scan television (pictures), each direction |
+| DECODE & KEYER | WSPR Transmit | The WSPR beacon |
+| DECODE & KEYER | Keyer | The CW keyer and voice-memory sender |
+| DECODE & KEYER | D-STAR (IC-705) | D-STAR digital-voice setup and monitoring |
+| DECODE & KEYER | GPS / D-PRS (IC-705) | GPS position and D-PRS stations |
+| DX & PROPAGATION | DX Cluster | DX spots, band map, and posting |
+| DX & PROPAGATION | Propagation | Solar and band-condition data |
+| DX & PROPAGATION | Grey Line | Sunrise/sunset DX timing |
+| DX & PROPAGATION | Beacons | The NCDXF beacon monitor and map |
+| DX & PROPAGATION | Satellites | Satellite tracking and Doppler auto-tune |
+| REMOTE | Phone / Tablet | The phone/tablet web remote |
+| REMOTE | Remote Audio | Live audio to and from the radio over the network |
+| REMOTE | Rig Server | Serve this radio to WSJT-X, N1MM+, and others |
+| REMOTE | Companion Programs | Launch and point other programs at the radio |
+| TOOLS & SETUP | Band DVR | Record and rewind the band |
+| TOOLS & SETUP | Profiles | One-click frequency/mode setups |
+| TOOLS & SETUP | Alerts | Operator-defined meter-watch rules |
+| TOOLS & SETUP | Scheduler | Timed and unattended actions |
+| TOOLS & SETUP | HF APRS | The HF APRS receive/message station |
+| TOOLS & SETUP | Backup & Restore | Save and restore your settings and logs |
+| TOOLS & SETUP | Settings | All program settings (including the theme) |
+
+> **You can open several at once.** — Because each feature opens in its own window and the dashboard keeps running, you can have, say, the DX Cluster, the QSO Logger, and the Band DVR all open together and arrange them around your screen however suits you. If a feature window slips behind the dashboard, bring it back with your system's window switcher, or close and reopen it from its button.
+
+
+## The Clock, ID Timer, and Voice Row
+
+At the right end of the toolbar row is a small stack of time and voice controls.
 
 | Control | What it shows / does |
 | --- | --- |
-| Local time (green) | Your computer's local **day, date, and time**, updating every second (for example `Wed 2026-12-03  14:32:07`), on a small readable panel whose colors come from the theme — so it stays legible even over a custom background. |
-| UTC time (blue) | The same moment in Coordinated Universal Time (UTC) — the worldwide standard time hams log in. |
-| The ⟳ button | Checks your computer's clock against internet time and reports how far off it is (e.g. 'PC clock is 0.4s behind'). |
-| Sync status (gray) | The result of that last check. |
-| ID countdown (gray) | The time left until the next identification reminder (shown only while the ID timer is on). |
+| Local time (accent color) | Your computer's local time, updating every second, on a small readable panel whose colors come from the theme — so it stays legible even over a custom background. |
+| UTC time | The same moment in Coordinated Universal Time (UTC) — the worldwide standard time hams log in — shown just below the local time. |
+| The ⟳ button | Checks your computer's clock against internet time and reports how far off it is (for example 'PC clock is 0.4s behind'). |
+| ID countdown | The time left until the next identification reminder (shown only while the ID timer is on). |
 | ID timer (toggle) | Turns the 10-minute identification reminder on or off. |
+| 🔊 Announce (button) | Speaks the current frequency, mode, and signal aloud (enabled only when Voice is on). |
+| Voice (toggle) | Turns spoken announcements on or off; choose what is spoken in Settings. |
 
-The clock and the ID timer have their own chapter later; here you only need to know where they live.
-
-
-## The Status Line
-
-A single gray line of text sits beneath the clock. It's the dashboard's quiet narrator — it shows the latest message about what just happened, such as a connection result, a saved setting, or a warning. Glance here when you want to know what the program just did.
+The clock, the ID timer, and the voice announcer each have their own section or chapter later; here you only need to know where they live.
 
 
-## Entering a Frequency
+## The VFO Head: Model Badge, Frequency, and Mode
 
-Next is a box you can type a frequency into, with a **Set Freq** button beside it. It is forgiving about how you write the number, so you don't have to count zeros.
+Below the toolbar is the **VFO head** — the panel that shows where the radio is tuned. (**VFO** stands for Variable Frequency Oscillator, radio shorthand for the current operating frequency.) Reading down the left side:
 
-1. Click the box (it shows a faint example, `14.074 (MHz)`) and type the frequency you want. The easy way is **megahertz with a decimal point** — so 14.074 MHz is just `14.074`.
-2. Click **Set Freq**. The radio jumps to that frequency and the big display updates.
-
-> **You can type it several ways.** — A number **with a decimal point** is always read as megahertz, so `14.074`, `14.0740`, and `14.074000` all mean the same thing — trailing zeros no longer matter. A plain whole number still works too (it is tried as hertz, then kilohertz, then megahertz), so `14074000` and `14074` also land on 14.074 MHz. If what you type can't fall inside the selected radio's range, the program says so instead of tuning somewhere wrong. You can also just click the waterfall to tune, which is often easiest (see the scope chapter).
-
-
-## The Frequency, Mode, and FT8 Area
-
-The centerpiece is a black panel with your frequency in large green digits and the current **mode** below it in blue. Under those are the controls to change mode:
-
-- **The mode buttons** — a row of buttons, one per available mode (such as USB, LSB, CW, FM, AM, and the data modes). Click one to switch the radio to that mode.
-- **FT8 Setup** — a one-touch button that puts the radio into the right setup for FT8 (a popular weak-signal digital mode): it selects the USB-Data mode and a wide filter in one press. The actual FT8 decoding is still done by the separate WSJT-X program; this just gets the radio ready.
-- **The band buttons** — a row of buttons under the mode buttons, one per amateur band, headed with the radio's name (for example **Bands — IC-705**). Click one to jump straight to the middle of that band. The list is radio-aware: the IC-7300 and IC-7300MK2 show HF through 6 meters, while the IC-705 also shows 2 meters and 70 centimeters, because it has that hardware.
-
-> **FT8 Setup doesn't decode FT8.** — The **FT8 Setup** button only configures the radio (mode and filter). You still run WSJT-X to decode and transmit FT8, and you should set noise blanker, noise reduction, and automatic gain control off on the radio yourself, as the button's own tooltip reminds you.
+- **The radio-model badge** — a small accent-colored tag naming the radio the program is set up for, such as **IC-705** or **IC-7300**. It is there so you can see at a glance that you are running the program for the correct radio. You choose the model in Settings; changing it takes effect on restart.
+- **The frequency readout** — your frequency in large digits, in the theme's accent color. This is the headline number.
+- **The mode** — the current mode (such as USB, LSB, CW, or FM) shown just below the frequency, with the latest status message beside it in gray.
 
 
-## The Spectrum Scope
+## The Tuning Dial and Frequency Entry
 
-Below the frequency panel is the **spectrum scope**, labeled **Spectrum Scope (click to tune)**. A thin strip of blue frequency labels runs across the top, and beneath it a tall **waterfall** scrolls downward, painting signals as colored streaks so you can see activity across the band at a glance. Click anywhere on it to tune the radio there. The scope and waterfall have their own chapter.
-
-
-## The Transmit Row (PTT, Power, Receive-Only)
-
-A panel with a round indicator lamp and four controls handles transmitting and power:
+On the right of the VFO head is a round **tuning dial** labeled **TUNE**, and beneath the frequency is a box for typing a frequency directly. Use whichever is handier.
 
 | Control | What it does |
 | --- | --- |
-| Indicator lamp + 'PTT: …' | A colored dot and label showing whether the transmitter is keyed (push-to-talk active) right now. |
-| Toggle PTT | Keys or unkeys the transmitter (push-to-talk). Respects Receive-Only. |
-| Power On | Wakes the radio from CI-V standby. Works only if the radio is in standby, not fully off (see the transmit chapter). |
+| The TUNE dial | Drag your pointer around the knob to tune — clockwise moves **up** in frequency, counter-clockwise moves **down**. |
+| ◄ and ► buttons | Nudge the frequency down (◄) or up (►) by one step. |
+| 10 Hz / 100 Hz / 1 kHz | The step size the dial and the ◄ ► buttons move by. Pick one; the choice is highlighted. |
+| Frequency box | Type a frequency here. It shows a faint example, `14.074 (MHz)`. |
+| Set Freq (button) | Sends the typed frequency to the radio; the big display updates. |
+
+> **You can type a frequency several ways.** — A number **with a decimal point** is read as megahertz, so `14.074`, `14.0740`, and `14.074000` all mean the same thing — trailing zeros no longer matter. A plain whole number also works (it is tried as hertz, then kilohertz, then megahertz), so `14074000` and `14074` both land on 14.074 MHz. If what you type can't fall inside the selected radio's range, the program says so instead of tuning somewhere wrong. You can also just click the waterfall to tune, which is often easiest (see the scope chapter).
+
+
+## The Transmit and Power Row
+
+At the bottom of the VFO head is a row with a round indicator lamp and four controls that handle transmitting and power:
+
+| Control | What it does |
+| --- | --- |
+| Indicator lamp | A colored dot showing whether the transmitter is keyed (push-to-talk active) right now. |
+| Toggle PTT | Keys or unkeys the transmitter (push-to-talk). Obeys Receive-Only; the button turns red while you hover, as a reminder it goes on the air. |
+| Power On | Wakes the radio from CI-V standby. Works only if the radio is in standby, not fully off (see the Transmitting Safely chapter). |
 | Power Off | Powers the radio off over the control link. |
 | Receive-Only (toggle) | The master switch. When on, it blocks ALL transmit and shows the red banner. Its label changes to show the state. |
 
-> **Toggle PTT puts you on the air.** — The **Toggle PTT** button keys a real transmitter. It (and every other transmit path) obeys the **Receive-Only** switch — so if Receive-Only is on, PTT does nothing until you turn it off.
+> **Toggle PTT puts you on the air.** — The **Toggle PTT** button keys a real transmitter. It — and every other transmit path in the program — obeys the **Receive-Only** switch, so if Receive-Only is on, PTT does nothing until you turn it off.
 
 
-## The Meters Panel
+## The Spectrum Scope (the Hero)
 
-A black panel shows six live readings in a tidy grid of big green numbers. Each has its own chapter section later; here is what each one is:
+The centerpiece, filling most of the window, is the **spectrum scope**, labeled **Spectrum Scope (click to tune)**. A thin strip of accent-colored frequency labels runs across the top, and beneath it a tall **waterfall** scrolls downward, painting signals as colored streaks so you can see activity across the band at a glance. Click anywhere on it to tune the radio there. The scope and waterfall have their own chapter. Because it is the hero, collapsing the Radio Controls drawer (below) lets it grow to nearly the whole window.
+
+
+## The Meter Strip
+
+Just under the waterfall is a compact strip of six live meters, always visible because they matter most while transmitting. Each has its own section later; here is what each reads:
 
 | Meter | What it reads |
 | --- | --- |
-| S-Meter | Received signal strength (how strong the station you're hearing is). |
-| Power | Transmit power output, as a percentage of full. |
+| S-METER | Received signal strength — how strong the station you're hearing is. |
+| POWER | Transmit power output, as a percentage of full. |
 | SWR | Standing Wave Ratio while transmitting — how well power is reaching the antenna (lower is better; 1.0:1 is ideal). |
 | ALC | Automatic Level Control — a measure of transmit drive; a rough guide to not over-driving. |
-| Supply Voltage | The radio's DC supply voltage. |
-| Current Draw | The current the radio is drawing, in amperes. |
+| SUPPLY | The radio's DC supply voltage. |
+| CURRENT | The current the radio is drawing, in amperes. |
 
 
-## The Logging Row
+## The Radio Controls Drawer
 
-Next is a small panel with an indicator lamp, a status label, and a button whose text reads **Start Activity Log** or **Stop Activity Log**. This controls the background **activity log** — a running CSV (comma-separated values) record of the radio's activity over time (frequency, mode, S-meter, power, SWR, and so on), saved to `Documents\IcomRigControl\Logs`. It is **not** your contact log (that is the QSO Logger) and **not** an audio recording (that is the Band DVR); the button was named 'Activity Log' to keep those three apart. The lamp is lit and the status shows the file name while it's running.
+At the very bottom is a wide toggle button reading **⚙  Radio Controls  ·  modes · bands · levels · functions**. Click it to open or close the **Radio Controls drawer** — the panel that holds the radio's knobs and switches. It starts collapsed so the waterfall fills the window; open it when you want to change a setting, then collapse it again. If the drawer is taller than its space, it scrolls on its own, so it never swallows the whole window.
+
+Inside the drawer, from top to bottom:
+
+- **MODE** — a row of mode buttons (USB, LSB, CW, FM, and so on); click one to switch the radio's mode.
+- **FT8 Setup** — a one-touch button that puts the radio into the right setup for FT8 (a popular weak-signal digital mode): the USB-Data mode and a wide filter in one press. The actual FT8 decoding is still done by the separate WSJT-X program; this just gets the radio ready.
+- **Bands** — a row of one-click band buttons under a heading that names the radio (for example **Bands — IC-705**). The list is radio-aware: the IC-7300 and IC-7300MK2 show HF through 6 meters, while the IC-705 also shows 2 meters and 70 centimeters, because it has that hardware.
+- **Stepped controls** — buttons such as the preamp and AGC (Automatic Gain Control) settings; click one to step through its choices.
+- **FUNCTIONS** — a block of on/off switches for the radio's processing functions (such as the noise blanker, noise reduction, notch, speech compressor, monitor, VOX, and the attenuator). Each lights up when on.
+- **RECEIVE** and **TRANSMIT** level sliders — two panels of sliders for the receive levels (such as audio and RF gain) and the transmit levels (such as power and microphone gain), each showing its current value.
+- **Calibrate Drive (ALC)…** — a button in the TRANSMIT panel that auto-sets the transmit audio drive for the in-app digital modes so the radio's ALC reads clean. It keys the radio with a test tone, so use a dummy load (see the Transmitting Safely chapter).
+- **Activity log, APRS beacon, and integrations** — at the bottom of the drawer: a **Start Activity Log / Stop Activity Log** button (a running CSV record of the radio's activity, saved to `Documents\IcomRigControl\Logs` — this is **not** your contact log and **not** an audio recording); a **Send Beacon** button and an auto-beacon toggle for the APRS position beacon (both obey Receive-Only); and a line showing the status of the external-program integrations.
+
+> **FT8 Setup doesn't decode FT8.** — The **FT8 Setup** button only configures the radio (mode and filter). You still run WSJT-X to decode and transmit FT8, and you should set the noise blanker, noise reduction, and automatic gain control off on the radio yourself, as the button's own tooltip reminds you.
 
 
-## The APRS Beacon Row
+## The Look of the Program (Themes)
 
-A panel for the position beacon shows the current beacon status in blue and gives you two controls: **Send Beacon** (transmit your position once) and an auto-beacon toggle (start or stop beaconing on a timer). Both obey Receive-Only. The APRS beacon has its own chapter; by default it is off and sends nothing until you set it up.
-
-
-## The Feature Buttons
-
-Finally, a grid of buttons opens every other feature in its own window. Each opens a non-modal window, meaning the dashboard stays visible and working beside it — so your meters, PTT, and the Receive-Only banner are always in view while you use another feature. Here is every button and the chapter that covers it:
-
-| Button | Opens | Chapter |
-| --- | --- | --- |
-| Open Memory Editor | The bulk editor for the radio's memory channels | Memory Channels |
-| QSO Logger | The contact logbook | The QSO Logger |
-| Keyer | The CW keyer and voice-memory sender | The CW Keyer |
-| DX Cluster | DX spots, band map, and posting | The DX Cluster |
-| CW Decode | Live Morse decoding and Zero Beat | CW Decode & Zero Beat |
-| RTTY Decode | Live teleprinter decode and keyboard transmit | RTTY Decode & Transmit |
-| Phone / Tablet | The web remote for a phone or tablet browser | The Web Remote |
-| Band DVR | Record and rewind the band | The Band DVR |
-| Awards | DXCC, grids, and WAS progress | Awards Tracking |
-| Propagation | Solar and band-condition data | Propagation |
-| Scheduler | Timed and unattended actions | The Station Scheduler |
-| Grey Line | Sunrise/sunset DX timing | Grey-Line DX Timing |
-| Remote Audio | Live audio to/from the radio over the network | Remote Audio |
-| HF APRS | The HF APRS receive/message station | The HF APRS Station |
-| Settings | All program settings | The Settings Window |
-
-> **You can open several at once.** — Because each feature opens in its own window and the dashboard keeps running, you can have, say, the DX Cluster, the QSO Logger, and the waterfall all open together and arrange them around your screen however suits you.
+The colors you see — the background, the accent used for live numbers, light or dark — all come from the **theme**, which you pick in **Settings → Appearance**. There are eleven styles, a Light/Dark choice, and ten accent colors, plus an optional custom Light-mode background. A couple of themes are deliberately special: **Night (red)** uses red to protect your night vision, and **Retro terminal** draws old-style screen scanlines on purpose. Whatever you choose, the meaning of each color in this manual stays the same. The theme is covered in the Settings Reference chapter.
 
 
 ## Troubleshooting
 
-- **"The numbers are all zero or not moving."** You're either in Demo mode without a radio, or not connected. Check the status line, and see the Getting Connected chapter.
-- **"A button does nothing / a transmit control seems dead."** If the red **TRANSMIT INHIBITED** banner is showing, Receive-Only is on and all transmit is blocked — turn it off in the transmit row.
-- **"I can't see the lower sections."** The dashboard scrolls; use the scroll bar or your mouse wheel to reach the meters, logging, beacon, and feature buttons.
-- **"A feature window disappeared behind the dashboard."** It's still open — bring it back with your system's window switcher, or close and reopen it from its button.
-- **"The frequency box didn't change the radio."** Type the frequency (megahertz with a decimal is easiest, e.g. `14.074`) and click **Set Freq**; confirm you're connected to a real radio, not in Demo mode, and that the frequency is one the selected radio can reach.
+- **"The numbers are all zero or not moving."** You're either in Demo mode without a radio, or not connected. Check the status message by the mode, and see the Getting Connected chapter.
+- **"A transmit control seems dead."** If the red **TRANSMIT INHIBITED** banner is showing, Receive-Only is on and all transmit is blocked — turn it off in the transmit row.
+- **"The waterfall is tiny / I can't see a control."** The Radio Controls drawer may be open and crowding the window; collapse it with the **⚙ Radio Controls** toggle to give the waterfall room, or open it to reach a control that's hidden.
+- **"The tuning dial doesn't do anything."** Drag around the knob rather than clicking once, confirm you're connected to a real radio (not Demo mode), and check the step size (10 Hz moves very slowly).
+- **"The frequency box didn't change the radio."** Type the frequency (megahertz with a decimal is easiest, e.g. `14.074`) and click **Set Freq**; confirm you're connected to a real radio and that the frequency is one the selected radio can reach.
+- **"The badge shows the wrong radio."** Open **Settings**, pick the correct model, and restart the program — the badge and the band list follow the model you choose.
+- **"A feature button is missing."** The **D-STAR** and **GPS / D-PRS** buttons appear only when the selected radio is an IC-705; choose the IC-705 in Settings to see them.
 
 Now that every part of the dashboard has a name, the next chapter makes sure you're connected to your radio — or comfortable in Demo mode — before we start operating.
 
@@ -1528,10 +1563,136 @@ The **Refresh** button recounts everything from the current log(s). Click it aft
 - **"The status line says it couldn't read HRD."** Check the HRD Logbook database path and that the bridge is on — see the Installation Guide's HRD chapter. Your own log still counts in the meantime.
 - **"My worked total is higher than my confirmed total elsewhere."** That's normal and expected: this window counts what you've **worked** from your log, while confirmations (for the official award) come from LoTW once the other station uploads too. Use this window to see what you've worked; use LoTW to turn those into confirmed credit.
 
-The next chapter covers uploading your contacts to ARRL's Logbook of the World for award confirmation.
+The next chapter covers Logbook Analytics — statistics and charts drawn from your own contact log.
 
 
-# 13. Logbook of the World (LoTW)
+# 13. Logbook Analytics
+
+*A dashboard of totals and simple charts drawn from your own station log.*
+
+> **In a nutshell** — Click **Analytics** in the **LOGGING** group of the top toolbar to see your logbook as numbers and simple charts — a row of stat tiles (total contacts, countries, states, grids, unique calls), then bar charts for **QSOs by year**, **Active hours (UTC)**, **Bands**, **Modes**, **DXCC entities over time (cumulative)**, and **Top entities**. Everything is figured from this app's own log, so no radio needs to be connected. Click **Refresh** after logging new contacts to update every number.
+
+
+## What Logbook Analytics Is
+
+A **QSO** (a logged two-way contact) is the basic unit of your station log. Over months and years you build up hundreds or thousands of them. Logbook Analytics reads that pile of contacts and turns it into an at-a-glance picture: how many contacts you have made, how many countries and states and grid squares, when during the day you are busiest, which bands and modes you favor, and how your country count has climbed over the years.
+
+It is a read-only dashboard — it only looks at your log and draws pictures. It never changes a contact, never touches the radio, and needs no radio connected. You can open it any time, on any computer that has your log, just to enjoy the view or to decide where to point your antenna next.
+
+
+## Where The Numbers Come From (An Honest Word On Scope)
+
+Everything on this screen is computed from **IcomRigControl's own QSO log** — the local, plain-text log this program keeps as your backup of record. That log carries the date, time, band, and mode of every contact, which is exactly what the time-of-day and per-year charts need, so those charts are accurate and complete for contacts logged here.
+
+> **Contacts that live only in Ham Radio Deluxe are not counted here yet.** — If you also log in **Ham Radio Deluxe (HRD)**, those HRD-only contacts are counted in the **Awards** window but **not** on this Analytics screen. Folding HRD's history into these totals is a noted future improvement. For now, read Analytics as a picture of the contacts in this app's log. If you want the whole picture to appear here, log (or import an ADIF file) into this app.
+
+> **There is no world map here.** — In keeping with the rest of the program, Analytics shows **no map** of where you have worked. The **Top entities** chart — a plain list of the countries you have worked the most, with a count — stands in for a world heatmap. It tells you the same thing a colored map would, without the extra weight.
+
+
+## Opening The Window
+
+On the main dashboard, find the grouped toolbar across the top. In the **LOGGING** group, click **Analytics**. A window titled **Logbook Analytics** opens. You do not need to be connected to a radio.
+
+> _[Figure: The Logbook Analytics window: the Logbook Analytics header with a one-line summary and date range, a Refresh button, a row of stat tiles (QSOs, entities, states, grids, calls), the yellow busiest-hour line, and the stacked bar charts for QSOs by year, Active hours (UTC), Bands, Modes, DXCC entities over time (cumulative), and Top entities.]_
+
+
+## The Header And Date Range
+
+At the very top the window repeats its name, **Logbook Analytics**, and shows a one-line **summary** just below it. When you have contacts, the summary reads like "1,234 QSOs from this app's log." When the log is empty it instead says "No QSOs in this app's log yet. Log a contact (or import an ADIF) and come back."
+
+Under the summary is the **date range** of your log — the date of your first logged contact and your most recent one, shown as "2021-03-05 → 2026-12-06" (year-month-day, oldest on the left). If you have no contacts yet, this line reads "no contacts yet" instead.
+
+
+## The Stat Tiles
+
+Across the top of the scrolling area is a row of five **stat tiles** — a big green number with a small gray label underneath each. They are your headline totals, read left to right.
+
+| Tile label | What it counts |
+| --- | --- |
+| QSOs | The total number of contacts in this app's log — every logged two-way contact, counted once each. |
+| entities | The number of distinct DXCC entities (see below) you have worked — roughly, how many different countries. |
+| states | The number of distinct U.S. states you have worked, for the Worked All States (WAS) award. |
+| grids | The number of distinct Maidenhead grid squares you have worked (a grid square is a lettered-and-numbered patch of the map, like EM79). |
+| calls | The number of unique callsigns in your log — distinct stations worked, no matter how many times each. |
+
+**DXCC** stands for **DX Century Club (the ARRL award for working 100 different countries, or "entities")**. In ham radio an "entity" is close to but not exactly a country — some islands and territories count on their own. The **entities** tile tells you how many you have worked so far; the **Awards** window tracks your progress toward the 100 you need for the basic DXCC certificate.
+
+> **Totals count distinct things, not repeats.** — Each tile counts **distinct** values. Working the same friend's station five times adds five to **QSOs** but only one to **calls**. Working ten different stations in Japan adds ten to **QSOs** but only one to **entities**. That is what makes the smaller tiles meaningful — they measure variety, not just volume.
+
+
+## The Busiest-Hour Line
+
+Just below the tiles is a single yellow line naming your **busiest hour** — the hour of the day in which you have logged the most contacts. It is shown in two clocks at once, for example "Busiest hour: 01:00 UTC (20:00 local) — 312 QSOs." **UTC** stands for **Coordinated Universal Time (the single world clock hams use so everyone logs the same time no matter their time zone)**; the program also converts it to your computer's own local time, in parentheses, so you do not have to do the math. If your log is empty, this line does not appear.
+
+
+## QSOs By Year
+
+The first bar chart, titled **QSOs by year**, has one horizontal bar per calendar year. Each row shows the year on the left, a green bar in the middle whose length is proportional to that year's contact count, and the exact count on the right. The busiest year has the longest bar; the others are scaled against it.
+
+> **Quiet years still show up.** — If you made no contacts in a year that falls between two active years, that year still appears as an empty (or near-empty) bar rather than being skipped. That keeps the timeline honest — you see the gap instead of the chart quietly closing it up.
+
+
+## Active Hours (UTC)
+
+The chart titled **Active hours (UTC)** is different from the others: it is **24 small vertical bars**, one for each hour of the day from 00 to 23, drawn left to right inside a dark panel. The taller a bar, the more contacts you have logged in that hour of the day. It paints a quick picture of when you tend to be on the air — a tall clump in the evening, say, or a scattering around a contest weekend.
+
+The hours are in **UTC**, not your local time, because that is how contacts are logged. Hover your mouse over any bar to see the exact count for that hour as a small tooltip. The little number under each bar is the hour label (00 through 23).
+
+
+## Bands And Modes
+
+Two more horizontal bar charts break your contacts down by **band** and by **mode**, each sorted with the most-used at the top. They have the same shape as QSOs-by-year: a label on the left, a proportional green bar, and the exact count on the right.
+
+| Chart | What it shows |
+| --- | --- |
+| Bands | How many contacts you made on each amateur band — for example 20M, 40M, 15M — most-used band first. Good for seeing which band is carrying your activity. |
+| Modes | How many contacts in each operating mode — for example SSB, CW, FT8 — most-used mode first. Good for seeing whether you are mostly a voice, Morse, or digital operator. |
+
+
+## DXCC Entities Over Time
+
+The chart titled **DXCC entities over time (cumulative)** shows your country count climbing year by year. Unlike QSOs-by-year, which resets each year, this is a **running total**: each year's bar is how many distinct entities you had worked by the end of that year, so the bars only ever grow or hold steady. These bars are drawn in yellow to set them apart from the plain per-year counts.
+
+This is the chart to watch if you are chasing DXCC. A steep climb means you are picking up new countries quickly; a flattening line means you are mostly working places you have already logged — a nudge to go hunting for something new.
+
+
+## Top Entities
+
+The last chart, **Top entities**, lists the countries (DXCC entities) you have worked the most, longest bar first, drawn in pink. The entity name is on the left (trimmed with an ellipsis if it is very long), a proportional bar in the middle, and the contact count on the right. It usually starts with your own country near the top, followed by whichever DX you work most often. This plain ranked list is the program's stand-in for a world map — it answers "where do most of my contacts come from?" at a glance.
+
+
+## The Refresh Button
+
+Near the top of the window, under the date range, is a single **Refresh** button. The dashboard is figured once when the window opens. If you log new contacts (or import an ADIF file) while the window is still open, those new contacts are not reflected until you ask for a fresh pass.
+
+1. Log one or more new contacts in the QSO Logger (or import an ADIF file).
+2. Switch back to the Logbook Analytics window.
+3. Click **Refresh**. Every tile, the busiest-hour line, and all the charts recompute from the current log and redraw.
+
+> **Nothing here changes your log.** — Refresh only re-reads and re-draws. It never writes to, edits, or deletes anything in your log. You can click it as often as you like with no risk.
+
+
+## How To Read It All Together
+
+The tiles tell you the size and variety of your station's history; the busiest-hour line and Active-hours chart tell you *when* you operate; Bands and Modes tell you *how*; and the two DXCC charts tell you *how far you have reached* and *where your contacts come from*. Taken together they turn a long list of contacts into a short, honest story about your operating — useful for award planning, for spotting a band you have been neglecting, or just for the satisfaction of watching the numbers grow.
+
+> **Keep logging here to keep this honest.** — Because Analytics counts only this app's log, the more faithfully you log (or import) contacts into IcomRigControl, the truer this picture becomes. If most of your operating is logged only elsewhere, these charts will under-count you — see the QSO Logger chapter for logging and ADIF import, and the Awards chapter for award tracking that also reads your HRD history.
+
+
+## Troubleshooting
+
+- **"Every tile reads zero and the charts are empty."** Your log has no contacts yet (or none in this app's log). Log a contact in the QSO Logger, or import an ADIF file, then click **Refresh**. The summary line will also tell you the log is empty.
+- **"I just logged a contact but the numbers didn't change."** The window figures once when it opens. Click **Refresh** to recompute from the current log.
+- **"My DXCC count looks low compared to Ham Radio Deluxe."** Analytics counts only this app's own log; contacts that live only in HRD are not folded in here yet (they are counted in the Awards window). Import your history into this app if you want it reflected here.
+- **"The busiest-hour line shows an hour I wasn't on the air."** It is in UTC, not local time. The parentheses give the same moment in your computer's local time — check that instead.
+- **"A year I didn't operate still has a bar in QSOs by year."** That is on purpose — empty in-between years are shown as (near-)empty bars so the timeline doesn't hide gaps.
+- **"The band or mode labels look wrong or lumped together."** Analytics reports exactly what is stored in each contact's band and mode fields; fix a mislabeled contact in the QSO Logger, then **Refresh**.
+- **"There's no map of where I've worked."** By design — the **Top entities** chart is the stand-in for a world map, the same no-in-app-map approach used elsewhere in the program.
+
+See the QSO Logger chapter for how contacts get into the log, and the Awards chapter for DXCC, Worked All States, and grid-square award tracking that also draws on your Ham Radio Deluxe history.
+
+
+# 14. Logbook of the World (LoTW)
 
 *Signing and uploading your contacts to ARRL's confirmation system, and seeing which are confirmed.*
 
@@ -1633,7 +1794,7 @@ Because the matching happens on ARRL's servers, nothing about it touches your ra
 The next chapter covers the other logging integrations — Ham Radio Deluxe, N1MM Logger+, and WSJT-X.
 
 
-# 14. Ham Radio Deluxe, N1MM & WSJT-X
+# 15. Ham Radio Deluxe, N1MM & WSJT-X
 
 *Sharing your log with other popular programs — reading HRD, and exchanging contacts over the network.*
 
@@ -1737,10 +1898,279 @@ This chapter is about what the integrations do once they're running. The step-by
 - **"A contact didn't copy to HRD."** The write is best-effort and never blocks your own log. Confirm the HRD bridge is on and the database path is writable; your contact is safely in IcomRigControl's log regardless.
 - **"I stopped using one of these programs."** Just turn its toggle off in Settings and Save. IcomRigControl keeps logging to its own file as always.
 
-That completes Part III. The next part covers the digital modes — the CW keyer, CW and RTTY decode, and saving decoded text.
+That completes the logging and external-program integrations. The next chapter covers the Rig Server, which lets other programs — WSJT-X, N1MM+, and more — use this radio over the network.
 
 
-# 15. The CW Keyer
+# 16. Rig Server (Use This Radio From WSJT-X, N1MM+, and Other Programs)
+
+*Let other ham programs drive your radio over the network, through IcomRigControl, with nothing extra to install.*
+
+> **In a nutshell** — Your radio has one control cable, and only one program can hold it at a time. The **Rig Server** solves that: it makes IcomRigControl the single owner of the radio, then serves the radio to other programs over the network. Open the **Rig Server** window, click **Start**, and in WSJT-X, N1MM+, JTDX, fldigi, or Log4OM choose the radio type **Hamlib NET rigctl** and type the address shown (by default **127.0.0.1:4532**). That other program now tunes, changes mode, and keys your radio through IcomRigControl — while IcomRigControl keeps running its waterfall, meters, logging, and decoders.
+
+
+## What The Rig Server Is For
+
+A radio has only one **Computer Aided Transceiver (CAT)** connection — one Universal Serial Bus (USB) cable that carries control commands — and only one program on your computer can hold that connection at a time. If WSJT-X grabs it, IcomRigControl loses it, and the other way round. That is the problem the Rig Server fixes.
+
+The Rig Server makes **IcomRigControl the one program that owns the radio**, and then lets every other program talk to the radio through IcomRigControl over the network. It does this by speaking the same standard control language that a dedicated **Hamlib (Ham Radio Control Libraries) 'rigctld' network server** speaks — the exact language WSJT-X, N1MM+, JTDX, fldigi, and most loggers already know. To those programs, IcomRigControl simply looks like a radio they can connect to.
+
+This is the clean way to run FT8 in WSJT-X, or a contest in N1MM+, at the same time as IcomRigControl — with no virtual serial ports and no splitter software to set up. Everything flows through this one window.
+
+
+## Opening The Window
+
+On the main dashboard, find the **REMOTE** group of buttons on the top toolbar and click **Rig Server**. A window titled **Rig Server (Hamlib / rigctl)** opens. At the top is a one-line summary and a short explanation, then the **Port** box and the **Allow other computers on my network (not just this PC)** toggle. Below those are the **Start** and **Stop** buttons and a **Connected programs** count. A dark panel in the middle lists the exact address(es) to type into the other program, and a green status line runs along the bottom.
+
+> _[Figure: The Rig Server (Hamlib / rigctl) window: the Port box (4532), the Allow other computers on my network toggle, the Start and Stop buttons with the Connected programs count, the address list panel, and the status line.]_
+
+
+## The Controls, One By One
+
+Here is every control in the window and what it does.
+
+| Control | What it is | What it means / what to do |
+| --- | --- | --- |
+| **Port** | A number box, default **4532**. | The network port other programs connect to. **4532** is the usual rigctld port and is already filled in — leave it unless something else on your computer already uses that port. You can only change it while the server is stopped. |
+| **Allow other computers on my network (not just this PC)** | An on/off toggle (off by default). | Off = only programs on **this same computer** can connect (safest). On = any computer on your network can connect. Leave it off unless you specifically need another computer to reach this radio, and only turn it on on a network you trust. See 'A Word About Security'. |
+| **Start** | A button. | Turns the server on. The address list fills in and the status line turns green. Disabled (greyed) while the server is already running. |
+| **Stop** | A button. | Turns the server off. Disabled until the server is running. Closing the window also stops the server. |
+| **Connected programs** | A live count (only shown while running). | How many other programs are connected right now. It ticks up as WSJT-X and the like connect — purely informational. |
+| Address list | A read-only panel of monospace addresses. | The exact address(es) to enter in the other program, such as **127.0.0.1:4532 (this computer)**. Copy the one you need. |
+| Status line | Green text at the bottom. | Plain-language state: off, running, stopped, or an error. Read it if something will not connect. |
+
+
+## Turning The Server On And Off
+
+1. Start IcomRigControl, connect to your radio as usual, and confirm the frequency reads correctly.
+2. Open the **Rig Server** window from the **REMOTE** group.
+3. Check the **Port** box (leave it at **4532** unless you have a reason to change it) and decide whether you need the **Allow other computers on my network** toggle (usually leave it off).
+4. Click **Start**. The address list fills in — for example **127.0.0.1:4532 (this computer)** — and the status line turns green and reads that it is running.
+5. When you are finished, click **Stop**, or simply close the window (closing it also stops the server).
+
+> **Keep the window open while in use.** — The server runs only while the **Rig Server** window is open. **Closing the window stops the server**, and any connected program instantly loses the radio. Leave the window open (you can minimize it) for as long as the other program needs the radio.
+
+
+## Pointing WSJT-X At IcomRigControl
+
+WSJT-X is the most common program people connect this way (for FT8 and the other digital modes). Here is the exact sequence.
+
+1. In IcomRigControl, open the **Rig Server** window and click **Start**. Note the address it shows — by default **127.0.0.1** and port **4532**.
+2. In WSJT-X, open **File > Settings** and click the **Radio** tab.
+3. In the **Rig** dropdown, choose **Hamlib NET rigctl**.
+4. In the **Network Server** box, type the address and port from step 1, joined by a colon — for example **127.0.0.1:4532**. Use your real values; if you changed the port, use that port.
+5. Set **PTT Method** to **CAT** so WSJT-X keys the transmitter through IcomRigControl.
+6. Click **Test CAT**. The button should turn green and WSJT-X should read your radio's frequency. Click **Test PTT** to confirm it can key and unkey — it transmits briefly, so make sure your antenna or dummy load is connected first.
+7. Click **OK**. WSJT-X now controls the radio through IcomRigControl.
+
+> **Watch the Connected programs count.** — When WSJT-X connects, the **Connected programs** count in the Rig Server window ticks up to 1. That is your confirmation that the link is live. If it stays at 0, WSJT-X has not reached the server yet — recheck the address and port.
+
+
+## Pointing N1MM+, JTDX, fldigi, And Others
+
+The idea is always the same: in the other program, pick its **Hamlib network / rigctld** radio option and give it the address from the Rig Server window. The menu wording differs by program.
+
+- **N1MM Logger+** — open **Config > Configure Ports, Mode Control, Audio, Other**, go to the **Hardware** tab, add a radio, choose the **Hamlib / rigctld** option for its type, then enter the same **127.0.0.1:4532** address.
+- **JTDX** — identical to WSJT-X (it shares the same settings screen): choose **Hamlib NET rigctl** and enter the address.
+- **fldigi** — open **Configure > Rig Control > Hamlib** and point it at the rigctld host and port.
+- **Log4OM and most other loggers** — choose their **Hamlib / rigctld (network)** radio option and enter the host and port.
+- **Pat (Winlink)** — in Pat's configuration, add a Hamlib rig whose address is the one shown here, with its network option turned on.
+
+> **One window does it for you.** — Rather than setting up each program by hand, the dashboard's **Companion Programs** button (also in the **REMOTE** group) can find your station programs, launch them, and — for WSJT-X — write its settings to point here automatically. That window is covered in its own chapter.
+
+
+## Running It On A Raspberry Pi (Headless)
+
+If you keep a Raspberry Pi next to the radio with no screen attached, you can run the rig server there from the command line. Start the app with the `--rigctldport` option:
+
+```
+IcomRigControl.UI --headless-server --port /dev/ttyUSB0 --rigctldport 4532
+```
+
+- Replace `/dev/ttyUSB0` with your radio's actual serial device.
+- Add `--rigctldlan` to let other computers on the network connect. On a headless Pi you will usually want this — without it, only the Pi itself could connect, which defeats the purpose — so add it **and** make sure you are on a trusted network.
+- Add `--model IC705` (or `--model IC7300MK2`) if the radio is not the default IC-7300.
+- You can run the rig server and the phone/tablet web page together by adding both `--rigctldport` and `--webport` — they share the one radio connection.
+
+The console prints the exact address to point your other software at.
+
+
+## A Word About Security
+
+> **The rigctl language has no password.** — The Hamlib rigctl protocol was designed for a trusted local setup and has **no authentication of any kind**. That is why the Rig Server defaults to **this computer only** (**127.0.0.1**), where nothing outside your PC can reach it. If you turn on **Allow other computers on my network**, then anyone who can reach that port can retune your radio and key your transmitter. Only enable it on a network you control — your own home network or a Virtual Private Network (VPN) — never on open or public Wi-Fi.
+
+This is the same trade-off as the app's other network features. When you do turn LAN access on, the status line changes to a clear warning and the address list adds the network address(es) that other computers should use, each marked **(other computers on your network)**.
+
+
+## Transmit Safety Still Applies
+
+Everything that normally protects your radio still works when another program is driving it through the Rig Server, because the other program's commands pass through IcomRigControl's own radio code — they do not reach the radio directly.
+
+- If **Receive-Only (TX Inhibit)** is on (the big red banner on the dashboard), a connected program's attempt to key the transmitter is **refused** — IcomRigControl will not key.
+- If the **SWR guard** trips, transmit is cut off exactly as it would be for a local transmission.
+
+> **Tune without transmitting.** — Because keying is still gated, you can safely leave **Receive-Only (TX Inhibit)** on to let another program change frequency and mode while keeping transmit completely locked out. Turn it off only when you want the other program to be able to transmit.
+
+
+## An Honest Word On Split Operation
+
+> **Simple split only, and still being confirmed on real hardware.** — The Rig Server handles frequency, mode, and keying reliably. It does **not** drive the radio into true hardware split (separate transmit and receive frequencies). For WSJT-X this is fine: its **Split Operation** setting **None** or **Fake It** needs only ordinary frequency commands, which the Rig Server handles — so leave WSJT-X on **Fake It** rather than **Rig**. The wider protocol is built to the published Hamlib specification but has not yet been confirmed against every real WSJT-X / N1MM+ setup on live hardware, so if a program behaves oddly, note it and fall back to **Fake It** / **None** split.
+
+
+## Troubleshooting
+
+- **"The other program's Test CAT fails or times out."** Confirm the Rig Server window shows it is running (green status line). Check the address and port match exactly — **127.0.0.1:4532** by default. If the other program is on a different computer, you must turn on **Allow other computers on my network** and use the network address shown, not 127.0.0.1.
+- **"Test PTT does nothing / the radio will not key."** Transmit is being blocked on purpose. Check whether **Receive-Only (TX Inhibit)** is on (the red banner) and turn it off if you want the other program to transmit. Also confirm the other program's **PTT Method** is set to **CAT**.
+- **"It says the port is already in use / the server will not start."** Another program is already using that port. Stop the other rigctld or program, or change the **Port** box to a free port (while the server is stopped), and use that same port in the other program.
+- **"The Connected programs count stays at 0."** The other program has not reached the server. Recheck the address and port, make sure you clicked **Start**, and (for a different computer) that LAN access is on and your firewall allows the app.
+- **"The frequency in the other program lags a moment behind the real dial."** That is normal refresh timing — it catches up within about a second and is not an error.
+- **"A program on another computer cannot connect."** LAN access is off or a firewall is blocking it. Turn on **Allow other computers on my network**, use the network address shown in the window, and allow IcomRigControl through your firewall for that port.
+- **"Everything stops working when I close the window."** That is by design — the server runs only while the **Rig Server** window is open. Leave it open (minimized is fine) while the other program uses the radio.
+
+The next chapter covers the Companion Programs window, which can launch your other station programs and point WSJT-X at this rig server for you in one place.
+
+
+# 17. Companion Programs, Sharing One Radio & CAT Port Sharing
+
+*Running IcomRigControl alongside WSJT-X, N1MM+, Ham Radio Deluxe, and your other station software — and the helpers that make them share one radio.*
+
+> **In a nutshell** — Your radio has one control cable, and only one program can hold it at a time. The easiest fix is to let IcomRigControl own the radio and serve it to the others over the network (the **Rig Server**). The **Companion Programs** window — the **Companion Programs** button in the **REMOTE** group of the top toolbar — finds your station software, launches it, and for WSJT-X writes its settings to point at IcomRigControl automatically. A few old Windows programs can only talk to a serial port; for those, the **Advanced: CAT port sharing (com0com)…** button writes the exact scripts to split one cable into several. Sharing your *log* between programs needs none of this.
+
+
+## The One-Cable Problem In Plain Words
+
+Many operators run several programs on one radio at once — **Ham Radio Deluxe (HRD)** for everyday logging, **WSJT-X** for FT8, **N1MM Logger+** for contests. This chapter explains, in plain language, what is possible and the easiest way to set it up. IcomRigControl plays nicely with all of them.
+
+It helps to separate two things people mix up. One is **controlling the radio** — reading and setting the frequency and mode, and keying the transmitter. This is called **Computer Aided Transceiver (CAT)** control; on Icom radios the control language is **Communications Interface, version 5 (CI-V)**. This is the hard one to share. The other is **sharing your contacts** — getting a logged contact (a **QSO**) to appear in several programs. That one is easy and needs no tricks at all.
+
+Your radio connects to the computer as a single serial port — on Windows it has a name like `COM5`; on macOS or Linux it looks like `/dev/tty.usbserial-XXXX`. A serial port can be opened by only **one** program at a time. The moment one program opens it, the others get an “access denied” or “port in use” error if they try the same port. So “three programs, one port” cannot work as-is — something has to share it.
+
+> **The simplest way to share.** — Let IcomRigControl own the radio and offer it to the other programs over the network, exactly the way a dedicated **Hamlib “rigctld”** server does. In the other program you choose the radio type **“Hamlib NET rigctl”** and type in the address the **Rig Server** window shows (by default `127.0.0.1:4532`). This is covered in full in the Rig Server chapter; the Companion Programs window ties it all together for you.
+
+
+## Sharing Your Log Needs None Of This
+
+Getting your contacts into several programs is completely separate from the control-cable problem, and it is easy. Logging messages travel over the local network as small broadcasts (using the **User Datagram Protocol (UDP)**), and **any number of programs can listen at once**. So if your real goal is “when I log a contact, show it in HRD and N1MM too,” that works with no com0com, no virtual ports, and no splitting the control cable — see the External Program Integration chapter.
+
+Remember too that IcomRigControl keeps its **own** local log no matter what — that is the whole point of its backup-of-record design. Even if HRD, N1MM, or WSJT-X is closed, crashed, or unreachable, your contact is still saved here.
+
+
+## The Receive-Only / TX-Inhibit Rule
+
+Even after several programs can all reach the radio, do **not** let two of them try to transmit at the same moment — they will fight, and the transmitter may key unexpectedly. The rule: pick **one** program to be the “boss” that keys the transmitter, and use the others to read or at different times.
+
+IcomRigControl’s safety net for this is the **Receive-Only / TX-Inhibit** switch — the big red banner on the dashboard when it is on. Turn it on and IcomRigControl will not key the transmitter under any circumstance, so another program (for example APRS-Command) can safely own transmit on a shared radio. It is about who gets to key the transmitter, not about the control cable, so it works alongside every sharing method below.
+
+
+## The Companion Programs Window
+
+Rather than opening and setting up each program by hand, the dashboard gathers it all in one place. On the top toolbar, find the **REMOTE** group and click **Companion Programs**. A window titled **Companion Programs** opens. It finds your station software on your computer, launches it, and — for WSJT-X — writes its settings to point at IcomRigControl automatically.
+
+> _[Figure: The Companion Programs window: a header with the “Rig address to enter” (for example 127.0.0.1:4532) and the “Advanced: CAT port sharing (com0com)…” button at the top, then one card per program, each with a Program file box, a Re-detect button, a Launch button, the per-program note, and a status line.]_
+
+At the very top the window shows the exact **Rig address to enter** in any program (for example `127.0.0.1:4532`), with a reminder to start the Rig Server first (**REMOTE → Rig Server**). Beside it is the **Advanced: CAT port sharing (com0com)…** button, which opens the serial-splitter helper described later. Below that is one card per program, each with the same set of controls:
+
+| Control | What it does |
+| --- | --- |
+| **Program file** box | Where IcomRigControl thinks that program is installed. It fills in automatically if the program is in a normal place; its placeholder reads “auto-detected, or paste the full path.” If it is blank, paste the full path to the program’s file, for example `C:\Program Files\WSJT-X\bin\wsjtx.exe`. |
+| **Re-detect** button | Looks again for the program on disk. Click it after installing the program or after pasting a path. The status line then reads “Found.”, “Found — already running.”, or asks you to paste the path. |
+| **Launch** button | Starts that program. The status line reads “Launched.” on success. |
+| **Point WSJT-X at IcomRigControl** button | Appears on the **WSJT-X** card only. Writes WSJT-X’s settings so its radio becomes “Hamlib NET rigctl” at the rig address shown. See the next section. |
+| Note line | A short plain-language note on how (or whether) that program shares the radio with IcomRigControl. |
+| Status line | The plain-language result of your last action — a backup file name, “Launched.”, or what to fix. |
+
+
+## Each Program And How It Shares The Radio
+
+As of this build the window covers seven programs. Each card’s note tells you the sharing method; here they are side by side:
+
+| Program | How it shares the radio with IcomRigControl |
+| --- | --- |
+| **WSJT-X** | Pointed at IcomRigControl automatically by the button on its card (over the Rig Server). One setting you do by hand once: in WSJT-X, **Settings → Radio**, set **PTT Method** to **CAT**. |
+| **N1MM Logger+** | Launch-and-guide. In N1MM+: **Config → Configure Ports… → Hardware** tab, add a radio, choose the Hamlib/rigctld option, and enter the rig address shown. |
+| **Ham Radio Deluxe** | Its **Logbook** works alongside with no setup (it reads/writes through the bridge, no control cable). Its own **Rig Control**, **DM780**, and **Satellite** cannot take their radio from the Rig Server, so give HRD a second CI-V path — the IC-7300MK2’s two ports, or com0com + a splitter. |
+| **APRS-Command** | Your VHF/UHF APRS program (IcomRigControl stays HF). To share one radio, turn on **Receive-Only** (TX-Inhibit) here so APRS-Command owns transmit, and give each program its own CI-V path with com0com + a splitter. |
+| **ActivationPlanner** | A planning tool — it does not control the radio at all, so it simply runs alongside with nothing to set up. |
+| **fldigi** | Drives the radio over its own CAT (RigCAT / Hamlib / flrig), not a network rigctld, so it cannot use the Rig Server. Give fldigi its own CI-V path (com0com + a splitter), or let IcomRigControl keep CAT and use fldigi for audio only. |
+| **Pat (Winlink)** | Can use the Rig Server directly: in Pat’s configuration add a Hamlib rig at the rig address shown, with network turned on. Start the Rig Server first. |
+
+
+## Pointing WSJT-X At IcomRigControl
+
+The WSJT-X card has an extra button, **Point WSJT-X at IcomRigControl**. It edits WSJT-X’s settings file so its radio becomes “Hamlib NET rigctl” at the rig address shown at the top of the window. It makes a **dated backup of your WSJT-X settings first**, and changes only the two rig lines — it never touches your other WSJT-X settings.
+
+1. Start IcomRigControl, connect to your radio, and open the **Rig Server** window (REMOTE group) and click Start so the server is actually running.
+2. **Close WSJT-X** if it is open. WSJT-X rewrites its settings when it closes, which would undo the change.
+3. On the WSJT-X card, click **Point WSJT-X at IcomRigControl**. The status line reports the backup file name, or what to fix.
+4. Start WSJT-X. Open **Settings → Radio** and set **PTT Method** to **CAT** (the one thing the button deliberately does not change).
+5. Click **Test CAT** (it should turn green and read your frequency), then **Test PTT** to confirm keying — with an antenna or dummy load connected.
+
+> **Why PTT Method is left to you.** — The auto-configure button sets the radio type and the network port, but it deliberately does **not** change WSJT-X’s **PTT Method**. That setting is stored in a packed binary form that is unsafe to edit from outside WSJT-X, so hand-editing it could corrupt the file. You set **PTT Method = CAT** once in the WSJT-X screen; WSJT-X remembers it. This is the honest trade-off, not a bug.
+
+
+## Launch-And-Guide: N1MM+ And HRD
+
+**N1MM Logger+** and **Ham Radio Deluxe** are “launch and guide”: the window starts them and the card shows the exact setting to enter, but it does **not** edit their configuration files. For N1MM+, that means choosing the Hamlib/rigctld option and typing the rig address yourself.
+
+For HRD, remember that its own **Rig Control** cannot take its radio from IcomRigControl’s Rig Server, so **DM780** and the **Satellite** program need HRD’s own second control path. On an IC-7300MK2, use its two built-in control channels — one for IcomRigControl, one for HRD. On a single-port IC-7300 or IC-705, use the com0com helper below to mirror the one cable into two virtual ports. HRD **Logbook** needs no control cable and just works alongside.
+
+
+## The com0com / hub4com Helper
+
+A few older Windows programs can only talk to a serial COM port and cannot use a network connection — chiefly HRD’s Rig Control, DM780, and Satellite. For those, click **Advanced: CAT port sharing (com0com)…** in the Companion Programs window. A window titled **CAT Port Sharing (com0com)** opens and writes the exact commands to split your one radio cable into several virtual COM ports using two free Windows tools, **com0com** and **hub4com**.
+
+> **Try the Rig Server first.** — Virtual COM ports are fiddly and are a last resort. If a program offers a **“Hamlib NET rigctl”** or network radio option, use that with the Rig Server instead — it is simpler, needs no extra software, and works on every operating system. Use com0com only when a program genuinely has no network radio option.
+
+In plain words: **com0com** creates pairs of pretend (“virtual”) COM ports wired together inside Windows — whatever goes in one end comes out the other. You give each program its own virtual port to open (COM14, COM15, and so on). **hub4com** is the traffic cop: it opens the **real** radio port once and copies everything between it and all the virtual ports, both directions, so every program thinks it has the radio to itself.
+
+The helper only **writes the commands and scripts** for you. You install com0com yourself (choose the **signed** version from SourceForge — it adds a Windows kernel driver, so Windows asks your permission), then run the scripts. Fill the window in top to bottom:
+
+| Field or button | What to do |
+| --- | --- |
+| **Step 1 — com0com / hub4com programs** | The **setupc.exe:** and **hub4com.exe:** boxes. They fill in automatically if the tools are in the normal place; otherwise paste the full paths, for example `C:\Program Files (x86)\com0com\setupc.exe`. Click **Re-detect** after installing them. The green line below reports what was found. |
+| **Step 2 — your radio’s CAT port** | The **Radio CAT port:** box (type it exactly as Device Manager shows it, e.g. `COM5`) and the **Baud:** spinner (match the radio’s CI-V menu setting; the default 115200 is usual for these radios over USB). |
+| **Step 3 — one virtual COM port per program** | One row per program: a name box and, after “→ opens”, a virtual COM number (COM14 and up are usually safe). Use **Add a program** to add a row and **Remove** to delete one. The window starts you with two rows (Ham Radio Deluxe (Rig Control) and DM780 or another program). |
+| **Generate the setup scripts** button | Builds the two ready-to-run scripts from your choices. They appear below, and the status line lists the virtual ports it created. |
+
+
+## Running The Two Scripts
+
+The helper makes **two** scripts, because the two tools are used differently. Each has its own read-only text box and a Save button.
+
+1. Under **Install script (run ONCE, as Administrator)**, click **Save install script (.bat)…** and pick a place to save it. This script creates the virtual COM port pairs. In Windows, right-click the saved file and choose **Run as administrator** — creating COM ports needs admin rights. You run this only once; Windows remembers the ports.
+2. Under **Startup script (runs the splitter — every time Windows starts)**, click **Save startup script (.bat)…**. This starts hub4com, the traffic cop, and must run every time Windows starts. Put it (or a shortcut to it) in your Windows **Startup** folder — press **Windows key + R**, type `shell:startup`, and press Enter.
+3. In each program, set its radio COM port to the virtual port you gave it (for example set Ham Radio Deluxe to COM14). They can then all use the radio at the same time.
+
+> **hub4com must stay running.** — While hub4com runs it keeps a small black console window open. Closing that window stops the sharing, and no program can reach the radio until it runs again. Make sure nothing else — including IcomRigControl — holds the real radio port directly; hub4com must be the only thing that opens the real port.
+
+
+## Running On Mac Or Linux
+
+com0com and hub4com are **Windows-only** (com0com is a Windows driver). If you open the **CAT Port Sharing (com0com)** window on a Mac or Linux machine, it does not show the Windows setup — it shows the cross-platform advice instead: use the Rig Server, or, for a serial-only program, the `socat` tool to make virtual serial ports.
+
+
+## Honest Limitations
+
+> **What these helpers do and do not do.** — The WSJT-X auto-config writes a Windows-path settings file by default and **refuses while WSJT-X is running** (close it first). **N1MM+ and HRD are launch-and-guide only** — the window starts them and tells you the setting, but it never edits their configuration. The com0com helper **needs a kernel driver you install yourself**, and the commands it writes are byte-correct to the com0com/hub4com documentation but are **not hardware-verified** here, so confirm the ports behave once set up. And on **Mac or Linux**, use the Rig Server — com0com simply does not exist there.
+
+One more honest point: because all the programs’ traffic and the radio’s replies travel down one real cable with com0com, programs can see each other’s traffic. CI-V tolerates this (each command is addressed), but it is exactly why the Rig Server is the better choice whenever a program supports it.
+
+
+## Troubleshooting
+
+- **"A program says the port is in use or access denied."** Another program already holds the radio’s control port. Close it, or share the radio through the Rig Server (choose “Hamlib NET rigctl” there) instead of the raw port.
+- **"The dial jumps around or the radio keys on its own."** Two programs are both trying to control the radio. Pick one boss; set the others to read-only or use them at different times. Turn on **Receive-Only / TX-Inhibit** here to lock IcomRigControl out of transmit.
+- **"Companion Programs says WSJT-X was not found."** It is installed somewhere unusual. Paste the full path to `wsjtx.exe` in the **Program file** box (for example `C:\Program Files\WSJT-X\bin\wsjtx.exe`), click **Re-detect**, then use the buttons.
+- **"Point WSJT-X at IcomRigControl says it could not change the file."** WSJT-X is open, or it has not been run yet. Close WSJT-X and try again (it overwrites its settings on exit). If it says there is no configuration section, run WSJT-X once so it writes its settings, then retry. Your original is always backed up first.
+- **"The com0com helper says com0com / hub4com were not found."** Install com0com (the signed version) and hub4com from SourceForge, then paste the full paths to `setupc.exe` and `hub4com.exe` and click **Re-detect**.
+- **"The install script flashes and closes with an error."** It was not run as Administrator. Right-click the saved `.bat` file and choose **Run as administrator** — creating COM ports needs admin rights.
+- **"It worked, then stopped after a reboot."** The startup script did not run. Put it (or a shortcut) in the `shell:startup` folder so hub4com restarts at every login. The install step does not need repeating.
+- **"Contacts are not showing up in my other logger."** That is a logging (UDP) setting, not a control-cable problem. Check the External Program Integration settings and that the other program listens on the same address (usually `127.0.0.1`).
+- **"I opened the com0com window on my Mac and it looks different."** It is showing the cross-platform advice on purpose — com0com is Windows-only. Use the Rig Server, or `socat`.
+
+The next chapter returns to operating features, starting with the CW Keyer — sending Morse and voice memories from the program.
+
+
+# 18. The CW Keyer
 
 *Sending Morse-code messages and voice memories at the click of a button, using the radio's own keyer.*
 
@@ -1859,7 +2289,7 @@ Because the radio sends the Morse at your set speed, everything above comes out 
 The next chapter covers decoding CW you receive — reading Morse on the screen, and the Zero Beat and CW Auto tuning aids.
 
 
-# 16. CW Decode & Zero Beat
+# 19. CW Decode & Zero Beat
 
 *Reading Morse code on the screen, and letting the program tune you exactly onto a signal.*
 
@@ -1951,10 +2381,271 @@ Decoded letters scroll through the main text area as they're copied. Use **Clear
 - **"The WPM looks wrong."** It adapts to what's being sent; on garbled or very weak copy the speed estimate wanders. It settles on clean, steady signals.
 - **"Decode works on Windows but not on my Pi."** ALSA often gives the audio device to one program at a time; close other audio features (web remote, Band DVR, RTTY) and try again.
 
+The next chapter covers the CW Trainer — learning to copy Morse code by sound.
+
+
+# 20. CW Trainer (Learn Morse by Sound)
+
+*A sound-first Morse code copy trainer that plays characters, lets you type what you hear, and scores your copy — the Long Island CW Club way.*
+
+> **In a nutshell** — Open the **CW Trainer** window, pick a **Lesson**, and click **Play**. You hear a few Morse characters — the dots and dashes are **never** shown — and you type what you hear into the **Type what you hear** box. Click **Reveal & check** to see what was sent and your score. Characters are introduced a few at a time in the Long Island CW Club order, played fast per character with slow spacing so you learn each letter's rhythm. It uses your computer speakers only — it never touches the radio and never transmits.
+
+
+## What The CW Trainer Is
+
+The **CW Trainer** teaches you to copy Morse code by ear. **Continuous Wave (CW)** is the on-off keyed tone that carries Morse code. The trainer plays characters through your computer's speakers, you type what you hear, and it checks your answer and gives you a percentage score. It is built on the teaching method of the **Long Island CW Club (LICW)**, a worldwide club that teaches Morse by sound.
+
+The one rule that makes it work: the trainer **never shows you the dots and dashes**. You learn each letter as a single sound-rhythm, not as a pattern on paper. It introduces only a few characters at a time, in the LICW order, and you stay on each lesson until you can copy it well before moving on.
+
+> **No radio involved.** — This is a learning aid, not a radio feature. It plays practice audio on your PC speakers only. It does not connect to the radio, does not listen to the air, and never transmits — you can use it with no radio plugged in at all.
+
+
+## Why You Learn By Sound
+
+Learning Morse by **sound** is the whole idea. If you memorize a chart of dots and dashes and then try to picture each letter's pattern in your head, you hit a speed wall almost at once — your brain cannot translate fast enough. If instead you learn what each letter *sounds like* as one rhythm, you can copy far faster, because you are recognizing a sound, not decoding a picture. That is why this trainer hides the patterns from you on purpose.
+
+To make this possible at slow overall speeds, the trainer uses **Farnsworth timing** — a method that sends each individual character at a fast speed (so it has its real, mature rhythm) but leaves extra silence between characters so your overall copy speed stays slow enough to keep up. You hear grown-up letters with beginner-sized gaps, which is exactly what trains the ear without slowing the characters down into countable beeps.
+
+
+## Opening The Window
+
+On the dashboard toolbar, find the **DECODE & KEYER** group and click **CW Trainer**. A window titled **CW Trainer (LICW method)** opens. It is non-modal, so you can leave it open or close it freely while you do other things. At the top are the **Lesson** and **Mode** drop-downs and the **Characters so far** line; below them a row of speed and shape controls; then the large **Type what you hear** box; and at the bottom the **Play**, **Play again**, **Reveal & check**, and **Practice my misses** buttons with a status line and a short tip.
+
+> _[Figure: The CW Trainer (LICW method) window: the Lesson and Mode drop-downs with the Characters so far line, the Character WPM / Effective WPM / Pitch (Hz) / Groups / Group length controls, the Type what you hear box, and the Play, Play again, Reveal & check, and Practice my misses buttons.]_
+
+
+## Choosing A Lesson
+
+At the top, the **Lesson** drop-down lists the Long Island CW Club learning order. Pick the lesson you are working on; the characters from that lesson and all earlier ones are what the trainer will play.
+
+| Lesson group | What it covers |
+| --- | --- |
+| Beginners Carousel 1 (BC1), Lessons 1-6 | The first 18 letters, three new letters per lesson, in the LICW order (Lesson 1 is R, E, A). |
+| Beginners Carousel 2 (BC2), Lessons 1-9 | The remaining letters, all ten numbers, common punctuation (comma, period, question mark, slash), and the four beginner signals (prosigns) AR, SK, BT, BK. By the end you have met the whole character set. |
+| BC3 - Review | No new characters. A review of everything, used for word and on-air style practice. |
+
+Just under the drop-downs, a line that begins **Characters so far:** lists the letters, numbers, and signals unlocked up to the lesson you picked — for example the letters R E A so far. Notice it lists only the characters themselves, **never** their dot/dash patterns, because you are learning the sounds. A **prosign** is two letters run together into one sound, such as **AR** for "end of message"; the trainer writes prosigns in angle brackets, like `<AR>`, on the Characters-so-far line.
+
+> **Stay until you own it.** — The LICW method is to stay on one lesson until you can copy it at about **90%** or better, then move to the next. After each group the trainer shows your percentage and adds a ** ready to advance** note once you reach 90%. It is far better to truly own a few characters than to half-know many.
+
+
+## Choosing A Practice Mode
+
+The **Mode** drop-down picks what kind of material the trainer sends from your unlocked characters.
+
+| Mode | What it sends | When to use it |
+| --- | --- | --- |
+| Echo (one at a time) | Single characters, one per group, drawn from the unlocked set. | When a lesson's characters are brand new and you want to name each sound on its own. |
+| Groups | Random groups of characters, like KMRKE MRKKM. | The main practice. Random groups stop your ear from guessing what comes next. |
+| Words & signals | Common on-air words, abbreviations, and prosigns (CQ, DE, 73, RST, 599, and signals like <AR> and <SK>). | Once you know the characters, to start hearing whole words as single sounds (head-copy). |
+
+The trainer opens in **Groups** mode, which is the one you will use most. Switch to **Echo (one at a time)** when a lesson is new and overwhelming, and to **Words & signals** when you want to practice real on-air language.
+
+
+## Setting The Speed And Shape
+
+A row of small number boxes controls how the audio is sent. You can type a number or use the up/down arrows on each box.
+
+| Control | What it means |
+| --- | --- |
+| Character WPM | How fast each individual letter is sent, in words per minute (WPM). Keep this fast (18-25) even as a beginner — a fast character speed is what trains the sound. Range 10-40. |
+| Effective WPM | Your overall copy speed. The trainer adds extra silence between characters to hit this slower number, giving you thinking time. Start low (3-9) and raise it as you improve. Range 3-40. |
+| Pitch (Hz) | The tone pitch you hear, in hertz. Set it to whatever is comfortable — many operators like 600. Range 300-1000. |
+| Groups | How many groups (or words, or single characters) to send in one Play. Range 1-20. |
+| Group length | How many characters are in each group. Used in Groups mode. Range 1-10. |
+
+> **Keep characters fast, copy slow.** — The secret of Farnsworth timing is to leave **Character WPM** high and lower **Effective WPM** when you need more time. Never slow the character speed down to catch up — that tempts you to count beeps, which is the habit you are trying to avoid. If the audio feels too fast to catch, drop **Effective WPM** to 5-7 and leave **Character WPM** alone.
+
+All of these settings — the lesson, mode, speeds, pitch, and group sizes — are saved automatically when you press Play, so the trainer reopens right where you left off.
+
+
+## A Practice Round, Step By Step
+
+1. Pick a **Lesson** and a **Mode**, and set **Character WPM**, **Effective WPM**, and **Pitch (Hz)** to taste.
+2. Click **Play**. You will hear the characters, and the status line reads "Playing… listen and type what you hear." Do not read anything — just listen and type the letters into the **Type what you hear** box as you recognize them.
+3. If you missed some, click **Play again** to hear the exact same group once more (it does not make a new group).
+4. When you are done typing, click **Reveal & check**. The trainer shows the **Sent** line (what was actually played), a **Your copy, checked** line with your answer marked, and a score line.
+5. Click **Practice my misses** to immediately drill only the characters you got wrong, or click **Play** for a fresh group.
+
+> **What the buttons do.** — **Play** builds and sends a new group. **Play again** replays the same group so you can have another go at copying it. **Reveal & check** stops the guessing and grades you. **Practice my misses** is only available after you have revealed, and it builds a new drill out of just the characters you missed.
+
+
+## Reading Your Score
+
+After you click **Reveal & check**, three things appear below the typing box.
+
+- **Sent** — the exact characters that were played, shown in green.
+- **Your copy, checked** — your answer with any mistakes marked position by position, so you can see exactly where you went wrong.
+- A **score line**, such as "18 / 20 correct  ·  90%  ✓ ready to advance" — the count correct, your accuracy percentage, and whether you have reached the 90% advance mark.
+
+The status line underneath also lists the characters you missed and invites you to press **Practice my misses** to drill just those, or to press **Play** for a new group. If you copied everything, it says "Clean copy!" instead.
+
+> **Scoring is position by position.** — The checker lines up your typing against what was sent one character at a time. That means a single missed or extra letter early in a group can push everything after it out of line and look like several mistakes. Do not be discouraged — use **Play again**, copy carefully, and read the per-character marks to see exactly where your copy diverged from the sent group.
+
+
+## Tips For Learning By Sound
+
+- **Never look up the dots and dashes.** If you catch yourself picturing a pattern, you are not copying by sound. Trust your ear — it learns fast with repetition.
+- **Keep the character speed up.** A slow character speed tempts you to count beeps. A fast character speed forces you to hear the whole letter at once, which is the skill you actually want.
+- **Aim for 90% before advancing.** Own a lesson before you add the next one.
+- **Practice a little and often.** Short daily sessions beat one long weekly grind for building the sound into memory.
+- **When you start sending,** the LICW suggests learning on a straight key first to build clean timing, then moving to a paddle. This trainer is for copying; its companion, the **CW Send Trainer**, grades your sending by sound.
+
+
+## Honest Limitations
+
+The CW Trainer is a focused learning aid, and it is worth being clear about what it does and does not do.
+
+- It is a **copy** trainer — you listen and type. It does not listen to *you* send; that is the job of the companion **CW Send Trainer**.
+- It plays audio on your **computer speakers only**. It has no connection to the radio and cannot help you copy a real signal off the air — that is what the separate **CW Decode** window is for.
+- The lessons cover the LICW Beginners Carousels (the full beginner character set). Later LICW work is mostly about speed and head-copy on the same characters; the **Words & signals** mode and higher **Effective WPM** serve that, but the trainer does not reproduce every intermediate or advanced lesson.
+- The LICW per-lesson character order is taken from the club's published curriculum. One lesson's public list had an obvious typo (a repeated letter with another missing); the trainer uses the only ordering consistent with the club's own statement that all letters are covered by the end. If a future LICW guide differs, the guide wins.
+- Prosigns like `<AR>` and `<SK>` are practiced by sound in **Words & signals** mode; they are not part of the random-group typing drills.
+
+
+## Troubleshooting
+
+- **"I hear nothing when I press Play."** Check your system volume and the computer's default playback device; other app sounds use the same output. The status line will say "Playing…" even when the volume is down, so the fault is usually in the system audio, not the trainer.
+- **"It says 'Nothing to send yet'."** The chosen mode needs characters the lesson has not unlocked. Pick a lesson (BC1 Lesson 1 or later); for **Words & signals**, any lesson works.
+- **"The audio sounds too fast to catch."** Lower **Effective WPM** (try 5-7) and leave **Character WPM** where it is. That gives you more thinking time without slowing the letters into countable beeps.
+- **"My score seems harsh on one wrong letter."** Scoring compares position by position, so one missed letter can shift the rest of the group. Use **Play again** and copy carefully; the per-character marks show exactly where it diverged.
+- **"Could not play audio."** The status line will show the reason. Make sure no other program has seized the sound device, then try **Play** again.
+- **"Play again sent a different group."** It should not — **Play again** replays the same group. If you want a new one, that is **Play**. If nothing has been played yet, **Play again** will start a fresh group for you.
+
+The next chapter covers the CW Send Trainer, which turns things around: it gives you a target, plays its rhythm, and then grades *your* keying by reading it back with the same CW reader the app uses on real signals.
+
+
+# 21. CW Send Trainer (Practice Sending, Graded Strictly)
+
+*Key a Morse target back by hand and have the program's own code reader tell you honestly what it heard.*
+
+> **In a nutshell** — Open the **CW Send Trainer**, pick a **Lesson**, and click **New target**. You see a character (or short group) and hear its rhythm. You then **key it back** — hold the on-screen **KEY** pad or the space bar, or use a real straight key or paddle into your sound card. The program reads your keying with the very same Morse reader it uses on real signals, so the grade is honest: sloppy keying decodes to the wrong letters and is shown that way. It never keys the radio.
+
+
+## What The CW Send Trainer Is
+
+The **CW Send Trainer** is the sending companion to the CW copy trainer. **Continuous Wave (CW)** is Morse code. Where the copy trainer plays Morse for you to read, this one checks the Morse you send. It hands you a target, plays it so you hear exactly how it should sound, and then you key the same thing back by hand. Your keying is turned into letters and compared against the target.
+
+It is built on the **Long Island CW Club (LICW)** method, a popular, friendly way to learn Morse. The LICW teaches that you should learn to **send** on a straight key first — keying every dot and dash by hand builds the timing into your muscle memory — and move to a paddle later. So the trainer's default input is a straight key, and it measures your timing against the real Morse standard.
+
+> **Nothing is transmitted.** — This trainer uses your computer's speakers, and optionally its microphone or line input, only. It does **not** transmit and never keys the radio. You can practice any time, on any band condition, with the radio off.
+
+
+## Why The Grading Is Strict
+
+The trainer does **not** use a gentle, forgiving checker that rounds your sending up to the nearest letter. It feeds your keying through the identical reader the program uses to copy live CW off the air. That means your sending is judged exactly the way a real contact would hear it.
+
+- If a dash is too short, the reader hears a **dot**, and the letter changes — just as a human operator at the other end would mishear it. The letter **R** (dot-dash-dot) sent with a short middle element becomes a different letter, and the trainer tells you so.
+- Only when your sending decodes to the **exact** target does the trainer then measure your timing and give you a **Fist quality** score (explained later).
+- The result is never nudged to let bad code pass. A clean copy is earned, not given.
+
+> **Strict on purpose.** — Being told the truth about your sending is the whole point. A trainer that pretends your sloppy code is fine teaches you nothing. When the reader shows a wrong letter, that is real, useful feedback — fix the element that was the wrong length and send it again.
+
+
+## Opening The Window
+
+On the main dashboard's top toolbar, find the **DECODE & KEYER** group and click **CW Send Trainer**. A window titled **CW Send Trainer (LICW method)** opens. It is non-modal, so you can leave it open beside other windows. At the top is a short reminder of what the trainer does; below that are the **Lesson** and **Input** pickers, the speed controls, the **Send this** target box, the keying area, the result display, and a row of buttons.
+
+> _[Figure: The CW Send Trainer window: the Lesson and Input drop-downs with the 'Characters so far' line, the Character WPM / Pitch (Hz) / Characters per target boxes, the gold 'Send this' target, the blue KEY pad, the result area, and the New target / Hear it again / Check my sending / Start over buttons]_
+
+
+## Choosing A Lesson And An Input
+
+The first panel holds two drop-downs and a reminder line.
+
+| Control | What it does |
+| --- | --- |
+| **Lesson** | The same Long Island CW Club (LICW) learning order the copy trainer uses (its Beginner course lessons, then a review set). Targets are drawn only from the characters unlocked up to the lesson you pick, so you practice sending exactly what you are learning to hear. |
+| **Input** | How you key. **Keyboard (straight key)** — hold the on-screen **KEY** pad or the space bar. **Sound card (real key / paddle)** — key a real straight key or paddle into a code-practice oscillator or the radio's CW sidetone, with that audio reaching your selected input device. |
+
+Under the two drop-downs, a **Characters so far** line lists the letters, numbers, and signals unlocked up to the lesson you chose — in plain letters, never as dot-dash patterns, because this is a sending trainer and you are meant to recall the pattern yourself.
+
+
+## Setting The Speed And Target
+
+The second panel sets how fast and how much you send.
+
+| Control | Range | What it does |
+| --- | --- | --- |
+| **Character WPM** | 8 to 40 | The speed, in words per minute, the target is **played** at, and the speed the reader expects you to send near. Start where you are comfortable — **18** is a good default. |
+| **Pitch (Hz)** | 300 to 1000 | The tone pitch of the played target. In **Sound card** mode, set this to the tone of your oscillator or the radio's CW sidetone so the reader can hear your keying. **600** is typical. |
+| **Characters per target** | 1 to 7 | How many characters are in each target you are asked to send. Start at **1** (one character at a time) and raise it as you get comfortable. |
+
+> **Your settings are remembered.** — The lesson, input, speed, pitch, and target length are all saved, so the trainer reopens right where you left off.
+
+
+## A Practice Round On The Keyboard Key
+
+This is the simplest way to start — no extra hardware, just your mouse or the space bar.
+
+1. Pick a **Lesson**, leave **Input** on **Keyboard (straight key)**, and set **Character WPM** to a speed you can keep up with.
+2. Click **New target**. A character (or short group) appears in the gold **Send this** line, and you hear it played at your chosen speed and pitch. Click **Hear it again** to replay it as many times as you like.
+3. Key it back: press and hold the blue **KEY** pad with the mouse or a touchscreen, or hold the **space bar**. Holding makes a dot or a dash; releasing ends it. Send the same rhythm you heard — a dash is three times as long as a dot, with a short gap inside a letter and a longer gap between letters.
+4. When you stop keying, the trainer checks your sending automatically after a short pause (about 1.3 seconds of silence). You can also click **Check my sending** to grade it right away.
+5. Read the result (see below). Click **Start over** to resend the same target, or **New target** for a fresh one.
+
+> **Click the window first if the space bar misbehaves.** — If a button still has keyboard focus, the space bar may click it instead of keying. Click an empty part of the window once, then use the space bar — the trainer intercepts it for keying.
+
+
+## Using A Real Key Or Paddle (Sound Card)
+
+For the most realistic practice, send on a real straight key or paddle and let the trainer listen through your sound card.
+
+1. Set **Input** to **Sound card (real key / paddle)**. The KEY pad is replaced by a short instruction and a **Start listening** / **Stop** pair of buttons.
+2. Key your straight key or paddle into a **code-practice oscillator** (a small tone box), or into the radio so you hear its **CW sidetone**, and make sure that audio reaches the computer on the input device the app uses (the same input CW Decode uses).
+3. Set **Pitch (Hz)** to match the oscillator or sidetone tone you hear.
+4. Click **New target**, then **Start listening**. A green **Listening…** indicator appears.
+5. Send the target on your key, then **pause**. After the pause the trainer grades the attempt the same way the keyboard path does and shows what the reader heard. Get a **New target** or **Start over** to send again. Click **Stop** when you are done.
+
+> **The sound card path needs a clean tone.** — The reader listens at the **Pitch** you set, so that number must match the tone of your oscillator or sidetone, and background noise on the input makes copy harder. The keyboard path times your presses directly and so is the most precise; the sound card path is the realistic one.
+
+
+## Reading The Result
+
+After a grade, the result area fills in from top to bottom:
+
+| Line | What it shows |
+| --- | --- |
+| **The reader heard:** | Exactly what your keying decoded to, in plain letters. This is the heart of the honesty — if it is not the target, your sending was off. |
+| The difference line | A marked line (in amber) pointing out where your sending differed from the target, character by character. |
+| The summary | A **green** line if your sending matched the target exactly, or a **red** line naming what the reader heard instead. Green means you nailed it; red means try again. |
+| **Fist quality:** | A score out of 100 with a short plain-language timing note — shown only when your sending matched the target (see below). |
+
+The status line at the bottom of the window echoes the outcome and tells you what to do next — get a new target to move on, or **Start over** to send the same one again, cleanly this time.
+
+
+## Fist Quality Explained
+
+Your **fist** is your personal sending style — the exact lengths and spacing of your dots and dashes, as individual as handwriting. A good fist is even and correctly proportioned so anyone can read it; a poor fist is uneven and hard to copy.
+
+When (and only when) your sending decodes to the exact target, the trainer measures your timing against the Morse standard — a dash should be **3** times the length of a dot, the gap inside a letter **1** dot long, the gap between letters **3** dots long — and turns how close you came into a **Fist quality** score out of 100, plus a specific note such as a reminder that your dashes ran a touch short. Aim for a steady 3-to-1 dash-to-dot ratio and even spacing, and the score climbs.
+
+> **The score only appears on a match.** — Fist quality is about **how** you sent the right letters, so it is calculated only after your sending matches the target. If the letters are wrong, there is nothing to score yet — fix the sending first, then chase a high fist-quality number.
+
+
+## Honest Limitations
+
+This is a focused practice tool, and a few things are worth knowing up front so nothing surprises you.
+
+- There is **no live sidetone** for the on-screen keyboard key yet — you do not hear your own KEY-pad or space-bar keying as you send. If you want to hear yourself, use the sound card path with a real key and an oscillator. Hearing-your-own-keying is a planned refinement.
+- As with any CW reader, a single **very short** character can occasionally misread until the reader locks onto your speed. If a one-character target reads wrong no matter how carefully you send, raise **Characters per target** and send a slightly longer group so the reader has more to lock onto.
+- The grading is **deliberately strict** and will not pass code it cannot cleanly copy — that is the design, not a fault.
+- The **Fist quality** ratios (3-to-1 dash-to-dot, even spacing) come straight from the Morse timing standard, but how harshly a small deviation is marked is a chosen teaching tuning, not a physical law.
+
+
+## Troubleshooting
+
+- **"The KEY pad does nothing."** There is no target yet, or the last attempt was already graded. Click **New target** first; after a grade, click **Start over** to key again.
+- **"It graded before I finished."** You paused mid-send long enough to look like the end — the auto-check waits about 1.3 seconds of silence. Send more steadily, or click **Start over** and key the whole target without a long gap. You can also turn off the auto-check habit by keying first and clicking **Check my sending** when you are done.
+- **"The space bar clicks a button instead of keying."** A button has keyboard focus. Click an empty part of the window once, then use the space bar.
+- **"Sound card mode hears nothing."** The oscillator or sidetone tone is not reaching the input device, or **Pitch (Hz)** does not match the tone. Set **Pitch** to the exact tone you hear and confirm the key's audio reaches the same input device CW Decode uses, then click **Start listening** again.
+- **"Everything reads as the wrong letter."** Your dots and dashes are the wrong length, or your speed is far from **Character WPM**. Match the played rhythm closely, set **Character WPM** near the speed you can actually send, and watch the Fist quality notes for which element to fix.
+- **"I never see a Fist quality score."** It only appears when your sending matches the target exactly. Keep sending the same target with **Start over** until **The reader heard** shows the right letters; the score appears then.
+
 The next chapter covers RTTY — decoding radioteletype and transmitting it from the keyboard.
 
 
-# 17. RTTY Decode & Transmit
+# 22. RTTY Decode & Transmit
 
 *Reading radioteletype, auto-measuring a signal's shift and speed, and typing RTTY on the air.*
 
@@ -2061,10 +2752,656 @@ There are two ways to transmit, for two styles of operating:
 - **"Letters are fine but numbers/punctuation come out as letters (or vice-versa)."** RTTY switches between a 'letters' and a 'figures' character set with shift codes; if a shift code is missed in noise, the text can land in the wrong set until the next shift. Copy usually re-syncs within a word or two — a brief, normal artifact of weak RTTY, not a setting you need to change.
 - **"There's a gap, then my receive text resumes mid-word after I transmit."** That's expected: while you transmit you aren't decoding. Finish your over, drop back to receive, and copy continues.
 
-The next chapter covers saving and printing the decoded CW and RTTY text you've captured.
+The next chapter covers PSK31 — a narrow, keyboard-to-keyboard digital mode you can decode and transmit right in the program.
 
 
-# 18. Saving & Printing Decoded Text
+# 23. PSK31 Digital Mode (Decode and Transmit)
+
+*Reading and sending the popular keyboard-to-keyboard PSK31 chat mode straight off the radio's sound card, with no extra software.*
+
+> **In a nutshell** — Open the **PSK31 Decode** window from the **DECODE & KEYER** group on the main dashboard, set the radio to **USB** (Upper Sideband), tune a PSK31 signal, and click **Start** — the decoded text scrolls across the screen. Set the **Center** tone (Hz) near where the signal sits and watch the green **tuning hint** line it up. To transmit, type in the box at the bottom and click **Send**. There is nothing extra to install: the program decodes the radio's receive audio itself and makes the transmit audio itself.
+
+
+## What PSK31 Is
+
+PSK31 is a keyboard-to-keyboard text 'chat' mode — you type, the far operator reads it, and they type back. On the air it sounds like a soft, warbly two-tone whistle. It is hugely popular on the **High Frequency (HF)** bands because it is extremely narrow — about 31 Hz wide — so it gets through when a voice signal can't. That narrowness makes it a favorite for **low-power (QRP)** operating and for marginal band conditions.
+
+PSK31 stands for **Phase-Shift Keying, 31 baud (PSK31)** — it sends about 31 characters' worth of data a second by shifting the *phase* of a single steady audio tone. IcomRigControl reads it by listening to the radio's received audio (the same sound you hear) and turns the phase shifts back into letters. It sends it the same way, by generating the audio itself and feeding it to the radio. No external modem and no separate program are needed.
+
+
+## The Four Modes
+
+The window has a **Mode** picker with four choices: **PSK31**, **PSK63**, **PSK125**, and **QPSK31**. Both you and the station you are working must be on the same one — a PSK31 station and a PSK63 station cannot read each other. When in doubt, leave it on **PSK31**; that is what most stations use.
+
+**PSK63** and **PSK125** are plain PSK31 run faster — PSK63 is twice the speed (and about twice as wide), PSK125 is four times. Faster is nice when the band is quiet and signals are strong, but each step up needs a cleaner, stronger signal and takes up more room on the band.
+
+**QPSK31** (Quadrature Phase-Shift Keying, 31 baud) runs at the same 31 baud and the same narrow width as PSK31, but adds **error correction** — extra information woven into the signal that lets the decoder repair mistakes the noise would otherwise cause, so it often copies better when the band is rough. It has one catch, explained in the callout below.
+
+> **QPSK31 is sideband-sensitive.** — Plain PSK31 reads the same whether it is right-side-up or upside-down, but **QPSK31 only decodes on the correct sideband** — it cannot be read upside-down. You must be on **USB** (which you should be anyway for PSK). Both stations must be on QPSK31 for it to work; you cannot read a QPSK31 station with plain PSK31, or the other way around.
+
+| Mode | Speed | What it means |
+| --- | --- | --- |
+| PSK31 | About 31 baud | The standard mode. Narrowest, most common, works upside-down or right-side-up. Use this when unsure. |
+| PSK63 | 2x PSK31 | Twice as fast, about twice as wide. Needs a cleaner, stronger signal than PSK31. |
+| PSK125 | 4x PSK31 | Four times as fast, four times as wide. For quiet bands and strong signals only. |
+| QPSK31 | About 31 baud | Same speed and width as PSK31 but error-corrected, so it copies better in noise. Must be on the correct sideband (USB), and both stations must use QPSK31. |
+
+
+## Opening the Window
+
+On the main dashboard, in the **DECODE & KEYER** group of the toolbar across the top, click **PSK31 Decode**. A window titled **PSK31 Decode** opens. It is non-modal, so the main dashboard — the meters, the transmit indicator, the PTT controls, and the red TX-Inhibit banner if it is on — stays visible beside it. You can leave the PSK31 window open while you operate normally.
+
+> _[Figure: The PSK31 Decode window: the top row with Start, Stop, Clear and Save buttons, the Mode picker and Center (Hz) box with the green tuning hint; the large black scrolling decoded-text area; and the bottom row with the type-to-transmit box, the Send button, and the Calibrate Drive button.]_
+
+The window has three parts. Across the top is the receive row — the **Start**, **Stop**, **Clear**, and **Save…** buttons, the **Mode** picker, the **Center** box with its **Hz** label, and the green **tuning hint**. In the middle is a large black area where the decoded text scrolls. Along the bottom is the transmit row — a text box for what you want to send, a **Send** button, and a **Calibrate Drive…** button. A status line runs along the very bottom.
+
+
+## Receiving (Reading PSK31)
+
+1. Put the radio in **USB** (Upper Sideband). PSK31 is almost always operated on USB on every band, even the bands where voice would normally use Lower Sideband.
+2. Tune to a PSK31 activity frequency. Common calling frequencies are 14.070 MHz (20 meters), 7.040 MHz (40 meters), 3.580 MHz (80 meters), and 21.070 MHz (15 meters).
+3. Pick the **Mode** to match the station you want to read. Most stations are on PSK31; leave it there if you are not sure. Set the Mode before you click **Start** — it is locked while receiving.
+4. Set the **Center** box to roughly where the signal you want sits in the receiver's audio. The default is 1000 Hz, a typical PSK31 pitch.
+5. Click **Start**. Decoded text scrolls into the black area, and the status line reads, for example, 'Decoding PSK31.'
+6. Watch the green **tuning hint** next to the Center box. Nudge the radio's tuning (or the Center value) until it reads 'On frequency' and the text cleans up.
+
+> **Decode uses the radio's audio.** — For decode to work, the program needs the radio's received audio over its USB sound device — the same device the waterfall and the other decoders use. On Windows this shares fine with other audio features. On a Raspberry Pi the audio device may be exclusive, so run one audio feature at a time there.
+
+
+## The Controls, One By One
+
+The receive row across the top of the window holds these controls. The last column says in plain words what each one does.
+
+| Control | What it does |
+| --- | --- |
+| **Start** | Begins listening on the radio's receive audio and decoding. Disabled (grayed out) while already receiving. |
+| **Stop** | Stops decoding and releases the audio input. The tuning hint clears and the status reads 'Stopped.' |
+| **Clear** | Empties the decoded-text area so you can start fresh, for a new contact, say. |
+| **Save…** | Writes everything in the decoded-text area to a timestamped text file you can open and print (see Saving and Printing below). |
+| **Mode** | PSK31, PSK63, PSK125, or QPSK31. Must match the other station. Set it before you click Start — it is locked while receiving. Your choice is remembered as the default. |
+| **Center** | The audio tone, in Hz, the decoder listens on. Set it before you click Start — it is locked while receiving. Remembered as the default. |
+| **Tuning hint** | A live green read-out of how far the received signal sits above or below the Center tone, so you know which way to nudge. |
+
+
+## Setting the Center Tone and the Tuning Hint
+
+The **Center** box is the audio tone, in **Hertz (Hz)**, that the decoder listens on. Think of it as the pitch of the warble you are trying to read. The default of 1000 Hz is a typical PSK31 pitch and a fine starting point. Set it roughly where the signal you want sits in the receiver's audio; the waterfall display helps you see exactly where signals are.
+
+Once you click **Start**, the green **tuning hint** tells you how close you are. It reads **'On frequency ✓'** when you are lined up, or **'Signal is N Hz above center'** / **'Signal is N Hz below center'** when you are a little off. 'Above' means the tone is higher than your Center setting, so tune down a touch (or raise Center); 'below' means the opposite. Nudge until it reads on frequency and the text cleans up.
+
+> **The decoder fine-tracks for you.** — The decoder has a built-in **Automatic Frequency Control (AFC)** that follows a signal drifting within about 6 Hz of the Center tone, so once you are close it holds the lock automatically. Beyond roughly 6 to 7 Hz off, retune the radio to bring the signal nearer Center — PSK31 is so narrow that a tiny dial move is all it takes.
+
+
+## Transmitting (Sending PSK31)
+
+1. Make sure the radio is on **USB** and set to the frequency and audio level you want (see Calibrating the Transmit Drive below).
+2. Make sure the **Mode** matches the station you are working.
+3. Type your text in the box at the bottom of the window (it shows 'Type to transmit (PSK31)' when empty).
+4. Click **Send**. The program keys the radio, plays your text as PSK audio in the Mode you picked, and unkeys automatically.
+5. The sent text is echoed into the decoded-text area with a '>>' in front of it, so you can see exactly what went out, and the status line reads 'Sent.'
+
+> **Transmit always obeys the safety switches.** — Send always honors the master **TX-Inhibit** safety switch and the **Standing Wave Ratio (SWR)** guard (covered in the Main Dashboard and SWR Protection chapters). If transmit is inhibited — the red banner is showing — **Send does nothing**, nothing can key the radio, and the status line tells you so ('Busy transmitting — try again in a moment,' or similar). Clear the inhibit only when it is safe to transmit.
+
+
+## Calibrating the Transmit Drive
+
+PSK31's famous narrowness depends on a **clean, low-drive** transmit signal. If your transmit audio is too loud it over-drives the radio and your signal splatters across the band — other operators will report it as 'wide' or 'distorted.' The **Calibrate Drive…** button in the bottom row helps you set the right level automatically.
+
+Clicking **Calibrate Drive…** opens the shared drive-calibration window. It keys the radio with a short test tone and adjusts the transmit audio level until the radio's **Automatic Level Control (ALC)** reads clean — that is, barely moving. Because it keys the radio, do this into a **dummy load** if you can, so you are not putting a test tone on the air. The level it finds is saved and applied to every PSK transmission after that.
+
+> **The goal is a barely-moving ALC.** — Whether you use **Calibrate Drive…** or set the level by hand, aim for the radio's ALC meter just flickering, not pinned. A low, clean drive is what keeps PSK31 narrow and readable. If you set it by hand, reduce the computer's output level and the radio's audio-input (ACC/USB MOD) gain until the ALC barely moves.
+
+
+## Saving and Printing the Text
+
+Click **Save…** to write everything in the decoded-text area to a file named `PSK31_<timestamp>.txt` in your **Documents\IcomRigControl\Decoded** folder. The status line shows the exact path it saved to. Open that file in any text editor or word processor to read or print it.
+
+This is the same approach the CW and RTTY readers use. There is no direct-to-printer button, because printing is not something the cross-platform screen framework does the same way on every operating system — saving a plain text file you then open and print is the reliable, works-everywhere answer. You can also simply select and copy text out of the window by hand.
+
+
+## Honest Limitations
+
+PSK31 decode is a genuine help, but it is not magic. Knowing where it falls short keeps you from fighting it.
+
+- **Tune close — the AFC is not a substitute for tuning.** The AFC pulls in only about 6 Hz. Use the waterfall display to see where signals are and land near one before relying on the fine-tracking.
+- **One signal at a time.** This reader decodes the single signal nearest the Center tone, not every PSK31 signal in the passband at once. Big contest programs show many at once; this is a single-channel reader, which is what a normal contact needs.
+- **Clean signals copy best.** Like any software reader, it copies strong, clean PSK31 very well and degrades on very weak signals, heavy interference (QRM), or over-driven 'splattery' transmitters — the same conditions that are hard for your ear.
+- **Send is whole-buffer.** Clicking Send transmits the text you have typed as one over; it is not yet a live, character-by-character 'type while transmitting' terminal. That is a planned refinement, as it was for RTTY.
+- **Confirmed on test signals, pending on-air confirmation.** The decoder and the transmit audio are built and verified against known reference signals; full confirmation against another station's real over-the-air PSK31 is part of the live hardware testing still to come.
+
+
+## Troubleshooting
+
+- **"Nothing decodes, or only garbage."** Confirm the radio is on **USB**. Watch the tuning hint — if it never says 'On frequency,' nudge the dial or change the **Center** value to match where the signal actually is. Make sure the radio's receive audio is reaching the computer (the same USB audio device the waterfall and other decoders use).
+- **"The text starts as garble, then cleans up."** This is normal — the AFC and symbol timing take a second or two to lock, especially if you started in the middle of someone's transmission. Wait for the sender's next idle or over.
+- **"The very first character is often wrong."** Also normal at the start of a transmission while the decoder acquires the signal. Real operators lead in with 'CQ' or their callsign, which absorbs it.
+- **"I can't change the Mode or Center."** They are locked while receiving. Click **Stop** first, change the setting, then click **Start** again.
+- **"Transmit does nothing / the status says busy or inhibited."** The red **TX-Inhibit** banner is on, or the SWR guard has tripped. Clear the inhibit once it is safe to transmit. Nothing can key the radio while the banner shows.
+- **"Other stations report my signal is wide or distorted."** Your transmit audio drive is too high and is over-driving the radio. Use **Calibrate Drive…**, or reduce the computer's output level and the radio's audio-input gain by hand until the ALC is barely moving.
+- **"QPSK31 won't decode even though I'm tuned in."** QPSK31 is sideband-sensitive. Confirm you are on **USB** and that the other station is also using QPSK31 — plain PSK31 and QPSK31 cannot read each other.
+- **"It works on Windows but not on my Pi."** On a Raspberry Pi the audio device is often given to one program at a time. Close other audio features (the web remote, Band DVR, CW/RTTY decode) and try again.
+
+The next chapter covers MT63 — the rugged, wide, 64-tone text mode used for emergency traffic nets.
+
+
+# 24. MT63 Digital Mode (Transmit and Receive)
+
+*Sending and reading the rugged 64-tone EMCOMM text mode, straight through the radio's USB sound card with no extra software.*
+
+> **In a nutshell** — MT63 is a tough text mode for noisy bands. To send: open the **MT63 Transmit** window from the **DECODE & KEYER** group, put the radio in **USB**, set **Bandwidth** and **Interleave** to match the net, type a line, and click **Send**. To read: open the **MT63 Receive** window from the same group, set the same **Bandwidth** and **Interleave**, tune the signal in, and click **Start** — when the **LOCKED** indicator lights, decoded text scrolls in, and **Save…** keeps it. Both stations must use the exact same bandwidth and interleave or nothing decodes.
+
+
+## What MT63 Is
+
+**MT63** is a keyboard-to-keyboard **High Frequency (HF)** text mode. On the air it sounds like a wide, rushing waterfall instead of a single tone, because it carries your message on **63 to 64 separate tones side by side** at the same time. That is where the name comes from.
+
+Spreading the message over many tones is only half of what makes MT63 so hard to knock out. It also adds **Forward Error Correction (FEC)** — extra information woven into the signal so the far end can rebuild characters that noise has damaged — and **time interleaving**, which smears each character out over time so a short burst of noise only nicks a letter instead of erasing it. Together these let MT63 keep copying through noise, fading, and interference that would wipe out a narrower mode. That toughness is why it is a favorite for **emergency communications (EMCOMM)** traffic nets.
+
+The price for the toughness is that MT63 is **wide** and **slow to start**. A 2000 Hz MT63 signal takes up as much room on the band as a voice signal, and the interleaving adds a short built-in delay before text comes out. That trade is exactly why nets like it for passing written messages under bad conditions — ruggedness matters more than speed when the band is rough.
+
+> **No extra software needed.** — IcomRigControl both sends and reads MT63 itself, using the radio's **USB** sound device — the same audio the CW, RTTY, PSK, and SSTV readers use. There is no external modem, no separate decoding program, and no hardware to add.
+
+
+## Matching the Two Stations
+
+MT63 has no single universal setting. Both stations must agree on **two** things, or nothing decodes. This is true whether you are sending or receiving, so it is always the first thing to check.
+
+| Setting | Choices | What it means |
+| --- | --- | --- |
+| **Bandwidth** | 500, 1000, or 2000 Hz | How wide the signal is. **1000 Hz** is the common general-purpose HF setting and a frequent EMCOMM choice. 500 Hz is narrower and slower (good when the band is crowded); 2000 Hz is wider and faster (good when there is room and you want speed). |
+| **Interleave** | Short or Long | How far in time each character is smeared for burst protection. **Short** (32 symbols) has less delay; **Long** (64 symbols) rides through rougher conditions but adds more delay before text comes out. Many nets specify "1000 Long" or "2000 Long" for difficult paths. |
+
+A common shorthand you will hear on the air is "MT63-1000L" (1000 Hz bandwidth, Long interleave) or "MT63-2000S" (2000 Hz, Short). Set the two pickers to match whatever the net control station announces. If your bandwidth or interleave differs from the sending station — even by one step — you copy nothing. There is no auto-detect for these.
+
+
+## Transmitting MT63
+
+On the main dashboard, in the **DECODE & KEYER** group, click **MT63 Transmit**. A window titled **MT63 Transmit** opens. It is non-modal, so the main dashboard — meters, the transmit indicator, the Push-To-Talk (PTT) controls, and the red TX-Inhibit banner if it is on — stays visible beside it.
+
+> _[Figure: The MT63 Transmit window: the Bandwidth and Interleave pickers and the Clear and Calibrate Drive… buttons across the top, the scrolling sent-text area, and the type box with its Send button along the bottom.]_
+
+1. Put the radio in **USB** (Upper Sideband). MT63 is operated on USB on every band. Tune so the net's MT63 signal sits in your receiver's passband (its low edge near about 1500 Hz audio is typical).
+2. Set the **Bandwidth** picker (500, 1000, or 2000) and the **Interleave** picker (Short or Long) to match the net. They are locked while a transmission is in progress and are saved as your defaults for next time.
+3. Type your message in the box at the bottom, next to the placeholder text **Type to transmit (MT63)**.
+4. Click **Send**. The program keys the radio, sends a short lead-in so the far end's decoder can lock, plays your text as MT63 audio, sends a short tail to flush it, and unkeys automatically.
+5. The sent text is echoed into the window prefixed with **>>** so you have a record of what went out, and the status line reads **Sent.**
+
+> **Transmit always obeys the safety switches.** — **Send** always honors the master **TX-Inhibit** switch and the **Standing Wave Ratio (SWR)** guard (covered in the Safety and the SWR chapters). If transmit is inhibited, Send does nothing and the status line says it is busy or inhibited — nothing can key the radio while the red TX-Inhibit banner is showing.
+
+
+## The MT63 Transmit Window Controls
+
+| Control | What it does |
+| --- | --- |
+| **Bandwidth** | 500, 1000, or 2000 Hz. Must match the other station. Locked while sending. Saved as your default (starts at 1000). |
+| **Interleave** | **Short** (32 symbols, less delay) or **Long** (64 symbols, more robust). Must match the other station. Locked while sending. Saved as your default (starts at Short). |
+| **Clear** | Empties the sent-text area (the running record of what you have sent). |
+| **Calibrate Drive…** | Opens the auto-drive / ALC calibration window, which sets your transmit audio level so the radio's **Automatic Level Control (ALC)** reads clean. It keys the radio with a test tone, so use a dummy load. |
+| Type box | Where you type the line to transmit. Shows the hint **Type to transmit (MT63)** when empty. |
+| **Send** | Transmits the typed line as one over, echoes it with **>>**, then clears the box. Disabled while a transmission is already in progress. |
+| Status line (green text) | Tells you what is happening — "Transmitting MT63-1000 Short…", "Sent.", or an error. |
+
+
+## Honest Limits of Transmit
+
+- **Send is whole-buffer.** Clicking Send transmits the text you have typed as one complete over. It is not yet a live "type while you transmit" terminal.
+- **Mind the drive level.** MT63 has a high peak-to-average level, so over-driving it makes it splatter and defeats its ruggedness. Keep the computer's output and the radio's audio-input gain low enough that ALC barely moves — use **Calibrate Drive…** to set this once.
+- **It is wide — pick your spot.** A 2000 Hz MT63 signal is as wide as an SSB voice signal. Make sure the frequency is clear before you send, especially at 2000 Hz.
+- **On-air confirmation is pending.** The transmit audio is built to the MT63 specification and self-checks correctly, but a real over-the-air exchange with another operator's MT63 program is still on the hardware-testing list.
+
+
+## Receiving MT63
+
+On the main dashboard, in the **DECODE & KEYER** group, click **MT63 Receive**. A window titled **MT63 Receive** opens, also non-modal, so you can keep tuning the radio on the dashboard while the receive window listens. Receiving never transmits, so it is always safe to leave running.
+
+> _[Figure: The MT63 Receive window: the Start, Stop, Clear, and Save… buttons and the Bandwidth and Interleave pickers across the top, the large scrolling decoded-text area, and the LOCKED indicator, tuning hint, and status line along the bottom.]_
+
+MT63 carries no "push to start" marker, so the receiver has to find the signal on its own — where its grid of tones sits in time, and how many hertz off your tuning is — before it can decode. There is nothing to click at exactly the right moment: just set the two pickers, tune close, click **Start**, and leave it. When it has found the signal it is **locked**, and text begins to appear.
+
+1. Put the radio in **USB** (Upper Sideband). MT63 is operated on USB on the HF bands.
+2. Set the **Bandwidth** and **Interleave** boxes to match the station you are listening to — commonly **MT63-1000 Long** for EMCOMM nets. If you set them wrong you will copy nothing, so check this first.
+3. Use the **waterfall** on the dashboard to tune the MT63 signal into the audio passband. It looks like a solid rectangular block of tones; aim to sit it squarely in your filter. You do not have to be perfect — the program corrects small tuning errors on its own — but closer is better.
+4. Click **Start**. The indicator reads **Listening…** while it hunts for the signal.
+5. When it locks, the indicator changes to **● LOCKED — copying** and text scrolls in. The tuning hint tells you how far off you were. Expect a short delay before text appears, especially on Long interleave.
+6. Click **Save…** at any time to keep the text, and **Stop** when you are done.
+
+
+## The MT63 Receive Window Controls
+
+| Control | What it does |
+| --- | --- |
+| **Start** | Begins listening to the radio's receive audio and hunting for an MT63 signal to lock onto. |
+| **Stop** | Stops listening. Any text already decoded stays in the window so you can still save it. |
+| **Clear** | Empties the decoded-text area. |
+| **Save…** | Writes the decoded text to a timestamped `.txt` file in your Documents, under `IcomRigControl/Decoded`, ready to open and print. |
+| **Bandwidth** | 500, 1000, or 2000 Hz. Set it to match the sending station before you click Start (it is locked while receiving). |
+| **Interleave** | Short (32) or Long (64). Set it to match the sending station before you click Start (it is locked while receiving). |
+| Lock indicator (green text) | Reads **Listening…** while it is still hunting, and **● LOCKED — copying** once it has locked and is decoding. |
+| Tuning hint (blue text) | Once locked, shows how far off your tuning is — "On frequency ✓" or, for example, "Signal is 2 Hz above center." The program corrects small offsets itself; this just tells you how close you are. |
+| Status line (gray text) | Tells you what is happening — which mode it is decoding, when it stopped, and where a saved file went. |
+
+
+## Reading, Locking, and Saving
+
+Decoded letters scroll through the main text area as they are copied. The whole point of the **LOCKED** indicator is to tell you the difference between "still searching" and "copying now": while it reads **Listening…**, no text is coming out yet because the receiver has not found the signal; once it reads **● LOCKED — copying**, you are in business. Because MT63 spreads characters out in time, there is a built-in gap between the lock and the first letters — that is normal, not a fault.
+
+The three bandwidths, each in Short or Long interleave, are the standard MT63 set and are decoded exactly as every other MT63 program sends them. The tone layout and the error-correction math are grounded on Pawel Jalocha (SP9VRC)'s original MT63 code as carried in the widely used fldigi program, so IcomRigControl copies the same signals that are on the air.
+
+**Save…** writes a plain-text file to `Documents/IcomRigControl/Decoded`, named with the mode and the date and time (for example `MT63_2026-12-05_143212.txt`). You can open it in any text editor or word processor, print it, or attach it to an email. The status line shows the exact path after a save.
+
+> **Where the saved file really is on Windows.** — On Windows your Documents folder may be redirected into OneDrive. If you cannot find the saved file, search your computer for the file name shown in the status line — it is always the name the program reported.
+
+
+## Honest Limits of Receive
+
+- **Bandwidth and interleave must match the sender.** There is no auto-detect. If either box is set differently from the sending station, you copy nothing. Confirm both before you start.
+- **Tune reasonably close.** The program measures and corrects a few hertz of mistuning on its own (about plus or minus 2.5 Hz at the 1000 Hz bandwidth, less at 500 Hz and more at 2000 Hz). Beyond that it will not lock, so tune the signal in on the waterfall first.
+- **It locks once and holds.** For this first version the receiver locks onto the signal's timing and frequency once, then copies from there. It does not continuously re-track a drifting signal. If conditions change a lot and it stops copying, click **Stop** and **Start** to re-lock.
+- **One signal at a time.** It locks onto the clearest MT63 signal on the frequency you are tuned to. If several are close together, tune the one you want in cleanly.
+- **A weak or garbled signal gives garbled text.** MT63's error correction is strong, but a very weak or badly interfered signal will still produce wrong characters. That is inherent to copying a weak signal, not a fault in the program.
+- **On-air confirmation is pending.** Decoding is built to the MT63 specification and verified by decoding the app's own transmitted signal — including after lead-in silence, fed in live-sized chunks, and with a deliberate few-hertz tuning error — but copying a real station over the air is the final confirmation, still on the hardware-testing list.
+
+
+## Troubleshooting
+
+- **"The other station cannot decode me."** Confirm you are both on the **same Bandwidth and Interleave** and both on **USB**. A mismatch in either setting means nothing decodes.
+- **"Send does nothing / the status says inhibited."** The red **TX-Inhibit** banner is on, or the **SWR** guard tripped. Clear the inhibit once it is safe to transmit.
+- **"My signal is reported as wide or distorted."** Transmit audio drive is too high. Lower the computer's output level or the radio's audio-input gain until ALC barely moves — or run **Calibrate Drive…** into a dummy load.
+- **"There is a delay before my text appears at the far end."** That is normal for MT63, especially on **Long** interleave — the interleaving deliberately spreads characters over time. Use Short interleave if the band is good and you want less delay.
+- **"Receive never leaves 'Listening…'."** It is not finding a signal to lock. Check that you actually hear MT63 (a steady block of tones) on **USB**, that **Bandwidth** and **Interleave** match the sender, and that the signal is tuned into the passband on the waterfall.
+- **"It locks but the text is garbage."** Almost always a Bandwidth or Interleave mismatch — Stop, fix them to match the sending station, and Start again. If they are correct, the signal may simply be too weak or interfered to copy.
+- **"Text appears, then stops."** The signal may have drifted or faded. Click **Stop** and **Start** to re-lock; a fading or drifting signal is harder to hold.
+- **"The tuning hint shows a large offset."** You are mistuned near the edge of what it can correct. Nudge the radio so the hint reads closer to "On frequency ✓."
+- **"No audio is reaching the decoder."** Confirm the receive audio is going to the same input device the other decoders use (the one set in Settings). On a Raspberry Pi, run only one audio feature at a time — the audio device may be exclusive there.
+
+The next chapter covers Feld-Hell — another rugged mode, this one painting letters as a dot picture rather than decoding them as text.
+
+
+# 25. Feld-Hell Digital Mode (Transmit and Receive)
+
+*Sending and reading Hellschreiber, the old-fashioned "fuzzy" mode that paints letters as a picture you read by eye.*
+
+> **In a nutshell** — Feld-Hell paints letters as a picture instead of sending them as data, so you read it with your own eyes. To send, open **Feld-Hell Transmit** from the **DECODE & KEYER** group, set the radio to **USB**, type a line, and click **Send**. To read, open **Feld-Hell Receive**, tune the signal onto the **Center (Hz)** tone, and click **Start** — the text scrolls across a grey strip as a picture. There is no decoded-text box and no **Save** on the receive side, because Feld-Hell is a picture mode by design.
+
+
+## What Feld-Hell Is
+
+**Feld-Hell** (also written "Feld Hell" or **Hellschreiber**) is a wonderfully old-fashioned text mode. It does not send letters as data at all — it *paints* them, dot by dot, the way an old fax machine draws a picture. The receiving station's screen shows the letters as little pictures made of dots, and the human eye reads them straight off the screen. The name "Hell" is the surname of its inventor, Rudolf Hell, who created the mode in the 1920s and 1930s — it is not the English word.
+
+A character is drawn on a small grid — 7 dots wide by about 14 dots tall — and sent one vertical column at a time, left to right, by switching a single audio tone on and off (on paints a dot, off leaves a gap). This on-and-off method is called **On-Off Keying (OOK)**. The whole thing runs at a steady **245 dots per second**, which works out to about **2.5 characters per second** — deliberately slow and sturdy. A Feld-Hell signal is about as narrow as a **CW (Continuous Wave, i.e. Morse)** note, so it is a polite, narrow mode that fits wherever CW does.
+
+IcomRigControl can both **send** and **read** Feld-Hell straight through the radio's **USB (Universal Serial Bus)** sound connection, with no extra software, no external modem, and no added hardware. The same radio audio feeds the CW, RTTY, PSK, MT63, and SSTV readers; Feld-Hell is just another use of it. This one chapter covers both directions: transmitting from the **Feld-Hell Transmit** window and reading from the **Feld-Hell Receive** window.
+
+
+## An Honest Word On A Picture Mode
+
+> **A human eye is the decoder — and that is the point.** — A "smart" digital mode has to get every bit right or it prints nothing. Feld-Hell just paints dots, and your brain fills in a letter even when several dots are missing or smeared by noise. That is why Feld-Hell stays readable in interference that defeats cleverer modes — there is nothing to decode wrong, you simply read it. The trade-off is that the computer never turns the picture into text, so there is nothing in letter form to copy out or save. On receive you read with your eyes; on transmit you keep the signal clean so the far-end picture is crisp.
+
+
+## Transmit: Opening The Window
+
+On the main dashboard, in the **DECODE & KEYER** group of the top toolbar, click **Feld-Hell Transmit**. A window titled **Feld-Hell Transmit** opens. It is non-modal, so the main dashboard — the meters, the transmit indicator, the **PTT (Push-To-Talk)** controls, and the red TX-Inhibit banner if it is on — stays visible beside it. Across the top are the **Tone** box with its **Hz** label, a **Clear** button, and a **Calibrate Drive…** button. The large dark panel below echoes what you have sent. At the bottom is the type box and the **Send** button, with a green status line underneath.
+
+> _[Figure: The Feld-Hell Transmit window: the Tone (Hz) box, the Clear and Calibrate Drive buttons, the echoed sent-text panel, the type box with the Send button, and the green status line.]_
+
+
+## Transmit: The Controls
+
+| Control | What it does |
+| --- | --- |
+| **Tone**  (Hz box) | The audio pitch, in Hertz (Hz), that the dots are keyed on. Range 300 to 3000 Hz; the default is **1500 Hz**, the usual Feld-Hell tone. Locked while sending, and saved as your default so it is the same next time. |
+| **Clear** | Empties the sent-text panel (the record of what you have transmitted). It does not affect anything on the air. |
+| **Calibrate Drive…** | Opens the shared auto-drive / ALC calibration window to set your transmit audio level so the radio's ALC reads clean. It keys the radio with a test tone, so use a dummy load (see below). |
+| Type box | Where you type the line to transmit. It shows the hint *Type to transmit (Feld-Hell)* when empty. |
+| **Send** | Transmits the typed line as one over. The text is echoed into the panel above, prefixed with *>>*, so you keep a record of what went out. Disabled while a transmission is in progress. |
+
+
+## Transmit: Sending Step By Step
+
+1. Put the radio in **USB (Upper Sideband)**. Feld-Hell is operated on USB on every band. Tune to a clear spot — the signal is narrow, so it fits where CW does.
+2. Check the **Tone** box. The default **1500 Hz** is fine; the other station only needs to be roughly on the same pitch, because a human reads the picture — there is no exact tuning to get wrong.
+3. Type your text in the box at the bottom of the window.
+4. Click **Send**. The program keys the radio, paints your text as Feld-Hell tones, and unkeys automatically. Your line appears in the panel above prefixed with **>>**, and the status line shows *Transmitting Feld-Hell…* and then *Sent.*
+
+> **Transmit respects the safety switches.** — **Send** always honors the master **TX-Inhibit** safety switch and the **SWR (Standing Wave Ratio) guard**. If transmit is inhibited, nothing keys the radio — the status line reports it (for example *Busy transmitting — try again in a moment.*), and the red TX-Inhibit banner on the dashboard tells you it is blocked. Clear the inhibit once it is safe to transmit.
+
+> **Send is whole-buffer, for now.** — Clicking **Send** transmits the text you have typed as one complete over. It is not yet a live "type while transmitting" terminal — you compose a line, then send it. This is an honest limitation, not a bug; a live keyboard terminal is a future refinement.
+
+
+## Calibrate Drive And Keeping It Clean
+
+Feld-Hell's clean, narrow signal depends on a low, undistorted transmit audio level. Over-driving it smears the dots and makes the text hard to read at the far end. As with every audio mode, set your computer's output and the radio's audio-input gain so the radio's **ALC (Automatic Level Control)** meter is barely moving.
+
+The **Calibrate Drive…** button opens a shared tool that sets the transmit audio drive for you automatically, so the ALC reads clean. Because it keys the radio with a test tone, connect a **dummy load** (a device that absorbs your transmit power instead of radiating it) before you run it, so you do not put a test tone on the air. The calibrated drive is then used by this and the other audio-transmit modes.
+
+
+## Receive: Opening The Window
+
+On the main dashboard, in the **DECODE & KEYER** group, click **Feld-Hell Receive**. A window titled **Feld-Hell Receive** opens. It is non-modal, so the dashboard — the meters, the waterfall, and the tuning controls you need to find the signal — stays visible beside it, and you can tune the radio while the receive window keeps listening. Receiving never transmits, so it is always safe to leave running. Across the top are the **Start**, **Stop**, and **Clear** buttons, the **Center (Hz)** box, and a green signal hint. The large light panel below is the strip the picture scrolls across.
+
+> _[Figure: The Feld-Hell Receive window: the Start, Stop, and Clear buttons, the Center (Hz) box, the green "Signal present / No signal" hint, and the light strip where the dot-raster text scrolls.]_
+
+
+## Receive: The Controls
+
+| Control | What it does |
+| --- | --- |
+| **Start** | Begins listening to the radio's receive audio and painting the strip. |
+| **Stop** | Stops listening. Whatever is already on the strip stays visible. |
+| **Clear** | Wipes the strip clean so you can start a fresh line. |
+| **Center (Hz)** | The audio pitch the Feld-Hell tone sits on — 300 to 3000 Hz, **1500 Hz** by default. Tune the radio so the signal lands here. Saved as your default, and locked while receiving. |
+| **Signal present** / **No signal**  (green text) | A hint that a clear tone is being heard. It is not a "lock" — Feld-Hell has nothing to lock onto — just a sign that something is coming in. |
+| The strip  (light panel) | The scrolling picture of the incoming text. Newest dots arrive on the right and scroll left, like a ticker tape. Read the letters off it by eye. |
+| Status line  (green text, bottom) | Tells you what is happening — listening, stopped, or any problem starting up. |
+
+
+## Receive: Reading Text Off The Strip
+
+1. Put the radio in **USB (Upper Sideband)**. Feld-Hell is operated on USB on every band.
+2. Set the **Center (Hz)** box to the tone you expect — **1500 Hz** is the usual value. You do not have to be exact, because a human reads the picture; close is good enough.
+3. Use the **waterfall** on the dashboard to tune the Feld-Hell signal in. It is narrow, about as wide as a CW note; aim to put its tone at the Center pitch you set.
+4. Click **Start**. The strip begins scrolling. When a clear signal is present the hint reads **Signal present**.
+5. Read the letters off the strip as they scroll by. If they look too high or too low, that is normal — see the note below.
+6. Click **Clear** to wipe the strip for a fresh line, or **Stop** when you are done.
+
+> **The strip is drawn twice-tall on purpose.** — Feld-Hell has no vertical sync, so the rows of a letter can land anywhere top-to-bottom. To spare you fiddling with alignment, the strip paints each line once and then repeats it just below — so however the dots happen to line up, a full, readable line always appears in one of the two bands. This is the same trick the popular fldigi program uses. You never have to adjust any vertical alignment by hand.
+
+> **The picture never "guesses wrong."** — Because the program is not trying to recognize letters, it cannot turn a good signal into wrong text. What you see is exactly the pattern of tone-strong and tone-weak moments it heard: a clean signal paints crisp dark letters on a light background, and a weak one paints fainter, grainier letters. There is no hidden interpretation step to go wrong — part of why experienced operators trust the mode.
+
+
+## Why There Is No Save On Receive
+
+The Feld-Hell Receive window deliberately has **no Save button**. The CW, RTTY, PSK, and MT63 readers produce actual text that can be written to a file, so they have a **Save…** button. Feld-Hell never turns the picture into letters inside the program — *you* are the reader — so there is nothing in text form to save. This is not a missing feature; it is simply how the mode works.
+
+If you want to keep what you saw, use your operating system's screenshot feature to capture the strip. On Windows, press the **Windows key + Shift + S** to grab a region of the screen.
+
+
+## Honest Limitations
+
+- **It shows a picture; it does not type text.** There is no decoded-text box and no Save-to-file on receive, by design. Feld-Hell is read by eye.
+- **Send is whole-buffer.** Transmit sends the line you typed as one over, not a live keyboard terminal (yet).
+- **Tune the tone onto Center.** The receiver listens on the one Center pitch you set. If the signal's tone is well away from it, the dots are faint or missing — tune it in on the waterfall.
+- **Noise shows as speckle.** A weak or noisy signal paints grainy dots, exactly as it does in every Feld-Hell program. A clear signal reads cleanly; a poor one you squint at — which is still often more readable than a "smart" mode gives up on.
+- **One signal at a time.** Receive paints whatever tone sits on the Center frequency. If several signals are close, tune the one you want onto Center.
+- **Keep transmit drive low.** Over-driving smears the dots at the far end. Set the ALC barely moving, and use **Calibrate Drive…** into a dummy load to set it automatically.
+- **Pending a live on-air check.** The timing (245 dots per second, 14 rows per column) is grounded on fldigi's own figures and verified by painting the app's own transmitted signal back onto the strip. Reading a real station over the air is the final confirmation and is on the hardware-testing list.
+
+
+## Troubleshooting
+
+- **"The strip stays blank."** Nothing is being heard. Check the radio is on **USB**, that you actually hear the Feld-Hell "buzz," that you clicked **Start**, and that the receive audio reaches the input device the other decoders use (set in Settings).
+- **"The letters are faint or broken up."** The tone is off the **Center** pitch, or the signal is weak. Tune the signal onto Center on the waterfall; a stronger, cleaner signal paints darker dots.
+- **"The letters sit high or low on the strip."** That is normal and nothing to fix — the strip is drawn twice-tall so a full line is always readable in one of the two bands.
+- **"It says Signal present but I only see speckle."** The signal is weak or noisy. Feld-Hell shows noise as grain; read what you can, or wait for the signal to improve.
+- **"The other station says my text is hard to read."** Lower your transmit audio drive until the ALC barely moves — smeared or doubled dots are almost always over-drive. Run **Calibrate Drive…** into a dummy load.
+- **"Send does nothing / status says it is busy or inhibited."** The red **TX-Inhibit** banner is on, or the SWR guard tripped. Clear the inhibit once it is safe to transmit.
+- **"The other station can't find my signal."** Feld-Hell is narrow — tell them the exact frequency. Unlike voice, there is no wide signal to stumble onto.
+- **"I want to keep what I received."** There is no Save (Feld-Hell is a picture you read). Use a screenshot — on Windows, **Windows key + Shift + S**.
+
+That completes Feld-Hell in both directions. Open the Transmit and Receive windows side by side on a Feld-Hell frequency to both send and read a contact.
+
+
+# 26. SSTV Image Mode (Transmit and Receive)
+
+*Sending still pictures over the air as sound, and receiving incoming pictures that build on the screen line by line.*
+
+> **In a nutshell** — SSTV sends a still picture over the radio as sound. To **send** one, open **SSTV Transmit**, set the radio to USB, pick a **Mode**, click **Choose Image…**, then click **Send Image** — the picture goes out over about half a minute to two minutes. To **receive**, open **SSTV Receive**, tune in a signal, and click **Start** — the program detects the mode by itself and paints the picture on screen as it arrives; click **Save Image…** to keep it. Both windows open from the **DECODE & KEYER** group on the main dashboard.
+
+
+## What SSTV Is and How It Works
+
+**Slow-Scan Television (SSTV)** is a classic ham-radio way to send a *picture* over the radio as sound. It does not send video — it sends one still image, slowly, as a stream of audio tones, the way an old fax machine sends a page. "Slow-scan" means it takes tens of seconds to a couple of minutes to send one frame, unlike ordinary (fast-scan) television, which sends many frames every second.
+
+SSTV turns the brightness of each dot in the picture into an audio pitch — a low tone for dark, a high tone for bright — and sweeps across the image one line at a time, top to bottom, exactly like the beam in an old television set, only far slower. IcomRigControl does both halves with no extra software and no external hardware: it can **send** a picture, and it can **receive** and display an incoming one. The same radio audio the CW, RTTY, and PSK readers use carries the SSTV tones too.
+
+A little vocabulary you will see in this chapter: a **Mode** is the exact recipe for turning a picture into tones — how many lines, how wide, how the colors are sent, and how fast. Both stations must use the **same mode** or the picture comes out scrambled. The **VIS code (Vertical Interval Signaling)** is a short burst of tones at the very start of every SSTV transmission that announces which mode is coming; receiving software reads it and switches itself to the right mode automatically. A **sync pulse** is a brief low tone (1200 Hz) at a fixed spot in every scan line that keeps each line lined up with the one above it, so the picture stays straight.
+
+
+## The Three Modes
+
+IcomRigControl sends and receives the three most common amateur SSTV modes. In the **Mode** drop-down each one shows its pixel size in parentheses, for example **Martin M1 (320×256)**.
+
+| Mode | Size (dots) | Time to send/receive | What it means |
+| --- | --- | --- | --- |
+| Martin M1 | 320 × 256 | about 1 min 54 s | The most common color mode on the HF (High Frequency) bands; excellent quality. A good default when you are calling. |
+| Scottie S1 | 320 × 256 | about 1 min 50 s | The other very common HF color mode; equally good quality. |
+| Robot 36 | 320 × 240 | about 36 s | Fast — handy when the band is busy or conditions are marginal; slightly lower color detail. |
+
+All three are built to the published SSTV mode specification (JL Barber, N7CXI, "Proposal for SSTV Mode Specifications," Dayton 2000), so the tones and timing match what every other SSTV program — such as the free MMSSTV on a computer, or the Robot36 app on a phone — expects.
+
+
+## Opening the Two Windows
+
+On the main dashboard, in the **DECODE & KEYER** group of the toolbar across the top, there are two SSTV buttons. **SSTV Transmit** opens the sending window; **SSTV Receive** opens the receiving window. Both open as non-modal windows, so the main dashboard — the meters, the waterfall, the transmit indicator, and the red TX-Inhibit banner if it is on — stays visible beside them. You can even leave both windows open at once.
+
+> _[Figure: The SSTV Transmit window: the Mode drop-down, the Choose Image… and Calibrate Drive… buttons, the large preview area showing the letterboxed picture, the Send Image button, and the green status line at the bottom.]_
+
+> _[Figure: The SSTV Receive window: the Start and Stop buttons, the green Mode readout, the blue progress readout, the large picture area filling in from the top, and the Save Image… button.]_
+
+
+## Transmit: Choosing a Mode
+
+In the **SSTV Transmit** window, the **Mode** drop-down at the top left picks which SSTV mode to send — **Martin M1 (320×256)**, **Scottie S1 (320×256)**, or **Robot 36 (320×240)**. If you are answering someone, use the mode they are using. If you are calling, Martin M1 or Scottie S1 are the usual choices on HF, and Robot 36 is a good fast option. Your choice is saved as your default for next time.
+
+> **You rarely have to announce the mode.** — Because every SSTV transmission starts with the VIS code, the receiving program usually detects your mode by itself. You still both need to be set to the same mode — but you normally do not have to tell the other operator which one to pick, and they do not have to guess.
+
+
+## Transmit: Choosing an Image and Letterboxing
+
+1. Click **Choose Image…**. A file picker opens; choose a picture from your computer (PNG, JPG, BMP, or GIF all work).
+2. The picture appears in the large preview area, already fit to the mode's frame. This preview is **exactly** what will be transmitted — what you see is what the other station receives.
+3. If you change the **Mode** after picking an image, the preview re-fits to the new mode's size automatically.
+
+SSTV pictures are a fixed shape — 320 dots wide by 240 or 256 tall, which is roughly a 4:3 "squarish" rectangle. Most photos from a phone or camera are a different shape. Rather than stretch and distort your picture, IcomRigControl scales it to fit *inside* the frame without changing its proportions and fills the leftover space with black. This is called **letterboxing**, and it is exactly what dedicated SSTV programs do. If you want the picture to fill the whole frame with no black bars, crop it to a 4:3 shape in any photo editor before you load it.
+
+> **Set a clean transmit level once.** — Next to **Choose Image…** is **Calibrate Drive…**, which opens the shared Auto-Drive / ALC (Automatic Level Control) helper. It keys the radio with a test tone to set the transmit audio level so the radio's ALC barely moves — do this **into a dummy load**. Over-driving smears the tones and makes the received picture noisy and streaky. This setting is shared with the other digital modes, so if you have already calibrated, you can skip it.
+
+
+## Transmit: Sending a Picture Step by Step
+
+1. Put the radio in **USB** (Upper Sideband). SSTV is operated on USB on the HF bands.
+2. Tune to a clear spot and listen first. Common SSTV calling frequencies on 20 meters are 14.230 MHz and 14.233 MHz.
+3. Pick a **Mode** and click **Choose Image…** to load a picture. Check the preview looks right.
+4. Click **Send Image**. IcomRigControl keys the radio, sends the VIS code and then the picture line by line, and unkeys automatically. The green status line shows roughly how long it will take and tells you when it has finished.
+5. **Do not touch the dial or the mode while it is sending.** SSTV is sensitive to timing; changing frequency mid-picture tears the image at the receiving end. The **Send Image** button is disabled while a picture is going out.
+
+> **Sending keys the radio for up to two minutes.** — A picture is a long transmission that ties up the frequency. Make sure the spot is clear, and identify your station per the rules before and after. Sending honors the **Receive-Only / TX-Inhibit** banner and the SWR (Standing Wave Ratio) protection guard — if TX-Inhibit is on, nothing is sent and the status line says so.
+
+
+## Receive: The Controls
+
+The **SSTV Receive** window listens to the radio's receive audio, detects the mode by itself, and paints the picture as it scrolls in. It never transmits, so it is always safe to leave running.
+
+| Control | What it does |
+| --- | --- |
+| Start | Begins listening to the radio's receive audio. The program hunts for an SSTV VIS header and, once it hears one, locks to that mode and starts drawing. |
+| Stop | Stops listening. Any picture already on screen stays visible so you can still save it. |
+| Mode (green text) | Shows the mode detected from the signal — "—" until a picture starts, then "Martin M1," "Scottie S1," or "Robot 36." You do not set this; it is read from the signal's VIS header. |
+| Progress (blue text) | How much of the current picture has arrived, as a line count and percentage, for example "128 / 256 lines (50%)." |
+| Picture area | The large panel where the received picture builds, scan line by scan line, from the top down as the audio comes in. |
+| Save Image… | Saves the picture currently on screen as a PNG file. Enabled once a picture has started arriving. |
+| Status line (green) | Tells you what is happening — listening, which mode it locked, when an image is complete, and where a saved file went. |
+
+
+## Receive: Receiving a Picture Step by Step
+
+1. Put the radio in **USB** (Upper Sideband). On 20 meters, tune to the SSTV calling frequency **14.230 MHz** (14.233 MHz is also common). You should hear the warbling, fluttering tones of SSTV.
+2. Use the **waterfall** on the dashboard to center the signal — SSTV fills the audio passband, so aim for the signal sitting squarely in the filter, not off to one edge. Good tuning gives the cleanest picture.
+3. Click **Start**. The status line says it is listening. Nothing appears until a transmission actually begins — pictures start with the VIS header, so drawing only begins when a new one starts. If a picture is already halfway through, wait for the next one.
+4. When a transmission begins, the **Mode** shows what was detected and the picture starts filling from the top. The **Progress** readout climbs toward 100%.
+5. When the picture is complete, the status line says so. Click **Save Image…** to keep it. The window keeps listening for the next picture automatically.
+6. Click **Stop** when you are done.
+
+> **The mode is detected, not chosen.** — Unlike transmitting, you never pick a mode when receiving. The program reads the VIS header at the start of each transmission and sets itself to Martin M1, Scottie S1, or Robot 36 automatically. If the signal uses a mode this version does not support, the picture will not decode correctly.
+
+
+## Where Saved Pictures Go
+
+**Save Image…** writes a PNG file to `Documents\IcomRigControl\SSTV`, named with the mode and the date and time, for example `SSTV_Martin_M1_2026-12-05_143212.png`. You can open these in any picture viewer, email them, or print them.
+
+> **Can't find the saved file on Windows?** — On Windows the Documents folder is sometimes redirected into OneDrive. If the picture is not where you expect, search your computer for the exact file name shown in the green status line after you saved it.
+
+
+## Honest Limitations
+
+- **Three modes only.** Martin M1, Scottie S1, and Robot 36 cover the great majority of HF SSTV activity. Other modes (Scottie S2, PD120, and so on) are neither sent nor received in this version.
+- **One signal at a time.** When receiving, the program locks to the first clear SSTV transmission it hears on the frequency you are tuned to. If several stations are close together, tune the one you want in cleanly.
+- **Slant is not auto-corrected yet.** The receiver re-aligns every line to its own sync pulse, so pictures stay straight under normal conditions. But if your sound card and the sending station's run at slightly different speeds, the picture can lean very slightly (a "slant"). Automatic slant correction is a planned future refinement.
+- **Noise shows as speckle.** Static, fading, and interference show up as speckles, streaks, or torn lines in the picture. This is inherent to any SSTV decoder receiving a weak signal — there is no fix other than a better signal.
+- **Keep the transmit drive low.** As with every audio mode, over-driving smears the tones. Use **Calibrate Drive…** so the radio's ALC barely moves.
+- **Pending a live on-air check.** The tones and timing are built to the published SSTV specification and verified by sending and receiving the app's own test images (including with the mode hidden from the decoder), but exchanging pictures with a real SSTV program over the air is the final confirmation and is on the hardware-testing list.
+
+
+## Troubleshooting
+
+- **"The received picture is scrambled or shows the wrong colors."** When sending, the other station is decoding in a different mode — tell them which mode you are sending, or let their software read the VIS code (do not send until they are ready). When receiving, the sender may be using a mode this version does not support.
+- **"The picture is slanted or torn diagonally."** Either the dial was moved during the transmission, or the two sound cards differ slightly in speed. Do not touch the dial while sending. This version does not auto-correct slant on receive; tune carefully and try again on a stronger signal.
+- **"The picture is grainy, streaky, or washed out."** On transmit the audio is over-driven — lower the output or use **Calibrate Drive…**. On receive the signal is weak, noisy, or has interference; a better signal is the only fix.
+- **"Nothing is transmitted and the status line mentions TX-Inhibit."** The red **Receive-Only / TX-Inhibit** banner is on. Turn it off on the main dashboard to allow transmitting.
+- **"My photo has black bars around it."** That is normal letterboxing. Crop the photo to a 4:3 shape first if you want it to fill the frame.
+- **"The file will not load when sending."** Use a common image format — PNG, JPG, BMP, or GIF. Very large images are fine (they are scaled down), but an unusual or corrupt file may not load; try saving it as a PNG first.
+- **"Nothing appears after I click Start to receive."** The picture only starts drawing when a new SSTV transmission begins with its VIS header. Wait for the current over to end and the next picture to start. Confirm you actually hear SSTV tones and the radio is on USB.
+- **"The Mode stays '—' and no picture starts."** The program is not hearing a clean VIS header. Tune the signal in better on the waterfall, check the receive audio is reaching the same input device the other decoders use, and make sure the signal is strong enough to copy.
+- **"Save Image… is greyed out."** No picture has started arriving yet. It becomes available as soon as a picture begins.
+
+The next chapter covers WSPR — a tiny beacon mode that reports how far your signal is reaching.
+
+
+# 27. WSPR Transmit (Beacon Your Signal Worldwide)
+
+*Send a tiny beacon and let listening stations all over the world report back where your signal landed and how strong it was.*
+
+> **In a nutshell** — Open the **WSPR Transmit** window, set your radio to **Upper Sideband (USB)** on a WSPR dial frequency (14.0956 MHz on 20 meters is the usual starting point), type your **Callsign**, your 4-character **Grid (4)**, and your **Power**, then click **Transmit**. The app waits for the next even minute on the clock and beacons for about one minute and fifty-one seconds. To see who heard you, open a web browser and go to **wsprnet.org**. This chapter covers the transmit side only — receiving other stations' WSPR is a planned later addition.
+
+
+## What WSPR Is
+
+**WSPR (Weak Signal Propagation Reporter, pronounced "whisper")** is a tiny beacon mode. You send one short, fixed message — your callsign, your grid square, and how much power you are using — over and over, and automated listening stations all over the world report back where your signal was heard and how strong it was. It is the easiest way to see, on a map, which bands are open to where right now, even with a fraction of a watt.
+
+WSPR is a *one-way* mode. You are not having a conversation — you are putting out a beacon and letting the network tell you where it went. IcomRigControl can *send* WSPR with no extra software and no external modem, straight through the radio's USB sound card, exactly the way the other in-app digital modes work.
+
+
+## How The Beacon Works
+
+A WSPR transmission is always the same length and always carries the same three pieces of information:
+
+- **Your callsign** — a plain callsign such as K1ABC or W8ZLW. (Callsigns with a slash, like a portable or prefix call, use a different internal format that this window does not build yet. Use your plain callsign.)
+- **Your grid square** — the first **4 characters** of your Maidenhead locator, such as FN42 or EN52. Four characters is all WSPR sends; it is enough to place you on the map to within about 70 miles.
+- **Your power** — the power you are actually feeding the antenna, given in **dBm (decibels relative to one milliwatt)**. Report it honestly — the whole point of WSPR is a fair comparison of how far a known power reaches, and other people's propagation conclusions depend on your number being true.
+
+Under the hood the app turns those three items into a fixed sequence of **162 tones** — a four-tone signal only about six hertz wide — and plays them into the radio's transmit-audio input while it keys the radio. The whole transmission takes about **1 minute 51 seconds**.
+
+> **WSPR is strict about timing.** — Every WSPR transmission must start **one second into an even-numbered minute** on the **Coordinated Universal Time (UTC)** clock, because the listening stations all line up their decoders to that same boundary. The app handles this for you — when you click **Transmit** it shows a countdown and waits for the next even minute before it keys the radio. This is why your computer's clock must be accurate (see Honest Limitations).
+
+
+## Opening The Window
+
+On the main dashboard, in the **DECODE & KEYER** group of the top toolbar, click **WSPR Transmit**. A window titled **WSPR Transmit** opens. At the top is a one-line reminder — "WSPR beacon — reports your signal to weak-signal monitors worldwide." Below it are the fields: **Callsign**, **Grid (4)**, **Power**, a **Tone (Hz)** box, and a **Start on even minute** toggle. Under those is the **Beacon message** preview box, and at the bottom are the **Transmit**, **Cancel**, and **Calibrate Drive…** buttons with a green status line beneath them.
+
+The window is non-modal, so the main dashboard — the meters, the waterfall, and the tuning controls you need to get on the right frequency — stays visible beside it. You can tune the radio on the dashboard while the WSPR window is open.
+
+> _[Figure: The WSPR Transmit window: the Callsign and Grid (4) boxes, the Power dropdown, the Tone (Hz) box and the Start on even minute toggle, the Beacon message preview, and the Transmit, Cancel, and Calibrate Drive buttons with the status line below.]_
+
+
+## The Controls
+
+Every control in the window, and what it does:
+
+| Control | What it does |
+| --- | --- |
+| **Callsign** | Your plain callsign (for example K1ABC). Lower case is accepted and converted to upper case. If you leave it blank, the app uses the callsign from Settings. Slashed or compound callsigns are not supported here. |
+| **Grid (4)** | The first 4 characters of your Maidenhead grid (for example FN42). The box is limited to 4 characters. If you leave it blank, the app uses the first 4 characters of the grid from Settings. |
+| **Power** | A dropdown of common power levels, each shown in dBm with the watt equivalent (for example "37 dBm (5 W)"). Pick the one that matches the power you are really transmitting. |
+| **Tone (Hz)** | The audio pitch of the lowest WSPR tone inside USB. Leave this at **1500**, the standard value — it places your ~6 Hz signal in the middle of the 1400–1600 Hz window every WSPR receiver listens across. The box accepts 1400 to 1600 in steps of 10. |
+| **Start on even minute** | On by default. Leave it on: WSPR transmissions must begin on an even UTC minute or no one will decode them. Turn it off only for a bench test into a dummy load, where you just want to hear the tones. |
+| **Beacon message** | A read-only preview of the exact message that will be sent (callsign, grid, power), or a plain-language warning if it cannot be encoded. |
+| **Transmit** | Builds the message, waits for the next even minute (unless you turned that off), then keys the radio and sends the beacon. Honors Receive-Only (TX-Inhibit) and the SWR guard, so if transmitting is blocked the radio will not key. |
+| **Cancel** | Stops a beacon that is waiting for its even-minute window, or one in progress. It is grayed out until a beacon is running. |
+| **Calibrate Drive…** | Opens the shared drive/ALC calibration window so your transmit audio level is set correctly. Keys the radio with a test tone — use a dummy load. |
+
+
+## The Beacon Message Preview
+
+The **Beacon message** box shows the exact message you are about to send, in plain text — for example `K1ABC FN42 37` — so you can check it before you transmit. It updates live as you type the callsign, grid, or power. Below it the window reminds you: "One beacon takes about 1 minute 51 seconds."
+
+> **A warning in the preview means stop.** — If the **Beacon message** box shows a warning (a ⚠ symbol and a short message) instead of your three-part message, the callsign or grid cannot be encoded. Fix it before sending — use a plain callsign with no slash, and a valid 4-character grid (two letters A–R then two digits, for example FN42). See Troubleshooting.
+
+
+## Choosing Your Power
+
+The **Power** dropdown lists the common WSPR power levels in dBm, with the watt equivalent next to each, so you do not have to do the math. Pick the one that matches the power you are really feeding the antenna. Common values:
+
+| Setting | In watts |
+| --- | --- |
+| 23 dBm | 200 milliwatts |
+| 30 dBm | 1 watt |
+| 33 dBm | 2 watts |
+| 37 dBm | 5 watts |
+| 40 dBm | 10 watts |
+| 43 dBm | 20 watts |
+
+The full dropdown runs from 0 dBm (1 milliwatt) all the way to 50 dBm (100 watts). WSPR is a weak-signal mode built for tiny power — many operators run a single watt or less and are still heard across oceans, so there is no need to run high power.
+
+
+## Sending A Beacon, Step By Step
+
+1. **Set the radio to USB on a WSPR dial frequency.** WSPR has a standard dial frequency on each band (see the table below). For 20 meters, set the radio to **14.0956 MHz, USB**. These are the *dial* frequencies — the actual tones sit about 1500 Hz above them.
+2. **Make sure your transmit drive is set.** If you have not already, click **Calibrate Drive…** once (into a dummy load) so the radio's ALC reads clean. WSPR must be a clean, low-distortion signal — do not overdrive it.
+3. **Fill in Callsign, Grid (4), and Power.** Check that the **Beacon message** box shows your message correctly, for example `K1ABC FN42 37`.
+4. **Leave Start on even minute on.**
+5. **Click Transmit.** The green status line shows a countdown — "Waiting for the even-minute start window — 23 s…" — while it waits. You can click **Cancel** during the wait.
+6. **The beacon sends.** When the even minute arrives the radio keys and the status line shows it is transmitting (about 1 min 51 s). Leave it alone until it finishes and unkeys itself — the line then reads "Beacon sent."
+7. **See where you were heard.** Open a web browser and go to **wsprnet.org** (see below).
+
+> **Take turns on the frequency.** — A common practice is to beacon once every ten or twenty minutes rather than every two, so you are not hogging the frequency — WSPR is shared by many stations taking turns. For hands-off repeated beaconing, leave this window open and click **Transmit** each cycle, or set up a **Beacon** action in the Scheduler.
+
+
+## WSPR Dial Frequencies (USB)
+
+Set the radio to the **dial** frequency below, in USB. The WSPR activity sits in a 200 Hz window starting 1400 Hz above the dial. If you are not sure which band is worth trying, 20 meters (14.0956 MHz) is active almost all day and is the usual place to start.
+
+| Band | Dial frequency (USB) |
+| --- | --- |
+| 160 m | 1.836600 MHz |
+| 80 m | 3.568600 MHz |
+| 40 m | 7.038600 MHz |
+| 30 m | 10.138700 MHz |
+| 20 m | 14.095600 MHz |
+| 17 m | 18.104600 MHz |
+| 15 m | 21.094600 MHz |
+| 12 m | 24.924600 MHz |
+| 10 m | 28.124600 MHz |
+
+
+## Seeing Who Heard You
+
+WSPR reports go to a public website, not back into the app. To see who heard you, open a web browser and go to **wsprnet.org**. Click **Database**, enter your callsign, and look at the list of stations that reported you — with their distances and signal levels. Reports usually appear within a couple of minutes of your transmission. There is also a map view on the site that plots every reception as a line from you to the listener, which is the clearest way to see which parts of the world a band is open to.
+
+
+## Honest Limitations
+
+> **What this window can and cannot do.** — This is the **transmit** side of WSPR. It is grounded in the published WSPR specification and verified against known reference values, but a real over-the-air decode by the WSPRnet network is the final confirmation.
+
+- **Transmit only, for now.** This window sends WSPR; it does not yet decode other stations' WSPR off the air. To see who you reached, use wsprnet.org in a browser. Receiving WSPR in the app is a planned later addition.
+- **Plain callsigns only.** Compound or slashed callsigns (portable, prefix) use WSPR's separate hashed message format, which this window does not build yet. Use your plain home callsign.
+- **Your clock must be right.** WSPR depends on accurate time. If your computer's clock is more than about a second off, your beacon starts in the wrong place and decoders may miss it. Keep your PC clock synced to internet time (Windows does this automatically; the dashboard clock has a check button too).
+- **Keep it clean and low.** WSPR is a weak-signal mode designed for tiny power. Overdriving it spreads the signal and spoils it for everyone on the frequency. Calibrate your drive and resist the urge to run high power.
+- **Transmitting is still gated.** The beacon honors **Receive-Only (TX-Inhibit)** and the **Standing Wave Ratio (SWR)** guard — if either is blocking transmit, the radio will not key, by design.
+
+
+## Troubleshooting
+
+- **"The Beacon message box shows a warning instead of a message."** The callsign or grid cannot be encoded. Use a plain callsign (no slash) whose number is the 2nd or 3rd character, and a 4-character grid (two letters A–R then two digits, for example FN42).
+- **"I clicked Transmit but nothing happens for a while."** That is normal — it is waiting for the next even UTC minute. Watch the countdown in the status line. It can be up to two minutes.
+- **"The radio never keys when the countdown reaches zero."** Check that **Receive-Only (TX-Inhibit)** is off and that the SWR guard has not tripped — both block keying on purpose. The dashboard shows a red banner when Receive-Only is on.
+- **"No one reports hearing me on wsprnet.org."** Confirm your PC clock is accurate; confirm the radio is in USB on the correct dial frequency for the band; make sure the band is actually open (try 20 m); and check your transmit audio drive is reaching the radio. Low reports in a dead band are normal — try a different band or time of day.
+- **"The tones sound distorted or the SWR meter jumps."** Your drive is too high. Click **Calibrate Drive…** into a dummy load, or lower the transmit audio level, and send again.
+- **"I want to beacon automatically on a schedule."** This window sends on demand. For unattended repeated beaconing, leave the window open and click **Transmit** each cycle, or use the Scheduler for a Beacon action.
+
+WSPR rounds out the in-app digital modes with a mode built for the quietest signals of all — one you can leave running at a watt and watch reach the other side of the world.
+
+
+# 28. Saving & Printing Decoded Text
 
 *Keeping a copy of the CW and RTTY you've decoded — and getting it onto paper.*
 
@@ -2186,7 +3523,7 @@ Because every Save makes a new, timestamped file, the Decoded folder gradually f
 That completes Part IV. The next part moves into chasing DX — the DX Cluster, spot alerts, propagation, grey-line timing, and push alerts.
 
 
-# 19. The DX Cluster
+# 29. The DX Cluster
 
 *A live feed of who's on the air where — with one-click tuning, 'new one!' highlighting, and spot posting.*
 
@@ -2310,7 +3647,7 @@ The spots table fills up over a session. **Clear** empties it to start fresh —
 The next chapter goes deeper into the 'new one!' detection — how IcomRigControl decides what's new, and the phone alerts it can send when one appears.
 
 
-# 20. Smart DX Spot Alerts & "New One!" Detection
+# 30. Smart DX Spot Alerts & "New One!" Detection
 
 *How IcomRigControl decides a spot is worth chasing — and tells you the moment one appears.*
 
@@ -2415,7 +3752,7 @@ One subtlety worth understanding: DXCC is counted per entity overall, but many o
 The next chapter covers the Propagation window — the solar and band-condition data that tells you which bands are likely open.
 
 
-# 21. Propagation & Band Conditions
+# 31. Propagation & Band Conditions
 
 *The solar numbers and band outlook that tell you which bands are likely open right now.*
 
@@ -2519,7 +3856,7 @@ Propagation data is most powerful alongside the other tools. Use it to **choose 
 The next chapter covers grey-line timing — using sunrise and sunset to catch the enhanced low-band DX window.
 
 
-# 22. Grey-Line DX Timing
+# 32. Grey-Line DX Timing
 
 *Catching the enhanced propagation window along the sunrise/sunset line.*
 
@@ -2618,7 +3955,7 @@ Click **Refresh** to recompute — for example after you set or change your loca
 The next chapter covers phone push alerts — getting a notification on your phone when something you care about happens, like a new one being spotted.
 
 
-# 23. Phone Push Alerts
+# 33. Phone Push Alerts
 
 *Getting a notification on your phone when a needed country is spotted — even when you're away from the radio.*
 
@@ -2721,10 +4058,181 @@ Because ntfy is just a topic, you can subscribe **more than one device** — you
 - **"Alerts arrive slowly or only when I open the app."** That's the phone's battery optimization holding back background notifications, not IcomRigControl. In your phone's settings, allow the ntfy app to run in the background and send notifications without restriction.
 - **"Do I need to keep IcomRigControl running to get alerts?"** Yes — alerts come from the running program watching the DX cluster. Leave it connected (a headless Pi is ideal for this); the phone only needs the ntfy app and internet.
 
-That completes Part V. The next part covers recording and remote operation — the Band DVR, remote audio, the phone/tablet web remote, operating over the network, and the scheduler.
+That completes the DX and propagation tools so far. The next chapter covers the NCDXF Beacon Monitor — following the international beacon network to see which bands are open.
 
 
-# 24. The HF APRS Station
+# 34. NCDXF Beacon Monitor (Propagation by Region)
+
+*Watch 18 worldwide beacon stations take turns on five bands, and let the program show you which parts of the world you can reach right now.*
+
+> **In a nutshell** — Click **Beacons** in the **DX & PROPAGATION** group of the top toolbar. A window opens that always knows which of 18 worldwide beacon stations is transmitting this very second. Click a band button — **20m**, **17m**, **15m**, **12m**, or **10m** — and IcomRigControl tunes your radio to that beacon frequency in CW so you can listen. As each beacon comes around, the window reads your S-meter and colors a table: green means you're hearing that part of the world strongly, red means barely, gray means not at all. Click **🗺 World map** to see the same thing drawn on a map of the globe. In plain terms, it tells you where on Earth the band is open right now.
+
+
+## What The Beacon System Is
+
+The **Northern California DX Foundation (NCDXF)** and the **International Amateur Radio Union (IARU)** jointly run the **International Beacon Project (IBP)**: 18 small beacon transmitters spread around the world, all keeping a shared, tightly-synchronized schedule. They take turns on five frequencies, one beacon at a time, so that at any given second you know exactly which beacon is on the air and on which band — no decoding and no guesswork needed.
+
+Each beacon, when its turn comes, sends its callsign in Morse code (CW) at 22 words per minute, then four one-second dashes at decreasing power: 100 watts, 10 watts, 1 watt, and 100 milliwatts. So even *how much* of the sequence you can hear tells you how strong the path is — hearing only the callsign and the first dash means a marginal opening, while hearing all four dashes means a very strong one.
+
+Because the whole system is driven by clocks locked to satellite time, it is a free, always-on, worldwide propagation probe. It answers the everyday operating question: if I call CQ on 15 meters right now, who out there will actually hear me? IcomRigControl uses that fixed schedule to show you the answer, band by band and region by region.
+
+
+## The Five Frequencies And The Eighteen Beacons
+
+The beacons rotate through five frequencies, one for each of the five upper high-frequency bands. The band buttons in the window carry these exact labels:
+
+| Band button | Frequency | Amateur band |
+| --- | --- | --- |
+| 20m | 14.100 MHz | 20 meters |
+| 17m | 18.110 MHz | 17 meters |
+| 15m | 21.150 MHz | 15 meters |
+| 12m | 24.930 MHz | 12 meters |
+| 10m | 28.200 MHz | 10 meters |
+
+There are 18 beacon stations, and each has a fixed place in the rotation. Here they are in their schedule order (the number on the left is the slot number you'll see in the table's **#** column) and where each one sits in the world:
+
+| # | Call | Location | Region |
+| --- | --- | --- | --- |
+| 0 | 4U1UN | United Nations (New York) | North America |
+| 1 | VE8AT | Canada (Inuvik) | North America |
+| 2 | W6WX | United States (California) | North America |
+| 3 | KH6RS | Hawaii | Oceania |
+| 4 | ZL6B | New Zealand | Oceania |
+| 5 | VK6RBP | Australia | Oceania |
+| 6 | JA2IGY | Japan | Asia |
+| 7 | RR9O | Russia | Asia |
+| 8 | VR2B | Hong Kong | Asia |
+| 9 | 4S7B | Sri Lanka | Asia |
+| 10 | ZS6DN | South Africa | Africa |
+| 11 | 5Z4B | Kenya | Africa |
+| 12 | 4X6TU | Israel | Asia |
+| 13 | OH2B | Finland | Europe |
+| 14 | CS3B | Madeira | Africa |
+| 15 | LU4AA | Argentina | South America |
+| 16 | OA4B | Peru | South America |
+| 17 | YV5B | Venezuela | South America |
+
+Each beacon transmits for **10 seconds** on a band, then steps up to the next band while the next beacon takes its place. Every beacon returns to any given band once every **3 minutes**. The whole cycle is locked to the clock, so IcomRigControl can work out exactly who is where at any instant without having to hear anything at all.
+
+
+## Opening The Window
+
+On the main dashboard, find the **DX & PROPAGATION** group in the top toolbar and click **Beacons**. A window titled **NCDXF Beacon Monitor** opens. It is non-modal — it stays open beside your main dashboard, so your meters, PTT indicator, and TX-Inhibit banner all stay visible while you watch the beacons.
+
+> _[Figure: The NCDXF Beacon Monitor window: the “Transmitting now” banner with its “Next in” countdown, the 20m/17m/15m/12m/10m band buttons, the color legend (strong/fair/weak/none), the 18-row beacon table with its #, Call, Location, Region and Best signal (session) columns, and the Stop tuning, Reset signals and 🗺 World map buttons along the bottom.]_
+
+At the very top the window shows the heading **NCDXF / IARU International Beacon Project** and a one-line reminder: “18 beacons share 5 frequencies on a 3-minute cycle. Tune a band to hear who's propagating.”
+
+
+## Reading The “Transmitting Now” Banner
+
+Just below the heading is a dark banner with two readouts:
+
+- **Transmitting now** — the beacon that is on the air this second on the band you have tuned (or on 20 meters as a reference if you haven't tuned yet). It reads as callsign, location and band together, for example “JA2IGY (Japan) on 20m”.
+- **Next in** — a countdown in seconds (for example “7s”) to the end of the current 10-second slot, so you know how long the beacon on the air has left before the next one takes over.
+
+> **The clock does the work.** — You do not have to hear anything for the **Transmitting now** banner to be correct. The schedule is fixed and tied to the clock, so the banner is driven entirely by your computer's time. It is live and ticking the moment you open the window, even before you tune to a band.
+
+
+## Listening To A Band
+
+The row of band buttons — **20m**, **17m**, **15m**, **12m**, **10m** — is how you start actually listening. Click one and IcomRigControl tunes your radio to that beacon frequency and switches it to **CW** mode.
+
+1. Make sure you are connected to the radio (see the Connecting chapter). If you are not, clicking a band shows a status line asking you to connect first.
+2. Click the band you want to survey — for example **15m**.
+3. The program tunes the radio to 21.150 MHz in CW. The label at the bottom right changes to, for example, “Listening on 15m (21.150 MHz, CW)”.
+4. Leave it running. From now on, every beacon that comes up on that band gives the window a chance to measure your signal and fill in the table.
+
+At the bottom of the window are two more controls for this. **Stop tuning** stops the signal measuring (the schedule banner and table keep running, but the radio is left where it is and no more readings are taken); the label returns to **Not tuned**. **Reset signals** clears every measured signal from the table so you can start a fresh survey — handy when you switch bands or antennas.
+
+> **Clicking a band moves your radio.** — The band buttons retune your actual radio and switch it to CW. That is the whole point — the window has to put the radio on the beacon frequency to hear the beacons. If you want to keep your radio where it is and only watch the schedule, don't click a band button (or click **Stop tuning** after you have). This window never transmits — it only listens and reads your meter.
+
+
+## Reading The Beacon Table
+
+The main table has one row per beacon, 18 in all. The beacon transmitting right now on the tuned band is highlighted with a soft gold background that moves down the list as the cycle advances, so you can see the rotation step through the stations. The columns are:
+
+| Column | What it means |
+| --- | --- |
+| # | The beacon's slot number (0 to 17) in the fixed schedule. |
+| Call | The beacon's callsign, in a monospace font. |
+| Location | Where the beacon is (country or territory). |
+| Region | The broad part of the world — North America, Europe, Asia, Africa, Oceania or South America. This is what makes the table a propagation map in words. |
+| Best signal (session) | The strongest reading your S-meter showed from that beacon since you started listening, with the local time it was heard. Blank until the beacon has been heard at least once. |
+
+To avoid being fooled by the Morse callsign burst at the start of each slot, the window only samples your S-meter during the steady middle of a beacon's 10-second turn (roughly seconds 3 through 8). It keeps the *best* reading it has seen, so a brief fade later on doesn't erase a good measurement.
+
+
+## The Color Legend
+
+The **Best signal** value is color-coded like a traffic light, and the same four colors appear in the legend row above the table (labeled **Signal:** with the swatches **● strong**, **● fair**, **● weak** and **● none**):
+
+| Color / swatch | Legend word | Meaning | S-meter |
+| --- | --- | --- | --- |
+| Green | strong | The band is wide open to that region. | S7 and up |
+| Amber | fair | A workable but modest opening. | S4 to S6 |
+| Red | weak | Marginal — only the strongest signals will make it through. | S1 to S3 |
+| Gray | none | Nothing heard from that beacon yet. | no signal |
+
+So after a cycle or two of listening, a glance down the colored column tells you the story: lots of green next to “Europe” and “Asia” means the band is open long-distance to the east; everything gray except your own region means the band is short or closed.
+
+
+## The World Propagation Map
+
+The table tells you propagation by *region* in words. The **🗺 World map** button turns that same information into a picture. Click it (it's at the bottom of the Beacons window, next to **Stop tuning** and **Reset signals**) and a window titled **NCDXF Beacon Propagation Map** opens.
+
+You are looking at a map of the world with the 18 beacon stations drawn where they actually sit on the globe. The best signal you've heard from each beacon this session — the same thing the table measures — is shown as the *color of each beacon's dot*. A legend across the top of the map spells out every mark:
+
+| Mark on the map | Meaning |
+| --- | --- |
+| Green dot (● strong) | Strong path — you're hearing that part of the world well. |
+| Amber dot (● fair) | A fair opening. |
+| Red dot (● weak) | Weak, marginal. |
+| Gray dot (● not heard yet) | Nothing heard from that beacon yet this session. |
+| White ring + callsign (○ transmitting now) | The beacon transmitting right now on the band you are tuned to. |
+| Red diamond (◆ your station) | Your own station, placed from the latitude and longitude in Settings. |
+
+The white ring is the live part: every 10 seconds it jumps to the next beacon, so it travels around the map as the rotation steps through all 18 stations. The colored dots fill in as you listen — after a full 3-minute cycle (or a few), the map shows your propagation footprint at a glance: which continents are green (open), which are red (marginal), and which are gray (closed) right now, on that band.
+
+The map window carries the same explanation in a panel at the bottom titled **What this map shows (click to open)**, so it explains itself even away from this manual. The coastline is real public-domain map data, drawn plainly so it reads the same under every app theme, and the whole thing works offline — there is nothing to download and no internet map service involved.
+
+> **The map only draws — it never touches the radio.** — The World map window is purely a display. It shows what the Beacons window has already measured; it never tunes or keys the radio. All the tuning happens back in the Beacons window with the band buttons. You can leave the map open beside the Beacons window and watch both at once.
+
+
+## How To Use It In Practice
+
+1. Open **Beacons** and click the band you're thinking of operating — say **15m**.
+2. Let it run for one full 3-minute cycle so every beacon has had at least one turn.
+3. Look down the **Region** and color columns (or open the **🗺 World map**). Lots of green in “Europe” and “Asia” means 15 meters is open long-distance to the east; all gray except North America means the band is short or closed.
+4. Click **Reset signals**, switch to another band button, and compare. If **20m** shows green everywhere but **10m** stays all gray, work the lower band.
+
+> **One glance tells the story.** — Leave the Beacons window tuned to a band and open the **🗺 World map** beside it. A map that turns green across Europe and Asia means the band is open to the east. A map that stays gray except near your own red diamond means the band is short or closed. You don't have to read a single number to know whether it's worth calling CQ.
+
+
+## Honest Limitations
+
+> **What the signal colors can and can't tell you.** — The S-meter reading is relative. It tells you strong-versus-weak-versus-nothing reliably, which is exactly what you need to judge an opening — but the exact dBm number shown depends on the radio's meter calibration (an ongoing accuracy item) and shouldn't be treated as a laboratory measurement. Trust the green/amber/red/gray verdict; don't read too much into the precise decibel figure.
+
+- **One band at a time.** The signal survey (the colors) applies only to the band you have tuned. The schedule banner — who's on the air — is always live for all bands, but the colored measurements are for the tuned band only.
+- **The colors come from what you've heard.** A dot or table cell is only as good as the listening you've done on that band. Give it a full cycle before reading too much into the gray entries — gray can simply mean “not heard *yet*” rather than “no path”.
+- **Beacon positions are approximate.** Each dot is placed from the beacon's published grid-square locator, accurate to within a few miles — plenty for a world propagation picture, but not a survey-grade position.
+- **Receive only.** Nothing in this window or the map transmits. It tunes the radio to listen, reads your meter, and draws the result — that's all.
+
+
+## Troubleshooting
+
+- **"Clicking a band does nothing, or the status says to connect first."** You are not connected to the radio. Connect (see the Connecting chapter), then click the band button again.
+- **"The table never fills in any signals."** Make sure you actually clicked a band button — the bottom label should read “Listening on …”, not **Not tuned**. Then confirm the radio really is on that frequency and in CW, and that an antenna is connected.
+- **"All rows stay gray even though the band sounds busy."** Beacons are low-power signals and only register in their own 10-second slot. Random activity on the frequency won't count. Give it a full 3-minute cycle, and check that your S-meter is reading at all on the main dashboard.
+- **"The 'Transmitting now' beacon doesn't match what I hear."** The schedule is locked to world time. If your computer's clock is off by several seconds, the displayed beacon can be one slot early or late. Check your PC clock (the dashboard clock's sync button can tell you if it's off).
+- **"I want it to stop tuning my radio around."** Click **Stop tuning**. The schedule banner keeps displaying, the radio is left exactly where it is, and no more signal sampling happens.
+- **"The map is all gray."** You either haven't tuned a band yet, or haven't listened long enough. Go back to the Beacons window, click a band button, and let a full cycle run; the dots will color in as each beacon is heard.
+- **"My own station (the red diamond) is in the wrong place or missing."** The diamond comes from the latitude and longitude in Settings. Set your station location there and reopen the map.
+
+The next chapter covers the HF APRS station — receiving and messaging APRS on the high-frequency bands.
+
+
+# 35. The HF APRS Station
 
 *Decoding HF APRS packets off the air, seeing who's beaconing, and exchanging short text messages — all from the radio's receive audio.*
 
@@ -2900,7 +4408,7 @@ Here is what APRS-Command gives you on 2 meters and 70 centimeters that IcomRigC
 The next chapter covers the APRS beacon — sending your own position out over HF, manually or automatically.
 
 
-# 25. The APRS Beacon
+# 36. The APRS Beacon
 
 *Sending your own position out over HF — once by hand, or automatically on a timer.*
 
@@ -3042,10 +4550,415 @@ If you just want to get on HF APRS cleanly the first time, here's a safe startin
 - **"Is my audio level right?"** As with any AFSK transmission, the audio feeding the radio shouldn't overdrive it. If beacons aren't decoding at the far end, check your transmit audio level and that you're not overdeviating — the live-hardware tuning this needs is the same as for any sound-card digital mode.
 - **"How often should I beacon?"** Rarely rather than often on HF. A fixed station every 20-30 minutes; a moving station somewhat more. Over-beaconing clogs the shared frequency.
 
-That completes Part VI. The next part covers recording and remote operation — the Band DVR, remote audio, the phone/tablet web remote, operating over the network, and the scheduler.
+The next chapter covers D-STAR digital voice on the IC-705.
 
 
-# 26. The Band DVR — Record & Rewind the Radio
+# 37. D-STAR (DV) — IC-705 Only
+
+*Setting your digital-voice call signs and message, switching to DV mode, and seeing who is calling you — on the IC-705.*
+
+> **In a nutshell** — If your radio is an IC-705, a **D-STAR** button appears in the **DECODE & KEYER** group of the top toolbar. Click it to open a window where you type your call signs and a short message, send them to the radio, switch the radio to **DV** mode, and watch who is calling you. For a simple local contact, click **Simplex CQ**, then **Set TX Calls**, then **Switch radio to DV mode**, and talk. This window appears only for the IC-705 — the IC-7300 and IC-7300MK2 do not have D-STAR.
+
+
+## What D-STAR Is
+
+**D-STAR (Digital Smart Technologies for Amateur Radio)** is a **Digital Voice (DV)** mode. Instead of your voice going out as an old-fashioned analog signal, the radio turns it into digital data. Along with your voice, the radio also sends four **call signs** that tell the D-STAR network who you are and where you want your signal to go.
+
+This window is where you set those four call signs, set a short text message that rides along with your transmission, put the radio into DV mode, and read back the call signs and message from stations you hear. It does not control audio — you still talk into the microphone and the radio does the digitizing. Think of it as the 'who am I and who am I calling' control panel for D-STAR.
+
+| Call sign | Full name | What it means |
+| --- | --- | --- |
+| MY | My call sign | Your own call sign, plus an optional short 4-character note (a location or radio name). |
+| UR | Your call sign | Who you are calling. For a general call this is the special word CQCQCQ (D-STAR for 'calling anyone'). |
+| RPT1 | Repeater 1 (access repeater) | The D-STAR repeater your radio talks to directly. Leave blank for a direct (simplex) contact. |
+| RPT2 | Repeater 2 (gateway / link) | The repeater's internet gateway or linked repeater. Leave blank for a direct contact. |
+
+For a **direct (simplex) contact** — two radios talking to each other with no repeater in between — you only need **MY** set and **UR** = CQCQCQ, with RPT1 and RPT2 left blank. For a **repeater contact**, you also fill in RPT1 and RPT2 (your local D-STAR repeater's own documentation lists the exact call signs to use).
+
+
+## This Window Is IC-705 Only
+
+> **The button only shows for the IC-705.** — D-STAR is a feature of the IC-705 radio. The IC-7300 and IC-7300MK2 do not have D-STAR, so the **D-STAR** button is hidden when the program is set to one of those radios. If you do not see the button, the program is not set to the IC-705 — see the Troubleshooting section at the end of this chapter.
+
+
+## Opening The Window
+
+First, make sure the program is set to the IC-705. The radio model is chosen in **Settings**, and it takes effect after you restart the program; the model badge at the top of the main window should read **IC-705**. Then click **D-STAR** in the **DECODE & KEYER** group of the top toolbar. A window titled **D-STAR (DV) — IC-705** opens. It is non-modal, so it stays open beside your main dashboard and you can keep using everything else.
+
+> _[Figure: The D-STAR (DV) — IC-705 window: the Switch radio to DV mode button at top, the MY call sign box with its note box and Set MY Call button, the TX routing call signs area with UR/RPT1/RPT2 and the Set TX Calls and Simplex CQ buttons, the TX message box with Set Message, and the Received (DV) panel with Caller/Called/Repeaters/Message, Read last RX, and the Auto RX toggle]_
+
+Across the top of the window is a short reminder line: set your call signs and message, then switch to DV mode, and for a local or simplex contact use **UR = CQCQCQ** with the repeater fields blank. Below that the window is laid out top to bottom in the order you normally use it.
+
+
+## Switching The Radio To DV Mode
+
+At the very top is a **Switch radio to DV mode** button. D-STAR only works when the radio is in DV mode, so click this once — usually after you have your call signs set. The status line at the bottom of the window confirms 'Switched to DV mode.' You can also change to DV from the main dashboard's mode controls; this button is just the handy one right here.
+
+
+## Setting Your MY Call Sign
+
+In the **MY call sign (your own)** box, type your own call sign — for example, KE4CON. In the small box to the right of it you may type a 4-character **note**: a short label such as your state (IL) or a radio name. The note is optional and can be left blank. When you have both the way you want them, click **Set MY Call**. The status line confirms 'MY call set to …'.
+
+> **You only set this once.** — The program remembers your MY call sign, note, UR/RPT call signs, and TX message between sessions, so you do not have to retype them every time you open the window. They are filled in for you the next time.
+
+
+## Setting The TX Routing Call Signs
+
+The **TX routing call signs** area has three boxes, one per line:
+
+| Box | What to type | What it means |
+| --- | --- | --- |
+| UR | CQCQCQ for a general call, or a specific station's call sign | The destination — who you are calling. |
+| RPT1 | Your access repeater's call sign, or blank | The D-STAR repeater your radio reaches directly. Blank = simplex (no repeater). |
+| RPT2 | The gateway or link repeater's call sign, or blank | The repeater's internet gateway or linked repeater. |
+
+After you fill in the boxes, click **Set TX Calls**. The status line confirms 'TX call signs set (UR=…)'. For anything beyond a simple simplex call, your local D-STAR repeater's web page or newsletter will tell you exactly what to put in RPT1 and RPT2 — those values are specific to each repeater, so copy them from the repeater's own documentation rather than guessing.
+
+
+## The Simplex CQ Helper
+
+The most common thing you will do is a local simplex D-STAR call, with no repeater. For that, there is a one-click shortcut: click **Simplex CQ**. It fills **UR** with CQCQCQ and clears **RPT1** and **RPT2** for you, so the call is set to 'calling anyone, directly, no repeater'. The status line reminds you to click **Set TX Calls** afterward to actually send those call signs to the radio.
+
+> **Simplex CQ fills the boxes — Set TX Calls sends them.** — Think of **Simplex CQ** as filling in the form and **Set TX Calls** as the Send button. Clicking **Simplex CQ** alone only sets the boxes on screen; you still have to click **Set TX Calls** so the radio actually gets the new call signs.
+
+
+## Setting The TX Message
+
+In the **TX message (up to 20 characters)** box, type a short message — for example, KE4CON Illinois. The box will not let you type more than 20 characters, because that is all D-STAR carries. Click **Set Message**. This short text rides along with your D-STAR transmissions, so the stations hearing you can see it on their radios' displays. To clear the message, empty the box and click **Set Message** again.
+
+
+## Seeing Who Is Calling You (Received)
+
+The **Received (DV)** panel shows the call signs and message from the last D-STAR signal the radio decoded. It has four rows:
+
+| Row | What it shows |
+| --- | --- |
+| Caller | The call sign (and note, in parentheses) of the station transmitting. |
+| Called | Who they were calling — often CQCQCQ. |
+| Repeaters | The repeaters the call came through, if any. |
+| Message | The short text message the calling station set. |
+
+A dash (—) in a row means nothing has been received for that field yet. There are two ways to fill the panel in:
+
+- **Read last RX** — click it to ask the radio, right now, for the most recently received call signs and message.
+- **Auto RX** — turn this toggle on and the radio pushes received call signs to the window automatically as D-STAR signals come in, with no clicking. The toggle turns gold when it is on. Turn it off to stop the automatic updates.
+
+> **You must actually be hearing a D-STAR signal.** — The Received panel only fills in when a D-STAR station is really transmitting and your radio is in DV mode. If it stays all dashes, there is simply nothing being decoded yet — it is not a fault. Click **Read last RX**, or turn on **Auto RX**, while a station is on the air.
+
+
+## A Typical Simplex D-STAR Contact, Step By Step
+
+1. Confirm the model badge at the top of the main window reads **IC-705**, then click **D-STAR** in the **DECODE & KEYER** group.
+2. Type your call sign in the **MY call sign (your own)** box (and an optional note), then click **Set MY Call**.
+3. Click **Simplex CQ**, then click **Set TX Calls**.
+4. Optional: type a short **TX message** and click **Set Message**.
+5. Click **Switch radio to DV mode**.
+6. Tune to a D-STAR simplex frequency, key up, and talk. Turn on **Auto RX** to watch who answers in the Received panel.
+
+
+## Honest Limitations
+
+> **TX frames are pending real-hardware confirmation.** — The call-sign and message commands are built exactly as Icom's official IC-705 CI-V reference specifies, but they have not yet been confirmed against a real IC-705 (that happens in the hardware testing session). The window itself shows a small reminder of this at the bottom. Everything is byte-correct on paper; the on-air confirmation is the step still outstanding.
+
+- **IC-705 only.** D-STAR is a feature of the IC-705; the IC-7300 and MK2 do not have it, so the button is hidden for those radios.
+- **Repeater and reflector linking** (the radio's DR function, linking to reflectors, gateway routing) is set up on the radio itself. This window sets the raw call signs, which covers simplex and basic repeater use.
+- **Positions and GPS** (D-PRS and the radio's own built-in GPS) are handled in a separate window — see the next chapter.
+
+
+## Troubleshooting
+
+- **"There is no D-STAR button."** The program is not set to the IC-705. Open **Settings**, choose IC-705 as the radio model, and restart the program. The badge at the top of the main window should then read **IC-705**.
+- **"The status says 'Connect to the radio first.'"** You are not connected. Connect on the main dashboard, then try the action again.
+- **"Nothing appears in the Received panel."** You must be receiving a D-STAR signal in DV mode for anything to show. Click **Read last RX**, or turn on **Auto RX**, while a D-STAR station is actually transmitting.
+- **"The other station can't decode me."** Confirm the radio is in **DV** mode (use **Switch radio to DV mode**), that your **MY** call is set, and — for a repeater — that RPT1 and RPT2 match the repeater's published call signs.
+- **"Simplex CQ didn't seem to do anything on the radio."** Simplex CQ only fills the UR/RPT1/RPT2 boxes on screen. You must click **Set TX Calls** afterward to send them to the radio.
+
+The next chapter covers GPS and D-PRS on the IC-705 — showing your own position, listing nearby stations' positions, and beaconing your location over D-STAR.
+
+
+# 38. GPS and D-PRS — IC-705 Only
+
+*Reading your own GPS fix, seeing other stations' positions over D-STAR, and setting up a position beacon.*
+
+> **In a nutshell** — If your radio is an IC-705, a **GPS / D-PRS** button appears in the **DECODE & KEYER** group of the top toolbar. Click it to open a window that does three things: shows **your own GPS position** (click **Read my GPS**); lists **other stations' positions** heard over D-STAR (turn on **Auto RX**); and sets up the radio to **beacon your own position** (the **Transmit — D-PRS beacon setup** section at the bottom). Each heard station has an **aprs.fi** button that opens it on a web map, and your own fix has a **Show on map** button. Reading never keys the radio; turning the beacon on does, so that one control is blocked while Receive-Only is on.
+
+
+## What GPS and D-PRS Are
+
+The **Global Positioning System (GPS)** is the satellite system that works out where you are on the Earth. The IC-705 has a GPS receiver built in, so it can know its own latitude and longitude with no extra equipment.
+
+**D-PRS (D-STAR Packet Reporting System)** is the way a D-STAR radio sends its position to other stations along with its digital voice. It is the D-STAR cousin of **APRS (Automatic Packet Reporting System)**, the long-running ham system for sending positions over the air. When another operator's D-STAR radio sends its position, your IC-705 decodes it, and this window lists that station with where it is. Because D-PRS positions are gatewayed onto the internet by many D-STAR repeaters, the same stations usually show up on the public aprs.fi map — which is why each station has an aprs.fi link.
+
+This window can both **read** positions (your own and others') and **set up transmitting** your own position as a D-PRS beacon. Reading never keys the radio. Turning the beacon on (**GPS TX Mode**) does cause the radio to transmit on its own schedule, so that one control is blocked while Receive-Only (TX-Inhibit) is on — see the Transmitting section below.
+
+> **D-STAR voice has its own window.** — This window is only for positions. For D-STAR digital-voice call-sign routing (MY, UR, RPT1/RPT2 call signs and messages), see the D-STAR chapter — that is a separate window, also IC-705 only.
+
+
+## Who Has This Feature
+
+GPS and D-PRS are features of the **IC-705**. The IC-7300 and IC-7300MK2 do not have a GPS receiver or D-STAR, so the **GPS / D-PRS** button is hidden for those radios. The button, and this whole window, appear only when the selected radio model is the IC-705.
+
+
+## Opening the Window
+
+Make sure the program is set to the IC-705. Open **Settings**, choose the IC-705 as the radio model (this takes effect on restart), and confirm the model badge at the top of the main window reads **IC-705**. Then click **GPS / D-PRS** in the **DECODE & KEYER** group of the top toolbar. A window titled **GPS / D-PRS — IC-705** opens. It is non-modal, so it stays open beside your main dashboard.
+
+> _[Figure: The GPS / D-PRS window: the My GPS position box with Read my GPS and Show on map buttons; the Received D-PRS stations list with Read last and Auto RX; and the Transmit — D-PRS beacon setup section with GPS source, GPS TX Mode, identity, and manual position controls.]_
+
+From top to bottom the window has three stacked sections: **My GPS position**, **Received D-PRS stations**, and **Transmit — D-PRS beacon setup**. A status line under the station list reports what just happened, and a separate status line at the bottom of the transmit section reports the result of each transmit-setup action.
+
+
+## Reading Your Own GPS Position
+
+In the **My GPS position** box, click **Read my GPS**. The radio reports its current fix and the window shows it in plain latitude and longitude, for example `40.44612°N, 87.65000°W`. North and east show as `N`/`E`; south and west show as `S`/`W`.
+
+Below the coordinates, a details line shows any of the following that the radio reported: altitude (in meters and feet), course (direction of travel in degrees), speed (in kilometers per hour), and the GPS time in **Coordinated Universal Time (UTC)**. Fields the radio does not send are simply left out.
+
+- **Show on map** opens your position on the OpenStreetMap website at those exact coordinates, in your default web browser. This button is greyed out until you actually have a fix.
+- If the radio has no fix yet, the box reads **No GPS fix**. Turn GPS on in the radio's own menu, give it a minute with a clear view of the sky, then click **Read my GPS** again.
+
+
+## Seeing Other Stations (Received D-PRS)
+
+The middle section, **Received D-PRS stations**, is a live list of stations the radio has heard sending D-PRS positions over D-STAR. One row appears per call sign, and each row updates in place every time that station is heard again. There are two ways to fill the list.
+
+| Control | What it does |
+| --- | --- |
+| Auto RX | Turn this toggle on and the radio pushes received positions to the window automatically as D-STAR signals come in, with no clicking. This is the normal way to use the list. Turn it off to stop the automatic updates. |
+| Read last | Asks the radio once for the most recent D-PRS station it decoded. Useful for a one-off check without leaving Auto RX on. |
+
+Each row in the list shows the station and where it is:
+
+| Item | What it means |
+| --- | --- |
+| Call sign | The station's call sign (for example KE4CON-9). Shown in green monospace at the top of the row. |
+| Time | The local time you last heard this station. The row's time updates each time the station is heard again. |
+| Position | The station's latitude and longitude, in the same plain format as your own fix. |
+| Details | Altitude, course, speed, and the station's reported UTC time, when the station sent them. |
+| aprs.fi button | Opens that station on the aprs.fi map in your web browser. This is the map — there is no map inside the program. |
+
+> **The map is a web link, by design.** — Like the HF APRS window, this window does not draw a map inside the program. Your own fix links out to OpenStreetMap (**Show on map**) and each heard station links out to **aprs.fi**. That keeps the window simple and uses the full, up-to-date public maps your browser already knows.
+
+
+## How to Use It in Practice
+
+1. Confirm the model badge reads **IC-705**, and make sure the radio's GPS is on in its own menu.
+2. Click **GPS / D-PRS** in the **DECODE & KEYER** toolbar group.
+3. Click **Read my GPS** to confirm your own position looks right.
+4. Put the radio on a D-STAR frequency in **DV** mode where D-PRS traffic is active.
+5. Turn on **Auto RX**. As stations are heard, they appear in the list below.
+6. Click a station's **aprs.fi** button to see where it is on the map and its track history.
+
+
+## Transmitting Your Own Position (D-PRS Beacon)
+
+The bottom section, **Transmit — D-PRS beacon setup**, configures the radio to send your own position over D-STAR, the same way the stations in the list above are sending theirs. Once it is set up and the radio is in **DV** mode, the radio beacons your position automatically on its own schedule — you do not press a key each time.
+
+> **This makes the radio transmit.** — Turning **GPS TX Mode** to anything other than **Off (no beacon)** lets the radio key up on its own. If **Receive-Only (TX-Inhibit)** is on (the red banner on the main dashboard), the program refuses to enable it, snaps the picker back to **Off**, and tells you why. Clear TX-Inhibit on the dashboard first if you really want to beacon.
+
+
+## GPS Source, TX Mode, Identity, and Manual Position
+
+The transmit section has four parts, top to bottom. **GPS source** tells the radio where its position comes from — pick one and click the **Apply** next to it.
+
+| GPS source | What it means |
+| --- | --- |
+| Off | The radio has no position source, so it will not beacon a position. |
+| Internal GPS | Use the radio's own built-in GPS receiver. This is the normal choice if your IC-705 has a GPS fix. |
+| Manual position | Use a fixed position you type in (see below). Use this for a home or fixed station, or when there is no sky view for GPS. |
+
+**GPS TX Mode** is the beacon on/off switch. Pick a choice and click its **Apply**.
+
+| GPS TX Mode | What it means |
+| --- | --- |
+| Off (no beacon) | The radio does not transmit its position. |
+| D-PRS | The radio beacons your position as D-PRS — the amateur position format, so you show up on aprs.fi and on other operators' radios. This is the usual choice. |
+| NMEA | The radio sends raw NMEA GPS sentences instead. Rarely needed; D-PRS is the usual choice. |
+
+**My D-PRS identity** is how you appear to other stations. Fill these in and click **Set identity**. Your symbol, SSID, and comment are saved and restored the next time you open the window.
+
+| Field | What it means |
+| --- | --- |
+| Symbol | The two-character map symbol that stands for your station (the same symbols APRS uses). Examples: /> a car, /- a house, /[ a person on foot. |
+| SSID | A number from 0 to 15 that tells your stations apart (for example, -9 is the usual number for a mobile or portable station). |
+| Comment | A short status message, up to 43 characters (for example, KE4CON portable). |
+
+**Manual position** is only needed when **GPS source** is set to **Manual position**. Type a **Latitude** and **Longitude** in decimal degrees — north and east are positive, south and west are negative (for example, `41.85` and `-87.65`). If you have already read your GPS fix at the top of the window, click **Use my GPS fix** to copy it into these boxes. Then click **Set manual position**.
+
+
+### Putting It Together — Beacon With the Internal GPS
+
+1. Make sure Receive-Only (TX-Inhibit) is off and the radio is (or will be) in **DV** mode.
+2. Set your identity: fill in **Symbol**, **SSID**, and **Comment**, then click **Set identity**.
+3. Set **GPS source** to **Internal GPS** and click its **Apply**.
+4. Set **GPS TX Mode** to **D-PRS** and click its **Apply**.
+5. The radio now beacons your position over D-STAR on its own schedule. To stop, set **GPS TX Mode** back to **Off (no beacon)** and click **Apply**.
+
+
+## Honest Limitations
+
+> **Built to the reference, not yet confirmed on a real radio.** — Both the position decoding and the transmit-setup commands are built exactly as Icom's official IC-705 CI-V reference specifies, and the position math was verified against known coordinates — but they have not yet been confirmed end-to-end against a real IC-705 (that happens in the hardware testing session). The transmit section shows a small reminder of this at the bottom of the window.
+
+- **IC-705 only.** The IC-7300 and MK2 have no GPS and no D-STAR, so the button is hidden for them.
+- **The radio runs the beacon.** The program sets the radio up; the radio decides exactly when to transmit, using its own beacon timer. There is no "send one beacon right now" button here — that is simply how the IC-705's D-PRS works.
+- **Reading is receive-only.** Nothing in the top two sections ever keys the radio; only enabling **GPS TX Mode** does, and that is gated by Receive-Only.
+- **D-PRS activity is sparse.** In many areas there is little or no D-STAR/D-PRS traffic, so an empty station list is often normal, not a fault.
+
+
+## Troubleshooting
+
+- **"There is no GPS / D-PRS button."** The program is not set to the IC-705. Open **Settings**, choose IC-705 as the radio model, and restart. The top badge should then read "IC-705".
+- **"Status says Connect to the radio first."** You are not connected. Connect on the main dashboard, then try again.
+- **"Read my GPS shows No GPS fix."** Turn GPS on in the radio's own menu and let it acquire satellites (a clear view of the sky helps), then click **Read my GPS** again.
+- **"No stations appear in the list."** You must be receiving D-STAR stations that are actually sending D-PRS positions, in **DV** mode. Turn on **Auto RX** while D-PRS traffic is present. In many areas this traffic is sparse.
+- **"The aprs.fi page shows no track for a station."** Not every D-PRS station is gatewayed to the internet; one heard only direct (not through an internet-linked repeater) may not be on aprs.fi. The position in the list is still what your radio decoded.
+- **"Enabling GPS TX Mode is refused."** Receive-Only (TX-Inhibit) is on. Clear the red TX-Inhibit banner on the main dashboard, then try again.
+- **"The radio is set to D-PRS but is not beaconing."** Confirm the radio is in **DV** mode, that **GPS source** is set (Internal GPS with a fix, or Manual with a position written), and give the radio's beacon timer time to fire.
+
+The next chapters cover the satellite tracking and propagation tools in the **DX & PROPAGATION** group of the toolbar.
+
+
+# 39. Satellite Tracking and Doppler Auto-Tune
+
+*Predict amateur-satellite passes over your location, see where a bird is in the sky, and let the program keep your receiver tuned through a pass by itself.*
+
+> **In a nutshell** — Click **Satellites** on the main dashboard (the **DX & PROPAGATION** group of the top toolbar). Pick an amateur satellite from the list, click **Update elements** once (it needs internet) to download the latest orbit data, and the window shows a round sky map, a list of the satellite's next passes over your location, and the exact frequencies to listen on — already corrected for Doppler. Turn on **Doppler auto-tune** and the program keeps your receiver tuned through the whole pass by itself. It only tunes for listening — it never transmits for you. A **World map** button draws the satellite's path over the Earth.
+
+
+## What This Does and Why Doppler Matters
+
+Amateur-radio satellites are small radios in **Low Earth Orbit (LEO)** — a few hundred kilometers up, circling the whole planet in about 90 minutes. For roughly 5 to 15 minutes at a time, one is above your horizon and you can talk through it. To work it you need to know two things: where to point an antenna, and what frequency to use.
+
+The frequency is the tricky part. Because the satellite is moving fast — thousands of kilometers per hour — the **Doppler shift** moves the frequency you hear, exactly the way a passing siren drops in pitch. When the satellite is coming toward you its signal arrives higher than its true frequency; as it moves away, lower. Over one pass the shift can swing several kilohertz on the 70-centimeter band, more than enough to lose the signal if you just park on the published frequency. Doppler correction means continuously nudging your dial to follow that swing. Doing it by hand is fiddly; this window does the arithmetic and, if you let it, the tuning.
+
+> **This predicts and tunes — it does not aim or transmit.** — The window tells you where to point, but it does not turn an antenna rotator (there is none in this version) and it never transmits for you. For the popular **FM voice** satellites, a handheld beam pointed roughly the right way plus the corrected receive frequency is usually enough to get started.
+
+
+## Opening the Window
+
+On the main dashboard, click **Satellites** in the **DX & PROPAGATION** group of the top toolbar. A window titled **Satellite Tracking** opens. It is non-modal — it stays open beside your main dashboard, so your meters, PTT indicator, and TX-Inhibit banner remain visible. Across the top are the satellite picker and the **Update elements**, **Import TLE…**, and **World map** buttons; below them a line showing your location and a status line about the orbit data. Below that, a green status line tells you what the selected satellite is doing. The left side holds the round sky plot; the right side holds the live readout and the next-passes list; and along the bottom is the **Doppler auto-tune** toggle.
+
+> _[Figure: The Satellite Tracking window: the satellite drop-down with Update elements, Import TLE and World map buttons, the location and element-status lines, the green sky-status line, the circular sky plot on the left, the Az/El/Range/Downlink/Uplink readout and the next-passes table on the right, and the Doppler auto-tune toggle along the bottom.]_
+
+
+## Loading Orbit Data (TLE)
+
+Before anything can be tracked, the program needs **orbital elements** — a small text description of each satellite's orbit, called a **Two-Line Element set (TLE)**. These change slightly every few days as orbits drift, so they must be kept fresh. The status line under the buttons tells you what is loaded, for example "Loaded 90 satellite element set(s). (elements from 2026-12-05 09:14)".
+
+1. Click **Update elements**. The program downloads the current amateur-satellite TLE set from Celestrak (a long-standing free public source) and saves it on your computer. You will see the status line change to show how many satellites were loaded and the date of the data.
+2. The data is cached under **Documents\IcomRigControl\tle**, so the next time you open the window it loads automatically.
+3. Refresh it (click **Update elements**) every week or so, and always before an important pass — stale elements point at the wrong part of the sky.
+
+> **No internet in the field? Import by hand.** — On a computer that does have internet, open `https://celestrak.org/NORAD/elements/gp.php?GROUP=amateur&FORMAT=tle` in a web browser and save the page as a file (for example `amateur.tle`). Copy it to the field computer, then click **Import TLE…** in the Satellite window and choose that file. This is the exact same data, loaded by hand.
+
+Your location comes from **Settings** — the APRS latitude and longitude (the same location the APRS and Grey Line features use). If it is not set, the line near the top reads "Location not set — set your latitude/longitude in Settings (the APRS location)." and the window cannot compute passes. Set your location in Settings first; otherwise the top of the window shows the location it is using, such as "Observer: 40.100, -88.200".
+
+
+## Choosing a Satellite
+
+Pick a satellite from the drop-down list at the top (its placeholder reads "Select a satellite…"). IcomRigControl ships with a curated list of satellites an IC-705 — or any 2-meter / 70-centimeter radio — can actually work, with their published frequencies already built in. Your choice is remembered for next time.
+
+| Satellite | Kind | Uplink (you transmit) | Downlink (you listen) | Notes |
+| --- | --- | --- | --- | --- |
+| SO-50 | FM voice | 145.850 MHz (67.0 Hz tone) | 436.795 MHz | The most popular beginner FM bird. |
+| AO-91 | FM voice | 435.250 MHz | 145.960 MHz | Avoid during eclipse (battery). |
+| ISS (FM repeater) | FM voice | 145.990 MHz (67.0 Hz tone) | 437.800 MHz | The Space Station's cross-band voice repeater, when active. |
+| PO-101 | FM voice | 437.500 MHz (141.3 Hz tone) | 145.900 MHz | Active by schedule. |
+| RS-44, FO-29, AO-7, AO-73, JO-97, TO-108 | Inverting linear (SSB/CW) | ~145 or ~435 MHz band | opposite band | A band of frequencies, not one channel. |
+| ISS (APRS) | Packet | 145.825 MHz | 145.825 MHz | The Space Station's APRS digipeater (simplex). |
+
+The two broad kinds matter. **FM voice** satellites work like a cross-band repeater in the sky: you transmit FM on the uplink (often with a sub-audible **Continuous Tone-Coded Squelch System (CTCSS)** tone the table lists), and you listen on the downlink. These are the easy ones. **Inverting linear** satellites carry a whole slice of spectrum for SSB and CW; as your uplink frequency goes up, your downlink frequency goes down. The readout shows the center of each band, and you pick a clear spot within it.
+
+
+## Reading the Sky Map and Live Readout
+
+On the left is the **sky plot** — a radar-style circular map of your sky. The center is straight up (90° elevation); the outer rim is the horizon (0°). North is at the top, and the compass runs clockwise (east to the right). A bright green dot is the satellite's position right now; when it is below the horizon the dot is absent. A faint green arc traces the path of the next pass across your sky, so you can see from which direction it will rise and set. The green status line above reads "★ [name] is UP — [N]° elevation." when the bird is overhead, or tells you it is below the horizon and to see the next pass below.
+
+To the right, the live readout updates every second while the satellite is up. It shows four lines:
+
+| Line | What it means |
+| --- | --- |
+| Az / El | Azimuth (compass bearing, 0–360°) and elevation (height above the horizon, 0–90°) — where to point an antenna. |
+| Range | Distance to the satellite in kilometers, and whether it is approaching or receding, and how fast (in km/s). |
+| Downlink | The frequency to set your receiver to right now, already Doppler-corrected, with the mode and the current shift in kHz. This is the important number. |
+| Uplink | The frequency to transmit on so the satellite hears you on channel, also corrected. Use this to set your transmit dial by hand — the program does not transmit for you. |
+
+
+## The Next-Passes List
+
+Below the readout is a table headed **Next passes (24 h)** — the satellite's passes over your location for the next day. Favor the high-elevation passes; they are the ones worth setting an alarm for. The columns are:
+
+| Column | What it means |
+| --- | --- |
+| Start (local) | When the satellite rises above your horizon (acquisition of signal), shown as day and time in your local time. |
+| Max el | The highest elevation the pass reaches. A higher number means a longer, stronger, easier pass; a 10° pass skims the horizon, an 80° pass goes nearly overhead. |
+| Dir | The compass direction it rises from and sets toward, for example "SW→NE". |
+| Length | How long the satellite is above the horizon, in minutes and seconds. |
+
+
+## Doppler Auto-Tune (Receive Only)
+
+Along the bottom is the **Doppler auto-tune** toggle. When off it reads "Doppler auto-tune: OFF". Turn it on and it reads "Doppler auto-tune: ON (RX)". Whenever the selected satellite is above the horizon and your radio is connected, the program sets the radio to the downlink mode once (FM for the FM birds, USB for the linear ones), then continuously retunes the radio to the Doppler-corrected downlink frequency as the satellite moves, so the signal stays put in your speaker. It re-tunes only when the correction has moved enough to matter (about 20 Hz), so it is gentle on the radio. The status line beside the toggle shows the frequency it last set, for example "Auto-tuning downlink: 436.7950 MHz (receive only)."
+
+> **This is receive-only by design.** — Auto-tune never keys your transmitter — it only moves the dial so you can listen. For the uplink you watch the **Uplink** readout and set your transmit frequency by hand (and, on the FM birds, switch on the CTCSS tone the table lists). This keeps you in control of every transmission, which is why the SWR guard and TX-Inhibit are never in question here. Turn the toggle off at any time to take the dial back.
+
+> **It needs a connected radio and a satellite that is up.** — If you turn the toggle on without a satellite selected, or with the radio not connected, the status line tells you the missing condition ("Connect the radio first.") and the toggle switches itself back off. While waiting for a pass, it shows "Waiting for the satellite to rise…".
+
+
+## Working Your First FM Satellite
+
+1. In **Settings**, make sure your latitude and longitude are set.
+2. Open **Satellites**, click **Update elements**, and pick **SO-50** from the list.
+3. Look at the **Next passes (24 h)** table and wait for one with a decent **Max el** (30° or more is comfortable).
+4. A few minutes before the start time, connect the radio and turn on **Doppler auto-tune** so your receiver is ready.
+5. When the pass begins you will hear activity on the auto-tuned downlink. To call, set your transmit frequency to the **Uplink** value shown, enable the listed CTCSS tone on the radio, and make short calls with your callsign — point your antenna toward the **Az** bearing in the readout.
+6. As the pass goes on, the downlink keeps itself tuned; nudge your uplink by hand to match the **Uplink** readout if signals drift.
+
+
+## The World Map
+
+The sky plot shows the satellite in your sky — handy for aiming an antenna. The **World map** shows the bigger picture: where the satellite is over the Earth, where it is heading, and whether it can hear you at all. Click the **World map** button at the top of the Satellite window (next to **Import TLE…**). A separate window titled **Satellite World Map** opens for the satellite you have selected; its heading reads "[name] — ground track". It updates once a second and is non-modal, so you can leave it open beside everything else.
+
+The map is a flat map of the world (the common equirectangular view: longitude left-to-right, latitude top-to-bottom, with the equator across the middle). A small color key across the top — **● satellite**, **● footprint**, **— ground track**, **◆ your location** — matches four things on the map:
+
+| On the map | What it is |
+| --- | --- |
+| Green dot | The sub-satellite point — the spot on the ground directly beneath the satellite right now. As the satellite orbits, this dot moves. |
+| Green shaded circle | The footprint — the area of the Earth that can currently hear the satellite (and that it can hear). If your red diamond is inside this circle, the satellite is above your horizon and workable. |
+| Yellow line | The ground track — the path the sub-satellite point follows over roughly one full orbit. The line breaks where it runs off one edge of the map and continues on the other; that is the same orbit wrapping around the globe, not a gap. |
+| Red diamond | Your location, from your latitude and longitude in Settings. If they are not set, the diamond does not appear. |
+
+The map's coastlines are drawn from public-domain world map data built into the program, so the map works with no internet connection once the orbit data is loaded. Underneath the map, a line of text gives the exact numbers for this instant — the sub-satellite point's latitude and longitude, the satellite's altitude in kilometers, and the radius of its footprint in kilometers — for example: "Sub-point 12.4°N, 73.9°W   altitude 806 km   footprint radius 3100 km".
+
+> **The map only draws.** — This window does not tune or key the radio — it just shows where the satellite is. Watch the green footprint circle sweep toward your red diamond: when its edge reaches you, the pass is starting; when the circle covers you, the satellite is workable; when it moves past you, the pass is ending. Close the window any time; it stops updating when closed.
+
+
+## Honest Limitations
+
+- **No antenna rotator control** in this version. The window tells you where to point (the Az/El readout and the sky map); aiming a motorized antenna is still manual. Automatic az/el tracking is a planned future addition built on the same orbital math.
+- **Receive-only auto-tune.** The uplink is shown only for manual tuning; the program never transmits for you, by design.
+- **LEO satellites only.** The tracker uses the near-earth orbital model, which covers essentially every workable amateur satellite. It deliberately refuses deep-space or geostationary objects (it will say "is in a deep-space orbit this tracker doesn't support") rather than show wrong numbers.
+- **Elements must be fresh.** Orbit data more than a week or two old points at the wrong place. Click **Update elements** regularly.
+- **Not yet confirmed against a real pass.** The orbital math is verified against the official industry test vectors, and the frequencies against AMSAT's published data, but the sky plot, the world map, and end-to-end operation against a live satellite are still pending a real on-air session on the hardware.
+
+
+## Troubleshooting
+
+- **"No orbital elements loaded."** Click **Update elements** (needs internet), or **Import TLE…** with a file you downloaded by hand (see Loading Orbit Data above).
+- **"No elements found … Try Update elements."** The satellite you picked is not in the loaded TLE file — it may be inactive, or the file is old. Click **Update elements** to refresh.
+- **"Location not set" and no passes appear."** Set your latitude and longitude in **Settings** (the APRS location), then reopen the window.
+- **"The passes list is empty even with a location set."** The satellite may simply have no passes in the next 24 hours from your location, or the elements are stale — refresh them with **Update elements**.
+- **"Auto-tune does nothing."** Check the radio is connected, the satellite is above the horizon (the green line shows it is UP), and the satellite actually has a downlink. The status line beside the toggle names whichever condition is not met.
+- **"The downlink frequency looks a few kHz off the published value."** That is the Doppler correction doing its job — the shift is largest at the start and end of a pass and passes through zero at the closest point.
+- **"I don't want it tuning my radio."** Turn **Doppler auto-tune** off. The sky map, passes, and readouts keep working.
+- **"Clicking World map does nothing / it says to pick a satellite first."** Select a satellite that has orbit data loaded first, then click **World map**.
+- **"The world map shows the grid and overlays but no continents."** The built-in coastline data could not be read. The satellite dot, footprint, and track are still correct; this only affects the background.
+- **"The yellow track looks like it jumps across the map."** That break is the orbit crossing the left/right edge of the map (the ±180° line); it is the same continuous orbit, just wrapped.
+
+The next chapter covers the Band DVR — recording and rewinding the radio so you can replay what you just heard.
+
+
+# 40. The Band DVR — Record & Rewind the Radio
 
 *"Who was that? — rewind." Instant replay, continuous recording, automatic per-QSO clips, and a waterfall rewind.*
 
@@ -3173,7 +5086,7 @@ The DVR captures the radio's receive audio through the same USB sound-card conne
 The next chapter covers remote audio — streaming the radio's live audio to and from another computer over the network.
 
 
-# 27. Remote Audio
+# 41. Remote Audio
 
 *Hearing the radio and talking through it over the network — full-duplex live audio between the radio's computer and yours.*
 
@@ -3289,7 +5202,7 @@ Network audio always has some delay (latency) — the time for sound to be captu
 The next chapter covers the phone/tablet web remote — operating the radio from any browser, with nothing to install on the phone.
 
 
-# 28. The Phone / Tablet Web Remote
+# 42. The Phone / Tablet Web Remote
 
 *Operate the radio from any phone or tablet browser — nothing to install, just open a web page.*
 
@@ -3402,7 +5315,7 @@ For an always-available web remote, run it from the headless server on the Raspb
 The next chapter covers operating over the network with the remote CI-V control link — the foundation the audio and web features build on.
 
 
-# 29. Operating Over the Network
+# 43. Operating Over the Network
 
 *Running a full IcomRigControl against a radio that lives on another computer — the remote CI-V control link.*
 
@@ -3537,7 +5450,7 @@ The intended deployment is a Raspberry Pi (a Pi 4 or 5, 2 GB minimum) sitting at
 The next chapter covers the station scheduler — having the radio carry out timed actions automatically, which pairs naturally with an unattended remote station.
 
 
-# 30. The Station Scheduler
+# 44. The Station Scheduler
 
 *Having the radio carry out timed actions automatically — for nets, skeds, and unattended operation.*
 
@@ -3654,10 +5567,373 @@ The scheduler shines on a station you're not sitting at. Combined with remote po
 - **"A task didn't repeat the next day."** Tasks are saved and repeat daily; if one didn't fire, confirm the program (or the headless server) was actually running at that time — the scheduler only fires while IcomRigControl is running.
 - **"Can I schedule something every few minutes?"** Not here — tasks are once-per-day. For interval beaconing, use the Auto-Beacon interval in the APRS Beacon settings.
 
-That completes Part VII. The final part is the reference section — the full Settings reference, troubleshooting and FAQ, a glossary, keyboard reference, files and backups, and licenses.
+The next chapter covers Operating Profiles — one-click saved frequency-and-mode setups for the spots you visit most.
 
 
-# 31. Settings Reference
+# 45. Operating Profiles
+
+*One-click saved setups that jump the radio to a favorite frequency and mode in an instant.*
+
+> **In a nutshell** — An **operating profile** is a one-click favorite — a name, a frequency, a mode, and (if you want) a filter. Open the **Operating Profiles** window from the **Profiles** button in the **TOOLS & SETUP** group of the toolbar, build a short list of the spots you visit often, and click **Apply** on any row to jump the radio straight there. Profiles only retune the radio for listening — they never key the transmitter — so they are always safe to click. They live inside IcomRigControl and change the live dial; they are not the radio's own memory channels.
+
+
+## What An Operating Profile Is
+
+An operating profile is a saved shortcut to a place on the bands. Instead of dialing in the frequency and picking the mode by hand every time, you save that setup once under a name — for example "40m FT8", "20m SSB DX", or "2m FM calling" — and from then on a single click on **Apply** takes the radio there. Think of it as a personal favorites list for the spots you keep coming back to.
+
+A profile holds four things: a frequency, a mode, an optional receive filter, and a short note. When you apply it, IcomRigControl sets the radio's frequency, then its mode, then the filter if you chose one. That is all it does — it tunes you in for listening. It does not transmit, and it does not touch any other radio setting.
+
+
+## Profiles Vs. Radio Memory Channels
+
+It is easy to confuse operating profiles with the radio's **memory channels**, but they are different tools for different jobs. A memory channel is stored **inside the radio** and can hold repeater offsets and tones; you manage those in the Memory Channels chapter. An operating profile lives **inside IcomRigControl**, takes effect the instant you click **Apply**, and only changes the live **Variable Frequency Oscillator (VFO)** — the frequency and mode you are actually tuned to right now.
+
+> **Which one do I want?** — Use a **memory channel** when you want something written into the radio's own memory banks (a repeater with its tone and offset, say) that stays there even on another computer. Use an **operating profile** when you just want a fast way to retune to a favorite HF spot from this program. Profiles are quicker to make and change, but they do not store tones or offsets — see the Memory Channels chapter for those.
+
+
+## Opening The Window
+
+On the main dashboard toolbar, find the **TOOLS & SETUP** group and click **Profiles**. A window titled **Operating Profiles** opens. It has two parts stacked top to bottom: an **Add a profile** form at the top for building new entries, and your saved profile list below it. A status line runs along the very bottom and confirms each action in green. The window is non-modal, so you can leave it open beside the dashboard and click **Apply** whenever you like.
+
+> _[Figure: The Operating Profiles window: the Add a profile form with Name, Frequency (MHz), Mode, Filter, and Note fields and the Add profile / Save current radio setup / Add starter FT8 presets buttons, above the scrolling profile list where each row shows the name, a one-line summary, and Apply and Delete buttons, with the green status line at the bottom.]_
+
+
+## What A Profile Holds
+
+The **Add a profile** form has five fields. Here is what each one means:
+
+| Field | What it means |
+| --- | --- |
+| **Name** | A label you choose, shown in bold in the list. Leave it blank and IcomRigControl names the profile for you from its mode and frequency — for example "USB 14.074.000". If a name is already taken, the program adds " (2)", " (3)", and so on, so names never clash. |
+| **Frequency** | The dial frequency. The box sits next to a **MHz** label, so type it in megahertz with a dot — for example **14.074** for 14.074 MHz. The full grouped form **14.074.000** works too. See "Typing a Frequency" below for the exact rules. |
+| **Mode** | The radio mode to switch to, chosen from the drop-down: LSB, USB, CW, CW-R, RTTY, RTTY-R, AM, FM, or DV (D-STAR, IC-705 only). For digital modes that ride on a sideband — FT8, PSK31, RTTY on audio — pick **USB**. |
+| **Filter** | Which receive filter width to select, from the drop-down: **0** means "leave the filter alone" (the usual choice), while **1**, **2**, or **3** switch the radio to FIL1, FIL2, or FIL3 — whatever widths you set up in the radio's own menus. |
+| **Note** | Optional free text, shown after the frequency in the list — a reminder like "FT8 dial frequency" or "club net". |
+
+
+## Typing A Frequency
+
+The **Frequency** box reads what you type using one simple, unambiguous rule, so you never have to guess which number means what:
+
+| What you type | How it is read | Example |
+| --- | --- | --- |
+| A number with one dot | Megahertz (MHz) — the normal way to type it | **14.074** means 14.074 MHz |
+| A grouped display with two dots | The full MHz.kHz.Hz grouped form | **14.074.000** also means 14.074 MHz |
+| A plain number with no dot | Plain hertz (Hz) | **14074000** means 14.074 MHz |
+
+> **Just use MHz with a dot.** — The box shows a faint hint of **14.074** for a reason — a single dot, read as megahertz, is how operators normally type a frequency and the easiest to get right. The grouped and plain-hertz forms are there if you prefer them, but you never need them.
+
+
+## Three Ways To Add A Profile
+
+Under the form are three buttons, each a different way to build your list:
+
+| Button | What it does | When to use it |
+| --- | --- | --- |
+| **Add profile** | Creates a profile from what you typed in the form — name, frequency, mode, filter, and note. If the frequency box is blank or unreadable, it reminds you to type one. | When you know the exact frequency and mode you want to save. |
+| **Save current radio setup** | Captures the radio's **current** frequency and mode as a new profile, right now. Type a name first if you want one; otherwise it auto-names it. The filter is left at 0. | When you have tuned to a good spot on the radio and want to remember it without retyping the numbers. |
+| **Add starter FT8 presets** | Adds four ready-made FT8 profiles (see below). It skips any whose name you already have, so clicking it twice does no harm. | When the window is empty and you want a few useful entries to start from. |
+
+> **Everything saves itself.** — Every profile you add, and every one you delete, is written to disk the moment you make the change. There is no Save button for the list — your profiles are simply there again the next time you open IcomRigControl.
+
+
+## Applying And Deleting A Profile
+
+Each row in the list shows the profile's **Name** in bold and, underneath it in a blue monospace line, a plain summary — the frequency in MHz, the mode, the filter if any (shown as "FIL2", for example), and your note. Two buttons sit on the right of each row:
+
+- **Apply** — tunes the radio to that profile immediately. It sets the frequency, then the mode, then the filter if the profile specifies one. The green status line at the bottom confirms what it did. Applying a profile only **receives** — it never keys the transmitter — so it is always safe to click.
+- **Delete** — removes that profile from the list. It is gone at once; there is no undo, but you can always add it again with the form or **Save current radio setup**.
+
+> **Apply is always receive-only.** — Applying a profile changes only the frequency, the mode, and (optionally) the filter. It does not transmit, and it does not depend on whether Receive-Only (TX-Inhibit) is switched on. You can click **Apply** freely without any risk of accidentally putting the radio on the air.
+
+
+## The Starter FT8 Presets
+
+If you are new to the window, **Add starter FT8 presets** gives you four ready-made profiles for the standard **FT8** dial frequencies, all in **USB**:
+
+| Name | Frequency | Mode |
+| --- | --- | --- |
+| **40m FT8** | 7.074 MHz | USB |
+| **20m FT8** | 14.074 MHz | USB |
+| **15m FT8** | 21.074 MHz | USB |
+| **10m FT8** | 28.074 MHz | USB |
+
+These are the conventional FT8 calling frequencies used worldwide, and they each carry the note "FT8 dial frequency". They are only a convenient starting point — once they are in your list you can edit, rename, or delete them like any other profile, and add your own for the bands and modes you actually use.
+
+> **Check your privileges first.** — The starter frequencies are the standard FT8 dial frequencies, but they know nothing about your license class or your region's band plan. Before you transmit anywhere, confirm you are allowed to operate on that frequency and mode.
+
+
+## Honest Limitations
+
+Operating profiles are a deliberately simple tool, and it helps to know their edges:
+
+- A profile stores a frequency, a mode, and an optional filter — **not** every radio setting. It does not change power, passband edges, tones, or menu items. It is a fast way to get to a spot, not a full station snapshot.
+- The **Mode** drop-down lists only the modes the radio actually understands: LSB, USB, CW, CW-R, RTTY, RTTY-R, AM, FM, and DV. Picking from the list (rather than typing a mode) guarantees the radio will accept it; DV applies only to the IC-705.
+- **Save current radio setup** needs the radio connected and tuned. If the program has not read a frequency yet, the status line tells you to connect first, and nothing is saved.
+- There is no undo on **Delete**. The change is immediate, so delete carefully — though re-adding a profile takes only a few seconds.
+
+
+## Troubleshooting
+
+- **"Clicking Apply does nothing."** The radio may not be connected. Confirm it is connected on the main dashboard (you should see the frequency change there when a profile applies), and read the green status line at the bottom of the window — it reports any error by name.
+- **"Enter a frequency, for example 14.074."** The **Frequency** box was blank or unreadable when you clicked **Add profile**. Type the frequency in MHz with a dot, such as **14.074**, then click **Add profile** again.
+- **"No current frequency yet — connect to the radio first."** You clicked **Save current radio setup** before the program had read a frequency from the radio. Connect and tune the radio so the dashboard shows a frequency, then click **Save current radio setup** again.
+- **"The mode did not change."** Choose the mode from the **Mode** drop-down rather than typing it — the list only offers modes the radio supports. If you applied a DV profile on an IC-7300 or IC-7300MK2, note that DV (D-STAR) works only on the IC-705.
+- **"My starter presets did not appear."** **Add starter FT8 presets** skips any whose name you already have, so if "40m FT8" and the others are already in your list, nothing is added and the status line says so.
+- **"A profile I deleted is gone."** Delete is immediate and has no undo. Add it again with the form, or use **Save current radio setup** if you are tuned there right now.
+
+The next chapter covers Alerts — rules that watch the radio's meters and warn you on-screen, by phone, or by voice the moment a value crosses a limit you set.
+
+
+# 46. Alerts (Meter Watch Rules)
+
+*Rules that watch a radio meter and warn you — on screen, on your phone, or out loud — the moment a value crosses a limit you set.*
+
+> **In a nutshell** — An **alert rule** watches one of the radio's meters and tells you the instant a value crosses a limit you choose — a rising Standing Wave Ratio, a sagging battery, a strong signal. It can warn you three ways at once: a message **on-screen**, a push to your **phone**, or a **spoken** announcement. Open the window with the **Alerts** button in the **TOOLS & SETUP** group of the toolbar, fill in the **Add a rule** form, and click **Add rule**. Alert rules only *watch and warn* — they never key the transmitter or change a single radio setting.
+
+
+## What An Alert Rule Is
+
+An alert rule is a little watcher you set up once and forget. You tell it which meter to watch, which direction to care about, and the number that matters — for example, "tell me when the **Standing Wave Ratio (SWR)** reaches 2.0 or higher." From then on, IcomRigControl keeps an eye on that meter in the background. The moment the value crosses your limit, it fires the alert and tells you however you asked to be told.
+
+You can have as many rules as you like, each watching a different meter or the same meter with a different limit. Rules keep working whether or not the Alerts window is open, because the watching happens in the background, not in the window.
+
+
+## Alerts Versus The SWR Guard
+
+IcomRigControl has a second, separate safety feature called the **SWR guard** (in **Settings**, under Protection). It is important not to confuse the two.
+
+> **A rule warns you; the SWR guard protects the radio.** — The **SWR guard** is a safety cutout: if SWR climbs dangerously high while you are transmitting, it instantly unkeys the radio and blocks transmit to protect the finals (the output transistors). An **alert rule** does not touch the radio at all — it only notifies you. Use the SWR guard to *protect* the radio, and an alert rule to *keep an eye* on anything you care about. They are independent; you can run both.
+
+
+## Opening The Window
+
+On the toolbar across the top of the dashboard, find the **TOOLS & SETUP** group and click **Alerts**. A window titled **Alerts** opens. It has four parts, top to bottom: a short explanation, an **Add a rule** form, your list of rules, and an **Alerts fired this session** log that fills in as rules trigger. A green status line sits at the very bottom and reports what just happened.
+
+> _[Figure: The Alerts window: the Add a rule form (Name box, the When metric and comparison drop-downs, threshold box, the On-screen / Phone / Voice notify toggles, Cooldown (s) box, Message box, and the Add rule and Add starter rules buttons), the scrolling rule list with each row's Enable/Disable and Delete buttons, and the Alerts fired this session log at the bottom.]_
+
+The window is non-modal — leave it open beside the dashboard, or close it; your rules keep working either way.
+
+
+## What A Rule Holds
+
+The **Add a rule** form at the top of the window has one box or control for each part of a rule. Here is what each one means.
+
+| Control | What it means |
+| --- | --- |
+| **Name** | A label you choose, shown in bold in the list. Leave it blank and IcomRigControl names the rule after the meter it watches (for example "SWR"). The box even hints "e.g. High SWR (optional — auto-named)". |
+| **When** (first drop-down) | Which meter value to watch. The choices are listed in the next section. |
+| **When** (second drop-down) | The comparison: **at or above  ≥** fires when the value rises to the threshold or higher; **at or below  ≤** fires when it falls to the threshold or lower. |
+| **Threshold** (the box after the drop-downs) | The number the value is compared against — for example 2.0 for an SWR rule, or 11.0 for a low-supply-voltage rule (in volts). Type a plain number; the box shows a faint 2.0 as a hint. |
+| **Notify** | How you want to be told, one or more of three toggles: **On-screen**, **Phone**, and **Voice**. Turn on any combination. |
+| **Cooldown (s)** | The shortest time, in seconds, before the same rule can fire again. This stops a value hovering right at the limit from alerting over and over. The box hints 60; that is the default if you leave it blank or type something that is not a number. |
+| **Message** | Optional free text shown and spoken when the rule fires. Leave it blank and IcomRigControl writes a plain-language line for you, such as "SWR at or above 2.0 — now 2.3". |
+
+
+## The Meters You Can Watch
+
+The first **When** drop-down lists the seven meter values a rule can watch. These are the same readings the dashboard meters show.
+
+| Choice (as shown) | What it watches |
+| --- | --- |
+| **SWR** | Standing Wave Ratio — how well the antenna is matched. A rising SWR warns of an antenna or feedline problem. |
+| **Signal (dBm)** | Received signal strength in decibels-milliwatts. Useful for catching a strong signal appearing on a quiet band. |
+| **S-meter (S-units)** | Received signal strength on the traditional S-unit scale (S1 through S9 and beyond). |
+| **Power (%)** | Transmit power output, as a percentage of full power. |
+| **ALC** | Automatic Level Control — the radio's own drive-level reading on transmit. High ALC can mean you are overdriving. |
+| **Supply voltage** | The radio's DC supply voltage. A sagging value warns of a weak battery or power supply. |
+| **Current draw** | The current the radio is pulling, in amps. |
+
+
+## How A Rule Fires
+
+A rule fires **once** when the value first crosses into the alerting range — not continuously while it stays there. For example, an "SWR at or above 2.0" rule fires the instant SWR climbs past 2.0. It will not fire again until SWR has dropped back below 2.0 and then crossed up again (and never sooner than the cooldown allows). This is deliberate: you get told when something *changes*, without a storm of repeat alerts while the condition lingers.
+
+Plainly: the rule arms itself when the value is on the safe side of the limit, fires when the value crosses to the other side, then re-arms once the value comes back. The **Cooldown (s)** value is a backstop on top of that — even after a cross-and-return, the same rule will not fire again until the cooldown seconds have passed.
+
+> **Disabling a rule re-arms it.** — If you switch a rule off and back on, it starts fresh — it re-arms, so it will fire the next time the value crosses the limit even if the value was already over the limit when you re-enabled it.
+
+
+## The Three Ways To Be Told
+
+Each rule's **Notify** toggles decide how you hear about it. You can turn on any combination of the three.
+
+- **On-screen** shows the alert on the main dashboard's status line with a bell. This needs nothing set up — it always works.
+- **Phone** sends a push notification through **ntfy** (a free, no-signup push service). You must first turn on push in **Settings** and set your ntfy topic there, and install the ntfy app on your phone subscribed to that same topic. If push is off or no topic is set, a Phone alert simply does nothing — the on-screen and voice parts still work.
+- **Voice** speaks the alert aloud. This uses the same **Voice** announcements feature as the rest of the app, so the Voice toggle (by the dashboard clock) must be on with its alerts option enabled, and your computer must have a working text-to-speech voice.
+
+> **Phone and Voice need their features switched on elsewhere.** — A Phone alert needs **Settings** → push turned on with a topic. A Voice alert needs the **Voice** feature on. Without those, the matching notify choice silently does nothing — the rule still fires and still shows on-screen, but the phone stays quiet or the computer stays silent. Turn those features on first if you want those channels.
+
+
+## Adding And Managing Rules
+
+Fill in the form, then use the buttons underneath it.
+
+| Button | What it does |
+| --- | --- |
+| **Add rule** | Creates a rule from what you typed. If the threshold box is blank or not a number, it reminds you instead and no rule is added. |
+| **Add starter rules** | Adds two ready-made, editable rules (see the next section). It skips any whose name you already have. |
+
+Each row in the rule list shows the rule's **Name** in bold and, underneath in blue, a plain-language summary of what it watches and how it notifies — for example "SWR ≥ 2 → on-screen + voice." A rule you have switched off also shows "(disabled)" in gray. Two buttons sit on the right of each row:
+
+- **Disable** / **Enable** — switches the rule off or on without deleting it. The button reads **Disable** when the rule is on and **Enable** when it is off. A disabled rule never fires.
+- **Delete** — removes the rule for good. There is no undo, but you can always add it again.
+
+> **Changes save and apply instantly.** — Every add, delete, enable, or disable is saved automatically and pushed to the live watcher right away. You do not have to restart the app, and your rules are still there the next time you open it.
+
+
+## Starter Rules
+
+If you are not sure where to begin, click **Add starter rules**. IcomRigControl adds two sensible rules you can then edit freely:
+
+| Rule | What it does |
+| --- | --- |
+| **High SWR** | Fires when SWR reaches 2.0 or higher. Notifies on-screen and by voice, with a 30-second cooldown. |
+| **Low supply voltage** | Fires when the supply voltage falls to 11.0 volts or lower. Notifies on-screen and by phone, with a 120-second cooldown. |
+
+> **These numbers are starting points, not rules of physics.** — The starter thresholds assume a nominal 12-volt station and a 2-to-1 SWR concern. They are operator *preferences*, not claims about your particular radio's limits. Edit them to taste — your setup may call for different numbers.
+
+
+## The Fired-Alerts Log
+
+Near the bottom of the window is a box labeled **Alerts fired this session**. Each time any rule fires, a line is added here, newest at the top, showing the local time and the alert text — for example "14:32:07  High SWR (2.3)." It is a running record of what has tripped while the app has been open, handy for spotting a meter that keeps flapping. The log holds the most recent couple of hundred entries and clears when you close and reopen the app.
+
+
+## Honest Limitations
+
+- Alert rules watch the radio's **meters**, which the app reads only a few times a second. A very brief spike between readings can be missed — this is a monitor, not a protection circuit. For transmit safety, rely on the SWR guard, which acts on the radio.
+- Threshold values are your own preferences; the starter values assume a 12-volt station and a 2-to-1 SWR concern. Your radio and setup may call for different numbers.
+- Meter *scaling* — the exact numbers behind SWR, ALC, dBm, and so on — depends on the radio. Alerts on "crosses a level" are reliable, but treat an exact ALC or dBm figure as approximate until you have confirmed it against your own hardware.
+- Phone and voice alerts depend on features switched on elsewhere (push with a topic, and the Voice feature). Without them, that notify choice quietly does nothing.
+
+
+## Troubleshooting
+
+- **"A rule never fires."** The value may never actually cross the threshold, the rule may be disabled, or it may still be inside its cooldown. Check the live meter on the dashboard against your threshold, confirm the row does not say "(disabled)", and lower the **Cooldown (s)** value if you are testing.
+- **"It says to enter a threshold number."** The **Threshold** box was blank or unreadable when you clicked **Add rule**. Type a plain number such as 2.0 or 11.0, then click **Add rule** again.
+- **"On-screen alerts appear but my phone gets nothing."** Push is off, no ntfy topic is set, or the phone is not subscribed. In **Settings**, turn on push and set a topic; install the ntfy app and subscribe to that same topic.
+- **"Nothing is spoken for a voice alert."** The **Voice** feature is off, or the computer has no text-to-speech voice. Turn on the **Voice** toggle by the dashboard clock, enable its alerts option, and confirm your operating system has a working voice.
+- **"The same rule keeps alerting over and over."** The cooldown is very short and the value is flapping around the threshold. Raise the **Cooldown (s)** value for that rule, or move the threshold away from where the value normally sits.
+- **"A rule fires but my radio does something unexpected."** That cannot be an alert rule — rules never touch the radio. Check the SWR guard (Settings → Protection), which does act on transmit.
+
+The next chapter covers Backup and Restore — saving your settings and logs to a single file you can keep safe or move to another computer.
+
+
+# 47. Backup and Restore
+
+*Save your settings, logs, reference files, decoded text, and recordings into one ZIP file, and bring them all back later.*
+
+> **In a nutshell** — Open the **Backup and Restore** window from the **Backup & Restore** button in the **TOOLS & SETUP** group. To save a copy of everything, tick the parts you want in **What to include** and click **Create Backup…** — you get one **ZIP** file you can keep on a USB stick or in a cloud folder. To bring it back on a new computer or after a mishap, click **Restore from Backup…** and pick that file. By default a restore only fills in what's missing; turn on **Overwrite my current files** for a true put-it-back-exactly restore.
+
+
+## What Backup And Restore Is For
+
+Everything IcomRigControl remembers lives in one folder on your computer: your settings, your contact logs, the files you have imported, and your recordings. Hard drives fail, computers get replaced, and one wrong click can delete the wrong thing. This window makes a single **ZIP** file (a standard compressed archive, the same kind Windows, macOS, and Linux all open) that holds a copy of that folder, so you can put it somewhere safe and get it all back later.
+
+It is the same "always have a backup plan" habit that good operators keep for their station, applied to the program itself. One file, saved somewhere other than your main computer, means a dead hard drive or a new PC never costs you your logbook.
+
+> **It backs up your data, not the app.** — The backup holds your settings and files — it does not include IcomRigControl itself. On a new computer, install IcomRigControl first (see the Installation Guide), then restore your backup into it.
+
+
+## Opening The Window
+
+On the main dashboard, look at the grouped toolbar across the top. In the **TOOLS & SETUP** group, click **Backup & Restore** (it sits right next to **Settings**). A window titled **Backup and Restore** opens.
+
+Across the window, from top to bottom, you will see: a **Data folder:** line showing where your data lives; a **What to include** box with five toggle buttons; a **Create a backup** box with the **Create Backup…** button; a **Restore from a backup** box with an **Overwrite my current files** toggle and the **Restore from Backup…** button; and a green status line at the very bottom that tells you what happened.
+
+> _[Figure: The Backup and Restore window: the Data folder line at the top, the What to include box with the Settings, QSO logs + CSVs, Reference files, Decoded text, and Recorded audio (large) toggles, the Create Backup… button, the Overwrite my current files toggle with the Restore from Backup… button, and the green status line at the bottom.]_
+
+
+## Where Your Data Lives
+
+At the top of the window is a line that reads **Data folder:** followed by a path, for example `C:\Users\YourName\Documents\IcomRigControl`. That is the exact folder being backed up. You do not have to do anything with this path — it is shown only so you know precisely what is covered.
+
+> **OneDrive is fine.** — On Windows this folder is often inside **OneDrive** (Microsoft's cloud storage) if you have OneDrive turned on. That is fine — the backup works exactly the same way. The path shown on the **Data folder:** line is the real location, wherever it is.
+
+
+## Choosing What To Include
+
+The **What to include** box has five toggle buttons. A button that is lit (highlighted blue) is included in the backup; click it once to turn it off, and click it again to turn it back on. The first four are on when you open the window; the last one, audio, is off. The same tick boxes are read again when you restore, so they control which parts come back as well.
+
+| Button | What it holds | On by default? |
+| --- | --- | --- |
+| Settings | The settings.json file — every preference you have set (callsign, theme, ports, toggles, and saved logins). | Yes |
+| QSO logs + CSVs | The Logs folder: your contact logs in ADIF (Amateur Data Interchange Format, the standard ham-radio log file), your activity CSV (Comma-Separated Values) files, and any exports. This is the data that matters most. | Yes |
+| Reference files | Files you have imported or downloaded: the contest list, the DXCC (DX Century Club) country file (cty.dat), the Super-Check-Partial master call-sign list (MASTER.SCP), and cached satellite orbit data (TLE, Two-Line Element sets). | Yes |
+| Decoded text | The Decoded folder: the CW, RTTY, and PSK text you saved from the decode windows. | Yes |
+| Recorded audio (large) | The Band DVR recordings and per-QSO audio clips. These can be very large (hours of audio), which is why this one is off unless you ask for it. | No |
+
+For an everyday "keep my station safe" backup, leave the four defaults on and audio off — that captures everything that is hard to replace in a small, quick file. If you are moving to a brand-new computer and want absolutely everything, including your recordings, turn **Recorded audio (large)** on too.
+
+> **Audio is off on purpose because it is big.** — Turning on **Recorded audio (large)** can make the backup file hundreds of megabytes or more, and it takes much longer to write. That is expected — it is a lot of audio. Leave it off for a fast everyday backup; turn it on only when you specifically want your recordings included.
+
+
+## Keeping Your Backup Private
+
+The window shows a short reminder in amber text under the toggles, and it is worth taking seriously.
+
+> **A Settings backup can contain saved passwords.** — If **Settings** is included, the backup holds your settings.json exactly as it is stored on your PC — and that can include saved logins such as your QRZ or HamQTH password and the remote-access token. That is perfectly fine for a backup you keep on your own USB stick or drive. But treat the ZIP file as sensitive: do not post a Settings backup on a forum, and do not email it to a stranger. If you need to share a backup, turn **Settings** off first so only your logs and files go along.
+
+
+## Making A Backup, Step By Step
+
+1. Click **Backup & Restore** in the **TOOLS & SETUP** group. The window opens.
+2. In **What to include**, leave the four defaults on (or turn **Recorded audio (large)** on too if you want your recordings).
+3. Click **Create Backup…**. A standard "Save backup as" window appears, with a file name already filled in like `IcomRigControl-backup-20261205-143000.ircbackup.zip`. The numbers are the date and time, so every backup gets its own unique name.
+4. Choose where to save it. A USB (Universal Serial Bus) flash drive, an external drive, or a cloud-synced folder (OneDrive, iCloud Drive, Dropbox) is ideal — the whole point of a backup is that it survives if your computer does not. Click **Save**.
+5. The status line at the bottom turns green and reads something like **Backup complete: 37 file(s), 2.4 MB.** You are done — you now have one file you can copy anywhere.
+
+> **The file is an ordinary ZIP.** — The backup is a normal ZIP archive. You can double-click it to peek inside if you are curious, but you never need to — restoring is always done from this same **Backup and Restore** window, not by unzipping it by hand.
+
+
+## Restoring From A Backup, Step By Step
+
+1. Open **Backup & Restore**.
+2. In **What to include**, tick the parts you want back. For a full restore, leave on everything you need. You can restore just your logs, for example, by turning everything else off.
+3. Decide about **Overwrite my current files** (the toggle in the **Restore from a backup** box) — see the next section for what it does.
+4. Click **Restore from Backup…**. A "Choose a backup to restore" window appears, already filtered to show IcomRigControl backups. Pick your `.ircbackup.zip` file and open it.
+5. The status line reports what happened, for example **Restore complete: 37 file(s), 2.4 MB.  Some changes take effect after you restart IcomRigControl.**
+6. Close and reopen IcomRigControl. Settings and some reference files are read when the program starts, so a restart makes everything take hold cleanly.
+
+> **Close the program on the machine you are restoring to.** — If IcomRigControl is running while you restore, it can overwrite a just-restored file the next time it saves. Close and reopen it after restoring so the restored files are the ones that stick.
+
+
+## Safe Merge Versus Overwrite
+
+The **Overwrite my current files** toggle decides what happens when the backup contains a file you already have. It is off by default, which is the safe choice.
+
+| Overwrite setting | What happens | When to use it |
+| --- | --- | --- |
+| Off (the safe default) | Your current files are kept. Only files that are missing are filled in from the backup. Nothing you have now is changed. | Recovering something you lost without disturbing anything else. |
+| On | Files in the backup replace the matching ones you have now — a true put-it-back-exactly restore. | Setting up a new computer, or deliberately rolling everything back to the way it was. |
+
+When Overwrite is off and the backup holds a file you already have, the status line notes it kept your existing copy (for example, **Kept your existing file (not overwritten)**). That is the safe merge working exactly as intended, not an error.
+
+
+## Honest Limitations
+
+- **It backs up data, not the program.** Install IcomRigControl first on a new PC, then restore.
+- **Audio backups are big.** Including **Recorded audio (large)** can make the file hundreds of megabytes and slow to write.
+- **A restart is needed for settings.** Settings and cached reference files load at startup, so restored settings appear after you restart, not instantly.
+- **Problems come back as notes, not crashes.** If the program hits a file it cannot read or an entry it does not recognize, it skips just that item and lists it in the status line's **Notes** — the backup or restore still finishes. It is built to keep going rather than fail.
+
+> **It protects you from unsafe backups too.** — If a backup file contains an entry that tries to write somewhere outside your data folder, IcomRigControl refuses it on purpose and notes **Skipped an unsafe path in the backup**. Your real files are left untouched. This matters only if you ever open a backup that did not come from IcomRigControl — the ones you make yourself are always safe.
+
+
+## Troubleshooting
+
+- **"That file is not a valid IcomRigControl backup."** You picked a file that is not a backup ZIP, or the file is damaged. Choose the `.ircbackup.zip` file you created earlier with **Create Backup…**.
+- **"The backup is huge / takes a long time."** You have **Recorded audio (large)** turned on. Turn it off for a quick everyday backup; leave it on only when you specifically want your recordings included.
+- **"The status says it kept my existing file."** That is the safe merge working as intended — **Overwrite my current files** was off, so your current file was left alone. Turn **Overwrite my current files** on and restore again if you want the backup's version to replace it.
+- **"Restored settings didn't change anything."** Close and reopen IcomRigControl — settings are read at startup, so they take effect after a restart, not instantly.
+- **"It says it skipped an unsafe path."** The backup contained an entry that tried to write outside your data folder, and IcomRigControl refused it on purpose. Your real files are untouched. Use a backup you made yourself.
+- **"I want my backups somewhere automatic."** Save them into a cloud-synced folder (OneDrive, iCloud Drive, Dropbox). Each backup has a date-and-time name, so new ones sit alongside old ones rather than replacing them.
+- **"The buttons are grayed out."** A backup or restore is already running (the status line shows a "…" message). Wait for it to finish; the buttons come back when it is done.
+
+The next chapters are reference material, starting with the full Settings reference.
+
+
+# 48. Settings Reference
 
 *Every setting in the Settings window, what it does, and what to enter — in one place.*
 
@@ -3831,7 +6107,7 @@ All settings are kept in a single file, **settings.json**, in **Documents → Ic
 The next chapter is a consolidated Troubleshooting & FAQ covering the whole program.
 
 
-# 32. Troubleshooting & FAQ
+# 49. Troubleshooting & FAQ
 
 *The whole program's common problems and questions, gathered in one place.*
 
@@ -3935,7 +6211,7 @@ Find the area your problem falls under and scan its entries — each is a sympto
 The next chapter is a glossary of the ham-radio and program terms used throughout this manual.
 
 
-# 33. Glossary
+# 50. Glossary
 
 *Plain-language definitions of the ham-radio and program terms used in this manual.*
 
@@ -4051,7 +6327,7 @@ The entries are grouped by subject so related terms sit together. Each definitio
 The next chapter covers keyboard and navigation — how to get around the program by keyboard and mouse.
 
 
-# 34. Keyboard & Navigation Reference
+# 51. Keyboard & Navigation Reference
 
 *How to get around the program — honestly, what the keyboard does and doesn't do.*
 
@@ -4144,7 +6420,7 @@ Because the program uses standard UI controls, it inherits your operating system
 The next chapter covers where the program keeps its files, and how to back them up.
 
 
-# 35. Files, Folders & Backups
+# 52. Files, Folders & Backups
 
 *Where the program keeps everything, and how to keep it safe.*
 
@@ -4240,7 +6516,7 @@ A complete backup is simple: copy the whole **Documents → IcomRigControl** fol
 The final chapter lists the open-source components the program is built on, and the credits.
 
 
-# 36. Licenses & Credits
+# 53. Licenses & Credits
 
 *The open-source components the program is built on, the services it uses, and the acknowledgments.*
 

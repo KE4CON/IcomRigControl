@@ -1,0 +1,90 @@
+{
+  "order": 51,
+  "title": "Keyboard & Navigation Reference",
+  "subtitle": "How to get around the program — honestly, what the keyboard does and doesn't do.",
+  "in_this_chapter": [
+    "The short version",
+    "A mouse- and touch-first design",
+    "Standard keys that work everywhere",
+    "Editing text in a field",
+    "Moving between controls",
+    "Entering a frequency quickly",
+    "Navigating between the program's windows",
+    "On a phone or tablet",
+    "What there isn't (yet)",
+    "Accessibility note"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "IcomRigControl is driven mainly by **mouse or touch** — you click buttons and toggles rather than pressing hotkeys. There are **no custom app-wide keyboard shortcuts** at this time. The standard operating-system keys you'd expect in any program still work: Tab to move between controls, Space or Enter to activate the focused one, and the usual text-editing keys (copy, paste, select-all) inside text boxes. This chapter is deliberately honest about that, so you don't go hunting for shortcuts that aren't there."}},
+
+    {"h1": "The Short Version"},
+    {"p": "If you're looking for a table of hotkeys like F5 to send a beacon or Ctrl+L to log — there isn't one. The program is operated by clicking its on-screen controls. What the keyboard gives you is the standard behavior your operating system provides to every application: focus movement with Tab, activation of a focused button, and normal typing and editing inside text fields. This chapter lists exactly those, so you know what you can rely on."},
+
+    {"h1": "A Mouse- and Touch-First Design"},
+    {"p": "Every action in IcomRigControl is a visible, labeled control — a button, a toggle, a dropdown, a text box, or the clickable waterfall. The design goal is that nothing is hidden behind a key combination you'd have to memorize: you can see everything you can do. That makes the program easy to learn and equally usable with a mouse on a desktop or a finger on a touchscreen, including the phone/tablet web remote."},
+    {"callout": {"kind": "note", "label": "Why no hotkeys?", "text": "Keyboard shortcuts are convenient once memorized but add a hidden layer to learn, and they interact awkwardly with the many text fields here (a callsign box, a frequency box, message boxes) where almost every key is legitimate input. A click-driven interface keeps the program approachable, which fits its plain, learn-as-you-go spirit. Custom shortcuts may be added later (see 'What there isn't yet')."}},
+
+    {"h1": "Standard Keys That Work Everywhere"},
+    {"p": "These come from your operating system and the UI framework, and behave as they do in other programs:"},
+    {"table": {
+      "headers": ["Key", "What it does"],
+      "widths": [1.9, 4.6],
+      "rows": [
+        ["Tab", "Move focus to the next control."],
+        ["Shift+Tab", "Move focus to the previous control."],
+        ["Space", "Activate the focused button, or toggle the focused toggle/checkbox-style control."],
+        ["Enter", "Activate the focused (default) button."],
+        ["Arrow keys", "Move within a control — e.g. through a dropdown's items or a number spinner."],
+        ["Esc", "Dismiss a dropdown or, in many windows, cancel the current pop-up."]
+      ]
+    }},
+
+    {"h1": "Editing Text in a Field"},
+    {"p": "Inside any text box (callsign, frequency, message, host/port, and so on) the standard text-editing keys work, using your platform's usual modifier (Ctrl on Windows/Linux, Command on macOS):"},
+    {"table": {
+      "headers": ["Action", "Keys"],
+      "widths": [2.2, 4.3],
+      "rows": [
+        ["Select all", "Ctrl+A (Command+A on macOS)"],
+        ["Copy / Cut / Paste", "Ctrl+C / Ctrl+X / Ctrl+V (Command on macOS)"],
+        ["Undo in the field", "Ctrl+Z (Command+Z on macOS)"],
+        ["Move / select by word", "Ctrl+Arrow, add Shift to select"],
+        ["Home / End", "Jump to the start or end of the text"],
+        ["Backspace / Delete", "Delete left / right of the cursor"]
+      ]
+    }},
+    {"callout": {"kind": "tip", "label": "Paste a frequency or callsign.", "text": "Because normal paste works, you can copy a frequency from a spot, a web page, or another program and paste it straight into the frequency box — handy for jumping to a posted DX frequency. The same goes for pasting a callsign into the logger or a lookup."}},
+
+    {"h1": "Moving Between Controls"},
+    {"p": "If you prefer to keep your hands on the keyboard for a sequence of fields — say filling in the APRS beacon settings, or a logger entry — use **Tab** to step from one field to the next and **Shift+Tab** to step back. When focus lands on a button, **Space** or **Enter** activates it. This lets you work through a form without reaching for the mouse on every field, even though there are no app-specific shortcuts."},
+
+    {"h1": "Entering a Frequency Quickly"},
+    {"steps": [
+      "Click (or Tab to) the frequency box on the dashboard.",
+      "Type the frequency in hertz (for example 14074000), or paste it.",
+      "Click **Set Freq** — or, if the button has focus, press Enter/Space.",
+      "The big readout updates to the new frequency."
+    ]},
+    {"callout": {"kind": "note", "label": "There's no global 'tune' hotkey.", "text": "Setting a frequency is a type-then-click action; there isn't a single keystroke that tunes from anywhere. The fastest routes to a frequency are the frequency box, clicking a DX cluster spot's Tune button, or tapping the waterfall."}},
+
+    {"h1": "Navigating Between the Program's Windows"},
+    {"p": "Most of what you do beyond basic tuning happens in a feature window — the QSO Logger, DX Cluster, CW Decode, Band DVR, and so on — and the way you get around the program is worth understanding, since it's the real 'navigation':"},
+    {"bullets": [
+      "**The dashboard is the hub.** Every feature window is opened from a labeled button on the main dashboard (Settings, QSO Logger, DX Cluster, HF APRS, Band DVR, Remote Audio, Phone / Tablet, Scheduler, Awards, Propagation, Grey Line, and the rest). There's no menu bar to hunt through — the buttons are the map.",
+      "**Windows are non-modal and stay open.** Opening a feature window doesn't lock the dashboard. The main window — with its frequency readout, meters, PTT, and the red transmit-inhibit banner — stays visible and usable alongside whatever you've opened, so you keep sight of the radio's state at all times.",
+      "**You can have several open at once.** Watch the DX Cluster while the QSO Logger and the Band DVR are also open, for instance. Arrange them with your operating system's normal window controls (move, resize, minimize); the program doesn't tile them for you.",
+      "**Closing a feature window just closes that feature** — with two exceptions worth knowing: closing the Phone / Tablet web-remote window stops its server, and the Band DVR keeps monitoring in the background even after you close its window (so per-QSO clips keep saving)."
+    ]},
+    {"callout": {"kind": "tip", "label": "Keep the dashboard where you can see it.", "text": "Because the safety indicators you most need — the transmit-inhibit banner, the SWR reading, the TX light, the ID-timer reminder — all live on the dashboard, position your feature windows so the dashboard stays at least partly visible. That way a problem is never hidden behind another window while you transmit."}},
+
+    {"h1": "On a Phone or Tablet"},
+    {"p": "The web remote (phone/tablet) is touch-first by nature: you tap buttons, tap the waterfall to tune, tap Listen, and hold the Talk button. Your phone's on-screen keyboard appears when you tap into a text field. There are no special gestures to learn beyond tap and hold — the same see-everything philosophy as the desktop."},
+
+    {"h1": "What There Isn't (Yet)"},
+    {"callout": {"kind": "note", "label": "Custom shortcuts are a possible future addition.", "text": "As of this version there are no program-defined hotkeys (no 'press B to beacon,' no function-key bank). If dedicated shortcuts for common actions would help your operating — for example a key to send a beacon, log a QSO, or toggle transmit-inhibit — that's a reasonable future enhancement. For now, this chapter reflects the program exactly as it is: click-and-touch driven, with standard system keys for navigation and text editing."}},
+
+    {"h1": "Accessibility Note"},
+    {"p": "Because the program uses standard UI controls, it inherits your operating system's accessibility support: focus moves with Tab so the interface is navigable without a mouse, and controls are standard types that assistive technologies can recognize. If you rely on larger text or a screen reader, use your operating system's accessibility settings; the program's windows scroll and resize to accommodate larger system text."},
+    {"p": "The next chapter covers where the program keeps its files, and how to back them up."}
+  ]
+}

@@ -8,6 +8,31 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-05
 
+### MT63 Receive — decode MT63 off the air (Wave 1)
+
+Added an **MT63 Receive** button (DECODE & KEYER group) — the off-air receive companion to MT63 Transmit.
+
+- **Blind acquisition.** MT63 carries no start-of-message marker, so the receiver finds the signal itself:
+  a matched-filter energy search over one symbol period recovers the 64-tone symbol timing, and squaring
+  the differential-BPSK (the classic trick that removes the 0/π data phase) measures and corrects the
+  carrier offset — capture range about ±SymbolRate/4 (±2.5 Hz at 1000 Hz BW). Then it streams: each whole
+  symbol is correlated as it arrives, differentially detected, and fed to the existing `Mt63Decoder`
+  (Walsh/interleave), emitting printable text.
+- **Match the sender.** As with transmit, you only pick **Bandwidth** (500/1000/2000) and **Interleave**
+  (Short/Long) to match the station; a **LOCKED** indicator and a tuning hint show when it is copying.
+- **Save** writes the decoded text to `Documents/IcomRigControl/Decoded`.
+- **Receive-only** — nothing here keys the radio. New `Mt63Receiver` (CivEngine, stateful streaming
+  acquisition + decode) and `Mt63ReceiveService` (Services), plus the receive view/window. The carrier
+  phase reference is stream-absolute so trimming the live buffer between symbols can't rotate the
+  differential (the subtle bug found and fixed during the chunked-streaming test). Decoding is grounded on
+  SP9VRC's MT63 code as carried in fldigi and verified by decoding the app's own signal after lead-in
+  silence, in live-sized chunks, and with a deliberate ~2 Hz tuning offset. **Honest limitation:** locks
+  once and holds (no steady-state re-tracking yet), one signal at a time, and a real over-the-air receive
+  is the final confirmation (hardware session).
+- 9 new tests (5 blind-acquire round-trips across 500/1000/2000 BW × 44.1/48k + long interleave; carrier-
+  offset measure+correct; chunked streaming; silence rejection; live service). Full suite **1053 green**;
+  0-warning build; no new NuGet. User Manual new Chapter 29. _(Wave 1; PR pending.)_
+
 ### SSTV Receive — receive and display pictures off the air (Wave 1)
 
 Added an **SSTV Receive** button (DECODE & KEYER group) — the off-air receive companion to SSTV Transmit.

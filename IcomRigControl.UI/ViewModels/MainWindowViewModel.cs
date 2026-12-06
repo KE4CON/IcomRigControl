@@ -1063,6 +1063,18 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     }
 
     [RelayCommand]
+    private void OpenMt63Receive()
+    {
+        var mt63ViewModel = new Mt63ReceiveViewModel(_settingsService);
+        var mt63Window = new Views.Mt63ReceiveWindow
+        {
+            DataContext = mt63ViewModel
+        };
+        mt63Window.Closed += async (_, _) => await mt63ViewModel.DisposeAsync();
+        mt63Window.Show();
+    }
+
+    [RelayCommand]
     private void OpenSstvReceive()
     {
         var sstvViewModel = new SstvReceiveViewModel(_settingsService);

@@ -1,0 +1,68 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:IcomRigControl.UI.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="680" d:DesignHeight="520"
+        x:Class="IcomRigControl.UI.Views.Mt63ReceiveWindow"
+        x:DataType="vm:Mt63ReceiveViewModel"
+        Title="MT63 Receive"
+        Width="680" Height="520"
+        Background="#1a1a1a">
+
+    <Grid RowDefinitions="Auto,*,Auto" Margin="16">
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8" Margin="0,0,0,10">
+            <Button Content="Start" Command="{Binding StartReceiveCommand}"
+                    IsEnabled="{Binding !IsReceiving}"
+                    Background="#2a2a2a" Foreground="White" Padding="12,6">
+                <Button.Styles>
+                    <Style Selector="Button:pointerover /template/ ContentPresenter">
+                        <Setter Property="Background" Value="#00ff88"/>
+                        <Setter Property="TextBlock.Foreground" Value="Black"/>
+                    </Style>
+                </Button.Styles>
+            </Button>
+            <Button Content="Stop" Command="{Binding StopReceiveCommand}"
+                    IsEnabled="{Binding IsReceiving}"
+                    Background="#5a2a2a" Foreground="White" Padding="12,6">
+                <Button.Styles>
+                    <Style Selector="Button:pointerover /template/ ContentPresenter">
+                        <Setter Property="Background" Value="Red"/>
+                        <Setter Property="TextBlock.Foreground" Value="White"/>
+                    </Style>
+                </Button.Styles>
+            </Button>
+            <Button Content="Clear" Command="{Binding ClearCommand}"
+                    Background="#2a2a2a" Foreground="White" Padding="12,6"/>
+            <Button Content="Save…" Command="{Binding SaveCommand}"
+                    Background="#2a2a2a" Foreground="White" Padding="12,6"
+                    ToolTip.Tip="Save the decoded text to a file you can open and print."/>
+
+            <TextBlock Text="Bandwidth" Foreground="Gray" VerticalAlignment="Center" Margin="10,0,0,0"/>
+            <ComboBox ItemsSource="{Binding Bandwidths}" SelectedItem="{Binding SelectedBandwidth}"
+                      Width="90" IsEnabled="{Binding !IsReceiving}"
+                      ToolTip.Tip="Must match the sending station: 500, 1000, or 2000 Hz. Set before Start."/>
+
+            <TextBlock Text="Interleave" Foreground="Gray" VerticalAlignment="Center" Margin="8,0,0,0"/>
+            <ComboBox ItemsSource="{Binding Interleaves}" SelectedItem="{Binding SelectedInterleave}"
+                      Width="90" IsEnabled="{Binding !IsReceiving}"
+                      ToolTip.Tip="Must match the sending station: Short (32) or Long (64). Set before Start."/>
+        </StackPanel>
+
+        <Border Grid.Row="1" Background="#0d0d0d" CornerRadius="6" Padding="10">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <TextBlock Text="{Binding DecodedText}" Foreground="#e0e0e0"
+                           FontFamily="Courier New" FontSize="18" TextWrapping="Wrap"/>
+            </ScrollViewer>
+        </Border>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="16" Margin="0,10,0,0">
+            <TextBlock Text="{Binding LockStatus}" Foreground="#00ff88"
+                       VerticalAlignment="Center" FontWeight="Bold" FontSize="13"/>
+            <TextBlock Text="{Binding TuningHint}" Foreground="#9ad" VerticalAlignment="Center" FontSize="12"/>
+            <TextBlock Text="{Binding Status}" Foreground="Gray" FontSize="12"
+                       TextWrapping="Wrap" VerticalAlignment="Center"/>
+        </StackPanel>
+    </Grid>
+</Window>

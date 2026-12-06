@@ -35,8 +35,9 @@
 26. CW Trainer (Learn Morse by Sound)
 27. CW Send Trainer (Practice Sending, Graded Strictly)
 28. SSTV Receive (Receive and Display Pictures)
-29. Field / EMCOMM Deployment Notes
-30. Revision History
+29. MT63 Receive (Decode Off the Air)
+30. Field / EMCOMM Deployment Notes
+31. Revision History
 
 ---
 
@@ -2056,7 +2057,79 @@ On the main dashboard, in the **DECODE & KEYER** group, click **SSTV Receive**. 
 
 ---
 
-## 29. Field / EMCOMM Deployment Notes
+## 29. MT63 Receive (Decode Off the Air)
+
+**Quick version:** This is the receive half of MT63 — now IcomRigControl can **decode** MT63 text off the air, not just send it. Open the **MT63 Receive** button in the DECODE & KEYER group on the main dashboard, set your radio to Upper Sideband (USB), set **Bandwidth** and **Interleave** to match the station you are listening to (just as you do when transmitting), tune the signal in, and click **Start**. When the program locks onto the signal the **LOCKED** indicator lights and the decoded text scrolls into the window. Click **Save…** to keep the text as a file you can open and print.
+
+Receiving is the natural companion to the MT63 Transmit window (Chapter 16) and uses the same radio audio the CW, RTTY, PSK, and SSTV readers use — nothing extra to install and no external modem or hardware. Receiving never transmits, so it is always safe to leave running.
+
+### 29.1 What MT63 Receive Does and How It Works
+
+A short vocabulary, in plain words:
+
+- **MT63:** a rugged text-over-radio mode that spreads each character across **64 tones** at once, so it keeps copying even when the band is noisy or part of the signal is wiped out by interference. It is a favorite for EMCOMM (emergency communications) traffic because it is so hard to knock out.
+- **Bandwidth:** how wide the block of 64 tones is — **500, 1000, or 2000 Hz**. A wider signal sends text faster; a narrower one squeezes into less room. Both stations must use the same bandwidth.
+- **Interleave:** how far each character is smeared out in time — **Short** (32 symbols) or **Long** (64). Long interleave rides over longer bursts of noise but adds more delay before text appears. Both stations must use the same setting.
+- **Lock:** MT63 has no "push to start" marker, so the receiver has to find the signal on its own — where its tone grid sits in time and how far off your tuning is — before it can decode. When it has done that it is **locked**, and text begins to appear.
+
+Because MT63 carries no start-of-message marker, the receiver listens continuously and locks onto the signal by itself: it finds the signal's timing, measures how many hertz off your tuning is and corrects it, then copies the text from there on. There is nothing to click at the right moment — just leave it running and it copies whatever MT63 it hears on the frequency you are tuned to.
+
+The three bandwidths, each in Short or Long interleave, are the standard MT63 set and are decoded exactly as every other MT63 program sends them — the tone layout and the error-correction maths are grounded on Pawel Jałocha (SP9VRC)'s original MT63 code as carried in the widely used fldigi program, so IcomRigControl copies the same signals on the air.
+
+### 29.2 Opening the MT63 Receive Window
+
+On the main dashboard, in the **DECODE & KEYER** group, click **MT63 Receive**. A non-modal window opens, so the main dashboard — meters, the waterfall, and the tuning controls you need to find the signal — stays visible beside it. Because the window is non-modal, you can tune the radio on the dashboard while the receive window keeps listening.
+
+### 29.3 The Controls
+
+| Control | What it does |
+|---|---|
+| **Start** | Begins listening to the radio's receive audio and hunting for an MT63 signal to lock onto. |
+| **Stop** | Stops listening. Any text already decoded stays in the window so you can still save it. |
+| **Bandwidth** | 500, 1000, or 2000 Hz. Set this to match the sending station before you click Start (it is locked while receiving). |
+| **Interleave** | Short (32) or Long (64). Set this to match the sending station before you click Start (it is locked while receiving). |
+| **LOCKED / Listening…** (green text) | The lock indicator. "Listening…" while it is still hunting for the signal; "● LOCKED — copying" once it has locked and is decoding. |
+| **Tuning hint** (blue text) | Once locked, shows how far off your tuning is — "On frequency ✓," or for example "Signal is 2 Hz above center." The program corrects small offsets itself; this just tells you how close you are. |
+| **Clear** | Empties the decoded-text area. |
+| **Save…** | Writes the decoded text to a timestamped `.txt` file in your Documents, under `IcomRigControl/Decoded`, ready to open and print. |
+| **Status line** (gray text at the bottom) | Tells you what is happening — which mode it is decoding, when it stopped, and where a saved file went. |
+
+### 29.4 Receiving MT63, Step by Step
+
+1. Put the radio in **USB** (Upper Sideband). MT63 is operated on USB on the HF bands.
+2. Find out (or agree with the other station) the **bandwidth and interleave** being used — commonly **MT63-1000 Long** for EMCOMM nets. Set the **Bandwidth** and **Interleave** boxes to match. If you set them wrong, you will not copy anything, so this is the first thing to check.
+3. Use the **waterfall** on the dashboard to tune the MT63 signal into the audio passband. MT63 looks like a solid rectangular block of tones; aim to sit it squarely in your filter. You do not have to be perfect — the program corrects small tuning errors on its own — but closer is better.
+4. Click **Start**. The indicator reads "Listening…" while it hunts for the signal.
+5. When it locks, the indicator changes to **"● LOCKED — copying"** and text begins to scroll in. The **tuning hint** tells you how far off you were. Because MT63 spreads characters out in time (especially in Long interleave), expect a short delay before text appears after the lock.
+6. Click **Save…** at any time to keep the decoded text. Click **Stop** when you are done.
+
+### 29.5 Where Saved Text Goes
+
+**Save…** writes a plain-text file to `Documents/IcomRigControl/Decoded`, named with the mode and the date and time (for example `MT63_2026-12-05_143212.txt`). You can open it in any text editor or word processor, print it, or attach it to an email. On Windows the Documents folder may be redirected into OneDrive; if you cannot find the file, search your computer for the file name shown in the status line.
+
+### 29.6 Honest Limitations
+
+- **Bandwidth and interleave must match the sender.** There is no auto-detect for these — if your Bandwidth or Interleave is set differently from the sending station, you will copy nothing. Confirm both before you start.
+- **Tune reasonably close.** The program measures and corrects a few hertz of mistuning on its own (about ±2.5 Hz at the 1000 Hz bandwidth, less at 500 Hz and more at 2000 Hz). Beyond that it will not lock, so tune the signal in on the waterfall first.
+- **It locks once and holds.** For this first version the receiver locks onto the signal's timing and frequency once and then copies; it does not continuously re-track a drifting signal. If conditions change a lot and it stops copying, click Stop and Start to re-lock.
+- **One signal at a time.** It locks onto the clearest MT63 signal on the frequency you are tuned to. If several are close together, tune the one you want in cleanly.
+- **A weak or garbled signal gives garbled text.** MT63's error correction is strong, but a very weak or badly interfered signal will still produce wrong characters. This is inherent to copying a weak signal.
+- **Pending a live on-air check.** Decoding is built to the MT63 specification and verified by decoding the app's own transmitted signal — including after lead-in silence, fed in live-sized chunks, and with a deliberate few-hertz tuning error — but copying a real station over the air is the final confirmation and is on the hardware-testing list.
+
+### 29.7 Troubleshooting
+
+| Symptom | What to do |
+|---|---|
+| It never leaves "Listening…" | It is not finding a signal to lock. Check that you actually hear MT63 (a steady block of tones) and that the radio is on USB. Make sure **Bandwidth** and **Interleave** match the sender. Tune the signal into the passband on the waterfall. |
+| It locks but the text is garbage | Almost always a Bandwidth or Interleave mismatch — stop, fix them to match the sending station, and start again. If they are correct, the signal may be too weak or interfered to copy. |
+| Text appears, then stops | The signal may have drifted or faded. Click Stop and Start to re-lock. A fading or drifting signal is harder to hold; try again when it is stronger. |
+| The tuning hint shows a large offset | You are mistuned near the edge of what it can correct. Nudge the radio so the hint reads closer to "On frequency ✓" and it will copy more reliably. |
+| No audio is reaching the decoder | Confirm the receive audio is going to the same input device the other decoders use (the one set in Settings). |
+| I cannot find the saved text file | It is in `Documents/IcomRigControl/Decoded`. On Windows this may be inside OneDrive; search for the file name shown in the status line. |
+
+---
+
+## 30. Field / EMCOMM Deployment Notes
 
 - Resilient local QSO logging is deliberate EMCOMM-style redundancy - your log is never dependent on any external program being available.
 - The headless server mode (section 9) is designed for exactly this kind of deployment: a Pi at the radio, reachable over 44Net/AMPRNet or a local mesh/VPN, with the operator's desktop app connecting remotely.
@@ -2066,8 +2139,9 @@ On the main dashboard, in the **DECODE & KEYER** group, click **SSTV Receive**. 
 
 ---
 
-## 30. Revision History
+## 31. Revision History
 
+2026-12-05: Added Chapter 29, "MT63 Receive (Decode Off the Air)" - a new **MT63 Receive** button in the DECODE & KEYER toolbar group opens a non-modal window that decodes MT63 text off the radio's receive audio, the companion to the MT63 Transmit window (Chapter 16), with no external software or modem. The receiver acquires the signal on its own — it finds the signal's symbol timing and measures and corrects a few hertz of mistuning before copying (MT63 carries no start marker) — so the operator only matches the Bandwidth + Interleave to the sending station and tunes the signal in; a LOCKED indicator and a tuning hint show when it is copying, and text scrolls into the window. **Save…** keeps the text as a .txt file under Documents/IcomRigControl/Decoded. Documents what MT63 receive is and the bandwidth/interleave/lock vocabulary, the Start/Stop/Bandwidth/Interleave controls plus the lock indicator and tuning hint, a step-by-step receive, where saved text goes, the honest limitations (bandwidth/interleave must match, tune within a few Hz, locks once and holds, one signal at a time, weak signal garbles, pending a live on-air check), and a troubleshooting table. Receive-only — it never keys the radio. Decoding is grounded on Pawel Jałocha (SP9VRC)'s MT63 code as carried in fldigi and verified by decoding the app's own signal after lead-in silence, in live-sized chunks, and with a deliberate tuning offset. Chapters 30 (Field / EMCOMM) and 31 (Revision History) renumbered accordingly.
 2026-12-05: Added Chapter 28, "SSTV Receive (Receive and Display Pictures)" - a new **SSTV Receive** button in the DECODE & KEYER toolbar group opens a non-modal window that receives Slow-Scan Television pictures off the radio's receive audio, the companion to the SSTV Transmit window (Chapter 22), with no external software or hardware. It auto-detects the mode from the incoming VIS header (no mode picker), re-aligns each scan line to its own sync pulse, and paints the picture line by line as it arrives; **Save Image…** keeps it as a PNG under Documents/IcomRigControl/SSTV. Documents what SSTV receive is and the sync/VIS vocabulary, the three supported modes (Martin M1, Scottie S1, Robot 36), the Start/Stop/Mode/Progress/Save controls, a step-by-step receive, where saved pictures go, the honest limitations (three modes, one signal at a time, slant not auto-corrected yet, noise shows as picture speckle, pending a live on-air check), and a troubleshooting table. Receive-only — it never keys the radio. Decoding is grounded on the N7CXI Dayton SSTV specification and verified by receiving the app's own test images with the mode hidden. Also corrected the Table of Contents, which was missing the Chapter 27 (CW Send Trainer) entry. Chapters 29 (Field / EMCOMM) and 30 (Revision History) renumbered accordingly.
 2026-12-05: Added Chapter 27, "CW Send Trainer (Practice Sending, Graded Strictly)" - a new **CW Send Trainer** button in the DECODE & KEYER toolbar group opens the sending companion to the CW Trainer. It gives you a target, plays its rhythm, and you key it back — on an on-screen KEY pad or the space bar (keyboard straight key), or on a real straight key / paddle through the sound card — and grades your keying through the **same CW reader the app uses to copy real stations**, so sloppy sending decodes to the wrong letters and is shown honestly, never a free pass. Documents choosing a lesson and input, the speed and target-length controls, step-by-step rounds for both the keyboard and sound-card paths, how and why the grading is strict (standard 3:1 dash-to-dot and 1/3/7 spacing, with a Fist quality score), the honest limitations (no transmit, no keyboard sidetone yet, sound-card path needs a clean tone), and a troubleshooting table. Follows LICW's straight-key-first advice and the Morserino-32 strict-echo model. Chapters 28 (Field / EMCOMM) and 29 (Revision History) renumbered accordingly.
 2026-12-05: Added Chapter 26, "CW Trainer (Learn Morse by Sound)" - a new **CW Trainer** button in the DECODE & KEYER toolbar group opens a sound-first Morse copy trainer built on the Long Island CW Club (LICW) method. It plays characters (never showing the dots and dashes) and you type what you hear; characters are introduced a few at a time in the LICW learning order (BC1 Lessons 1–6, BC2 Lessons 1–9, BC3 review), sent with Farnsworth timing (fast character speed, slower effective speed). Documents choosing a lesson and the "characters so far" display, the three modes (Echo / Groups / Words & signals), the speed and group controls, a step-by-step practice round with Reveal & check and Practice-my-misses, learn-by-sound tips (including LICW's straight-key-first advice for when you later learn to send), the honest limitations (copy trainer only — a strict sending trainer is the planned companion — and the documented LICW source typo correction), and a troubleshooting table. Uses the computer's speakers only; never touches the radio. Chapters 27 (Field / EMCOMM) and 28 (Revision History) renumbered accordingly.

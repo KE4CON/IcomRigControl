@@ -8,6 +8,29 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-05
 
+### Feld-Hell Receive — read Feld-Hell off the air (Wave 1)
+
+Added a **Feld-Hell Receive** button (DECODE & KEYER group) — the off-air receive companion to Feld-Hell Transmit.
+
+- **A picture, not a decode.** Feld-Hell is a fuzzy picture mode with no sync and no character decoder — a
+  human reads the dot raster by eye. So receive is a streaming per-pixel tone measurement (a single-bin
+  Goertzel at the carrier over each 1/245 s slot) with an automatic-gain-control that normalizes each pixel
+  to a grey level. The pixels scroll across a strip drawn **twice-tall** (each 14-row column repeated just
+  below it), so a full line is always readable whatever the vertical alignment — the same approach fldigi uses.
+- **No blind acquisition needed.** Unlike MT63/SSTV there is nothing to lock onto; a tone magnitude is
+  phase-independent, so trimming the internal buffer between audio callbacks can never corrupt anything. A
+  stream-absolute pixel position keeps the grid continuous across trims.
+- **Controls:** Start / Stop / Clear, an editable **Center (Hz)** tone (persisted, reused from the transmit
+  side), and a signal-present hint. There is no Save — it is a picture you read; the manual points to a
+  screenshot. Receive-only — it never keys the radio.
+- **Grounded + verified.** Display timing (245 dots/second, 14 rows per column) is grounded on fldigi's own
+  Feld-Hell figures; the receiver is verified by painting the modulator's own output back onto the strip —
+  a pixel-fidelity round-trip (≥97%, the right bar for a fuzzy mode), an exact chunked-equals-one-shot
+  streaming invariant, recovery after lead-in silence through the AGC, and silence producing no lit pixels.
+- CivEngine `FeldHellReceiver`; Services `FeldHellReceiveService`; UI `FeldHellReceiveViewModel` +
+  `FeldHellReceiveWindow`. 8 tests; 0-warning build; no new NuGet. User Manual ch.30 (Field/EMCOMM → 31,
+  Revision History → 32). PR #69.
+
 ### MT63 Receive — decode MT63 off the air (Wave 1)
 
 Added an **MT63 Receive** button (DECODE & KEYER group) — the off-air receive companion to MT63 Transmit.

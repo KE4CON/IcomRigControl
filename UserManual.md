@@ -36,8 +36,9 @@
 27. CW Send Trainer (Practice Sending, Graded Strictly)
 28. SSTV Receive (Receive and Display Pictures)
 29. MT63 Receive (Decode Off the Air)
-30. Field / EMCOMM Deployment Notes
-31. Revision History
+30. Feld-Hell Receive (Read Text Off the Air)
+31. Field / EMCOMM Deployment Notes
+32. Revision History
 
 ---
 
@@ -1014,7 +1015,7 @@ Transmit always honors the master **TX-Inhibit** safety switch and the **SWR (St
 
 ## 17. Feld-Hell Digital Mode (Transmit)
 
-**Quick version:** Feld-Hell (also written "Feld Hell" or "Hellschreiber") is a wonderfully old-fashioned text mode that does not send letters as data at all - it *paints* them, dot by dot, the way an old fax machine draws a picture. The receiving station's screen shows the letters as little pictures made of dots, which the human eye reads straight off the screen. Because a person reads the picture, Feld-Hell stays readable in noise and interference that can defeat "smarter" modes - there is nothing to decode wrong, you just read it. IcomRigControl can **send** Feld-Hell with no extra software and no external modem. Open the **Feld-Hell Transmit** button in the DECODE & KEYER group on the main dashboard, set your radio to Upper Sideband (USB), type a line, and click **Send**. (Reading Feld-Hell off the air needs a scrolling picture display and is planned for a later version; this release sends it.)
+**Quick version:** Feld-Hell (also written "Feld Hell" or "Hellschreiber") is a wonderfully old-fashioned text mode that does not send letters as data at all - it *paints* them, dot by dot, the way an old fax machine draws a picture. The receiving station's screen shows the letters as little pictures made of dots, which the human eye reads straight off the screen. Because a person reads the picture, Feld-Hell stays readable in noise and interference that can defeat "smarter" modes - there is nothing to decode wrong, you just read it. IcomRigControl can **send** Feld-Hell with no extra software and no external modem. Open the **Feld-Hell Transmit** button in the DECODE & KEYER group on the main dashboard, set your radio to Upper Sideband (USB), type a line, and click **Send**. (Reading Feld-Hell off the air is now available too — see Chapter 30, "Feld-Hell Receive.")
 
 Feld-Hell was invented by Rudolf Hell in the 1920s-30s (the name "Hell" is the inventor's surname, not the English word). A character is drawn on a small grid - 7 dots wide by 7 dots tall - and sent one vertical column at a time, left to right, by switching a single audio tone on and off (on = a dot, off = a gap). This is called **On-Off Keying (OOK)**. The whole thing runs at a steady **245 dots per second**, which works out to about **2.5 characters per second** - deliberately slow and sturdy. Feld-Hell is about as wide as a narrow CW (Morse) signal, so it is a polite, narrow mode.
 
@@ -1041,7 +1042,7 @@ Transmit always honors the master **TX-Inhibit** safety switch and the **SWR (St
 
 ### 17.3 Honest limitations
 
-- **Transmit only, for now.** This release sends Feld-Hell; reading it off the air (which needs a scrolling picture display) is a planned later version. You can call CQ and send on a Feld-Hell frequency today, but you will need another program (or a later IcomRigControl update) to see what comes back.
+- **This chapter is the transmit side.** Reading Feld-Hell off the air is covered separately in Chapter 30, "Feld-Hell Receive" — open that window alongside this one to both send and read on a Feld-Hell frequency.
 - **Send is whole-buffer.** Clicking Send transmits the text you've typed as one over; it is not yet a live "type while transmitting" terminal.
 - **Keep the drive low.** As with every audio mode, set the computer's output and the radio's audio-input gain so the radio's ALC (Automatic Level Control) is barely moving. Feld-Hell's clean, narrow signal depends on low, undistorted drive; over-driving it makes the dots smear and the text hard to read at the far end.
 
@@ -2129,7 +2130,77 @@ On the main dashboard, in the **DECODE & KEYER** group, click **MT63 Receive**. 
 
 ---
 
-## 30. Field / EMCOMM Deployment Notes
+## 30. Feld-Hell Receive (Read Text Off the Air)
+
+**Quick version:** This is the receive half of Feld-Hell — now IcomRigControl can **show** the letters off the air, not just send them. Open the **Feld-Hell Receive** button in the DECODE & KEYER group on the main dashboard, set your radio to Upper Sideband (USB), tune the Feld-Hell signal so its tone sits at the **Center** frequency shown (1500 Hz by default), and click **Start**. The text scrolls across a strip as a picture, and you read it with your own eyes — Feld-Hell is a picture mode, so there is no "decoded text" to copy and nothing to type.
+
+Receiving is the natural companion to the Feld-Hell Transmit window (Chapter 17) and uses the same radio audio the CW, RTTY, PSK, MT63, and SSTV readers use — nothing extra to install and no external modem or hardware. Receiving never transmits, so it is always safe to leave running.
+
+### 30.1 What Feld-Hell Receive Does and How It Works
+
+A short vocabulary, in plain words:
+
+- **Feld-Hell:** a "fuzzy" picture text mode. Instead of sending letters as data to be decoded, it *paints* each letter as a little pattern of dots, the way an old fax machine draws a picture, by switching a single audio tone on and off. Because a person reads the picture, Feld-Hell stays readable in noise that defeats "smarter" modes — there is nothing to decode wrong, you just read it.
+- **Center (frequency):** the audio pitch, in Hertz (Hz), that the dots are keyed on. Tune the radio so the signal's tone lands on this value. The common default is **1500 Hz**.
+- **The strip:** the scrolling grey picture the letters appear on. Newest dots come in on the right and scroll left, exactly like a ticker tape.
+- **Signal present:** a simple hint that a clear tone is being heard — it is not a "lock" (Feld-Hell has nothing to lock onto), just a sign that something is coming in.
+
+Feld-Hell has **no sync and no character decoder** — that is the whole point of the mode. So "receiving" is simply measuring how strong the tone is in each tiny time slot (245 of them per second), turning that into light or dark, and scrolling it across the strip. The strip is drawn **twice-tall** — each line of text is painted once and then repeated just below it — so that however the dots happen to line up top-to-bottom, a full, readable line always appears in one of the two bands. This is the same trick the popular fldigi program uses, and it is why you never have to adjust any vertical alignment by hand.
+
+Why go to the trouble of a mode a computer cannot even read for you? Because a human eye is a remarkably forgiving decoder. A "smart" digital mode has to get every bit right or it prints nothing; Feld-Hell just paints dots, and your brain fills in a letter even when several dots are missing or smeared by noise. That makes it one of the most reliable ways to pass short text — a call sign, a signal report, a quick message — when the band is poor and faster modes have given up. It is also narrow (about as wide as a Morse signal) and completely self-contained here: the same radio audio that feeds the CW, RTTY, PSK, and MT63 readers feeds this window, with nothing else to install.
+
+One more thing worth knowing: because the program is not trying to recognize letters, it never "guesses wrong." What you see on the strip is exactly the pattern of tone-strong and tone-weak moments it heard. A clean signal paints crisp, dark letters on a light background; a weak one paints fainter, grainier letters. There is no hidden interpretation step that can turn a good signal into wrong text — the honesty of the picture is part of why experienced operators trust the mode.
+
+### 30.2 Opening the Feld-Hell Receive Window
+
+On the main dashboard, in the **DECODE & KEYER** group, click **Feld-Hell Receive**. A non-modal window opens, so the main dashboard — meters, the waterfall, and the tuning controls you need to find the signal — stays visible beside it. Because the window is non-modal, you can tune the radio on the dashboard while the receive window keeps listening.
+
+### 30.3 The Controls
+
+| Control | What it does |
+|---|---|
+| **Start** | Begins listening to the radio's receive audio and painting the strip. |
+| **Stop** | Stops listening. Whatever is on the strip stays visible. |
+| **Clear** | Wipes the strip clean so you can start a fresh line. |
+| **Center (Hz)** | The audio pitch the Feld-Hell tone sits on — 300 to 3000 Hz, 1500 Hz by default. Tune the radio so the signal lands here; the value is saved as your default. It is locked while receiving. |
+| **Signal present / No signal** (green text) | A hint that a clear tone is being heard. It is not a lock — just a sign that something is coming in. |
+| **The strip** (light panel) | The scrolling picture of the incoming text. Read the letters off it by eye. |
+| **Status line** (green text at the bottom) | Tells you what is happening — listening, stopped, or any problem starting up. |
+
+### 30.4 Receiving Feld-Hell, Step by Step
+
+1. Put the radio in **USB** (Upper Sideband). Feld-Hell is operated on USB on every band.
+2. Set the **Center (Hz)** box to the tone you expect — **1500 Hz** is the usual value. You do not have to be exact, because a human reads the picture; close is good enough.
+3. Use the **waterfall** on the dashboard to tune the Feld-Hell signal in. It is a narrow signal, about as wide as a CW (Morse) note; aim to put its tone at the Center pitch you set.
+4. Click **Start**. The strip begins scrolling. When a clear signal is present the hint reads **"Signal present."**
+5. **Read the letters off the strip** as they scroll by. If the letters look too high or too low, that is normal — the strip is drawn twice-tall so a full line is always readable in one band or the other.
+6. Click **Clear** to wipe the strip for a fresh line, or **Stop** when you are done.
+
+### 30.5 There Is No "Save" — and Why
+
+Feld-Hell receive deliberately has no Save button. Unlike the CW, RTTY, PSK, and MT63 readers — which produce actual text that can be written to a file — Feld-Hell never turns the picture into letters inside the program; **you** are the reader. There is nothing in text form to save. If you want to keep what you saw, use your operating system's screenshot feature to capture the strip (on Windows, press the **Windows key + Shift + S**).
+
+### 30.6 Honest Limitations
+
+- **It shows a picture; it does not type text.** There is no decoded-text box and no Save-to-file, by design — Feld-Hell is read by eye. This is not a missing feature; it is how the mode works.
+- **Tune the tone onto Center.** The receiver listens on the one Center pitch you set. If the signal's tone is well away from it, the dots will be faint or missing — tune it in on the waterfall.
+- **Noise shows as speckle.** A weak or noisy signal paints grainy dots, exactly as it does in every Feld-Hell program. A clear signal reads cleanly; a poor one you squint at — which is still often more readable than a "smart" mode gives up on.
+- **One signal at a time.** It paints whatever tone sits on the Center frequency. If several signals are close, tune the one you want onto Center.
+- **Pending a live on-air check.** The display is built to the Feld-Hell timing (245 dots/second, 14 rows per column) grounded on fldigi's own figures, and verified by painting the app's own transmitted signal back onto the strip — one shot, in live-sized chunks, and after lead-in silence through the automatic gain control. Reading a real station over the air is the final confirmation and is on the hardware-testing list.
+
+### 30.7 Troubleshooting
+
+| Symptom | What to do |
+|---|---|
+| The strip stays blank | Nothing is being heard. Check the radio is on USB, that you actually hear the Feld-Hell "buzz," and that receive audio reaches the input device the other decoders use (set in Settings). |
+| The letters are faint or broken up | The tone is off the Center pitch, or the drive is low. Tune the signal onto Center on the waterfall; a stronger, cleaner signal paints darker dots. |
+| The letters sit high or low on the strip | That is normal and nothing to fix — the strip is drawn twice-tall so a full line is always readable in one of the two bands. |
+| It says "Signal present" but I see speckle | The signal is weak or noisy. Feld-Hell shows noise as grain; read what you can, or wait for the signal to improve. |
+| I want to keep what I received | There is no Save (Feld-Hell is a picture you read). Use a screenshot — on Windows, **Windows key + Shift + S**. |
+
+---
+
+## 31. Field / EMCOMM Deployment Notes
 
 - Resilient local QSO logging is deliberate EMCOMM-style redundancy - your log is never dependent on any external program being available.
 - The headless server mode (section 9) is designed for exactly this kind of deployment: a Pi at the radio, reachable over 44Net/AMPRNet or a local mesh/VPN, with the operator's desktop app connecting remotely.
@@ -2139,8 +2210,9 @@ On the main dashboard, in the **DECODE & KEYER** group, click **MT63 Receive**. 
 
 ---
 
-## 31. Revision History
+## 32. Revision History
 
+2026-12-05: Added Chapter 30, "Feld-Hell Receive (Read Text Off the Air)" - a new **Feld-Hell Receive** button in the DECODE & KEYER toolbar group opens a non-modal window that shows incoming Feld-Hell off the radio's receive audio, the companion to the Feld-Hell Transmit window (Chapter 17), with no external software or modem. Feld-Hell is a picture mode with no sync and no character decoder, so the window measures the tone in each 1/245 s slot, turns it into light or dark, and scrolls it across a strip the operator reads by eye; the strip is drawn twice-tall so a full line is always readable whatever the vertical alignment (the same approach fldigi uses). Documents what Feld-Hell receive is and the Center/strip/signal-present vocabulary, the Start/Stop/Clear/Center controls and the signal-present hint, a step-by-step receive, why there is no Save (it is a picture you read — use a screenshot), the honest limitations (shows a picture not text, tune the tone onto Center, noise shows as speckle, one signal at a time, pending a live on-air check), and a troubleshooting table. Receive-only — it never keys the radio. The display timing is grounded on fldigi's Feld-Hell figures (245 dots/second, 14 rows per column) and verified by painting the app's own signal back onto the strip one shot, in live-sized chunks, and after lead-in silence through the AGC. Chapters 31 (Field / EMCOMM) and 32 (Revision History) renumbered accordingly.
 2026-12-05: Added Chapter 29, "MT63 Receive (Decode Off the Air)" - a new **MT63 Receive** button in the DECODE & KEYER toolbar group opens a non-modal window that decodes MT63 text off the radio's receive audio, the companion to the MT63 Transmit window (Chapter 16), with no external software or modem. The receiver acquires the signal on its own — it finds the signal's symbol timing and measures and corrects a few hertz of mistuning before copying (MT63 carries no start marker) — so the operator only matches the Bandwidth + Interleave to the sending station and tunes the signal in; a LOCKED indicator and a tuning hint show when it is copying, and text scrolls into the window. **Save…** keeps the text as a .txt file under Documents/IcomRigControl/Decoded. Documents what MT63 receive is and the bandwidth/interleave/lock vocabulary, the Start/Stop/Bandwidth/Interleave controls plus the lock indicator and tuning hint, a step-by-step receive, where saved text goes, the honest limitations (bandwidth/interleave must match, tune within a few Hz, locks once and holds, one signal at a time, weak signal garbles, pending a live on-air check), and a troubleshooting table. Receive-only — it never keys the radio. Decoding is grounded on Pawel Jałocha (SP9VRC)'s MT63 code as carried in fldigi and verified by decoding the app's own signal after lead-in silence, in live-sized chunks, and with a deliberate tuning offset. Chapters 30 (Field / EMCOMM) and 31 (Revision History) renumbered accordingly.
 2026-12-05: Added Chapter 28, "SSTV Receive (Receive and Display Pictures)" - a new **SSTV Receive** button in the DECODE & KEYER toolbar group opens a non-modal window that receives Slow-Scan Television pictures off the radio's receive audio, the companion to the SSTV Transmit window (Chapter 22), with no external software or hardware. It auto-detects the mode from the incoming VIS header (no mode picker), re-aligns each scan line to its own sync pulse, and paints the picture line by line as it arrives; **Save Image…** keeps it as a PNG under Documents/IcomRigControl/SSTV. Documents what SSTV receive is and the sync/VIS vocabulary, the three supported modes (Martin M1, Scottie S1, Robot 36), the Start/Stop/Mode/Progress/Save controls, a step-by-step receive, where saved pictures go, the honest limitations (three modes, one signal at a time, slant not auto-corrected yet, noise shows as picture speckle, pending a live on-air check), and a troubleshooting table. Receive-only — it never keys the radio. Decoding is grounded on the N7CXI Dayton SSTV specification and verified by receiving the app's own test images with the mode hidden. Also corrected the Table of Contents, which was missing the Chapter 27 (CW Send Trainer) entry. Chapters 29 (Field / EMCOMM) and 30 (Revision History) renumbered accordingly.
 2026-12-05: Added Chapter 27, "CW Send Trainer (Practice Sending, Graded Strictly)" - a new **CW Send Trainer** button in the DECODE & KEYER toolbar group opens the sending companion to the CW Trainer. It gives you a target, plays its rhythm, and you key it back — on an on-screen KEY pad or the space bar (keyboard straight key), or on a real straight key / paddle through the sound card — and grades your keying through the **same CW reader the app uses to copy real stations**, so sloppy sending decodes to the wrong letters and is shown honestly, never a free pass. Documents choosing a lesson and input, the speed and target-length controls, step-by-step rounds for both the keyboard and sound-card paths, how and why the grading is strict (standard 3:1 dash-to-dot and 1/3/7 spacing, with a Fist quality score), the honest limitations (no transmit, no keyboard sidetone yet, sound-card path needs a clean tone), and a troubleshooting table. Follows LICW's straight-key-first advice and the Morserino-32 strict-echo model. Chapters 28 (Field / EMCOMM) and 29 (Revision History) renumbered accordingly.

@@ -1881,11 +1881,11 @@ All of these are saved, so the trainer reopens where you left off.
 - **Never look up the dots and dashes.** If you catch yourself picturing a pattern, you are not copying by sound. Trust your ear; it learns fast with repetition.
 - **Keep the character speed up.** A slow character speed tempts you to count beeps. A fast character speed forces you to hear the whole letter at once — that is the skill you want.
 - **Aim for 90% before advancing.** It is better to truly own a few characters than to half-know many.
-- **When you start *sending*,** the Long Island CW Club suggests learning on a **straight key** first to build clean timing, and moving to a paddle later. (This trainer is for *copying*; a sending trainer is a planned companion.)
+- **When you start *sending*,** the Long Island CW Club suggests learning on a **straight key** first to build clean timing, and moving to a paddle later. (This trainer is for *copying*; the companion **CW Send Trainer** — Chapter 27 — grades your sending by sound.)
 
 ### 26.7 Honest Limitations
 
-- This is a **copy** trainer — you listen and type. It does not yet listen to *you* send (that is the planned sending trainer, which will grade your keying strictly through the app's own CW reader).
+- This is a **copy** trainer — you listen and type. It does not listen to *you* send; that is the companion **CW Send Trainer** (Chapter 27), which grades your keying strictly through the app's own CW reader.
 - The lessons cover the LICW Beginners Carousels (the full character set). Intermediate and Advanced LICW work is about speed, head-copy, and real QSOs on the same characters; the **Words & signals** mode and higher effective speeds serve that, but the trainer does not reproduce every Intermediate/Advanced lesson.
 - The LICW per-lesson character order is taken from the club's published curriculum. One lesson's list in the public source had an obvious typo (a repeated letter with another letter missing); the trainer uses the only ordering consistent with the club's own "all letters covered" statement. If a future LICW guide differs, the guide wins.
 - Prosigns (`<AR>`, `<SK>`, `<BT>`, `<BK>`) are practiced by sound in **Words & signals** mode; they are not part of the random-group typing drills.
@@ -1902,7 +1902,83 @@ All of these are saved, so the trainer reopens where you left off.
 
 ---
 
-## 27. Field / EMCOMM Deployment Notes
+## 27. CW Send Trainer (Practice Sending, Graded Strictly)
+
+**In a nutshell:** The **CW Send Trainer** is the sending companion to the CW Trainer. It gives you a target, plays its rhythm so you know what it should sound like, and then **you key it back** — on an on-screen key (or the space bar), or on a real straight key or paddle through your sound card. Your sending is read back by the **same CW reader the app uses to copy real stations off the air**, so the grade is strict and honest: if your keying is sloppy, it decodes to the wrong letters and the trainer shows you exactly that — it never pretends bad code is good. This mirrors how a dedicated hardware trainer like the Morserino-32 works. Open it with the **CW Send Trainer** button in the DECODE & KEYER group of the toolbar. It uses your computer's speakers and (optionally) microphone/line input only — it does **not** transmit and never keys the radio.
+
+The Long Island CW Club (LICW) teaches that you should learn to **send** on a **straight key** first — keying every dot and dash by hand builds the timing in your muscle memory — and move to a paddle later. This trainer is built around that advice: the default input is a straight key (on-screen or space bar), and it measures your timing against the real Morse standard.
+
+### 27.1 Opening the Window
+
+On the toolbar, find the **DECODE & KEYER** group and click **CW Send Trainer**. A window titled **CW Send Trainer (LICW method)** opens. It is non-modal, so you can keep it open alongside other windows. Nothing here connects to or keys the radio.
+
+### 27.2 Choosing a Lesson and an Input
+
+| Control | What it means |
+|---|---|
+| **Lesson** | The same Long Island CW Club learning order used by the CW Trainer (BC1 Lessons 1–6, BC2 Lessons 1–9, BC3 review). Targets are drawn only from the characters unlocked up to the lesson you pick, so you practice sending exactly what you are learning to hear. |
+| **Input** | How you key: **Keyboard (straight key)** — hold the on-screen **KEY** pad or the space bar; or **Sound card (real key / paddle)** — key a real straight key or paddle into a code-practice oscillator or the radio's CW sidetone, with that audio on your selected input device. |
+
+Under the drop-downs, **Characters so far** lists the letters, numbers, and signals unlocked up to the chosen lesson.
+
+### 27.3 Setting the Speed and Target
+
+| Control | What it means |
+|---|---|
+| **Character WPM** | The speed the target is **played** at, in words per minute, and the speed the reader expects you to send near. Start where you are comfortable (18 is a good default). |
+| **Pitch (Hz)** | The tone pitch for the played target. In **Sound card** mode, set this to the tone of your oscillator or the radio's CW sidetone so the reader hears your keying. |
+| **Characters per target** | How many characters are in each target you are asked to send. Start at **1** (one character at a time) and raise it as you get comfortable. |
+
+All of these are saved, so the trainer reopens where you left off.
+
+### 27.4 A Practice Round, Step by Step (Keyboard Straight Key)
+
+1. Pick a **Lesson**, leave **Input** on **Keyboard (straight key)**, and set the speed.
+2. Click **▶ New target**. A character (or short group) appears under **Send this**, and you hear it played. Click **↻ Hear it again** to replay it.
+3. **Key it back**: press and hold the blue **KEY** pad (with the mouse or a touchscreen) or the **space bar** — holding makes a dot or dash, releasing ends it. Send the same rhythm you heard: a dash is three times as long as a dot, with a one-dot gap inside a letter and a three-dot gap between letters.
+4. When you stop keying, the trainer checks your sending automatically after a short pause (or click **Check my sending**). It shows:
+   - **The reader heard** — exactly what your keying decoded to, in plain letters.
+   - A checked line marking any difference from the target.
+   - A green **✓** result if it matched, or a red **✗** result naming what it heard instead.
+   - A **Fist quality** score out of 100 with plain-language timing notes (for example "dahs a touch short").
+5. Click **Start over** to resend the same target, or **▶ New target** for a fresh one.
+
+### 27.5 Using a Real Straight Key or Paddle (Sound Card)
+
+1. Set **Input** to **Sound card (real key / paddle)**.
+2. Key your straight key or paddle into a **code-practice oscillator** (a small tone box), or into the radio so you hear its **CW sidetone**, and make sure that audio reaches the computer on the input device the app uses (the same input used by CW Decode).
+3. Set **Pitch (Hz)** to match the oscillator/sidetone tone.
+4. Click **▶ New target**, then **● Start listening**.
+5. Send the target on your key, then **pause**. After the pause the trainer grades the attempt just like the keyboard path and shows what the reader heard. Send again or get a new target. Click **■ Stop** when you are done.
+
+### 27.6 How the Grading Works (and Why It Is Strict)
+
+The trainer does **not** use a lenient, forgiving checker. It feeds your keying through the identical streaming reader (`MorseDecoder`) that copies live CW off the radio. That means:
+
+- If a dash is too short, the reader hears a **dot**, and the letter changes — exactly as a human operator would mishear it. "R" (dot-dash-dot) sent with a short middle element becomes a different letter, and the trainer tells you so.
+- When (and only when) your sending decodes to the **exact** target, the trainer then measures your timing against the Morse standard — a dash should be **3** times a dot, the gap inside a letter **1** dot, the gap between letters **3** dots — and gives you the **Fist quality** score and specific advice.
+- The result is never adjusted to let bad code pass. A clean copy is earned.
+
+### 27.7 Honest Limitations
+
+- This is a **transmit-nothing** trainer — it listens to you locally and grades; it never keys the radio.
+- The keyboard straight-key path is the most precise, because it times your presses directly. The **sound card** path depends on a clean tone: set **Pitch** to your oscillator/sidetone, and avoid background noise on the input. As with any CW reader, a single very short character can occasionally misread until the reader locks onto your speed — send a slightly longer group if so.
+- There is no live **sidetone** for the keyboard key yet (you do not hear your own on-screen keying). Use the sound-card path with a real key/oscillator if you want to hear yourself as you send. This is a planned refinement.
+- The **Fist quality** score's standard ratios (3:1 dash-to-dot, even spacing) come straight from the Morse timing standard; how harshly a deviation is marked is a chosen teaching tuning, not a physical measurement.
+
+### 27.8 Troubleshooting
+
+| Symptom | What it means | What to do |
+|---|---|---|
+| The KEY pad does nothing | No target yet, or the attempt was already graded | Click **New target** first; after a grade, click **Start over** to key again. |
+| It graded before I finished | You paused mid-send long enough to look like the end | Send a bit more steadily, or click **Start over** and key the whole target without a long gap; the auto-check waits about 1.3 seconds of silence. |
+| The space bar also clicks a button | A button had keyboard focus | Click an empty part of the window once, then use the space bar; the trainer intercepts the space bar for keying. |
+| Sound-card mode hears nothing | The oscillator/sidetone tone is not on the input device, or Pitch is wrong | Set **Pitch** to the exact tone you hear, and confirm the key's audio reaches the same input device CW Decode uses. |
+| Everything reads as the wrong letter | Your dots and dashes are the wrong length, or your speed is far from Character WPM | Match the played rhythm closely; set **Character WPM** near the speed you can send, and watch the Fist quality notes. |
+
+---
+
+## 28. Field / EMCOMM Deployment Notes
 
 - Resilient local QSO logging is deliberate EMCOMM-style redundancy - your log is never dependent on any external program being available.
 - The headless server mode (section 9) is designed for exactly this kind of deployment: a Pi at the radio, reachable over 44Net/AMPRNet or a local mesh/VPN, with the operator's desktop app connecting remotely.
@@ -1912,8 +1988,9 @@ All of these are saved, so the trainer reopens where you left off.
 
 ---
 
-## 28. Revision History
+## 29. Revision History
 
+2026-12-05: Added Chapter 27, "CW Send Trainer (Practice Sending, Graded Strictly)" - a new **CW Send Trainer** button in the DECODE & KEYER toolbar group opens the sending companion to the CW Trainer. It gives you a target, plays its rhythm, and you key it back — on an on-screen KEY pad or the space bar (keyboard straight key), or on a real straight key / paddle through the sound card — and grades your keying through the **same CW reader the app uses to copy real stations**, so sloppy sending decodes to the wrong letters and is shown honestly, never a free pass. Documents choosing a lesson and input, the speed and target-length controls, step-by-step rounds for both the keyboard and sound-card paths, how and why the grading is strict (standard 3:1 dash-to-dot and 1/3/7 spacing, with a Fist quality score), the honest limitations (no transmit, no keyboard sidetone yet, sound-card path needs a clean tone), and a troubleshooting table. Follows LICW's straight-key-first advice and the Morserino-32 strict-echo model. Chapters 28 (Field / EMCOMM) and 29 (Revision History) renumbered accordingly.
 2026-12-05: Added Chapter 26, "CW Trainer (Learn Morse by Sound)" - a new **CW Trainer** button in the DECODE & KEYER toolbar group opens a sound-first Morse copy trainer built on the Long Island CW Club (LICW) method. It plays characters (never showing the dots and dashes) and you type what you hear; characters are introduced a few at a time in the LICW learning order (BC1 Lessons 1–6, BC2 Lessons 1–9, BC3 review), sent with Farnsworth timing (fast character speed, slower effective speed). Documents choosing a lesson and the "characters so far" display, the three modes (Echo / Groups / Words & signals), the speed and group controls, a step-by-step practice round with Reveal & check and Practice-my-misses, learn-by-sound tips (including LICW's straight-key-first advice for when you later learn to send), the honest limitations (copy trainer only — a strict sending trainer is the planned companion — and the documented LICW source typo correction), and a troubleshooting table. Uses the computer's speakers only; never touches the radio. Chapters 27 (Field / EMCOMM) and 28 (Revision History) renumbered accordingly.
 2026-12-05: Added Chapter 25, "Alerts" - a new **Alerts** button in the TOOLS & SETUP toolbar group opens a window for operator-defined meter watchers. Each rule watches one meter value (SWR, signal dBm, S-units, power %, ALC, supply voltage, or current draw) and, when it crosses an at-or-above / at-or-below threshold, notifies on-screen, by phone push (ntfy), and/or by spoken voice. Documents what a rule holds, the fire-once-on-the-edge behavior with a cooldown, the three notify paths and what each needs set up, **Add rule** / **Add starter rules** (editable High SWR ≥2.0 and Low supply voltage ≤11.0 V), per-row Enable/Disable and Delete, a live "alerts fired this session" log, how this differs from the transmit-protecting SWR guard, the honest limitations, and a troubleshooting table. Rules are read-only — they only watch and warn, never key or tune. Chapters 26 (Field / EMCOMM) and 27 (Revision History) renumbered accordingly.
 2026-12-05: Added Chapter 24, "Operating Profiles" - a new **Profiles** button in the TOOLS & SETUP toolbar group opens a window for one-click saved operating setups (name + frequency + mode + optional filter). Documents what a profile holds versus a radio memory channel, the three ways to add one (**Add profile** from the form, **Save current radio setup** to capture the live VFO, and **Add starter FT8 presets** for the standard 40/20/15/10m FT8 dial frequencies), using **Apply** (receive-only, never keys) and **Delete**, the honest limitations, and a troubleshooting table. Chapters 25 (Field / EMCOMM) and 26 (Revision History) renumbered accordingly.

@@ -1,0 +1,142 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:IcomRigControl.UI.ViewModels"
+        xmlns:s="using:IcomRigControl.Services"
+        mc:Ignorable="d" d:DesignWidth="700" d:DesignHeight="760"
+        x:Class="IcomRigControl.UI.Views.CwSendTrainerWindow"
+        x:DataType="vm:CwSendTrainerViewModel"
+        Title="CW Send Trainer (LICW method)"
+        Width="700" Height="760"
+        Background="#1a1a1a">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*,Auto,Auto" Margin="16">
+
+        <StackPanel Grid.Row="0" Spacing="4" Margin="0,0,0,12">
+            <TextBlock Text="CW Send Trainer" Foreground="White" FontWeight="Bold" FontSize="20"/>
+            <TextBlock Foreground="#b0b0b0" TextWrapping="Wrap" FontSize="12"
+                       Text="Practice SENDING. You get a target and hear its rhythm; key it back and the app's own CW reader tells you exactly what it heard. The grade is strict — sloppy keying reads as the wrong letters, never a free pass. LICW suggests learning to send on a straight key first (for timing), a paddle later."/>
+        </StackPanel>
+
+        <!-- Lesson + input -->
+        <Border Grid.Row="1" Background="#0d0d0d" CornerRadius="6" Padding="12" Margin="0,0,0,10">
+            <StackPanel Spacing="8">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="Lesson" Foreground="Gray" Width="55" VerticalAlignment="Center"/>
+                    <ComboBox ItemsSource="{Binding Lessons}" SelectedItem="{Binding SelectedLesson}" Width="250">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="s:CwLesson">
+                                <TextBlock Text="{Binding Name}"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <TextBlock Text="Input" Foreground="Gray" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                    <ComboBox ItemsSource="{Binding Inputs}" SelectedItem="{Binding SelectedInput}" Width="230"/>
+                </StackPanel>
+                <TextBlock Text="{Binding LessonCharsLabel}" Foreground="#88ccff" FontFamily="Courier New" FontSize="13"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Speed + shape -->
+        <Border Grid.Row="2" Background="#0d0d0d" CornerRadius="6" Padding="12" Margin="0,0,0,10">
+            <WrapPanel>
+                <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,6">
+                    <TextBlock Text="Character WPM" Foreground="Gray" VerticalAlignment="Center"/>
+                    <NumericUpDown Value="{Binding CharacterWpm}" Minimum="8" Maximum="40" Increment="1" Width="110"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,6">
+                    <TextBlock Text="Pitch (Hz)" Foreground="Gray" VerticalAlignment="Center"/>
+                    <NumericUpDown Value="{Binding PitchHz}" Minimum="300" Maximum="1000" Increment="25" Width="110"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,6">
+                    <TextBlock Text="Characters per target" Foreground="Gray" VerticalAlignment="Center"/>
+                    <NumericUpDown Value="{Binding PromptLength}" Minimum="1" Maximum="7" Increment="1" Width="100"/>
+                </StackPanel>
+            </WrapPanel>
+        </Border>
+
+        <!-- Target -->
+        <Border Grid.Row="3" Background="#0d0d0d" CornerRadius="6" Padding="12" Margin="0,0,0,10">
+            <StackPanel Spacing="4">
+                <TextBlock Text="Send this:" Foreground="Gray" FontSize="12"/>
+                <TextBlock Text="{Binding TargetPrompt}" Foreground="#f0c060" FontFamily="Courier New"
+                           FontSize="30" FontWeight="Bold"/>
+                <TextBlock IsVisible="{Binding !HasTarget}" Foreground="#808080" FontSize="12"
+                           Text="Press “New target” to get something to send."/>
+            </StackPanel>
+        </Border>
+
+        <!-- KEY + result -->
+        <Border Grid.Row="4" Background="#0d0d0d" CornerRadius="6" Padding="12">
+            <Grid RowDefinitions="Auto,*">
+
+                <!-- Keyboard straight key -->
+                <Border Grid.Row="0" x:Name="KeyPad" IsVisible="{Binding IsKeyboardMode}"
+                        Background="#14233a" BorderBrush="#2a4a7a" BorderThickness="2" CornerRadius="8"
+                        Height="110" Margin="0,0,0,10">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="2">
+                        <TextBlock Text="KEY" Foreground="#9fd0ff" FontSize="30" FontWeight="Bold"
+                                   HorizontalAlignment="Center"/>
+                        <TextBlock Text="hold to key — mouse/finger here, or the space bar"
+                                   Foreground="#6a90c0" FontSize="12" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Sound-card controls -->
+                <StackPanel Grid.Row="0" IsVisible="{Binding IsSoundCardMode}" Spacing="6" Margin="0,0,0,10">
+                    <TextBlock Foreground="#b0b0b0" TextWrapping="Wrap" FontSize="12"
+                               Text="Key your straight key / paddle into a code-practice oscillator or the radio's CW sidetone, with that audio on the selected input device. Set Pitch to the oscillator/sidetone tone. Send the target, then pause — it grades automatically."/>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Content="● Start listening" Command="{Binding StartListeningCommand}"
+                                IsEnabled="{Binding !IsListening}" Background="#1a3a1a" Foreground="#b0ffb0" Padding="14,8"/>
+                        <Button Content="■ Stop" Command="{Binding StopListeningCommand}"
+                                IsEnabled="{Binding IsListening}" Background="#3a1a1a" Foreground="#ffb0b0" Padding="14,8"/>
+                        <TextBlock Text="Listening…" Foreground="#00ff88" VerticalAlignment="Center"
+                                   IsVisible="{Binding IsListening}"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Result -->
+                <StackPanel Grid.Row="1" IsVisible="{Binding HasResult}" Spacing="3">
+                    <TextBlock Text="The reader heard:" Foreground="Gray" FontSize="12"/>
+                    <TextBlock Text="{Binding Decoded}" FontFamily="Courier New" FontSize="24" FontWeight="Bold"
+                               Foreground="#e0e0e0" TextWrapping="Wrap"/>
+                    <TextBlock Text="{Binding Diff}" FontFamily="Courier New" FontSize="15"
+                               Foreground="#f0c060" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                    <TextBlock Text="{Binding ResultSummary}" TextWrapping="Wrap" FontSize="14" FontWeight="Bold"
+                               Foreground="#00ff88" IsVisible="{Binding IsMatch}" Margin="0,4,0,0"/>
+                    <TextBlock Text="{Binding ResultSummary}" TextWrapping="Wrap" FontSize="14" FontWeight="Bold"
+                               Foreground="#ff8080" IsVisible="{Binding !IsMatch}" Margin="0,4,0,0"/>
+                    <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding HasQuality}" Margin="0,4,0,0">
+                        <TextBlock Text="Fist quality:" Foreground="Gray" FontSize="13" VerticalAlignment="Center"/>
+                        <TextBlock Foreground="#9fd0ff" FontSize="16" FontWeight="Bold" VerticalAlignment="Center">
+                            <Run Text="{Binding Quality}"/><Run Text="/100"/>
+                        </TextBlock>
+                        <TextBlock Text="{Binding TimingFeedback}" Foreground="#b0b0b0" FontSize="12"
+                                   VerticalAlignment="Center" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="5" Orientation="Horizontal" Spacing="8" Margin="0,12,0,0">
+            <Button Content="▶ New target" Command="{Binding NewTargetCommand}"
+                    Background="#2a3a5a" Foreground="White" Padding="16,8" FontWeight="Bold"/>
+            <Button Content="↻ Hear it again" Command="{Binding HearItCommand}"
+                    Background="#2a2a2a" Foreground="White" Padding="14,8"/>
+            <Button Content="Check my sending" Command="{Binding CheckSendingCommand}"
+                    IsVisible="{Binding IsKeyboardMode}" Background="#1a3a1a" Foreground="#b0ffb0" Padding="14,8"/>
+            <Button Content="Start over" Command="{Binding StartOverCommand}"
+                    Background="#2a2a2a" Foreground="White" Padding="14,8"/>
+        </StackPanel>
+
+        <!-- Status + tip -->
+        <StackPanel Grid.Row="6" Spacing="4" Margin="0,10,0,0">
+            <TextBlock Text="{Binding Status}" Foreground="#00ff88" TextWrapping="Wrap" FontSize="12"/>
+            <TextBlock Foreground="#808080" TextWrapping="Wrap" FontSize="11"
+                       Text="Strict on purpose: the trainer copies you with the very same reader that copies real CW. If a dah is too short it becomes a dit, and the word changes — exactly as a human op would mishear it. Aim for a 3:1 dah-to-dit ratio and even spacing; the fist-quality score flags what to tidy up."/>
+        </StackPanel>
+    </Grid>
+</Window>

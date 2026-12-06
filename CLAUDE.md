@@ -1315,9 +1315,34 @@ architectural change. See memory [[feature-expansion-2026-12]].
   controls, Play / Play again / Reveal & check / Practice-my-misses, 90%-to-advance hint, LICW sound-first +
   straight-key-first-when-sending tips. 23 tests (Farnsworth incl. KE3Z worked example + prosign render; CwTrainer
   scorer/generator; LicwCurriculum order+invariants). Suite 1026 green; 0-warning; no new NuGet. User Manual new
-  ch.26 (Field/EMCOMM→27, Revision History→28). NEXT in W1: the SENDING trainer (its own PR) — grade the student's
-  keying STRICTLY through the existing MorseDecoder/CwDecodeService (keyboard straight key timing + real key/paddle
-  via sound-card capture); user's reference bar = the Morserino-32 (OE1WKL). Then SSTV/MT63/Feld-Hell receive + WSPR.
+  ch.26 (Field/EMCOMM→27, Revision History→28).
+- W1 (b) LICW CW SENDING trainer — IMPLEMENTED 2026-12-05 (second Wave 1 feature; its own PR per Rule #1). The
+  student is given a target (played so they hear the rhythm) and KEYS IT BACK; their keying is decoded by the
+  EXACT SAME streaming MorseDecoder that copies real CW off the air, so the grade is strict and honest — sloppy
+  keying reads as the wrong letters and is shown as such, NEVER fudged to pass (the Morserino-32 OE1WKL echo
+  model; user: "be very strict … don't send something that isn't true"). Receive-only — nothing keys the radio.
+  Two inputs: (1) KEYBOARD straight key — hold the on-screen KEY pad or the space bar; the window code-behind
+  forwards pointer/space down-up edges (space tunneled + Handled so a focused button can't eat it; OS auto-repeat
+  de-duped) to the VM, which times them off a Stopwatch; LICW straight-key-FIRST is the default. (2) SOUND CARD —
+  a real straight key/paddle into a code-practice oscillator or the radio's CW sidetone, captured via IAudioCapture.
+  CivEngine (pure): CwKeyTimer (key down/up timestamps → CwSegments, ignores stray leading key-up + same-state
+  auto-repeat), CwSendGrader (decode the segments via a fresh MorseDecoder+Flush → honest text; exact-match →
+  per-char CwScore; ONLY on a match, timing analysis vs the PARIS standard — unit = mean of the student's own dit
+  durations, dah:dit ratio ideal 3, element-gap ideal 1, char-gap ideal 3 — a 0-100 fist-quality + plain feedback;
+  ratios GROUNDED on the Morse standard, the penalty WEIGHTS a documented pedagogical tuning). Services:
+  CwSendTrainerService (sound-card path — CwToneDetector segments; attempt-end detected from ELAPSED CAPTURED
+  AUDIO not a gap-segment, because the detector only emits an off-segment at the NEXT key-down so a trailing pause
+  never surfaces otherwise; resilient, never throws to the capture thread). Keyboard path auto-grades after ~1.3 s
+  idle via a DispatcherTimer; sound-card grades on each pause (quiet window). AppSettings CwSendTrainer* (CharWpm 18
+  / PitchHz 600 / LastLesson / UseSoundCard, load-then-modify). UI: CwSendTrainerViewModel + CwSendTrainerWindow
+  ("CW Send Trainer" button, DECODE & KEYER group) — lesson + input pickers, speed/pitch/target-length, New target /
+  Hear it again / Check my sending / Start over, listen controls, honest green-match/red-miss result + "reader heard"
+  + fist-quality. 8 tests (CwKeyTimer auto-repeat/stray-edge; perfect R/PARIS/CQ read back exactly + fist ≥90 +
+  dah:dit≈3; short dahs misread → fail honestly + no fist analysis; slightly-short dahs still decode but lower fist +
+  "dah" feedback; nothing keyed = no match; service real-CW-push-then-pause raises an attempt that grades to "R").
+  Suite 1034 green; 0-warning; no new NuGet. User Manual new ch.27 (Field/EMCOMM→28, Revision History→29). HONEST
+  LIMITATIONS: no live keyboard sidetone yet (use the sound-card path to hear yourself); a single very short char
+  can misread until the reader locks (send a longer group). NEXT in W1: SSTV/MT63/Feld-Hell receive + WSPR TX/RX.
 
 ## Possible Future Features (backlog — NOT scheduled, do not build without an explicit go)
 - ROTATOR CONTROL: antenna rotator az/el control (Yaesu GS-232 / Hy-Gain protocol over serial, or

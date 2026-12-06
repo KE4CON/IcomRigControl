@@ -137,6 +137,7 @@
                     <TextBlock Text="DECODE &amp; KEYER"/>
                     <WrapPanel>
                         <Button Classes="tool" Content="CW Trainer" Command="{Binding OpenCwTrainerCommand}"/>
+                        <Button Classes="tool" Content="CW Send Trainer" Command="{Binding OpenCwSendTrainerCommand}"/>
                         <Button Classes="tool" Content="CW Decode" Command="{Binding OpenCwDecodeCommand}"/>
                         <Button Classes="tool" Content="RTTY Decode" Command="{Binding OpenRttyDecodeCommand}"/>
                         <Button Classes="tool" Content="PSK31 Decode" Command="{Binding OpenPskDecodeCommand}"/>

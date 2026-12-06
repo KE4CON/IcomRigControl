@@ -1075,6 +1075,18 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     }
 
     [RelayCommand]
+    private void OpenFeldHellReceive()
+    {
+        var vm = new FeldHellReceiveViewModel(_settingsService);
+        var window = new Views.FeldHellReceiveWindow
+        {
+            DataContext = vm
+        };
+        window.Closed += async (_, _) => await vm.DisposeAsync();
+        window.Show();
+    }
+
+    [RelayCommand]
     private void OpenSstvReceive()
     {
         var sstvViewModel = new SstvReceiveViewModel(_settingsService);

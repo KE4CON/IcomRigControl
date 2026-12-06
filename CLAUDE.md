@@ -1058,9 +1058,9 @@ Feld Hell (in-app transmit) — IMPLEMENTED 2026-12-04 (the last mode on the roa
   yellow — that makes it the odd one out; if ever wanted, it's a single deliberate pass across ALL
   four core docs at the shared style.py level, and the user judged that not worth doing now.
   Remaining mode backlog: SSTV TRANSMIT and RTTY-contesting
-  ergonomics are now both IMPLEMENTED 2026-12-05 (see the backlog section); SSTV RECEIVE and MT63 RECEIVE are now
-  also IMPLEMENTED 2026-12-05 (Wave 1 — see "W1 (c) SSTV RECEIVE" and "W1 (d) MT63 RECEIVE" below); still NOT
-  scheduled is Feld-Hell RECEIVE (needs its own off-air raster display/sync phase whenever wanted), then WSPR TX/RX.
+  ergonomics are now both IMPLEMENTED 2026-12-05 (see the backlog section); SSTV RECEIVE, MT63 RECEIVE, and
+  FELD-HELL RECEIVE are now also IMPLEMENTED 2026-12-05 (Wave 1 — see "W1 (c) SSTV RECEIVE", "W1 (d) MT63 RECEIVE",
+  and "W1 (e) FELD-HELL RECEIVE" below); the last remaining Wave 1 mode is WSPR TX/RX.
 ## Version 2 List (deferred to v2 by the user 2026-08-15 — "put the rest on the version 2 list")
 These are the bigger "light years" ideas explicitly deferred to a version 2. Do NOT build in v1.
 SATELLITE TRACKING + DOPPLER AUTO-TUNE — IMPLEMENTED 2026-12-05 (both PRs done; promoted off this V2
@@ -1404,8 +1404,37 @@ architectural change. See memory [[feature-expansion-2026-12]].
   bandwidth+interleave must match the sender (no auto-detect); tune within the capture range; LOCKS ONCE and holds (no
   steady-state clock/AFC re-tracking yet — Stop/Start to re-lock); one signal at a time; weak/garbled signal garbles;
   spec-correct + self-verified but a real over-the-air receive is the final confirmation (hardware session). The
-  known-timing Mt63Demodulator is untouched (still the transmit round-trip's decode half). NEXT in W1: Feld-Hell
-  receive, WSPR TX/RX.
+  known-timing Mt63Demodulator is untouched (still the transmit round-trip's decode half).
+- W1 (e) FELD-HELL RECEIVE — IMPLEMENTED 2026-12-05 (fifth Wave 1 feature; its own PR per Rule #1). The off-air
+  RECEIVE companion to the Feld-Hell TRANSMIT window: shows incoming Feld-Hell straight off the radio's USB sound
+  card, radio-agnostic (7300/MK2/705), no external program/modem, no new NuGet. Feld-Hell is a FUZZY PICTURE mode
+  with NO sync word and NO character decoder — a human reads the dot raster by eye — so "receive" is NOT a blind
+  acquisition (unlike MT63/SSTV): it is a streaming per-pixel tone measurement with AGC that paints a scrolling
+  raster. CivEngine: FeldHellReceiver (stateful streaming — per-pixel single-bin Goertzel at the carrier over each
+  1/245 s slot, a streaming AGC [peak follows up instantly + leaks down ~0.5 s, floor the reverse] normalizing to
+  0..1 intensities, emitted continuously; SignalPresent hint; static ThresholdColumns groups the flat stream into
+  14-bit columns for the display + tests, default threshold 0.4 to match FeldHellDemodulator's proven value). The
+  Goertzel MAGNITUDE is phase-independent, so buffer trimming between Feed() calls cannot rotate anything (the
+  MT63 stream-absolute-phase hazard does NOT arise here — a magnitude has no differential to corrupt); a
+  stream-absolute pixel position still keeps the pixel grid continuous across trims. Services: FeldHellReceiveService
+  (IAudioCapture → Feed → PixelsDecoded batches + SignalPresentChanged; resilient, never throws to the capture
+  thread; receive-only, never touches the Transceiver). UI: FeldHellReceiveViewModel + FeldHellReceiveWindow
+  ("Feld-Hell Receive" button in DECODE & KEYER) — Start/Stop/Clear, editable Center (Hz) persisted as
+  AppSettings.FeldHellCenterHz (load-then-modify, reused from TX), a signal-present hint, and a scrolling grey strip
+  drawn into a WriteableBitmap TWICE-TALL (each 14-row column repeated just below) so a full line is always legible
+  whatever the vertical phase — the same approach fldigi uses; row 0 = bottom, matching FeldHellModulator.ToPixels.
+  NO Save (Feld-Hell produces no text — it is a picture; the manual points the operator at a screenshot). VERIFIED
+  (never-guess): the display timing is grounded on fldigi's Feld-Hell figures (245 dots/s, 14 rows/column) already
+  in FeldHellProfile, and the receiver is validated by painting the modulator's OWN output back — pixel-fidelity
+  round-trip (the fuzzy-mode-appropriate bar, ≥97%, NOT bit-exact columns, since edge-shaped ramp pixels and the
+  no-column-sync nature make exact recovery the wrong criterion), an exact chunked-equals-one-shot streaming
+  invariant, recovery after lead-in silence through the AGC, and silence → no lit pixels; a SerialIo service test
+  streams pixels + flips signal-present. 8 tests; 0-warning build; no new NuGet. User Manual ch.30 (Field/EMCOMM→31,
+  Revision History→32; also updated ch.17 Feld-Hell Transmit's "receive is a later version" notes to point at ch.30).
+  HONEST LIMITATIONS: it shows a picture, not typed text (by design — no decoded-text box, no Save); tune the tone
+  onto Center; noise shows as speckle; one signal at a time; spec-grounded + self-verified but a real over-the-air
+  receive is the final confirmation (hardware session). The known-timing FeldHellDemodulator is untouched (still the
+  transmit round-trip's decode half). NEXT in W1: WSPR TX/RX (the last Wave 1 mode).
 
 ## Possible Future Features (backlog — NOT scheduled, do not build without an explicit go)
 - ROTATOR CONTROL: antenna rotator az/el control (Yaesu GS-232 / Hy-Gain protocol over serial, or

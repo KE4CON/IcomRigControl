@@ -46,8 +46,31 @@
                             Command="{Binding DeleteBankCommand}" CommandParameter="{Binding SelectedBank}"
                             Background="#3a1a1a" Foreground="#ffb0b0" Padding="10,6"/>
                     <Button Content="Import bank…" Click="OnImportClick"
-                            Background="#2a2a2a" Foreground="White" Padding="10,6"/>
+                            Background="#2a2a2a" Foreground="White" Padding="10,6"
+                            ToolTip.Tip="Load a shared .gokit.json bank file."/>
                 </StackPanel>
+                <Button Content="Import ICS 217A…" Click="OnImport217AClick" HorizontalAlignment="Stretch"
+                        Background="#2a3a5a" Foreground="White" Padding="10,6"
+                        ToolTip.Tip="Load an ICS 217A resource worksheet (CSV or PDF) into a new bank — resources this radio can't use (DMR, P25, StarCom/trunked, out-of-band) are left out and listed below."/>
+
+                <!-- ICS 217A import report: what was NOT loaded, and why -->
+                <Border IsVisible="{Binding HasImportReport}" Background="#0d0d0d" CornerRadius="6"
+                        Padding="8" MaxHeight="150">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top" Text="ICS 217A import report" Foreground="#ffcc66"
+                                   FontWeight="Bold" FontSize="11" Margin="0,0,0,4"/>
+                        <ScrollViewer>
+                            <ItemsControl ItemsSource="{Binding ImportReport}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding}" Foreground="#c0c0c0" FontSize="11"
+                                                   TextWrapping="Wrap" Margin="0,0,0,2"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </DockPanel>
+                </Border>
             </StackPanel>
         </Grid>
 
@@ -69,7 +92,13 @@
                         <Button Content="Export as text" Click="OnExportTextClick"
                                 Background="#2a2a2a" Foreground="White" Padding="12,6" Margin="0,0,8,0"/>
                         <Button Content="Export as CSV" Click="OnExportCsvClick"
-                                Background="#2a2a2a" Foreground="White" Padding="12,6"/>
+                                Background="#2a2a2a" Foreground="White" Padding="12,6" Margin="0,0,8,0"/>
+                        <Button Content="Export as ICS 217A (text)" Click="OnExport217ATextClick"
+                                Background="#2a2a2a" Foreground="White" Padding="12,6" Margin="0,0,8,0"
+                                ToolTip.Tip="Save this bank as an ICS 217A Communications Resource Availability Worksheet (printable)."/>
+                        <Button Content="ICS 217A (CSV)" Click="OnExport217ACsvClick"
+                                Background="#2a2a2a" Foreground="White" Padding="12,6"
+                                ToolTip.Tip="Save this bank as an ICS 217A worksheet in CSV form (spreadsheet)."/>
                     </WrapPanel>
                 </StackPanel>
             </Border>

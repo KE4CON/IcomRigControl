@@ -6745,7 +6745,7 @@ The next chapter covers Go-Kit Banks — named, portable sets of channels you ca
 
 # 54. Go-Kit Banks
 
-*Keep a named set of channels ready for each place you operate — the county net, SKYWARN, Field Day — and jump to any of them with one click, or share the whole set as a file.*
+*Keep a named set of channels ready for each place you operate — the county net, SKYWARN, Field Day — jump to any of them with one click, share the whole set as a file, and move frequencies to and from an ICS 217A radio-resource worksheet.*
 
 > **In a nutshell** — Open **Go-Kit Banks** from the **TOOLS & SETUP** menu. Click **Add** to make a bank (for example 'County ARES'), then add the frequencies you use for that deployment — each with a name, mode, and an optional repeater tone. Click **Apply** on any channel and the radio jumps to it. Use **Export bank (share)…** to save the whole set as a file you can back up or hand to another operator, and **Import bank…** to load one someone sent you. Applying a channel only tunes the radio — it never transmits.
 
@@ -6829,6 +6829,47 @@ Click **Import bank…** (bottom-left) to load a bank someone shared with you, o
 > **A safe way to share frequencies.** — Because a bank is a plain data file, a net manager or EC can build the official county go-kit bank once and send the file to everyone, so the whole team runs from the same frequencies, names, and tones. Importing never overwrites your existing banks — it always adds a new one — so you can import a shared bank and keep your own.
 
 
+## The ICS 217A Radio-Resource Worksheet
+
+Go-Kit Banks is also where IcomRigControl works with the **ICS 217A**. The **Incident Command System (ICS)** is the standard way agencies organize an emergency response, and the **ICS 217A, the Communications Resource Availability Worksheet**, is its master radio-resource list — a single sheet of every frequency and channel that might be used on an incident, with who may use each one, the tones, and whether each is analog or digital. Think of it as the radio resource guide the Communications Unit builds and hands out, and that the ICS 205 (the actual radio plan for one shift) is drawn from.
+
+The connection to go-kit banks is simple: a 217A worksheet and a go-kit bank are two views of the same thing — a list of frequencies. So IcomRigControl lets you move a list **both ways**: turn a bank you've built into a 217A worksheet to hand to the Communications Unit, or load a 217A worksheet someone gave you into a new bank so you can tune to its channels. You can build the worksheet first and load it into the radio, or build the bank first and print the worksheet — whichever order suits you.
+
+> **Where the 217A lives.** — There is no separate ICS 217A window — it is built into Go-Kit Banks, because the worksheet is just a list of channels. The **export** buttons are beside each bank's other Export buttons; the **Import ICS 217A…** button is on the left, under Import bank.
+
+
+## Exporting a Bank as an ICS 217A Worksheet
+
+With a bank selected, two buttons in the bank's Export row write it out as an ICS 217A:
+
+| Button | What you get |
+| --- | --- |
+| **Export as ICS 217A (text)** | A printable worksheet laid out in the standard 217A columns — good for handing to the Communications Unit or filing with the incident paperwork. |
+| **ICS 217A (CSV)** | The same worksheet as a spreadsheet file (**CSV**, comma-separated values) you can open in Excel, Numbers, or LibreOffice to finish filling in and print. |
+
+Each channel in the bank becomes one resource row, using the official 217A columns: Channel Configuration, Channel Name/Trunked Radio System Talkgroup, Eligible Users, RX and TX Frequency (with the N or W narrowband/wideband marker), RX and TX Tone/NAC, Mode, and Remarks. The frequency is written in megahertz to four decimal places, the 217A convention. Because a go-kit channel only holds a working frequency, a mode, and an optional tone, the columns a bank doesn't carry — Eligible Users, the transmit split, and so on — come out blank for you to fill in on the sheet. Your callsign (from **Settings → My Station**) is filled in as the preparer, and the bank name is used as the incident name; edit those in the saved file to match the real incident.
+
+> **Analog and digital on the worksheet.** — On a 217A, **Mode** is **A** (analog), **D** (digital), or **M** (mixed). IcomRigControl writes your FM and SSB and CW channels as **A**, and a **D-STAR (DV)** channel as **D** (and marks its configuration as D-STAR so it reads back correctly). That is all these radios do — they are not DMR, P25, or trunked radios.
+
+
+## Importing an ICS 217A Worksheet (and the Radio-Fit Filter)
+
+Click **Import ICS 217A…** (on the left, under Import bank) to load a worksheet into a new bank. Pick a **CSV** file (the reliable format — export your master 217A from a spreadsheet as CSV) or a fillable **PDF** 217A; the channels land in a new bank named after the file, selected and ready to use. A starter template you can fill in is included with the program at samples/ICS-217A-template.csv.
+
+Here is the important part, and the reason this isn't just a plain import. A real master 217A usually lists far more than your radio can do — the whole county's communications, including **public-safety digital and trunked systems** your Icom simply cannot operate. So IcomRigControl **filters the worksheet to fit the radio you've selected in Settings** and loads only the channels this radio can actually use. Everything it leaves out is listed, with the reason, in an **ICS 217A import report** panel on the left, so you can see exactly what didn't load and why. A resource is left out when either of these is true:
+
+| Left out when… | Why | Example |
+| --- | --- | --- |
+| The **mode** isn't one your radio can operate | The IC-7300, IC-7300MK2, and IC-705 do FM, SSB, CW, AM, and RTTY (the IC-705 adds D-STAR). They do not do **DMR** (Digital Mobile Radio), **P25** (Project 25, which includes StarCom-type systems), **NXDN**, or **trunked** talkgroups. | A StarCom21 P25 talkgroup, or a DMR channel, is skipped on every model. |
+| The **frequency** is outside your radio's tuning range | The IC-7300/MK2 are HF + 6 m only; the IC-705 adds 2 m and 70 cm. A channel the radio can't tune to can't be used. | A 2 m channel is skipped on the IC-7300 (no 2 m hardware) but kept on the IC-705; a 700/800 MHz channel is skipped on both. |
+
+A **D-STAR (DV)** channel is a special case: it is kept only on the IC-705 (the one model that does D-STAR) and skipped with a clear note on the others. A row that is only a trunked talkgroup with no real frequency is skipped too, because there is nothing to tune to. Everything the radio **can** use is loaded, with its tone carried over as a reminder — exactly as if you'd typed the channels in by hand.
+
+> **This is on purpose — it protects you from bad channels.** — The filter means you can keep one big master ICS 217A with all your area's resources in it — amateur, DMR, StarCom, everything — and import the very same file whether you're using the IC-7300 or the IC-705. Each radio takes only what it can actually do; nothing it can't operate ever ends up in a bank where tapping Apply would send the radio somewhere useless. Change the radio model in **Settings** and import the same worksheet again to get that radio's set.
+
+The import never changes the worksheet file and never overwrites your other banks — it always adds a new one, so you can import the same master 217A as often as you like.
+
+
 ## Deleting Banks and Channels
 
 To remove a single channel, click **Delete** on its row. To remove a whole bank, select it and click **Delete bank** (bottom-left). Both take effect immediately and are saved. There's no undo, so export a bank first if you might want it back — and remember that deleting a bank here only removes it from IcomRigControl; any file you exported is untouched.
@@ -6841,6 +6882,10 @@ To remove a single channel, click **Delete** on its row. To remove a whole bank,
 - **"I imported a file but nothing appeared."** The file wasn't a go-kit bank — only files exported with **Export bank (share)…** (the .gokit.json kind) can be imported. A text or CSV export can't be read back in.
 - **"My banks are gone after reinstalling / on another computer."** Banks are stored with the program's settings on that computer. To move them, **Export bank (share)…** each one and **Import bank…** on the other machine — that's also the way to back them up.
 - **"The frequency shows a different number than I typed."** The window stores whole hertz and shows the grouped form (146.520.000 MHz). Typing `146.520` means 146.520000 MHz, which is 146,520,000 Hz — the same channel, just shown grouped.
+- **"I imported an ICS 217A and some channels are missing."** That's the radio-fit filter doing its job. Open the **ICS 217A import report** on the left — it lists every resource that was left out and why (a mode your radio can't do, like DMR or P25/StarCom, or a frequency outside its range). This is deliberate, so your radio never gets a channel it can't use.
+- **"A 2 m or 70 cm channel didn't import."** Those bands exist only on the IC-705. If **Settings** has the IC-7300 or IC-7300MK2 selected, VHF/UHF channels are skipped because that radio has no 2 m/70 cm hardware. Set the model to IC-705 and import again.
+- **"My D-STAR channel was skipped."** D-STAR (DV) works only on the IC-705. On the IC-7300/MK2 it is left out, which the import report notes.
+- **"Importing my 217A PDF found nothing."** The PDF must be a fillable form (with real form fields), not a scan or a flattened printout. Export the worksheet from your spreadsheet as **CSV** instead — that's the reliable path (template at samples/ICS-217A-template.csv).
 
 The next chapter begins the reference section, starting with the complete Settings reference.
 

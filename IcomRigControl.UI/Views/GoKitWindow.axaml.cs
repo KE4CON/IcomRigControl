@@ -25,7 +25,13 @@ public partial class GoKitWindow : Window
     private async void OnExportCsvClick(object? sender, RoutedEventArgs e)
         => await ExportAsync(vm => vm.RenderBankCsv(vm.CurrentBank!), "Comma-separated values (*.csv)", "*.csv", ".csv", "bank as CSV");
 
-    private async Task ExportAsync(Func<GoKitViewModel, string> render, string typeName, string pattern, string ext, string title)
+    private async void OnExport217ATextClick(object? sender, RoutedEventArgs e)
+        => await ExportAsync(vm => vm.RenderBank217AText(vm.CurrentBank!), "Plain text (*.txt)", "*.txt", ".txt", "ICS 217A worksheet", use217AName: true);
+
+    private async void OnExport217ACsvClick(object? sender, RoutedEventArgs e)
+        => await ExportAsync(vm => vm.RenderBank217ACsv(vm.CurrentBank!), "Comma-separated values (*.csv)", "*.csv", ".csv", "ICS 217A worksheet (CSV)", use217AName: true);
+
+    private async Task ExportAsync(Func<GoKitViewModel, string> render, string typeName, string pattern, string ext, string title, bool use217AName = false)
     {
         var top = TopLevel.GetTopLevel(this);
         if (top is null || DataContext is not GoKitViewModel vm || vm.CurrentBank is null) return;
@@ -33,7 +39,7 @@ public partial class GoKitWindow : Window
         var file = await top.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
         {
             Title = "Export " + title,
-            SuggestedFileName = vm.SuggestedBaseName(vm.CurrentBank) + ext,
+            SuggestedFileName = (use217AName ? vm.Suggested217ABaseName(vm.CurrentBank) : vm.SuggestedBaseName(vm.CurrentBank)) + ext,
             DefaultExtension = ext.TrimStart('.'),
             FileTypeChoices = new[]
             {
@@ -90,5 +96,29 @@ public partial class GoKitWindow : Window
         {
             vm.ReportError($"Could not import: {ex.Message}");
         }
+    }
+
+    private async void OnImport217AClick(object? sender, RoutedEventArgs e)
+    {
+        var top = TopLevel.GetTopLevel(this);
+        if (top is null || DataContext is not GoKitViewModel vm) return;
+
+        var files = await top.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+        {
+            Title = "Import an ICS 217A resource worksheet",
+            AllowMultiple = false,
+            FileTypeFilter = new[]
+            {
+                new FilePickerFileType("ICS 217A worksheet (*.csv, *.pdf, *.txt)") { Patterns = new[] { "*.csv", "*.pdf", "*.txt", "*.tsv" } },
+                FilePickerFileTypes.All
+            }
+        });
+
+        var path = files is { Count: > 0 } ? files[0].TryGetLocalPath() : null;
+        if (string.IsNullOrEmpty(path)) return;
+
+        // Ics217A.Import reads the file (CSV or PDF) itself and never throws; the VM filters for
+        // the current radio and fills the import report.
+        vm.ImportIcs217A(path);
     }
 }

@@ -27,6 +27,10 @@ public partial class GoKitViewModel : ViewModelBase
     /// The channels of the currently selected bank (mirrors SelectedBank.Channels for the UI).
     public ObservableCollection<GoKitChannel> Channels { get; } = new();
 
+    /// After an ICS 217A import, the per-resource lines that were NOT loaded (and why).
+    public ObservableCollection<string> ImportReport { get; } = new();
+    [ObservableProperty] private bool _hasImportReport;
+
     public IReadOnlyList<string> Modes { get; } =
         new[] { "LSB", "USB", "CW", "CW-R", "RTTY", "RTTY-R", "AM", "FM", "DV" };
 
@@ -192,4 +196,84 @@ public partial class GoKitViewModel : ViewModelBase
 
     public void ReportSaved(string path) => Status = $"Saved to {path}";
     public void ReportError(string message) => Status = message;
+
+    // ---- ICS 217A (Communications Resource Availability Worksheet) ----
+    // The bidirectional bridge: export the selected bank AS a 217A worksheet, or import a 217A
+    // (the master incident radio-resource list) INTO a new bank, filtered to what THIS radio can
+    // actually use so an incompatible resource (DMR / P25 / StarCom / trunked / out-of-band) is
+    // never loaded into a radio that can't do it.
+
+    public string RenderBank217AText(GoKitBank b) => Ics217A.ToText(BuildHeader(b), Ics217A.FromBank(b));
+    public string RenderBank217ACsv(GoKitBank b) => Ics217A.ToCsv(BuildHeader(b), Ics217A.FromBank(b));
+
+    public string Suggested217ABaseName(GoKitBank b)
+    {
+        var cleaned = new string((b.Name ?? "bank").Select(ch => char.IsLetterOrDigit(ch) ? ch : '_').ToArray());
+        return $"ICS217A_{cleaned}";
+    }
+
+    private Ics217AHeader BuildHeader(GoKitBank b)
+    {
+        var s = _settings.Load();
+        string call = new[] { s.MyCallsign, s.AprsCallsign, s.DxClusterLoginCall }
+            .FirstOrDefault(c => !string.IsNullOrWhiteSpace(c))?.Trim() ?? "";
+        // Incident name / operational period are incident metadata the operator completes on the
+        // saved worksheet — we seed the incident with the bank name and leave the period blank.
+        return new Ics217AHeader(b.Name ?? "", "", call, DateTime.UtcNow);
+    }
+
+    private RadioModel CurrentRadioModel()
+    {
+        var s = _settings.Load();
+        return Enum.TryParse<RadioModel>(s.RadioModel, ignoreCase: true, out var rm) ? rm : RadioModel.IC7300;
+    }
+
+    /// <summary>
+    /// Imports an ICS 217A worksheet (CSV, or best-effort fillable PDF) into a NEW go-kit bank,
+    /// filtered to what the currently-selected radio can operate. The code-behind passes the file
+    /// path; this never throws (problems come back as Status/report lines).
+    /// </summary>
+    public void ImportIcs217A(string path)
+    {
+        ImportReport.Clear();
+        HasImportReport = false;
+
+        var read = Ics217A.Import(path);
+        if (!read.Any)
+        {
+            Status = read.Warnings.FirstOrDefault() ?? "No resources could be read from that file.";
+            if (read.Warnings.Count > 0)
+            {
+                foreach (var w in read.Warnings) ImportReport.Add(w);
+                HasImportReport = true;
+            }
+            return;
+        }
+
+        RadioModel model = CurrentRadioModel();
+        string bankName = System.IO.Path.GetFileNameWithoutExtension(path);
+        var result = Ics217A.ToBank(bankName, read.Resources, model);
+
+        if (result.Bank.Channels.Count == 0)
+        {
+            Status = $"None of the {read.Resources.Count} resource(s) can be used by the {BandPlan.DisplayName(model)} — nothing imported. See the report.";
+            foreach (var s2 in result.Skipped) ImportReport.Add(s2);
+            HasImportReport = result.Skipped.Count > 0;
+            return;
+        }
+
+        ImportBank(result.Bank);  // adds + selects + persists, with a unique name
+
+        if (result.Skipped.Count > 0)
+        {
+            ImportReport.Add($"Not loaded ({result.Skipped.Count}) — not usable by the {BandPlan.DisplayName(model)}:");
+            foreach (var s2 in result.Skipped) ImportReport.Add("  • " + s2);
+            HasImportReport = true;
+            Status = $"Imported {result.Bank.Channels.Count} channel(s); {result.Skipped.Count} skipped (see report).";
+        }
+        else
+        {
+            Status = $"Imported {result.Bank.Channels.Count} channel(s). Every resource was usable by the {BandPlan.DisplayName(model)}.";
+        }
+    }
 }

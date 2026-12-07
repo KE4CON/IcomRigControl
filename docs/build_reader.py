@@ -324,7 +324,22 @@ figure{margin:.8em 0}figure img{max-width:100%;border-radius:8px;border:1px soli
   .backdrop.show{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:35}
   main{padding:18px 16px 120px}
 }
+/* Single-section view: the Print button opens the chapter at ?print=<id> in a new tab.
+   This shows ONLY that chapter (chrome hidden) on screen and in print — it is the reliable
+   way to print from an iPad home-screen app, where the browser's own print is unavailable. */
+body.single-print header,body.single-print #sidebar,body.single-print #results,
+body.single-print .backdrop,body.single-print .chapter-tools{display:none!important}
+body.single-print .layout{display:block}
+body.single-print main{max-width:800px;margin:0 auto;padding:24px 28px}
+body.single-print .chapter{display:none;border:0}
+body.single-print .chapter.print-target{display:block}
+#printtip{background:var(--callout);border-bottom:1px solid var(--calloutline);color:var(--fg);
+          padding:12px 20px;font-size:15px;line-height:1.5}
+#printtip button,#printtip a{margin-left:10px;font-size:14px}
+#printtip button{background:var(--accent);color:#fff;border:0;border-radius:7px;padding:6px 12px;cursor:pointer}
+#printtip a{color:var(--accent)}
 @media print{
+  #printtip{display:none!important}
   header,#sidebar,#results,.backdrop,.chapter-tools,.nav-guide{display:none!important}
   main{max-width:none;margin:0;padding:0}
   .chapter{border:0;page-break-after:always}
@@ -390,15 +405,42 @@ const obs=new IntersectionObserver(es=>{
 },{rootMargin:'-60px 0px -70% 0px'});
 document.querySelectorAll('.chapter').forEach(c=>obs.observe(c));
 // ----- print one section -----
+// Open the chosen chapter as its own page in a new tab (?print=<id>). On a computer the new
+// tab shows just that chapter and auto-opens the print dialog. On an iPad/iPhone home-screen
+// app this breaks out to Safari — the ONLY place iOS can print — where the auto-print fires or
+// the reader tells the user to tap Share then Print. Opening a real URL (not window.print on
+// the installed app, which iOS makes a no-op) is what makes printing work everywhere.
 function printChapter(id){
-  const el=document.getElementById(id); if(!el)return;
-  document.querySelectorAll('.chapter.print-target').forEach(x=>x.classList.remove('print-target'));
-  el.classList.add('print-target'); document.body.classList.add('single-print');
-  const clean=()=>{document.body.classList.remove('single-print');el.classList.remove('print-target');
-                    window.removeEventListener('afterprint',clean)};
-  window.addEventListener('afterprint',clean);
-  window.print();
+  const url=location.pathname+'?print='+encodeURIComponent(id);
+  const w=window.open(url,'_blank');
+  if(!w){ // pop-ups blocked: fall back to printing this section in place
+    document.querySelectorAll('.chapter.print-target').forEach(x=>x.classList.remove('print-target'));
+    const el=document.getElementById(id); if(!el)return;
+    el.classList.add('print-target'); document.body.classList.add('single-print');
+    const clean=()=>{document.body.classList.remove('single-print');el.classList.remove('print-target');
+                     window.removeEventListener('afterprint',clean)};
+    window.addEventListener('afterprint',clean);
+    setTimeout(()=>window.print(),100);
+  }
 }
+// If this page was opened as a single-section print view, show only that chapter and print it.
+(function(){
+  const pid=new URLSearchParams(location.search).get('print');
+  if(!pid) return;
+  const el=document.getElementById(pid);
+  if(!el){document.title='Section not found';return;}
+  document.body.classList.add('single-print');
+  el.classList.add('print-target');
+  // A standing banner so that if the browser can't auto-print (iOS home-screen apps), the
+  // reader still tells the user exactly how to print this page.
+  const tip=document.createElement('div');
+  tip.id='printtip';
+  tip.innerHTML='To print or save as PDF: use your browser’s Print (on iPhone/iPad tap '+
+                'the Share button, then <b>Print</b>). <button onclick="window.print()">Print now</button> '+
+                '<a href="'+location.pathname+'">← Back to the manual</a>';
+  window.addEventListener('DOMContentLoaded',()=>document.body.prepend(tip));
+  window.addEventListener('load',()=>setTimeout(()=>{try{window.print();}catch(e){}},500));
+})();
 // ----- search -----
 const box=document.getElementById('search'), results=document.getElementById('results');
 function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}

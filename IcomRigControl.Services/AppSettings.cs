@@ -78,6 +78,14 @@ public class AppSettings
     public string NetPreamble { get; set; } = "";
     public string NetClosing { get; set; } = "";
 
+    // Radiogram (NTS) composer: the running message log, the next message
+    // number to use, and the operator's default place of origin. The station
+    // of origin comes from MyCallsign. Operator-supplied; remembered between
+    // sessions.
+    public List<Radiogram> Radiograms { get; set; } = new();
+    public int NextRadiogramNumber { get; set; } = 1;
+    public string RadiogramPlaceOfOrigin { get; set; } = "";
+
     // ── Phase 9: Radio connection mode ──────────────────────────────────
     /// "Demo" (default, no hardware needed), "Serial" (local USB-connected
     /// radio), or "Remote" (connect over TCP to a CivTcpServer, e.g. a Pi

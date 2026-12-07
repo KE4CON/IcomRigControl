@@ -6,6 +6,36 @@ in, so it can always be traced back in the git history.
 
 ---
 
+## 2026-12-07
+
+### Radiogram / NTS (Wave 3)
+
+A new **Radiogram / NTS (EMCOMM)** window (LOGGING menu) composes, keeps, and prints formal
+National Traffic System messages:
+
+- **Compose** a radiogram by filling in the plain parts (To, Text, Signature) and picking a
+  precedence; the window builds the ARRL-standard preamble (number · precedence · handling ·
+  station of origin · check · place · time · date) automatically.
+- **The check is counted for you** — the text word/group count updates live as you type and
+  can never drift from the message body.
+- **Precedence** (Routine / Welfare / Priority / Emergency, written R/W/P/EMERGENCY),
+  optional **handling instructions** (HXA–HXG), a **TEST** prefix for exercise traffic, and an
+  **ARL** check prefix for numbered-radiogram texts.
+- **Live preview** of the finished radiogram, a persistent **message log** with per-message
+  **Mark sent / Delivered / Save… / Delete**, and an auto-advancing message number.
+- **Save…** writes both the printable form and the on-air sending form (with the BT/AR
+  prosigns) to a text file.
+
+Receive/log-only — it never keys the radio; you pass the message yourself. Built on a pure,
+unit-tested `NtsRadiogram` core (check count, precedence code, preamble, printable/transmit
+rendering) — 10 tests, full suite 1180 green, 0-warning build, no new dependencies. Preamble
+order, precedence codes, the ARL check prefix, the TEST prefix, and the HX handling codes are
+grounded on ARRL FSD-218 and the ARRL Methods & Practices Guidelines (never-guess). New
+settings `Radiograms` / `NextRadiogramNumber` / `RadiogramPlaceOfOrigin`. New User Manual
+chapter 53 (reference chapters renumbered 53–58 → 54–59). _(PR #80)_
+
+---
+
 ## 2026-12-06
 
 ### Net Control (Wave 3)

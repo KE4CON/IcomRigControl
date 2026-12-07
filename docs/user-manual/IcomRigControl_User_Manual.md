@@ -6601,10 +6601,149 @@ Click **Start new net (clear roster)** to wipe the roster and restart the net's 
 - **"I cleared the net by accident."** The roster on screen is gone, but any report you had already **saved to a file** is safe. In future, export the net report before clicking **Start new net** — there's no undo for clearing the roster.
 - **"The CSV looks jumbled."** A CSV is meant for a spreadsheet, not a text editor — open it in Excel, Numbers, Google Sheets, or LibreOffice and it lines up into columns. For something to read on screen, use one of the **text** buttons instead.
 
+The next chapter covers the Radiogram window — composing and logging formal National Traffic System messages.
+
+
+# 53. Radiogram (NTS)
+
+*Write, count, and keep formal National Traffic System messages — the standard radiogram — with the word count figured for you and the preamble laid out to the ARRL standard.*
+
+> **In a nutshell** — Open **Radiogram (NTS)** from the **LOGGING** menu. Fill in who the message is **To**, type the **Text**, and add your **Signature** — the window counts the words (the "check") for you and builds the formal preamble automatically. Click **Save to log** to keep it; the message number steps up on its own for the next one. Use **Save…** on any logged message to write it to a file you can print or hand off. This window never transmits — you pass the message yourself by voice, Morse, or a digital mode.
+
+
+## What a Radiogram Is
+
+A **radiogram** is the standard form for a formal written message carried by amateur radio — the message format of the **National Traffic System (NTS)**, the organized relay network run under the **American Radio Relay League (ARRL)**. When someone wants a message carried reliably from one place to another by radio — a birthday greeting, a welfare check after a disaster, a request for supplies during an emergency — it is written as a radiogram so that every operator who relays it handles it the same way and nothing is lost or changed along the route.
+
+The power of the radiogram is its rigid structure. Every message carries a header (the "preamble") that says who it came from, how urgent it is, and — crucially — exactly how many words are in the message, so a receiving operator can confirm they copied it word-perfect. This window builds that structure for you: you type the plain parts (who it's to, the message, your name) and it formats the preamble and counts the words to ARRL's rules, so your radiograms are correct every time.
+
+
+## Who It Is For
+
+Anyone who passes traffic: operators active in the NTS or a local traffic net, **Emergency Communications (EMCOMM)** volunteers who carry health-and-welfare and logistics messages during an activation, or anyone learning to handle formal traffic. If you've never sent a radiogram, this window is also a good way to learn the format — it shows you a correct message as you build it.
+
+
+## Opening the Window
+
+On the dashboard, open the **LOGGING** menu and click **Radiogram / NTS (EMCOMM)**. A window titled **Radiogram (NTS)** opens and stays open beside the dashboard. On the left you compose and see your message log; on the right a live **Preview** shows the finished radiogram.
+
+> _[Figure: The Radiogram window: on the left, a compose form (Number, Precedence, Station, Handling, Place, Date, Time; a To box; a Text box with a live Check count; a Signature box; TEST / ARL / Received toggles; Save to log) above a scrolling message log; on the right, a monospace Preview pane showing the formatted radiogram.]_
+
+
+## The Parts of a Radiogram
+
+A radiogram has four parts. Reading a finished one top to bottom:
+
+| Part | What it holds |
+| --- | --- |
+| **Preamble** | The header: the message number, its precedence, any handling instructions, the station of origin (your call), the check (word count), the place of origin, an optional time filed, and the date. This window builds it for you. |
+| **Address** | Who the message is for — name, full mailing address, and phone number. |
+| **Text** | The message itself, traditionally kept short (around 25 words) and written in capital letters. The word 'X' is used for a period so punctuation can't be misheard. |
+| **Signature** | Who the message is from — the name (and often the callsign) of the person who originated it. |
+
+
+## Composing a Message
+
+Fill in the compose form on the left. Only the **Text** is strictly required to save; everything else fills in sensible defaults or is optional.
+
+| Field | What to put |
+| --- | --- |
+| **Number** | The message number. It starts at 1 and steps up automatically each time you save, so you normally never touch it. Many operators restart numbering each month or year — set it by hand when you do. |
+| **Precedence** | How urgent the message is — Routine, Welfare, Priority, or Emergency (see below). |
+| **Station** | Your station of origin. It's filled in from your callsign in Settings and shown read-only; it goes into the preamble. |
+| **Handling** | Optional handling instructions (an HX code — see below). Leave blank if none. |
+| **Place** | The place of origin — the town and state the message came from, for example 'Springfield IL'. |
+| **Date** | The date filed, as a month and day like 'DEC 6'. It defaults to today (UTC). |
+| **Time** | Optional time filed, usually in UTC like '1830Z'. Leave blank if your net doesn't use it. |
+| **To** | The addressee — name on the first line, then address and phone, one item per line. |
+| **Text** | The message. Type it in capitals; the window counts the words for you. |
+| **Signature** | Who it's from. |
+
+When the message is ready, click **Save to log**. It drops into the message log below, the **Number** steps up, and the body clears so you can write the next one. Click **Save place/number** if you just want to remember the current place of origin and message number without saving a message.
+
+
+## The Check, Counted for You
+
+The **check** is the heart of a radiogram: it is the count of words and groups in the **Text** (not the address or signature). Receiving operators use it to prove they copied the message exactly — if your check says 10 and they counted 9, something was dropped. As you type the Text, the green **Check: N** readout updates live, and the same number appears in the preamble. Each run of characters separated by a space counts as one — a word, an initial, or a number group each count once — which is the standard counting convention. You never have to count by hand.
+
+> **The check must match the text.** — Because the window always computes the check from the words you actually typed, it can never disagree with your message — edit the Text and the check re-counts itself. If a receiving station gives you a different count, re-read the message together word by word to find the difference; don't just change the number.
+
+
+## Precedence
+
+Precedence tells every operator how urgent the message is, so the most important traffic moves first. On the form the window writes the standard letter (or the full word for Emergency):
+
+| Precedence | On the form | What it means |
+| --- | --- | --- |
+| **Emergency** | EMERGENCY | Any message about the immediate safety of life or protection of property. Spelled out in full, never abbreviated. Handled first, ahead of everything. |
+| **Priority** | P | Important messages with a time limit — official traffic during an emergency, press, and urgent personal messages tied to an incident. |
+| **Welfare** | W | An inquiry about, or a reassurance from, someone in an affected area. Handled after Emergency and Priority. |
+| **Routine** | R | Everyday traffic — most messages, including greetings and ordinary personal messages. The default. |
+
+
+## Handling Instructions
+
+The optional **Handling** field carries an ARRL handling instruction — an 'HX' code that tells relaying and delivering stations to do something special with the message. Use one only when there's a real need; leave it blank otherwise. Type the code (for example `HXG`) into the box. The standard codes are:
+
+| Code | Meaning |
+| --- | --- |
+| **HXA** | (followed by a number) Collect landline delivery authorized within that many miles; if farther, get the originating station's okay first. |
+| **HXB** | (followed by a number) Cancel the message if not delivered within that many hours of filing, and tell the originating station. |
+| **HXC** | Report the date and time of delivery back to the originating station. |
+| **HXD** | Report to the originating station which station you received it from and when, and which station you sent it to (or how you delivered it). |
+| **HXE** | The delivering station should get a reply from the addressee and originate it as a new message back. |
+| **HXF** | (followed by a number) Hold delivery until the given date. |
+| **HXG** | Delivery by mail or toll call is not required; if there'd be a toll or other cost, cancel the message and tell the originating station. The most common everyday code. |
+
+
+## TEST and ARL Messages
+
+Two toggles under the Signature box handle special cases:
+
+- **TEST (exercise)** — turn this on for drill or exercise traffic. The word **TEST** is added in front of the precedence in the preamble (for example 'NR 207 TEST R …'), which marks the message as not real so nobody mistakes an exercise for an actual emergency.
+- **ARL numbered** — turn this on when your text uses ARRL numbered radiograms (standard pre-written message texts, like 'ARL FORTY SIX' for a holiday greeting). The check is then prefixed with **ARL** (for example 'ARL 5'), which warns the receiving operator that the text contains numbered-message codes to translate.
+- **Received (not originated)** — turn this on when you're logging a message you copied off the air rather than one you wrote. It's saved to the log marked 'Received' so your log shows which messages you originated and which you handled for someone else.
+
+
+## The Live Preview
+
+The **Preview** pane on the right shows the finished radiogram — preamble, address, text, and signature — exactly as it will read, and it updates as you type. Use it to check that the preamble looks right and the message reads cleanly before you save or send. It's shown in a fixed-width font so the columns line up the way a written radiogram does.
+
+
+## The Message Log
+
+Every message you save appears in the **Message log** on the left, newest at the bottom. Each row shows a one-line summary (number, precedence, addressee, check, and status) with the full formatted preamble beneath it, and four buttons:
+
+| Button | What it does |
+| --- | --- |
+| **Mark sent** | Records that you've passed the message on. The row's status changes to 'Sent'. |
+| **Delivered** | Records that the message reached its addressee. The status changes to 'Delivered'. |
+| **Save…** | Writes this message to a file you choose (see below). |
+| **Delete** | Removes the message from the log. |
+
+The log is remembered between sessions, so your traffic history and the next message number are still there the next time you open the window.
+
+
+## Saving and Printing a Message
+
+Click **Save…** on any logged message to write it to a plain-text file wherever you choose. The file contains two forms of the message: the **printable form** (the boxed radiogram layout, good for handing to someone or filing) and the **sending form** (the message laid out with the 'BT' breaks between parts and an 'AR' at the end — the exact sequence you voice or send on the air). Open or print the file from any text editor.
+
+> **What "BT" and "AR" mean.** — These are **prosigns** — shorthand signals used when sending traffic. **BT** is the "break" that separates the parts of a radiogram (preamble from address, address from text, text from signature). **AR** means "end of message." They appear in the sending form so you know exactly what to transmit between the parts.
+
+
+## Troubleshooting
+
+- **"Save to log does nothing."** The **Text** box is empty — type the message before saving. The status line at the bottom says so.
+- **"The Station shows '(set your callsign in Settings)'."** The window takes your station of origin from your callsign in **Settings → My Station**. Set it there and reopen the window.
+- **"The check looks wrong."** It counts the words in the **Text** only — not the address, the signature, or the preamble. Extra spaces and line breaks don't change the count. If a receiving station's count differs, compare the text word by word rather than editing the number.
+- **"How many words should the text be?"** Traditionally about 25. Longer is allowed, but short, plain messages relay most reliably. Spell punctuation out — use the word 'X' for a period and 'QUERY' for a question mark.
+- **"The message number jumped."** It steps up by one every time you save, which is normal. To restart numbering (for a new month, say), set the **Number** by hand and click **Save place/number**.
+- **"I want the on-air version, not the printed one."** Click **Save…** — the file holds both the printable form and the sending form (with BT/AR), so scroll down in the saved file for the sending version. The right-hand Preview shows the printable form.
+
 The next chapter begins the reference section, starting with the complete Settings reference.
 
 
-# 53. Settings Reference
+# 54. Settings Reference
 
 *Every setting in the Settings window, what it does, and what to enter — in one place.*
 
@@ -6778,7 +6917,7 @@ All settings are kept in a single file, **settings.json**, in **Documents → Ic
 The next chapter is a consolidated Troubleshooting & FAQ covering the whole program.
 
 
-# 54. Troubleshooting & FAQ
+# 55. Troubleshooting & FAQ
 
 *The whole program's common problems and questions, gathered in one place.*
 
@@ -6882,7 +7021,7 @@ Find the area your problem falls under and scan its entries — each is a sympto
 The next chapter is a glossary of the ham-radio and program terms used throughout this manual.
 
 
-# 55. Glossary
+# 56. Glossary
 
 *Plain-language definitions of the ham-radio and program terms used in this manual.*
 
@@ -6998,7 +7137,7 @@ The entries are grouped by subject so related terms sit together. Each definitio
 The next chapter covers keyboard and navigation — how to get around the program by keyboard and mouse.
 
 
-# 56. Keyboard & Navigation Reference
+# 57. Keyboard & Navigation Reference
 
 *How to get around the program — honestly, what the keyboard does and doesn't do.*
 
@@ -7091,7 +7230,7 @@ Because the program uses standard UI controls, it inherits your operating system
 The next chapter covers where the program keeps its files, and how to back them up.
 
 
-# 57. Files, Folders & Backups
+# 58. Files, Folders & Backups
 
 *Where the program keeps everything, and how to keep it safe.*
 
@@ -7187,7 +7326,7 @@ A complete backup is simple: copy the whole **Documents → IcomRigControl** fol
 The final chapter lists the open-source components the program is built on, and the credits.
 
 
-# 58. Licenses & Credits
+# 59. Licenses & Credits
 
 *The open-source components the program is built on, the services it uses, and the acknowledgments.*
 

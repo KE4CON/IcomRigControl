@@ -1,0 +1,175 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:IcomRigControl.UI.ViewModels"
+        xmlns:s="using:IcomRigControl.Services"
+        mc:Ignorable="d" d:DesignWidth="880" d:DesignHeight="820"
+        x:Class="IcomRigControl.UI.Views.RadiogramWindow"
+        x:DataType="vm:RadiogramViewModel"
+        x:Name="Root"
+        Title="Radiogram (NTS)"
+        Width="880" Height="820"
+        Background="#1a1a1a">
+
+    <Grid ColumnDefinitions="*,320" Margin="16">
+
+        <!-- Left: compose + log -->
+        <Grid Grid.Column="0" RowDefinitions="Auto,Auto,*,Auto" Margin="0,0,12,0">
+
+            <StackPanel Grid.Row="0" Spacing="4" Margin="0,0,0,10">
+                <TextBlock Text="Radiogram (NTS)" Foreground="White" FontWeight="Bold" FontSize="20"/>
+                <TextBlock Foreground="#b0b0b0" TextWrapping="Wrap" FontSize="12"
+                           Text="Compose, keep, and print formal ARRL / National Traffic System messages. The check (word count) is figured for you as you type. This window never transmits — you pass the message yourself."/>
+            </StackPanel>
+
+            <!-- Compose form -->
+            <Border Grid.Row="1" Background="#0d0d0d" CornerRadius="6" Padding="12" Margin="0,0,0,10">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Compose a message" Foreground="White" FontWeight="Bold"/>
+
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="Number" Foreground="Gray" Width="80" VerticalAlignment="Center"/>
+                        <NumericUpDown Value="{Binding Number}" Minimum="1" Maximum="99999" Width="110" Increment="1"/>
+                        <TextBlock Text="Precedence" Foreground="Gray" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                        <ComboBox ItemsSource="{Binding Precedences}" SelectedItem="{Binding Precedence}" Width="120"/>
+                        <TextBlock Text="Station" Foreground="Gray" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                        <TextBlock Text="{Binding StationLabel}" Foreground="#88ccff" FontFamily="Courier New"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="Handling" Foreground="Gray" Width="80" VerticalAlignment="Center"/>
+                        <TextBox Text="{Binding HandlingInstructions}" Width="110" PlaceholderText="HXG (opt.)"
+                                 ToolTip.Tip="Optional ARRL handling instructions, e.g. HXA/HXB/HXC/HXD/HXE/HXF/HXG. Leave blank if none."/>
+                        <TextBlock Text="Place" Foreground="Gray" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                        <TextBox Text="{Binding PlaceOfOrigin}" Width="150" PlaceholderText="Springfield IL"/>
+                        <TextBlock Text="Date" Foreground="Gray" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                        <TextBox Text="{Binding FiledDate}" Width="80" PlaceholderText="DEC 6"/>
+                        <TextBlock Text="Time" Foreground="Gray" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                        <TextBox Text="{Binding TimeFiled}" Width="80" PlaceholderText="1830Z (opt.)"/>
+                    </StackPanel>
+
+                    <TextBlock Text="To (name, address, phone — one per line)" Foreground="Gray" FontSize="12"/>
+                    <TextBox Text="{Binding ToBlock}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="64"
+                             PlaceholderText="Jane Doe&#x0a;123 Main St&#x0a;Springfield IL 62701&#x0a;217 555 0100"/>
+
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="Text (the message)" Foreground="Gray" FontSize="12" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding CheckLabel}" Foreground="#00ff88" FontWeight="Bold" FontSize="12" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <TextBox Text="{Binding Text}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="72"
+                             PlaceholderText="HAPPY BIRTHDAY AND BEST WISHES FOR MANY MORE TO COME"/>
+
+                    <TextBlock Text="Signature" Foreground="Gray" FontSize="12"/>
+                    <TextBox Text="{Binding Signature}" PlaceholderText="Bob W9XYZ"/>
+
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <ToggleButton Content="TEST (exercise)" IsChecked="{Binding Test}" Padding="10,6"
+                                      ToolTip.Tip="Exercise/drill traffic — adds a TEST prefix to the precedence.">
+                            <ToggleButton.Styles>
+                                <Style Selector="ToggleButton:checked /template/ ContentPresenter">
+                                    <Setter Property="Background" Value="#6a4a10"/>
+                                    <Setter Property="TextBlock.Foreground" Value="#ffe0a0"/>
+                                </Style>
+                                <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
+                                    <Setter Property="Background" Value="#3a3a3a"/>
+                                </Style>
+                                <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
+                                    <Setter Property="Background" Value="#7a5a20"/>
+                                </Style>
+                            </ToggleButton.Styles>
+                        </ToggleButton>
+                        <ToggleButton Content="ARL numbered" IsChecked="{Binding Arl}" Padding="10,6"
+                                      ToolTip.Tip="The text uses ARRL numbered radiograms — the check is prefixed ARL.">
+                            <ToggleButton.Styles>
+                                <Style Selector="ToggleButton:checked /template/ ContentPresenter">
+                                    <Setter Property="Background" Value="#1a3a5a"/>
+                                    <Setter Property="TextBlock.Foreground" Value="#a0d0ff"/>
+                                </Style>
+                                <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
+                                    <Setter Property="Background" Value="#3a3a3a"/>
+                                </Style>
+                                <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
+                                    <Setter Property="Background" Value="#2a4a6a"/>
+                                </Style>
+                            </ToggleButton.Styles>
+                        </ToggleButton>
+                        <ToggleButton Content="Received (not originated)" IsChecked="{Binding Received}" Padding="10,6"
+                                      ToolTip.Tip="This is a message you copied off the air, not one you originated.">
+                            <ToggleButton.Styles>
+                                <Style Selector="ToggleButton:checked /template/ ContentPresenter">
+                                    <Setter Property="Background" Value="#1a3a1a"/>
+                                    <Setter Property="TextBlock.Foreground" Value="#b0ffb0"/>
+                                </Style>
+                                <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
+                                    <Setter Property="Background" Value="#3a3a3a"/>
+                                </Style>
+                                <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
+                                    <Setter Property="Background" Value="#2a4a2a"/>
+                                </Style>
+                            </ToggleButton.Styles>
+                        </ToggleButton>
+                        <Button Content="Save to log" Command="{Binding SaveMessageCommand}"
+                                Background="#2a3a5a" Foreground="White" Padding="16,6" FontWeight="Bold"/>
+                        <Button Content="Save place/number" Command="{Binding SavePlaceCommand}"
+                                Background="#2a2a2a" Foreground="White" Padding="12,6"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Message log -->
+            <ScrollViewer Grid.Row="2">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="Message log" Foreground="White" FontWeight="Bold" Margin="0,0,0,2"/>
+                    <ItemsControl ItemsSource="{Binding Messages}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="s:Radiogram">
+                                <Border Background="#0d0d0d" CornerRadius="6" Padding="10" Margin="0,0,0,6">
+                                    <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto">
+                                        <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                                            <TextBlock Foreground="White" FontWeight="Bold"
+                                                       Text="{Binding Converter={x:Static vm:RadiogramDescribeConverter.Instance}}"/>
+                                            <TextBlock Foreground="#88ccff" FontFamily="Courier New" FontSize="11"
+                                                       Text="{Binding Converter={x:Static vm:RadiogramPreambleConverter.Instance}}"/>
+                                        </StackPanel>
+                                        <Button Grid.Column="1" Content="Mark sent" Margin="0,0,6,0" Padding="8,5"
+                                                Command="{Binding #Root.((vm:RadiogramViewModel)DataContext).MarkSentCommand}"
+                                                CommandParameter="{Binding}"
+                                                Background="#2a2a2a" Foreground="White"/>
+                                        <Button Grid.Column="2" Content="Delivered" Margin="0,0,6,0" Padding="8,5"
+                                                Command="{Binding #Root.((vm:RadiogramViewModel)DataContext).MarkDeliveredCommand}"
+                                                CommandParameter="{Binding}"
+                                                Background="#1a3a1a" Foreground="#b0ffb0"/>
+                                        <Button Grid.Column="3" Content="Save…" Margin="0,0,6,0" Padding="8,5"
+                                                Click="OnSaveRowClick" Tag="{Binding}"
+                                                Background="#2a2a2a" Foreground="White"/>
+                                        <Button Grid.Column="4" Content="Delete" Padding="8,5"
+                                                Command="{Binding #Root.((vm:RadiogramViewModel)DataContext).DeleteCommand}"
+                                                CommandParameter="{Binding}"
+                                                Background="#3a1a1a" Foreground="#ffb0b0"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+
+            <TextBlock Grid.Row="3" Text="{Binding Status}" Foreground="#00ff88"
+                       TextWrapping="Wrap" FontSize="12" Margin="0,8,0,0"/>
+        </Grid>
+
+        <!-- Right: live preview -->
+        <Border Grid.Column="1" Background="#0d0d0d" CornerRadius="6" Padding="12">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Text="Preview" Foreground="White" FontWeight="Bold" Margin="0,0,0,8"/>
+                <ScrollViewer>
+                    <TextBox Text="{Binding Preview}" IsReadOnly="True" AcceptsReturn="True"
+                             FontFamily="Courier New" FontSize="12" Background="Transparent"
+                             BorderThickness="0" Foreground="#d0d0d0" TextWrapping="NoWrap"/>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

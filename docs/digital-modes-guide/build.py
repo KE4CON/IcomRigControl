@@ -92,7 +92,7 @@ def to_markdown(chapters):
     parts = [
         "# IcomRigControl Digital Modes Operating Guide\n",
         "*How to run every in-app digital mode — CW, RTTY, the PSK family, MT63, Feld-Hell, SSTV, and FT8 via the rig server — step by step, with a worked on-air example for each.*\n",
-        f"*Generated {datetime.date.today().strftime('%B %d, %Y')} · Markdown is the living source of truth.*\n",
+        "*Markdown is the living source of truth; the published PDF and Word carry the build date.*\n",
         "\n---\n",
     ]
     for number, (_order, ch) in enumerate(chapters, 1):

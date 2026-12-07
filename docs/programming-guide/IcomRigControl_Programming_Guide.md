@@ -2,7 +2,7 @@
 
 *How and why the code works — a developer and maintainer's code book, grounded in the real source.*
 
-*Generated December 06, 2026 · Markdown is the living source of truth.*
+*Markdown is the living source of truth; the published PDF and Word carry the build date.*
 
 
 ---

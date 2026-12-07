@@ -2,7 +2,7 @@
 
 *The complete guide to operating IcomRigControl — every window, every control, step by step.*
 
-*Generated December 06, 2026 · Markdown is the living source of truth.*
+*Markdown is the living source of truth; the published PDF and Word carry the build date.*
 
 
 ---

@@ -2,7 +2,7 @@
 
 *How to run every in-app digital mode — CW, RTTY, the PSK family, MT63, Feld-Hell, SSTV, and FT8 via the rig server — step by step, with a worked on-air example for each.*
 
-*Generated December 06, 2026 · Markdown is the living source of truth.*
+*Markdown is the living source of truth; the published PDF and Word carry the build date.*
 
 
 ---

@@ -1594,6 +1594,28 @@ status panel; "Compose form" opens Pat's web GUI in the built-in browser pane); 
   connected releases immediately). The UI (step 3) subscribes and stops/starts its own audio features. 21 new
   tests (17 WinlinkTransports policy + 4 service arbitration, all pure — no SerialIo tag needed); suite green;
   0-warning; NO new NuGet. [[winlink-integration]]
+- STEP 3 DONE 2026-12-07 (PR #92, first user-visible surface): the Winlink window. New "Winlink" item in the
+  dashboard REMOTE menu → WinlinkViewModel + WinlinkWindow (Layer 4 over the Layer-3 WinlinkService + the pure
+  WinlinkTransports policy). Transport picker (ComboBox over WinlinkTransports.Available(OperatingSystem.
+  IsWindows()) so VARA is simply absent off Windows), a Check button → ProbePrerequisites (best-effort/honest:
+  SerialPorts.List() for Pactor, a VARA* process scan on Windows, NetworkInterface.GetIsNetworkAvailable() for
+  Telnet) → WinlinkTransports.CheckReadiness → green/red reason line (new WinlinkGoodBadBrushConverter, true=
+  green/false=red IBrush — dedicated, NOT the PTT-semantics BoolToColorConverter which is red-for-true and
+  returns Color not brush); Pactor serial port+baud boxes (visible only for Pactor); Pat-program path box;
+  Start (PatConfigWriter.Configure(DefaultConfigPath, input built from MyCallsign/MyGrid + Rig Server port +
+  selected transport) then WinlinkService.StartPat), Stop, and "Open Winlink (compose & forms)" (Process.Start
+  the Pat web URL in the default browser — the design's "Pat's own web GUI" path; the in-app browser pane is a
+  dev/Claude-testing notion, the shipped app opens the system browser like the aprs.fi/OpenStreetMap links). A
+  2s DispatcherTimer polls GetStatusAsync → connection dot + status line AND feeds NotifyStatus so the step-2
+  sound-card arbitration drives a red VARA banner. New dedicated WinlinkTransportNameConverter for the picker.
+  AppSettings: WinlinkTransport/WinlinkHttpPort/WinlinkPactorPort/WinlinkPactorBaud/WinlinkVaraAddr/
+  WinlinkVaraBandwidth (load-then-modify); identity reuses MyCallsign/MyGrid, exe reuses PatPath, CAT uses
+  RigServerPort. User Manual new ch. 7025-winlink.json (Part 7 Remote & Networking, after Companion Programs;
+  gap-numbered so nothing renumbers; 7020's forward-ref updated, one-line edit). 0-warning; NO new NuGet.
+  HONEST SCOPE: the sound-card banner TELLS the operator to stand audio features down — it does not yet auto-
+  tear-down every audio window (a central capture coordinator is the follow-up); Watermark→PlaceholderText to
+  stay 0-warning. REMAINING for Winlink: step 4 (Companion Programs "Point Pat at IcomRigControl" button +
+  Digital Modes guide note), step 5 (bundle the per-platform pat binary in packaging/CI). [[winlink-integration]]
 
 ## Possible Future Features (backlog — NOT scheduled, do not build without an explicit go)
 - ROTATOR CONTROL: antenna rotator az/el control (Yaesu GS-232 / Hy-Gain protocol over serial, or

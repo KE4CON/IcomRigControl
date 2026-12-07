@@ -156,6 +156,18 @@ public class AppSettings
     public string Com0comRealPort { get; set; } = "";
     public int Com0comBaud { get; set; } = 115200;
 
+    // ── Winlink (Pat engine) ─────────────────────────────────────────────
+    // The operator-selected transport (stored by enum name: Pactor/VaraHf/VaraFm/Telnet),
+    // Pat's own web-UI port, and the Pactor (SCS modem) serial settings. Identity (call +
+    // grid) reuses MyCallsign/MyGrid; the pat executable reuses PatPath; CAT goes to the
+    // Rig Server at localhost:<RigServerPort>. Empty/zero = Pat's own default.
+    public string WinlinkTransport { get; set; } = "Pactor";
+    public int WinlinkHttpPort { get; set; } = 8080;
+    public string WinlinkPactorPort { get; set; } = "";   // e.g. COM3 or /dev/ttyUSB0
+    public int WinlinkPactorBaud { get; set; } = 57600;
+    public string WinlinkVaraAddr { get; set; } = "localhost:8300";
+    public int WinlinkVaraBandwidth { get; set; } = 0;    // 0 = Pat default
+
     // ── CW decode / zero beat ────────────────────────────────────────────
     // The receiver's CW pitch (Hz) — the tone the reader decodes and the target
     // for zero-beat. Match this to the radio's own CW Pitch menu setting.

@@ -5112,10 +5112,124 @@ One more honest point: because all the programs’ traffic and the radio’s rep
 - **"Contacts are not showing up in my other logger."** That is a logging (UDP) setting, not a control-cable problem. Check the External Program Integration settings and that the other program listens on the same address (usually `127.0.0.1`).
 - **"I opened the com0com window on my Mac and it looks different."** It is showing the cross-platform advice on purpose — com0com is Windows-only. Use the Rig Server, or `socat`.
 
+The next chapter covers Winlink — sending and receiving email and forms over the radio, with IcomRigControl driving the Pat engine for you.
+
+
+# 41. Winlink (Radio Email and Forms)
+
+*Send and receive email and ICS/Winlink forms over the radio, with IcomRigControl driving the Pat engine for you.*
+
+> **In a nutshell** — **Winlink** is email over the radio — it works when the internet is down, which is why emergency groups rely on it. IcomRigControl does not reinvent Winlink; it runs the trusted open-source **Pat** program as the engine and gives you the buttons. Open the **Winlink** window from the **REMOTE** menu, choose how you want to carry the traffic (**Pactor**, **VARA**, or **Telnet**), point it at the **Pat** program on your computer, click **Start**, then click **Open Winlink** to write a message or fill in a form in your web browser. Your radio's frequency and transmit are handled through IcomRigControl's Rig Server, so Receive-Only and the SWR guard still protect you.
+
+
+## What Winlink Is, In Plain Words
+
+**Winlink** is a worldwide system for sending and receiving email using a radio instead of (or as well as) the internet. You write an ordinary email — to a real email address, or to another ham's call sign — and your radio carries it to a gateway station, which passes it on. When a hurricane, wildfire, or power cut takes the internet away, Winlink keeps messages moving. That is why it is a backbone of emergency communications (EMCOMM).
+
+Winlink also carries **forms** — the standardized Incident Command System (ICS) message forms and Winlink's own templates that served agencies expect, such as a damage report or a request for supplies. You fill the form in on screen, and it travels as a structured message the receiving station can read the same way you sent it.
+
+> **Jargon, in plain words** — **A gateway** (also called a Radio Mail Server, or **RMS**) is a station, run by a volunteer, whose radio is always listening and whose computer is on the internet. Your message hops to the nearest gateway by radio, and the gateway puts it onto the wider network. You do not run a gateway — you connect to one.
+
+
+## How IcomRigControl Fits In
+
+IcomRigControl is the **cockpit**; **Pat** is the **engine**. Pat is a free, open-source Winlink program that already does the Winlink job correctly on Windows, macOS, Linux, and the Raspberry Pi. Rather than build a second, unproven Winlink program, IcomRigControl runs Pat for you and wraps it in simple controls: pick a transport, start it, watch the status, and open the message screen. You get one place to operate from, and Pat does the part that must be exactly right.
+
+Two things are shared with the rest of the program so your station stays consistent. First, your call sign and grid come from **Settings**, so you set them once. Second, the radio's frequency and transmit are driven through IcomRigControl's **Rig Server** (covered in its own chapter), which means the same Receive-Only and SWR protections that guard every other transmission also guard a Winlink session.
+
+> **You need the Pat program, and a Winlink account.** — IcomRigControl drives Pat but does not include it — download **Pat** for your computer once and tell this window where it is. You also need a free **Winlink account** (a registered call sign) to use the network end to end; register at the official Winlink site. Serious over-the-air use also needs the right modem for your chosen transport (see the next section).
+
+
+## Opening The Window
+
+On the main dashboard, open the **REMOTE** menu and click **Winlink**. A window titled **Winlink (radio email & forms)** opens. At the top is a short plain-language summary. Below it is a panel where you choose how to carry the traffic and see whether it is ready, then a row for the **Pat** program path and the **Start**, **Stop**, and **Open Winlink** buttons, and at the bottom a live session status with a coloured dot and (when it matters) a sound-card warning.
+
+> _[Figure: The Winlink window: the transport picker with its Check button and readiness line, the Pactor modem port and baud boxes, the Pat program path box, the Start / Stop / Open Winlink buttons, and the session-status panel with the connection dot.]_
+
+
+## Choosing How To Carry The Traffic
+
+Winlink can travel over the radio in more than one way, and you choose which — the program never switches silently behind your back, so you always know what is on the air. The picker offers them in a sensible order, best first, following the emergency-communications rule of always having a fallback.
+
+| Transport | What it is | What you need |
+| --- | --- | --- |
+| **Pactor (SCS modem)** | The primary path. **PACTOR** is a robust radio data mode carried by a hardware modem made by **SCS**. | An SCS PACTOR modem connected to your computer and radio. Works on every operating system. This is the preferred choice when you have the modem. |
+| **VARA HF / VARA FM** | A software modem that turns your computer's sound card into the data modem — no extra hardware box. | The separate **VARA** program, which runs on **Windows only**. On a Mac, Linux, or Raspberry Pi these options are hidden because they cannot run there. |
+| **Telnet (internet)** | Straight over the internet, no radio at all — the last resort, and the way to test that everything else works. | An internet connection. Handy for practice and for sending when you happen to have internet, but it is not radio email. |
+
+Pick a transport and click **Check**. The line beneath turns **green** with a short confirmation when that path looks ready, or **red** with a plain reason when it is not — for example, "VARA HF is not running. Start the VARA program first, then connect," or "No SCS Pactor modem serial port detected." Fix what it says, then check again.
+
+> **Why VARA is Windows-only here.** — VARA is a Windows program with no Mac, Linux, or Raspberry Pi version, so IcomRigControl hides the VARA choices entirely on those computers rather than offer a path that cannot run. On a Mac or a Pi, use **Pactor** (with an SCS modem) or **Telnet**.
+
+
+## The Controls, One By One
+
+| Control | What it is | What it means / what to do |
+| --- | --- | --- |
+| **Carry traffic over** | A dropdown of the available transports. | Choose Pactor, VARA, or Telnet. The list only shows what can run on this computer. You can only change it while Pat is stopped. |
+| **Check** | A button. | Tests whether the chosen transport is ready right now and shows a green or red reason line. |
+| **SCS modem port** / **Baud** | Text boxes, shown only for Pactor. | The serial port your SCS modem uses (for example **COM3** on Windows, or **/dev/ttyUSB0** on Linux/Mac) and its speed (**57600** is the usual value). Use your real port name. |
+| **Pat program** | A text box. | The full path to the **pat** program on this computer. Fill it in once; it is remembered. |
+| **Start** | A button. | Points Pat at IcomRigControl, then launches it. Disabled while Pat is already running. |
+| **Stop** | A button. | Shuts Pat down. Closing the window also stops it. |
+| **Open Winlink (compose & forms)** | A button. | Opens Pat's own message-and-forms screen in your web browser. Enabled once Pat is running. |
+| Connection dot + status | A coloured dot and a line of text. | Green dot = connected to a station; the line says what is happening (ready, calling, connected, or starting up). |
+
+
+## Starting Pat And Connecting
+
+1. In **Settings**, make sure your call sign and 6-character grid are filled in — Winlink needs both.
+2. Start IcomRigControl and connect to your radio as usual.
+3. Open the **Rig Server** window from the **REMOTE** menu and click **Start**, so Pat can control the radio through IcomRigControl (leave that window open).
+4. Open the **Winlink** window. Choose your transport and click **Check** until the line is green.
+5. If you chose **Pactor**, type your SCS modem's **port** and **baud**. If you chose **VARA**, start the VARA program first.
+6. In the **Pat program** box, enter the path to the **pat** program on your computer.
+7. Click **Start**. IcomRigControl writes Pat's settings to point at itself (keeping all your other Pat settings untouched) and launches Pat. The status line reports it starting up, then **Ready**.
+8. Click **Open Winlink** to work with your messages.
+
+> **Keep both windows open while you operate.** — Pat runs only while the **Winlink** window is open — closing it stops Pat. And because the radio is driven through the **Rig Server**, keep that window open too. Minimizing is fine.
+
+
+## Composing A Message And Filling In A Form
+
+The actual writing of a message, and the filling-in of an ICS or Winlink form, happens on **Pat's own screen**, which opens in your web browser when you click **Open Winlink**. This is deliberate: Pat already has the complete, correct message and forms screens — the same forms Winlink Express uses — so IcomRigControl sends you there rather than copy them imperfectly.
+
+- **Write a message** — on Pat's screen, start a new message, enter the recipient (an email address or a call sign), a subject, and your text, and attach a file if you need to. It waits in your outbox.
+- **Fill in a form** — choose the form you need (for example an ICS 213 general message), fill in the fields, and it is attached to a message for you.
+- **Send and receive** — tell Pat to connect; it calls a gateway over your chosen transport, sends anything waiting, and picks up anything addressed to you. The **Winlink** window's status dot turns green while that session is live.
+- **Downloading the forms** — the first time you use forms, Pat downloads the official template set from Winlink; after that they are on your computer.
+
+
+## The VARA Sound-Card Handover
+
+> **Only one program can use the sound card.** — VARA turns your computer's **sound card** into the radio modem, and it takes that sound card over for the whole session. Only one program can use the sound card at a time. So while a VARA Winlink session is live, you must **stop IcomRigControl's own audio features** — the CW, RTTY, PSK, and other decoders, the Band DVR, and Remote Audio — until the session ends, or they will fight over the device.
+
+The window helps you here. When a VARA session goes live, a red banner appears in the Winlink window reminding you to stand those features down; when the session ends, the banner clears. **Pactor** and **Telnet** do not use the sound card at all (Pactor uses the SCS modem's own cabling; Telnet uses the internet), so with those there is nothing to give up and no banner appears.
+
+
+## Transmit Safety Still Applies
+
+Because the radio is driven through IcomRigControl's **Computer Aided Transceiver (CAT)** connection — the control link carried over the **Universal Serial Bus (USB)** cable — by way of the Rig Server, every protection that guards a normal transmission guards a Winlink session too.
+
+- If **Receive-Only (TX Inhibit)** is on (the red banner on the dashboard), Winlink cannot key your transmitter — the same block as everywhere else in the program.
+- If the **SWR guard** trips, transmit is cut off to protect the radio's output stage.
+- The one exception to know about: if you ever set VARA to key the radio over its own line or by voice-operated switching (VOX) instead of through the Rig Server, those protections are bypassed for that path. Leaving the radio's keying on the Rig Server keeps them in force — which is the default this window sets up.
+
+
+## Troubleshooting
+
+- **"Start does nothing / it says to set the Pat path."** The **Pat program** box is empty or points at a file that is not there. Enter the real full path to the **pat** program and try again.
+- **"The readiness line is red."** Read what it says and fix that one thing: start VARA first; connect and select your SCS modem's port; or check your internet for Telnet. Then click **Check** again.
+- **"Open Winlink is greyed out."** Pat is not running yet. Click **Start** first; once the status shows it is up, the button enables.
+- **"The status says Pat is not responding."** Pat may still be starting, or it may have failed to launch. Give it a few seconds; if it does not come up, confirm the Pat path and that nothing else is already using Pat's web port.
+- **"My audio decoders stopped working during a VARA session."** That is expected — VARA has the sound card. They are available again as soon as the Winlink session ends (the red banner clears).
+- **"It will not key the radio."** Transmit is being blocked on purpose. Check whether **Receive-Only (TX Inhibit)** is on, and make sure the **Rig Server** window is open and started so Pat can reach the radio.
+- **"It says it would not touch Pat's settings file."** Pat's settings file on your computer is not valid and IcomRigControl refused to overwrite it rather than risk destroying it. Open Pat once on its own to let it repair the file, then come back.
+
 The next chapter covers the Band DVR — recording and rewinding the radio so you can replay what you just heard.
 
 
-# 41. The Band DVR — Record & Rewind the Radio
+# 42. The Band DVR — Record & Rewind the Radio
 
 *"Who was that? — rewind." Instant replay, continuous recording, automatic per-QSO clips, and a waterfall rewind.*
 
@@ -5243,7 +5357,7 @@ The DVR captures the radio's receive audio through the same USB sound-card conne
 The next chapter covers remote audio — streaming the radio's live audio to and from another computer over the network.
 
 
-# 42. Remote Audio
+# 43. Remote Audio
 
 *Hearing the radio and talking through it over the network — full-duplex live audio between the radio's computer and yours.*
 
@@ -5359,7 +5473,7 @@ Network audio always has some delay (latency) — the time for sound to be captu
 The next chapter covers the phone/tablet web remote — operating the radio from any browser, with nothing to install on the phone.
 
 
-# 43. The Phone / Tablet Web Remote
+# 44. The Phone / Tablet Web Remote
 
 *Operate the radio from any phone or tablet browser — nothing to install, just open a web page.*
 
@@ -5472,7 +5586,7 @@ For an always-available web remote, run it from the headless server on the Raspb
 The next chapter covers operating over the network with the remote CI-V control link — the foundation the audio and web features build on.
 
 
-# 44. Operating Over the Network
+# 45. Operating Over the Network
 
 *Running a full IcomRigControl against a radio that lives on another computer — the remote CI-V control link.*
 
@@ -5607,7 +5721,7 @@ The intended deployment is a Raspberry Pi (a Pi 4 or 5, 2 GB minimum) sitting at
 The next chapter covers the station scheduler — having the radio carry out timed actions automatically, which pairs naturally with an unattended remote station.
 
 
-# 45. The Station Scheduler
+# 46. The Station Scheduler
 
 *Having the radio carry out timed actions automatically — for nets, skeds, and unattended operation.*
 
@@ -5727,7 +5841,7 @@ The scheduler shines on a station you're not sitting at. Combined with remote po
 The next chapter covers Operating Profiles — one-click saved frequency-and-mode setups for the spots you visit most.
 
 
-# 46. Operating Profiles
+# 47. Operating Profiles
 
 *One-click saved setups that jump the radio to a favorite frequency and mode in an instant.*
 
@@ -5842,7 +5956,7 @@ Operating profiles are a deliberately simple tool, and it helps to know their ed
 The next chapter covers Alerts — rules that watch the radio's meters and warn you on-screen, by phone, or by voice the moment a value crosses a limit you set.
 
 
-# 47. Alerts (Meter Watch Rules)
+# 48. Alerts (Meter Watch Rules)
 
 *Rules that watch a radio meter and warn you — on screen, on your phone, or out loud — the moment a value crosses a limit you set.*
 
@@ -5976,7 +6090,7 @@ Near the bottom of the window is a box labeled **Alerts fired this session**. Ea
 The next chapter covers Backup and Restore — saving your settings and logs to a single file you can keep safe or move to another computer.
 
 
-# 48. Backup and Restore
+# 49. Backup and Restore
 
 *Save your settings, logs, reference files, decoded text, and recordings into one ZIP file, and bring them all back later.*
 
@@ -6090,7 +6204,7 @@ When Overwrite is off and the backup holds a file you already have, the status l
 The next chapter covers the Voice Keyer — recording spoken messages and sending them with one click — after which the reference chapters begin.
 
 
-# 49. The Voice Keyer
+# 50. The Voice Keyer
 
 *Record spoken messages once — your CQ call, a contest exchange, a quick 73 — and send any of them with a single click.*
 
@@ -6210,7 +6324,7 @@ Each message's recording is an ordinary **WAV** sound file saved on your own com
 The next chapter covers the FT8 Traffic monitor — a live view of what WSJT-X is hearing on the band.
 
 
-# 50. The FT8 Traffic Monitor
+# 51. The FT8 Traffic Monitor
 
 *See the live FT8 decodes from WSJT-X right inside IcomRigControl — who is calling CQ, their grid and country, the real frequency, and how strong they are.*
 
@@ -6322,7 +6436,7 @@ FT8 works differently from voice: in WSJT-X your radio's dial stays parked on a 
 The next chapter covers the Band Map — the DX spots laid out by frequency around your dial.
 
 
-# 51. The Band Map
+# 52. The Band Map
 
 *See the DX spots laid out by frequency around your dial — who is where on the band right now — and click any of them to jump straight there.*
 
@@ -6437,7 +6551,7 @@ A band map is only useful if it shows who is on the band **now**, so spots don't
 The next chapter covers ICS Forms — turning your contact log into the standard emergency-communications paperwork (ICS 309, ICS 214, and ICS 213).
 
 
-# 52. ICS Forms (Emergency-Communications Paperwork)
+# 53. ICS Forms (Emergency-Communications Paperwork)
 
 *Turn your contact log into the standard incident forms — the ICS 309 Communications Log and the ICS 214 Activity Log — and compose an ICS 213 General Message, then save each as a text file or spreadsheet to print or hand in.*
 
@@ -6584,7 +6698,7 @@ Two buttons on the right save whatever the Preview shows:
 The next chapter covers Net Control — running a directed net, taking check-ins, and turning the roster into these same ICS forms.
 
 
-# 53. Net Control
+# 54. Net Control
 
 *Run a directed net from one window — take check-ins, track who has priority traffic, call stations in turn, and hand the whole net over as a finished ICS form.*
 
@@ -6720,7 +6834,7 @@ Click **Start new net (clear roster)** to wipe the roster and restart the net's 
 The next chapter covers the Radiogram window — composing and logging formal National Traffic System messages.
 
 
-# 54. Radiogram (NTS)
+# 55. Radiogram (NTS)
 
 *Write, count, and keep formal National Traffic System messages — the standard radiogram — with the word count figured for you and the preamble laid out to the ARRL standard.*
 
@@ -6859,7 +6973,7 @@ Click **Save…** on any logged message to write it to a plain-text file whereve
 The next chapter covers Go-Kit Banks — named, portable sets of channels you carry into the field.
 
 
-# 55. Go-Kit Banks
+# 56. Go-Kit Banks
 
 *Keep a named set of channels ready for each place you operate — the county net, SKYWARN, Field Day — jump to any of them with one click, share the whole set as a file, and move frequencies to and from an ICS 217A radio-resource worksheet.*
 
@@ -7006,7 +7120,7 @@ To remove a single channel, click **Delete** on its row. To remove a whole bank,
 The next chapter begins the reference section, starting with the complete Settings reference.
 
 
-# 56. Settings Reference
+# 57. Settings Reference
 
 *Every setting in the Settings window, what it does, and what to enter — in one place.*
 
@@ -7180,7 +7294,7 @@ All settings are kept in a single file, **settings.json**, in **Documents → Ic
 The next chapter is a consolidated Troubleshooting & FAQ covering the whole program.
 
 
-# 57. Troubleshooting & FAQ
+# 58. Troubleshooting & FAQ
 
 *The whole program's common problems and questions, gathered in one place.*
 
@@ -7284,7 +7398,7 @@ Find the area your problem falls under and scan its entries — each is a sympto
 The next chapter is a glossary of the ham-radio and program terms used throughout this manual.
 
 
-# 58. Glossary
+# 59. Glossary
 
 *Plain-language definitions of the ham-radio and program terms used in this manual.*
 
@@ -7400,7 +7514,7 @@ The entries are grouped by subject so related terms sit together. Each definitio
 The next chapter covers keyboard and navigation — how to get around the program by keyboard and mouse.
 
 
-# 59. Keyboard & Navigation Reference
+# 60. Keyboard & Navigation Reference
 
 *How to get around the program — honestly, what the keyboard does and doesn't do.*
 
@@ -7493,7 +7607,7 @@ Because the program uses standard UI controls, it inherits your operating system
 The next chapter covers where the program keeps its files, and how to back them up.
 
 
-# 60. Files, Folders & Backups
+# 61. Files, Folders & Backups
 
 *Where the program keeps everything, and how to keep it safe.*
 
@@ -7589,7 +7703,7 @@ A complete backup is simple: copy the whole **Documents → IcomRigControl** fol
 The final chapter lists the open-source components the program is built on, and the credits.
 
 
-# 61. Licenses & Credits
+# 62. Licenses & Credits
 
 *The open-source components the program is built on, the services it uses, and the acknowledgments.*
 

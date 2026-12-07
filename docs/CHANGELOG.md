@@ -8,6 +8,32 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-07
 
+### Winlink integration — step 3 of the build: the Winlink window (radio email & forms)
+
+The first **visible** piece of Winlink. A new **Winlink** item appears in the dashboard's
+**REMOTE** menu, opening a window that is the cockpit for the bundled **Pat** engine:
+
+- **Choose how to carry the traffic** — a picker with **Pactor** (an SCS hardware modem, the
+  primary path, every operating system), **VARA HF / VARA FM** (a software modem, **Windows
+  only** — hidden on Mac, Linux, and the Raspberry Pi), and **Telnet** (straight over the
+  internet, the last resort and the way to test). A **Check** button tells you in plain words
+  whether the chosen path is ready, or exactly what is missing.
+- **Start / Stop Pat** — IcomRigControl points Pat at itself (your call sign and grid from
+  Settings, the radio through the Rig Server, the chosen transport) without disturbing any of
+  your other Pat settings, then launches it. A live status line with a green/red dot shows
+  whether you are connected, calling, or ready.
+- **Open Winlink** — opens Pat's own message-and-forms screen in your web browser, where you
+  compose email and fill in the ICS/Winlink forms.
+- **The VARA sound-card reminder** — because VARA takes over the radio's sound card for a whole
+  session, a red banner appears while a VARA session is live telling you to stop IcomRigControl's
+  own audio features (the decoders, Band DVR, Remote Audio) until it ends. Pactor and Telnet
+  don't touch the sound card, so nothing is given up with those.
+
+Transmit safety is unchanged: the radio is driven through the Rig Server, so Receive-Only and
+the SWR guard still apply when Winlink keys the transmitter. You still need the free Pat program
+and a Winlink account. Documented in the new User Manual chapter "Winlink (Radio Email and
+Forms)". _(PR #92)_
+
 ### Winlink integration — step 2 of the build: transport policy and VARA sound-card handover (internal, no UI yet)
 
 The second piece of the **Winlink** plumbing — still no screen yet, but the rules the window will

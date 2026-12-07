@@ -6740,10 +6740,112 @@ Click **Save…** on any logged message to write it to a plain-text file whereve
 - **"The message number jumped."** It steps up by one every time you save, which is normal. To restart numbering (for a new month, say), set the **Number** by hand and click **Save place/number**.
 - **"I want the on-air version, not the printed one."** Click **Save…** — the file holds both the printable form and the sending form (with BT/AR), so scroll down in the saved file for the sending version. The right-hand Preview shows the printable form.
 
+The next chapter covers Go-Kit Banks — named, portable sets of channels you carry into the field.
+
+
+# 54. Go-Kit Banks
+
+*Keep a named set of channels ready for each place you operate — the county net, SKYWARN, Field Day — and jump to any of them with one click, or share the whole set as a file.*
+
+> **In a nutshell** — Open **Go-Kit Banks** from the **TOOLS & SETUP** menu. Click **Add** to make a bank (for example 'County ARES'), then add the frequencies you use for that deployment — each with a name, mode, and an optional repeater tone. Click **Apply** on any channel and the radio jumps to it. Use **Export bank (share)…** to save the whole set as a file you can back up or hand to another operator, and **Import bank…** to load one someone sent you. Applying a channel only tunes the radio — it never transmits.
+
+
+## What a Go-Kit Bank Is
+
+A **go-kit** is the portable radio kit an operator grabs when they deploy — to a shelter, an emergency operations center, a public-service event, or a camping spot for Field Day. A **go-kit bank** is the list of frequencies that go with a particular deployment: the local repeaters, the simplex calling channels, the net frequencies, and the traffic frequencies you'll need for that job, gathered under one name. Instead of hunting for the right frequency when you arrive somewhere, you open the bank for that deployment and everything is in front of you.
+
+You can keep as many banks as you like — one for each place or role you operate. Pick a bank from the list and its channels appear; click any channel's **Apply** button and the radio tunes straight to it. Because a bank is just data, you can also save it to a file to back it up or share it, so a whole club can run from the same standard set of frequencies.
+
+
+## How It Differs from Profiles and Memory Channels
+
+IcomRigControl has three ways to recall a frequency, and they do different jobs:
+
+| Feature | What it's for |
+| --- | --- |
+| **Operating Profiles** | A flat list of individual one-click setups ('20m FT8', '40m SSB'). Best for your everyday favorites, not tied to any deployment. |
+| **Memory Channels** (Memory editor) | Writes the radio's own memory banks, with tones and offsets. Best for storing channels permanently in the radio itself; see the Memory Channels chapter for the hardware notes. |
+| **Go-Kit Banks** (this window) | Named *groups* of channels for a deployment, that you can carry as a file. Best for 'everything I need for the county net' and for sharing a standard set across a team. |
+
+Go-Kit Banks and Operating Profiles both just retune the live radio — they don't change the radio's stored memory. The difference is that a go-kit bank groups channels under a deployment name and can be exported and shared as a unit, which profiles can't.
+
+
+## Opening the Window
+
+On the dashboard, open the **TOOLS & SETUP** menu and click **Go-Kit Banks**. A window titled **Go-Kit Banks** opens and stays open beside the dashboard. The list of banks is on the left; the selected bank's channels and controls are on the right.
+
+> _[Figure: The Go-Kit Banks window: on the left, a list of banks with a channel count under each, an 'Add' box, and Delete bank / Import bank buttons; on the right, the selected bank's name and notes with Export buttons, an 'Add a channel' form (Name, Frequency, Mode, PL Hz, Note), and the channel list with Apply and Delete on each row.]_
+
+
+## Creating a Bank
+
+In the box at the bottom-left, type a name for the deployment — for example 'County ARES', 'SKYWARN Net', or 'Field Day 2026' — and click **Add**. The new bank appears in the list and is selected, ready for you to add channels. If you leave the name blank it's called 'New Bank'; a duplicate name gets a '(2)' added so each bank is distinct.
+
+
+## Adding Channels
+
+With a bank selected, fill in the **Add a channel** form on the right and click **Add channel**. Only the frequency is required.
+
+| Field | What to put |
+| --- | --- |
+| **Name** | A short label, for example '2m Calling' or 'W9XYZ Repeater'. Optional — if you leave it blank, the frequency is used as the name. |
+| **Frequency** | The frequency in megahertz, for example `146.520`. You can also type the grouped form `146.520.000`. Required. |
+| **Mode** | The operating mode — FM for most VHF/UHF repeater and simplex work, USB/LSB for voice on HF, and so on. |
+| **PL Hz** | The repeater's **CTCSS** (Continuous Tone-Coded Squelch System) tone, also called a **PL** tone — the sub-audible tone a repeater needs to hear to open. Optional; type the number like `100.0`. It is shown as a reminder (see the note below). |
+| **Note** | Anything you want to remember about the channel — 'county EOC repeater', 'wide-area', 'simplex tactical'. Optional. |
+
+Each channel you add appears in the list below, and the bank is saved right away. There's no limit to how many channels a bank can hold.
+
+
+## Applying a Channel to the Radio
+
+Click **Apply** on any channel and the radio immediately tunes to that frequency and switches to that mode. This is the whole point of a go-kit bank — when you deploy, open the bank and tap your way to the frequency you need. The status line confirms what you tuned to.
+
+> **Apply tunes — it does not transmit, and does not set the tone.** — Applying a channel changes the radio's **frequency and mode** only. It never keys the transmitter. For an FM repeater, the **PL tone** is shown as a reminder — set it on the radio itself (the radio's own menu, or the Memory editor) for that repeater. Applying a go-kit channel deliberately doesn't write the tone, because that is a memory-channel operation with its own hardware behavior (see the Memory Channels chapter).
+
+
+## Bank Notes
+
+Each bank has a **Notes** box at the top-right — use it for anything about that deployment: the net schedule ('Tue 1900 local on the 146.94 machine'), what's physically in the go-kit, contacts, or reminders. Type your notes and click **Save notes**. The notes travel with the bank when you export it, so a shared bank can carry its own instructions.
+
+
+## Exporting a Bank (Sharing and Backup)
+
+A bank can be saved to a file three ways, using the buttons by the bank name:
+
+| Button | What you get |
+| --- | --- |
+| **Export bank (share)…** | Saves the bank as a small data file (ending in .gokit.json) that holds everything — name, notes, and every channel. This is the file to back up or send to another operator, because it can be **imported** back into IcomRigControl exactly as it was. |
+| **Export as text** | A neatly aligned, printable channel list — good for taping inside the go-kit lid or handing out on paper. |
+| **Export as CSV** | A spreadsheet file (**CSV** means comma-separated values) — open it in Excel, Numbers, Google Sheets, or LibreOffice to edit or print, or to paste into another program. |
+
+Each button opens a normal Save dialog where you choose the folder and name. The share file is the one to keep for backup; the text and CSV are for reading and printing (they can't be imported back).
+
+
+## Importing a Bank
+
+Click **Import bank…** (bottom-left) to load a bank someone shared with you, or one you backed up. Pick the .gokit.json file in the dialog; the bank is added to your list (with a '(2)' added to the name if you already have one with the same name) and selected, so you can use it right away. If the file isn't a go-kit bank, the status line says so and nothing changes.
+
+> **A safe way to share frequencies.** — Because a bank is a plain data file, a net manager or EC can build the official county go-kit bank once and send the file to everyone, so the whole team runs from the same frequencies, names, and tones. Importing never overwrites your existing banks — it always adds a new one — so you can import a shared bank and keep your own.
+
+
+## Deleting Banks and Channels
+
+To remove a single channel, click **Delete** on its row. To remove a whole bank, select it and click **Delete bank** (bottom-left). Both take effect immediately and are saved. There's no undo, so export a bank first if you might want it back — and remember that deleting a bank here only removes it from IcomRigControl; any file you exported is untouched.
+
+
+## Troubleshooting
+
+- **"Add channel does nothing."** Either no bank is selected (add or pick one on the left first), or the **Frequency** box is empty or unreadable — type it as `146.520` (MHz) or `146.520.000`. The status line says which.
+- **"Apply tuned the radio but the repeater won't come up."** Applying sets frequency and mode only, not the PL tone. Set the repeater's tone (shown as a reminder on the channel) on the radio, and check you have the right offset/duplex for that repeater.
+- **"I imported a file but nothing appeared."** The file wasn't a go-kit bank — only files exported with **Export bank (share)…** (the .gokit.json kind) can be imported. A text or CSV export can't be read back in.
+- **"My banks are gone after reinstalling / on another computer."** Banks are stored with the program's settings on that computer. To move them, **Export bank (share)…** each one and **Import bank…** on the other machine — that's also the way to back them up.
+- **"The frequency shows a different number than I typed."** The window stores whole hertz and shows the grouped form (146.520.000 MHz). Typing `146.520` means 146.520000 MHz, which is 146,520,000 Hz — the same channel, just shown grouped.
+
 The next chapter begins the reference section, starting with the complete Settings reference.
 
 
-# 54. Settings Reference
+# 55. Settings Reference
 
 *Every setting in the Settings window, what it does, and what to enter — in one place.*
 
@@ -6917,7 +7019,7 @@ All settings are kept in a single file, **settings.json**, in **Documents → Ic
 The next chapter is a consolidated Troubleshooting & FAQ covering the whole program.
 
 
-# 55. Troubleshooting & FAQ
+# 56. Troubleshooting & FAQ
 
 *The whole program's common problems and questions, gathered in one place.*
 
@@ -7021,7 +7123,7 @@ Find the area your problem falls under and scan its entries — each is a sympto
 The next chapter is a glossary of the ham-radio and program terms used throughout this manual.
 
 
-# 56. Glossary
+# 57. Glossary
 
 *Plain-language definitions of the ham-radio and program terms used in this manual.*
 
@@ -7137,7 +7239,7 @@ The entries are grouped by subject so related terms sit together. Each definitio
 The next chapter covers keyboard and navigation — how to get around the program by keyboard and mouse.
 
 
-# 57. Keyboard & Navigation Reference
+# 58. Keyboard & Navigation Reference
 
 *How to get around the program — honestly, what the keyboard does and doesn't do.*
 
@@ -7230,7 +7332,7 @@ Because the program uses standard UI controls, it inherits your operating system
 The next chapter covers where the program keeps its files, and how to back them up.
 
 
-# 58. Files, Folders & Backups
+# 59. Files, Folders & Backups
 
 *Where the program keeps everything, and how to keep it safe.*
 
@@ -7326,7 +7428,7 @@ A complete backup is simple: copy the whole **Documents → IcomRigControl** fol
 The final chapter lists the open-source components the program is built on, and the credits.
 
 
-# 59. Licenses & Credits
+# 60. Licenses & Credits
 
 *The open-source components the program is built on, the services it uses, and the acknowledgments.*
 

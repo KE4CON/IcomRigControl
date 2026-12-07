@@ -86,6 +86,12 @@ public class AppSettings
     public int NextRadiogramNumber { get; set; } = 1;
     public string RadiogramPlaceOfOrigin { get; set; } = "";
 
+    // Go-Kit Banks: named, portable sets of channels for a deployment ("County
+    // ARES", "SKYWARN", "Field Day"). Each bank carries its own channel list and
+    // can be exported/imported as a file. Operator-supplied; remembered between
+    // sessions.
+    public List<GoKitBank> GoKitBanks { get; set; } = new();
+
     // ── Phase 9: Radio connection mode ──────────────────────────────────
     /// "Demo" (default, no hardware needed), "Serial" (local USB-connected
     /// radio), or "Remote" (connect over TCP to a CivTcpServer, e.g. a Pi

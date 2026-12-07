@@ -8,6 +8,22 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-07
 
+### Winlink integration — step 4 of the build: "Point Pat at IcomRigControl" and a guide note
+
+A convenience and a signpost to round out the Winlink work:
+
+- The **Companion Programs** window (REMOTE menu) now has a **Point Pat at IcomRigControl**
+  button on the Pat row — the Pat equivalent of the existing WSJT-X button. One click writes
+  your call sign and grid, the Rig Server address, and your chosen Winlink transport into Pat's
+  settings (keeping everything else Pat already has), so you can set Pat up to run on its own
+  without opening the full Winlink window. (For a full session, the REMOTE → Winlink window is
+  still the place — it does this and runs Pat for you.)
+- The **Digital Modes Operating Guide** chapter on running programs through the Rig Server now
+  carries a short note pointing to Winlink, so readers there know radio email is driven the same
+  way and where its full chapter lives.
+
+_(PR #93)_
+
 ### Winlink integration — step 3 of the build: the Winlink window (radio email & forms)
 
 The first **visible** piece of Winlink. A new **Winlink** item appears in the dashboard's

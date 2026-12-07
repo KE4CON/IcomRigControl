@@ -333,11 +333,13 @@ body.single-print .layout{display:block}
 body.single-print main{max-width:800px;margin:0 auto;padding:24px 28px}
 body.single-print .chapter{display:none;border:0}
 body.single-print .chapter.print-target{display:block}
-#printtip{background:var(--callout);border-bottom:1px solid var(--calloutline);color:var(--fg);
-          padding:12px 20px;font-size:15px;line-height:1.5}
-#printtip button,#printtip a{margin-left:10px;font-size:14px}
-#printtip button{background:var(--accent);color:#fff;border:0;border-radius:7px;padding:6px 12px;cursor:pointer}
-#printtip a{color:var(--accent)}
+#printtip{background:var(--accent);color:#fff;line-height:1.5;font-size:16px;
+          padding:16px 20px;padding-top:calc(16px + env(safe-area-inset-top))}
+#printtip b{color:#fff}
+#printtip .pt-actions{margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#printtip button{background:#fff;color:var(--accent);border:0;border-radius:8px;
+                 padding:10px 18px;font-size:16px;font-weight:600;min-height:44px;cursor:pointer}
+#printtip a{color:#fff;text-decoration:underline;min-height:44px;display:inline-flex;align-items:center}
 @media print{
   #printtip{display:none!important}
   header,#sidebar,#results,.backdrop,.chapter-tools,.nav-guide{display:none!important}
@@ -423,7 +425,9 @@ function printChapter(id){
     setTimeout(()=>window.print(),100);
   }
 }
-// If this page was opened as a single-section print view, show only that chapter and print it.
+// If this page was opened as a single-section print view, show only that chapter. On a
+// computer the print dialog opens by itself; on iOS the browser forbids a page from starting
+// a print, so we don't pretend a button can — we show the real, working path (Share -> Print).
 (function(){
   const pid=new URLSearchParams(location.search).get('print');
   if(!pid) return;
@@ -431,15 +435,24 @@ function printChapter(id){
   if(!el){document.title='Section not found';return;}
   document.body.classList.add('single-print');
   el.classList.add('print-target');
-  // A standing banner so that if the browser can't auto-print (iOS home-screen apps), the
-  // reader still tells the user exactly how to print this page.
+  const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||
+              (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const back='<a href="'+location.pathname+'">← Back to the manual</a>';
   const tip=document.createElement('div');
   tip.id='printtip';
-  tip.innerHTML='To print or save as PDF: use your browser’s Print (on iPhone/iPad tap '+
-                'the Share button, then <b>Print</b>). <button onclick="window.print()">Print now</button> '+
-                '<a href="'+location.pathname+'">← Back to the manual</a>';
-  window.addEventListener('DOMContentLoaded',()=>document.body.prepend(tip));
-  window.addEventListener('load',()=>setTimeout(()=>{try{window.print();}catch(e){}},500));
+  if(isIOS){
+    // iOS cannot print from JavaScript — only the user can, via Safari's Share menu.
+    tip.innerHTML='<b>To print or save this page on your iPad or iPhone:</b> tap the '+
+      '<b>Share</b> button (the square with an up-arrow, in Safari’s toolbar), then choose '+
+      '<b>Print</b> — or <b>Save to Files</b> to keep it as a PDF. Only this one section will print.'+
+      '<div class="pt-actions">'+back+'</div>';
+  }else{
+    tip.innerHTML='Opening your print dialog… if it didn’t appear, use the button below.'+
+      '<div class="pt-actions"><button type="button" onclick="window.print()">Print now</button>'+back+'</div>';
+  }
+  document.body.prepend(tip);
+  // Auto-open the dialog on desktop only (iOS silently ignores a scripted print anyway).
+  if(!isIOS) window.addEventListener('load',()=>setTimeout(()=>{try{window.print();}catch(e){}},400));
 })();
 // ----- search -----
 const box=document.getElementById('search'), results=document.getElementById('results');

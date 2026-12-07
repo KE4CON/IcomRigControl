@@ -1547,6 +1547,37 @@ architectural change. See memory [[feature-expansion-2026-12]].
   48-53 -> 49-54). NEXT: the main-window menu-bar conversion as its own PR (see [[menu-bar-redesign]]),
   THEN resume W2 (FT8/WSJT-X traffic monitor, Bandmap).
 
+## Winlink Integration — "One Roof" (IN PROGRESS, started 2026-12-07; design PR #78)
+The "big section" after Wave 3: bring Winlink (radio email + ICS/Winlink forms) inside IcomRigControl
+by bundling **Pat** (MIT, Go) as a helper process — "Pat is the engine, IcomRigControl is the cockpit."
+Full design in `docs/internal/planning/WINLINK_INTEGRATION_DESIGN.md` (approved 2026-12-07; pinned Pat
+**v1.1.0**). Transports, operator-selected (never silent auto-switch): **Pactor** (SCS modem, primary,
+cross-platform) ▸ **VARA HF/FM** (Windows-only fallback, owns the PC sound card → WinlinkService must
+release our audio features during a VARA session) ▸ **Telnet** (last resort). CAT/frequency goes
+through the already-shipped **Rig Server (rigctld :4532)**, so TX-Inhibit + the SWR guard stay in force
+when PTT is keyed via CAT. We do NOT reimplement the Winlink protocol and do NOT bundle VARA or the
+Winlink forms (Pat downloads the official Standard Templates at runtime, same as Winlink Express).
+Build sequence (Rule #1, each its own PR): (1) DONE — WinlinkService + pure PatConfigWriter; (2) transport
+selection + fallback + platform gating + VARA sound-card release; (3) Winlink UI (native transport/session/
+status panel; "Compose form" opens Pat's web GUI in the built-in browser pane); (4) Companion Programs
+"Point Pat at IcomRigControl" button + User Manual Winlink chapter; (5) packaging/CI bundle the per-platform
+`pat` binary.
+- STEP 1 DONE 2026-12-07 (PR #90, engine only — no user surface): `PatConfigWriter` (Services, PURE/tested)
+  — JSON parse→merge→reserialize of Pat's `config.json` that sets identity (`mycall`/`locator`, a 6-char
+  locator REQUIRED by Pat 1.1.0 so a short/blank one is NOT written), `http_addr`, the `hamlib_rigs` entry
+  pointed at our Rig Server (`{network:tcp, address:localhost:4532}`), and the one chosen transport's modem
+  block (`pactor` engine serial/ptb + `pactor_ptb`, `varahf`/`varafm` addr/rig/ptt_ctrl/bandwidth-omitempty,
+  telnet needs none) — preserving EVERY key it doesn't own (load-then-modify; a hand-tuned
+  `custom_init_script` survives) and REFUSING to clobber an existing non-JSON file; atomic write + timestamped
+  backup like WsjtxConfigurator; `DefaultConfigPath()` targets Pat 1.1.0's XDG location
+  (`%LOCALAPPDATA%\pat\config.json` / `~/.config/pat/` / `~/Library/Application Support/pat/`; Pat auto-migrates
+  legacy `~/.wl2k`). `WinlinkService` — launches/supervises `pat --config <path> http`, resilient HTTP client
+  with `ParseStatus` (PURE) + `GetStatusAsync`/`IsApiReachableAsync` (null on down/absent Pat, never throws).
+  EVERY Pat field name/value GROUNDED on Pat v1.1.0 source (`cfg/config.go`, `cfg/pactor_engine.go`
+  serial/ptb, `cfg/locator.go` = plain string, `internal/directories/directories.go` = XDG, `api/types/types.go`
+  Status), not assumed. 20 tests (PatConfigWriter 10 + status parse 8 + a real-HttpListener status fetch 2 in
+  the SerialIo collection). 0-warning; NO new NuGet (System.Text.Json + System.Net.Http, both BCL). [[winlink-integration]]
+
 ## Possible Future Features (backlog — NOT scheduled, do not build without an explicit go)
 - ROTATOR CONTROL: antenna rotator az/el control (Yaesu GS-232 / Hy-Gain protocol over serial, or
   delegate to Hamlib rotctld). From the user's original brainstorm list; deliberately parked here

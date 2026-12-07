@@ -8,6 +8,22 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-07
 
+### Winlink integration — step 1 of the build: the Pat engine plumbing (internal, no UI yet)
+
+Groundwork for bringing **Winlink** (radio email and the ICS/Winlink forms) inside
+IcomRigControl. The plan is "Pat is the engine, IcomRigControl is the cockpit": the open-source
+**Pat** program does the Winlink protocol, and IcomRigControl drives it — with **Pactor** as the
+primary transport, **VARA** (Windows) as a fallback, and **Telnet** as the last resort, always
+operator-selected. This first piece has no screen yet; it is the plumbing underneath:
+
+- A **Pat configuration writer** that points Pat at IcomRigControl's **Rig Server** for frequency
+  control and fills in the chosen transport — preserving every other Pat setting it doesn't own.
+- A **Pat process supervisor + status reader** that launches Pat and reads whether it is connected.
+
+Every Pat setting name and value is grounded on Pat's own source code (version 1.1.0), not guessed.
+The visible Winlink window, the transport picker, and the User Manual chapter come in the next
+steps. _(PR #90)_
+
 ### Auto-grid from the IC-705 GPS (Wave 3)
 
 The **GPS / D-PRS** window (IC-705 only) can now set your station's **Maidenhead grid locator**

@@ -1,0 +1,156 @@
+{
+  "order": 2040,
+  "title": "Memory Channels — The Bulk Editor",
+  "subtitle": "Read your radio's stored channels onto the computer, edit them all at once, and write them back.",
+  "in_this_chapter": [
+    "What memory channels are",
+    "Why edit them on the computer",
+    "Opening the editor",
+    "A tour of the window",
+    "The buttons",
+    "The channel table",
+    "Reading your radio's channels",
+    "Editing a channel",
+    "Adding a channel",
+    "Importing an ICS-205 plan (EMCOMM)",
+    "Writing your changes back",
+    "What people store in memories",
+    "A safe way to work",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Open the **Memory Channel Editor**, click **Read All Channels** to pull your radio's stored channels onto the computer, edit the **Frequency (Hz)**, **Mode**, and **Name** right in the table (and **Add Channel** for new ones), then click **Write All Channels** to send them back to the radio. Reading first is also a handy way to back up what's in your radio before you change anything. For emergency communications, you can also **Import an ICS-205** radio communications plan (CSV or fillable PDF) straight into the channel list — see 'Importing an ICS-205 plan' below."}},
+
+    {"h1": "What Memory Channels Are"},
+    {"p": "Your radio can store a list of **memory channels** — preset frequencies, each with a mode and a short name — so you can recall a favorite repeater, net frequency, or calling frequency without dialing it in. On the radio's own front panel, editing these one at a time is slow and fiddly. The Memory Channel Editor lets you work with the whole list at once, on a big screen, with a proper keyboard."},
+    {"p": "Each channel holds three things you'll edit here: a **frequency**, a **mode**, and a **name** (a label like 'W1AW' or '2m Call'). The editor shows them in a table, one row per channel."},
+
+    {"h1": "Why Edit Them on the Computer"},
+    {"bullets": [
+      "**Speed** — type a dozen channels in the time it takes to thumb in one on the radio.",
+      "**Clarity** — see all your channels together, spot duplicates, and keep them tidy.",
+      "**Backup** — reading the channels onto the computer gives you a copy of what's in the radio before you change anything.",
+      "**Bulk changes** — add a batch of net or contest frequencies at once, then write them all back together."
+    ]},
+
+    {"h1": "Opening the Editor"},
+    {"p": "On the dashboard, click **Open Memory Editor**. A window titled **Memory Channel Editor** opens. It has a row of buttons across the top, a progress line, the channel table in the middle, and a channel count at the bottom. It stays open alongside the dashboard."},
+    {"screenshot": "The Memory Channel Editor window: the Read All Channels / Write All Channels / Add Channel / Cancel buttons across the top, the progress line, and the channel table with Ch, Frequency (Hz), Mode, and Name columns"},
+
+    {"h1": "A Tour of the Window"},
+    {"p": "The window is deliberately simple: buttons to move channels between the radio and the computer, a table you edit, and a count. The next two sections name every button and column."},
+
+    {"h1": "The Buttons"},
+    {"table": {
+      "headers": ["Button", "What it does"],
+      "widths": [1.9, 4.6],
+      "rows": [
+        ["Read All Channels", "Pulls every stored channel from the radio into the table. Do this first. A progress line shows how it's going."],
+        ["Write All Channels", "Sends the channels in the table back to the radio, overwriting the radio's memories with what's shown here."],
+        ["Add Channel", "Adds a new, empty row to the table for you to fill in."],
+        ["Import ICS-205…", "Opens a file picker to load an ICS-205 Incident Radio Communications Plan (CSV or fillable PDF) as channels. See 'Importing an ICS-205 plan' below."],
+        ["Cancel", "Stops a Read (or Write) that's in progress — useful if you started it by mistake or it's taking too long."]
+      ]
+    }},
+    {"p": "The **progress line** (just below the buttons) reports what's happening during a read or write — for example how many channels have transferred so far."},
+
+    {"h1": "The Channel Table"},
+    {"p": "Each row is one memory channel. The columns are:"},
+    {"table": {
+      "headers": ["Column", "What it is", "How to set it"],
+      "widths": [1.2, 2.3, 3.0],
+      "rows": [
+        ["Ch", "The channel number.", "Identifies the memory slot; read from the radio."],
+        ["RX Freq (Hz)", "The channel's receive frequency, in hertz.", "Type the full number of hertz — e.g. `146520000` for 146.520 MHz."],
+        ["TX Freq (Hz)", "The transmit frequency, if different (a split or repeater pair). Blank for simplex.", "Filled in by an ICS-205 import; shown in amber. See the note below about writing it to the radio."],
+        ["Mode", "The mode stored for that channel.", "Set it to the mode you want for that frequency (USB, FM, CW, and so on)."],
+        ["Tone", "The CTCSS sub-audible tone, if any (e.g. 156.7). Blank for none.", "Filled in by an ICS-205 import; shown in amber."],
+        ["Name", "A short label for the channel.", "A name that helps you recognize it — '2m Call', 'W1AW', 'TAC 2'."]
+      ]
+    }},
+    {"callout": {"kind": "note", "label": "Frequency is in hertz here too.", "text": "Like the dashboard's frequency box, the Frequency (Hz) column takes the plain number of hertz — no dots or commas. 146.520 MHz is `146520000`; 14.074 MHz is `14074000`. This keeps the value exact."}},
+    {"p": "The count at the very bottom shows how many channels are loaded — for example '**40 channels loaded**' — so you can see the list filled in after a read."},
+
+    {"h1": "Reading Your Radio's Channels"},
+    {"steps": [
+      "Click **Read All Channels**.",
+      "Watch the progress line as the channels transfer from the radio into the table. A radio with many memories takes a few moments.",
+      "When it finishes, the table is filled and the count shows how many channels loaded."
+    ]},
+    {"callout": {"kind": "tip", "label": "Read first — it's your backup.", "text": "Always Read before you edit. It both fills the table with your real channels (so you edit the truth, not a blank slate) and gives you a copy of what the radio currently holds, in case you want to put it back."}},
+
+    {"h1": "Editing a Channel"},
+    {"p": "Once the table is filled, edit any channel right in place:"},
+    {"steps": [
+      "Click the cell you want to change — **Frequency (Hz)**, **Mode**, or **Name**.",
+      "Type the new value (remember frequency is in hertz).",
+      "Move to the next cell or channel and repeat. Your edits stay in the table until you write them back — the radio isn't changed yet."
+    ]},
+    {"callout": {"kind": "important", "label": "Editing the table doesn't change the radio — yet.", "text": "Changes you make in the table live only on the computer until you click **Write All Channels**. That means you can edit freely, review the whole list, and only commit when you're happy. It also means closing the window without writing discards your edits (but not the radio's actual memories, which are untouched until a write)."}},
+
+    {"h1": "Adding a Channel"},
+    {"steps": [
+      "Click **Add Channel**. A new empty row appears in the table.",
+      "Fill in its **Frequency (Hz)**, **Mode**, and **Name**.",
+      "Add as many as you like, then write them all back together."
+    ]},
+
+    {"h1": "Importing an ICS-205 Plan (EMCOMM)"},
+    {"p": "If you take part in emergency or event communications, the net's channels usually arrive as an **ICS-205** — an **Incident Radio Communications Plan**, the standard form that lists every channel's function, frequencies, tones, and mode. Rather than key all that in by hand, you can import the ICS-205 straight into the channel list with the **Import ICS-205…** button."},
+    {"p": "Each row of the plan becomes a channel: its receive frequency, transmit frequency (for repeaters), CTCSS tone, mode, and a name taken from the plan's channel name or function. This is the fast way to get an incident's whole channel set into the radio's memories."},
+    {"h2": "What file to use"},
+    {"bullets": [
+      "**CSV (recommended)** — a spreadsheet export of the ICS-205. This is the most reliable format. A ready-made template, `samples/ICS-205-template.csv`, ships with the program; fill it in (or match its columns) and import it. The columns are matched flexibly by name, so a plan exported from most tools works.",
+      "**Fillable ICS-205 PDF** — the program reads the form fields from a fillable FEMA-style ICS-205 PDF. Because different agencies use different form templates, this is best-effort: if the program can't recognize the fields, it tells you so and asks you to use CSV instead. A **scanned or printed** PDF has no form fields and can't be read — use CSV for those."
+    ]},
+    {"h2": "How to import"},
+    {"steps": [
+      "Click **Import ICS-205…**. A file picker opens.",
+      "Choose your ICS-205 file (a `.csv` or a fillable `.pdf`).",
+      "The channels load into the table, and an **import report** appears below it: how many channels were loaded, and any notes (see below).",
+      "Review the table, then click **Write All Channels** to send the channels to the radio (read the note just below about what gets written)."
+    ]},
+    {"screenshot": "The Memory Channel Editor after an ICS-205 import: the table filled with channels showing RX Freq, TX Freq (amber), Mode, and Tone (amber) columns, and the import-report panel beneath listing the count and any notes"},
+    {"callout": {"kind": "important", "label": "What the radio actually receives.", "text": "Writing channels to the radio sends each channel's **receive frequency and mode**, and — for channels that have them — the **repeater PL tone** and the **transmit frequency** (as a split, which is how a repeater's offset is stored). Plain simplex channels with no tone send just the frequency and mode, as before. **This tone-and-split writing is new.** It was built against Icom's official command reference, but it has not yet been confirmed on a real radio, so before you rely on it in the field, write one known repeater channel from a plan and check on the radio's own display that the offset and PL tone came out right. If anything looks off, you can always set that channel's offset and tone on the radio by hand. The import report shows this same reminder each time."}},
+    {"callout": {"kind": "note", "label": "How the plan maps to channels.", "text": "Frequencies in the plan (MHz) become hertz automatically. Mode 'A' (analog) becomes FM, 'D' (digital) becomes DV/D-STAR — which only the IC-705 supports — and 'M' (mixed) becomes FM; named modes (USB, CW, FM…) pass through. Only CTCSS tones are kept; DCS or P25 'NAC' codes are noted in the report and left off, since these radios don't use them. Channel numbers come from the plan, or are assigned automatically (1-99). Anything the importer couldn't map is listed in the import report so nothing is silently lost."}},
+    {"callout": {"kind": "tip", "label": "VHF/UHF channels need the IC-705.", "text": "Many ICS-205 plans use 2-meter and 70-centimeter FM repeaters and simplex channels. Those are tunable on the **IC-705** (which covers VHF/UHF); the IC-7300 and IC-7300MK2 are HF/6-meter radios, so VHF/UHF rows will import and display but can't be tuned there. HF rows (like a 40-meter voice net) work on any of the three radios."}},
+
+    {"h1": "Writing Your Changes Back"},
+    {"p": "When the table looks right, click **Write All Channels** to send everything to the radio. The progress line shows it transferring."},
+    {"callout": {"kind": "warning", "label": "Write All Channels overwrites the radio's memories.", "text": "Writing replaces the radio's stored channels with what's in the table. If you deleted or changed rows, those changes take effect on the radio. This is exactly why you **Read first** — so the table starts as a faithful copy and you only change what you mean to. If in doubt, Read, make one small change, Write, and confirm on the radio before doing a big batch."}},
+
+    {"h1": "What People Store in Memories"},
+    {"p": "Memory channels shine for anything you return to often, so you can jump straight there instead of remembering and dialing a frequency. Common uses:"},
+    {"bullets": [
+      "**Repeaters** — especially on the IC-705's VHF/UHF, where a channel can hold the output frequency, mode (FM), and a name like 'W1AW 2m'.",
+      "**Nets** — the weekly net frequencies you check into, each named so you recognize it at a glance.",
+      "**Calling frequencies** — the FT8 watering holes, the SSB calling frequencies, the QRP calling frequencies you like to monitor.",
+      "**Contest or special-event frequencies** — a batch you load before an event and clear afterward.",
+      "**Beacons or reference signals** — WWV and standard-frequency stations, or a local beacon you use to gauge propagation."
+    ]},
+    {"p": "Because the editor lets you work the whole list at once, it's easy to keep a tidy, well-named set of memories — and to re-load a different set for a different activity — far faster than editing them one by one on the radio's front panel. Naming each channel clearly is the secret to a memory list you'll actually use: 'FT8 20m' tells you far more at a glance than a bare frequency does."},
+
+    {"h1": "A Safe Way to Work"},
+    {"bullets": [
+      "**Read first**, always — so the table reflects the radio and you have a copy.",
+      "**Make your edits** in the table and review the whole list.",
+      "**Write** when you're satisfied — and remember it overwrites the radio's memories with the table.",
+      "**Verify** a change or two on the radio's own front panel after the first write, so you're confident before doing more.",
+      "**Use Cancel** if a read or write was started by mistake or seems stuck."
+    ]},
+
+    {"h1": "Troubleshooting"},
+    {"bullets": [
+      "**\"The table is empty.\"** You haven't read yet (or you're in Demo mode with no real radio). Click **Read All Channels**; on a real radio the channels fill in.",
+      "**\"Read or Write seems stuck.\"** Click **Cancel**, confirm the radio is connected and on, and try again. A flaky USB connection or a busy CI-V bus (several programs sharing the radio) can slow transfers.",
+      "**\"My edits didn't appear on the radio.\"** You must click **Write All Channels** — editing the table alone doesn't change the radio.",
+      "**\"A channel went to the wrong frequency.\"** Check the Frequency (Hz) value is the full number of hertz with no dots (e.g. `146520000`, not `146.520`).",
+      "**\"I overwrote channels I wanted to keep.\"** If you had Read earlier and didn't close the window, the earlier values may still be in the table's history on screen; otherwise re-enter them. This is why reading first (your backup) matters before a big write.",
+      "**\"Nothing happens in Demo mode.\"** Demo has no real memories to read or write; connect a real radio (Serial or Remote) to use the editor for real.",
+      "**\"My ICS-205 PDF imported nothing.\"** It may be a scanned or flattened PDF (no fillable form fields), or an agency template whose field names the importer doesn't recognize. The import report will say so — export the plan as CSV (use the `samples/ICS-205-template.csv` template) and import that instead.",
+      "**\"The TX frequency / tone didn't come out right on the radio.\"** Write All Channels now sends the repeater PL tone and the transmit frequency (as a split) for channels that have them, in addition to receive frequency and mode. This tone-and-split writing is new and not yet hardware-confirmed, so if a repeater channel's offset or tone looks wrong on the radio, set that channel's offset and tone on the radio by hand, and let the author know which radio and channel so it can be checked. Simplex channels (frequency and mode only) are unaffected.",
+      "**\"An ICS-205 channel imported with the wrong mode.\"** Plans use A/D/M for analog/digital/mixed; the importer maps A and M to FM and D to DV (D-STAR). If a row needs a specific mode, edit the Mode cell after importing. The import report flags any mode it had to guess."
+    ]},
+    {"p": "The next chapter covers the station clock and the 10-minute FCC identification timer that keeps your operating legal."}
+  ]
+}

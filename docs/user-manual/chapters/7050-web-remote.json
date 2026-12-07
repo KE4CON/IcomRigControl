@@ -1,0 +1,104 @@
+{
+  "order": 7050,
+  "title": "The Phone / Tablet Web Remote",
+  "subtitle": "Operate the radio from any phone or tablet browser — nothing to install, just open a web page.",
+  "in_this_chapter": [
+    "What the web remote is",
+    "Why it's special",
+    "Opening the window",
+    "The settings — port, token, HTTPS",
+    "Starting the server",
+    "The URLs to open",
+    "On the phone — what you can do",
+    "Listening and talking from the phone",
+    "HTTPS and the microphone",
+    "Security",
+    "Running it on the headless Pi",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "The web remote turns IcomRigControl into a little web server, so any phone or tablet on the same network can control the radio from its browser with **nothing to install**. Open the **Phone / Tablet** window, pick a **port**, optionally set an **access token**, and click **Start**. The window shows you a web address like http://192.168.1.50:8080 — open it on your phone and you get live frequency, mode, meters, a waterfall you can tap to tune, live receive audio, and (over HTTPS) push-to-talk. It's beyond what RS-BA1 offers, which needs its own app on the client."}},
+
+    {"h1": "What the Web Remote Is"},
+    {"p": "The web remote is a self-contained web page that IcomRigControl serves directly. Any device with a browser — a phone, a tablet, a laptop, even a smart TV — can open that page over your network and operate the radio: see and set the frequency and mode, watch the meters and the spectrum waterfall, tap the waterfall to tune, listen to the receive audio, and (with HTTPS) talk back through the radio. There is nothing to download or install on the device; the browser it already has is all it needs."},
+    {"p": "This makes it the 'operate from anywhere in the house, from whatever's in your hand' feature. Pick up your phone on the couch and you're controlling the rig."},
+
+    {"h1": "Why It's Special"},
+    {"p": "Most remote-control solutions, including Icom's own RS-BA1, require installing dedicated software on the controlling device. The web remote needs none — it works through the plain browser every phone and tablet already has, on any platform. And the page is entirely self-contained: it loads no outside content, so it works on an isolated field network with no internet at all."},
+    {"callout": {"kind": "note", "label": "It serves the page itself — no cloud, no account.", "text": "There's no third-party service, no sign-up, and nothing leaves your network. Your radio's computer is the web server, and your phone talks straight to it over your LAN. That's private by design and works off-grid."}},
+
+    {"h1": "Opening the Window"},
+    {"p": "On the dashboard, click **Phone / Tablet**. A window titled **Phone / Tablet Remote** opens, headed **'Control this radio from a phone or tablet browser on the same network.'** It has the port/token/HTTPS settings, Start and Stop buttons, the list of web addresses to open, and a status line."},
+    {"screenshot": "The Phone / Tablet Remote window: the Port box, the Access token box, the Use HTTPS toggle, Start / Stop, the list of URLs shown in green, and the security note"},
+
+    {"h1": "The Settings — Port, Token, HTTPS"},
+    {"table": {
+      "headers": ["Setting", "What it does"],
+      "widths": [1.8, 4.7],
+      "rows": [
+        ["Port", "The network port the web page is served on (the default is 8080). Your phone's URL will end in this number. Change it only if 8080 is in use."],
+        ["Access token (optional)", "A password-like code that must be present in the URL to connect. Leave blank for none; set one to keep others on your network from controlling the radio."],
+        ["Use HTTPS", "Serves the page encrypted, with a self-signed certificate. Required for the phone's microphone (push-to-talk). Browsers show a one-time security warning you accept."]
+      ]
+    }},
+    {"p": "The port, token, and HTTPS choice can only be changed while the server is stopped — set them first, then Start."},
+
+    {"h1": "Starting the Server"},
+    {"steps": [
+      "Set the **Port** (8080 is fine for most people), and a **token** if you want access control.",
+      "Decide on **Use HTTPS** — leave it off for listen-and-control only; turn it on if you want to talk from the phone (see below).",
+      "Click **Start**. The status line confirms the server is running, and the list of URLs fills in.",
+      "Leave this window open — closing it stops the server."
+    ]},
+    {"callout": {"kind": "important", "label": "The window must stay open to serve.", "text": "The web remote runs from this window, so keep it open the whole time you're operating from the phone. Closing it stops the server and your phone loses the connection. (For always-on operation, run the web remote from the headless Pi instead — see below.)"}},
+
+    {"h1": "The URLs to Open"},
+    {"p": "After you click Start, the window lists one or more web addresses in green, under **'Open one of these on your phone/tablet:'** — for example `http://192.168.1.50:8080`. These are your computer's addresses on the network with the port attached. On your phone's browser, type one in exactly as shown (including the http:// or https:// and the port number), and the control page loads."},
+    {"callout": {"kind": "tip", "label": "If a token is set, it's already in the address.", "text": "When you set an access token, the token is included in the URLs the window shows, so you can just open the listed address and you're in. If you type the address by hand on the phone, you'll need to include the token exactly as the window shows it, or the page will ask for it."}},
+
+    {"h1": "On the Phone — What You Can Do"},
+    {"p": "The page that loads on your phone is a full little control panel:"},
+    {"bullets": [
+      "**See live frequency and mode**, updated continuously as the radio (or someone at it) changes them.",
+      "**Change frequency and mode** with on-screen controls.",
+      "**Watch the meters** — signal strength, power, SWR — live.",
+      "**See the spectrum waterfall** scrolling on the phone's screen.",
+      "**Tap the waterfall to tune** — touch a signal and the radio jumps to it, the mobile version of click-to-tune.",
+      "**Listen** to the receive audio (one tap to start — see below).",
+      "**Talk** through the radio with a hold-to-talk button, when served over HTTPS."
+    ]},
+
+    {"h1": "Listening and Talking from the Phone"},
+    {"p": "The page has a **Listen** button that starts the live receive audio (phones require a tap before they'll play sound, so this first tap is expected). Once tapped, the radio's audio plays on the phone, scheduled smoothly so it doesn't break up. For talking back, a **Hold to Talk** button captures the phone's microphone while held and sends it to the radio's transmit audio, keying PTT — exactly like the desktop remote-audio push-to-talk, but from your phone. A separate plain **PTT** button keys the radio without audio, useful for CW or tuning."},
+
+    {"h1": "HTTPS and the Microphone"},
+    {"callout": {"kind": "important", "label": "Talking from a phone needs HTTPS.", "text": "Phone browsers only allow a web page to use the microphone over a secure (HTTPS) connection. So 'Hold to Talk' works only when you started the server with **Use HTTPS** on. Over a plain http:// address, listening, control, and the waterfall all work fine, but the phone's browser blocks the microphone and the page says so. Turn on Use HTTPS to unlock talking."}},
+    {"p": "With HTTPS on, the server makes its own security certificate (a 'self-signed' one). The first time you open the HTTPS address, the phone's browser shows a one-time warning that the certificate isn't from a recognized authority — this is expected for a device on your own network. Accept it (the exact wording varies by browser, usually an 'Advanced' then 'proceed' choice) and the page loads; you won't be asked again on that device."},
+
+    {"h1": "Security"},
+    {"p": "The web remote gives real control of your transmitter, so treat access to it seriously:"},
+    {"bullets": [
+      "**Set an access token.** Without one, anyone who can reach the address on your network can operate the radio. The token is a simple shared secret in the URL — use a non-obvious one.",
+      "**Plain HTTP is unencrypted.** The window's own note warns of this: use HTTP only on a network you trust, or over a VPN. HTTPS encrypts the link (though with a self-signed certificate, so the browser flags the issuer).",
+      "**Don't expose it to the open internet** without a VPN or other protection. For remote-from-afar use, a VPN into your home network is the safe way — then open the LAN address as if you were home."
+    ]},
+    {"callout": {"kind": "note", "label": "Same security posture as the network control link.", "text": "This matches how the remote CI-V control feature (next chapter) is secured: a token for access, and either a trusted network/VPN or self-signed encryption for the link. Neither is meant to be hung directly on the public internet unprotected."}},
+
+    {"h1": "Running It on the Headless Pi"},
+    {"p": "For an always-available web remote, run it from the headless server on the Raspberry Pi at the radio, instead of from the desktop window. Start the headless server with a web port (`--webport <port>`), optionally a web token (`--webtoken <token>`), and `--webhttps` for HTTPS. The Pi then serves the same phone page continuously, with no desktop app running and nothing to keep open."},
+    {"callout": {"kind": "important", "label": "On the Pi, web mode owns the radio's serial port.", "text": "When the Pi serves the web remote, that mode polls and therefore owns the radio's CI-V serial port — so on one Pi you run either the web remote (--webport) or the raw remote-control relay (--tcpport), not both on the same radio at once. Pick the one you need. (Running both would require a future CI-V multiplexer.)"}},
+
+    {"h1": "Troubleshooting"},
+    {"bullets": [
+      "**\"The page won't load on my phone.\"** Make sure the phone is on the **same network** as the radio's computer, that you typed the address exactly (including http:// or https:// and the port), and that the server is Started (the window shows the URLs). A firewall on the computer can block the port.",
+      "**\"It asks for a token / says unauthorized.\"** The address needs the access token you set. Use the URL exactly as the window lists it (the token is included there), or re-enter the token.",
+      "**\"There's no Listen or Talk button.\"** Listen appears when the server has audio capture available. Talk (Hold to Talk) appears only over HTTPS — turn on Use HTTPS and reload the page on the phone.",
+      "**\"The browser warns the connection isn't secure (HTTPS).\"** That's the expected self-signed-certificate warning on your own network. Accept it (Advanced → proceed); you won't be asked again on that device.",
+      "**\"Hold to Talk is blocked.\"** The phone's browser won't give the microphone to a plain http:// page. Restart the server with Use HTTPS on and open the https:// address.",
+      "**\"The waterfall or audio is laggy on the phone.\"** Wi-Fi quality is usually the cause. Move closer to the access point or use a better connection; the control still works even when audio is stressed.",
+      "**\"The server stopped by itself.\"** The desktop window was probably closed — it must stay open to serve. For always-on, run the web remote from the headless Pi instead.",
+      "**\"I want to use it away from home.\"** Don't expose the port directly to the internet. Set up a VPN into your home network, connect your phone to the VPN, then open the LAN address as if you were home."
+    ]},
+    {"p": "The next chapter covers operating over the network with the remote CI-V control link — the foundation the audio and web features build on."}
+  ]
+}

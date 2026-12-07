@@ -845,10 +845,175 @@ It's worth knowing all the ways IcomRigControl can key the radio, because every 
 - **"I keyed with Toggle PTT and it stayed transmitting."** Toggle PTT latches — click it again to unkey. (Turning on Receive-Only also drops you back to receive immediately.)
 - **"The PTT lamp shows transmit but no power is going out."** Check that you're not in Receive-Only, that the mode and audio source are right for what you're sending, and your antenna/SWR.
 
-The next chapter covers the dashboard clock and the 10-minute identification timer that keeps your operating legal.
+The next chapter covers Memory Channels — reading, editing, and writing your radio's stored memory channels in bulk.
 
 
-# 8. The Station Clock & FCC 10-Minute ID Timer
+# 8. Memory Channels — The Bulk Editor
+
+*Read your radio's stored channels onto the computer, edit them all at once, and write them back.*
+
+> **In a nutshell** — Open the **Memory Channel Editor**, click **Read All Channels** to pull your radio's stored channels onto the computer, edit the **Frequency (Hz)**, **Mode**, and **Name** right in the table (and **Add Channel** for new ones), then click **Write All Channels** to send them back to the radio. Reading first is also a handy way to back up what's in your radio before you change anything. For emergency communications, you can also **Import an ICS-205** radio communications plan (CSV or fillable PDF) straight into the channel list — see 'Importing an ICS-205 plan' below.
+
+
+## What Memory Channels Are
+
+Your radio can store a list of **memory channels** — preset frequencies, each with a mode and a short name — so you can recall a favorite repeater, net frequency, or calling frequency without dialing it in. On the radio's own front panel, editing these one at a time is slow and fiddly. The Memory Channel Editor lets you work with the whole list at once, on a big screen, with a proper keyboard.
+
+Each channel holds three things you'll edit here: a **frequency**, a **mode**, and a **name** (a label like 'W1AW' or '2m Call'). The editor shows them in a table, one row per channel.
+
+
+## Why Edit Them on the Computer
+
+- **Speed** — type a dozen channels in the time it takes to thumb in one on the radio.
+- **Clarity** — see all your channels together, spot duplicates, and keep them tidy.
+- **Backup** — reading the channels onto the computer gives you a copy of what's in the radio before you change anything.
+- **Bulk changes** — add a batch of net or contest frequencies at once, then write them all back together.
+
+
+## Opening the Editor
+
+On the dashboard, click **Open Memory Editor**. A window titled **Memory Channel Editor** opens. It has a row of buttons across the top, a progress line, the channel table in the middle, and a channel count at the bottom. It stays open alongside the dashboard.
+
+> _[Figure: The Memory Channel Editor window: the Read All Channels / Write All Channels / Add Channel / Cancel buttons across the top, the progress line, and the channel table with Ch, Frequency (Hz), Mode, and Name columns]_
+
+
+## A Tour of the Window
+
+The window is deliberately simple: buttons to move channels between the radio and the computer, a table you edit, and a count. The next two sections name every button and column.
+
+
+## The Buttons
+
+| Button | What it does |
+| --- | --- |
+| Read All Channels | Pulls every stored channel from the radio into the table. Do this first. A progress line shows how it's going. |
+| Write All Channels | Sends the channels in the table back to the radio, overwriting the radio's memories with what's shown here. |
+| Add Channel | Adds a new, empty row to the table for you to fill in. |
+| Import ICS-205… | Opens a file picker to load an ICS-205 Incident Radio Communications Plan (CSV or fillable PDF) as channels. See 'Importing an ICS-205 plan' below. |
+| Cancel | Stops a Read (or Write) that's in progress — useful if you started it by mistake or it's taking too long. |
+
+The **progress line** (just below the buttons) reports what's happening during a read or write — for example how many channels have transferred so far.
+
+
+## The Channel Table
+
+Each row is one memory channel. The columns are:
+
+| Column | What it is | How to set it |
+| --- | --- | --- |
+| Ch | The channel number. | Identifies the memory slot; read from the radio. |
+| RX Freq (Hz) | The channel's receive frequency, in hertz. | Type the full number of hertz — e.g. `146520000` for 146.520 MHz. |
+| TX Freq (Hz) | The transmit frequency, if different (a split or repeater pair). Blank for simplex. | Filled in by an ICS-205 import; shown in amber. See the note below about writing it to the radio. |
+| Mode | The mode stored for that channel. | Set it to the mode you want for that frequency (USB, FM, CW, and so on). |
+| Tone | The CTCSS sub-audible tone, if any (e.g. 156.7). Blank for none. | Filled in by an ICS-205 import; shown in amber. |
+| Name | A short label for the channel. | A name that helps you recognize it — '2m Call', 'W1AW', 'TAC 2'. |
+
+> **Frequency is in hertz here too.** — Like the dashboard's frequency box, the Frequency (Hz) column takes the plain number of hertz — no dots or commas. 146.520 MHz is `146520000`; 14.074 MHz is `14074000`. This keeps the value exact.
+
+The count at the very bottom shows how many channels are loaded — for example '**40 channels loaded**' — so you can see the list filled in after a read.
+
+
+## Reading Your Radio's Channels
+
+1. Click **Read All Channels**.
+2. Watch the progress line as the channels transfer from the radio into the table. A radio with many memories takes a few moments.
+3. When it finishes, the table is filled and the count shows how many channels loaded.
+
+> **Read first — it's your backup.** — Always Read before you edit. It both fills the table with your real channels (so you edit the truth, not a blank slate) and gives you a copy of what the radio currently holds, in case you want to put it back.
+
+
+## Editing a Channel
+
+Once the table is filled, edit any channel right in place:
+
+1. Click the cell you want to change — **Frequency (Hz)**, **Mode**, or **Name**.
+2. Type the new value (remember frequency is in hertz).
+3. Move to the next cell or channel and repeat. Your edits stay in the table until you write them back — the radio isn't changed yet.
+
+> **Editing the table doesn't change the radio — yet.** — Changes you make in the table live only on the computer until you click **Write All Channels**. That means you can edit freely, review the whole list, and only commit when you're happy. It also means closing the window without writing discards your edits (but not the radio's actual memories, which are untouched until a write).
+
+
+## Adding a Channel
+
+1. Click **Add Channel**. A new empty row appears in the table.
+2. Fill in its **Frequency (Hz)**, **Mode**, and **Name**.
+3. Add as many as you like, then write them all back together.
+
+
+## Importing an ICS-205 Plan (EMCOMM)
+
+If you take part in emergency or event communications, the net's channels usually arrive as an **ICS-205** — an **Incident Radio Communications Plan**, the standard form that lists every channel's function, frequencies, tones, and mode. Rather than key all that in by hand, you can import the ICS-205 straight into the channel list with the **Import ICS-205…** button.
+
+Each row of the plan becomes a channel: its receive frequency, transmit frequency (for repeaters), CTCSS tone, mode, and a name taken from the plan's channel name or function. This is the fast way to get an incident's whole channel set into the radio's memories.
+
+
+### What file to use
+
+- **CSV (recommended)** — a spreadsheet export of the ICS-205. This is the most reliable format. A ready-made template, `samples/ICS-205-template.csv`, ships with the program; fill it in (or match its columns) and import it. The columns are matched flexibly by name, so a plan exported from most tools works.
+- **Fillable ICS-205 PDF** — the program reads the form fields from a fillable FEMA-style ICS-205 PDF. Because different agencies use different form templates, this is best-effort: if the program can't recognize the fields, it tells you so and asks you to use CSV instead. A **scanned or printed** PDF has no form fields and can't be read — use CSV for those.
+
+
+### How to import
+
+1. Click **Import ICS-205…**. A file picker opens.
+2. Choose your ICS-205 file (a `.csv` or a fillable `.pdf`).
+3. The channels load into the table, and an **import report** appears below it: how many channels were loaded, and any notes (see below).
+4. Review the table, then click **Write All Channels** to send the channels to the radio (read the note just below about what gets written).
+
+> _[Figure: The Memory Channel Editor after an ICS-205 import: the table filled with channels showing RX Freq, TX Freq (amber), Mode, and Tone (amber) columns, and the import-report panel beneath listing the count and any notes]_
+
+> **What the radio actually receives.** — Writing channels to the radio sends each channel's **receive frequency and mode**, and — for channels that have them — the **repeater PL tone** and the **transmit frequency** (as a split, which is how a repeater's offset is stored). Plain simplex channels with no tone send just the frequency and mode, as before. **This tone-and-split writing is new.** It was built against Icom's official command reference, but it has not yet been confirmed on a real radio, so before you rely on it in the field, write one known repeater channel from a plan and check on the radio's own display that the offset and PL tone came out right. If anything looks off, you can always set that channel's offset and tone on the radio by hand. The import report shows this same reminder each time.
+
+> **How the plan maps to channels.** — Frequencies in the plan (MHz) become hertz automatically. Mode 'A' (analog) becomes FM, 'D' (digital) becomes DV/D-STAR — which only the IC-705 supports — and 'M' (mixed) becomes FM; named modes (USB, CW, FM…) pass through. Only CTCSS tones are kept; DCS or P25 'NAC' codes are noted in the report and left off, since these radios don't use them. Channel numbers come from the plan, or are assigned automatically (1-99). Anything the importer couldn't map is listed in the import report so nothing is silently lost.
+
+> **VHF/UHF channels need the IC-705.** — Many ICS-205 plans use 2-meter and 70-centimeter FM repeaters and simplex channels. Those are tunable on the **IC-705** (which covers VHF/UHF); the IC-7300 and IC-7300MK2 are HF/6-meter radios, so VHF/UHF rows will import and display but can't be tuned there. HF rows (like a 40-meter voice net) work on any of the three radios.
+
+
+## Writing Your Changes Back
+
+When the table looks right, click **Write All Channels** to send everything to the radio. The progress line shows it transferring.
+
+> **Write All Channels overwrites the radio's memories.** — Writing replaces the radio's stored channels with what's in the table. If you deleted or changed rows, those changes take effect on the radio. This is exactly why you **Read first** — so the table starts as a faithful copy and you only change what you mean to. If in doubt, Read, make one small change, Write, and confirm on the radio before doing a big batch.
+
+
+## What People Store in Memories
+
+Memory channels shine for anything you return to often, so you can jump straight there instead of remembering and dialing a frequency. Common uses:
+
+- **Repeaters** — especially on the IC-705's VHF/UHF, where a channel can hold the output frequency, mode (FM), and a name like 'W1AW 2m'.
+- **Nets** — the weekly net frequencies you check into, each named so you recognize it at a glance.
+- **Calling frequencies** — the FT8 watering holes, the SSB calling frequencies, the QRP calling frequencies you like to monitor.
+- **Contest or special-event frequencies** — a batch you load before an event and clear afterward.
+- **Beacons or reference signals** — WWV and standard-frequency stations, or a local beacon you use to gauge propagation.
+
+Because the editor lets you work the whole list at once, it's easy to keep a tidy, well-named set of memories — and to re-load a different set for a different activity — far faster than editing them one by one on the radio's front panel. Naming each channel clearly is the secret to a memory list you'll actually use: 'FT8 20m' tells you far more at a glance than a bare frequency does.
+
+
+## A Safe Way to Work
+
+- **Read first**, always — so the table reflects the radio and you have a copy.
+- **Make your edits** in the table and review the whole list.
+- **Write** when you're satisfied — and remember it overwrites the radio's memories with the table.
+- **Verify** a change or two on the radio's own front panel after the first write, so you're confident before doing more.
+- **Use Cancel** if a read or write was started by mistake or seems stuck.
+
+
+## Troubleshooting
+
+- **"The table is empty."** You haven't read yet (or you're in Demo mode with no real radio). Click **Read All Channels**; on a real radio the channels fill in.
+- **"Read or Write seems stuck."** Click **Cancel**, confirm the radio is connected and on, and try again. A flaky USB connection or a busy CI-V bus (several programs sharing the radio) can slow transfers.
+- **"My edits didn't appear on the radio."** You must click **Write All Channels** — editing the table alone doesn't change the radio.
+- **"A channel went to the wrong frequency."** Check the Frequency (Hz) value is the full number of hertz with no dots (e.g. `146520000`, not `146.520`).
+- **"I overwrote channels I wanted to keep."** If you had Read earlier and didn't close the window, the earlier values may still be in the table's history on screen; otherwise re-enter them. This is why reading first (your backup) matters before a big write.
+- **"Nothing happens in Demo mode."** Demo has no real memories to read or write; connect a real radio (Serial or Remote) to use the editor for real.
+- **"My ICS-205 PDF imported nothing."** It may be a scanned or flattened PDF (no fillable form fields), or an agency template whose field names the importer doesn't recognize. The import report will say so — export the plan as CSV (use the `samples/ICS-205-template.csv` template) and import that instead.
+- **"The TX frequency / tone didn't come out right on the radio."** Write All Channels now sends the repeater PL tone and the transmit frequency (as a split) for channels that have them, in addition to receive frequency and mode. This tone-and-split writing is new and not yet hardware-confirmed, so if a repeater channel's offset or tone looks wrong on the radio, set that channel's offset and tone on the radio by hand, and let the author know which radio and channel so it can be checked. Simplex channels (frequency and mode only) are unaffected.
+- **"An ICS-205 channel imported with the wrong mode."** Plans use A/D/M for analog/digital/mixed; the importer maps A and M to FM and D to DV (D-STAR). If a row needs a specific mode, edit the Mode cell after importing. The import report flags any mode it had to guess.
+
+The next chapter covers the station clock and the 10-minute FCC identification timer that keeps your operating legal.
+
+
+# 9. The Station Clock & FCC 10-Minute ID Timer
 
 *Local and UTC time, a one-click internet time check, and a reminder to identify your station.*
 
@@ -954,7 +1119,7 @@ In the United States, FCC rule §97.119 requires you to transmit your station id
 That completes the everyday operating controls. The next part of the manual moves into logging — starting with the QSO Logger, where your contacts are recorded.
 
 
-# 9. The QSO Logger
+# 10. The QSO Logger
 
 *Recording every contact you make — the fields, automatic look-ups, contest mode, per-contact audio, and exporting.*
 
@@ -1204,7 +1369,7 @@ Your contacts are saved on your own computer, under your **Documents** folder in
 The next chapter covers setting up callsign look-ups — Callook, HamQTH, and QRZ — so the Lookup button can fill in names and grids for you.
 
 
-# 10. Callsign Lookup
+# 11. Callsign Lookup
 
 *Filling in a station's name, grid, and location automatically from an online directory.*
 
@@ -1326,171 +1491,6 @@ Look-ups never get in the way of logging. If lookup is turned off, you have no i
 - **"Lookup worked earlier, now it doesn't."** The service may be briefly unavailable, or your internet dropped. It will resume on its own; meanwhile type details by hand.
 - **"A lookup failed — did it ruin my log entry?"** No. Lookups never interrupt logging; the entry is untouched and you can finish and log it normally.
 - **"The name or grid that came in looks wrong."** Directories can hold outdated or incomplete entries. Trust what the operator tells you on the air over the directory, and just type over the field before you log — lookup only pre-fills it.
-
-The next chapter covers the Memory Channel Editor — reading, editing, and writing your radio's stored memory channels in bulk.
-
-
-# 11. Memory Channels — The Bulk Editor
-
-*Read your radio's stored channels onto the computer, edit them all at once, and write them back.*
-
-> **In a nutshell** — Open the **Memory Channel Editor**, click **Read All Channels** to pull your radio's stored channels onto the computer, edit the **Frequency (Hz)**, **Mode**, and **Name** right in the table (and **Add Channel** for new ones), then click **Write All Channels** to send them back to the radio. Reading first is also a handy way to back up what's in your radio before you change anything. For emergency communications, you can also **Import an ICS-205** radio communications plan (CSV or fillable PDF) straight into the channel list — see 'Importing an ICS-205 plan' below.
-
-
-## What Memory Channels Are
-
-Your radio can store a list of **memory channels** — preset frequencies, each with a mode and a short name — so you can recall a favorite repeater, net frequency, or calling frequency without dialing it in. On the radio's own front panel, editing these one at a time is slow and fiddly. The Memory Channel Editor lets you work with the whole list at once, on a big screen, with a proper keyboard.
-
-Each channel holds three things you'll edit here: a **frequency**, a **mode**, and a **name** (a label like 'W1AW' or '2m Call'). The editor shows them in a table, one row per channel.
-
-
-## Why Edit Them on the Computer
-
-- **Speed** — type a dozen channels in the time it takes to thumb in one on the radio.
-- **Clarity** — see all your channels together, spot duplicates, and keep them tidy.
-- **Backup** — reading the channels onto the computer gives you a copy of what's in the radio before you change anything.
-- **Bulk changes** — add a batch of net or contest frequencies at once, then write them all back together.
-
-
-## Opening the Editor
-
-On the dashboard, click **Open Memory Editor**. A window titled **Memory Channel Editor** opens. It has a row of buttons across the top, a progress line, the channel table in the middle, and a channel count at the bottom. It stays open alongside the dashboard.
-
-> _[Figure: The Memory Channel Editor window: the Read All Channels / Write All Channels / Add Channel / Cancel buttons across the top, the progress line, and the channel table with Ch, Frequency (Hz), Mode, and Name columns]_
-
-
-## A Tour of the Window
-
-The window is deliberately simple: buttons to move channels between the radio and the computer, a table you edit, and a count. The next two sections name every button and column.
-
-
-## The Buttons
-
-| Button | What it does |
-| --- | --- |
-| Read All Channels | Pulls every stored channel from the radio into the table. Do this first. A progress line shows how it's going. |
-| Write All Channels | Sends the channels in the table back to the radio, overwriting the radio's memories with what's shown here. |
-| Add Channel | Adds a new, empty row to the table for you to fill in. |
-| Import ICS-205… | Opens a file picker to load an ICS-205 Incident Radio Communications Plan (CSV or fillable PDF) as channels. See 'Importing an ICS-205 plan' below. |
-| Cancel | Stops a Read (or Write) that's in progress — useful if you started it by mistake or it's taking too long. |
-
-The **progress line** (just below the buttons) reports what's happening during a read or write — for example how many channels have transferred so far.
-
-
-## The Channel Table
-
-Each row is one memory channel. The columns are:
-
-| Column | What it is | How to set it |
-| --- | --- | --- |
-| Ch | The channel number. | Identifies the memory slot; read from the radio. |
-| RX Freq (Hz) | The channel's receive frequency, in hertz. | Type the full number of hertz — e.g. `146520000` for 146.520 MHz. |
-| TX Freq (Hz) | The transmit frequency, if different (a split or repeater pair). Blank for simplex. | Filled in by an ICS-205 import; shown in amber. See the note below about writing it to the radio. |
-| Mode | The mode stored for that channel. | Set it to the mode you want for that frequency (USB, FM, CW, and so on). |
-| Tone | The CTCSS sub-audible tone, if any (e.g. 156.7). Blank for none. | Filled in by an ICS-205 import; shown in amber. |
-| Name | A short label for the channel. | A name that helps you recognize it — '2m Call', 'W1AW', 'TAC 2'. |
-
-> **Frequency is in hertz here too.** — Like the dashboard's frequency box, the Frequency (Hz) column takes the plain number of hertz — no dots or commas. 146.520 MHz is `146520000`; 14.074 MHz is `14074000`. This keeps the value exact.
-
-The count at the very bottom shows how many channels are loaded — for example '**40 channels loaded**' — so you can see the list filled in after a read.
-
-
-## Reading Your Radio's Channels
-
-1. Click **Read All Channels**.
-2. Watch the progress line as the channels transfer from the radio into the table. A radio with many memories takes a few moments.
-3. When it finishes, the table is filled and the count shows how many channels loaded.
-
-> **Read first — it's your backup.** — Always Read before you edit. It both fills the table with your real channels (so you edit the truth, not a blank slate) and gives you a copy of what the radio currently holds, in case you want to put it back.
-
-
-## Editing a Channel
-
-Once the table is filled, edit any channel right in place:
-
-1. Click the cell you want to change — **Frequency (Hz)**, **Mode**, or **Name**.
-2. Type the new value (remember frequency is in hertz).
-3. Move to the next cell or channel and repeat. Your edits stay in the table until you write them back — the radio isn't changed yet.
-
-> **Editing the table doesn't change the radio — yet.** — Changes you make in the table live only on the computer until you click **Write All Channels**. That means you can edit freely, review the whole list, and only commit when you're happy. It also means closing the window without writing discards your edits (but not the radio's actual memories, which are untouched until a write).
-
-
-## Adding a Channel
-
-1. Click **Add Channel**. A new empty row appears in the table.
-2. Fill in its **Frequency (Hz)**, **Mode**, and **Name**.
-3. Add as many as you like, then write them all back together.
-
-
-## Importing an ICS-205 Plan (EMCOMM)
-
-If you take part in emergency or event communications, the net's channels usually arrive as an **ICS-205** — an **Incident Radio Communications Plan**, the standard form that lists every channel's function, frequencies, tones, and mode. Rather than key all that in by hand, you can import the ICS-205 straight into the channel list with the **Import ICS-205…** button.
-
-Each row of the plan becomes a channel: its receive frequency, transmit frequency (for repeaters), CTCSS tone, mode, and a name taken from the plan's channel name or function. This is the fast way to get an incident's whole channel set into the radio's memories.
-
-
-### What file to use
-
-- **CSV (recommended)** — a spreadsheet export of the ICS-205. This is the most reliable format. A ready-made template, `samples/ICS-205-template.csv`, ships with the program; fill it in (or match its columns) and import it. The columns are matched flexibly by name, so a plan exported from most tools works.
-- **Fillable ICS-205 PDF** — the program reads the form fields from a fillable FEMA-style ICS-205 PDF. Because different agencies use different form templates, this is best-effort: if the program can't recognize the fields, it tells you so and asks you to use CSV instead. A **scanned or printed** PDF has no form fields and can't be read — use CSV for those.
-
-
-### How to import
-
-1. Click **Import ICS-205…**. A file picker opens.
-2. Choose your ICS-205 file (a `.csv` or a fillable `.pdf`).
-3. The channels load into the table, and an **import report** appears below it: how many channels were loaded, and any notes (see below).
-4. Review the table, then click **Write All Channels** to send the channels to the radio (read the note just below about what gets written).
-
-> _[Figure: The Memory Channel Editor after an ICS-205 import: the table filled with channels showing RX Freq, TX Freq (amber), Mode, and Tone (amber) columns, and the import-report panel beneath listing the count and any notes]_
-
-> **What the radio actually receives.** — Writing channels to the radio sends each channel's **receive frequency and mode**, and — for channels that have them — the **repeater PL tone** and the **transmit frequency** (as a split, which is how a repeater's offset is stored). Plain simplex channels with no tone send just the frequency and mode, as before. **This tone-and-split writing is new.** It was built against Icom's official command reference, but it has not yet been confirmed on a real radio, so before you rely on it in the field, write one known repeater channel from a plan and check on the radio's own display that the offset and PL tone came out right. If anything looks off, you can always set that channel's offset and tone on the radio by hand. The import report shows this same reminder each time.
-
-> **How the plan maps to channels.** — Frequencies in the plan (MHz) become hertz automatically. Mode 'A' (analog) becomes FM, 'D' (digital) becomes DV/D-STAR — which only the IC-705 supports — and 'M' (mixed) becomes FM; named modes (USB, CW, FM…) pass through. Only CTCSS tones are kept; DCS or P25 'NAC' codes are noted in the report and left off, since these radios don't use them. Channel numbers come from the plan, or are assigned automatically (1-99). Anything the importer couldn't map is listed in the import report so nothing is silently lost.
-
-> **VHF/UHF channels need the IC-705.** — Many ICS-205 plans use 2-meter and 70-centimeter FM repeaters and simplex channels. Those are tunable on the **IC-705** (which covers VHF/UHF); the IC-7300 and IC-7300MK2 are HF/6-meter radios, so VHF/UHF rows will import and display but can't be tuned there. HF rows (like a 40-meter voice net) work on any of the three radios.
-
-
-## Writing Your Changes Back
-
-When the table looks right, click **Write All Channels** to send everything to the radio. The progress line shows it transferring.
-
-> **Write All Channels overwrites the radio's memories.** — Writing replaces the radio's stored channels with what's in the table. If you deleted or changed rows, those changes take effect on the radio. This is exactly why you **Read first** — so the table starts as a faithful copy and you only change what you mean to. If in doubt, Read, make one small change, Write, and confirm on the radio before doing a big batch.
-
-
-## What People Store in Memories
-
-Memory channels shine for anything you return to often, so you can jump straight there instead of remembering and dialing a frequency. Common uses:
-
-- **Repeaters** — especially on the IC-705's VHF/UHF, where a channel can hold the output frequency, mode (FM), and a name like 'W1AW 2m'.
-- **Nets** — the weekly net frequencies you check into, each named so you recognize it at a glance.
-- **Calling frequencies** — the FT8 watering holes, the SSB calling frequencies, the QRP calling frequencies you like to monitor.
-- **Contest or special-event frequencies** — a batch you load before an event and clear afterward.
-- **Beacons or reference signals** — WWV and standard-frequency stations, or a local beacon you use to gauge propagation.
-
-Because the editor lets you work the whole list at once, it's easy to keep a tidy, well-named set of memories — and to re-load a different set for a different activity — far faster than editing them one by one on the radio's front panel. Naming each channel clearly is the secret to a memory list you'll actually use: 'FT8 20m' tells you far more at a glance than a bare frequency does.
-
-
-## A Safe Way to Work
-
-- **Read first**, always — so the table reflects the radio and you have a copy.
-- **Make your edits** in the table and review the whole list.
-- **Write** when you're satisfied — and remember it overwrites the radio's memories with the table.
-- **Verify** a change or two on the radio's own front panel after the first write, so you're confident before doing more.
-- **Use Cancel** if a read or write was started by mistake or seems stuck.
-
-
-## Troubleshooting
-
-- **"The table is empty."** You haven't read yet (or you're in Demo mode with no real radio). Click **Read All Channels**; on a real radio the channels fill in.
-- **"Read or Write seems stuck."** Click **Cancel**, confirm the radio is connected and on, and try again. A flaky USB connection or a busy CI-V bus (several programs sharing the radio) can slow transfers.
-- **"My edits didn't appear on the radio."** You must click **Write All Channels** — editing the table alone doesn't change the radio.
-- **"A channel went to the wrong frequency."** Check the Frequency (Hz) value is the full number of hertz with no dots (e.g. `146520000`, not `146.520`).
-- **"I overwrote channels I wanted to keep."** If you had Read earlier and didn't close the window, the earlier values may still be in the table's history on screen; otherwise re-enter them. This is why reading first (your backup) matters before a big write.
-- **"Nothing happens in Demo mode."** Demo has no real memories to read or write; connect a real radio (Serial or Remote) to use the editor for real.
-- **"My ICS-205 PDF imported nothing."** It may be a scanned or flattened PDF (no fillable form fields), or an agency template whose field names the importer doesn't recognize. The import report will say so — export the plan as CSV (use the `samples/ICS-205-template.csv` template) and import that instead.
-- **"The TX frequency / tone didn't come out right on the radio."** Write All Channels now sends the repeater PL tone and the transmit frequency (as a split) for channels that have them, in addition to receive frequency and mode. This tone-and-split writing is new and not yet hardware-confirmed, so if a repeater channel's offset or tone looks wrong on the radio, set that channel's offset and tone on the radio by hand, and let the author know which radio and channel so it can be checked. Simplex channels (frequency and mode only) are unaffected.
-- **"An ICS-205 channel imported with the wrong mode."** Plans use A/D/M for analog/digital/mixed; the importer maps A and M to FM and D to DV (D-STAR). If a row needs a specific mode, edit the Mode cell after importing. The import report flags any mode it had to guess.
 
 The next chapter covers the Awards window — tracking your DXCC entities, grid squares, and Worked All States progress.
 
@@ -1794,7 +1794,7 @@ In the logged-contacts table, the **LoTW** column shows a ✓ for each contact L
 
 ## How It Ties to Awards
 
-LoTW confirmations are what the awarding body counts toward DXCC, WAS, and the rest. The Awards window (previous chapter) shows your *worked* totals from your log; LoTW is how those worked contacts become *confirmed* and therefore credited. The two work together: the Awards window tells you what you've worked and still need; LoTW turns the worked ones into confirmed credit.
+LoTW confirmations are what the awarding body counts toward DXCC, WAS, and the rest. The Awards window (an earlier chapter in this part) shows your *worked* totals from your log; LoTW is how those worked contacts become *confirmed* and therefore credited. The two work together: the Awards window tells you what you've worked and still need; LoTW turns the worked ones into confirmed credit.
 
 
 ## What IcomRigControl Does and Doesn't Do
@@ -1939,279 +1939,10 @@ This chapter is about what the integrations do once they're running. The step-by
 - **"A contact didn't copy to HRD."** The write is best-effort and never blocks your own log. Confirm the HRD bridge is on and the database path is writable; your contact is safely in IcomRigControl's log regardless.
 - **"I stopped using one of these programs."** Just turn its toggle off in Settings and Save. IcomRigControl keeps logging to its own file as always.
 
-That completes the logging and external-program integrations. The next chapter covers the Rig Server, which lets other programs — WSJT-X, N1MM+, and more — use this radio over the network.
+That completes the logging and external-program integrations. The next chapter opens the digital-modes section, starting with the CW Keyer — sending Morse and voice memories from the program.
 
 
-# 16. Rig Server (Use This Radio From WSJT-X, N1MM+, and Other Programs)
-
-*Let other ham programs drive your radio over the network, through IcomRigControl, with nothing extra to install.*
-
-> **In a nutshell** — Your radio has one control cable, and only one program can hold it at a time. The **Rig Server** solves that: it makes IcomRigControl the single owner of the radio, then serves the radio to other programs over the network. Open the **Rig Server** window, click **Start**, and in WSJT-X, N1MM+, JTDX, fldigi, or Log4OM choose the radio type **Hamlib NET rigctl** and type the address shown (by default **127.0.0.1:4532**). That other program now tunes, changes mode, and keys your radio through IcomRigControl — while IcomRigControl keeps running its waterfall, meters, logging, and decoders.
-
-
-## What The Rig Server Is For
-
-A radio has only one **Computer Aided Transceiver (CAT)** connection — one Universal Serial Bus (USB) cable that carries control commands — and only one program on your computer can hold that connection at a time. If WSJT-X grabs it, IcomRigControl loses it, and the other way round. That is the problem the Rig Server fixes.
-
-The Rig Server makes **IcomRigControl the one program that owns the radio**, and then lets every other program talk to the radio through IcomRigControl over the network. It does this by speaking the same standard control language that a dedicated **Hamlib (Ham Radio Control Libraries) 'rigctld' network server** speaks — the exact language WSJT-X, N1MM+, JTDX, fldigi, and most loggers already know. To those programs, IcomRigControl simply looks like a radio they can connect to.
-
-This is the clean way to run FT8 in WSJT-X, or a contest in N1MM+, at the same time as IcomRigControl — with no virtual serial ports and no splitter software to set up. Everything flows through this one window.
-
-
-## Opening The Window
-
-On the main dashboard, find the **REMOTE** menu and click **Rig Server**. A window titled **Rig Server (Hamlib / rigctl)** opens. At the top is a one-line summary and a short explanation, then the **Port** box and the **Allow other computers on my network (not just this PC)** toggle. Below those are the **Start** and **Stop** buttons and a **Connected programs** count. A dark panel in the middle lists the exact address(es) to type into the other program, and a green status line runs along the bottom.
-
-> _[Figure: The Rig Server (Hamlib / rigctl) window: the Port box (4532), the Allow other computers on my network toggle, the Start and Stop buttons with the Connected programs count, the address list panel, and the status line.]_
-
-
-## The Controls, One By One
-
-Here is every control in the window and what it does.
-
-| Control | What it is | What it means / what to do |
-| --- | --- | --- |
-| **Port** | A number box, default **4532**. | The network port other programs connect to. **4532** is the usual rigctld port and is already filled in — leave it unless something else on your computer already uses that port. You can only change it while the server is stopped. |
-| **Allow other computers on my network (not just this PC)** | An on/off toggle (off by default). | Off = only programs on **this same computer** can connect (safest). On = any computer on your network can connect. Leave it off unless you specifically need another computer to reach this radio, and only turn it on on a network you trust. See 'A Word About Security'. |
-| **Start** | A button. | Turns the server on. The address list fills in and the status line turns green. Disabled (greyed) while the server is already running. |
-| **Stop** | A button. | Turns the server off. Disabled until the server is running. Closing the window also stops the server. |
-| **Connected programs** | A live count (only shown while running). | How many other programs are connected right now. It ticks up as WSJT-X and the like connect — purely informational. |
-| Address list | A read-only panel of monospace addresses. | The exact address(es) to enter in the other program, such as **127.0.0.1:4532 (this computer)**. Copy the one you need. |
-| Status line | Green text at the bottom. | Plain-language state: off, running, stopped, or an error. Read it if something will not connect. |
-
-
-## Turning The Server On And Off
-
-1. Start IcomRigControl, connect to your radio as usual, and confirm the frequency reads correctly.
-2. Open the **Rig Server** window from the **REMOTE** menu.
-3. Check the **Port** box (leave it at **4532** unless you have a reason to change it) and decide whether you need the **Allow other computers on my network** toggle (usually leave it off).
-4. Click **Start**. The address list fills in — for example **127.0.0.1:4532 (this computer)** — and the status line turns green and reads that it is running.
-5. When you are finished, click **Stop**, or simply close the window (closing it also stops the server).
-
-> **Keep the window open while in use.** — The server runs only while the **Rig Server** window is open. **Closing the window stops the server**, and any connected program instantly loses the radio. Leave the window open (you can minimize it) for as long as the other program needs the radio.
-
-
-## Pointing WSJT-X At IcomRigControl
-
-WSJT-X is the most common program people connect this way (for FT8 and the other digital modes). Here is the exact sequence.
-
-1. In IcomRigControl, open the **Rig Server** window and click **Start**. Note the address it shows — by default **127.0.0.1** and port **4532**.
-2. In WSJT-X, open **File > Settings** and click the **Radio** tab.
-3. In the **Rig** dropdown, choose **Hamlib NET rigctl**.
-4. In the **Network Server** box, type the address and port from step 1, joined by a colon — for example **127.0.0.1:4532**. Use your real values; if you changed the port, use that port.
-5. Set **PTT Method** to **CAT** so WSJT-X keys the transmitter through IcomRigControl.
-6. Click **Test CAT**. The button should turn green and WSJT-X should read your radio's frequency. Click **Test PTT** to confirm it can key and unkey — it transmits briefly, so make sure your antenna or dummy load is connected first.
-7. Click **OK**. WSJT-X now controls the radio through IcomRigControl.
-
-> **Watch the Connected programs count.** — When WSJT-X connects, the **Connected programs** count in the Rig Server window ticks up to 1. That is your confirmation that the link is live. If it stays at 0, WSJT-X has not reached the server yet — recheck the address and port.
-
-
-## Pointing N1MM+, JTDX, fldigi, And Others
-
-The idea is always the same: in the other program, pick its **Hamlib network / rigctld** radio option and give it the address from the Rig Server window. The menu wording differs by program.
-
-- **N1MM Logger+** — open **Config > Configure Ports, Mode Control, Audio, Other**, go to the **Hardware** tab, add a radio, choose the **Hamlib / rigctld** option for its type, then enter the same **127.0.0.1:4532** address.
-- **JTDX** — identical to WSJT-X (it shares the same settings screen): choose **Hamlib NET rigctl** and enter the address.
-- **fldigi** — open **Configure > Rig Control > Hamlib** and point it at the rigctld host and port.
-- **Log4OM and most other loggers** — choose their **Hamlib / rigctld (network)** radio option and enter the host and port.
-- **Pat (Winlink)** — in Pat's configuration, add a Hamlib rig whose address is the one shown here, with its network option turned on.
-
-> **One window does it for you.** — Rather than setting up each program by hand, the dashboard's **Companion Programs** menu item (also in the **REMOTE** menu) can find your station programs, launch them, and — for WSJT-X — write its settings to point here automatically. That window is covered in its own chapter.
-
-
-## Running It On A Raspberry Pi (Headless)
-
-If you keep a Raspberry Pi next to the radio with no screen attached, you can run the rig server there from the command line. Start the app with the `--rigctldport` option:
-
-```
-IcomRigControl.UI --headless-server --port /dev/ttyUSB0 --rigctldport 4532
-```
-
-- Replace `/dev/ttyUSB0` with your radio's actual serial device.
-- Add `--rigctldlan` to let other computers on the network connect. On a headless Pi you will usually want this — without it, only the Pi itself could connect, which defeats the purpose — so add it **and** make sure you are on a trusted network.
-- Add `--model IC705` (or `--model IC7300MK2`) if the radio is not the default IC-7300.
-- You can run the rig server and the phone/tablet web page together by adding both `--rigctldport` and `--webport` — they share the one radio connection.
-
-The console prints the exact address to point your other software at.
-
-
-## A Word About Security
-
-> **The rigctl language has no password.** — The Hamlib rigctl protocol was designed for a trusted local setup and has **no authentication of any kind**. That is why the Rig Server defaults to **this computer only** (**127.0.0.1**), where nothing outside your PC can reach it. If you turn on **Allow other computers on my network**, then anyone who can reach that port can retune your radio and key your transmitter. Only enable it on a network you control — your own home network or a Virtual Private Network (VPN) — never on open or public Wi-Fi.
-
-This is the same trade-off as the app's other network features. When you do turn LAN access on, the status line changes to a clear warning and the address list adds the network address(es) that other computers should use, each marked **(other computers on your network)**.
-
-
-## Transmit Safety Still Applies
-
-Everything that normally protects your radio still works when another program is driving it through the Rig Server, because the other program's commands pass through IcomRigControl's own radio code — they do not reach the radio directly.
-
-- If **Receive-Only (TX Inhibit)** is on (the big red banner on the dashboard), a connected program's attempt to key the transmitter is **refused** — IcomRigControl will not key.
-- If the **SWR guard** trips, transmit is cut off exactly as it would be for a local transmission.
-
-> **Tune without transmitting.** — Because keying is still gated, you can safely leave **Receive-Only (TX Inhibit)** on to let another program change frequency and mode while keeping transmit completely locked out. Turn it off only when you want the other program to be able to transmit.
-
-
-## An Honest Word On Split Operation
-
-> **Simple split only, and still being confirmed on real hardware.** — The Rig Server handles frequency, mode, and keying reliably. It does **not** drive the radio into true hardware split (separate transmit and receive frequencies). For WSJT-X this is fine: its **Split Operation** setting **None** or **Fake It** needs only ordinary frequency commands, which the Rig Server handles — so leave WSJT-X on **Fake It** rather than **Rig**. The wider protocol is built to the published Hamlib specification but has not yet been confirmed against every real WSJT-X / N1MM+ setup on live hardware, so if a program behaves oddly, note it and fall back to **Fake It** / **None** split.
-
-
-## Troubleshooting
-
-- **"The other program's Test CAT fails or times out."** Confirm the Rig Server window shows it is running (green status line). Check the address and port match exactly — **127.0.0.1:4532** by default. If the other program is on a different computer, you must turn on **Allow other computers on my network** and use the network address shown, not 127.0.0.1.
-- **"Test PTT does nothing / the radio will not key."** Transmit is being blocked on purpose. Check whether **Receive-Only (TX Inhibit)** is on (the red banner) and turn it off if you want the other program to transmit. Also confirm the other program's **PTT Method** is set to **CAT**.
-- **"It says the port is already in use / the server will not start."** Another program is already using that port. Stop the other rigctld or program, or change the **Port** box to a free port (while the server is stopped), and use that same port in the other program.
-- **"The Connected programs count stays at 0."** The other program has not reached the server. Recheck the address and port, make sure you clicked **Start**, and (for a different computer) that LAN access is on and your firewall allows the app.
-- **"The frequency in the other program lags a moment behind the real dial."** That is normal refresh timing — it catches up within about a second and is not an error.
-- **"A program on another computer cannot connect."** LAN access is off or a firewall is blocking it. Turn on **Allow other computers on my network**, use the network address shown in the window, and allow IcomRigControl through your firewall for that port.
-- **"Everything stops working when I close the window."** That is by design — the server runs only while the **Rig Server** window is open. Leave it open (minimized is fine) while the other program uses the radio.
-
-The next chapter covers the Companion Programs window, which can launch your other station programs and point WSJT-X at this rig server for you in one place.
-
-
-# 17. Companion Programs, Sharing One Radio & CAT Port Sharing
-
-*Running IcomRigControl alongside WSJT-X, N1MM+, Ham Radio Deluxe, and your other station software — and the helpers that make them share one radio.*
-
-> **In a nutshell** — Your radio has one control cable, and only one program can hold it at a time. The easiest fix is to let IcomRigControl own the radio and serve it to the others over the network (the **Rig Server**). The **Companion Programs** window — the **Companion Programs** menu item in the **REMOTE** menu — finds your station software, launches it, and for WSJT-X writes its settings to point at IcomRigControl automatically. A few old Windows programs can only talk to a serial port; for those, the **Advanced: CAT port sharing (com0com)…** button writes the exact scripts to split one cable into several. Sharing your *log* between programs needs none of this.
-
-
-## The One-Cable Problem In Plain Words
-
-Many operators run several programs on one radio at once — **Ham Radio Deluxe (HRD)** for everyday logging, **WSJT-X** for FT8, **N1MM Logger+** for contests. This chapter explains, in plain language, what is possible and the easiest way to set it up. IcomRigControl plays nicely with all of them.
-
-It helps to separate two things people mix up. One is **controlling the radio** — reading and setting the frequency and mode, and keying the transmitter. This is called **Computer Aided Transceiver (CAT)** control; on Icom radios the control language is **Communications Interface, version 5 (CI-V)**. This is the hard one to share. The other is **sharing your contacts** — getting a logged contact (a **QSO**) to appear in several programs. That one is easy and needs no tricks at all.
-
-Your radio connects to the computer as a single serial port — on Windows it has a name like `COM5`; on macOS or Linux it looks like `/dev/tty.usbserial-XXXX`. A serial port can be opened by only **one** program at a time. The moment one program opens it, the others get an “access denied” or “port in use” error if they try the same port. So “three programs, one port” cannot work as-is — something has to share it.
-
-> **The simplest way to share.** — Let IcomRigControl own the radio and offer it to the other programs over the network, exactly the way a dedicated **Hamlib “rigctld”** server does. In the other program you choose the radio type **“Hamlib NET rigctl”** and type in the address the **Rig Server** window shows (by default `127.0.0.1:4532`). This is covered in full in the Rig Server chapter; the Companion Programs window ties it all together for you.
-
-
-## Sharing Your Log Needs None Of This
-
-Getting your contacts into several programs is completely separate from the control-cable problem, and it is easy. Logging messages travel over the local network as small broadcasts (using the **User Datagram Protocol (UDP)**), and **any number of programs can listen at once**. So if your real goal is “when I log a contact, show it in HRD and N1MM too,” that works with no com0com, no virtual ports, and no splitting the control cable — see the External Program Integration chapter.
-
-Remember too that IcomRigControl keeps its **own** local log no matter what — that is the whole point of its backup-of-record design. Even if HRD, N1MM, or WSJT-X is closed, crashed, or unreachable, your contact is still saved here.
-
-
-## The Receive-Only / TX-Inhibit Rule
-
-Even after several programs can all reach the radio, do **not** let two of them try to transmit at the same moment — they will fight, and the transmitter may key unexpectedly. The rule: pick **one** program to be the “boss” that keys the transmitter, and use the others to read or at different times.
-
-IcomRigControl’s safety net for this is the **Receive-Only / TX-Inhibit** switch — the big red banner on the dashboard when it is on. Turn it on and IcomRigControl will not key the transmitter under any circumstance, so another program (for example APRS-Command) can safely own transmit on a shared radio. It is about who gets to key the transmitter, not about the control cable, so it works alongside every sharing method below.
-
-
-## The Companion Programs Window
-
-Rather than opening and setting up each program by hand, the dashboard gathers it all in one place. On the menu bar, find the **REMOTE** menu and click **Companion Programs**. A window titled **Companion Programs** opens. It finds your station software on your computer, launches it, and — for WSJT-X — writes its settings to point at IcomRigControl automatically.
-
-> _[Figure: The Companion Programs window: a header with the “Rig address to enter” (for example 127.0.0.1:4532) and the “Advanced: CAT port sharing (com0com)…” button at the top, then one card per program, each with a Program file box, a Re-detect button, a Launch button, the per-program note, and a status line.]_
-
-At the very top the window shows the exact **Rig address to enter** in any program (for example `127.0.0.1:4532`), with a reminder to start the Rig Server first (**REMOTE → Rig Server**). Beside it is the **Advanced: CAT port sharing (com0com)…** button, which opens the serial-splitter helper described later. Below that is one card per program, each with the same set of controls:
-
-| Control | What it does |
-| --- | --- |
-| **Program file** box | Where IcomRigControl thinks that program is installed. It fills in automatically if the program is in a normal place; its placeholder reads “auto-detected, or paste the full path.” If it is blank, paste the full path to the program’s file, for example `C:\Program Files\WSJT-X\bin\wsjtx.exe`. |
-| **Re-detect** button | Looks again for the program on disk. Click it after installing the program or after pasting a path. The status line then reads “Found.”, “Found — already running.”, or asks you to paste the path. |
-| **Launch** button | Starts that program. The status line reads “Launched.” on success. |
-| **Point WSJT-X at IcomRigControl** button | Appears on the **WSJT-X** card only. Writes WSJT-X’s settings so its radio becomes “Hamlib NET rigctl” at the rig address shown. See the next section. |
-| Note line | A short plain-language note on how (or whether) that program shares the radio with IcomRigControl. |
-| Status line | The plain-language result of your last action — a backup file name, “Launched.”, or what to fix. |
-
-
-## Each Program And How It Shares The Radio
-
-As of this build the window covers seven programs. Each card’s note tells you the sharing method; here they are side by side:
-
-| Program | How it shares the radio with IcomRigControl |
-| --- | --- |
-| **WSJT-X** | Pointed at IcomRigControl automatically by the button on its card (over the Rig Server). One setting you do by hand once: in WSJT-X, **Settings → Radio**, set **PTT Method** to **CAT**. |
-| **N1MM Logger+** | Launch-and-guide. In N1MM+: **Config → Configure Ports… → Hardware** tab, add a radio, choose the Hamlib/rigctld option, and enter the rig address shown. |
-| **Ham Radio Deluxe** | Its **Logbook** works alongside with no setup (it reads/writes through the bridge, no control cable). Its own **Rig Control**, **DM780**, and **Satellite** cannot take their radio from the Rig Server, so give HRD a second CI-V path — the IC-7300MK2’s two ports, or com0com + a splitter. |
-| **APRS-Command** | Your VHF/UHF APRS program (IcomRigControl stays HF). To share one radio, turn on **Receive-Only** (TX-Inhibit) here so APRS-Command owns transmit, and give each program its own CI-V path with com0com + a splitter. |
-| **ActivationPlanner** | A planning tool — it does not control the radio at all, so it simply runs alongside with nothing to set up. |
-| **fldigi** | Drives the radio over its own CAT (RigCAT / Hamlib / flrig), not a network rigctld, so it cannot use the Rig Server. Give fldigi its own CI-V path (com0com + a splitter), or let IcomRigControl keep CAT and use fldigi for audio only. |
-| **Pat (Winlink)** | Can use the Rig Server directly: in Pat’s configuration add a Hamlib rig at the rig address shown, with network turned on. Start the Rig Server first. |
-
-
-## Pointing WSJT-X At IcomRigControl
-
-The WSJT-X card has an extra button, **Point WSJT-X at IcomRigControl**. It edits WSJT-X’s settings file so its radio becomes “Hamlib NET rigctl” at the rig address shown at the top of the window. It makes a **dated backup of your WSJT-X settings first**, and changes only the two rig lines — it never touches your other WSJT-X settings.
-
-1. Start IcomRigControl, connect to your radio, and open the **Rig Server** window (REMOTE menu) and click Start so the server is actually running.
-2. **Close WSJT-X** if it is open. WSJT-X rewrites its settings when it closes, which would undo the change.
-3. On the WSJT-X card, click **Point WSJT-X at IcomRigControl**. The status line reports the backup file name, or what to fix.
-4. Start WSJT-X. Open **Settings → Radio** and set **PTT Method** to **CAT** (the one thing the button deliberately does not change).
-5. Click **Test CAT** (it should turn green and read your frequency), then **Test PTT** to confirm keying — with an antenna or dummy load connected.
-
-> **Why PTT Method is left to you.** — The auto-configure button sets the radio type and the network port, but it deliberately does **not** change WSJT-X’s **PTT Method**. That setting is stored in a packed binary form that is unsafe to edit from outside WSJT-X, so hand-editing it could corrupt the file. You set **PTT Method = CAT** once in the WSJT-X screen; WSJT-X remembers it. This is the honest trade-off, not a bug.
-
-
-## Launch-And-Guide: N1MM+ And HRD
-
-**N1MM Logger+** and **Ham Radio Deluxe** are “launch and guide”: the window starts them and the card shows the exact setting to enter, but it does **not** edit their configuration files. For N1MM+, that means choosing the Hamlib/rigctld option and typing the rig address yourself.
-
-For HRD, remember that its own **Rig Control** cannot take its radio from IcomRigControl’s Rig Server, so **DM780** and the **Satellite** program need HRD’s own second control path. On an IC-7300MK2, use its two built-in control channels — one for IcomRigControl, one for HRD. On a single-port IC-7300 or IC-705, use the com0com helper below to mirror the one cable into two virtual ports. HRD **Logbook** needs no control cable and just works alongside.
-
-
-## The com0com / hub4com Helper
-
-A few older Windows programs can only talk to a serial COM port and cannot use a network connection — chiefly HRD’s Rig Control, DM780, and Satellite. For those, click **Advanced: CAT port sharing (com0com)…** in the Companion Programs window. A window titled **CAT Port Sharing (com0com)** opens and writes the exact commands to split your one radio cable into several virtual COM ports using two free Windows tools, **com0com** and **hub4com**.
-
-> **Try the Rig Server first.** — Virtual COM ports are fiddly and are a last resort. If a program offers a **“Hamlib NET rigctl”** or network radio option, use that with the Rig Server instead — it is simpler, needs no extra software, and works on every operating system. Use com0com only when a program genuinely has no network radio option.
-
-In plain words: **com0com** creates pairs of pretend (“virtual”) COM ports wired together inside Windows — whatever goes in one end comes out the other. You give each program its own virtual port to open (COM14, COM15, and so on). **hub4com** is the traffic cop: it opens the **real** radio port once and copies everything between it and all the virtual ports, both directions, so every program thinks it has the radio to itself.
-
-The helper only **writes the commands and scripts** for you. You install com0com yourself (choose the **signed** version from SourceForge — it adds a Windows kernel driver, so Windows asks your permission), then run the scripts. Fill the window in top to bottom:
-
-| Field or button | What to do |
-| --- | --- |
-| **Step 1 — com0com / hub4com programs** | The **setupc.exe:** and **hub4com.exe:** boxes. They fill in automatically if the tools are in the normal place; otherwise paste the full paths, for example `C:\Program Files (x86)\com0com\setupc.exe`. Click **Re-detect** after installing them. The green line below reports what was found. |
-| **Step 2 — your radio’s CAT port** | The **Radio CAT port:** box (type it exactly as Device Manager shows it, e.g. `COM5`) and the **Baud:** spinner (match the radio’s CI-V menu setting; the default 115200 is usual for these radios over USB). |
-| **Step 3 — one virtual COM port per program** | One row per program: a name box and, after “→ opens”, a virtual COM number (COM14 and up are usually safe). Use **Add a program** to add a row and **Remove** to delete one. The window starts you with two rows (Ham Radio Deluxe (Rig Control) and DM780 or another program). |
-| **Generate the setup scripts** button | Builds the two ready-to-run scripts from your choices. They appear below, and the status line lists the virtual ports it created. |
-
-
-## Running The Two Scripts
-
-The helper makes **two** scripts, because the two tools are used differently. Each has its own read-only text box and a Save button.
-
-1. Under **Install script (run ONCE, as Administrator)**, click **Save install script (.bat)…** and pick a place to save it. This script creates the virtual COM port pairs. In Windows, right-click the saved file and choose **Run as administrator** — creating COM ports needs admin rights. You run this only once; Windows remembers the ports.
-2. Under **Startup script (runs the splitter — every time Windows starts)**, click **Save startup script (.bat)…**. This starts hub4com, the traffic cop, and must run every time Windows starts. Put it (or a shortcut to it) in your Windows **Startup** folder — press **Windows key + R**, type `shell:startup`, and press Enter.
-3. In each program, set its radio COM port to the virtual port you gave it (for example set Ham Radio Deluxe to COM14). They can then all use the radio at the same time.
-
-> **hub4com must stay running.** — While hub4com runs it keeps a small black console window open. Closing that window stops the sharing, and no program can reach the radio until it runs again. Make sure nothing else — including IcomRigControl — holds the real radio port directly; hub4com must be the only thing that opens the real port.
-
-
-## Running On Mac Or Linux
-
-com0com and hub4com are **Windows-only** (com0com is a Windows driver). If you open the **CAT Port Sharing (com0com)** window on a Mac or Linux machine, it does not show the Windows setup — it shows the cross-platform advice instead: use the Rig Server, or, for a serial-only program, the `socat` tool to make virtual serial ports.
-
-
-## Honest Limitations
-
-> **What these helpers do and do not do.** — The WSJT-X auto-config writes a Windows-path settings file by default and **refuses while WSJT-X is running** (close it first). **N1MM+ and HRD are launch-and-guide only** — the window starts them and tells you the setting, but it never edits their configuration. The com0com helper **needs a kernel driver you install yourself**, and the commands it writes are byte-correct to the com0com/hub4com documentation but are **not hardware-verified** here, so confirm the ports behave once set up. And on **Mac or Linux**, use the Rig Server — com0com simply does not exist there.
-
-One more honest point: because all the programs’ traffic and the radio’s replies travel down one real cable with com0com, programs can see each other’s traffic. CI-V tolerates this (each command is addressed), but it is exactly why the Rig Server is the better choice whenever a program supports it.
-
-
-## Troubleshooting
-
-- **"A program says the port is in use or access denied."** Another program already holds the radio’s control port. Close it, or share the radio through the Rig Server (choose “Hamlib NET rigctl” there) instead of the raw port.
-- **"The dial jumps around or the radio keys on its own."** Two programs are both trying to control the radio. Pick one boss; set the others to read-only or use them at different times. Turn on **Receive-Only / TX-Inhibit** here to lock IcomRigControl out of transmit.
-- **"Companion Programs says WSJT-X was not found."** It is installed somewhere unusual. Paste the full path to `wsjtx.exe` in the **Program file** box (for example `C:\Program Files\WSJT-X\bin\wsjtx.exe`), click **Re-detect**, then use the buttons.
-- **"Point WSJT-X at IcomRigControl says it could not change the file."** WSJT-X is open, or it has not been run yet. Close WSJT-X and try again (it overwrites its settings on exit). If it says there is no configuration section, run WSJT-X once so it writes its settings, then retry. Your original is always backed up first.
-- **"The com0com helper says com0com / hub4com were not found."** Install com0com (the signed version) and hub4com from SourceForge, then paste the full paths to `setupc.exe` and `hub4com.exe` and click **Re-detect**.
-- **"The install script flashes and closes with an error."** It was not run as Administrator. Right-click the saved `.bat` file and choose **Run as administrator** — creating COM ports needs admin rights.
-- **"It worked, then stopped after a reboot."** The startup script did not run. Put it (or a shortcut) in the `shell:startup` folder so hub4com restarts at every login. The install step does not need repeating.
-- **"Contacts are not showing up in my other logger."** That is a logging (UDP) setting, not a control-cable problem. Check the External Program Integration settings and that the other program listens on the same address (usually `127.0.0.1`).
-- **"I opened the com0com window on my Mac and it looks different."** It is showing the cross-platform advice on purpose — com0com is Windows-only. Use the Rig Server, or `socat`.
-
-The next chapter returns to operating features, starting with the CW Keyer — sending Morse and voice memories from the program.
-
-
-# 18. The CW Keyer
+# 16. The CW Keyer
 
 *Sending Morse-code messages and voice memories at the click of a button, using the radio's own keyer.*
 
@@ -2330,7 +2061,7 @@ Because the radio sends the Morse at your set speed, everything above comes out 
 The next chapter covers decoding CW you receive — reading Morse on the screen, and the Zero Beat and CW Auto tuning aids.
 
 
-# 19. CW Decode & Zero Beat
+# 17. CW Decode & Zero Beat
 
 *Reading Morse code on the screen, and letting the program tune you exactly onto a signal.*
 
@@ -2425,7 +2156,7 @@ Decoded letters scroll through the main text area as they're copied. Use **Clear
 The next chapter covers the CW Trainer — learning to copy Morse code by sound.
 
 
-# 20. CW Trainer (Learn Morse by Sound)
+# 18. CW Trainer (Learn Morse by Sound)
 
 *A sound-first Morse code copy trainer that plays characters, lets you type what you hear, and scores your copy — the Long Island CW Club way.*
 
@@ -2556,7 +2287,7 @@ The CW Trainer is a focused learning aid, and it is worth being clear about what
 The next chapter covers the CW Send Trainer, which turns things around: it gives you a target, plays its rhythm, and then grades *your* keying by reading it back with the same CW reader the app uses on real signals.
 
 
-# 21. CW Send Trainer (Practice Sending, Graded Strictly)
+# 19. CW Send Trainer (Practice Sending, Graded Strictly)
 
 *Key a Morse target back by hand and have the program's own code reader tell you honestly what it heard.*
 
@@ -2686,7 +2417,7 @@ This is a focused practice tool, and a few things are worth knowing up front so 
 The next chapter covers RTTY — decoding radioteletype and transmitting it from the keyboard.
 
 
-# 22. RTTY Decode & Transmit
+# 20. RTTY Decode & Transmit
 
 *Reading radioteletype, auto-measuring a signal's shift and speed, and typing RTTY on the air.*
 
@@ -2796,7 +2527,7 @@ There are two ways to transmit, for two styles of operating:
 The next chapter covers PSK31 — a narrow, keyboard-to-keyboard digital mode you can decode and transmit right in the program.
 
 
-# 23. PSK31 Digital Mode (Decode and Transmit)
+# 21. PSK31 Digital Mode (Decode and Transmit)
 
 *Reading and sending the popular keyboard-to-keyboard PSK31 chat mode straight off the radio's sound card, with no extra software.*
 
@@ -2925,7 +2656,7 @@ PSK31 decode is a genuine help, but it is not magic. Knowing where it falls shor
 The next chapter covers MT63 — the rugged, wide, 64-tone text mode used for emergency traffic nets.
 
 
-# 24. MT63 Digital Mode (Transmit and Receive)
+# 22. MT63 Digital Mode (Transmit and Receive)
 
 *Sending and reading the rugged 64-tone EMCOMM text mode, straight through the radio's USB sound card with no extra software.*
 
@@ -3058,7 +2789,7 @@ The three bandwidths, each in Short or Long interleave, are the standard MT63 se
 The next chapter covers Feld-Hell — another rugged mode, this one painting letters as a dot picture rather than decoding them as text.
 
 
-# 25. Feld-Hell Digital Mode (Transmit and Receive)
+# 23. Feld-Hell Digital Mode (Transmit and Receive)
 
 *Sending and reading Hellschreiber, the old-fashioned "fuzzy" mode that paints letters as a picture you read by eye.*
 
@@ -3182,7 +2913,7 @@ If you want to keep what you saw, use your operating system's screenshot feature
 That completes Feld-Hell in both directions. Open the Transmit and Receive windows side by side on a Feld-Hell frequency to both send and read a contact.
 
 
-# 26. SSTV Image Mode (Transmit and Receive)
+# 24. SSTV Image Mode (Transmit and Receive)
 
 *Sending still pictures over the air as sound, and receiving incoming pictures that build on the screen line by line.*
 
@@ -3308,7 +3039,7 @@ The **SSTV Receive** window listens to the radio's receive audio, detects the mo
 The next chapter covers WSPR — a tiny beacon mode that reports how far your signal is reaching.
 
 
-# 27. WSPR Transmit (Beacon Your Signal Worldwide)
+# 25. WSPR Transmit (Beacon Your Signal Worldwide)
 
 *Send a tiny beacon and let listening stations all over the world report back where your signal landed and how strong it was.*
 
@@ -3442,7 +3173,7 @@ WSPR reports go to a public website, not back into the app. To see who heard you
 WSPR rounds out the in-app digital modes with a mode built for the quietest signals of all — one you can leave running at a watt and watch reach the other side of the world.
 
 
-# 28. Saving & Printing Decoded Text
+# 26. Saving & Printing Decoded Text
 
 *Keeping a copy of the CW and RTTY you've decoded — and getting it onto paper.*
 
@@ -3564,7 +3295,7 @@ Because every Save makes a new, timestamped file, the Decoded folder gradually f
 That completes Part IV. The next part moves into chasing DX — the DX Cluster, spot alerts, propagation, grey-line timing, and push alerts.
 
 
-# 29. The DX Cluster
+# 27. The DX Cluster
 
 *A live feed of who's on the air where — with one-click tuning, 'new one!' highlighting, and spot posting.*
 
@@ -3688,7 +3419,7 @@ The spots table fills up over a session. **Clear** empties it to start fresh —
 The next chapter goes deeper into the 'new one!' detection — how IcomRigControl decides what's new, and the phone alerts it can send when one appears.
 
 
-# 30. Smart DX Spot Alerts & "New One!" Detection
+# 28. Smart DX Spot Alerts & "New One!" Detection
 
 *How IcomRigControl decides a spot is worth chasing — and tells you the moment one appears.*
 
@@ -3793,7 +3524,7 @@ One subtlety worth understanding: DXCC is counted per entity overall, but many o
 The next chapter covers the Propagation window — the solar and band-condition data that tells you which bands are likely open.
 
 
-# 31. Propagation & Band Conditions
+# 29. Propagation & Band Conditions
 
 *The solar numbers and band outlook that tell you which bands are likely open right now.*
 
@@ -3897,7 +3628,7 @@ Propagation data is most powerful alongside the other tools. Use it to **choose 
 The next chapter covers grey-line timing — using sunrise and sunset to catch the enhanced low-band DX window.
 
 
-# 32. Grey-Line DX Timing
+# 30. Grey-Line DX Timing
 
 *Catching the enhanced propagation window along the sunrise/sunset line.*
 
@@ -3996,7 +3727,7 @@ Click **Refresh** to recompute — for example after you set or change your loca
 The next chapter covers phone push alerts — getting a notification on your phone when something you care about happens, like a new one being spotted.
 
 
-# 33. Phone Push Alerts
+# 31. Phone Push Alerts
 
 *Getting a notification on your phone when a needed country is spotted — even when you're away from the radio.*
 
@@ -4102,7 +3833,7 @@ Because ntfy is just a topic, you can subscribe **more than one device** — you
 That completes the DX and propagation tools so far. The next chapter covers the NCDXF Beacon Monitor — following the international beacon network to see which bands are open.
 
 
-# 34. NCDXF Beacon Monitor (Propagation by Region)
+# 32. NCDXF Beacon Monitor (Propagation by Region)
 
 *Watch 18 worldwide beacon stations take turns on five bands, and let the program show you which parts of the world you can reach right now.*
 
@@ -4270,10 +4001,150 @@ The map window carries the same explanation in a panel at the bottom titled **Wh
 - **"The map is all gray."** You either haven't tuned a band yet, or haven't listened long enough. Go back to the Beacons window, click a band button, and let a full cycle run; the dots will color in as each beacon is heard.
 - **"My own station (the red diamond) is in the wrong place or missing."** The diamond comes from the latitude and longitude in Settings. Set your station location there and reopen the map.
 
-The next chapter covers the HF APRS station — receiving and messaging APRS on the high-frequency bands.
+The next chapter covers Satellite Tracking and Doppler auto-tune — predicting amateur-satellite passes and following a bird through the sky.
 
 
-# 35. The HF APRS Station
+# 33. Satellite Tracking and Doppler Auto-Tune
+
+*Predict amateur-satellite passes over your location, see where a bird is in the sky, and let the program keep your receiver tuned through a pass by itself.*
+
+> **In a nutshell** — Click **Satellites** on the main dashboard (the **DX & PROPAGATION** menu). Pick an amateur satellite from the list, click **Update elements** once (it needs internet) to download the latest orbit data, and the window shows a round sky map, a list of the satellite's next passes over your location, and the exact frequencies to listen on — already corrected for Doppler. Turn on **Doppler auto-tune** and the program keeps your receiver tuned through the whole pass by itself. It only tunes for listening — it never transmits for you. A **World map** button draws the satellite's path over the Earth.
+
+
+## What This Does and Why Doppler Matters
+
+Amateur-radio satellites are small radios in **Low Earth Orbit (LEO)** — a few hundred kilometers up, circling the whole planet in about 90 minutes. For roughly 5 to 15 minutes at a time, one is above your horizon and you can talk through it. To work it you need to know two things: where to point an antenna, and what frequency to use.
+
+The frequency is the tricky part. Because the satellite is moving fast — thousands of kilometers per hour — the **Doppler shift** moves the frequency you hear, exactly the way a passing siren drops in pitch. When the satellite is coming toward you its signal arrives higher than its true frequency; as it moves away, lower. Over one pass the shift can swing several kilohertz on the 70-centimeter band, more than enough to lose the signal if you just park on the published frequency. Doppler correction means continuously nudging your dial to follow that swing. Doing it by hand is fiddly; this window does the arithmetic and, if you let it, the tuning.
+
+> **This predicts and tunes — it does not aim or transmit.** — The window tells you where to point, but it does not turn an antenna rotator (there is none in this version) and it never transmits for you. For the popular **FM voice** satellites, a handheld beam pointed roughly the right way plus the corrected receive frequency is usually enough to get started.
+
+
+## Opening the Window
+
+On the main dashboard, click **Satellites** in the **DX & PROPAGATION** menu. A window titled **Satellite Tracking** opens. It is non-modal — it stays open beside your main dashboard, so your meters, PTT indicator, and TX-Inhibit banner remain visible. Across the top are the satellite picker and the **Update elements**, **Import TLE…**, and **World map** buttons; below them a line showing your location and a status line about the orbit data. Below that, a green status line tells you what the selected satellite is doing. The left side holds the round sky plot; the right side holds the live readout and the next-passes list; and along the bottom is the **Doppler auto-tune** toggle.
+
+> _[Figure: The Satellite Tracking window: the satellite drop-down with Update elements, Import TLE and World map buttons, the location and element-status lines, the green sky-status line, the circular sky plot on the left, the Az/El/Range/Downlink/Uplink readout and the next-passes table on the right, and the Doppler auto-tune toggle along the bottom.]_
+
+
+## Loading Orbit Data (TLE)
+
+Before anything can be tracked, the program needs **orbital elements** — a small text description of each satellite's orbit, called a **Two-Line Element set (TLE)**. These change slightly every few days as orbits drift, so they must be kept fresh. The status line under the buttons tells you what is loaded, for example "Loaded 90 satellite element set(s). (elements from 2026-12-05 09:14)".
+
+1. Click **Update elements**. The program downloads the current amateur-satellite TLE set from Celestrak (a long-standing free public source) and saves it on your computer. You will see the status line change to show how many satellites were loaded and the date of the data.
+2. The data is cached under **Documents\IcomRigControl\tle**, so the next time you open the window it loads automatically.
+3. Refresh it (click **Update elements**) every week or so, and always before an important pass — stale elements point at the wrong part of the sky.
+
+> **No internet in the field? Import by hand.** — On a computer that does have internet, open `https://celestrak.org/NORAD/elements/gp.php?GROUP=amateur&FORMAT=tle` in a web browser and save the page as a file (for example `amateur.tle`). Copy it to the field computer, then click **Import TLE…** in the Satellite window and choose that file. This is the exact same data, loaded by hand.
+
+Your location comes from **Settings** — the APRS latitude and longitude (the same location the APRS and Grey Line features use). If it is not set, the line near the top reads "Location not set — set your latitude/longitude in Settings (the APRS location)." and the window cannot compute passes. Set your location in Settings first; otherwise the top of the window shows the location it is using, such as "Observer: 40.100, -88.200".
+
+
+## Choosing a Satellite
+
+Pick a satellite from the drop-down list at the top (its placeholder reads "Select a satellite…"). IcomRigControl ships with a curated list of satellites an IC-705 — or any 2-meter / 70-centimeter radio — can actually work, with their published frequencies already built in. Your choice is remembered for next time.
+
+| Satellite | Kind | Uplink (you transmit) | Downlink (you listen) | Notes |
+| --- | --- | --- | --- | --- |
+| SO-50 | FM voice | 145.850 MHz (67.0 Hz tone) | 436.795 MHz | The most popular beginner FM bird. |
+| AO-91 | FM voice | 435.250 MHz | 145.960 MHz | Avoid during eclipse (battery). |
+| ISS (FM repeater) | FM voice | 145.990 MHz (67.0 Hz tone) | 437.800 MHz | The Space Station's cross-band voice repeater, when active. |
+| PO-101 | FM voice | 437.500 MHz (141.3 Hz tone) | 145.900 MHz | Active by schedule. |
+| RS-44, FO-29, AO-7, AO-73, JO-97, TO-108 | Inverting linear (SSB/CW) | ~145 or ~435 MHz band | opposite band | A band of frequencies, not one channel. |
+| ISS (APRS) | Packet | 145.825 MHz | 145.825 MHz | The Space Station's APRS digipeater (simplex). |
+
+The two broad kinds matter. **FM voice** satellites work like a cross-band repeater in the sky: you transmit FM on the uplink (often with a sub-audible **Continuous Tone-Coded Squelch System (CTCSS)** tone the table lists), and you listen on the downlink. These are the easy ones. **Inverting linear** satellites carry a whole slice of spectrum for SSB and CW; as your uplink frequency goes up, your downlink frequency goes down. The readout shows the center of each band, and you pick a clear spot within it.
+
+
+## Reading the Sky Map and Live Readout
+
+On the left is the **sky plot** — a radar-style circular map of your sky. The center is straight up (90° elevation); the outer rim is the horizon (0°). North is at the top, and the compass runs clockwise (east to the right). A bright green dot is the satellite's position right now; when it is below the horizon the dot is absent. A faint green arc traces the path of the next pass across your sky, so you can see from which direction it will rise and set. The green status line above reads "★ [name] is UP — [N]° elevation." when the bird is overhead, or tells you it is below the horizon and to see the next pass below.
+
+To the right, the live readout updates every second while the satellite is up. It shows four lines:
+
+| Line | What it means |
+| --- | --- |
+| Az / El | Azimuth (compass bearing, 0–360°) and elevation (height above the horizon, 0–90°) — where to point an antenna. |
+| Range | Distance to the satellite in kilometers, and whether it is approaching or receding, and how fast (in km/s). |
+| Downlink | The frequency to set your receiver to right now, already Doppler-corrected, with the mode and the current shift in kHz. This is the important number. |
+| Uplink | The frequency to transmit on so the satellite hears you on channel, also corrected. Use this to set your transmit dial by hand — the program does not transmit for you. |
+
+
+## The Next-Passes List
+
+Below the readout is a table headed **Next passes (24 h)** — the satellite's passes over your location for the next day. Favor the high-elevation passes; they are the ones worth setting an alarm for. The columns are:
+
+| Column | What it means |
+| --- | --- |
+| Start (local) | When the satellite rises above your horizon (acquisition of signal), shown as day and time in your local time. |
+| Max el | The highest elevation the pass reaches. A higher number means a longer, stronger, easier pass; a 10° pass skims the horizon, an 80° pass goes nearly overhead. |
+| Dir | The compass direction it rises from and sets toward, for example "SW→NE". |
+| Length | How long the satellite is above the horizon, in minutes and seconds. |
+
+
+## Doppler Auto-Tune (Receive Only)
+
+Along the bottom is the **Doppler auto-tune** toggle. When off it reads "Doppler auto-tune: OFF". Turn it on and it reads "Doppler auto-tune: ON (RX)". Whenever the selected satellite is above the horizon and your radio is connected, the program sets the radio to the downlink mode once (FM for the FM birds, USB for the linear ones), then continuously retunes the radio to the Doppler-corrected downlink frequency as the satellite moves, so the signal stays put in your speaker. It re-tunes only when the correction has moved enough to matter (about 20 Hz), so it is gentle on the radio. The status line beside the toggle shows the frequency it last set, for example "Auto-tuning downlink: 436.7950 MHz (receive only)."
+
+> **This is receive-only by design.** — Auto-tune never keys your transmitter — it only moves the dial so you can listen. For the uplink you watch the **Uplink** readout and set your transmit frequency by hand (and, on the FM birds, switch on the CTCSS tone the table lists). This keeps you in control of every transmission, which is why the SWR guard and TX-Inhibit are never in question here. Turn the toggle off at any time to take the dial back.
+
+> **It needs a connected radio and a satellite that is up.** — If you turn the toggle on without a satellite selected, or with the radio not connected, the status line tells you the missing condition ("Connect the radio first.") and the toggle switches itself back off. While waiting for a pass, it shows "Waiting for the satellite to rise…".
+
+
+## Working Your First FM Satellite
+
+1. In **Settings**, make sure your latitude and longitude are set.
+2. Open **Satellites**, click **Update elements**, and pick **SO-50** from the list.
+3. Look at the **Next passes (24 h)** table and wait for one with a decent **Max el** (30° or more is comfortable).
+4. A few minutes before the start time, connect the radio and turn on **Doppler auto-tune** so your receiver is ready.
+5. When the pass begins you will hear activity on the auto-tuned downlink. To call, set your transmit frequency to the **Uplink** value shown, enable the listed CTCSS tone on the radio, and make short calls with your callsign — point your antenna toward the **Az** bearing in the readout.
+6. As the pass goes on, the downlink keeps itself tuned; nudge your uplink by hand to match the **Uplink** readout if signals drift.
+
+
+## The World Map
+
+The sky plot shows the satellite in your sky — handy for aiming an antenna. The **World map** shows the bigger picture: where the satellite is over the Earth, where it is heading, and whether it can hear you at all. Click the **World map** button at the top of the Satellite window (next to **Import TLE…**). A separate window titled **Satellite World Map** opens for the satellite you have selected; its heading reads "[name] — ground track". It updates once a second and is non-modal, so you can leave it open beside everything else.
+
+The map is a flat map of the world (the common equirectangular view: longitude left-to-right, latitude top-to-bottom, with the equator across the middle). A small color key across the top — **● satellite**, **● footprint**, **— ground track**, **◆ your location** — matches four things on the map:
+
+| On the map | What it is |
+| --- | --- |
+| Green dot | The sub-satellite point — the spot on the ground directly beneath the satellite right now. As the satellite orbits, this dot moves. |
+| Green shaded circle | The footprint — the area of the Earth that can currently hear the satellite (and that it can hear). If your red diamond is inside this circle, the satellite is above your horizon and workable. |
+| Yellow line | The ground track — the path the sub-satellite point follows over roughly one full orbit. The line breaks where it runs off one edge of the map and continues on the other; that is the same orbit wrapping around the globe, not a gap. |
+| Red diamond | Your location, from your latitude and longitude in Settings. If they are not set, the diamond does not appear. |
+
+The map's coastlines are drawn from public-domain world map data built into the program, so the map works with no internet connection once the orbit data is loaded. Underneath the map, a line of text gives the exact numbers for this instant — the sub-satellite point's latitude and longitude, the satellite's altitude in kilometers, and the radius of its footprint in kilometers — for example: "Sub-point 12.4°N, 73.9°W   altitude 806 km   footprint radius 3100 km".
+
+> **The map only draws.** — This window does not tune or key the radio — it just shows where the satellite is. Watch the green footprint circle sweep toward your red diamond: when its edge reaches you, the pass is starting; when the circle covers you, the satellite is workable; when it moves past you, the pass is ending. Close the window any time; it stops updating when closed.
+
+
+## Honest Limitations
+
+- **No antenna rotator control** in this version. The window tells you where to point (the Az/El readout and the sky map); aiming a motorized antenna is still manual. Automatic az/el tracking is a planned future addition built on the same orbital math.
+- **Receive-only auto-tune.** The uplink is shown only for manual tuning; the program never transmits for you, by design.
+- **LEO satellites only.** The tracker uses the near-earth orbital model, which covers essentially every workable amateur satellite. It deliberately refuses deep-space or geostationary objects (it will say "is in a deep-space orbit this tracker doesn't support") rather than show wrong numbers.
+- **Elements must be fresh.** Orbit data more than a week or two old points at the wrong place. Click **Update elements** regularly.
+- **Not yet confirmed against a real pass.** The orbital math is verified against the official industry test vectors, and the frequencies against AMSAT's published data, but the sky plot, the world map, and end-to-end operation against a live satellite are still pending a real on-air session on the hardware.
+
+
+## Troubleshooting
+
+- **"No orbital elements loaded."** Click **Update elements** (needs internet), or **Import TLE…** with a file you downloaded by hand (see Loading Orbit Data above).
+- **"No elements found … Try Update elements."** The satellite you picked is not in the loaded TLE file — it may be inactive, or the file is old. Click **Update elements** to refresh.
+- **"Location not set" and no passes appear."** Set your latitude and longitude in **Settings** (the APRS location), then reopen the window.
+- **"The passes list is empty even with a location set."** The satellite may simply have no passes in the next 24 hours from your location, or the elements are stale — refresh them with **Update elements**.
+- **"Auto-tune does nothing."** Check the radio is connected, the satellite is above the horizon (the green line shows it is UP), and the satellite actually has a downlink. The status line beside the toggle names whichever condition is not met.
+- **"The downlink frequency looks a few kHz off the published value."** That is the Doppler correction doing its job — the shift is largest at the start and end of a pass and passes through zero at the closest point.
+- **"I don't want it tuning my radio."** Turn **Doppler auto-tune** off. The sky map, passes, and readouts keep working.
+- **"Clicking World map does nothing / it says to pick a satellite first."** Select a satellite that has orbit data loaded first, then click **World map**.
+- **"The world map shows the grid and overlays but no continents."** The built-in coastline data could not be read. The satellite dot, footprint, and track are still correct; this only affects the background.
+- **"The yellow track looks like it jumps across the map."** That break is the orbit crossing the left/right edge of the map (the ±180° line); it is the same continuous orbit, just wrapped.
+
+The next chapter opens the APRS, D-STAR & IC-705 section, starting with the HF APRS station — receiving and messaging APRS on the high-frequency bands.
+
+
+# 34. The HF APRS Station
 
 *Decoding HF APRS packets off the air, seeing who's beaconing, and exchanging short text messages — all from the radio's receive audio.*
 
@@ -4449,7 +4320,7 @@ Here is what APRS-Command gives you on 2 meters and 70 centimeters that IcomRigC
 The next chapter covers the APRS beacon — sending your own position out over HF, manually or automatically.
 
 
-# 36. The APRS Beacon
+# 35. The APRS Beacon
 
 *Sending your own position out over HF — once by hand, or automatically on a timer.*
 
@@ -4594,7 +4465,7 @@ If you just want to get on HF APRS cleanly the first time, here's a safe startin
 The next chapter covers D-STAR digital voice on the IC-705.
 
 
-# 37. D-STAR (DV) — IC-705 Only
+# 36. D-STAR (DV) — IC-705 Only
 
 *Setting your digital-voice call signs and message, switching to DV mode, and seeing who is calling you — on the IC-705.*
 
@@ -4717,7 +4588,7 @@ A dash (—) in a row means nothing has been received for that field yet. There 
 The next chapter covers GPS and D-PRS on the IC-705 — showing your own position, listing nearby stations' positions, and beaconing your location over D-STAR.
 
 
-# 38. GPS and D-PRS — IC-705 Only
+# 37. GPS and D-PRS — IC-705 Only
 
 *Reading your own GPS fix, seeing other stations' positions over D-STAR, and setting up a position beacon.*
 
@@ -4856,150 +4727,380 @@ The transmit section has four parts, top to bottom. **GPS source** tells the rad
 - **"Enabling GPS TX Mode is refused."** Receive-Only (TX-Inhibit) is on. Clear the red TX-Inhibit banner on the main dashboard, then try again.
 - **"The radio is set to D-PRS but is not beaconing."** Confirm the radio is in **DV** mode, that **GPS source** is set (Internal GPS with a fix, or Manual with a position written), and give the radio's beacon timer time to fire.
 
-The next chapters cover the satellite tracking and propagation tools in the **DX & PROPAGATION** menu.
+The next chapter covers the IC-705 battery and power monitor.
 
 
-# 39. Satellite Tracking and Doppler Auto-Tune
+# 38. IC-705 Battery and Power — IC-705 Only
 
-*Predict amateur-satellite passes over your location, see where a bird is in the sky, and let the program keep your receiver tuned through a pass by itself.*
+*Seeing whether the radio is on external power or its battery pack, watching the live supply voltage, and getting a low-battery warning.*
 
-> **In a nutshell** — Click **Satellites** on the main dashboard (the **DX & PROPAGATION** menu). Pick an amateur satellite from the list, click **Update elements** once (it needs internet) to download the latest orbit data, and the window shows a round sky map, a list of the satellite's next passes over your location, and the exact frequencies to listen on — already corrected for Doppler. Turn on **Doppler auto-tune** and the program keeps your receiver tuned through the whole pass by itself. It only tunes for listening — it never transmits for you. A **World map** button draws the satellite's path over the Earth.
+> **In a nutshell** — If your radio is an IC-705, an **IC-705 Battery** item appears in the **TOOLS & SETUP** menu. Click it to open a small window that shows two honest facts the radio actually reports: whether it is running on an **external power supply** or its **battery pack**, and the **live supply voltage**. When the radio is on battery and the voltage drops to the level you set, a red **Battery low** warning appears. It is read-only — nothing here ever keys the radio. There is deliberately no "percent full" or "hours remaining", because the radio does not send that over the cable and a made-up number could mislead you in the field.
 
 
-## What This Does and Why Doppler Matters
+## What This Window Is For
 
-Amateur-radio satellites are small radios in **Low Earth Orbit (LEO)** — a few hundred kilometers up, circling the whole planet in about 90 minutes. For roughly 5 to 15 minutes at a time, one is above your horizon and you can talk through it. To work it you need to know two things: where to point an antenna, and what frequency to use.
+The IC-705 is a portable radio: it can run from an external power supply (a bench supply, a battery pack with a regulator, a car) or from its own clip-on **battery pack**. When you are operating away from the mains — in the field, during an emergency, on a summit — the one thing you most want to know is **how your power is holding up**. This window gives you the honest answer the radio itself provides: which source you are on, and what the voltage is right now.
 
-The frequency is the tricky part. Because the satellite is moving fast — thousands of kilometers per hour — the **Doppler shift** moves the frequency you hear, exactly the way a passing siren drops in pitch. When the satellite is coming toward you its signal arrives higher than its true frequency; as it moves away, lower. Over one pass the shift can swing several kilohertz on the 70-centimeter band, more than enough to lose the signal if you just park on the published frequency. Doppler correction means continuously nudging your dial to follow that swing. Doing it by hand is fiddly; this window does the arithmetic and, if you let it, the tuning.
+The reading comes straight from the radio over the same USB control cable that carries everything else. The program asks the IC-705 two questions: "Are you on external power or the battery?" and "What is your supply voltage?" It shows exactly those two answers and nothing it had to guess.
 
-> **This predicts and tunes — it does not aim or transmit.** — The window tells you where to point, but it does not turn an antenna rotator (there is none in this version) and it never transmits for you. For the popular **FM voice** satellites, a handheld beam pointed roughly the right way plus the corrected receive frequency is usually enough to get started.
+> **This is about the radio's power, not the computer's.** — The voltage shown is the IC-705's own supply voltage, measured inside the radio. It is not your laptop's battery, and it is not affected by how the computer is powered.
+
+
+## Who Has This Feature
+
+The power source and battery pack belong to the **IC-705**. The IC-7300 and IC-7300MK2 are base/desktop radios with no battery pack and no external-versus-battery choice — they simply run from whatever supply you connect. So the **IC-705 Battery** button is hidden for those radios. The button, and this whole window, appear only when the selected radio model is the IC-705.
+
+
+## The Supply Voltage Is Also on the Main Screen (All Radios)
+
+You do not need this window just to keep an eye on your voltage. The main dashboard's **meter strip** — the row of readings that is always visible, below the waterfall — includes a **SUPPLY** tile showing the supply voltage (for example **13.8V**) for **every** radio, the IC-7300 and MK2 included. That is the at-a-glance health check: if your power supply sags or spikes, you will see it there without opening anything.
+
+So on an IC-7300 or MK2, the SUPPLY tile is the whole story — a steady number near 13.8 V means the supply is healthy. On an IC-705 you get that same tile **plus** this dedicated window, which adds the two things only a portable radio needs: whether you are on battery, and a warning when that battery runs low.
+
+> **The voltage number is grounded, not approximate.** — The supply-voltage reading uses the radio's published measurement scale (its voltage meter reads true volts at the calibration points Icom specifies), so the number you see is the radio's real supply voltage, not a rough estimate.
 
 
 ## Opening the Window
 
-On the main dashboard, click **Satellites** in the **DX & PROPAGATION** menu. A window titled **Satellite Tracking** opens. It is non-modal — it stays open beside your main dashboard, so your meters, PTT indicator, and TX-Inhibit banner remain visible. Across the top are the satellite picker and the **Update elements**, **Import TLE…**, and **World map** buttons; below them a line showing your location and a status line about the orbit data. Below that, a green status line tells you what the selected satellite is doing. The left side holds the round sky plot; the right side holds the live readout and the next-passes list; and along the bottom is the **Doppler auto-tune** toggle.
+Make sure the program is set to the IC-705. Open **Settings**, choose the IC-705 as the radio model (this takes effect on restart), and confirm the model badge at the top of the main window reads **IC-705**. Then click **IC-705 Battery** in the **TOOLS & SETUP** menu. A window titled **IC-705 Battery / Power** opens. It is non-modal, so it stays open beside your main dashboard while you operate.
 
-> _[Figure: The Satellite Tracking window: the satellite drop-down with Update elements, Import TLE and World map buttons, the location and element-status lines, the green sky-status line, the circular sky plot on the left, the Az/El/Range/Downlink/Uplink readout and the next-passes table on the right, and the Doppler auto-tune toggle along the bottom.]_
+> _[Figure: The IC-705 Battery / Power window: a Power source box showing "External power supply" or "Battery pack" with a Refresh button; a large live Supply voltage reading; and a Low-battery warning level box with a volts spinner.]_
 
-
-## Loading Orbit Data (TLE)
-
-Before anything can be tracked, the program needs **orbital elements** — a small text description of each satellite's orbit, called a **Two-Line Element set (TLE)**. These change slightly every few days as orbits drift, so they must be kept fresh. The status line under the buttons tells you what is loaded, for example "Loaded 90 satellite element set(s). (elements from 2026-12-05 09:14)".
-
-1. Click **Update elements**. The program downloads the current amateur-satellite TLE set from Celestrak (a long-standing free public source) and saves it on your computer. You will see the status line change to show how many satellites were loaded and the date of the data.
-2. The data is cached under **Documents\IcomRigControl\tle**, so the next time you open the window it loads automatically.
-3. Refresh it (click **Update elements**) every week or so, and always before an important pass — stale elements point at the wrong part of the sky.
-
-> **No internet in the field? Import by hand.** — On a computer that does have internet, open `https://celestrak.org/NORAD/elements/gp.php?GROUP=amateur&FORMAT=tle` in a web browser and save the page as a file (for example `amateur.tle`). Copy it to the field computer, then click **Import TLE…** in the Satellite window and choose that file. This is the exact same data, loaded by hand.
-
-Your location comes from **Settings** — the APRS latitude and longitude (the same location the APRS and Grey Line features use). If it is not set, the line near the top reads "Location not set — set your latitude/longitude in Settings (the APRS location)." and the window cannot compute passes. Set your location in Settings first; otherwise the top of the window shows the location it is using, such as "Observer: 40.100, -88.200".
+From top to bottom the window has three boxes: **Power source**, **Supply voltage (live)**, and **Low-battery warning level**. A status line underneath reports what just happened, and a short note at the very bottom explains why there is no percentage or hours figure.
 
 
-## Choosing a Satellite
+## Power Source (External vs Battery)
 
-Pick a satellite from the drop-down list at the top (its placeholder reads "Select a satellite…"). IcomRigControl ships with a curated list of satellites an IC-705 — or any 2-meter / 70-centimeter radio — can actually work, with their published frequencies already built in. Your choice is remembered for next time.
+The **Power source** box tells you whether the IC-705 is running on an **External power supply** or its **Battery pack**. The radio decides this itself from its supply voltage and reports it; the program just shows the answer. When you open the window it asks the radio automatically, and you can ask again at any time with the **Refresh** button — handy right after you plug in or unplug an external supply, to confirm the radio noticed the change.
 
-| Satellite | Kind | Uplink (you transmit) | Downlink (you listen) | Notes |
-| --- | --- | --- | --- | --- |
-| SO-50 | FM voice | 145.850 MHz (67.0 Hz tone) | 436.795 MHz | The most popular beginner FM bird. |
-| AO-91 | FM voice | 435.250 MHz | 145.960 MHz | Avoid during eclipse (battery). |
-| ISS (FM repeater) | FM voice | 145.990 MHz (67.0 Hz tone) | 437.800 MHz | The Space Station's cross-band voice repeater, when active. |
-| PO-101 | FM voice | 437.500 MHz (141.3 Hz tone) | 145.900 MHz | Active by schedule. |
-| RS-44, FO-29, AO-7, AO-73, JO-97, TO-108 | Inverting linear (SSB/CW) | ~145 or ~435 MHz band | opposite band | A band of frequencies, not one channel. |
-| ISS (APRS) | Packet | 145.825 MHz | 145.825 MHz | The Space Station's APRS digipeater (simplex). |
+Until the first answer comes back, the box reads **Unknown — click Refresh**. If it stays Unknown, the radio is not connected or not answering; connect on the main dashboard and press Refresh.
 
-The two broad kinds matter. **FM voice** satellites work like a cross-band repeater in the sky: you transmit FM on the uplink (often with a sub-audible **Continuous Tone-Coded Squelch System (CTCSS)** tone the table lists), and you listen on the downlink. These are the easy ones. **Inverting linear** satellites carry a whole slice of spectrum for SSB and CW; as your uplink frequency goes up, your downlink frequency goes down. The readout shows the center of each band, and you pick a clear spot within it.
-
-
-## Reading the Sky Map and Live Readout
-
-On the left is the **sky plot** — a radar-style circular map of your sky. The center is straight up (90° elevation); the outer rim is the horizon (0°). North is at the top, and the compass runs clockwise (east to the right). A bright green dot is the satellite's position right now; when it is below the horizon the dot is absent. A faint green arc traces the path of the next pass across your sky, so you can see from which direction it will rise and set. The green status line above reads "★ [name] is UP — [N]° elevation." when the bird is overhead, or tells you it is below the horizon and to see the next pass below.
-
-To the right, the live readout updates every second while the satellite is up. It shows four lines:
-
-| Line | What it means |
+| What it shows | What it means |
 | --- | --- |
-| Az / El | Azimuth (compass bearing, 0–360°) and elevation (height above the horizon, 0–90°) — where to point an antenna. |
-| Range | Distance to the satellite in kilometers, and whether it is approaching or receding, and how fast (in km/s). |
-| Downlink | The frequency to set your receiver to right now, already Doppler-corrected, with the mode and the current shift in kHz. This is the important number. |
-| Uplink | The frequency to transmit on so the satellite hears you on channel, also corrected. Use this to set your transmit dial by hand — the program does not transmit for you. |
+| External power supply | The radio is being fed from an outside source (bench supply, car, regulated battery through the DC jack). You are not drawing down the clip-on battery pack. |
+| Battery pack | The radio is running on its own clip-on battery pack. This is when the low-voltage warning matters — watch the voltage. |
+| Unknown — click Refresh | No answer yet. The radio is not connected or has not reported its power source. Connect and press Refresh. |
 
 
-## The Next-Passes List
+## Supply Voltage (Live)
 
-Below the readout is a table headed **Next passes (24 h)** — the satellite's passes over your location for the next day. Favor the high-elevation passes; they are the ones worth setting an alarm for. The columns are:
+The **Supply voltage (live)** box shows the radio's supply voltage as a big number, updating continuously as the program polls the radio's meters. On an external supply it will sit near your supply's voltage (around 13.8 V is typical). On the battery pack it will show the pack's voltage, which falls gradually as the pack discharges — that falling number is your fuel gauge.
 
-| Column | What it means |
-| --- | --- |
-| Start (local) | When the satellite rises above your horizon (acquisition of signal), shown as day and time in your local time. |
-| Max el | The highest elevation the pass reaches. A higher number means a longer, stronger, easier pass; a 10° pass skims the horizon, an 80° pass goes nearly overhead. |
-| Dir | The compass direction it rises from and sets toward, for example "SW→NE". |
-| Length | How long the satellite is above the horizon, in minutes and seconds. |
+If the box shows a dash (**—**), no voltage has been read yet (not connected, or the meter poll has not run). Connect on the main dashboard and the number will begin updating on its own; there is no button to press for voltage.
 
 
-## Doppler Auto-Tune (Receive Only)
+## The Low-Battery Warning and Its Level
 
-Along the bottom is the **Doppler auto-tune** toggle. When off it reads "Doppler auto-tune: OFF". Turn it on and it reads "Doppler auto-tune: ON (RX)". Whenever the selected satellite is above the horizon and your radio is connected, the program sets the radio to the downlink mode once (FM for the FM birds, USB for the linear ones), then continuously retunes the radio to the Doppler-corrected downlink frequency as the satellite moves, so the signal stays put in your speaker. It re-tunes only when the correction has moved enough to matter (about 20 Hz), so it is gentle on the radio. The status line beside the toggle shows the frequency it last set, for example "Auto-tuning downlink: 436.7950 MHz (receive only)."
+When the radio is on its **battery pack** and the voltage drops to or below the level you set, a red **⚠ Battery low — charge or swap the pack.** message appears under the voltage. This is your prompt to plug in or change the pack before the radio shuts itself down mid-contact.
 
-> **This is receive-only by design.** — Auto-tune never keys your transmitter — it only moves the dial so you can listen. For the uplink you watch the **Uplink** readout and set your transmit frequency by hand (and, on the FM birds, switch on the CTCSS tone the table lists). This keeps you in control of every transmission, which is why the SWR guard and TX-Inhibit are never in question here. Turn the toggle off at any time to take the dial back.
+You choose the level in the **Low-battery warning level** box, in volts, with the spinner. The default is **6.5 V**, which suits the IC-705's standard two-cell lithium pack and gives you an early heads-up before the radio's own low-battery cutout. Set it higher if you want more warning time, lower if you want to run the pack further down. Your choice is saved and remembered the next time you open the window.
 
-> **It needs a connected radio and a satellite that is up.** — If you turn the toggle on without a satellite selected, or with the radio not connected, the status line tells you the missing condition ("Connect the radio first.") and the toggle switches itself back off. While waiting for a pass, it shows "Waiting for the satellite to rise…".
+> **The warning is deliberately battery-only.** — On an external supply the voltage sits near 13.8 V, which is a perfectly healthy number — so no warning shows there, even though 13.8 is well above the 6.5 battery threshold. The warning only makes sense against a battery that is discharging, so it appears only when the radio reports it is on battery. On external power you will simply see the voltage and no warning, which is correct.
 
-
-## Working Your First FM Satellite
-
-1. In **Settings**, make sure your latitude and longitude are set.
-2. Open **Satellites**, click **Update elements**, and pick **SO-50** from the list.
-3. Look at the **Next passes (24 h)** table and wait for one with a decent **Max el** (30° or more is comfortable).
-4. A few minutes before the start time, connect the radio and turn on **Doppler auto-tune** so your receiver is ready.
-5. When the pass begins you will hear activity on the auto-tuned downlink. To call, set your transmit frequency to the **Uplink** value shown, enable the listed CTCSS tone on the radio, and make short calls with your callsign — point your antenna toward the **Az** bearing in the readout.
-6. As the pass goes on, the downlink keeps itself tuned; nudge your uplink by hand to match the **Uplink** readout if signals drift.
+> **Want a sound or phone alert too?** — This window shows the warning on screen. If you want the program to speak the warning aloud or push it to your phone, add a **Supply V** rule in the **Alerts** window (TOOLS & SETUP → Alerts): set it to warn at or below your chosen voltage. That runs whether or not this window is open.
 
 
-## The World Map
+## Why There Is No Percent or Hours-Remaining
 
-The sky plot shows the satellite in your sky — handy for aiming an antenna. The **World map** shows the bigger picture: where the satellite is over the Earth, where it is heading, and whether it can hear you at all. Click the **World map** button at the top of the Satellite window (next to **Import TLE…**). A separate window titled **Satellite World Map** opens for the satellite you have selected; its heading reads "[name] — ground track". It updates once a second and is non-modal, so you can leave it open beside everything else.
+You might expect a "battery 60% full" bar or an "about 2 hours left" estimate, the way a phone shows. This window does not have one, and that is a deliberate honesty choice, not a missing feature.
 
-The map is a flat map of the world (the common equirectangular view: longitude left-to-right, latitude top-to-bottom, with the equator across the middle). A small color key across the top — **● satellite**, **● footprint**, **— ground track**, **◆ your location** — matches four things on the map:
+- **The radio does not send its charge level over the cable.** The IC-705 has a fuel-gauge display on its own front panel, but it does not make that percentage available to a computer over the control connection. The only power facts it shares are the source (external/battery) and the voltage — so those are the only ones shown.
+- **A percent guessed from voltage alone would be wrong.** A lithium pack's voltage does not track its remaining charge in a straight line — it holds fairly flat for most of the discharge, then falls off near the end. Turning a single voltage reading into a percentage would mislead you, especially in the flat middle where it would barely move and then plunge.
+- **An 'hours remaining' figure needs the current draw, which is not reliably available.** How long a battery lasts depends on how hard you are using the radio moment to moment (receiving sips power; transmitting at full output gulps it). Without a trustworthy live current figure, any hours number would be a guess dressed up as a fact — the last thing you want in an emergency.
 
-| On the map | What it is |
-| --- | --- |
-| Green dot | The sub-satellite point — the spot on the ground directly beneath the satellite right now. As the satellite orbits, this dot moves. |
-| Green shaded circle | The footprint — the area of the Earth that can currently hear the satellite (and that it can hear). If your red diamond is inside this circle, the satellite is above your horizon and workable. |
-| Yellow line | The ground track — the path the sub-satellite point follows over roughly one full orbit. The line breaks where it runs off one edge of the map and continues on the other; that is the same orbit wrapping around the globe, not a gap. |
-| Red diamond | Your location, from your latitude and longitude in Settings. If they are not set, the diamond does not appear. |
-
-The map's coastlines are drawn from public-domain world map data built into the program, so the map works with no internet connection once the orbit data is loaded. Underneath the map, a line of text gives the exact numbers for this instant — the sub-satellite point's latitude and longitude, the satellite's altitude in kilometers, and the radius of its footprint in kilometers — for example: "Sub-point 12.4°N, 73.9°W   altitude 806 km   footprint radius 3100 km".
-
-> **The map only draws.** — This window does not tune or key the radio — it just shows where the satellite is. Watch the green footprint circle sweep toward your red diamond: when its edge reaches you, the pass is starting; when the circle covers you, the satellite is workable; when it moves past you, the pass is ending. Close the window any time; it stops updating when closed.
+So the window sticks to what the radio truly measures: the source and the voltage. For an emergency station, a real voltage you can trust beats a comforting but invented percentage every time.
 
 
 ## Honest Limitations
 
-- **No antenna rotator control** in this version. The window tells you where to point (the Az/El readout and the sky map); aiming a motorized antenna is still manual. Automatic az/el tracking is a planned future addition built on the same orbital math.
-- **Receive-only auto-tune.** The uplink is shown only for manual tuning; the program never transmits for you, by design.
-- **LEO satellites only.** The tracker uses the near-earth orbital model, which covers essentially every workable amateur satellite. It deliberately refuses deep-space or geostationary objects (it will say "is in a deep-space orbit this tracker doesn't support") rather than show wrong numbers.
-- **Elements must be fresh.** Orbit data more than a week or two old points at the wrong place. Click **Update elements** regularly.
-- **Not yet confirmed against a real pass.** The orbital math is verified against the official industry test vectors, and the frequencies against AMSAT's published data, but the sky plot, the world map, and end-to-end operation against a live satellite are still pending a real on-air session on the hardware.
+- **IC-705 only.** The IC-7300 and MK2 have no battery pack, so the button is hidden for them; their supply voltage still shows in the main meter strip.
+- **No percent, no hours-remaining.** By design — the radio does not provide the data and a guess could mislead (see above).
+- **Read-only.** Nothing in this window keys or changes the radio; it only reads the power source and voltage.
+- **Pending real-hardware confirmation.** The power-source command is built exactly as Icom's official IC-705 CI-V reference specifies, and the voltage scale is grounded on the reference's calibration points, but the end-to-end behavior has not yet been confirmed against a real IC-705 (that happens in the hardware session). The number and the source should be correct; this note is simply the project's standard honesty gate.
 
 
 ## Troubleshooting
 
-- **"No orbital elements loaded."** Click **Update elements** (needs internet), or **Import TLE…** with a file you downloaded by hand (see Loading Orbit Data above).
-- **"No elements found … Try Update elements."** The satellite you picked is not in the loaded TLE file — it may be inactive, or the file is old. Click **Update elements** to refresh.
-- **"Location not set" and no passes appear."** Set your latitude and longitude in **Settings** (the APRS location), then reopen the window.
-- **"The passes list is empty even with a location set."** The satellite may simply have no passes in the next 24 hours from your location, or the elements are stale — refresh them with **Update elements**.
-- **"Auto-tune does nothing."** Check the radio is connected, the satellite is above the horizon (the green line shows it is UP), and the satellite actually has a downlink. The status line beside the toggle names whichever condition is not met.
-- **"The downlink frequency looks a few kHz off the published value."** That is the Doppler correction doing its job — the shift is largest at the start and end of a pass and passes through zero at the closest point.
-- **"I don't want it tuning my radio."** Turn **Doppler auto-tune** off. The sky map, passes, and readouts keep working.
-- **"Clicking World map does nothing / it says to pick a satellite first."** Select a satellite that has orbit data loaded first, then click **World map**.
-- **"The world map shows the grid and overlays but no continents."** The built-in coastline data could not be read. The satellite dot, footprint, and track are still correct; this only affects the background.
-- **"The yellow track looks like it jumps across the map."** That break is the orbit crossing the left/right edge of the map (the ±180° line); it is the same continuous orbit, just wrapped.
+- **"There is no IC-705 Battery button."** The program is not set to the IC-705. Open **Settings**, choose IC-705 as the radio model, and restart. The top badge should then read "IC-705".
+- **"Power source stays Unknown."** The radio is not connected or not answering. Connect on the main dashboard, then press **Refresh**.
+- **"The voltage shows a dash."** No voltage has been read yet. Make sure you are connected; the number updates on its own once the meter poll runs.
+- **"It says Battery pack but I'm on my power supply."** The radio decides the source from its voltage. Confirm your supply is actually powering the radio (not just plugged into the wall), then press **Refresh**. If an external supply is feeding the DC jack properly, the radio should report External.
+- **"The Battery low warning won't go away."** Either the pack really is low — charge or swap it — or your warning level is set too high for the pack you are using. Raise or lower the **Low-battery warning level** to suit your battery.
+- **"I want the warning even when this window is closed."** Add a **Supply V** rule in the **Alerts** window; it runs in the background.
+
+The next chapter opens the Remote & Networking section with the Rig Server — using this radio from WSJT-X, N1MM+, and other programs over the network.
+
+
+# 39. Rig Server (Use This Radio From WSJT-X, N1MM+, and Other Programs)
+
+*Let other ham programs drive your radio over the network, through IcomRigControl, with nothing extra to install.*
+
+> **In a nutshell** — Your radio has one control cable, and only one program can hold it at a time. The **Rig Server** solves that: it makes IcomRigControl the single owner of the radio, then serves the radio to other programs over the network. Open the **Rig Server** window, click **Start**, and in WSJT-X, N1MM+, JTDX, fldigi, or Log4OM choose the radio type **Hamlib NET rigctl** and type the address shown (by default **127.0.0.1:4532**). That other program now tunes, changes mode, and keys your radio through IcomRigControl — while IcomRigControl keeps running its waterfall, meters, logging, and decoders.
+
+
+## What The Rig Server Is For
+
+A radio has only one **Computer Aided Transceiver (CAT)** connection — one Universal Serial Bus (USB) cable that carries control commands — and only one program on your computer can hold that connection at a time. If WSJT-X grabs it, IcomRigControl loses it, and the other way round. That is the problem the Rig Server fixes.
+
+The Rig Server makes **IcomRigControl the one program that owns the radio**, and then lets every other program talk to the radio through IcomRigControl over the network. It does this by speaking the same standard control language that a dedicated **Hamlib (Ham Radio Control Libraries) 'rigctld' network server** speaks — the exact language WSJT-X, N1MM+, JTDX, fldigi, and most loggers already know. To those programs, IcomRigControl simply looks like a radio they can connect to.
+
+This is the clean way to run FT8 in WSJT-X, or a contest in N1MM+, at the same time as IcomRigControl — with no virtual serial ports and no splitter software to set up. Everything flows through this one window.
+
+
+## Opening The Window
+
+On the main dashboard, find the **REMOTE** menu and click **Rig Server**. A window titled **Rig Server (Hamlib / rigctl)** opens. At the top is a one-line summary and a short explanation, then the **Port** box and the **Allow other computers on my network (not just this PC)** toggle. Below those are the **Start** and **Stop** buttons and a **Connected programs** count. A dark panel in the middle lists the exact address(es) to type into the other program, and a green status line runs along the bottom.
+
+> _[Figure: The Rig Server (Hamlib / rigctl) window: the Port box (4532), the Allow other computers on my network toggle, the Start and Stop buttons with the Connected programs count, the address list panel, and the status line.]_
+
+
+## The Controls, One By One
+
+Here is every control in the window and what it does.
+
+| Control | What it is | What it means / what to do |
+| --- | --- | --- |
+| **Port** | A number box, default **4532**. | The network port other programs connect to. **4532** is the usual rigctld port and is already filled in — leave it unless something else on your computer already uses that port. You can only change it while the server is stopped. |
+| **Allow other computers on my network (not just this PC)** | An on/off toggle (off by default). | Off = only programs on **this same computer** can connect (safest). On = any computer on your network can connect. Leave it off unless you specifically need another computer to reach this radio, and only turn it on on a network you trust. See 'A Word About Security'. |
+| **Start** | A button. | Turns the server on. The address list fills in and the status line turns green. Disabled (greyed) while the server is already running. |
+| **Stop** | A button. | Turns the server off. Disabled until the server is running. Closing the window also stops the server. |
+| **Connected programs** | A live count (only shown while running). | How many other programs are connected right now. It ticks up as WSJT-X and the like connect — purely informational. |
+| Address list | A read-only panel of monospace addresses. | The exact address(es) to enter in the other program, such as **127.0.0.1:4532 (this computer)**. Copy the one you need. |
+| Status line | Green text at the bottom. | Plain-language state: off, running, stopped, or an error. Read it if something will not connect. |
+
+
+## Turning The Server On And Off
+
+1. Start IcomRigControl, connect to your radio as usual, and confirm the frequency reads correctly.
+2. Open the **Rig Server** window from the **REMOTE** menu.
+3. Check the **Port** box (leave it at **4532** unless you have a reason to change it) and decide whether you need the **Allow other computers on my network** toggle (usually leave it off).
+4. Click **Start**. The address list fills in — for example **127.0.0.1:4532 (this computer)** — and the status line turns green and reads that it is running.
+5. When you are finished, click **Stop**, or simply close the window (closing it also stops the server).
+
+> **Keep the window open while in use.** — The server runs only while the **Rig Server** window is open. **Closing the window stops the server**, and any connected program instantly loses the radio. Leave the window open (you can minimize it) for as long as the other program needs the radio.
+
+
+## Pointing WSJT-X At IcomRigControl
+
+WSJT-X is the most common program people connect this way (for FT8 and the other digital modes). Here is the exact sequence.
+
+1. In IcomRigControl, open the **Rig Server** window and click **Start**. Note the address it shows — by default **127.0.0.1** and port **4532**.
+2. In WSJT-X, open **File > Settings** and click the **Radio** tab.
+3. In the **Rig** dropdown, choose **Hamlib NET rigctl**.
+4. In the **Network Server** box, type the address and port from step 1, joined by a colon — for example **127.0.0.1:4532**. Use your real values; if you changed the port, use that port.
+5. Set **PTT Method** to **CAT** so WSJT-X keys the transmitter through IcomRigControl.
+6. Click **Test CAT**. The button should turn green and WSJT-X should read your radio's frequency. Click **Test PTT** to confirm it can key and unkey — it transmits briefly, so make sure your antenna or dummy load is connected first.
+7. Click **OK**. WSJT-X now controls the radio through IcomRigControl.
+
+> **Watch the Connected programs count.** — When WSJT-X connects, the **Connected programs** count in the Rig Server window ticks up to 1. That is your confirmation that the link is live. If it stays at 0, WSJT-X has not reached the server yet — recheck the address and port.
+
+
+## Pointing N1MM+, JTDX, fldigi, And Others
+
+The idea is always the same: in the other program, pick its **Hamlib network / rigctld** radio option and give it the address from the Rig Server window. The menu wording differs by program.
+
+- **N1MM Logger+** — open **Config > Configure Ports, Mode Control, Audio, Other**, go to the **Hardware** tab, add a radio, choose the **Hamlib / rigctld** option for its type, then enter the same **127.0.0.1:4532** address.
+- **JTDX** — identical to WSJT-X (it shares the same settings screen): choose **Hamlib NET rigctl** and enter the address.
+- **fldigi** — open **Configure > Rig Control > Hamlib** and point it at the rigctld host and port.
+- **Log4OM and most other loggers** — choose their **Hamlib / rigctld (network)** radio option and enter the host and port.
+- **Pat (Winlink)** — in Pat's configuration, add a Hamlib rig whose address is the one shown here, with its network option turned on.
+
+> **One window does it for you.** — Rather than setting up each program by hand, the dashboard's **Companion Programs** menu item (also in the **REMOTE** menu) can find your station programs, launch them, and — for WSJT-X — write its settings to point here automatically. That window is covered in its own chapter.
+
+
+## Running It On A Raspberry Pi (Headless)
+
+If you keep a Raspberry Pi next to the radio with no screen attached, you can run the rig server there from the command line. Start the app with the `--rigctldport` option:
+
+```
+IcomRigControl.UI --headless-server --port /dev/ttyUSB0 --rigctldport 4532
+```
+
+- Replace `/dev/ttyUSB0` with your radio's actual serial device.
+- Add `--rigctldlan` to let other computers on the network connect. On a headless Pi you will usually want this — without it, only the Pi itself could connect, which defeats the purpose — so add it **and** make sure you are on a trusted network.
+- Add `--model IC705` (or `--model IC7300MK2`) if the radio is not the default IC-7300.
+- You can run the rig server and the phone/tablet web page together by adding both `--rigctldport` and `--webport` — they share the one radio connection.
+
+The console prints the exact address to point your other software at.
+
+
+## A Word About Security
+
+> **The rigctl language has no password.** — The Hamlib rigctl protocol was designed for a trusted local setup and has **no authentication of any kind**. That is why the Rig Server defaults to **this computer only** (**127.0.0.1**), where nothing outside your PC can reach it. If you turn on **Allow other computers on my network**, then anyone who can reach that port can retune your radio and key your transmitter. Only enable it on a network you control — your own home network or a Virtual Private Network (VPN) — never on open or public Wi-Fi.
+
+This is the same trade-off as the app's other network features. When you do turn LAN access on, the status line changes to a clear warning and the address list adds the network address(es) that other computers should use, each marked **(other computers on your network)**.
+
+
+## Transmit Safety Still Applies
+
+Everything that normally protects your radio still works when another program is driving it through the Rig Server, because the other program's commands pass through IcomRigControl's own radio code — they do not reach the radio directly.
+
+- If **Receive-Only (TX Inhibit)** is on (the big red banner on the dashboard), a connected program's attempt to key the transmitter is **refused** — IcomRigControl will not key.
+- If the **SWR guard** trips, transmit is cut off exactly as it would be for a local transmission.
+
+> **Tune without transmitting.** — Because keying is still gated, you can safely leave **Receive-Only (TX Inhibit)** on to let another program change frequency and mode while keeping transmit completely locked out. Turn it off only when you want the other program to be able to transmit.
+
+
+## An Honest Word On Split Operation
+
+> **Simple split only, and still being confirmed on real hardware.** — The Rig Server handles frequency, mode, and keying reliably. It does **not** drive the radio into true hardware split (separate transmit and receive frequencies). For WSJT-X this is fine: its **Split Operation** setting **None** or **Fake It** needs only ordinary frequency commands, which the Rig Server handles — so leave WSJT-X on **Fake It** rather than **Rig**. The wider protocol is built to the published Hamlib specification but has not yet been confirmed against every real WSJT-X / N1MM+ setup on live hardware, so if a program behaves oddly, note it and fall back to **Fake It** / **None** split.
+
+
+## Troubleshooting
+
+- **"The other program's Test CAT fails or times out."** Confirm the Rig Server window shows it is running (green status line). Check the address and port match exactly — **127.0.0.1:4532** by default. If the other program is on a different computer, you must turn on **Allow other computers on my network** and use the network address shown, not 127.0.0.1.
+- **"Test PTT does nothing / the radio will not key."** Transmit is being blocked on purpose. Check whether **Receive-Only (TX Inhibit)** is on (the red banner) and turn it off if you want the other program to transmit. Also confirm the other program's **PTT Method** is set to **CAT**.
+- **"It says the port is already in use / the server will not start."** Another program is already using that port. Stop the other rigctld or program, or change the **Port** box to a free port (while the server is stopped), and use that same port in the other program.
+- **"The Connected programs count stays at 0."** The other program has not reached the server. Recheck the address and port, make sure you clicked **Start**, and (for a different computer) that LAN access is on and your firewall allows the app.
+- **"The frequency in the other program lags a moment behind the real dial."** That is normal refresh timing — it catches up within about a second and is not an error.
+- **"A program on another computer cannot connect."** LAN access is off or a firewall is blocking it. Turn on **Allow other computers on my network**, use the network address shown in the window, and allow IcomRigControl through your firewall for that port.
+- **"Everything stops working when I close the window."** That is by design — the server runs only while the **Rig Server** window is open. Leave it open (minimized is fine) while the other program uses the radio.
+
+The next chapter covers the Companion Programs window, which can launch your other station programs and point WSJT-X at this rig server for you in one place.
+
+
+# 40. Companion Programs, Sharing One Radio & CAT Port Sharing
+
+*Running IcomRigControl alongside WSJT-X, N1MM+, Ham Radio Deluxe, and your other station software — and the helpers that make them share one radio.*
+
+> **In a nutshell** — Your radio has one control cable, and only one program can hold it at a time. The easiest fix is to let IcomRigControl own the radio and serve it to the others over the network (the **Rig Server**). The **Companion Programs** window — the **Companion Programs** menu item in the **REMOTE** menu — finds your station software, launches it, and for WSJT-X writes its settings to point at IcomRigControl automatically. A few old Windows programs can only talk to a serial port; for those, the **Advanced: CAT port sharing (com0com)…** button writes the exact scripts to split one cable into several. Sharing your *log* between programs needs none of this.
+
+
+## The One-Cable Problem In Plain Words
+
+Many operators run several programs on one radio at once — **Ham Radio Deluxe (HRD)** for everyday logging, **WSJT-X** for FT8, **N1MM Logger+** for contests. This chapter explains, in plain language, what is possible and the easiest way to set it up. IcomRigControl plays nicely with all of them.
+
+It helps to separate two things people mix up. One is **controlling the radio** — reading and setting the frequency and mode, and keying the transmitter. This is called **Computer Aided Transceiver (CAT)** control; on Icom radios the control language is **Communications Interface, version 5 (CI-V)**. This is the hard one to share. The other is **sharing your contacts** — getting a logged contact (a **QSO**) to appear in several programs. That one is easy and needs no tricks at all.
+
+Your radio connects to the computer as a single serial port — on Windows it has a name like `COM5`; on macOS or Linux it looks like `/dev/tty.usbserial-XXXX`. A serial port can be opened by only **one** program at a time. The moment one program opens it, the others get an “access denied” or “port in use” error if they try the same port. So “three programs, one port” cannot work as-is — something has to share it.
+
+> **The simplest way to share.** — Let IcomRigControl own the radio and offer it to the other programs over the network, exactly the way a dedicated **Hamlib “rigctld”** server does. In the other program you choose the radio type **“Hamlib NET rigctl”** and type in the address the **Rig Server** window shows (by default `127.0.0.1:4532`). This is covered in full in the Rig Server chapter; the Companion Programs window ties it all together for you.
+
+
+## Sharing Your Log Needs None Of This
+
+Getting your contacts into several programs is completely separate from the control-cable problem, and it is easy. Logging messages travel over the local network as small broadcasts (using the **User Datagram Protocol (UDP)**), and **any number of programs can listen at once**. So if your real goal is “when I log a contact, show it in HRD and N1MM too,” that works with no com0com, no virtual ports, and no splitting the control cable — see the External Program Integration chapter.
+
+Remember too that IcomRigControl keeps its **own** local log no matter what — that is the whole point of its backup-of-record design. Even if HRD, N1MM, or WSJT-X is closed, crashed, or unreachable, your contact is still saved here.
+
+
+## The Receive-Only / TX-Inhibit Rule
+
+Even after several programs can all reach the radio, do **not** let two of them try to transmit at the same moment — they will fight, and the transmitter may key unexpectedly. The rule: pick **one** program to be the “boss” that keys the transmitter, and use the others to read or at different times.
+
+IcomRigControl’s safety net for this is the **Receive-Only / TX-Inhibit** switch — the big red banner on the dashboard when it is on. Turn it on and IcomRigControl will not key the transmitter under any circumstance, so another program (for example APRS-Command) can safely own transmit on a shared radio. It is about who gets to key the transmitter, not about the control cable, so it works alongside every sharing method below.
+
+
+## The Companion Programs Window
+
+Rather than opening and setting up each program by hand, the dashboard gathers it all in one place. On the menu bar, find the **REMOTE** menu and click **Companion Programs**. A window titled **Companion Programs** opens. It finds your station software on your computer, launches it, and — for WSJT-X — writes its settings to point at IcomRigControl automatically.
+
+> _[Figure: The Companion Programs window: a header with the “Rig address to enter” (for example 127.0.0.1:4532) and the “Advanced: CAT port sharing (com0com)…” button at the top, then one card per program, each with a Program file box, a Re-detect button, a Launch button, the per-program note, and a status line.]_
+
+At the very top the window shows the exact **Rig address to enter** in any program (for example `127.0.0.1:4532`), with a reminder to start the Rig Server first (**REMOTE → Rig Server**). Beside it is the **Advanced: CAT port sharing (com0com)…** button, which opens the serial-splitter helper described later. Below that is one card per program, each with the same set of controls:
+
+| Control | What it does |
+| --- | --- |
+| **Program file** box | Where IcomRigControl thinks that program is installed. It fills in automatically if the program is in a normal place; its placeholder reads “auto-detected, or paste the full path.” If it is blank, paste the full path to the program’s file, for example `C:\Program Files\WSJT-X\bin\wsjtx.exe`. |
+| **Re-detect** button | Looks again for the program on disk. Click it after installing the program or after pasting a path. The status line then reads “Found.”, “Found — already running.”, or asks you to paste the path. |
+| **Launch** button | Starts that program. The status line reads “Launched.” on success. |
+| **Point WSJT-X at IcomRigControl** button | Appears on the **WSJT-X** card only. Writes WSJT-X’s settings so its radio becomes “Hamlib NET rigctl” at the rig address shown. See the next section. |
+| Note line | A short plain-language note on how (or whether) that program shares the radio with IcomRigControl. |
+| Status line | The plain-language result of your last action — a backup file name, “Launched.”, or what to fix. |
+
+
+## Each Program And How It Shares The Radio
+
+As of this build the window covers seven programs. Each card’s note tells you the sharing method; here they are side by side:
+
+| Program | How it shares the radio with IcomRigControl |
+| --- | --- |
+| **WSJT-X** | Pointed at IcomRigControl automatically by the button on its card (over the Rig Server). One setting you do by hand once: in WSJT-X, **Settings → Radio**, set **PTT Method** to **CAT**. |
+| **N1MM Logger+** | Launch-and-guide. In N1MM+: **Config → Configure Ports… → Hardware** tab, add a radio, choose the Hamlib/rigctld option, and enter the rig address shown. |
+| **Ham Radio Deluxe** | Its **Logbook** works alongside with no setup (it reads/writes through the bridge, no control cable). Its own **Rig Control**, **DM780**, and **Satellite** cannot take their radio from the Rig Server, so give HRD a second CI-V path — the IC-7300MK2’s two ports, or com0com + a splitter. |
+| **APRS-Command** | Your VHF/UHF APRS program (IcomRigControl stays HF). To share one radio, turn on **Receive-Only** (TX-Inhibit) here so APRS-Command owns transmit, and give each program its own CI-V path with com0com + a splitter. |
+| **ActivationPlanner** | A planning tool — it does not control the radio at all, so it simply runs alongside with nothing to set up. |
+| **fldigi** | Drives the radio over its own CAT (RigCAT / Hamlib / flrig), not a network rigctld, so it cannot use the Rig Server. Give fldigi its own CI-V path (com0com + a splitter), or let IcomRigControl keep CAT and use fldigi for audio only. |
+| **Pat (Winlink)** | Can use the Rig Server directly: in Pat’s configuration add a Hamlib rig at the rig address shown, with network turned on. Start the Rig Server first. |
+
+
+## Pointing WSJT-X At IcomRigControl
+
+The WSJT-X card has an extra button, **Point WSJT-X at IcomRigControl**. It edits WSJT-X’s settings file so its radio becomes “Hamlib NET rigctl” at the rig address shown at the top of the window. It makes a **dated backup of your WSJT-X settings first**, and changes only the two rig lines — it never touches your other WSJT-X settings.
+
+1. Start IcomRigControl, connect to your radio, and open the **Rig Server** window (REMOTE menu) and click Start so the server is actually running.
+2. **Close WSJT-X** if it is open. WSJT-X rewrites its settings when it closes, which would undo the change.
+3. On the WSJT-X card, click **Point WSJT-X at IcomRigControl**. The status line reports the backup file name, or what to fix.
+4. Start WSJT-X. Open **Settings → Radio** and set **PTT Method** to **CAT** (the one thing the button deliberately does not change).
+5. Click **Test CAT** (it should turn green and read your frequency), then **Test PTT** to confirm keying — with an antenna or dummy load connected.
+
+> **Why PTT Method is left to you.** — The auto-configure button sets the radio type and the network port, but it deliberately does **not** change WSJT-X’s **PTT Method**. That setting is stored in a packed binary form that is unsafe to edit from outside WSJT-X, so hand-editing it could corrupt the file. You set **PTT Method = CAT** once in the WSJT-X screen; WSJT-X remembers it. This is the honest trade-off, not a bug.
+
+
+## Launch-And-Guide: N1MM+ And HRD
+
+**N1MM Logger+** and **Ham Radio Deluxe** are “launch and guide”: the window starts them and the card shows the exact setting to enter, but it does **not** edit their configuration files. For N1MM+, that means choosing the Hamlib/rigctld option and typing the rig address yourself.
+
+For HRD, remember that its own **Rig Control** cannot take its radio from IcomRigControl’s Rig Server, so **DM780** and the **Satellite** program need HRD’s own second control path. On an IC-7300MK2, use its two built-in control channels — one for IcomRigControl, one for HRD. On a single-port IC-7300 or IC-705, use the com0com helper below to mirror the one cable into two virtual ports. HRD **Logbook** needs no control cable and just works alongside.
+
+
+## The com0com / hub4com Helper
+
+A few older Windows programs can only talk to a serial COM port and cannot use a network connection — chiefly HRD’s Rig Control, DM780, and Satellite. For those, click **Advanced: CAT port sharing (com0com)…** in the Companion Programs window. A window titled **CAT Port Sharing (com0com)** opens and writes the exact commands to split your one radio cable into several virtual COM ports using two free Windows tools, **com0com** and **hub4com**.
+
+> **Try the Rig Server first.** — Virtual COM ports are fiddly and are a last resort. If a program offers a **“Hamlib NET rigctl”** or network radio option, use that with the Rig Server instead — it is simpler, needs no extra software, and works on every operating system. Use com0com only when a program genuinely has no network radio option.
+
+In plain words: **com0com** creates pairs of pretend (“virtual”) COM ports wired together inside Windows — whatever goes in one end comes out the other. You give each program its own virtual port to open (COM14, COM15, and so on). **hub4com** is the traffic cop: it opens the **real** radio port once and copies everything between it and all the virtual ports, both directions, so every program thinks it has the radio to itself.
+
+The helper only **writes the commands and scripts** for you. You install com0com yourself (choose the **signed** version from SourceForge — it adds a Windows kernel driver, so Windows asks your permission), then run the scripts. Fill the window in top to bottom:
+
+| Field or button | What to do |
+| --- | --- |
+| **Step 1 — com0com / hub4com programs** | The **setupc.exe:** and **hub4com.exe:** boxes. They fill in automatically if the tools are in the normal place; otherwise paste the full paths, for example `C:\Program Files (x86)\com0com\setupc.exe`. Click **Re-detect** after installing them. The green line below reports what was found. |
+| **Step 2 — your radio’s CAT port** | The **Radio CAT port:** box (type it exactly as Device Manager shows it, e.g. `COM5`) and the **Baud:** spinner (match the radio’s CI-V menu setting; the default 115200 is usual for these radios over USB). |
+| **Step 3 — one virtual COM port per program** | One row per program: a name box and, after “→ opens”, a virtual COM number (COM14 and up are usually safe). Use **Add a program** to add a row and **Remove** to delete one. The window starts you with two rows (Ham Radio Deluxe (Rig Control) and DM780 or another program). |
+| **Generate the setup scripts** button | Builds the two ready-to-run scripts from your choices. They appear below, and the status line lists the virtual ports it created. |
+
+
+## Running The Two Scripts
+
+The helper makes **two** scripts, because the two tools are used differently. Each has its own read-only text box and a Save button.
+
+1. Under **Install script (run ONCE, as Administrator)**, click **Save install script (.bat)…** and pick a place to save it. This script creates the virtual COM port pairs. In Windows, right-click the saved file and choose **Run as administrator** — creating COM ports needs admin rights. You run this only once; Windows remembers the ports.
+2. Under **Startup script (runs the splitter — every time Windows starts)**, click **Save startup script (.bat)…**. This starts hub4com, the traffic cop, and must run every time Windows starts. Put it (or a shortcut to it) in your Windows **Startup** folder — press **Windows key + R**, type `shell:startup`, and press Enter.
+3. In each program, set its radio COM port to the virtual port you gave it (for example set Ham Radio Deluxe to COM14). They can then all use the radio at the same time.
+
+> **hub4com must stay running.** — While hub4com runs it keeps a small black console window open. Closing that window stops the sharing, and no program can reach the radio until it runs again. Make sure nothing else — including IcomRigControl — holds the real radio port directly; hub4com must be the only thing that opens the real port.
+
+
+## Running On Mac Or Linux
+
+com0com and hub4com are **Windows-only** (com0com is a Windows driver). If you open the **CAT Port Sharing (com0com)** window on a Mac or Linux machine, it does not show the Windows setup — it shows the cross-platform advice instead: use the Rig Server, or, for a serial-only program, the `socat` tool to make virtual serial ports.
+
+
+## Honest Limitations
+
+> **What these helpers do and do not do.** — The WSJT-X auto-config writes a Windows-path settings file by default and **refuses while WSJT-X is running** (close it first). **N1MM+ and HRD are launch-and-guide only** — the window starts them and tells you the setting, but it never edits their configuration. The com0com helper **needs a kernel driver you install yourself**, and the commands it writes are byte-correct to the com0com/hub4com documentation but are **not hardware-verified** here, so confirm the ports behave once set up. And on **Mac or Linux**, use the Rig Server — com0com simply does not exist there.
+
+One more honest point: because all the programs’ traffic and the radio’s replies travel down one real cable with com0com, programs can see each other’s traffic. CI-V tolerates this (each command is addressed), but it is exactly why the Rig Server is the better choice whenever a program supports it.
+
+
+## Troubleshooting
+
+- **"A program says the port is in use or access denied."** Another program already holds the radio’s control port. Close it, or share the radio through the Rig Server (choose “Hamlib NET rigctl” there) instead of the raw port.
+- **"The dial jumps around or the radio keys on its own."** Two programs are both trying to control the radio. Pick one boss; set the others to read-only or use them at different times. Turn on **Receive-Only / TX-Inhibit** here to lock IcomRigControl out of transmit.
+- **"Companion Programs says WSJT-X was not found."** It is installed somewhere unusual. Paste the full path to `wsjtx.exe` in the **Program file** box (for example `C:\Program Files\WSJT-X\bin\wsjtx.exe`), click **Re-detect**, then use the buttons.
+- **"Point WSJT-X at IcomRigControl says it could not change the file."** WSJT-X is open, or it has not been run yet. Close WSJT-X and try again (it overwrites its settings on exit). If it says there is no configuration section, run WSJT-X once so it writes its settings, then retry. Your original is always backed up first.
+- **"The com0com helper says com0com / hub4com were not found."** Install com0com (the signed version) and hub4com from SourceForge, then paste the full paths to `setupc.exe` and `hub4com.exe` and click **Re-detect**.
+- **"The install script flashes and closes with an error."** It was not run as Administrator. Right-click the saved `.bat` file and choose **Run as administrator** — creating COM ports needs admin rights.
+- **"It worked, then stopped after a reboot."** The startup script did not run. Put it (or a shortcut) in the `shell:startup` folder so hub4com restarts at every login. The install step does not need repeating.
+- **"Contacts are not showing up in my other logger."** That is a logging (UDP) setting, not a control-cable problem. Check the External Program Integration settings and that the other program listens on the same address (usually `127.0.0.1`).
+- **"I opened the com0com window on my Mac and it looks different."** It is showing the cross-platform advice on purpose — com0com is Windows-only. Use the Rig Server, or `socat`.
 
 The next chapter covers the Band DVR — recording and rewinding the radio so you can replay what you just heard.
 
 
-# 40. The Band DVR — Record & Rewind the Radio
+# 41. The Band DVR — Record & Rewind the Radio
 
 *"Who was that? — rewind." Instant replay, continuous recording, automatic per-QSO clips, and a waterfall rewind.*
 
@@ -5127,7 +5228,7 @@ The DVR captures the radio's receive audio through the same USB sound-card conne
 The next chapter covers remote audio — streaming the radio's live audio to and from another computer over the network.
 
 
-# 41. Remote Audio
+# 42. Remote Audio
 
 *Hearing the radio and talking through it over the network — full-duplex live audio between the radio's computer and yours.*
 
@@ -5243,7 +5344,7 @@ Network audio always has some delay (latency) — the time for sound to be captu
 The next chapter covers the phone/tablet web remote — operating the radio from any browser, with nothing to install on the phone.
 
 
-# 42. The Phone / Tablet Web Remote
+# 43. The Phone / Tablet Web Remote
 
 *Operate the radio from any phone or tablet browser — nothing to install, just open a web page.*
 
@@ -5356,7 +5457,7 @@ For an always-available web remote, run it from the headless server on the Raspb
 The next chapter covers operating over the network with the remote CI-V control link — the foundation the audio and web features build on.
 
 
-# 43. Operating Over the Network
+# 44. Operating Over the Network
 
 *Running a full IcomRigControl against a radio that lives on another computer — the remote CI-V control link.*
 
@@ -5491,7 +5592,7 @@ The intended deployment is a Raspberry Pi (a Pi 4 or 5, 2 GB minimum) sitting at
 The next chapter covers the station scheduler — having the radio carry out timed actions automatically, which pairs naturally with an unattended remote station.
 
 
-# 44. The Station Scheduler
+# 45. The Station Scheduler
 
 *Having the radio carry out timed actions automatically — for nets, skeds, and unattended operation.*
 
@@ -5611,7 +5712,7 @@ The scheduler shines on a station you're not sitting at. Combined with remote po
 The next chapter covers Operating Profiles — one-click saved frequency-and-mode setups for the spots you visit most.
 
 
-# 45. Operating Profiles
+# 46. Operating Profiles
 
 *One-click saved setups that jump the radio to a favorite frequency and mode in an instant.*
 
@@ -5726,7 +5827,7 @@ Operating profiles are a deliberately simple tool, and it helps to know their ed
 The next chapter covers Alerts — rules that watch the radio's meters and warn you on-screen, by phone, or by voice the moment a value crosses a limit you set.
 
 
-# 46. Alerts (Meter Watch Rules)
+# 47. Alerts (Meter Watch Rules)
 
 *Rules that watch a radio meter and warn you — on screen, on your phone, or out loud — the moment a value crosses a limit you set.*
 
@@ -5860,7 +5961,7 @@ Near the bottom of the window is a box labeled **Alerts fired this session**. Ea
 The next chapter covers Backup and Restore — saving your settings and logs to a single file you can keep safe or move to another computer.
 
 
-# 47. Backup and Restore
+# 48. Backup and Restore
 
 *Save your settings, logs, reference files, decoded text, and recordings into one ZIP file, and bring them all back later.*
 
@@ -5974,7 +6075,7 @@ When Overwrite is off and the backup holds a file you already have, the status l
 The next chapter covers the Voice Keyer — recording spoken messages and sending them with one click — after which the reference chapters begin.
 
 
-# 48. The Voice Keyer
+# 49. The Voice Keyer
 
 *Record spoken messages once — your CQ call, a contest exchange, a quick 73 — and send any of them with a single click.*
 
@@ -6094,7 +6195,7 @@ Each message's recording is an ordinary **WAV** sound file saved on your own com
 The next chapter covers the FT8 Traffic monitor — a live view of what WSJT-X is hearing on the band.
 
 
-# 49. The FT8 Traffic Monitor
+# 50. The FT8 Traffic Monitor
 
 *See the live FT8 decodes from WSJT-X right inside IcomRigControl — who is calling CQ, their grid and country, the real frequency, and how strong they are.*
 
@@ -6206,7 +6307,7 @@ FT8 works differently from voice: in WSJT-X your radio's dial stays parked on a 
 The next chapter covers the Band Map — the DX spots laid out by frequency around your dial.
 
 
-# 50. The Band Map
+# 51. The Band Map
 
 *See the DX spots laid out by frequency around your dial — who is where on the band right now — and click any of them to jump straight there.*
 
@@ -6321,7 +6422,7 @@ A band map is only useful if it shows who is on the band **now**, so spots don't
 The next chapter covers ICS Forms — turning your contact log into the standard emergency-communications paperwork (ICS 309, ICS 214, and ICS 213).
 
 
-# 51. ICS Forms (Emergency-Communications Paperwork)
+# 52. ICS Forms (Emergency-Communications Paperwork)
 
 *Turn your contact log into the standard incident forms — the ICS 309 Communications Log and the ICS 214 Activity Log — and compose an ICS 213 General Message, then save each as a text file or spreadsheet to print or hand in.*
 
@@ -6468,7 +6569,7 @@ Two buttons on the right save whatever the Preview shows:
 The next chapter covers Net Control — running a directed net, taking check-ins, and turning the roster into these same ICS forms.
 
 
-# 52. Net Control
+# 53. Net Control
 
 *Run a directed net from one window — take check-ins, track who has priority traffic, call stations in turn, and hand the whole net over as a finished ICS form.*
 
@@ -6604,7 +6705,7 @@ Click **Start new net (clear roster)** to wipe the roster and restart the net's 
 The next chapter covers the Radiogram window — composing and logging formal National Traffic System messages.
 
 
-# 53. Radiogram (NTS)
+# 54. Radiogram (NTS)
 
 *Write, count, and keep formal National Traffic System messages — the standard radiogram — with the word count figured for you and the preamble laid out to the ARRL standard.*
 
@@ -6743,7 +6844,7 @@ Click **Save…** on any logged message to write it to a plain-text file whereve
 The next chapter covers Go-Kit Banks — named, portable sets of channels you carry into the field.
 
 
-# 54. Go-Kit Banks
+# 55. Go-Kit Banks
 
 *Keep a named set of channels ready for each place you operate — the county net, SKYWARN, Field Day — jump to any of them with one click, share the whole set as a file, and move frequencies to and from an ICS 217A radio-resource worksheet.*
 
@@ -6887,108 +6988,7 @@ To remove a single channel, click **Delete** on its row. To remove a whole bank,
 - **"My D-STAR channel was skipped."** D-STAR (DV) works only on the IC-705. On the IC-7300/MK2 it is left out, which the import report notes.
 - **"Importing my 217A PDF found nothing."** The PDF must be a fillable form (with real form fields), not a scan or a flattened printout. Export the worksheet from your spreadsheet as **CSV** instead — that's the reliable path (template at samples/ICS-217A-template.csv).
 
-The next chapter covers the IC-705 battery and power monitor; after it begins the reference section, starting with the complete Settings reference.
-
-
-# 55. IC-705 Battery and Power — IC-705 Only
-
-*Seeing whether the radio is on external power or its battery pack, watching the live supply voltage, and getting a low-battery warning.*
-
-> **In a nutshell** — If your radio is an IC-705, an **IC-705 Battery** item appears in the **TOOLS & SETUP** menu. Click it to open a small window that shows two honest facts the radio actually reports: whether it is running on an **external power supply** or its **battery pack**, and the **live supply voltage**. When the radio is on battery and the voltage drops to the level you set, a red **Battery low** warning appears. It is read-only — nothing here ever keys the radio. There is deliberately no "percent full" or "hours remaining", because the radio does not send that over the cable and a made-up number could mislead you in the field.
-
-
-## What This Window Is For
-
-The IC-705 is a portable radio: it can run from an external power supply (a bench supply, a battery pack with a regulator, a car) or from its own clip-on **battery pack**. When you are operating away from the mains — in the field, during an emergency, on a summit — the one thing you most want to know is **how your power is holding up**. This window gives you the honest answer the radio itself provides: which source you are on, and what the voltage is right now.
-
-The reading comes straight from the radio over the same USB control cable that carries everything else. The program asks the IC-705 two questions: "Are you on external power or the battery?" and "What is your supply voltage?" It shows exactly those two answers and nothing it had to guess.
-
-> **This is about the radio's power, not the computer's.** — The voltage shown is the IC-705's own supply voltage, measured inside the radio. It is not your laptop's battery, and it is not affected by how the computer is powered.
-
-
-## Who Has This Feature
-
-The power source and battery pack belong to the **IC-705**. The IC-7300 and IC-7300MK2 are base/desktop radios with no battery pack and no external-versus-battery choice — they simply run from whatever supply you connect. So the **IC-705 Battery** button is hidden for those radios. The button, and this whole window, appear only when the selected radio model is the IC-705.
-
-
-## The Supply Voltage Is Also on the Main Screen (All Radios)
-
-You do not need this window just to keep an eye on your voltage. The main dashboard's **meter strip** — the row of readings that is always visible, below the waterfall — includes a **SUPPLY** tile showing the supply voltage (for example **13.8V**) for **every** radio, the IC-7300 and MK2 included. That is the at-a-glance health check: if your power supply sags or spikes, you will see it there without opening anything.
-
-So on an IC-7300 or MK2, the SUPPLY tile is the whole story — a steady number near 13.8 V means the supply is healthy. On an IC-705 you get that same tile **plus** this dedicated window, which adds the two things only a portable radio needs: whether you are on battery, and a warning when that battery runs low.
-
-> **The voltage number is grounded, not approximate.** — The supply-voltage reading uses the radio's published measurement scale (its voltage meter reads true volts at the calibration points Icom specifies), so the number you see is the radio's real supply voltage, not a rough estimate.
-
-
-## Opening the Window
-
-Make sure the program is set to the IC-705. Open **Settings**, choose the IC-705 as the radio model (this takes effect on restart), and confirm the model badge at the top of the main window reads **IC-705**. Then click **IC-705 Battery** in the **TOOLS & SETUP** menu. A window titled **IC-705 Battery / Power** opens. It is non-modal, so it stays open beside your main dashboard while you operate.
-
-> _[Figure: The IC-705 Battery / Power window: a Power source box showing "External power supply" or "Battery pack" with a Refresh button; a large live Supply voltage reading; and a Low-battery warning level box with a volts spinner.]_
-
-From top to bottom the window has three boxes: **Power source**, **Supply voltage (live)**, and **Low-battery warning level**. A status line underneath reports what just happened, and a short note at the very bottom explains why there is no percentage or hours figure.
-
-
-## Power Source (External vs Battery)
-
-The **Power source** box tells you whether the IC-705 is running on an **External power supply** or its **Battery pack**. The radio decides this itself from its supply voltage and reports it; the program just shows the answer. When you open the window it asks the radio automatically, and you can ask again at any time with the **Refresh** button — handy right after you plug in or unplug an external supply, to confirm the radio noticed the change.
-
-Until the first answer comes back, the box reads **Unknown — click Refresh**. If it stays Unknown, the radio is not connected or not answering; connect on the main dashboard and press Refresh.
-
-| What it shows | What it means |
-| --- | --- |
-| External power supply | The radio is being fed from an outside source (bench supply, car, regulated battery through the DC jack). You are not drawing down the clip-on battery pack. |
-| Battery pack | The radio is running on its own clip-on battery pack. This is when the low-voltage warning matters — watch the voltage. |
-| Unknown — click Refresh | No answer yet. The radio is not connected or has not reported its power source. Connect and press Refresh. |
-
-
-## Supply Voltage (Live)
-
-The **Supply voltage (live)** box shows the radio's supply voltage as a big number, updating continuously as the program polls the radio's meters. On an external supply it will sit near your supply's voltage (around 13.8 V is typical). On the battery pack it will show the pack's voltage, which falls gradually as the pack discharges — that falling number is your fuel gauge.
-
-If the box shows a dash (**—**), no voltage has been read yet (not connected, or the meter poll has not run). Connect on the main dashboard and the number will begin updating on its own; there is no button to press for voltage.
-
-
-## The Low-Battery Warning and Its Level
-
-When the radio is on its **battery pack** and the voltage drops to or below the level you set, a red **⚠ Battery low — charge or swap the pack.** message appears under the voltage. This is your prompt to plug in or change the pack before the radio shuts itself down mid-contact.
-
-You choose the level in the **Low-battery warning level** box, in volts, with the spinner. The default is **6.5 V**, which suits the IC-705's standard two-cell lithium pack and gives you an early heads-up before the radio's own low-battery cutout. Set it higher if you want more warning time, lower if you want to run the pack further down. Your choice is saved and remembered the next time you open the window.
-
-> **The warning is deliberately battery-only.** — On an external supply the voltage sits near 13.8 V, which is a perfectly healthy number — so no warning shows there, even though 13.8 is well above the 6.5 battery threshold. The warning only makes sense against a battery that is discharging, so it appears only when the radio reports it is on battery. On external power you will simply see the voltage and no warning, which is correct.
-
-> **Want a sound or phone alert too?** — This window shows the warning on screen. If you want the program to speak the warning aloud or push it to your phone, add a **Supply V** rule in the **Alerts** window (TOOLS & SETUP → Alerts): set it to warn at or below your chosen voltage. That runs whether or not this window is open.
-
-
-## Why There Is No Percent or Hours-Remaining
-
-You might expect a "battery 60% full" bar or an "about 2 hours left" estimate, the way a phone shows. This window does not have one, and that is a deliberate honesty choice, not a missing feature.
-
-- **The radio does not send its charge level over the cable.** The IC-705 has a fuel-gauge display on its own front panel, but it does not make that percentage available to a computer over the control connection. The only power facts it shares are the source (external/battery) and the voltage — so those are the only ones shown.
-- **A percent guessed from voltage alone would be wrong.** A lithium pack's voltage does not track its remaining charge in a straight line — it holds fairly flat for most of the discharge, then falls off near the end. Turning a single voltage reading into a percentage would mislead you, especially in the flat middle where it would barely move and then plunge.
-- **An 'hours remaining' figure needs the current draw, which is not reliably available.** How long a battery lasts depends on how hard you are using the radio moment to moment (receiving sips power; transmitting at full output gulps it). Without a trustworthy live current figure, any hours number would be a guess dressed up as a fact — the last thing you want in an emergency.
-
-So the window sticks to what the radio truly measures: the source and the voltage. For an emergency station, a real voltage you can trust beats a comforting but invented percentage every time.
-
-
-## Honest Limitations
-
-- **IC-705 only.** The IC-7300 and MK2 have no battery pack, so the button is hidden for them; their supply voltage still shows in the main meter strip.
-- **No percent, no hours-remaining.** By design — the radio does not provide the data and a guess could mislead (see above).
-- **Read-only.** Nothing in this window keys or changes the radio; it only reads the power source and voltage.
-- **Pending real-hardware confirmation.** The power-source command is built exactly as Icom's official IC-705 CI-V reference specifies, and the voltage scale is grounded on the reference's calibration points, but the end-to-end behavior has not yet been confirmed against a real IC-705 (that happens in the hardware session). The number and the source should be correct; this note is simply the project's standard honesty gate.
-
-
-## Troubleshooting
-
-- **"There is no IC-705 Battery button."** The program is not set to the IC-705. Open **Settings**, choose IC-705 as the radio model, and restart. The top badge should then read "IC-705".
-- **"Power source stays Unknown."** The radio is not connected or not answering. Connect on the main dashboard, then press **Refresh**.
-- **"The voltage shows a dash."** No voltage has been read yet. Make sure you are connected; the number updates on its own once the meter poll runs.
-- **"It says Battery pack but I'm on my power supply."** The radio decides the source from its voltage. Confirm your supply is actually powering the radio (not just plugged into the wall), then press **Refresh**. If an external supply is feeding the DC jack properly, the radio should report External.
-- **"The Battery low warning won't go away."** Either the pack really is low — charge or swap it — or your warning level is set too high for the pack you are using. Raise or lower the **Low-battery warning level** to suit your battery.
-- **"I want the warning even when this window is closed."** Add a **Supply V** rule in the **Alerts** window; it runs in the background.
-
-The next chapters are the reference section: the full Settings reference, troubleshooting and FAQ, the glossary, and more.
+The next chapter begins the reference section, starting with the complete Settings reference.
 
 
 # 56. Settings Reference

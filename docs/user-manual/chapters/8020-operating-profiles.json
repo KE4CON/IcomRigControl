@@ -1,0 +1,286 @@
+{
+  "order": 8020,
+  "title": "Operating Profiles",
+  "subtitle": "One-click saved setups that jump the radio to a favorite frequency and mode in an instant.",
+  "in_this_chapter": [
+    "What an operating profile is",
+    "Profiles vs. radio memory channels",
+    "Opening the window",
+    "What a profile holds",
+    "Typing a frequency",
+    "Three ways to add a profile",
+    "Applying and deleting a profile",
+    "The starter FT8 presets",
+    "Honest limitations",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "In a nutshell",
+        "text": "An **operating profile** is a one-click favorite — a name, a frequency, a mode, and (if you want) a filter. Open the **Operating Profiles** window from the **Profiles** item in the **TOOLS & SETUP** menu, build a short list of the spots you visit often, and click **Apply** on any row to jump the radio straight there. Profiles only retune the radio for listening — they never key the transmitter — so they are always safe to click. They live inside IcomRigControl and change the live dial; they are not the radio's own memory channels."
+      }
+    },
+    {
+      "h1": "What An Operating Profile Is"
+    },
+    {
+      "p": "An operating profile is a saved shortcut to a place on the bands. Instead of dialing in the frequency and picking the mode by hand every time, you save that setup once under a name — for example \"40m FT8\", \"20m SSB DX\", or \"2m FM calling\" — and from then on a single click on **Apply** takes the radio there. Think of it as a personal favorites list for the spots you keep coming back to."
+    },
+    {
+      "p": "A profile holds four things: a frequency, a mode, an optional receive filter, and a short note. When you apply it, IcomRigControl sets the radio's frequency, then its mode, then the filter if you chose one. That is all it does — it tunes you in for listening. It does not transmit, and it does not touch any other radio setting."
+    },
+    {
+      "h1": "Profiles Vs. Radio Memory Channels"
+    },
+    {
+      "p": "It is easy to confuse operating profiles with the radio's **memory channels**, but they are different tools for different jobs. A memory channel is stored **inside the radio** and can hold repeater offsets and tones; you manage those in the Memory Channels chapter. An operating profile lives **inside IcomRigControl**, takes effect the instant you click **Apply**, and only changes the live **Variable Frequency Oscillator (VFO)** — the frequency and mode you are actually tuned to right now."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "Which one do I want?",
+        "text": "Use a **memory channel** when you want something written into the radio's own memory banks (a repeater with its tone and offset, say) that stays there even on another computer. Use an **operating profile** when you just want a fast way to retune to a favorite HF spot from this program. Profiles are quicker to make and change, but they do not store tones or offsets — see the Memory Channels chapter for those."
+      }
+    },
+    {
+      "h1": "Opening The Window"
+    },
+    {
+      "p": "On the main dashboard menu bar, find the **TOOLS & SETUP** menu and click **Profiles**. A window titled **Operating Profiles** opens. It has two parts stacked top to bottom: an **Add a profile** form at the top for building new entries, and your saved profile list below it. A status line runs along the very bottom and confirms each action in green. The window is non-modal, so you can leave it open beside the dashboard and click **Apply** whenever you like."
+    },
+    {
+      "screenshot": "The Operating Profiles window: the Add a profile form with Name, Frequency (MHz), Mode, Filter, and Note fields and the Add profile / Save current radio setup / Add starter FT8 presets buttons, above the scrolling profile list where each row shows the name, a one-line summary, and Apply and Delete buttons, with the green status line at the bottom."
+    },
+    {
+      "h1": "What A Profile Holds"
+    },
+    {
+      "p": "The **Add a profile** form has five fields. Here is what each one means:"
+    },
+    {
+      "table": {
+        "headers": [
+          "Field",
+          "What it means"
+        ],
+        "rows": [
+          [
+            "**Name**",
+            "A label you choose, shown in bold in the list. Leave it blank and IcomRigControl names the profile for you from its mode and frequency — for example \"USB 14.074.000\". If a name is already taken, the program adds \" (2)\", \" (3)\", and so on, so names never clash."
+          ],
+          [
+            "**Frequency**",
+            "The dial frequency. The box sits next to a **MHz** label, so type it in megahertz with a dot — for example **14.074** for 14.074 MHz. The full grouped form **14.074.000** works too. See \"Typing a Frequency\" below for the exact rules."
+          ],
+          [
+            "**Mode**",
+            "The radio mode to switch to, chosen from the drop-down: LSB, USB, CW, CW-R, RTTY, RTTY-R, AM, FM, or DV (D-STAR, IC-705 only). For digital modes that ride on a sideband — FT8, PSK31, RTTY on audio — pick **USB**."
+          ],
+          [
+            "**Filter**",
+            "Which receive filter width to select, from the drop-down: **0** means \"leave the filter alone\" (the usual choice), while **1**, **2**, or **3** switch the radio to FIL1, FIL2, or FIL3 — whatever widths you set up in the radio's own menus."
+          ],
+          [
+            "**Note**",
+            "Optional free text, shown after the frequency in the list — a reminder like \"FT8 dial frequency\" or \"club net\"."
+          ]
+        ],
+        "widths": [
+          1.4,
+          5.1
+        ]
+      }
+    },
+    {
+      "h1": "Typing A Frequency"
+    },
+    {
+      "p": "The **Frequency** box reads what you type using one simple, unambiguous rule, so you never have to guess which number means what:"
+    },
+    {
+      "table": {
+        "headers": [
+          "What you type",
+          "How it is read",
+          "Example"
+        ],
+        "rows": [
+          [
+            "A number with one dot",
+            "Megahertz (MHz) — the normal way to type it",
+            "**14.074** means 14.074 MHz"
+          ],
+          [
+            "A grouped display with two dots",
+            "The full MHz.kHz.Hz grouped form",
+            "**14.074.000** also means 14.074 MHz"
+          ],
+          [
+            "A plain number with no dot",
+            "Plain hertz (Hz)",
+            "**14074000** means 14.074 MHz"
+          ]
+        ],
+        "widths": [
+          2.2,
+          2.6,
+          1.7
+        ]
+      }
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "Just use MHz with a dot.",
+        "text": "The box shows a faint hint of **14.074** for a reason — a single dot, read as megahertz, is how operators normally type a frequency and the easiest to get right. The grouped and plain-hertz forms are there if you prefer them, but you never need them."
+      }
+    },
+    {
+      "h1": "Three Ways To Add A Profile"
+    },
+    {
+      "p": "Under the form are three buttons, each a different way to build your list:"
+    },
+    {
+      "table": {
+        "headers": [
+          "Button",
+          "What it does",
+          "When to use it"
+        ],
+        "rows": [
+          [
+            "**Add profile**",
+            "Creates a profile from what you typed in the form — name, frequency, mode, filter, and note. If the frequency box is blank or unreadable, it reminds you to type one.",
+            "When you know the exact frequency and mode you want to save."
+          ],
+          [
+            "**Save current radio setup**",
+            "Captures the radio's **current** frequency and mode as a new profile, right now. Type a name first if you want one; otherwise it auto-names it. The filter is left at 0.",
+            "When you have tuned to a good spot on the radio and want to remember it without retyping the numbers."
+          ],
+          [
+            "**Add starter FT8 presets**",
+            "Adds four ready-made FT8 profiles (see below). It skips any whose name you already have, so clicking it twice does no harm.",
+            "When the window is empty and you want a few useful entries to start from."
+          ]
+        ],
+        "widths": [
+          1.8,
+          3.1,
+          1.6
+        ]
+      }
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "Everything saves itself.",
+        "text": "Every profile you add, and every one you delete, is written to disk the moment you make the change. There is no Save button for the list — your profiles are simply there again the next time you open IcomRigControl."
+      }
+    },
+    {
+      "h1": "Applying And Deleting A Profile"
+    },
+    {
+      "p": "Each row in the list shows the profile's **Name** in bold and, underneath it in a blue monospace line, a plain summary — the frequency in MHz, the mode, the filter if any (shown as \"FIL2\", for example), and your note. Two buttons sit on the right of each row:"
+    },
+    {
+      "bullets": [
+        "**Apply** — tunes the radio to that profile immediately. It sets the frequency, then the mode, then the filter if the profile specifies one. The green status line at the bottom confirms what it did. Applying a profile only **receives** — it never keys the transmitter — so it is always safe to click.",
+        "**Delete** — removes that profile from the list. It is gone at once; there is no undo, but you can always add it again with the form or **Save current radio setup**."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "Apply is always receive-only.",
+        "text": "Applying a profile changes only the frequency, the mode, and (optionally) the filter. It does not transmit, and it does not depend on whether Receive-Only (TX-Inhibit) is switched on. You can click **Apply** freely without any risk of accidentally putting the radio on the air."
+      }
+    },
+    {
+      "h1": "The Starter FT8 Presets"
+    },
+    {
+      "p": "If you are new to the window, **Add starter FT8 presets** gives you four ready-made profiles for the standard **FT8** dial frequencies, all in **USB**:"
+    },
+    {
+      "table": {
+        "headers": [
+          "Name",
+          "Frequency",
+          "Mode"
+        ],
+        "rows": [
+          [
+            "**40m FT8**",
+            "7.074 MHz",
+            "USB"
+          ],
+          [
+            "**20m FT8**",
+            "14.074 MHz",
+            "USB"
+          ],
+          [
+            "**15m FT8**",
+            "21.074 MHz",
+            "USB"
+          ],
+          [
+            "**10m FT8**",
+            "28.074 MHz",
+            "USB"
+          ]
+        ],
+        "widths": [
+          2.2,
+          2.3,
+          2.0
+        ]
+      }
+    },
+    {
+      "p": "These are the conventional FT8 calling frequencies used worldwide, and they each carry the note \"FT8 dial frequency\". They are only a convenient starting point — once they are in your list you can edit, rename, or delete them like any other profile, and add your own for the bands and modes you actually use."
+    },
+    {
+      "callout": {
+        "kind": "warning",
+        "label": "Check your privileges first.",
+        "text": "The starter frequencies are the standard FT8 dial frequencies, but they know nothing about your license class or your region's band plan. Before you transmit anywhere, confirm you are allowed to operate on that frequency and mode."
+      }
+    },
+    {
+      "h1": "Honest Limitations"
+    },
+    {
+      "p": "Operating profiles are a deliberately simple tool, and it helps to know their edges:"
+    },
+    {
+      "bullets": [
+        "A profile stores a frequency, a mode, and an optional filter — **not** every radio setting. It does not change power, passband edges, tones, or menu items. It is a fast way to get to a spot, not a full station snapshot.",
+        "The **Mode** drop-down lists only the modes the radio actually understands: LSB, USB, CW, CW-R, RTTY, RTTY-R, AM, FM, and DV. Picking from the list (rather than typing a mode) guarantees the radio will accept it; DV applies only to the IC-705.",
+        "**Save current radio setup** needs the radio connected and tuned. If the program has not read a frequency yet, the status line tells you to connect first, and nothing is saved.",
+        "There is no undo on **Delete**. The change is immediate, so delete carefully — though re-adding a profile takes only a few seconds."
+      ]
+    },
+    {
+      "h1": "Troubleshooting"
+    },
+    {
+      "bullets": [
+        "**\"Clicking Apply does nothing.\"** The radio may not be connected. Confirm it is connected on the main dashboard (you should see the frequency change there when a profile applies), and read the green status line at the bottom of the window — it reports any error by name.",
+        "**\"Enter a frequency, for example 14.074.\"** The **Frequency** box was blank or unreadable when you clicked **Add profile**. Type the frequency in MHz with a dot, such as **14.074**, then click **Add profile** again.",
+        "**\"No current frequency yet — connect to the radio first.\"** You clicked **Save current radio setup** before the program had read a frequency from the radio. Connect and tune the radio so the dashboard shows a frequency, then click **Save current radio setup** again.",
+        "**\"The mode did not change.\"** Choose the mode from the **Mode** drop-down rather than typing it — the list only offers modes the radio supports. If you applied a DV profile on an IC-7300 or IC-7300MK2, note that DV (D-STAR) works only on the IC-705.",
+        "**\"My starter presets did not appear.\"** **Add starter FT8 presets** skips any whose name you already have, so if \"40m FT8\" and the others are already in your list, nothing is added and the status line says so.",
+        "**\"A profile I deleted is gone.\"** Delete is immediate and has no undo. Add it again with the form, or use **Save current radio setup** if you are tuned there right now."
+      ]
+    },
+    {
+      "p": "The next chapter covers Alerts — rules that watch the radio's meters and warn you on-screen, by phone, or by voice the moment a value crosses a limit you set."
+    }
+  ]
+}

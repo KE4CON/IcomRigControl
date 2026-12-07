@@ -1,0 +1,246 @@
+{
+  "order": 8040,
+  "title": "Backup and Restore",
+  "subtitle": "Save your settings, logs, reference files, decoded text, and recordings into one ZIP file, and bring them all back later.",
+  "in_this_chapter": [
+    "What backup and restore is for",
+    "Opening the window",
+    "Where your data lives",
+    "Choosing what to include",
+    "Keeping your backup private",
+    "Making a backup, step by step",
+    "Restoring from a backup, step by step",
+    "Safe merge versus overwrite",
+    "Honest limitations",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "In a nutshell",
+        "text": "Open the **Backup and Restore** window from the **Backup & Restore** item in the **TOOLS & SETUP** menu. To save a copy of everything, tick the parts you want in **What to include** and click **Create Backup…** — you get one **ZIP** file you can keep on a USB stick or in a cloud folder. To bring it back on a new computer or after a mishap, click **Restore from Backup…** and pick that file. By default a restore only fills in what's missing; turn on **Overwrite my current files** for a true put-it-back-exactly restore."
+      }
+    },
+    {
+      "h1": "What Backup And Restore Is For"
+    },
+    {
+      "p": "Everything IcomRigControl remembers lives in one folder on your computer: your settings, your contact logs, the files you have imported, and your recordings. Hard drives fail, computers get replaced, and one wrong click can delete the wrong thing. This window makes a single **ZIP** file (a standard compressed archive, the same kind Windows, macOS, and Linux all open) that holds a copy of that folder, so you can put it somewhere safe and get it all back later."
+    },
+    {
+      "p": "It is the same \"always have a backup plan\" habit that good operators keep for their station, applied to the program itself. One file, saved somewhere other than your main computer, means a dead hard drive or a new PC never costs you your logbook."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "It backs up your data, not the app.",
+        "text": "The backup holds your settings and files — it does not include IcomRigControl itself. On a new computer, install IcomRigControl first (see the Installation Guide), then restore your backup into it."
+      }
+    },
+    {
+      "h1": "Opening The Window"
+    },
+    {
+      "p": "On the main dashboard, look at the menu bar across the top. In the **TOOLS & SETUP** menu, click **Backup & Restore** (it sits right next to **Settings**). A window titled **Backup and Restore** opens."
+    },
+    {
+      "p": "Across the window, from top to bottom, you will see: a **Data folder:** line showing where your data lives; a **What to include** box with five toggle buttons; a **Create a backup** box with the **Create Backup…** button; a **Restore from a backup** box with an **Overwrite my current files** toggle and the **Restore from Backup…** button; and a green status line at the very bottom that tells you what happened."
+    },
+    {
+      "screenshot": "The Backup and Restore window: the Data folder line at the top, the What to include box with the Settings, QSO logs + CSVs, Reference files, Decoded text, and Recorded audio (large) toggles, the Create Backup… button, the Overwrite my current files toggle with the Restore from Backup… button, and the green status line at the bottom."
+    },
+    {
+      "h1": "Where Your Data Lives"
+    },
+    {
+      "p": "At the top of the window is a line that reads **Data folder:** followed by a path, for example `C:\\Users\\YourName\\Documents\\IcomRigControl`. That is the exact folder being backed up. You do not have to do anything with this path — it is shown only so you know precisely what is covered."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "OneDrive is fine.",
+        "text": "On Windows this folder is often inside **OneDrive** (Microsoft's cloud storage) if you have OneDrive turned on. That is fine — the backup works exactly the same way. The path shown on the **Data folder:** line is the real location, wherever it is."
+      }
+    },
+    {
+      "h1": "Choosing What To Include"
+    },
+    {
+      "p": "The **What to include** box has five toggle buttons. A button that is lit (highlighted blue) is included in the backup; click it once to turn it off, and click it again to turn it back on. The first four are on when you open the window; the last one, audio, is off. The same tick boxes are read again when you restore, so they control which parts come back as well."
+    },
+    {
+      "table": {
+        "headers": [
+          "Button",
+          "What it holds",
+          "On by default?"
+        ],
+        "rows": [
+          [
+            "Settings",
+            "The settings.json file — every preference you have set (callsign, theme, ports, toggles, and saved logins).",
+            "Yes"
+          ],
+          [
+            "QSO logs + CSVs",
+            "The Logs folder: your contact logs in ADIF (Amateur Data Interchange Format, the standard ham-radio log file), your activity CSV (Comma-Separated Values) files, and any exports. This is the data that matters most.",
+            "Yes"
+          ],
+          [
+            "Reference files",
+            "Files you have imported or downloaded: the contest list, the DXCC (DX Century Club) country file (cty.dat), the Super-Check-Partial master call-sign list (MASTER.SCP), and cached satellite orbit data (TLE, Two-Line Element sets).",
+            "Yes"
+          ],
+          [
+            "Decoded text",
+            "The Decoded folder: the CW, RTTY, and PSK text you saved from the decode windows.",
+            "Yes"
+          ],
+          [
+            "Recorded audio (large)",
+            "The Band DVR recordings and per-QSO audio clips. These can be very large (hours of audio), which is why this one is off unless you ask for it.",
+            "No"
+          ]
+        ],
+        "widths": [
+          1.6,
+          3.9,
+          1.0
+        ]
+      }
+    },
+    {
+      "p": "For an everyday \"keep my station safe\" backup, leave the four defaults on and audio off — that captures everything that is hard to replace in a small, quick file. If you are moving to a brand-new computer and want absolutely everything, including your recordings, turn **Recorded audio (large)** on too."
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "Audio is off on purpose because it is big.",
+        "text": "Turning on **Recorded audio (large)** can make the backup file hundreds of megabytes or more, and it takes much longer to write. That is expected — it is a lot of audio. Leave it off for a fast everyday backup; turn it on only when you specifically want your recordings included."
+      }
+    },
+    {
+      "h1": "Keeping Your Backup Private"
+    },
+    {
+      "p": "The window shows a short reminder in amber text under the toggles, and it is worth taking seriously."
+    },
+    {
+      "callout": {
+        "kind": "warning",
+        "label": "A Settings backup can contain saved passwords.",
+        "text": "If **Settings** is included, the backup holds your settings.json exactly as it is stored on your PC — and that can include saved logins such as your QRZ or HamQTH password and the remote-access token. That is perfectly fine for a backup you keep on your own USB stick or drive. But treat the ZIP file as sensitive: do not post a Settings backup on a forum, and do not email it to a stranger. If you need to share a backup, turn **Settings** off first so only your logs and files go along."
+      }
+    },
+    {
+      "h1": "Making A Backup, Step By Step"
+    },
+    {
+      "steps": [
+        "Click **Backup & Restore** in the **TOOLS & SETUP** menu. The window opens.",
+        "In **What to include**, leave the four defaults on (or turn **Recorded audio (large)** on too if you want your recordings).",
+        "Click **Create Backup…**. A standard \"Save backup as\" window appears, with a file name already filled in like `IcomRigControl-backup-20261205-143000.ircbackup.zip`. The numbers are the date and time, so every backup gets its own unique name.",
+        "Choose where to save it. A USB (Universal Serial Bus) flash drive, an external drive, or a cloud-synced folder (OneDrive, iCloud Drive, Dropbox) is ideal — the whole point of a backup is that it survives if your computer does not. Click **Save**.",
+        "The status line at the bottom turns green and reads something like **Backup complete: 37 file(s), 2.4 MB.** You are done — you now have one file you can copy anywhere."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "The file is an ordinary ZIP.",
+        "text": "The backup is a normal ZIP archive. You can double-click it to peek inside if you are curious, but you never need to — restoring is always done from this same **Backup and Restore** window, not by unzipping it by hand."
+      }
+    },
+    {
+      "h1": "Restoring From A Backup, Step By Step"
+    },
+    {
+      "steps": [
+        "Open **Backup & Restore**.",
+        "In **What to include**, tick the parts you want back. For a full restore, leave on everything you need. You can restore just your logs, for example, by turning everything else off.",
+        "Decide about **Overwrite my current files** (the toggle in the **Restore from a backup** box) — see the next section for what it does.",
+        "Click **Restore from Backup…**. A \"Choose a backup to restore\" window appears, already filtered to show IcomRigControl backups. Pick your `.ircbackup.zip` file and open it.",
+        "The status line reports what happened, for example **Restore complete: 37 file(s), 2.4 MB.  Some changes take effect after you restart IcomRigControl.**",
+        "Close and reopen IcomRigControl. Settings and some reference files are read when the program starts, so a restart makes everything take hold cleanly."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "Close the program on the machine you are restoring to.",
+        "text": "If IcomRigControl is running while you restore, it can overwrite a just-restored file the next time it saves. Close and reopen it after restoring so the restored files are the ones that stick."
+      }
+    },
+    {
+      "h1": "Safe Merge Versus Overwrite"
+    },
+    {
+      "p": "The **Overwrite my current files** toggle decides what happens when the backup contains a file you already have. It is off by default, which is the safe choice."
+    },
+    {
+      "table": {
+        "headers": [
+          "Overwrite setting",
+          "What happens",
+          "When to use it"
+        ],
+        "rows": [
+          [
+            "Off (the safe default)",
+            "Your current files are kept. Only files that are missing are filled in from the backup. Nothing you have now is changed.",
+            "Recovering something you lost without disturbing anything else."
+          ],
+          [
+            "On",
+            "Files in the backup replace the matching ones you have now — a true put-it-back-exactly restore.",
+            "Setting up a new computer, or deliberately rolling everything back to the way it was."
+          ]
+        ],
+        "widths": [
+          1.8,
+          3.2,
+          1.5
+        ]
+      }
+    },
+    {
+      "p": "When Overwrite is off and the backup holds a file you already have, the status line notes it kept your existing copy (for example, **Kept your existing file (not overwritten)**). That is the safe merge working exactly as intended, not an error."
+    },
+    {
+      "h1": "Honest Limitations"
+    },
+    {
+      "bullets": [
+        "**It backs up data, not the program.** Install IcomRigControl first on a new PC, then restore.",
+        "**Audio backups are big.** Including **Recorded audio (large)** can make the file hundreds of megabytes and slow to write.",
+        "**A restart is needed for settings.** Settings and cached reference files load at startup, so restored settings appear after you restart, not instantly.",
+        "**Problems come back as notes, not crashes.** If the program hits a file it cannot read or an entry it does not recognize, it skips just that item and lists it in the status line's **Notes** — the backup or restore still finishes. It is built to keep going rather than fail."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "It protects you from unsafe backups too.",
+        "text": "If a backup file contains an entry that tries to write somewhere outside your data folder, IcomRigControl refuses it on purpose and notes **Skipped an unsafe path in the backup**. Your real files are left untouched. This matters only if you ever open a backup that did not come from IcomRigControl — the ones you make yourself are always safe."
+      }
+    },
+    {
+      "h1": "Troubleshooting"
+    },
+    {
+      "bullets": [
+        "**\"That file is not a valid IcomRigControl backup.\"** You picked a file that is not a backup ZIP, or the file is damaged. Choose the `.ircbackup.zip` file you created earlier with **Create Backup…**.",
+        "**\"The backup is huge / takes a long time.\"** You have **Recorded audio (large)** turned on. Turn it off for a quick everyday backup; leave it on only when you specifically want your recordings included.",
+        "**\"The status says it kept my existing file.\"** That is the safe merge working as intended — **Overwrite my current files** was off, so your current file was left alone. Turn **Overwrite my current files** on and restore again if you want the backup's version to replace it.",
+        "**\"Restored settings didn't change anything.\"** Close and reopen IcomRigControl — settings are read at startup, so they take effect after a restart, not instantly.",
+        "**\"It says it skipped an unsafe path.\"** The backup contained an entry that tried to write outside your data folder, and IcomRigControl refused it on purpose. Your real files are untouched. Use a backup you made yourself.",
+        "**\"I want my backups somewhere automatic.\"** Save them into a cloud-synced folder (OneDrive, iCloud Drive, Dropbox). Each backup has a date-and-time name, so new ones sit alongside old ones rather than replacing them.",
+        "**\"The buttons are grayed out.\"** A backup or restore is already running (the status line shows a \"…\" message). Wait for it to finish; the buttons come back when it is done."
+      ]
+    },
+    {
+      "p": "The next chapter covers the Voice Keyer — recording spoken messages and sending them with one click — after which the reference chapters begin."
+    }
+  ]
+}

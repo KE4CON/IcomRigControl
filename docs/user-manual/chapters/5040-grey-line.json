@@ -1,0 +1,87 @@
+{
+  "order": 5040,
+  "title": "Grey-Line DX Timing",
+  "subtitle": "Catching the enhanced propagation window along the sunrise/sunset line.",
+  "in_this_chapter": [
+    "What the grey line is",
+    "Opening the window",
+    "Your location",
+    "Sunrise and sunset",
+    "The live grey-line status",
+    "The low-band note",
+    "Why the grey line works",
+    "How to work the grey line",
+    "Setting your location",
+    "Refreshing",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "The **grey line** is the band of twilight that circles the Earth at sunrise and sunset, where low-band (160/80/40 m) propagation is briefly enhanced and DX can be worked that's impossible at other times. The **Grey Line** window shows your sunrise and sunset, tells you whether a grey-line window is **active now** (or how long until the next one), and reminds you the low bands are the place to be. It uses your location from Settings, so set your latitude and longitude there first."}},
+
+    {"h1": "What the Grey Line Is"},
+    {"p": "As the Earth turns, there's always a line where day meets night — the **terminator**, or 'grey line'. Right along that twilight band, the ionosphere is in a special state: the layer that absorbs low-band signals by day (the D layer) fades just as the reflecting layers are still up, so for a window of roughly half an hour around your sunrise and sunset, signals on 160, 80, and 40 meters can travel enormous distances with little loss."},
+    {"p": "The practical upshot: at your sunrise or sunset you can often work low-band DX — especially stations whose own sunrise/sunset lines up with yours — that simply isn't reachable in full daylight or the dead of night. The grey line is a favorite trick of low-band DX chasers, and this window tells you when yours is happening."},
+
+    {"h1": "Opening the Window"},
+    {"p": "On the dashboard, click **Grey Line**. A window titled **Grey Line**, headed **Grey-line DX timing**, opens. It shows your location, your sunrise and sunset times, a live status line, a low-band note, and a **Refresh** button."},
+    {"screenshot": "The Grey Line window: your location, the Sunrise and Sunset times, the gold live-status line (grey line now, or next in …), and the low-band DX note"},
+
+    {"h1": "Your Location"},
+    {"p": "At the top the window shows **'Your location: …'** — the latitude and longitude it's using to compute your sunrise and sunset. These come from the position you set in Settings (the same latitude and longitude used for the APRS beacon). Sunrise and sunset are location-specific, so the times are only right if your location is set correctly."},
+    {"callout": {"kind": "important", "label": "Set your location first.", "text": "If your location shows as zero/zero or an obviously wrong place, the sunrise and sunset times will be wrong too. Set your latitude and longitude in Settings (see 'Setting your location' below) so the grey-line times match where you actually are."}},
+
+    {"h1": "Sunrise and Sunset"},
+    {"p": "The window lists your **Sunrise** and **Sunset** times, computed for your location. These are the centers of your two daily grey-line windows — the enhanced propagation runs for roughly half an hour on either side of each. Times are shown so you can plan: if sunset is coming up, that's your cue to be on a low band shortly before and after."},
+    {"callout": {"kind": "note", "label": "Times are about the clock, not the calendar of DX.", "text": "Sunrise and sunset shift through the year, so your best low-band DX times move with the seasons. The window always shows today's, computed fresh — no need to look them up."}},
+
+    {"h1": "The Live Grey-Line Status"},
+    {"p": "A gold status line tells you, right now, where you stand relative to the grey line:"},
+    {"bullets": [
+      "**During a window**, it reads that the grey line is active (and how much of the window is left) — your signal to get on a low band immediately.",
+      "**Between windows**, it counts down to the next one — for example 'next in 3h 20m' — so you know how long until the next opening."
+    ]},
+    {"p": "Because it's live, you can glance at the window any time to know whether now is a grey-line moment or when the next will be — without doing any sunrise/sunset math yourself."},
+
+    {"h1": "The Low-Band Note"},
+    {"p": "A short note in the window reminds you that the grey line most benefits the **low bands** (160, 80, and 40 meters). That's the practical takeaway: when a window is active, drop to a low band to take advantage of it. On the higher bands the grey line matters far less, because their propagation is driven more by the daytime Sun than by the twilight transition."},
+
+    {"h1": "Why the Grey Line Works"},
+    {"p": "It helps to know what's happening up above. The ionosphere has several layers; two matter here. The **D layer**, low down, *absorbs* low-band (160/80/40 m) signals during the day — it's why those bands are short-range in daylight. The higher **F layer** is what *reflects* signals back to Earth for long-distance work. The D layer depends on direct sunlight and fades quickly after sunset (and hasn't yet built up before sunrise), while the F layer lingers."},
+    {"p": "So in the twilight window around your sunrise and sunset, you get a brief, favorable overlap: the absorbing D layer is weak or gone, but the reflecting F layer is still up. Low-band signals that would be soaked up at midday can suddenly travel thousands of miles with little loss. The effect sweeps around the planet with the terminator, which is why it's called the grey line — and why timing it matters: miss the window and the D layer is back (daytime) or the F layer has thinned (deep night)."},
+    {"callout": {"kind": "note", "label": "Short-lived by nature.", "text": "The enhancement is a transition effect, so it doesn't last — roughly half an hour either side of sunrise/sunset is the rule of thumb. That's why the live status and the countdown are useful: the window is real but brief, and being on the band *when* it's open is the whole game."}},
+
+    {"h1": "How to Work the Grey Line"},
+    {"steps": [
+      "Open the Grey Line window and note whether a window is active now or coming soon.",
+      "A little before your sunrise or sunset, go to a **low band** (40, 80, or 160 m).",
+      "Listen and call toward areas that are also near their own sunrise/sunset — long-path and 'both-ends-grey' openings can be remarkable.",
+      "Watch the live status; when it says the window is closing, the enhancement is fading.",
+      "Pair it with the DX cluster to see who's being heard on the low bands during your window, and the Propagation window to gauge how disturbed conditions are."
+    ]},
+    {"callout": {"kind": "tip", "label": "Both ends grey is magic.", "text": "The strongest grey-line contacts often happen when both you and the other station are near your respective sunrise/sunset at the same time. If you know a region you want is at its sunrise as you hit sunset (or vice-versa), aim there — that's when the low-band path can really open up."}},
+
+    {"h1": "Setting Your Location"},
+    {"p": "The grey-line times depend entirely on your latitude and longitude, which you set once in Settings:"},
+    {"steps": [
+      "Open **Settings** and find the **APRS Beacon** section (it holds your station's latitude and longitude).",
+      "Enter your **Latitude** and **Longitude** in decimal degrees (negative for South latitude and West longitude).",
+      "Click **Save Settings**, then open (or Refresh) the Grey Line window — your location and times update."
+    ]},
+    {"callout": {"kind": "note", "label": "It shares your beacon location.", "text": "The grey-line window uses the same latitude and longitude as the APRS beacon, so if you've already set those for beaconing, the grey line is ready to go. If not, setting them here benefits both features at once."}},
+
+    {"h1": "Refreshing"},
+    {"p": "Click **Refresh** to recompute — for example after you set or change your location, or if you've left the window open across a grey-line boundary and want the status updated. The times and status recalculate for your current location and the current time."},
+
+    {"h1": "Troubleshooting"},
+    {"bullets": [
+      "**\"The sunrise/sunset times are clearly wrong.\"** Your location isn't set correctly. Enter your real latitude and longitude in Settings (APRS Beacon section), Save, and Refresh.",
+      "**\"Location shows zero/zero.\"** No location has been set. Set your latitude and longitude in Settings as above.",
+      "**\"The status didn't update as time passed.\"** Click **Refresh** to recompute the live status; it reflects the moment it was calculated.",
+      "**\"I'm on a low band at my grey line but hear nothing special.\"** The grey line enhances the path, but there still has to be someone on the other end and overall conditions matter — check the Propagation window (high A/K can spoil it) and the DX cluster for who's active.",
+      "**\"Negative numbers for latitude/longitude?\"** Yes — use negative values for South latitudes and West longitudes (most of the Americas are negative longitude). The window needs the correct sign to place you.",
+      "**\"Does the grey line help on 20 m and up?\"** Much less — the higher bands are driven by the daytime Sun, not the twilight transition, so grey-line timing is really a low-band (160/80/40 m) tool. Use the Propagation window for the high bands.",
+      "**\"The window shows no window active and a long countdown.\"** That just means you're in the middle of the day or night, well away from a terminator crossing. The countdown tells you when your next sunrise or sunset window arrives."
+    ]},
+    {"p": "The next chapter covers phone push alerts — getting a notification on your phone when something you care about happens, like a new one being spotted."}
+  ]
+}

@@ -1,0 +1,287 @@
+{
+  "order": 4070,
+  "title": "MT63 Digital Mode (Transmit and Receive)",
+  "subtitle": "Sending and reading the rugged 64-tone EMCOMM text mode, straight through the radio's USB sound card with no extra software.",
+  "in_this_chapter": [
+    "What MT63 is",
+    "Matching the two stations",
+    "Transmitting MT63",
+    "The MT63 Transmit window controls",
+    "Honest limits of transmit",
+    "Receiving MT63",
+    "The MT63 Receive window controls",
+    "Reading, locking, and saving",
+    "Honest limits of receive",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "In a nutshell",
+        "text": "MT63 is a tough text mode for noisy bands. To send: open the **MT63 Transmit** window from the **DECODE & KEYER** menu, put the radio in **USB**, set **Bandwidth** and **Interleave** to match the net, type a line, and click **Send**. To read: open the **MT63 Receive** window from the same menu, set the same **Bandwidth** and **Interleave**, tune the signal in, and click **Start** — when the **LOCKED** indicator lights, decoded text scrolls in, and **Save…** keeps it. Both stations must use the exact same bandwidth and interleave or nothing decodes."
+      }
+    },
+    {
+      "h1": "What MT63 Is"
+    },
+    {
+      "p": "**MT63** is a keyboard-to-keyboard **High Frequency (HF)** text mode. On the air it sounds like a wide, rushing waterfall instead of a single tone, because it carries your message on **63 to 64 separate tones side by side** at the same time. That is where the name comes from."
+    },
+    {
+      "p": "Spreading the message over many tones is only half of what makes MT63 so hard to knock out. It also adds **Forward Error Correction (FEC)** — extra information woven into the signal so the far end can rebuild characters that noise has damaged — and **time interleaving**, which smears each character out over time so a short burst of noise only nicks a letter instead of erasing it. Together these let MT63 keep copying through noise, fading, and interference that would wipe out a narrower mode. That toughness is why it is a favorite for **emergency communications (EMCOMM)** traffic nets."
+    },
+    {
+      "p": "The price for the toughness is that MT63 is **wide** and **slow to start**. A 2000 Hz MT63 signal takes up as much room on the band as a voice signal, and the interleaving adds a short built-in delay before text comes out. That trade is exactly why nets like it for passing written messages under bad conditions — ruggedness matters more than speed when the band is rough."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "No extra software needed.",
+        "text": "IcomRigControl both sends and reads MT63 itself, using the radio's **USB** sound device — the same audio the CW, RTTY, PSK, and SSTV readers use. There is no external modem, no separate decoding program, and no hardware to add."
+      }
+    },
+    {
+      "h1": "Matching the Two Stations"
+    },
+    {
+      "p": "MT63 has no single universal setting. Both stations must agree on **two** things, or nothing decodes. This is true whether you are sending or receiving, so it is always the first thing to check."
+    },
+    {
+      "table": {
+        "headers": [
+          "Setting",
+          "Choices",
+          "What it means"
+        ],
+        "rows": [
+          [
+            "**Bandwidth**",
+            "500, 1000, or 2000 Hz",
+            "How wide the signal is. **1000 Hz** is the common general-purpose HF setting and a frequent EMCOMM choice. 500 Hz is narrower and slower (good when the band is crowded); 2000 Hz is wider and faster (good when there is room and you want speed)."
+          ],
+          [
+            "**Interleave**",
+            "Short or Long",
+            "How far in time each character is smeared for burst protection. **Short** (32 symbols) has less delay; **Long** (64 symbols) rides through rougher conditions but adds more delay before text comes out. Many nets specify \"1000 Long\" or \"2000 Long\" for difficult paths."
+          ]
+        ],
+        "widths": [
+          1.4,
+          1.6,
+          3.5
+        ]
+      }
+    },
+    {
+      "p": "A common shorthand you will hear on the air is \"MT63-1000L\" (1000 Hz bandwidth, Long interleave) or \"MT63-2000S\" (2000 Hz, Short). Set the two pickers to match whatever the net control station announces. If your bandwidth or interleave differs from the sending station — even by one step — you copy nothing. There is no auto-detect for these."
+    },
+    {
+      "h1": "Transmitting MT63"
+    },
+    {
+      "p": "On the main dashboard, in the **DECODE & KEYER** menu, click **MT63 Transmit**. A window titled **MT63 Transmit** opens. It is non-modal, so the main dashboard — meters, the transmit indicator, the Push-To-Talk (PTT) controls, and the red TX-Inhibit banner if it is on — stays visible beside it."
+    },
+    {
+      "screenshot": "The MT63 Transmit window: the Bandwidth and Interleave pickers and the Clear and Calibrate Drive… buttons across the top, the scrolling sent-text area, and the type box with its Send button along the bottom."
+    },
+    {
+      "steps": [
+        "Put the radio in **USB** (Upper Sideband). MT63 is operated on USB on every band. Tune so the net's MT63 signal sits in your receiver's passband (its low edge near about 1500 Hz audio is typical).",
+        "Set the **Bandwidth** picker (500, 1000, or 2000) and the **Interleave** picker (Short or Long) to match the net. They are locked while a transmission is in progress and are saved as your defaults for next time.",
+        "Type your message in the box at the bottom, next to the placeholder text **Type to transmit (MT63)**.",
+        "Click **Send**. The program keys the radio, sends a short lead-in so the far end's decoder can lock, plays your text as MT63 audio, sends a short tail to flush it, and unkeys automatically.",
+        "The sent text is echoed into the window prefixed with **>>** so you have a record of what went out, and the status line reads **Sent.**"
+      ]
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "Transmit always obeys the safety switches.",
+        "text": "**Send** always honors the master **TX-Inhibit** switch and the **Standing Wave Ratio (SWR)** guard (covered in the Safety and the SWR chapters). If transmit is inhibited, Send does nothing and the status line says it is busy or inhibited — nothing can key the radio while the red TX-Inhibit banner is showing."
+      }
+    },
+    {
+      "h1": "The MT63 Transmit Window Controls"
+    },
+    {
+      "table": {
+        "headers": [
+          "Control",
+          "What it does"
+        ],
+        "rows": [
+          [
+            "**Bandwidth**",
+            "500, 1000, or 2000 Hz. Must match the other station. Locked while sending. Saved as your default (starts at 1000)."
+          ],
+          [
+            "**Interleave**",
+            "**Short** (32 symbols, less delay) or **Long** (64 symbols, more robust). Must match the other station. Locked while sending. Saved as your default (starts at Short)."
+          ],
+          [
+            "**Clear**",
+            "Empties the sent-text area (the running record of what you have sent)."
+          ],
+          [
+            "**Calibrate Drive…**",
+            "Opens the auto-drive / ALC calibration window, which sets your transmit audio level so the radio's **Automatic Level Control (ALC)** reads clean. It keys the radio with a test tone, so use a dummy load."
+          ],
+          [
+            "Type box",
+            "Where you type the line to transmit. Shows the hint **Type to transmit (MT63)** when empty."
+          ],
+          [
+            "**Send**",
+            "Transmits the typed line as one over, echoes it with **>>**, then clears the box. Disabled while a transmission is already in progress."
+          ],
+          [
+            "Status line (green text)",
+            "Tells you what is happening — \"Transmitting MT63-1000 Short…\", \"Sent.\", or an error."
+          ]
+        ],
+        "widths": [
+          1.7,
+          4.8
+        ]
+      }
+    },
+    {
+      "h1": "Honest Limits of Transmit"
+    },
+    {
+      "bullets": [
+        "**Send is whole-buffer.** Clicking Send transmits the text you have typed as one complete over. It is not yet a live \"type while you transmit\" terminal.",
+        "**Mind the drive level.** MT63 has a high peak-to-average level, so over-driving it makes it splatter and defeats its ruggedness. Keep the computer's output and the radio's audio-input gain low enough that ALC barely moves — use **Calibrate Drive…** to set this once.",
+        "**It is wide — pick your spot.** A 2000 Hz MT63 signal is as wide as an SSB voice signal. Make sure the frequency is clear before you send, especially at 2000 Hz.",
+        "**On-air confirmation is pending.** The transmit audio is built to the MT63 specification and self-checks correctly, but a real over-the-air exchange with another operator's MT63 program is still on the hardware-testing list."
+      ]
+    },
+    {
+      "h1": "Receiving MT63"
+    },
+    {
+      "p": "On the main dashboard, in the **DECODE & KEYER** menu, click **MT63 Receive**. A window titled **MT63 Receive** opens, also non-modal, so you can keep tuning the radio on the dashboard while the receive window listens. Receiving never transmits, so it is always safe to leave running."
+    },
+    {
+      "screenshot": "The MT63 Receive window: the Start, Stop, Clear, and Save… buttons and the Bandwidth and Interleave pickers across the top, the large scrolling decoded-text area, and the LOCKED indicator, tuning hint, and status line along the bottom."
+    },
+    {
+      "p": "MT63 carries no \"push to start\" marker, so the receiver has to find the signal on its own — where its grid of tones sits in time, and how many hertz off your tuning is — before it can decode. There is nothing to click at exactly the right moment: just set the two pickers, tune close, click **Start**, and leave it. When it has found the signal it is **locked**, and text begins to appear."
+    },
+    {
+      "steps": [
+        "Put the radio in **USB** (Upper Sideband). MT63 is operated on USB on the HF bands.",
+        "Set the **Bandwidth** and **Interleave** boxes to match the station you are listening to — commonly **MT63-1000 Long** for EMCOMM nets. If you set them wrong you will copy nothing, so check this first.",
+        "Use the **waterfall** on the dashboard to tune the MT63 signal into the audio passband. It looks like a solid rectangular block of tones; aim to sit it squarely in your filter. You do not have to be perfect — the program corrects small tuning errors on its own — but closer is better.",
+        "Click **Start**. The indicator reads **Listening…** while it hunts for the signal.",
+        "When it locks, the indicator changes to **● LOCKED — copying** and text scrolls in. The tuning hint tells you how far off you were. Expect a short delay before text appears, especially on Long interleave.",
+        "Click **Save…** at any time to keep the text, and **Stop** when you are done."
+      ]
+    },
+    {
+      "h1": "The MT63 Receive Window Controls"
+    },
+    {
+      "table": {
+        "headers": [
+          "Control",
+          "What it does"
+        ],
+        "rows": [
+          [
+            "**Start**",
+            "Begins listening to the radio's receive audio and hunting for an MT63 signal to lock onto."
+          ],
+          [
+            "**Stop**",
+            "Stops listening. Any text already decoded stays in the window so you can still save it."
+          ],
+          [
+            "**Clear**",
+            "Empties the decoded-text area."
+          ],
+          [
+            "**Save…**",
+            "Writes the decoded text to a timestamped `.txt` file in your Documents, under `IcomRigControl/Decoded`, ready to open and print."
+          ],
+          [
+            "**Bandwidth**",
+            "500, 1000, or 2000 Hz. Set it to match the sending station before you click Start (it is locked while receiving)."
+          ],
+          [
+            "**Interleave**",
+            "Short (32) or Long (64). Set it to match the sending station before you click Start (it is locked while receiving)."
+          ],
+          [
+            "Lock indicator (green text)",
+            "Reads **Listening…** while it is still hunting, and **● LOCKED — copying** once it has locked and is decoding."
+          ],
+          [
+            "Tuning hint (blue text)",
+            "Once locked, shows how far off your tuning is — \"On frequency ✓\" or, for example, \"Signal is 2 Hz above center.\" The program corrects small offsets itself; this just tells you how close you are."
+          ],
+          [
+            "Status line (gray text)",
+            "Tells you what is happening — which mode it is decoding, when it stopped, and where a saved file went."
+          ]
+        ],
+        "widths": [
+          1.9,
+          4.6
+        ]
+      }
+    },
+    {
+      "h1": "Reading, Locking, and Saving"
+    },
+    {
+      "p": "Decoded letters scroll through the main text area as they are copied. The whole point of the **LOCKED** indicator is to tell you the difference between \"still searching\" and \"copying now\": while it reads **Listening…**, no text is coming out yet because the receiver has not found the signal; once it reads **● LOCKED — copying**, you are in business. Because MT63 spreads characters out in time, there is a built-in gap between the lock and the first letters — that is normal, not a fault."
+    },
+    {
+      "p": "The three bandwidths, each in Short or Long interleave, are the standard MT63 set and are decoded exactly as every other MT63 program sends them. The tone layout and the error-correction math are grounded on Pawel Jalocha (SP9VRC)'s original MT63 code as carried in the widely used fldigi program, so IcomRigControl copies the same signals that are on the air."
+    },
+    {
+      "p": "**Save…** writes a plain-text file to `Documents/IcomRigControl/Decoded`, named with the mode and the date and time (for example `MT63_2026-12-05_143212.txt`). You can open it in any text editor or word processor, print it, or attach it to an email. The status line shows the exact path after a save."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "Where the saved file really is on Windows.",
+        "text": "On Windows your Documents folder may be redirected into OneDrive. If you cannot find the saved file, search your computer for the file name shown in the status line — it is always the name the program reported."
+      }
+    },
+    {
+      "h1": "Honest Limits of Receive"
+    },
+    {
+      "bullets": [
+        "**Bandwidth and interleave must match the sender.** There is no auto-detect. If either box is set differently from the sending station, you copy nothing. Confirm both before you start.",
+        "**Tune reasonably close.** The program measures and corrects a few hertz of mistuning on its own (about plus or minus 2.5 Hz at the 1000 Hz bandwidth, less at 500 Hz and more at 2000 Hz). Beyond that it will not lock, so tune the signal in on the waterfall first.",
+        "**It locks once and holds.** For this first version the receiver locks onto the signal's timing and frequency once, then copies from there. It does not continuously re-track a drifting signal. If conditions change a lot and it stops copying, click **Stop** and **Start** to re-lock.",
+        "**One signal at a time.** It locks onto the clearest MT63 signal on the frequency you are tuned to. If several are close together, tune the one you want in cleanly.",
+        "**A weak or garbled signal gives garbled text.** MT63's error correction is strong, but a very weak or badly interfered signal will still produce wrong characters. That is inherent to copying a weak signal, not a fault in the program.",
+        "**On-air confirmation is pending.** Decoding is built to the MT63 specification and verified by decoding the app's own transmitted signal — including after lead-in silence, fed in live-sized chunks, and with a deliberate few-hertz tuning error — but copying a real station over the air is the final confirmation, still on the hardware-testing list."
+      ]
+    },
+    {
+      "h1": "Troubleshooting"
+    },
+    {
+      "bullets": [
+        "**\"The other station cannot decode me.\"** Confirm you are both on the **same Bandwidth and Interleave** and both on **USB**. A mismatch in either setting means nothing decodes.",
+        "**\"Send does nothing / the status says inhibited.\"** The red **TX-Inhibit** banner is on, or the **SWR** guard tripped. Clear the inhibit once it is safe to transmit.",
+        "**\"My signal is reported as wide or distorted.\"** Transmit audio drive is too high. Lower the computer's output level or the radio's audio-input gain until ALC barely moves — or run **Calibrate Drive…** into a dummy load.",
+        "**\"There is a delay before my text appears at the far end.\"** That is normal for MT63, especially on **Long** interleave — the interleaving deliberately spreads characters over time. Use Short interleave if the band is good and you want less delay.",
+        "**\"Receive never leaves 'Listening…'.\"** It is not finding a signal to lock. Check that you actually hear MT63 (a steady block of tones) on **USB**, that **Bandwidth** and **Interleave** match the sender, and that the signal is tuned into the passband on the waterfall.",
+        "**\"It locks but the text is garbage.\"** Almost always a Bandwidth or Interleave mismatch — Stop, fix them to match the sending station, and Start again. If they are correct, the signal may simply be too weak or interfered to copy.",
+        "**\"Text appears, then stops.\"** The signal may have drifted or faded. Click **Stop** and **Start** to re-lock; a fading or drifting signal is harder to hold.",
+        "**\"The tuning hint shows a large offset.\"** You are mistuned near the edge of what it can correct. Nudge the radio so the hint reads closer to \"On frequency ✓.\"",
+        "**\"No audio is reaching the decoder.\"** Confirm the receive audio is going to the same input device the other decoders use (the one set in Settings). On a Raspberry Pi, run only one audio feature at a time — the audio device may be exclusive there."
+      ]
+    },
+    {
+      "p": "The next chapter covers Feld-Hell — another rugged mode, this one painting letters as a dot picture rather than decoding them as text."
+    }
+  ]
+}

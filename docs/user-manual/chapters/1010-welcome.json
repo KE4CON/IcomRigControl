@@ -1,0 +1,82 @@
+{
+  "order": 1010,
+  "title": "Welcome to IcomRigControl",
+  "subtitle": "What the program is, what it can do, the one rule that keeps you safe, and how to use this manual.",
+  "in_this_chapter": [
+    "What IcomRigControl is",
+    "The three radios it controls",
+    "What it can do",
+    "The safety-first promise",
+    "What you need",
+    "The words this manual uses",
+    "How to use this manual"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "IcomRigControl turns your computer into a full control head, logger, and remote for an Icom IC-7300, IC-7300MK2, or IC-705. It shows your frequency and a live band waterfall, reads your meters, logs your contacts, decodes CW and RTTY, and — once you deliberately set it up — transmits, beacons, and lets you operate from another room, a phone, or across the internet. Out of the box it only listens; nothing goes on the air until you choose to make it."}},
+
+    {"h1": "What IcomRigControl Is"},
+    {"p": "IcomRigControl is a desktop program that controls an Icom radio from your computer over a single USB cable. It replaces squinting at the radio's small screen with a large, clear display: your frequency in big digits, the mode, a live spectrum **waterfall** (a scrolling picture of activity across the band), and your meters all at once. It also does the things the radio alone cannot — keeping a permanent log of your contacts, decoding Morse and teleprinter signals, tracking your awards progress, and letting you operate the radio from somewhere else entirely."},
+    {"p": "It runs on Windows, macOS, Linux, and the Raspberry Pi, and it is free. Your contact log is stored on your own computer, so it keeps working no matter what other software is or isn't running."},
+    {"callout": {"kind": "note", "label": "A note on terms.", "text": "This manual spells out every piece of jargon the first time it appears in a chapter. For example, **CI-V** (Computer-to-transceiver, version 5) is Icom's name for the language the computer and radio use to talk to each other over the USB cable. You will rarely need to think about it — IcomRigControl handles it — but when a term like this appears, its plain meaning is right there with it."}},
+
+    {"h1": "The Three Radios It Controls"},
+    {"p": "IcomRigControl supports exactly three radios, by design — only radios that can be properly tested against real hardware, so its control of them is trustworthy:"},
+    {"table": {
+      "headers": ["Radio", "Notes"],
+      "widths": [2.0, 4.5],
+      "rows": [
+        ["Icom IC-7300", "The most common of the three; the original SDR-scope HF radio."],
+        ["Icom IC-7300MK2", "Nearly identical to the IC-7300 for control purposes; it also offers two USB serial ports, handy when sharing with another program."],
+        ["Icom IC-705", "The portable QRP radio; controlled the same way over its USB cable."]
+      ]
+    }},
+    {"p": "All three share the same spectrum-scope hardware, so the headline waterfall display works on every one. If you own one of these, everything in this manual applies to you. Other Icom models are not supported."},
+
+    {"h1": "What It Can Do"},
+    {"p": "Here is the whole feature set at a glance. Every one of these has its own chapter later; this is the map of what's ahead."},
+    {"bullets": [
+      "**See and tune the band** — a big frequency readout, all the modes, and a live spectrum scope and waterfall you can click to tune.",
+      "**Read every meter** — signal strength (S-meter), transmit power, **SWR** (Standing Wave Ratio, how well power is reaching the antenna), **ALC** (Automatic Level Control, a measure of drive), supply voltage, and current draw.",
+      "**Transmit safely** — push-to-talk, a one-touch FT8 setup, remote power on/off, and a master Receive-Only switch — with a 10-minute identification reminder and an automatic high-SWR cut-out.",
+      "**Log every contact** — a permanent local log, automatic callsign look-ups, contest modes, and a recording of each contact's audio.",
+      "**Decode digital modes** — read CW (Morse) and RTTY (radioteletype) from the received audio, with automatic tuning aids, and transmit RTTY and CW from the keyboard.",
+      "**Chase DX** — a DX cluster with a band map, click-to-tune spots, and 'new one!' highlighting against your own log; propagation data; and grey-line timing.",
+      "**Work HF APRS** — receive and message on the High-Frequency (HF) Automatic Packet Reporting System (APRS), and beacon your own position.",
+      "**Record the band** — a 'DVR' that lets you rewind and replay the last minute of audio and waterfall, and save each contact's audio.",
+      "**Operate remotely** — from another computer over the network, from a phone or tablet browser, or hands-off on a schedule — with live audio both ways.",
+      "**Track awards** — DX Century Club (DXCC) entities, grid squares, and Worked All States (WAS), drawn from your log."
+    ]},
+
+    {"h1": "The Safety-First Promise"},
+    {"p": "IcomRigControl can key your transmitter — it can put a real signal on the air. Two things are built in so that never happens by accident."},
+    {"p": "**First, the program does not transmit on its own.** From the moment you install it, everything that could transmit is off. It listens, shows the band, and lets you tune and log — but it will not beacon, will not connect as a sender, and will not key the radio until you deliberately press a transmit control you set up on purpose."},
+    {"p": "**Second, there is a master Receive-Only switch.** On the main screen, one toggle puts the whole program into receive-only. When it is on, a red banner reads **TRANSMIT INHIBITED — RECEIVE ONLY**, and nothing — not push-to-talk, not a beacon, not the keyer, not the remote, not the phone — can key the radio. Turn it on whenever you want to be certain you're only listening."},
+    {"callout": {"kind": "warning", "label": "You are the licensed operator.", "text": "When you do enable transmitting, legal operation is your responsibility: your callsign, identifying at least every ten minutes, your frequency privileges, and your local rules. IcomRigControl helps — it has an identification reminder and an SWR safety cut-out — but the responsibility is yours. When in doubt, flip Receive-Only on."}},
+    {"screenshot": "The main dashboard at first launch (Demo mode): the transceiver-style front panel with the radio-model badge and big frequency readout at the top, the rotary tuning dial, the large spectrum waterfall, the meter strip, and the grouped tool buttons (LOGGING, DECODE & KEYER, DX & PROPAGATION, REMOTE, TOOLS & SETUP) across the top"},
+
+    {"h1": "What You Need"},
+    {"p": "To use IcomRigControl with a real radio you need one of the three supported radios, one USB cable, and a computer running Windows, macOS, Linux, or a Raspberry Pi. Connecting the radio — the cable, the radio's own menu settings, and picking the radio in the program — is covered start to finish in the separate **Installation Guide**. This manual assumes the radio is already connected (or that you are exploring in Demo mode, which needs no radio at all)."},
+    {"callout": {"kind": "note", "label": "You can learn the whole program with no radio.", "text": "IcomRigControl starts in **Demo mode**, which invents a frequency, meters, and a moving waterfall so you can click through every window safely. Nothing in Demo mode touches a real radio or goes on the air. It is the perfect way to follow along with this manual before your radio is connected."}},
+
+    {"h1": "The Words This Manual Uses"},
+    {"p": "To keep things clear, this manual uses one consistent name for each part of the program:"},
+    {"bullets": [
+      "The main screen you land on is the **dashboard**.",
+      "A feature that opens in its own movable window (the logger, the keyer, the DX cluster, and so on) is a **window**, opened from a labeled **item** in the menu bar across the top of the dashboard (the items are sorted into menus: **LOGGING**, **DECODE & KEYER**, **DX & PROPAGATION**, **REMOTE**, and **TOOLS & SETUP**).",
+      "A **toggle** (or toggle button) is a button that stays pushed in when on and pops out when off — its label usually tells you its state, such as 'HRD Bridge: ON'.",
+      "A **field** is a box you type into; a **dropdown** is a box you pick a value from."
+    ]},
+    {"p": "When a control has an exact on-screen label, this manual prints it exactly, so 'click **Set Freq**' means the button that literally says Set Freq."},
+
+    {"h1": "How to Use This Manual"},
+    {"p": "You can read straight through or jump to the chapter for the feature you want — each feature has its own chapter, and each one stands on its own. Every chapter opens with a short 'In a nutshell' summary, names every control exactly, tabulates the options, and ends with a **Troubleshooting** section matching common symptoms to fixes. At the back you'll find reference chapters: a full Settings reference, a combined Troubleshooting & FAQ, a Glossary, a keyboard/mouse reference, and where your files live."},
+    {"p": "Along the way you'll see four kinds of colored boxes:"},
+    {"callout": {"kind": "important", "label": "IMPORTANT", "text": "Something you must not skip — usually about safety, or a setting that has to be right."}},
+    {"callout": {"kind": "note", "label": "NOTE", "text": "A helpful clarification, or a plain-words explanation of a term."}},
+    {"callout": {"kind": "tip", "label": "TIP", "text": "A shortcut or a better way once you're comfortable."}},
+    {"callout": {"kind": "warning", "label": "WARNING", "text": "An action that can put a signal on the air, or otherwise have a real-world consequence."}},
+    {"p": "Dashed boxes marked **SCREENSHOT** show where a picture of the screen will appear in the finished manual; each describes exactly what it shows, so you can follow along even before the images are added."},
+    {"callout": {"kind": "note", "label": "Who this manual is for.", "text": "It assumes you're a licensed amateur who knows the basics of operating a radio, but it does **not** assume you know this program or anything about computers beyond clicking buttons and typing in boxes. Brand-new operators can read it front to back; experienced hams can jump straight to the chapter for the feature they want. Either way, nothing is left unexplained — if a button, field, or reading is on the screen, there's a plain-language explanation of it somewhere in here."}},
+    {"p": "With the introductions done, the next chapter gives you a guided tour of the dashboard — naming every part of the main screen you'll use."}
+  ]
+}

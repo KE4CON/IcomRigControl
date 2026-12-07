@@ -1,0 +1,236 @@
+{
+  "order": 3010,
+  "title": "The QSO Logger",
+  "subtitle": "Recording every contact you make — the fields, automatic look-ups, contest mode, per-contact audio, and exporting.",
+  "in_this_chapter": [
+    "What the logger is",
+    "Your log is the backup of record",
+    "Opening the logger",
+    "A tour of the entry form",
+    "What's filled in for you automatically",
+    "Logging a contact, step by step",
+    "Looking up a callsign",
+    "Contest mode",
+    "The contests you can log",
+    "The contest exchange fields",
+    "Your running rate (the contest rate meter)",
+    "Exporting a Cabrillo file (contest submission)",
+    "My Station — pre-filling your sent exchange",
+    "Keeping contest rules up to date (the editable catalog)",
+    "The logged-contacts table",
+    "Per-contact audio (the ♪ button)",
+    "Exporting to ADIF",
+    "Importing contacts (ADIF import)",
+    "Uploading to Logbook of the World",
+    "Where your log is stored",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Open the **QSO Logger**, type the other station's **Callsign** (click **Lookup** to auto-fill their name and grid), add the signal reports, and click **Log QSO**. The frequency, band, mode, and time are filled in from the radio automatically. Every contact is saved permanently on your computer; you can **Export ADIF**, **Import ADIF** (pull in a log from another program), or **Upload Log** to Logbook of the World anytime. A **Contest Mode** adds exchange fields and live scoring for nine built-in contests — Field Day, RTTY Roundup, 10-Meter, VHF, Winter Field Day, International DX, the Illinois QSO Party, CQ WW DX, and CQ WPX — with a **View official rules** link beside each. Your own state and section are set once in **Settings → My Station** and pre-filled for you."}},
+
+    {"h1": "What the Logger Is"},
+    {"p": "A **QSO** (the old telegraph code for 'I am in contact with…') is a two-way contact with another station. The **QSO Logger** is IcomRigControl's logbook: it records each contact with the callsign, time, frequency, band, mode, signal reports, and any extra details you add, and keeps a running, permanent list. From here you can also send your contacts on to Logbook of the World and export them to a standard file other programs can read."},
+    {"p": "The logger is tied to the live radio, so the things that change contact-to-contact — your frequency, band, mode, and the time — are captured for you; you only type what the computer can't know, like the other operator's callsign and the reports you exchanged."},
+
+    {"h1": "Your Log Is the Backup of Record"},
+    {"callout": {"kind": "important", "label": "Every contact is saved locally, no matter what.", "text": "IcomRigControl's own log is the reliable record of every QSO, kept on your computer independently of Ham Radio Deluxe, Logbook of the World, N1MM, or any other program. If one of those is closed, missing, or unreachable, your contact is still logged here — nothing is ever lost because an external program wasn't available. Uploading to LoTW and writing to HRD are one-way bonuses layered on top of this local log; they are never something the log depends on."}},
+
+    {"h1": "Opening the Logger"},
+    {"p": "On the dashboard, click the **QSO Logger** button. A window titled **QSO Logger** opens. It stays open alongside the dashboard, so you can watch your meters and the waterfall while you log. It has three parts, top to bottom: the **entry form** (where you enter a contact), the **logged-contacts table** (everything you've logged this session), and a **count** of how many you've logged."},
+    {"screenshot": "The QSO Logger window: the entry form at the top (Callsign, Lookup, RST fields, Name, Grid, State, Notes, Log QSO), the Logbook of the World buttons, and the logged-contacts table below"},
+
+    {"h1": "A Tour of the Entry Form"},
+    {"p": "The entry form is a row of boxes you fill in for the station you're working. Each box shows a faint hint of what goes in it. Here is every field and what to put in it:"},
+    {"table": {
+      "headers": ["Field", "What to enter", "Notes"],
+      "widths": [1.2, 2.9, 2.4],
+      "rows": [
+        ["Callsign", "The callsign of the station you worked.", "The one thing you must enter. The **Lookup** button beside it fills in details for you."],
+        ["RST Sent", "The signal report you gave them.", "RST = Readability, Strength, Tone — e.g. `59` for voice, `599` for CW/digital."],
+        ["RST Rcvd", "The signal report they gave you.", "Same format as RST Sent."],
+        ["Name", "The other operator's name.", "Filled automatically by Lookup when available."],
+        ["Grid", "Their Maidenhead grid square.", "e.g. `FN31`. Filled by Lookup when available; used for awards."],
+        ["St", "Their US state, two letters.", "e.g. `CT`. Used for the Worked All States award; leave blank for non-US."],
+        ["Notes", "Anything else you want to remember.", "Free text — rig, antenna, weather, a comment about the QSO."]
+      ]
+    }},
+    {"callout": {"kind": "note", "label": "RST in plain words.", "text": "**RST** is the standard signal report: **R**eadability (1–5), **S**trength (1–9), and **T**one (1–9, used on CW/digital only). On voice you give two digits (readability + strength), like `59` ('five nine'); on CW and digital you give three, like `599`. A perfect report is `59` or `599`."}},
+
+    {"h1": "What's Filled In for You Automatically"},
+    {"p": "You do not type the frequency, band, mode, or time — IcomRigControl reads them from the live radio and the clock at the moment you log, so they're always correct and in the right format:"},
+    {"bullets": [
+      "**Frequency** — taken from the radio's current frequency.",
+      "**Band** — worked out from the frequency (for example 14.074 MHz → 20M).",
+      "**Mode** — the radio's current mode (USB, CW, FM, and so on).",
+      "**Time** — the moment you click Log QSO, recorded in **UTC** (the worldwide standard time)."
+    ]},
+    {"callout": {"kind": "important", "label": "Log at the time of the contact.", "text": "Because the time, frequency, mode, and band are captured when you click **Log QSO**, log each contact at the time you make it, while the radio is still on that frequency and mode. If you log later after moving the dial, those automatic fields will reflect where the radio is *now*, not where you were during the contact."}},
+
+    {"h1": "Logging a Contact, Step by Step"},
+    {"steps": [
+      "In the **Callsign** box, type the station's callsign.",
+      "Optionally click **Lookup** to fill in the **Name** and **Grid** from an online directory (see the next section).",
+      "Enter **RST Sent** (the report you gave) and **RST Rcvd** (the report you got).",
+      "Add any of **Name**, **Grid**, **St**, or **Notes** you want to record.",
+      "Click **Log QSO**. The contact is saved — with the frequency, band, mode, and UTC time filled in automatically — and it appears at the top of the logged-contacts table. The status line confirms it, and the entry boxes clear for the next contact."
+    ]},
+    {"p": "The green status line next to the buttons reports what happened (for example that the contact was logged), and the count at the bottom ticks up."},
+
+    {"h1": "Looking Up a Callsign"},
+    {"p": "The **Lookup** button next to the Callsign box fetches the other operator's details — typically their name and grid square — from an online callsign directory and fills those fields in for you, so you don't have to ask for or type them. The small status line beside it shows what happened ('found', 'not found', and so on)."},
+    {"p": "Which directory it uses, and setting up an account where one is needed, is covered in the next chapter, 'Callsign Lookup.' If lookup is turned off or a call isn't found, nothing breaks — you just type the details yourself, and logging works exactly the same."},
+    {"callout": {"kind": "note", "label": "Lookup never blocks logging.", "text": "A lookup that fails — no internet, no account, an unlisted call — never stops you logging the contact. Fill in what you know and click Log QSO; the lookup is only a convenience."}},
+
+    {"h1": "Contest Mode"},
+    {"p": "During a contest you exchange and log extra information, and you want a running score. **Contest Mode** adds those fields and a live score to the logger. It lives in the **Contesting (optional)** box at the bottom of the window, collapsed by default so the logger reads as a plain logbook until you opt in."},
+    {"steps": [
+      "In the **Contesting (optional)** box, click the toggle so it reads **Contest Mode: ON**. The contest picker, the exchange fields, a **View official rules** button, and a live score line appear.",
+      "Pick your contest from the dropdown (the nine built-in contests are listed in the next section).",
+      "Log contacts as usual; the exchange fields, duplicate check, and score follow the selected contest's rules.",
+      "Turn the toggle back to **Contest Mode: OFF** for ordinary operating."
+    ]},
+    {"callout": {"kind": "tip", "label": "For a serious contest, use N1MM+.", "text": "IcomRigControl's built-in contesting suits casual, club, and EMCOMM-style events. For a serious, all-out contest effort, **N1MM+** (free) is the mature choice — and if you turn on **Settings → N1MM Receive**, the contacts you make in N1MM+ are mirrored straight into this log, so IcomRigControl stays your backup of record either way."}},
+
+    {"h1": "The Contests You Can Log"},
+    {"p": "Nine contests are built in, grouped roughly from the most casual to the two biggest DX contests. Pick the one you're entering from the dropdown. Each one's exact rules — exchange, points, and multipliers — were taken from the official source, and a **View official rules** button opens that source so you can confirm the current year's rules (they do change)."},
+    {"table": {
+      "headers": ["Contest", "What you exchange", "Scoring in short"],
+      "widths": [1.7, 2.6, 2.2],
+      "rows": [
+        ["ARRL Field Day", "Class + ARRL/RAC Section (e.g. `3A IL`)", "Phone 1 pt, CW/digital 2 pts; final score adds a power multiplier + bonuses."],
+        ["ARRL RTTY Roundup", "RST + State/Province, or serial (DX)", "1 pt per QSO; multipliers are states/provinces/countries. Score = QSOs × multipliers."],
+        ["ARRL 10-Meter", "RST + State/Province (or serial/ITU region)", "Phone 2 pts, CW/digital 4 pts; multipliers counted once per mode. Score = points × multipliers."],
+        ["ARRL VHF (Jan/Jun/Sep)", "Your 4-character grid (e.g. `EN52`)", "Points rise by band; multipliers are grids per band. (Claimed score not auto-computed — points vary by band.)"],
+        ["Winter Field Day", "Class/Category + Section", "Phone 1 pt, CW/digital 2 pts; final score adds power + objective multipliers."],
+        ["ARRL International DX", "RST + your State/Province (you work DX)", "3 pts per QSO; multipliers are DXCC entities per band. Score = points × multipliers."],
+        ["Illinois QSO Party", "RS(T) + county (IL) or State/Prov/Country", "Phone 1 pt, CW/digital 2 pts; multipliers are counties/states/provinces/countries. Score = points × multipliers."],
+        ["CQ WW DX", "RST + CQ Zone", "Multipliers are zones + countries per band. (Claimed score not auto-computed — per-QSO points depend on continent.)"],
+        ["CQ WPX", "RST + serial number", "Multipliers are distinct call-sign prefixes. (Claimed score not auto-computed — per-QSO points depend on continent and band.)"]
+      ]
+    }},
+    {"callout": {"kind": "note", "label": "An honest score, not a wrong one.", "text": "Where a contest's real score is simply *points × multipliers* and the logger can work out both (RTTY Roundup, 10-Meter, International DX, Illinois QSO Party), the score line shows a **claimed** total. Where the real score adds a power or objective multiplier (Field Day, Winter Field Day) or where the per-QSO points depend on where the other station is in the world (VHF, CQ WW, CQ WPX), the logger shows your honest QSO and multiplier tallies plus a short note instead of inventing a number. For those, use the official rules or N1MM+ to compute the final claimed score."}},
+
+    {"h1": "My Station — Pre-Filling Your Sent Exchange"},
+    {"p": "In a contest you send the *same* information to everyone — your section, your state, or your grid. So you don't retype it for every contact, IcomRigControl pre-fills the **Exch Sent** box from your own station details, which you set once in **Settings → My Station**:"},
+    {"bullets": [
+      "**State** — your two-letter US state (for example `IL`). Used as your sent exchange in state/province contests like the 10-Meter, International DX, and RTTY Roundup.",
+      "**ARRL/RAC Section** — your section abbreviation (often the same as your state, for example `IL`). Used in Field Day and Winter Field Day (you add your class in front, e.g. `3A`).",
+      "**Grid square** — your Maidenhead locator (for example `EN52`). Used as your sent exchange in the VHF contests."
+    ]},
+    {"callout": {"kind": "note", "label": "Set your location yourself.", "text": "My Station is set by hand in Settings, not guessed from your callsign — a call issued in one part of the country can belong to an operator who lives somewhere else entirely (KE4CON is a '4' call, but the station is in Illinois). The pre-fill only fills an empty **Exch Sent** box; anything you've already typed is left alone, so you can always override it for a particular contact."}},
+
+    {"h1": "Keeping Contest Rules Up to Date (the Editable Catalog)"},
+    {"p": "Contest rules change from year to year — points, bands, and multipliers all get tweaked. Two things keep you on the current rules:"},
+    {"bullets": [
+      "**View official rules** — the button beside the contest picker opens that contest's official rules page in your web browser, so you can check this year's rules against what's built in. A small line shows the date the built-in rules were last verified.",
+      "**The editable catalog** — all nine contests live in a plain text file, `contests.json`, in your `Documents\\IcomRigControl` folder. You can open it in any text editor and change a value — say, a points figure or an added band — save, and restart IcomRigControl to pick up the change. A short `contests.README.txt` next to it explains every field."
+    ]},
+    {"callout": {"kind": "tip", "label": "You can't break it.", "text": "If `contests.json` is ever missing or has a typo that makes it invalid, IcomRigControl quietly falls back to its built-in copy of the rules — the logger keeps working. To start over with a fresh, correct file, just delete `contests.json` and restart; it is written out again from the built-in defaults. To add a whole new contest, copy one of the blocks in the file, change its values, and keep the file a valid list (it begins with `[` and ends with `]`)."}},
+
+    {"h1": "The Contest Exchange Fields"},
+    {"p": "When Contest Mode is on, these extra boxes appear in the entry form:"},
+    {"table": {
+      "headers": ["Field", "What to enter", "Example"],
+      "widths": [1.4, 3.3, 1.8],
+      "rows": [
+        ["Exch Sent", "The exchange you send (its format depends on the contest). Pre-filled from My Station.", "`3A IL` (Field Day class + section)"],
+        ["Exch Rcvd", "The exchange the other station sends you.", "`4A SC`"],
+        ["Serial #", "The serial number you sent, where the contest uses running numbers.", "`001`, `002`, …"]
+      ]
+    }},
+    {"p": "A bold green **score** line shows your running contest tally, updated as you log, so you always know where you stand. It reads, for example, `ARRL RTTY Roundup: 42 QSOs · 42 pts · 18 states/provinces/countries · claimed 756`. For a contest whose final score can't be computed from the log alone (see 'An honest score, not a wrong one' above) it shows the QSO and multiplier counts plus a short note in place of the claimed total, rather than a misleading number."},
+
+    {"h1": "Your Running Rate (the Contest Rate Meter)"},
+    {"p": "When **Contest Mode** is on, a gold line appears just above the Export Cabrillo panel showing how fast you are working stations — your at-a-glance scoreboard during a contest. Watch it climb when the band is hot, and notice when it sags so you know to change bands or call CQ harder. It stays hidden until you log your first contact, and it only shows in Contest Mode."},
+    {"p": "The line reads something like `Rate: 120/hr (last 10 min) · 14 last hour · 95/hr avg · best hour 52 · 318 total`. Here is what each part means:"},
+    {"table": {
+      "headers": ["Part of the line", "What it means"],
+      "widths": [2.2, 4.3],
+      "rows": [
+        ["**120/hr (last 10 min)**", "Your rate right now: the contacts you made in the last ten minutes, multiplied by six to give an 'if you keep this up' contacts-per-hour figure. This is the number that reacts fastest when a run gets going."],
+        ["**14 last hour**", "How many contacts you actually logged in the last sixty minutes."],
+        ["**95/hr avg**", "Your average rate for the whole session so far — total contacts divided by how long you've been going. A steadier number than the 10-minute rate."],
+        ["**best hour 52**", "The most contacts you managed in any single sixty-minute stretch this session — a personal best to beat."],
+        ["**318 total**", "Every contact in the log this session."]
+      ]
+    }},
+    {"p": "The line refreshes every time you log a contact, import an ADIF file, or switch Contest Mode on. There is nothing to set up — it is always there while you're in Contest Mode."},
+
+    {"h1": "Exporting a Cabrillo File (Contest Submission)"},
+    {"p": "**Cabrillo** is the plain-text log format almost every contest sponsor asks you to send in: one file with your station details at the top and then one line per contact. When the contest is over, IcomRigControl writes this file for you from the contacts already in your log — you then upload or email it to the sponsor."},
+    {"p": "To make one, turn on **Contest Mode**, choose the contest from the dropdown, and open the **Export Cabrillo (contest submission)** section (click its title to expand it). Fill in the three boxes below, then click **Export Cabrillo**."},
+    {"table": {
+      "headers": ["Field / button", "What it is", "What to do"],
+      "widths": [1.7, 2.6, 2.2],
+      "rows": [
+        ["**Contest id**", "The identifier the sponsor expects on the file's `CONTEST:` line — for example `ARRL-10` or `CQ-WW-CW`.", "It's filled in for you. If a small orange **⚠ confirm this id** appears beside it, the program isn't certain the id is right — check the contest's official rules and correct the box before you submit."],
+        ["**Operator**", "Whether you operated alone or with a team.", "Pick **SINGLE-OP**, **MULTI-OP**, or **CHECKLOG**."],
+        ["**Power**", "Your transmit power category.", "Pick **HIGH**, **LOW**, or **QRP** (QRP means five watts or less)."],
+        ["**Export Cabrillo**", "Writes the file.", "Click it. A blue status line tells you how many contacts were written and the file name."]
+      ]
+    }},
+    {"callout": {"kind": "note", "label": "Where the file goes, and what's in it.", "text": "The file is a standard **Cabrillo version 3** `.log`, saved to **Documents\\IcomRigControl\\Logs\\** and named `cabrillo_<id>_<date>_<time>.log`. Your **callsign**, **grid**, and **section** come from **Settings → My Station**, so set your callsign there first (if it's blank, Export Cabrillo will remind you). A **CLAIMED-SCORE** line is added only when this contest's score is honestly points × multipliers and both can be worked out — for other contests the line is left off rather than guessed. **Contest ids are set by each sponsor, not by the Cabrillo standard**, which is why the program asks you to confirm the id rather than inventing one."}},
+    {"p": "The file is finished and ready — IcomRigControl doesn't send it for you. Submit it the way the sponsor asks: usually a web upload page or an email address listed in the contest rules."},
+
+    {"h1": "The Logged-Contacts Table"},
+    {"p": "Below the entry form, every contact you've logged this session is listed, newest at the top. The columns are:"},
+    {"table": {
+      "headers": ["Column", "Shows"],
+      "widths": [1.5, 5.0],
+      "rows": [
+        ["Time", "The contact's time in UTC, as hours:minutes (e.g. `18:30`)."],
+        ["Callsign", "The station you worked."],
+        ["Band", "The band the contact was on (e.g. `20M`)."],
+        ["Mode", "The mode used (e.g. `USB`, `CW`)."],
+        ["RST S/R", "The signal reports — Sent / Received."],
+        ["LoTW", "A check mark (✓) once the contact is confirmed via Logbook of the World (after you Check Confirmations)."],
+        ["Name", "The other operator's name, plus a ♪ play button when the contact has saved audio (see below)."]
+      ]
+    }},
+
+    {"h1": "Per-Contact Audio (the ♪ Button)"},
+    {"p": "If you were monitoring with the Band DVR when you logged a contact, IcomRigControl automatically saves a short recording of that QSO's audio and attaches it to the log row. Those rows show a **♪** button in the Name column; click it to play the contact back — useful for confirming a call you weren't sure of, or just reliving a nice QSO."},
+    {"callout": {"kind": "note", "label": "Audio comes from the Band DVR.", "text": "Per-contact audio is captured only while the Band DVR is monitoring (see the Band DVR chapter). If you weren't monitoring, the contact simply logs with no ♪ button — the log entry itself is never affected. Saving the audio can never block or delay logging the contact."}},
+
+    {"h1": "Exporting to ADIF"},
+    {"p": "**ADIF** (Amateur Data Interchange Format) is the standard file format every logging program understands. Click **Export ADIF** to write your contacts to an `.adi` file you can import into another logger, submit for an award, or keep as a backup. The status line tells you where the file was written."},
+    {"callout": {"kind": "tip", "label": "ADIF is your portable backup.", "text": "Exporting ADIF now and then gives you a standard, program-independent copy of your log that you can import anywhere. It's a good habit alongside IcomRigControl's own permanent log."}},
+
+    {"h1": "Importing Contacts (ADIF Import)"},
+    {"p": "The **Import ADIF…** button does the reverse of Export: it reads contacts from an ADIF file another program wrote — a log exported from **N1MM+**, **Ham Radio Deluxe**, **WSJT-X**, or anything else that writes ADIF — and adds them to IcomRigControl's own log. This keeps this program your backup and master record even for contacts you made in another program."},
+    {"steps": [
+      "Click **Import ADIF…**. A file picker opens.",
+      "Choose the `.adi` or `.adif` file you want to bring in, and click Open.",
+      "The contacts are read and added to your log; the blue status line reports how many were found, how many were imported, and how many were skipped as duplicates. The imported contacts appear in the table immediately."
+    ]},
+    {"callout": {"kind": "note", "label": "Duplicates are skipped automatically.", "text": "A contact that is already in your log — same callsign, band, and mode within a minute of each other — is not added again. So you can safely re-import the same file, or import a file that overlaps contacts already mirrored in live from N1MM+/WSJT-X, without creating double entries. Imported contacts are written to your permanent session file just like any other, so they become part of the backup of record. If a file can't be read, the status line says so and your existing log is untouched."}},
+    {"callout": {"kind": "tip", "label": "The missing half, now filled in.", "text": "The live N1MM+/WSJT-X link (Settings → N1MM Receive) only captures contacts made *while IcomRigControl is running*. ADIF import is how you fold in everything else — a contest run done entirely in N1MM+, your existing Ham Radio Deluxe logbook, a digital session in WSJT-X — so your one local log ends up complete."}},
+
+    {"h1": "Uploading to Logbook of the World"},
+    {"p": "The logger has a **Logbook of the World** section with two buttons. **Upload Log** signs and sends your contacts to ARRL's Logbook of the World (LoTW) for award credit; **Check Confirmations** fetches which of your contacts the other stations have confirmed, and marks those with a ✓ in the LoTW column. The status line reports progress."},
+    {"p": "LoTW needs a one-time setup (ARRL's TQSL program and your certificate), covered fully in its own chapter, 'Uploading to Logbook of the World.' Until that's set up, these buttons simply report that TQSL isn't configured — your log is unaffected."},
+
+    {"h1": "Where Your Log Is Stored"},
+    {"p": "Your contacts are saved on your own computer, under your **Documents** folder in an **IcomRigControl** folder, so they persist between sessions and survive closing any other program. The count at the very bottom of the window — '**N QSOs logged this session**' — shows how many you've added since you opened the program. Backing up that Documents\\IcomRigControl folder backs up your whole log (see the Installation Guide's 'Troubleshooting, Files & Keeping It Running' chapter)."},
+
+    {"h1": "Troubleshooting"},
+    {"bullets": [
+      "**\"Log QSO did nothing.\"** The **Callsign** box must have a callsign in it. Enter the call, then click Log QSO.",
+      "**\"The frequency/band/mode on a logged contact is wrong.\"** Those are captured from the radio at the moment you click Log QSO. Log contacts at the time you make them; if you're connected in Demo mode, they reflect the simulated radio, not a real one.",
+      "**\"Lookup isn't filling in the name or grid.\"** Lookup needs to be set up (next chapter) and the call has to be listed. If it isn't found, type the details by hand — logging still works.",
+      "**\"The contest exchange boxes aren't showing.\"** Open the **Contesting (optional)** box at the bottom of the window and turn **Contest Mode** on (the toggle should read 'Contest Mode: ON'), then pick a contest from the dropdown.",
+      "**\"My sent exchange isn't pre-filled.\"** Set your **State**, **ARRL/RAC Section**, and **Grid** in **Settings → My Station**, then Save. The pre-fill only fills an empty **Exch Sent** box — if you've typed something there, it's left as-is.",
+      "**\"A contest's rules look out of date.\"** Click **View official rules** to check this year's rules, then edit `contests.json` in your Documents\\IcomRigControl folder to match and restart. Delete that file to regenerate a fresh built-in copy.",
+      "**\"The score shows no claimed total, just counts and a note.\"** That's deliberate for contests whose final score can't be computed from the log alone (Field Day, Winter Field Day, VHF, CQ WW, CQ WPX). The QSO and multiplier counts shown are correct; use the official rules or N1MM+ for the final claimed score.",
+      "**\"Import ADIF didn't add anything.\"** If every contact in the file is already in your log, all of them are skipped as duplicates — the status line will say so. Check you picked the right file; a file that can't be read reports an error and changes nothing.",
+      "**\"No ♪ button on my contacts.\"** Per-contact audio is saved only while the Band DVR is monitoring. Start monitoring in the Band DVR before working the contacts.",
+      "**\"The LoTW column shows no check marks.\"** You must set up LoTW/TQSL, Upload your log, then Check Confirmations — and the other station must also have uploaded. See the LoTW chapter.",
+      "**\"Will closing the program lose my log?\"** No. Every contact is written to your permanent local log as you log it; the 'this session' count just resets to zero next time you open the window.",
+      "**\"The rate line isn't showing.\"** It only appears when **Contest Mode** is on and you've logged at least one contact. Log a contact and it will appear.",
+      "**\"Export Cabrillo says to set my callsign.\"** A Cabrillo file must carry your callsign. Open **Settings → My Station**, type your callsign, and try again.",
+      "**\"There's an orange ⚠ confirm this id next to the Contest id.\"** The program didn't have a verified id for this contest. Look up the contest's official rules, find the exact `CONTEST:` id they want, and type it into the **Contest id** box before submitting.",
+      "**\"My Cabrillo file has no CLAIMED-SCORE line.\"** That's normal. The line is added only when the contest's score is a clean points × multipliers; for other contests it's deliberately left out so nothing is guessed."
+    ]},
+    {"p": "The next chapter covers setting up callsign look-ups — Callook, HamQTH, and QRZ — so the Lookup button can fill in names and grids for you."}
+  ]
+}

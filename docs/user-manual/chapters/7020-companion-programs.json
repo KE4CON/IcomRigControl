@@ -1,0 +1,288 @@
+{
+  "order": 7020,
+  "title": "Companion Programs, Sharing One Radio & CAT Port Sharing",
+  "subtitle": "Running IcomRigControl alongside WSJT-X, N1MM+, Ham Radio Deluxe, and your other station software — and the helpers that make them share one radio.",
+  "in_this_chapter": [
+    "The one-cable problem in plain words",
+    "Sharing your log needs none of this",
+    "The Receive-Only / TX-Inhibit rule",
+    "The Companion Programs window",
+    "Each program and how it shares the radio",
+    "Pointing WSJT-X at IcomRigControl",
+    "Launch-and-guide: N1MM+ and HRD",
+    "The com0com / hub4com helper",
+    "Running the two scripts",
+    "Honest limitations",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "In a nutshell",
+        "text": "Your radio has one control cable, and only one program can hold it at a time. The easiest fix is to let IcomRigControl own the radio and serve it to the others over the network (the **Rig Server**). The **Companion Programs** window — the **Companion Programs** menu item in the **REMOTE** menu — finds your station software, launches it, and for WSJT-X writes its settings to point at IcomRigControl automatically. A few old Windows programs can only talk to a serial port; for those, the **Advanced: CAT port sharing (com0com)…** button writes the exact scripts to split one cable into several. Sharing your __log__ between programs needs none of this."
+      }
+    },
+    {
+      "h1": "The One-Cable Problem In Plain Words"
+    },
+    {
+      "p": "Many operators run several programs on one radio at once — **Ham Radio Deluxe (HRD)** for everyday logging, **WSJT-X** for FT8, **N1MM Logger+** for contests. This chapter explains, in plain language, what is possible and the easiest way to set it up. IcomRigControl plays nicely with all of them."
+    },
+    {
+      "p": "It helps to separate two things people mix up. One is **controlling the radio** — reading and setting the frequency and mode, and keying the transmitter. This is called **Computer Aided Transceiver (CAT)** control; on Icom radios the control language is **Communications Interface, version 5 (CI-V)**. This is the hard one to share. The other is **sharing your contacts** — getting a logged contact (a **QSO**) to appear in several programs. That one is easy and needs no tricks at all."
+    },
+    {
+      "p": "Your radio connects to the computer as a single serial port — on Windows it has a name like `COM5`; on macOS or Linux it looks like `/dev/tty.usbserial-XXXX`. A serial port can be opened by only **one** program at a time. The moment one program opens it, the others get an “access denied” or “port in use” error if they try the same port. So “three programs, one port” cannot work as-is — something has to share it."
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "The simplest way to share.",
+        "text": "Let IcomRigControl own the radio and offer it to the other programs over the network, exactly the way a dedicated **Hamlib “rigctld”** server does. In the other program you choose the radio type **“Hamlib NET rigctl”** and type in the address the **Rig Server** window shows (by default `127.0.0.1:4532`). This is covered in full in the Rig Server chapter; the Companion Programs window ties it all together for you."
+      }
+    },
+    {
+      "h1": "Sharing Your Log Needs None Of This"
+    },
+    {
+      "p": "Getting your contacts into several programs is completely separate from the control-cable problem, and it is easy. Logging messages travel over the local network as small broadcasts (using the **User Datagram Protocol (UDP)**), and **any number of programs can listen at once**. So if your real goal is “when I log a contact, show it in HRD and N1MM too,” that works with no com0com, no virtual ports, and no splitting the control cable — see the External Program Integration chapter."
+    },
+    {
+      "p": "Remember too that IcomRigControl keeps its **own** local log no matter what — that is the whole point of its backup-of-record design. Even if HRD, N1MM, or WSJT-X is closed, crashed, or unreachable, your contact is still saved here."
+    },
+    {
+      "h1": "The Receive-Only / TX-Inhibit Rule"
+    },
+    {
+      "p": "Even after several programs can all reach the radio, do **not** let two of them try to transmit at the same moment — they will fight, and the transmitter may key unexpectedly. The rule: pick **one** program to be the “boss” that keys the transmitter, and use the others to read or at different times."
+    },
+    {
+      "p": "IcomRigControl’s safety net for this is the **Receive-Only / TX-Inhibit** switch — the big red banner on the dashboard when it is on. Turn it on and IcomRigControl will not key the transmitter under any circumstance, so another program (for example APRS-Command) can safely own transmit on a shared radio. It is about who gets to key the transmitter, not about the control cable, so it works alongside every sharing method below."
+    },
+    {
+      "h1": "The Companion Programs Window"
+    },
+    {
+      "p": "Rather than opening and setting up each program by hand, the dashboard gathers it all in one place. On the menu bar, find the **REMOTE** menu and click **Companion Programs**. A window titled **Companion Programs** opens. It finds your station software on your computer, launches it, and — for WSJT-X — writes its settings to point at IcomRigControl automatically."
+    },
+    {
+      "screenshot": "The Companion Programs window: a header with the “Rig address to enter” (for example 127.0.0.1:4532) and the “Advanced: CAT port sharing (com0com)…” button at the top, then one card per program, each with a Program file box, a Re-detect button, a Launch button, the per-program note, and a status line."
+    },
+    {
+      "p": "At the very top the window shows the exact **Rig address to enter** in any program (for example `127.0.0.1:4532`), with a reminder to start the Rig Server first (**REMOTE → Rig Server**). Beside it is the **Advanced: CAT port sharing (com0com)…** button, which opens the serial-splitter helper described later. Below that is one card per program, each with the same set of controls:"
+    },
+    {
+      "table": {
+        "headers": [
+          "Control",
+          "What it does"
+        ],
+        "rows": [
+          [
+            "**Program file** box",
+            "Where IcomRigControl thinks that program is installed. It fills in automatically if the program is in a normal place; its placeholder reads “auto-detected, or paste the full path.” If it is blank, paste the full path to the program’s file, for example `C:\\Program Files\\WSJT-X\\bin\\wsjtx.exe`."
+          ],
+          [
+            "**Re-detect** button",
+            "Looks again for the program on disk. Click it after installing the program or after pasting a path. The status line then reads “Found.”, “Found — already running.”, or asks you to paste the path."
+          ],
+          [
+            "**Launch** button",
+            "Starts that program. The status line reads “Launched.” on success."
+          ],
+          [
+            "**Point WSJT-X at IcomRigControl** button",
+            "Appears on the **WSJT-X** card only. Writes WSJT-X’s settings so its radio becomes “Hamlib NET rigctl” at the rig address shown. See the next section."
+          ],
+          [
+            "Note line",
+            "A short plain-language note on how (or whether) that program shares the radio with IcomRigControl."
+          ],
+          [
+            "Status line",
+            "The plain-language result of your last action — a backup file name, “Launched.”, or what to fix."
+          ]
+        ]
+      }
+    },
+    {
+      "h1": "Each Program And How It Shares The Radio"
+    },
+    {
+      "p": "As of this build the window covers seven programs. Each card’s note tells you the sharing method; here they are side by side:"
+    },
+    {
+      "table": {
+        "headers": [
+          "Program",
+          "How it shares the radio with IcomRigControl"
+        ],
+        "rows": [
+          [
+            "**WSJT-X**",
+            "Pointed at IcomRigControl automatically by the button on its card (over the Rig Server). One setting you do by hand once: in WSJT-X, **Settings → Radio**, set **PTT Method** to **CAT**."
+          ],
+          [
+            "**N1MM Logger+**",
+            "Launch-and-guide. In N1MM+: **Config → Configure Ports… → Hardware** tab, add a radio, choose the Hamlib/rigctld option, and enter the rig address shown."
+          ],
+          [
+            "**Ham Radio Deluxe**",
+            "Its **Logbook** works alongside with no setup (it reads/writes through the bridge, no control cable). Its own **Rig Control**, **DM780**, and **Satellite** cannot take their radio from the Rig Server, so give HRD a second CI-V path — the IC-7300MK2’s two ports, or com0com + a splitter."
+          ],
+          [
+            "**APRS-Command**",
+            "Your VHF/UHF APRS program (IcomRigControl stays HF). To share one radio, turn on **Receive-Only** (TX-Inhibit) here so APRS-Command owns transmit, and give each program its own CI-V path with com0com + a splitter."
+          ],
+          [
+            "**ActivationPlanner**",
+            "A planning tool — it does not control the radio at all, so it simply runs alongside with nothing to set up."
+          ],
+          [
+            "**fldigi**",
+            "Drives the radio over its own CAT (RigCAT / Hamlib / flrig), not a network rigctld, so it cannot use the Rig Server. Give fldigi its own CI-V path (com0com + a splitter), or let IcomRigControl keep CAT and use fldigi for audio only."
+          ],
+          [
+            "**Pat (Winlink)**",
+            "Can use the Rig Server directly: in Pat’s configuration add a Hamlib rig at the rig address shown, with network turned on. Start the Rig Server first."
+          ]
+        ]
+      }
+    },
+    {
+      "h1": "Pointing WSJT-X At IcomRigControl"
+    },
+    {
+      "p": "The WSJT-X card has an extra button, **Point WSJT-X at IcomRigControl**. It edits WSJT-X’s settings file so its radio becomes “Hamlib NET rigctl” at the rig address shown at the top of the window. It makes a **dated backup of your WSJT-X settings first**, and changes only the two rig lines — it never touches your other WSJT-X settings."
+    },
+    {
+      "steps": [
+        "Start IcomRigControl, connect to your radio, and open the **Rig Server** window (REMOTE menu) and click Start so the server is actually running.",
+        "**Close WSJT-X** if it is open. WSJT-X rewrites its settings when it closes, which would undo the change.",
+        "On the WSJT-X card, click **Point WSJT-X at IcomRigControl**. The status line reports the backup file name, or what to fix.",
+        "Start WSJT-X. Open **Settings → Radio** and set **PTT Method** to **CAT** (the one thing the button deliberately does not change).",
+        "Click **Test CAT** (it should turn green and read your frequency), then **Test PTT** to confirm keying — with an antenna or dummy load connected."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "Why PTT Method is left to you.",
+        "text": "The auto-configure button sets the radio type and the network port, but it deliberately does **not** change WSJT-X’s **PTT Method**. That setting is stored in a packed binary form that is unsafe to edit from outside WSJT-X, so hand-editing it could corrupt the file. You set **PTT Method = CAT** once in the WSJT-X screen; WSJT-X remembers it. This is the honest trade-off, not a bug."
+      }
+    },
+    {
+      "h1": "Launch-And-Guide: N1MM+ And HRD"
+    },
+    {
+      "p": "**N1MM Logger+** and **Ham Radio Deluxe** are “launch and guide”: the window starts them and the card shows the exact setting to enter, but it does **not** edit their configuration files. For N1MM+, that means choosing the Hamlib/rigctld option and typing the rig address yourself."
+    },
+    {
+      "p": "For HRD, remember that its own **Rig Control** cannot take its radio from IcomRigControl’s Rig Server, so **DM780** and the **Satellite** program need HRD’s own second control path. On an IC-7300MK2, use its two built-in control channels — one for IcomRigControl, one for HRD. On a single-port IC-7300 or IC-705, use the com0com helper below to mirror the one cable into two virtual ports. HRD **Logbook** needs no control cable and just works alongside."
+    },
+    {
+      "h1": "The com0com / hub4com Helper"
+    },
+    {
+      "p": "A few older Windows programs can only talk to a serial COM port and cannot use a network connection — chiefly HRD’s Rig Control, DM780, and Satellite. For those, click **Advanced: CAT port sharing (com0com)…** in the Companion Programs window. A window titled **CAT Port Sharing (com0com)** opens and writes the exact commands to split your one radio cable into several virtual COM ports using two free Windows tools, **com0com** and **hub4com**."
+    },
+    {
+      "callout": {
+        "kind": "warning",
+        "label": "Try the Rig Server first.",
+        "text": "Virtual COM ports are fiddly and are a last resort. If a program offers a **“Hamlib NET rigctl”** or network radio option, use that with the Rig Server instead — it is simpler, needs no extra software, and works on every operating system. Use com0com only when a program genuinely has no network radio option."
+      }
+    },
+    {
+      "p": "In plain words: **com0com** creates pairs of pretend (“virtual”) COM ports wired together inside Windows — whatever goes in one end comes out the other. You give each program its own virtual port to open (COM14, COM15, and so on). **hub4com** is the traffic cop: it opens the **real** radio port once and copies everything between it and all the virtual ports, both directions, so every program thinks it has the radio to itself."
+    },
+    {
+      "p": "The helper only **writes the commands and scripts** for you. You install com0com yourself (choose the **signed** version from SourceForge — it adds a Windows kernel driver, so Windows asks your permission), then run the scripts. Fill the window in top to bottom:"
+    },
+    {
+      "table": {
+        "headers": [
+          "Field or button",
+          "What to do"
+        ],
+        "rows": [
+          [
+            "**Step 1 — com0com / hub4com programs**",
+            "The **setupc.exe:** and **hub4com.exe:** boxes. They fill in automatically if the tools are in the normal place; otherwise paste the full paths, for example `C:\\Program Files (x86)\\com0com\\setupc.exe`. Click **Re-detect** after installing them. The green line below reports what was found."
+          ],
+          [
+            "**Step 2 — your radio’s CAT port**",
+            "The **Radio CAT port:** box (type it exactly as Device Manager shows it, e.g. `COM5`) and the **Baud:** spinner (match the radio’s CI-V menu setting; the default 115200 is usual for these radios over USB)."
+          ],
+          [
+            "**Step 3 — one virtual COM port per program**",
+            "One row per program: a name box and, after “→ opens”, a virtual COM number (COM14 and up are usually safe). Use **Add a program** to add a row and **Remove** to delete one. The window starts you with two rows (Ham Radio Deluxe (Rig Control) and DM780 or another program)."
+          ],
+          [
+            "**Generate the setup scripts** button",
+            "Builds the two ready-to-run scripts from your choices. They appear below, and the status line lists the virtual ports it created."
+          ]
+        ]
+      }
+    },
+    {
+      "h1": "Running The Two Scripts"
+    },
+    {
+      "p": "The helper makes **two** scripts, because the two tools are used differently. Each has its own read-only text box and a Save button."
+    },
+    {
+      "steps": [
+        "Under **Install script (run ONCE, as Administrator)**, click **Save install script (.bat)…** and pick a place to save it. This script creates the virtual COM port pairs. In Windows, right-click the saved file and choose **Run as administrator** — creating COM ports needs admin rights. You run this only once; Windows remembers the ports.",
+        "Under **Startup script (runs the splitter — every time Windows starts)**, click **Save startup script (.bat)…**. This starts hub4com, the traffic cop, and must run every time Windows starts. Put it (or a shortcut to it) in your Windows **Startup** folder — press **Windows key + R**, type `shell:startup`, and press Enter.",
+        "In each program, set its radio COM port to the virtual port you gave it (for example set Ham Radio Deluxe to COM14). They can then all use the radio at the same time."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "hub4com must stay running.",
+        "text": "While hub4com runs it keeps a small black console window open. Closing that window stops the sharing, and no program can reach the radio until it runs again. Make sure nothing else — including IcomRigControl — holds the real radio port directly; hub4com must be the only thing that opens the real port."
+      }
+    },
+    {
+      "h1": "Running On Mac Or Linux"
+    },
+    {
+      "p": "com0com and hub4com are **Windows-only** (com0com is a Windows driver). If you open the **CAT Port Sharing (com0com)** window on a Mac or Linux machine, it does not show the Windows setup — it shows the cross-platform advice instead: use the Rig Server, or, for a serial-only program, the `socat` tool to make virtual serial ports."
+    },
+    {
+      "h1": "Honest Limitations"
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "What these helpers do and do not do.",
+        "text": "The WSJT-X auto-config writes a Windows-path settings file by default and **refuses while WSJT-X is running** (close it first). **N1MM+ and HRD are launch-and-guide only** — the window starts them and tells you the setting, but it never edits their configuration. The com0com helper **needs a kernel driver you install yourself**, and the commands it writes are byte-correct to the com0com/hub4com documentation but are **not hardware-verified** here, so confirm the ports behave once set up. And on **Mac or Linux**, use the Rig Server — com0com simply does not exist there."
+      }
+    },
+    {
+      "p": "One more honest point: because all the programs’ traffic and the radio’s replies travel down one real cable with com0com, programs can see each other’s traffic. CI-V tolerates this (each command is addressed), but it is exactly why the Rig Server is the better choice whenever a program supports it."
+    },
+    {
+      "h1": "Troubleshooting"
+    },
+    {
+      "bullets": [
+        "**\"A program says the port is in use or access denied.\"** Another program already holds the radio’s control port. Close it, or share the radio through the Rig Server (choose “Hamlib NET rigctl” there) instead of the raw port.",
+        "**\"The dial jumps around or the radio keys on its own.\"** Two programs are both trying to control the radio. Pick one boss; set the others to read-only or use them at different times. Turn on **Receive-Only / TX-Inhibit** here to lock IcomRigControl out of transmit.",
+        "**\"Companion Programs says WSJT-X was not found.\"** It is installed somewhere unusual. Paste the full path to `wsjtx.exe` in the **Program file** box (for example `C:\\Program Files\\WSJT-X\\bin\\wsjtx.exe`), click **Re-detect**, then use the buttons.",
+        "**\"Point WSJT-X at IcomRigControl says it could not change the file.\"** WSJT-X is open, or it has not been run yet. Close WSJT-X and try again (it overwrites its settings on exit). If it says there is no configuration section, run WSJT-X once so it writes its settings, then retry. Your original is always backed up first.",
+        "**\"The com0com helper says com0com / hub4com were not found.\"** Install com0com (the signed version) and hub4com from SourceForge, then paste the full paths to `setupc.exe` and `hub4com.exe` and click **Re-detect**.",
+        "**\"The install script flashes and closes with an error.\"** It was not run as Administrator. Right-click the saved `.bat` file and choose **Run as administrator** — creating COM ports needs admin rights.",
+        "**\"It worked, then stopped after a reboot.\"** The startup script did not run. Put it (or a shortcut) in the `shell:startup` folder so hub4com restarts at every login. The install step does not need repeating.",
+        "**\"Contacts are not showing up in my other logger.\"** That is a logging (UDP) setting, not a control-cable problem. Check the External Program Integration settings and that the other program listens on the same address (usually `127.0.0.1`).",
+        "**\"I opened the com0com window on my Mac and it looks different.\"** It is showing the cross-platform advice on purpose — com0com is Windows-only. Use the Rig Server, or `socat`."
+      ]
+    },
+    {
+      "p": "The next chapter covers the Band DVR — recording and rewinding the radio so you can replay what you just heard."
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "order": 5030,
+  "title": "Propagation & Band Conditions",
+  "subtitle": "The solar numbers and band outlook that tell you which bands are likely open right now.",
+  "in_this_chapter": [
+    "What this tells you",
+    "Opening the window",
+    "The four solar numbers",
+    "Reading the solar numbers",
+    "The band-conditions list",
+    "Where the data comes from",
+    "Putting the numbers to use",
+    "Refreshing",
+    "Using it with the cluster and grey line",
+    "If no data appears",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Click **Propagation** to see the current solar numbers — **SFI** (solar flux), **Sunspots**, **A index**, and **K index** — and a per-band day/night conditions list. In short: higher solar flux and sunspots mean the higher bands are more likely open, while high A/K numbers (geomagnetic disturbance) hurt propagation, especially on the low bands and near the poles. Click **Refresh** to pull the latest. The data comes from a public solar-data service over the internet."}},
+
+    {"h1": "What This Tells You"},
+    {"p": "Which bands are 'open' — usable for long-distance contacts — depends heavily on the Sun. Solar activity energizes the ionosphere, the upper-atmosphere layer that reflects HF signals back to Earth. The Propagation window gathers the key solar numbers and a band-by-band outlook so you can decide where to operate before you spend time tuning around: if 10 meters is wide open, that's where the DX is; if conditions are disturbed, you might drop to a lower band."},
+    {"p": "It's an at-a-glance operating assistant that pairs naturally with the DX cluster (what's being heard) and the grey-line window (when the low bands peak)."},
+
+    {"h1": "Opening the Window"},
+    {"p": "On the dashboard, click **Propagation**. A window titled **Propagation** opens, headed **Band conditions & solar data**. At the top are four big solar-number tiles; below them a list of bands with their conditions; and at the bottom a **Refresh** button and a status line."},
+    {"screenshot": "The Propagation window: the SFI, Sunspots, A index, and K index tiles across the top, the per-band conditions list below, and the Refresh button with its status line"},
+
+    {"h1": "The Four Solar Numbers"},
+    {"table": {
+      "headers": ["Tile", "Full name", "What it measures"],
+      "widths": [1.1, 2.0, 3.4],
+      "rows": [
+        ["SFI", "Solar Flux Index", "Overall solar radio energy — the headline 'how good are the high bands' number."],
+        ["Sunspots", "Sunspot number", "How many sunspots — more sunspots generally means better HF, especially up high."],
+        ["A index", "Geomagnetic A index", "A daily measure of geomagnetic disturbance (averaged) — lower is calmer."],
+        ["K index", "Geomagnetic K index", "A near-real-time measure of geomagnetic disturbance — lower is calmer."]
+      ]
+    }},
+
+    {"h1": "Reading the Solar Numbers"},
+    {"p": "You don't need to be a space-weather scientist — a few rules of thumb cover most operating:"},
+    {"bullets": [
+      "**Higher SFI is better for the high bands.** Roughly: below ~70 the upper bands (15/12/10 m) are often poor; around 100+ they come alive; 150+ is excellent.",
+      "**More sunspots, better HF** — they go hand in hand with solar flux and signal an active Sun.",
+      "**Lower A and K is better.** A and K measure how *disturbed* the Earth's magnetic field is. Calm (low) numbers mean steady propagation; high numbers (K of 5+ / A in the tens) mean a geomagnetic storm — noisy bands, weak or fluttery signals, and especially poor paths over the poles and on the low bands.",
+      "**Put together:** high SFI/sunspots with low A/K is the best combination — open high bands and quiet conditions."
+    ]},
+    {"callout": {"kind": "note", "label": "Conditions change through the day.", "text": "Even with fixed solar numbers, which bands are open shifts with the clock — high bands favor daytime, low bands favor night. That's why the per-band list below distinguishes day and night, and why the grey-line window (next chapter) matters for the low bands."}},
+
+    {"h1": "The Band-Conditions List"},
+    {"p": "Below the tiles is a list that turns the raw solar numbers into a plain outlook per band. Each row shows:"},
+    {"table": {
+      "headers": ["Column", "Shows"],
+      "widths": [1.6, 4.9],
+      "rows": [
+        ["Band", "The band or band group (e.g. 80-40m, 30-20m, 17-15m, 12-10m)."],
+        ["Time of day", "Whether the outlook is for day or night — bands behave very differently between them."],
+        ["Condition", "A plain rating (such as Poor / Fair / Good) of how that band is expected to perform."]
+      ]
+    }},
+    {"p": "Scan it to pick a band: a 'Good' daytime rating on the higher bands says go chase DX up high; 'Good' night ratings on the low bands say that's where to be after dark."},
+
+    {"h1": "Where the Data Comes From"},
+    {"p": "The solar numbers and band outlook are fetched over the internet from a public ham-radio solar-data service (the same kind of data behind the familiar solar-conditions banners). IcomRigControl reads it and lays it out in tiles and a list. Because it's fetched live, it reflects current space weather — and because it's an internet fetch, it needs a connection (see 'If no data appears')."},
+
+    {"h1": "Refreshing"},
+    {"p": "Solar conditions change through the day, so click **Refresh** to pull the latest numbers whenever you want an update — at the start of a session, or when a band suddenly seems better or worse than the window last said. The status line reports the fetch (and tells you if it couldn't reach the service)."},
+
+    {"h1": "Putting the Numbers to Use"},
+    {"p": "Here's how operators actually turn these numbers into a decision about where to call:"},
+    {"bullets": [
+      "**High flux, quiet field (SFI 150+, low A/K):** the upper bands (10, 12, 15 m) should be alive in the daytime — chase DX up high, where signals are strong and the bands are wide open to distant stations.",
+      "**Moderate flux (SFI ~90-120):** 20 and 17 m are usually the workhorses by day; the very high bands may open to favored paths but be patchy.",
+      "**Low flux (SFI below ~80):** the high bands are often dead; drop to 40 and 80 m, especially around dawn and dusk, and lean on the grey line (next chapter).",
+      "**Disturbed field (K of 4-5+, A in the tens):** expect weak, fluttery signals, noise, and poor paths over and near the poles — polar DX suffers most. Low bands get noisy; try paths that avoid high latitudes, or wait a day for the field to settle.",
+      "**Calm after a storm:** right after a disturbance passes (K dropping back to 0-2), conditions can be excellent — worth watching for."
+    ]},
+    {"p": "None of this is a guarantee — real openings can beat the forecast — but it tells you where to point your attention first, instead of tuning every band blindly. Check the numbers at the start of a session and again if a band suddenly changes character."},
+    {"callout": {"kind": "note", "label": "Season matters as much as the Sun.", "text": "The solar numbers set the ceiling, but the time of year shapes which bands deliver: the low bands (160/80/40 m) are at their best in the long, cool nights of winter, while the high bands reward the long daylight of summer and the peak years of the ~11-year solar cycle. So read these numbers together with the season — great flux in midsummer still won't make 160 m behave like a January night. The band-conditions list already splits day and night for exactly this reason."}},
+
+    {"h1": "Using It with the Cluster and Grey Line"},
+    {"p": "Propagation data is most powerful alongside the other tools. Use it to **choose a band**, the DX cluster to **find who's on it**, and the waterfall to **see and work them**. For the low bands especially, pair it with the **grey-line** window (next chapter): grey-line timing tells you *when* the low-band path peaks, while the solar numbers tell you how disturbed conditions are. Together they answer 'where, when, and how good?'"},
+
+    {"h1": "If No Data Appears"},
+    {"callout": {"kind": "note", "label": "It needs the internet, and fails gracefully.", "text": "The solar data is fetched online, so with no internet (or if the service is briefly down) the window simply shows no data and the status line says it couldn't fetch — nothing breaks, and the rest of the program is unaffected. Try **Refresh** again later, or check your connection. Everything else in IcomRigControl works offline; only this live data needs a connection."}},
+
+    {"h1": "Troubleshooting"},
+    {"bullets": [
+      "**\"The tiles are blank or the list is empty.\"** The data hasn't been fetched yet or couldn't be reached. Click **Refresh**; if it still fails, check your internet connection — this window needs one.",
+      "**\"The numbers look old.\"** Click **Refresh** to pull current data. Solar numbers update periodically at the source, not every second.",
+      "**\"A band says Poor but I'm working stations on it.\"** The outlook is a general model, not a guarantee — real openings (sporadic-E, a brief enhancement) can beat the forecast. Trust the cluster and the waterfall for what's actually happening; use the outlook as a guide.",
+      "**\"The status line reports a fetch error.\"** The solar-data service may be momentarily unavailable or your connection is down. Wait and Refresh; the rest of the app is unaffected.",
+      "**\"What's a 'good' SFI?\"** As a rough guide, 100+ is good for the high bands and 150+ is excellent; below ~70 the upper bands are often poor. Pair it with low A/K for the best conditions.",
+      "**\"The band list disagrees with what I'm hearing.\"** The list is a broad model; local effects, time of day, and short-lived openings (like summer sporadic-E on 10/6 m) can beat it in either direction. Treat it as a starting point and let the cluster and waterfall show you what's truly open.",
+      "**\"High SFI but the bands still seem dead.\"** Check the A and K numbers — a geomagnetic storm (high A/K) can flatten propagation even when the solar flux is high. Give the field a day to settle, and favor paths that avoid high latitudes meanwhile."
+    ]},
+    {"p": "The next chapter covers grey-line timing — using sunrise and sunset to catch the enhanced low-band DX window."}
+  ]
+}

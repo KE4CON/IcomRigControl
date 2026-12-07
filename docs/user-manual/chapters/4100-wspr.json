@@ -1,0 +1,305 @@
+{
+  "order": 4100,
+  "title": "WSPR Transmit (Beacon Your Signal Worldwide)",
+  "subtitle": "Send a tiny beacon and let listening stations all over the world report back where your signal landed and how strong it was.",
+  "in_this_chapter": [
+    "What WSPR is",
+    "How the beacon works",
+    "Opening the window",
+    "The controls",
+    "The beacon message preview",
+    "Choosing your power",
+    "Sending a beacon, step by step",
+    "WSPR dial frequencies (USB)",
+    "Seeing who heard you",
+    "Honest limitations",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "In a nutshell",
+        "text": "Open the **WSPR Transmit** window, set your radio to **Upper Sideband (USB)** on a WSPR dial frequency (14.0956 MHz on 20 meters is the usual starting point), type your **Callsign**, your 4-character **Grid (4)**, and your **Power**, then click **Transmit**. The app waits for the next even minute on the clock and beacons for about one minute and fifty-one seconds. To see who heard you, open a web browser and go to **wsprnet.org**. This chapter covers the transmit side only — receiving other stations' WSPR is a planned later addition."
+      }
+    },
+    {
+      "h1": "What WSPR Is"
+    },
+    {
+      "p": "**WSPR (Weak Signal Propagation Reporter, pronounced \"whisper\")** is a tiny beacon mode. You send one short, fixed message — your callsign, your grid square, and how much power you are using — over and over, and automated listening stations all over the world report back where your signal was heard and how strong it was. It is the easiest way to see, on a map, which bands are open to where right now, even with a fraction of a watt."
+    },
+    {
+      "p": "WSPR is a __one-way__ mode. You are not having a conversation — you are putting out a beacon and letting the network tell you where it went. IcomRigControl can __send__ WSPR with no extra software and no external modem, straight through the radio's USB sound card, exactly the way the other in-app digital modes work."
+    },
+    {
+      "h1": "How The Beacon Works"
+    },
+    {
+      "p": "A WSPR transmission is always the same length and always carries the same three pieces of information:"
+    },
+    {
+      "bullets": [
+        "**Your callsign** — a plain callsign such as K1ABC or W8ZLW. (Callsigns with a slash, like a portable or prefix call, use a different internal format that this window does not build yet. Use your plain callsign.)",
+        "**Your grid square** — the first **4 characters** of your Maidenhead locator, such as FN42 or EN52. Four characters is all WSPR sends; it is enough to place you on the map to within about 70 miles.",
+        "**Your power** — the power you are actually feeding the antenna, given in **dBm (decibels relative to one milliwatt)**. Report it honestly — the whole point of WSPR is a fair comparison of how far a known power reaches, and other people's propagation conclusions depend on your number being true."
+      ]
+    },
+    {
+      "p": "Under the hood the app turns those three items into a fixed sequence of **162 tones** — a four-tone signal only about six hertz wide — and plays them into the radio's transmit-audio input while it keys the radio. The whole transmission takes about **1 minute 51 seconds**."
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "WSPR is strict about timing.",
+        "text": "Every WSPR transmission must start **one second into an even-numbered minute** on the **Coordinated Universal Time (UTC)** clock, because the listening stations all line up their decoders to that same boundary. The app handles this for you — when you click **Transmit** it shows a countdown and waits for the next even minute before it keys the radio. This is why your computer's clock must be accurate (see Honest Limitations)."
+      }
+    },
+    {
+      "h1": "Opening The Window"
+    },
+    {
+      "p": "On the main dashboard, in the **DECODE & KEYER** menu, click **WSPR Transmit**. A window titled **WSPR Transmit** opens. At the top is a one-line reminder — \"WSPR beacon — reports your signal to weak-signal monitors worldwide.\" Below it are the fields: **Callsign**, **Grid (4)**, **Power**, a **Tone (Hz)** box, and a **Start on even minute** toggle. Under those is the **Beacon message** preview box, and at the bottom are the **Transmit**, **Cancel**, and **Calibrate Drive…** buttons with a green status line beneath them."
+    },
+    {
+      "p": "The window is non-modal, so the main dashboard — the meters, the waterfall, and the tuning controls you need to get on the right frequency — stays visible beside it. You can tune the radio on the dashboard while the WSPR window is open."
+    },
+    {
+      "screenshot": "The WSPR Transmit window: the Callsign and Grid (4) boxes, the Power dropdown, the Tone (Hz) box and the Start on even minute toggle, the Beacon message preview, and the Transmit, Cancel, and Calibrate Drive buttons with the status line below."
+    },
+    {
+      "h1": "The Controls"
+    },
+    {
+      "p": "Every control in the window, and what it does:"
+    },
+    {
+      "table": {
+        "headers": [
+          "Control",
+          "What it does"
+        ],
+        "rows": [
+          [
+            "**Callsign**",
+            "Your plain callsign (for example K1ABC). Lower case is accepted and converted to upper case. If you leave it blank, the app uses the callsign from Settings. Slashed or compound callsigns are not supported here."
+          ],
+          [
+            "**Grid (4)**",
+            "The first 4 characters of your Maidenhead grid (for example FN42). The box is limited to 4 characters. If you leave it blank, the app uses the first 4 characters of the grid from Settings."
+          ],
+          [
+            "**Power**",
+            "A dropdown of common power levels, each shown in dBm with the watt equivalent (for example \"37 dBm (5 W)\"). Pick the one that matches the power you are really transmitting."
+          ],
+          [
+            "**Tone (Hz)**",
+            "The audio pitch of the lowest WSPR tone inside USB. Leave this at **1500**, the standard value — it places your ~6 Hz signal in the middle of the 1400–1600 Hz window every WSPR receiver listens across. The box accepts 1400 to 1600 in steps of 10."
+          ],
+          [
+            "**Start on even minute**",
+            "On by default. Leave it on: WSPR transmissions must begin on an even UTC minute or no one will decode them. Turn it off only for a bench test into a dummy load, where you just want to hear the tones."
+          ],
+          [
+            "**Beacon message**",
+            "A read-only preview of the exact message that will be sent (callsign, grid, power), or a plain-language warning if it cannot be encoded."
+          ],
+          [
+            "**Transmit**",
+            "Builds the message, waits for the next even minute (unless you turned that off), then keys the radio and sends the beacon. Honors Receive-Only (TX-Inhibit) and the SWR guard, so if transmitting is blocked the radio will not key."
+          ],
+          [
+            "**Cancel**",
+            "Stops a beacon that is waiting for its even-minute window, or one in progress. It is grayed out until a beacon is running."
+          ],
+          [
+            "**Calibrate Drive…**",
+            "Opens the shared drive/ALC calibration window so your transmit audio level is set correctly. Keys the radio with a test tone — use a dummy load."
+          ]
+        ],
+        "widths": [
+          1.8,
+          4.7
+        ]
+      }
+    },
+    {
+      "h1": "The Beacon Message Preview"
+    },
+    {
+      "p": "The **Beacon message** box shows the exact message you are about to send, in plain text — for example `K1ABC FN42 37` — so you can check it before you transmit. It updates live as you type the callsign, grid, or power. Below it the window reminds you: \"One beacon takes about 1 minute 51 seconds.\""
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "A warning in the preview means stop.",
+        "text": "If the **Beacon message** box shows a warning (a ⚠ symbol and a short message) instead of your three-part message, the callsign or grid cannot be encoded. Fix it before sending — use a plain callsign with no slash, and a valid 4-character grid (two letters A–R then two digits, for example FN42). See Troubleshooting."
+      }
+    },
+    {
+      "h1": "Choosing Your Power"
+    },
+    {
+      "p": "The **Power** dropdown lists the common WSPR power levels in dBm, with the watt equivalent next to each, so you do not have to do the math. Pick the one that matches the power you are really feeding the antenna. Common values:"
+    },
+    {
+      "table": {
+        "headers": [
+          "Setting",
+          "In watts"
+        ],
+        "rows": [
+          [
+            "23 dBm",
+            "200 milliwatts"
+          ],
+          [
+            "30 dBm",
+            "1 watt"
+          ],
+          [
+            "33 dBm",
+            "2 watts"
+          ],
+          [
+            "37 dBm",
+            "5 watts"
+          ],
+          [
+            "40 dBm",
+            "10 watts"
+          ],
+          [
+            "43 dBm",
+            "20 watts"
+          ]
+        ],
+        "widths": [
+          2.5,
+          4.0
+        ]
+      }
+    },
+    {
+      "p": "The full dropdown runs from 0 dBm (1 milliwatt) all the way to 50 dBm (100 watts). WSPR is a weak-signal mode built for tiny power — many operators run a single watt or less and are still heard across oceans, so there is no need to run high power."
+    },
+    {
+      "h1": "Sending A Beacon, Step By Step"
+    },
+    {
+      "steps": [
+        "**Set the radio to USB on a WSPR dial frequency.** WSPR has a standard dial frequency on each band (see the table below). For 20 meters, set the radio to **14.0956 MHz, USB**. These are the __dial__ frequencies — the actual tones sit about 1500 Hz above them.",
+        "**Make sure your transmit drive is set.** If you have not already, click **Calibrate Drive…** once (into a dummy load) so the radio's ALC reads clean. WSPR must be a clean, low-distortion signal — do not overdrive it.",
+        "**Fill in Callsign, Grid (4), and Power.** Check that the **Beacon message** box shows your message correctly, for example `K1ABC FN42 37`.",
+        "**Leave Start on even minute on.**",
+        "**Click Transmit.** The green status line shows a countdown — \"Waiting for the even-minute start window — 23 s…\" — while it waits. You can click **Cancel** during the wait.",
+        "**The beacon sends.** When the even minute arrives the radio keys and the status line shows it is transmitting (about 1 min 51 s). Leave it alone until it finishes and unkeys itself — the line then reads \"Beacon sent.\"",
+        "**See where you were heard.** Open a web browser and go to **wsprnet.org** (see below)."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "Take turns on the frequency.",
+        "text": "A common practice is to beacon once every ten or twenty minutes rather than every two, so you are not hogging the frequency — WSPR is shared by many stations taking turns. For hands-off repeated beaconing, leave this window open and click **Transmit** each cycle, or set up a **Beacon** action in the Scheduler."
+      }
+    },
+    {
+      "h1": "WSPR Dial Frequencies (USB)"
+    },
+    {
+      "p": "Set the radio to the **dial** frequency below, in USB. The WSPR activity sits in a 200 Hz window starting 1400 Hz above the dial. If you are not sure which band is worth trying, 20 meters (14.0956 MHz) is active almost all day and is the usual place to start."
+    },
+    {
+      "table": {
+        "headers": [
+          "Band",
+          "Dial frequency (USB)"
+        ],
+        "rows": [
+          [
+            "160 m",
+            "1.836600 MHz"
+          ],
+          [
+            "80 m",
+            "3.568600 MHz"
+          ],
+          [
+            "40 m",
+            "7.038600 MHz"
+          ],
+          [
+            "30 m",
+            "10.138700 MHz"
+          ],
+          [
+            "20 m",
+            "14.095600 MHz"
+          ],
+          [
+            "17 m",
+            "18.104600 MHz"
+          ],
+          [
+            "15 m",
+            "21.094600 MHz"
+          ],
+          [
+            "12 m",
+            "24.924600 MHz"
+          ],
+          [
+            "10 m",
+            "28.124600 MHz"
+          ]
+        ],
+        "widths": [
+          2.5,
+          4.0
+        ]
+      }
+    },
+    {
+      "h1": "Seeing Who Heard You"
+    },
+    {
+      "p": "WSPR reports go to a public website, not back into the app. To see who heard you, open a web browser and go to **wsprnet.org**. Click **Database**, enter your callsign, and look at the list of stations that reported you — with their distances and signal levels. Reports usually appear within a couple of minutes of your transmission. There is also a map view on the site that plots every reception as a line from you to the listener, which is the clearest way to see which parts of the world a band is open to."
+    },
+    {
+      "h1": "Honest Limitations"
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "What this window can and cannot do.",
+        "text": "This is the **transmit** side of WSPR. It is grounded in the published WSPR specification and verified against known reference values, but a real over-the-air decode by the WSPRnet network is the final confirmation."
+      }
+    },
+    {
+      "bullets": [
+        "**Transmit only, for now.** This window sends WSPR; it does not yet decode other stations' WSPR off the air. To see who you reached, use wsprnet.org in a browser. Receiving WSPR in the app is a planned later addition.",
+        "**Plain callsigns only.** Compound or slashed callsigns (portable, prefix) use WSPR's separate hashed message format, which this window does not build yet. Use your plain home callsign.",
+        "**Your clock must be right.** WSPR depends on accurate time. If your computer's clock is more than about a second off, your beacon starts in the wrong place and decoders may miss it. Keep your PC clock synced to internet time (Windows does this automatically; the dashboard clock has a check button too).",
+        "**Keep it clean and low.** WSPR is a weak-signal mode designed for tiny power. Overdriving it spreads the signal and spoils it for everyone on the frequency. Calibrate your drive and resist the urge to run high power.",
+        "**Transmitting is still gated.** The beacon honors **Receive-Only (TX-Inhibit)** and the **Standing Wave Ratio (SWR)** guard — if either is blocking transmit, the radio will not key, by design."
+      ]
+    },
+    {
+      "h1": "Troubleshooting"
+    },
+    {
+      "bullets": [
+        "**\"The Beacon message box shows a warning instead of a message.\"** The callsign or grid cannot be encoded. Use a plain callsign (no slash) whose number is the 2nd or 3rd character, and a 4-character grid (two letters A–R then two digits, for example FN42).",
+        "**\"I clicked Transmit but nothing happens for a while.\"** That is normal — it is waiting for the next even UTC minute. Watch the countdown in the status line. It can be up to two minutes.",
+        "**\"The radio never keys when the countdown reaches zero.\"** Check that **Receive-Only (TX-Inhibit)** is off and that the SWR guard has not tripped — both block keying on purpose. The dashboard shows a red banner when Receive-Only is on.",
+        "**\"No one reports hearing me on wsprnet.org.\"** Confirm your PC clock is accurate; confirm the radio is in USB on the correct dial frequency for the band; make sure the band is actually open (try 20 m); and check your transmit audio drive is reaching the radio. Low reports in a dead band are normal — try a different band or time of day.",
+        "**\"The tones sound distorted or the SWR meter jumps.\"** Your drive is too high. Click **Calibrate Drive…** into a dummy load, or lower the transmit audio level, and send again.",
+        "**\"I want to beacon automatically on a schedule.\"** This window sends on demand. For unattended repeated beaconing, leave the window open and click **Transmit** each cycle, or use the Scheduler for a Beacon action."
+      ]
+    },
+    {
+      "p": "WSPR rounds out the in-app digital modes with a mode built for the quietest signals of all — one you can leave running at a watt and watch reach the other side of the world."
+    }
+  ]
+}

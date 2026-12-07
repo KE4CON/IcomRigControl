@@ -127,6 +127,6 @@
       "**\"I cleared the net by accident.\"** The roster on screen is gone, but any report you had already **saved to a file** is safe. In future, export the net report before clicking **Start new net** — there's no undo for clearing the roster.",
       "**\"The CSV looks jumbled.\"** A CSV is meant for a spreadsheet, not a text editor — open it in Excel, Numbers, Google Sheets, or LibreOffice and it lines up into columns. For something to read on screen, use one of the **text** buttons instead."
     ]},
-    {"p": "The next chapter begins the reference section, starting with the complete Settings reference."}
+    {"p": "The next chapter covers the Radiogram window — composing and logging formal National Traffic System messages."}
   ]
 }

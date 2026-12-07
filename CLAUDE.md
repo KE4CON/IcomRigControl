@@ -1577,6 +1577,23 @@ status panel; "Compose form" opens Pat's web GUI in the built-in browser pane); 
   serial/ptb, `cfg/locator.go` = plain string, `internal/directories/directories.go` = XDG, `api/types/types.go`
   Status), not assumed. 20 tests (PatConfigWriter 10 + status parse 8 + a real-HttpListener status fetch 2 in
   the SerialIo collection). 0-warning; NO new NuGet (System.Text.Json + System.Net.Http, both BCL). [[winlink-integration]]
+- STEP 2 DONE 2026-12-07 (PR #91, engine only — no user surface): transport policy + platform gating + the
+  VARA sound-card handover, all PURE/tested. New `WinlinkTransports` (Services): `PreferenceOrder` =
+  Pactor ▸ VaraHf ▸ VaraFm ▸ Telnet; `IsWindowsOnly`/`UsesSoundCard` (both = the two VARA transports);
+  `Available(isWindows)` filters the VARA options out entirely off Windows (UI never offers an unrunnable
+  path); `Next(current, isWindows)` steps down the platform-filtered list and WRAPS, and an unknown/
+  unavailable current (e.g. VARA selected then moved to Linux) restarts at the top; `CheckReadiness(transport,
+  isWindows, TransportPrerequisites{ScsSerialPortPresent,VaraRunning,InternetReachable})` → `TransportReadiness
+  (Ready, plain-language Message)` — the UI supplies the real-world facts, the policy over them is pure;
+  `ShouldReleaseSoundCard(transport, patConnected)` = `UsesSoundCard && connected` (Pactor/Telnet never release).
+  NEVER a silent auto-switch — selection is manual; "try next fallback" is an explicit operator action this
+  just computes the target for (per the design doc). `WinlinkService` gained the arbitration state machine:
+  `SelectedTransport` (manual), `SoundCardInUse`, `event SoundCardInUseChanged`, and `NotifyStatus(PatStatus?)`
+  (null = Pat gone = disconnected = resume); a private `ReevaluateSoundCard` raises the event ONLY on a real
+  transition (release once on VARA-connect, resume once on disconnect; switching to VARA while already
+  connected releases immediately). The UI (step 3) subscribes and stops/starts its own audio features. 21 new
+  tests (17 WinlinkTransports policy + 4 service arbitration, all pure — no SerialIo tag needed); suite green;
+  0-warning; NO new NuGet. [[winlink-integration]]
 
 ## Possible Future Features (backlog — NOT scheduled, do not build without an explicit go)
 - ROTATOR CONTROL: antenna rotator az/el control (Yaesu GS-232 / Hy-Gain protocol over serial, or

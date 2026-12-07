@@ -39,6 +39,7 @@ public sealed class WinlinkService : IDisposable
     private readonly string _baseUrl;      // e.g. "http://localhost:8080"
     private Process? _pat;
     private readonly object _procLock = new();
+    private bool _soundCardInUse;
 
     /// <param name="httpClient">
     /// HTTP client for Pat's API. A short timeout is appropriate (localhost); the caller
@@ -49,6 +50,52 @@ public sealed class WinlinkService : IDisposable
     {
         _http = httpClient ?? throw new ArgumentNullException(nameof(httpClient));
         _baseUrl = "http://" + (string.IsNullOrWhiteSpace(httpAddr) ? "localhost:8080" : httpAddr);
+    }
+
+    /// <summary>
+    /// The transport the operator has selected (drives the sound-card arbitration below).
+    /// Setting it re-evaluates whether the radio's sound card must be released, from the last
+    /// observed Pat status. Manual selection only — never changed silently by the service.
+    /// </summary>
+    public WinlinkTransport SelectedTransport
+    {
+        get => _selectedTransport;
+        set
+        {
+            if (_selectedTransport == value) return;
+            _selectedTransport = value;
+            ReevaluateSoundCard(_lastConnected);
+        }
+    }
+    private WinlinkTransport _selectedTransport = WinlinkTransport.Pactor;
+    private bool _lastConnected;
+
+    /// <summary>
+    /// Raised when IcomRigControl must release (true) or may resume (false) the radio's USB
+    /// sound card, because a VARA session went live / ended. The UI subscribes and stops/starts
+    /// its own audio features (RX decode, Band DVR, remote audio, SSTV, …). Only VARA transports
+    /// ever raise true (see <see cref="WinlinkTransports.ShouldReleaseSoundCard"/>); Pactor and
+    /// Telnet never do.
+    /// </summary>
+    public event Action<bool>? SoundCardInUseChanged;
+
+    /// <summary>True while a VARA session is holding the sound card under the current selection.</summary>
+    public bool SoundCardInUse => _soundCardInUse;
+
+    /// <summary>
+    /// Feed the latest Pat status (e.g. from a poll loop) so the service can arbitrate the sound
+    /// card. Raises <see cref="SoundCardInUseChanged"/> only on a real transition. Passing null
+    /// (Pat unreachable) is treated as not-connected, which releases the card back to us.
+    /// </summary>
+    public void NotifyStatus(PatStatus? status) => ReevaluateSoundCard(status?.Connected == true);
+
+    private void ReevaluateSoundCard(bool connected)
+    {
+        _lastConnected = connected;
+        bool release = WinlinkTransports.ShouldReleaseSoundCard(_selectedTransport, connected);
+        if (release == _soundCardInUse) return;
+        _soundCardInUse = release;
+        SoundCardInUseChanged?.Invoke(release);
     }
 
     /// <summary>True if we currently own a live Pat process we launched.</summary>

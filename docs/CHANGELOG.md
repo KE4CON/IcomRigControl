@@ -8,6 +8,27 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-07
 
+### Winlink integration — step 2 of the build: transport policy and VARA sound-card handover (internal, no UI yet)
+
+The second piece of the **Winlink** plumbing — still no screen yet, but the rules the window will
+follow. IcomRigControl can use three ways to carry Winlink traffic, and this step teaches it the
+"always have a fallback" order and when each one is usable:
+
+- **Pactor** (an SCS hardware modem) is the primary path and works on every operating system.
+- **VARA HF** / **VARA FM** are the next choices, but they run on **Windows only** — on a Mac,
+  Linux, or Raspberry Pi they are hidden entirely, so you never see a path that can't run.
+- **Telnet** (straight over the internet) is the always-available last resort.
+
+The program never silently switches between them — you always pick — but it can now tell you, in
+plain words, whether the one you picked is ready (for example "VARA HF is not running. Start the
+VARA program first, then connect."), and work out the next one to try when you ask for a fallback.
+
+It also handles the **sound-card handover** that VARA needs: VARA takes over the radio's USB sound
+card for the whole session, and only one program can hold that card at a time. So while a VARA
+Winlink session is live, IcomRigControl automatically stands its own audio features down (the
+decoders, Band DVR, remote audio, SSTV, and so on) and picks them back up the moment the session
+ends. Pactor and Telnet don't touch the sound card, so with those nothing is given up. _(PR #91)_
+
 ### Winlink integration — step 1 of the build: the Pat engine plumbing (internal, no UI yet)
 
 Groundwork for bringing **Winlink** (radio email and the ICS/Winlink forms) inside

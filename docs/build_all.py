@@ -91,12 +91,24 @@ def check_drift():
     print("\nNo docs drift: every generated Markdown mirror matches its source.")
 
 
+def build_reader():
+    # The Manuals web reader is a pure build output (git-ignored); refresh the local copy so
+    # `python docs/build_all.py` also updates docs/reader/ for preview. CI builds it separately
+    # for the GitHub Pages deploy (.github/workflows/pages.yml), so it is skipped under --check.
+    print("\n=== building manuals web reader ===", flush=True)
+    r = subprocess.run([sys.executable, os.path.join(HERE, "build_reader.py")])
+    if r.returncode != 0:
+        print("\nReader build FAILED.", file=sys.stderr)
+        sys.exit(1)
+
+
 def main():
     args = set(sys.argv[1:])
     if "--check" in args:
         check_drift()
     else:
         run_all(skip_pdf="--no-pdf" in args)
+        build_reader()
 
 
 if __name__ == "__main__":

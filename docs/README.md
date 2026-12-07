@@ -80,6 +80,31 @@ The change-log PDF is built the same way (`cd docs/changelog && python build.py`
 Windows with Word installed it also exports the PDF via Word COM, otherwise it writes
 just the `.docx` for you to convert. Regenerate it whenever `docs/CHANGELOG.md` changes.
 
+## The Manuals web reader (offline, searchable, on your iPad)
+
+`docs/build_reader.py` generates an offline, searchable **web reader** that bundles every
+guide (User Manual, Programming Guide, Installation Guide, Digital Modes Guide, and the Change
+Log) into one self-contained page — from the same per-chapter JSON source as the printed
+guides, so it never drifts.
+
+```bash
+python docs/build_reader.py        # writes docs/reader/{index.html, manifest, sw, icon}
+```
+
+It needs only the Python standard library (no `python-docx`, no pip installs). `python
+docs/build_all.py` builds it too, alongside the printed guides. Open `docs/reader/index.html`
+to preview. Features: one search box across all guides, a per-guide/chapter sidebar, light/dark,
+full offline operation, and a **Print this section** button on every chapter.
+
+`docs/reader/` is a **build output** — it is git-ignored and never committed.
+`.github/workflows/pages.yml` rebuilds it and publishes it to **GitHub Pages** on every push to
+`main`, so the copy on an iPad home screen stays current. Turn it on once: in the repo on
+github.com, **Settings → Pages → Source → GitHub Actions**. The live URL is then
+`https://<owner>.github.io/<repo>/`; "Add to Home Screen" in Safari installs it like an app.
+
+Both `docs/build_reader.py` and `pages.yml` are self-contained, so this whole setup copies
+cleanly into other projects that use the same `docs/<guide>/chapters/*.json` pipeline.
+
 ## What stays at the repository root
 
 - `CLAUDE.md` — the project rules and phase status (developer/AI facing).

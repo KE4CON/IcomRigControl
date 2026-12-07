@@ -1,0 +1,67 @@
+# Publishes the Manuals web reader to GitHub Pages.
+#
+# The reader (docs/reader/) is generated FRESH from the single source of truth — the
+# per-chapter JSON under docs/<guide>/chapters/*.json plus docs/CHANGELOG.md — on every push
+# to main, so the page an iPad loads is always the current manual. Nothing about the reader is
+# committed to the repo; it is a pure build output, so it can never drift from the source.
+#
+# ONE-TIME OWNER STEP (cannot be done from code): in the repo on github.com, open
+# Settings -> Pages and set "Source" to "GitHub Actions". After that, every push to main
+# redeploys automatically. The live URL is https://<owner>.github.io/<repo>/.
+#
+# PORTABLE: this workflow + docs/build_reader.py are self-contained (pure Python stdlib, no
+# pip installs). To reuse in another project, copy both files; the generator finds whatever
+# docs/<guide>/chapters/*.json guides exist.
+
+name: Deploy Manuals reader to Pages
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'docs/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Let a running deploy finish; queue the newest so Pages reflects the latest source.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build reader
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Build the web reader (pure stdlib, no deps)
+        run: python docs/build_reader.py
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/reader
+
+  deploy:
+    name: Deploy to Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

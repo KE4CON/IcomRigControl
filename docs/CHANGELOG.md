@@ -8,6 +8,32 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-07
 
+### Manuals web reader — read every guide on a phone or tablet, offline (documentation)
+
+Added an offline, searchable **web reader** that bundles every guide — the User Manual,
+Programming Guide, Installation Guide, Digital Modes Guide, and the Change Log — into one page
+you can open in any browser, add to an iPad or phone home screen, and read without an internet
+connection. It is generated from the same single source of truth as the printed guides (the
+per-chapter JSON and the change-log diary), so it is always current and can never drift.
+
+- **One place, everything searchable.** A single search box finds any word across all five guides
+  at once and jumps you straight to the section, with the matching text highlighted.
+- **Reads like an app.** A sidebar lists every guide and chapter; light and dark modes; it remembers
+  your choice. Built to feel at home on an iPad in portrait.
+- **Works offline.** Once loaded, it keeps working with no signal — the whole manual travels with you
+  to the radio, the field, or a site with no Wi-Fi.
+- **Print one section.** Every chapter has a **Print this section** button; printing automatically
+  strips the navigation and search so you get a clean paper copy of just that chapter to keep by the
+  radio.
+- **Always the freshest copy, automatically.** A GitHub Pages workflow rebuilds and republishes the
+  reader on every change, so the version on your iPad home screen updates itself. (The repository
+  owner turns this on once in the repo's **Settings → Pages**.)
+
+Built with no new dependencies (pure Python standard library) and nothing committed to the repo — the
+reader is a build output, generated fresh each deploy. `docs/build_reader.py` and the Pages workflow
+are self-contained, so the same "freshest manual on your iPad" setup can be dropped into other
+projects. _(PR #85)_
+
 ### User Manual reorganized into topical Parts (documentation)
 
 Grouped the User Manual's 61 chapters by subject into nine Parts — Getting Started · Operating

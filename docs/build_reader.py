@@ -1,0 +1,513 @@
+#!/usr/bin/env python3
+"""
+Build the IcomRigControl Manuals web reader — one offline, searchable page that bundles
+EVERY guide (User Manual, Programming Guide, Installation Guide, Digital Modes Guide, and
+the Change Log) from the same single source of truth as the published docs: the per-chapter
+JSON under docs/<guide>/chapters/*.json (+ docs/CHANGELOG.md).
+
+It is generated, never hand-edited — edit the chapter JSON and rebuild. The output is a
+self-contained index.html (all content + CSS + JS inlined, no network needed) plus a tiny
+PWA wrapper (manifest + service worker + icon) so that, served over HTTPS (GitHub Pages),
+an iPad can "Add to Home Screen" and open it full-screen, offline, and always current.
+
+Run:
+    python docs/build_reader.py            # writes docs/reader/{index.html,...}
+    python docs/build_reader.py --out DIR  # write to a different directory
+
+The reader is a BUILD OUTPUT (docs/reader/ is git-ignored). CI builds it fresh and deploys
+it to GitHub Pages; nothing about it is committed, so it can never drift from the source.
+"""
+import os
+import re
+import sys
+import glob
+import json
+import html
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+# (folder under docs/, human title, short tag for ids)
+GUIDES = [
+    ("user-manual", "User Manual", "um"),
+    ("programming-guide", "Programming Guide", "pg"),
+    ("installation-guide", "Installation Guide", "ig"),
+    ("digital-modes-guide", "Digital Modes Guide", "dm"),
+]
+
+
+# ───────────────────────── inline markdown → HTML ─────────────────────────
+
+def _inline(text):
+    """Escape HTML, then apply the inline markdown the chapters use: `code`, **bold**,
+    *italic*, __italic__, and [text](url). Order matters: code spans first so markup inside
+    them is left literal."""
+    s = html.escape(str(text), quote=False)
+    # code spans -> placeholder so we don't format inside them
+    spans = []
+
+    def _stash(m):
+        spans.append(m.group(1))
+        return f"\x00{len(spans) - 1}\x00"
+
+    s = re.sub(r"`([^`]+)`", _stash, s)
+    s = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)",
+               r'<a href="\2" target="_blank" rel="noopener">\1</a>', s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"__(.+?)__", r"<em>\1</em>", s)
+    s = re.sub(r"(?<!\*)\*(?!\s)(.+?)(?<!\s)\*(?!\*)", r"<em>\1</em>", s)
+    s = re.sub(r"\x00(\d+)\x00", lambda m: "<code>" + spans[int(m.group(1))] + "</code>", s)
+    return s
+
+
+def _plain(text):
+    """Strip markdown to bare words for the search index."""
+    s = re.sub(r"[`*_]+", "", str(text))
+    s = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", s)
+    return s
+
+
+# ───────────────────────── block rendering ─────────────────────────
+
+def render_blocks(blocks):
+    out = []
+    text_acc = []
+    for blk in blocks:
+        if not isinstance(blk, dict):
+            continue
+        if "h1" in blk:
+            out.append(f"<h2>{_inline(blk['h1'])}</h2>")
+            text_acc.append(_plain(blk["h1"]))
+        elif "h2" in blk:
+            out.append(f"<h3>{_inline(blk['h2'])}</h3>")
+            text_acc.append(_plain(blk["h2"]))
+        elif "p" in blk:
+            out.append(f"<p>{_inline(blk['p'])}</p>")
+            text_acc.append(_plain(blk["p"]))
+        elif "bullets" in blk:
+            out.append("<ul>" + "".join(f"<li>{_inline(b)}</li>" for b in blk["bullets"]) + "</ul>")
+            text_acc += [_plain(b) for b in blk["bullets"]]
+        elif "steps" in blk:
+            out.append("<ol>" + "".join(f"<li>{_inline(s)}</li>" for s in blk["steps"]) + "</ol>")
+            text_acc += [_plain(s) for s in blk["steps"]]
+        elif "callout" in blk:
+            c = blk["callout"] if isinstance(blk["callout"], dict) else {}
+            kind = html.escape(str(c.get("kind", "note")), quote=True)
+            label = _inline(c.get("label", c.get("kind", "NOTE")))
+            out.append(f'<div class="callout callout-{kind}"><span class="callout-label">'
+                       f'{label}</span> {_inline(c.get("text", ""))}</div>')
+            text_acc.append(_plain(c.get("text", "")))
+        elif "screenshot" in blk:
+            out.append(f'<div class="figure">[Figure: {_inline(blk["screenshot"])}]</div>')
+        elif "image" in blk:
+            # Image blocks are screenshot placeholders whose files aren't bundled with the
+            # reader (the real screenshots are captured later), so render a caption placeholder
+            # rather than an <img> that 404s. If a project actually ships the file next to the
+            # reader, swap this to emit an <img>.
+            img = blk["image"] if isinstance(blk["image"], dict) else {}
+            cap = _inline(img.get("caption") or img.get("path") or "screenshot")
+            out.append(f'<div class="figure">[Figure: {cap}]</div>')
+        elif "code" in blk:
+            code = blk["code"]
+            code = "\n".join(code) if isinstance(code, list) else str(code)
+            out.append(f"<pre><code>{html.escape(code, quote=False)}</code></pre>")
+        elif "table" in blk:
+            t = blk["table"] if isinstance(blk["table"], dict) else {}
+            headers = t.get("headers", [])
+            rows = t.get("rows", [])
+            if headers:
+                thead = "<tr>" + "".join(f"<th>{_inline(h)}</th>" for h in headers) + "</tr>"
+                body = "".join("<tr>" + "".join(f"<td>{_inline(c)}</td>" for c in r) + "</tr>"
+                               for r in rows)
+                out.append(f"<table><thead>{thead}</thead><tbody>{body}</tbody></table>")
+                for r in rows:
+                    text_acc += [_plain(c) for c in r]
+    return "\n".join(out), " ".join(text_acc)
+
+
+def load_guide(folder):
+    chapters = []
+    for path in sorted(glob.glob(os.path.join(HERE, folder, "chapters", "*.json"))):
+        with open(path, encoding="utf-8") as f:
+            raw = json.load(f)
+        ch = raw.get("chapter", raw)
+        order = int(raw.get("order", ch.get("order", 999)))
+        chapters.append((order, ch))
+    chapters.sort(key=lambda x: x[0])
+    return chapters
+
+
+def render_changelog():
+    """Light Markdown -> HTML for the hand-written CHANGELOG.md (headings, bullets, inline)."""
+    path = os.path.join(HERE, "CHANGELOG.md")
+    if not os.path.exists(path):
+        return "", ""
+    out, text_acc, in_ul = [], [], False
+    for line in open(path, encoding="utf-8").read().splitlines():
+        if line.strip() == "---":
+            continue
+        m = re.match(r"^(#{1,3})\s+(.*)", line)
+        if m:
+            if in_ul:
+                out.append("</ul>"); in_ul = False
+            lvl = min(len(m.group(1)) + 1, 4)
+            out.append(f"<h{lvl}>{_inline(m.group(2))}</h{lvl}>")
+            text_acc.append(_plain(m.group(2)))
+            continue
+        bm = re.match(r"^\s*[-*]\s+(.*)", line)
+        if bm:
+            if not in_ul:
+                out.append("<ul>"); in_ul = True
+            out.append(f"<li>{_inline(bm.group(1))}</li>")
+            text_acc.append(_plain(bm.group(1)))
+            continue
+        if in_ul:
+            out.append("</ul>"); in_ul = False
+        if line.strip():
+            out.append(f"<p>{_inline(line)}</p>")
+            text_acc.append(_plain(line))
+    if in_ul:
+        out.append("</ul>")
+    return "\n".join(out), " ".join(text_acc)
+
+
+# ───────────────────────── page assembly ─────────────────────────
+
+def build():
+    guides = []          # [{slug,title,tag,chapters:[{id,number,title,html}]}]
+    search = []          # [{id,guide,title,text}]
+
+    for folder, title, tag in GUIDES:
+        chs = load_guide(folder)
+        items = []
+        for number, (_order, ch) in enumerate(chs, 1):
+            cid = f"{tag}-{number}"
+            body, text = render_blocks(ch.get("blocks", []))
+            ctitle = ch.get("title", "Untitled")
+            sub = ch.get("subtitle")
+            head = f'<h1>{number}. {_inline(ctitle)}</h1>'
+            if sub:
+                head += f'<p class="subtitle">{_inline(sub)}</p>'
+            items.append({"id": cid, "number": number, "title": ctitle, "html": head + body})
+            search.append({"id": cid, "guide": title, "title": f"{number}. {ctitle}",
+                           "text": _plain(ctitle) + " " + text})
+        guides.append({"slug": folder, "title": title, "tag": tag, "chapters": items})
+
+    # Change Log as a final guide with a single section.
+    cl_html, cl_text = render_changelog()
+    if cl_html:
+        guides.append({"slug": "changelog", "title": "Change Log", "tag": "cl",
+                       "chapters": [{"id": "cl-1", "number": 1, "title": "Change Log",
+                                     "html": '<h1>Change Log</h1>' + cl_html}]})
+        search.append({"id": "cl-1", "guide": "Change Log", "title": "Change Log", "text": cl_text})
+
+    nav = []
+    content = []
+    for g in guides:
+        nav.append(f'<div class="nav-guide"><button class="nav-guide-h" data-guide="{g["tag"]}">'
+                   f'{html.escape(g["title"])}</button><ul class="nav-list" data-guide="{g["tag"]}">')
+        for c in g["chapters"]:
+            nav.append(f'<li><a href="#{c["id"]}">{c["number"]}. {html.escape(c["title"])}</a></li>')
+        nav.append("</ul></div>")
+        for c in g["chapters"]:
+            content.append(
+                f'<article class="chapter" id="{c["id"]}" data-guide="{html.escape(g["title"])}">'
+                f'<div class="chapter-tools"><span class="chapter-guide">{html.escape(g["title"])}</span>'
+                f'<button class="print-btn" onclick="printChapter(\'{c["id"]}\')">⎙ Print this section</button></div>'
+                f'{c["html"]}</article>')
+
+    search_json = json.dumps(search, ensure_ascii=False)
+
+    page = (_TEMPLATE
+            .replace("/*NAV*/", "\n".join(nav))
+            .replace("/*CONTENT*/", "\n".join(content))
+            .replace("/*SEARCH_DATA*/", search_json)
+            .replace("/*COUNTS*/", f"{sum(len(g['chapters']) for g in guides)} chapters across "
+                                   f"{len(guides)} guides"))
+    return page
+
+
+# ───────────────────────── HTML/CSS/JS template ─────────────────────────
+# Content, CSS and JS are all inlined so the page is fully self-contained and works offline.
+
+_TEMPLATE = r"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IcomRigControl Manuals</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="IcomRigControl">
+<meta name="theme-color" content="#14213d">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" href="icon.svg">
+<style>
+:root{
+  --navy:#14213d; --gold:#c8a84b; --bg:#ffffff; --fg:#1a1f2b;
+  --muted:#5a6473; --line:#e2e6ec; --side:#f5f7fa; --accent:#1f4e79; --code:#f0f2f5;
+  --callout:#f7f4e9; --calloutline:#c8a84b;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#14181f; --fg:#e6e9ee; --muted:#9aa4b2; --line:#2a313c; --side:#1b212b;
+         --accent:#7fb0e0; --code:#1e242e; --callout:#232017; --calloutline:#c8a84b; }
+}
+html[data-theme="light"]{ --bg:#ffffff; --fg:#1a1f2b; --muted:#5a6473; --line:#e2e6ec; --side:#f5f7fa; --accent:#1f4e79; --code:#f0f2f5; --callout:#f7f4e9; }
+html[data-theme="dark"]{ --bg:#14181f; --fg:#e6e9ee; --muted:#9aa4b2; --line:#2a313c; --side:#1b212b; --accent:#7fb0e0; --code:#1e242e; --callout:#232017; }
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+     color:var(--fg);background:var(--bg);line-height:1.55;font-size:17px}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;align-items:center;
+       gap:12px;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top))}
+header .title{font-weight:700;font-size:17px;color:#fff;white-space:nowrap}
+header .title b{color:var(--gold)}
+#search{flex:1;min-width:0;padding:9px 12px;border-radius:8px;border:1px solid #2d3a57;background:#0f1830;
+        color:#fff;font-size:16px}
+#search::placeholder{color:#9fb0cf}
+header button.icon{background:#24324f;color:#fff;border:0;border-radius:8px;padding:9px 12px;font-size:15px;cursor:pointer}
+#menuBtn{display:none}
+.layout{display:flex;align-items:flex-start}
+#sidebar{width:320px;flex:0 0 320px;background:var(--side);border-right:1px solid var(--line);
+         height:calc(100vh - 56px);overflow:auto;position:sticky;top:56px;padding:10px 0}
+.nav-guide-h{display:block;width:100%;text-align:left;background:none;border:0;cursor:pointer;
+             font-weight:700;color:var(--accent);padding:10px 16px 6px;font-size:15px;letter-spacing:.02em}
+.nav-list{list-style:none;margin:0 0 6px;padding:0}
+.nav-list.collapsed{display:none}
+.nav-list li a{display:block;padding:5px 16px 5px 24px;color:var(--fg);text-decoration:none;font-size:14.5px;
+               border-left:3px solid transparent}
+.nav-list li a:hover{background:rgba(127,127,127,.12)}
+.nav-list li a.active{border-left-color:var(--gold);background:rgba(200,168,75,.14);font-weight:600}
+main{flex:1;min-width:0;max-width:860px;margin:0 auto;padding:24px 28px 120px}
+.chapter{scroll-margin-top:70px;border-bottom:1px solid var(--line);padding-bottom:30px;margin-bottom:10px}
+.chapter-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
+.chapter-guide{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.print-btn{background:none;border:1px solid var(--line);border-radius:7px;color:var(--accent);
+           padding:5px 10px;font-size:13px;cursor:pointer}
+.print-btn:hover{border-color:var(--accent)}
+h1{font-size:27px;color:var(--accent);margin:.2em 0 .1em;line-height:1.25}
+.subtitle{color:var(--muted);font-style:italic;margin:.1em 0 1em;font-size:16px}
+h2{font-size:21px;margin:1.3em 0 .3em;color:var(--fg);border-bottom:2px solid var(--gold);display:inline-block;padding-bottom:2px}
+h3{font-size:18px;margin:1.1em 0 .2em;color:var(--fg)}
+p{margin:.55em 0}
+ul,ol{margin:.5em 0;padding-left:1.5em}
+li{margin:.3em 0}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.9em;
+     font-family:"SF Mono",Menlo,Consolas,monospace}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow:auto}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:.8em 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:rgba(200,168,75,.16)}
+.callout{background:var(--callout);border-left:4px solid var(--calloutline);border-radius:0 8px 8px 0;
+         padding:10px 14px;margin:.8em 0}
+.callout-label{font-weight:700;color:var(--accent)}
+.callout-important{border-left-color:#c0392b}.callout-warning{border-left-color:#d08700}
+.figure{background:var(--side);border:1px dashed var(--line);border-radius:8px;padding:14px;color:var(--muted);
+        font-style:italic;margin:.8em 0;font-size:14.5px}
+figure{margin:.8em 0}figure img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+#results{position:absolute;left:0;right:0;top:56px;background:var(--bg);border-bottom:1px solid var(--line);
+         max-height:70vh;overflow:auto;z-index:15;display:none;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+#results.show{display:block}
+.result{display:block;padding:12px 18px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--fg)}
+.result:hover{background:rgba(127,127,127,.1)}
+.result .g{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.result .t{font-weight:600;color:var(--accent);margin:2px 0}
+.result .s{font-size:14px;color:var(--muted)}
+.result mark{background:var(--gold);color:#000;padding:0 2px;border-radius:2px}
+#noresults{padding:16px 18px;color:var(--muted)}
+.backdrop{display:none}
+@media (max-width:860px){
+  #menuBtn{display:inline-block}
+  #sidebar{position:fixed;top:0;left:0;height:100vh;z-index:40;transform:translateX(-100%);
+           transition:transform .2s;box-shadow:2px 0 18px rgba(0,0,0,.3);padding-top:calc(10px + env(safe-area-inset-top))}
+  #sidebar.open{transform:translateX(0)}
+  .backdrop.show{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:35}
+  main{padding:18px 16px 120px}
+}
+@media print{
+  header,#sidebar,#results,.backdrop,.chapter-tools,.nav-guide{display:none!important}
+  main{max-width:none;margin:0;padding:0}
+  .chapter{border:0;page-break-after:always}
+  body.single-print .chapter{display:none!important}
+  body.single-print .chapter.print-target{display:block!important}
+  a{color:#000;text-decoration:none}
+  h1,h2,h3{color:#000}
+}
+</style>
+</head>
+<body>
+<header>
+  <button class="icon" id="menuBtn" aria-label="Menu" onclick="toggleNav()">&#9776;</button>
+  <span class="title">Icom<b>RigControl</b> Manuals</span>
+  <input id="search" type="search" placeholder="Search all guides&#8230;" autocomplete="off" spellcheck="false">
+  <button class="icon" id="themeBtn" aria-label="Theme" onclick="toggleTheme()">&#9728;</button>
+</header>
+<div id="results"></div>
+<div class="backdrop" id="backdrop" onclick="toggleNav(false)"></div>
+<div class="layout">
+  <nav id="sidebar">
+    <div style="padding:6px 16px 10px;color:var(--muted);font-size:13px">/*COUNTS*/ &#183; fully offline</div>
+    /*NAV*/
+  </nav>
+  <main id="main">
+    /*CONTENT*/
+  </main>
+</div>
+<script>
+const SEARCH = /*SEARCH_DATA*/;
+// ----- theme -----
+function toggleTheme(){
+  const h=document.documentElement;
+  const cur=h.getAttribute('data-theme')|| (matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+  const next=cur==='dark'?'light':'dark';
+  h.setAttribute('data-theme',next);
+  try{localStorage.setItem('irc-theme',next)}catch(e){}
+}
+(function(){try{const t=localStorage.getItem('irc-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();
+// ----- mobile nav -----
+function toggleNav(force){
+  const s=document.getElementById('sidebar'),b=document.getElementById('backdrop');
+  const open=force===undefined?!s.classList.contains('open'):force;
+  s.classList.toggle('open',open);b.classList.toggle('show',open);
+}
+// collapse/expand a guide group in the sidebar
+document.querySelectorAll('.nav-guide-h').forEach(btn=>btn.addEventListener('click',()=>{
+  const list=document.querySelector('.nav-list[data-guide="'+btn.dataset.guide+'"]');
+  if(list) list.classList.toggle('collapsed');
+}));
+// close mobile nav after picking a chapter; highlight active
+document.querySelectorAll('#sidebar a').forEach(a=>a.addEventListener('click',()=>{
+  if(window.innerWidth<=860) toggleNav(false);
+}));
+// ----- active-chapter highlight on scroll -----
+const navLinks={};
+document.querySelectorAll('#sidebar a').forEach(a=>navLinks[a.getAttribute('href').slice(1)]=a);
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){
+    Object.values(navLinks).forEach(x=>x.classList.remove('active'));
+    const l=navLinks[e.target.id]; if(l){l.classList.add('active');}
+  }});
+},{rootMargin:'-60px 0px -70% 0px'});
+document.querySelectorAll('.chapter').forEach(c=>obs.observe(c));
+// ----- print one section -----
+function printChapter(id){
+  const el=document.getElementById(id); if(!el)return;
+  document.querySelectorAll('.chapter.print-target').forEach(x=>x.classList.remove('print-target'));
+  el.classList.add('print-target'); document.body.classList.add('single-print');
+  const clean=()=>{document.body.classList.remove('single-print');el.classList.remove('print-target');
+                    window.removeEventListener('afterprint',clean)};
+  window.addEventListener('afterprint',clean);
+  window.print();
+}
+// ----- search -----
+const box=document.getElementById('search'), results=document.getElementById('results');
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function snippet(text,q){
+  const i=text.toLowerCase().indexOf(q.toLowerCase());
+  if(i<0) return esc(text.slice(0,140))+'…';
+  const a=Math.max(0,i-50),b=Math.min(text.length,i+q.length+90);
+  const pre=(a>0?'…':'')+esc(text.slice(a,i));
+  const hit='<mark>'+esc(text.slice(i,i+q.length))+'</mark>';
+  const post=esc(text.slice(i+q.length,b))+(b<text.length?'…':'');
+  return pre+hit+post;
+}
+function runSearch(){
+  const q=box.value.trim();
+  if(q.length<2){results.classList.remove('show');results.innerHTML='';return;}
+  const ql=q.toLowerCase();
+  const hits=[];
+  for(const s of SEARCH){
+    const hay=(s.title+' '+s.text).toLowerCase();
+    let idx=hay.indexOf(ql), n=0;
+    while(idx>=0){n++;idx=hay.indexOf(ql,idx+ql.length);}
+    if(n>0) hits.push({s,n});
+  }
+  hits.sort((a,b)=>b.n-a.n);
+  if(!hits.length){results.innerHTML='<div id="noresults">No matches for “'+esc(q)+'”.</div>';
+                   results.classList.add('show');return;}
+  results.innerHTML=hits.slice(0,40).map(h=>
+    '<a class="result" href="#'+h.s.id+'"><div class="g">'+esc(h.s.guide)+'</div>'+
+    '<div class="t">'+esc(h.s.title)+'</div><div class="s">'+snippet(h.s.text,q)+'</div></a>').join('');
+  results.classList.add('show');
+}
+box.addEventListener('input',runSearch);
+results.addEventListener('click',e=>{if(e.target.closest('.result')){results.classList.remove('show');box.value='';}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){results.classList.remove('show');}});
+// register service worker for offline (no-op when opened as a local file)
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
+"""
+
+_MANIFEST = """{
+  "name": "IcomRigControl Manuals",
+  "short_name": "IRC Manuals",
+  "description": "All IcomRigControl guides in one offline, searchable reader.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#14213d",
+  "theme_color": "#14213d",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
+"""
+
+# Simple, dependency-free navy+gold "book + signal" icon.
+_ICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="96" fill="#14213d"/>
+<rect x="150" y="120" width="220" height="272" rx="14" fill="#f5f7fa"/>
+<rect x="150" y="120" width="34" height="272" rx="14" fill="#c8a84b"/>
+<rect x="208" y="168" width="130" height="16" rx="8" fill="#14213d"/>
+<rect x="208" y="206" width="130" height="12" rx="6" fill="#5a6473"/>
+<rect x="208" y="236" width="104" height="12" rx="6" fill="#5a6473"/>
+<rect x="208" y="266" width="130" height="12" rx="6" fill="#5a6473"/>
+<g fill="none" stroke="#c8a84b" stroke-width="13" stroke-linecap="round">
+<path d="M300 300 q28 28 0 56"/><path d="M324 282 q52 46 0 92"/>
+</g>
+<circle cx="292" cy="328" r="11" fill="#c8a84b"/>
+</svg>
+"""
+
+_SW = """// Offline cache for the IcomRigControl Manuals reader.
+const CACHE='irc-manuals-v1';
+const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg'];
+self.addEventListener('install',e=>{self.skipWaiting();
+  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).catch(()=>{}));});
+self.addEventListener('activate',e=>{e.waitUntil(
+  caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
+self.addEventListener('fetch',e=>{
+  if(e.request.method!=='GET')return;
+  e.respondWith(
+    fetch(e.request).then(r=>{const cp=r.clone();
+      caches.open(CACHE).then(c=>c.put(e.request,cp)).catch(()=>{});return r;})
+    .catch(()=>caches.match(e.request).then(m=>m||caches.match('./index.html'))));
+});
+"""
+
+
+def main():
+    out = os.path.join(HERE, "reader")
+    if "--out" in sys.argv:
+        out = sys.argv[sys.argv.index("--out") + 1]
+    os.makedirs(out, exist_ok=True)
+    page = build()
+    with open(os.path.join(out, "index.html"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(page)
+    with open(os.path.join(out, "manifest.webmanifest"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(_MANIFEST)
+    with open(os.path.join(out, "icon.svg"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(_ICON)
+    with open(os.path.join(out, "service-worker.js"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(_SW)
+    size = os.path.getsize(os.path.join(out, "index.html"))
+    print(f"OK — reader written to {out}  (index.html {size//1024} KB)")
+
+
+if __name__ == "__main__":
+    main()

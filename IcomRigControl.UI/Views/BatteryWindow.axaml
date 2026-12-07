@@ -1,0 +1,63 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:IcomRigControl.UI.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="460" d:DesignHeight="520"
+        x:Class="IcomRigControl.UI.Views.BatteryWindow"
+        x:DataType="vm:BatteryViewModel"
+        Title="IC-705 Battery / Power"
+        Width="460" Height="520"
+        Background="#1a1a1a">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="16" Spacing="12">
+
+            <TextBlock Text="IC-705 Battery / Power" Foreground="#88ccff" FontSize="16" FontWeight="Bold"/>
+            <TextBlock Text="What the IC-705 reports over its control cable: whether it is running on external power or its battery pack, and the live supply voltage. The low-voltage warning applies only while on battery."
+                       Foreground="Gray" FontSize="11" TextWrapping="Wrap"/>
+
+            <!-- Power source -->
+            <Border Background="#0d0d0d" CornerRadius="6" Padding="12">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="Power source" Foreground="#e0e0e0" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding PowerSourceText}" Foreground="#00ff88"
+                               FontFamily="Courier New" FontSize="18"/>
+                    <Button Content="Refresh" Command="{Binding RefreshCommand}"
+                            Background="#3a6ea5" Foreground="White" Padding="12,5" HorizontalAlignment="Left"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Voltage -->
+            <Border Background="#0d0d0d" CornerRadius="6" Padding="12">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="Supply voltage (live)" Foreground="#e0e0e0" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding VoltageText}" Foreground="#00ff88"
+                               FontFamily="Courier New" FontSize="26" FontWeight="Bold"/>
+                    <TextBlock Text="⚠ Battery low — charge or swap the pack."
+                               Foreground="#ff5555" FontWeight="Bold" FontSize="14"
+                               IsVisible="{Binding IsLowBattery}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Low-voltage threshold -->
+            <Border Background="#0d0d0d" CornerRadius="6" Padding="12">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="Low-battery warning level" Foreground="#e0e0e0" FontWeight="Bold"/>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <NumericUpDown Value="{Binding LowVoltageThreshold}" Minimum="3" Maximum="15"
+                                       Increment="0.1" FormatString="0.0" Width="120"/>
+                        <TextBlock Text="volts" Foreground="Gray" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <TextBlock Text="The IC-705's BP-272 pack is nominally 7.4 V; it warns on the radio near 6.3 V. 6.5 V is a sensible early heads-up."
+                               Foreground="#8a8a8a" FontSize="11" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="{Binding Status}" Foreground="Gray" FontSize="11" TextWrapping="Wrap"/>
+
+            <TextBlock Text="Why there is no &quot;hours remaining&quot; or percent: the IC-705 does not send its battery charge level over the control cable — only the power source and voltage. A runtime estimate would need the live current draw, which is not reliably available, so showing one would be a guess. This window sticks to what the radio actually measures."
+                       Foreground="#6a6a6a" FontSize="10" TextWrapping="Wrap"/>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

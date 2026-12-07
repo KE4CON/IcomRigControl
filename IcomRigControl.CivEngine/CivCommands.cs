@@ -149,6 +149,12 @@ public static class CivCommands
     // All item numbers and value codes grounded on the IC-705 CI-V Reference GPS Set
     // table (pp. 18-21), never guessed.
     public const byte GpsSetSub        = 0x05; // 1A 05: the GPS Set menu group
+    // 1A 0B: read the type of power supply the radio is running on, based on the current
+    // voltage (00 = External power supply, 01 = Battery pack). Grounded on the IC-705 CI-V
+    // Reference (Cmd 1A, Sub 0B, p.15), not assumed. Meaningful chiefly on the IC-705.
+    public const byte PowerSourceSub   = 0x0B;
+    public const byte PowerSourceExternal = 0x00;
+    public const byte PowerSourceBattery  = 0x01;
     public const byte GpsItemHi        = 0x02; // every GPS-Set item below is 02 xx
     public const byte GpsSelectLo      = 0x81; // 1A 05 0281: GPS Select (00=OFF,01=ON,02=Manual)
     public const byte GpsManualPosLo   = 0x86; // 1A 05 0286: Manual Position (lat5 lon6 alt4)

@@ -8,6 +8,28 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-07
 
+### IC-705 battery and power monitor (Wave 3)
+
+A new **IC-705 Battery** window (TOOLS & SETUP menu, shown only when the radio is set to the
+IC-705) reports what the radio actually tells us about its power — honestly, with nothing invented:
+
+- **Power source** — whether the radio is on an **external power supply** or its **battery pack**
+  (CI-V command `1A 0B`), with a **Refresh** button.
+- **Supply voltage (live)** — the radio's supply voltage, updating continuously from the meter poll.
+- **Low-battery warning** — a red warning when, **on battery**, the voltage falls to or below a level
+  you set (default 6.5 V). On an external supply (near 13.8 V) no warning shows — the warning only
+  makes sense against a discharging battery.
+- **No percent, no "hours remaining" — on purpose.** The IC-705 does not send its charge level over
+  the cable, and a figure guessed from voltage alone (or from an assumed current draw) could mislead
+  in the field. The window shows only what the radio truly measures.
+
+Also corrected the supply-voltage scaling for **all** radios to the reference's real calibration
+(16 V at raw 241, not 255), so the main dashboard's always-visible **SUPPLY** meter tile — which
+already shows the voltage on the IC-7300/MK2 too — now reads true volts. Command and voltage scale
+grounded on the official IC-705 CI-V reference, not assumed. Pure `PowerSource` state + event on the
+`Transceiver`; 4 new tests plus corrected voltage tests; full suite green, 0-warning build, no new
+dependencies. User Manual new chapter (IC-705 Battery and Power). _(PR #83)_
+
 ### ICS 217A — Communications Resource Availability Worksheet (Wave 3)
 
 Go-Kit Banks now bridges, both directions, to the **ICS 217A** radio-resource worksheet — the

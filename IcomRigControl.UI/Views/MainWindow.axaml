@@ -206,6 +206,8 @@
                     <MenuItem Header="Scheduler" Command="{Binding OpenSchedulerCommand}"/>
                     <MenuItem Header="HF APRS" Command="{Binding OpenAprsReceiveCommand}"/>
                     <MenuItem Header="Backup &amp; Restore" Command="{Binding OpenBackupRestoreCommand}"/>
+                    <MenuItem Header="IC-705 Battery" Command="{Binding OpenBatteryCommand}"
+                              IsVisible="{Binding IsIc705}"/>
                     <MenuItem Header="Settings" Command="{Binding OpenSettingsCommand}"/>
                 </MenuItem>
             </Menu>

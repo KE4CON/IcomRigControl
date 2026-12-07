@@ -132,6 +132,6 @@
       "**\"My D-STAR channel was skipped.\"** D-STAR (DV) works only on the IC-705. On the IC-7300/MK2 it is left out, which the import report notes.",
       "**\"Importing my 217A PDF found nothing.\"** The PDF must be a fillable form (with real form fields), not a scan or a flattened printout. Export the worksheet from your spreadsheet as **CSV** instead — that's the reliable path (template at samples/ICS-217A-template.csv)."
     ]},
-    {"p": "The next chapter begins the reference section, starting with the complete Settings reference."}
+    {"p": "The next chapter covers the IC-705 battery and power monitor; after it begins the reference section, starting with the complete Settings reference."}
   ]
 }

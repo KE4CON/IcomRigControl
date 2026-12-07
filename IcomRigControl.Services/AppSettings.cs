@@ -226,6 +226,12 @@ public class AppSettings
     public double WsprBaseToneHz { get; set; } = 1500;
     public bool WsprAlignToEvenMinute { get; set; } = true;
 
+    // IC-705 battery monitor: the supply voltage (volts) at or below which the battery readout
+    // warns, while the radio is on its battery pack. Only meaningful on battery (on an external
+    // supply the voltage sits near 13.8 V and no warning shows). Default 6.5 V suits the stock
+    // 2-cell Li-ion pack; set it to suit your battery. (For a push/voice alarm, use Alerts.)
+    public double BatteryLowVoltage { get; set; } = 6.5;
+
     // Station-ID reminder (FCC §97.119 — identify at least every 10 minutes).
     public bool IdTimerEnabled { get; set; } = false;
     public int IdTimerMinutes { get; set; } = 10;

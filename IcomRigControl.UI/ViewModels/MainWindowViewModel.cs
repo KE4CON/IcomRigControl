@@ -797,6 +797,15 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     }
 
     [RelayCommand]
+    private void OpenBandmap()
+    {
+        var vm = new BandmapViewModel(_transceiver, _settingsService, _qsoLogger);
+        var window = new Views.BandmapWindow { DataContext = vm };
+        window.Closed += async (_, _) => await vm.DisposeAsync(); // close the cluster connection + timer
+        window.Show();
+    }
+
+    [RelayCommand]
     private void OpenAwards()
     {
         var awardsViewModel = new AwardsViewModel(_qsoLogger, _settingsService, _ctyService);

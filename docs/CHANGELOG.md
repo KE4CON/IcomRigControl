@@ -8,6 +8,20 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-06
 
+### Band Map (Wave 2)
+
+A new **Band Map** window (DX & PROPAGATION menu) shows DX-cluster spots laid out by
+**frequency** around your dial — lowest at the top, your VFO marked, and the spot nearest your
+dial highlighted in green — so you can see who is where on the band and click **Tune** to jump
+there. It complements the DX Cluster window (which lists spots newest-first): the Band Map is
+frequency-ordered, one band at a time, and spots age out after about 30 minutes so it stays
+current. **Follow radio** (on by default) tracks whatever band you're tuned to; turn it off to
+pin a band from the picker. New ones (DXCC countries not yet in your log) are flagged with a gold
+★. It makes its own cluster connection using the same saved login as the DX Cluster window, so
+either or both can be open. Built on a pure, unit-tested `Bandmap` core (frequency sort, one
+entry per callsign with newest-wins, 30-minute aging, nearest-to-dial). New User Manual chapter 50
+(reference chapters renumbered 50–55 → 51–56). _(PR to follow)_
+
 ### FT8 traffic monitor (Wave 2)
 
 A live **FT8 Traffic** monitor added to the DX & PROPAGATION menu. It listens to WSJT-X's own

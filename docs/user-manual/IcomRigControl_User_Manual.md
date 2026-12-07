@@ -156,7 +156,8 @@ Here is every item, by menu, and the chapter that covers it. Two of them — **D
 | DECODE & KEYER | Keyer | The CW keyer and voice-memory sender |
 | DECODE & KEYER | D-STAR (IC-705) | D-STAR digital-voice setup and monitoring |
 | DECODE & KEYER | GPS / D-PRS (IC-705) | GPS position and D-PRS stations |
-| DX & PROPAGATION | DX Cluster | DX spots, band map, and posting |
+| DX & PROPAGATION | DX Cluster | DX spots (newest first) and posting |
+| DX & PROPAGATION | Band Map | DX spots laid out by frequency, click to tune |
 | DX & PROPAGATION | FT8 Traffic | Live FT8 decodes from WSJT-X |
 | DX & PROPAGATION | Propagation | Solar and band-condition data |
 | DX & PROPAGATION | Grey Line | Sunrise/sunset DX timing |
@@ -6202,10 +6203,125 @@ FT8 works differently from voice: in WSJT-X your radio's dial stays parked on a 
 - **"The country (Entity) looks wrong."** The entity is guessed from the callsign prefix and isn't perfect for portable or unusual calls. Use the **QRZ** button for the authoritative location.
 - **"WSJT-X and IcomRigControl are on different computers."** Point WSJT-X's **UDP Server** at the other computer's network address (or use a multicast group), and make sure your firewall allows that UDP port. On the same computer, the default localhost setting just works.
 
+The next chapter covers the Band Map — the DX spots laid out by frequency around your dial.
+
+
+# 50. The Band Map
+
+*See the DX spots laid out by frequency around your dial — who is where on the band right now — and click any of them to jump straight there.*
+
+> **In a nutshell** — Open the **Band Map** from the **DX & PROPAGATION** menu and click **Connect** (it reuses the same cluster login you set in the DX Cluster window). Stations spotted on your band appear in a list ordered by **frequency** — lowest at the top — with your dial marked and the nearest spot highlighted in green. Click **Tune** on any line to jump the radio there. Leave **Follow radio** on and the map always shows whatever band you're tuned to.
+
+
+## What the Band Map Is
+
+A **band map** is a picture of the band organized by **frequency**: it shows every station that has been spotted, stacked from the low edge of the band at the top to the high edge at the bottom, with your own dial frequency marked among them. At a glance you can see who is calling just above you, who is just below, and where the band is busy or quiet — then click a station to tune straight to it.
+
+The spots come from a **DX cluster** — a shared internet service where operators (and automated receivers) post the stations they hear, each with a frequency and callsign. IcomRigControl connects to the cluster, collects those posts, and arranges them by frequency for the band you're on. A **DX** spot is simply a report that 'this station was heard on this frequency just now.'
+
+The Band Map is a receive-and-tune tool: it reads spots and, when you click one, it tunes your radio. It never transmits on its own.
+
+
+## How It Differs from the DX Cluster List
+
+The **DX Cluster** window (its own chapter) and the Band Map use the same spots but show them differently, and they are good for different things:
+
+|  | DX Cluster window | Band Map |
+| --- | --- | --- |
+| Order | Newest spot first (by time) | By frequency, low to high |
+| Best for | Seeing what was just posted | Seeing who is where on the band |
+| Your dial | Not shown | Marked, with the nearest spot highlighted |
+| Bands | All bands mixed together | One band at a time (usually your current one) |
+| Spot age | Kept until you clear it | Fades out after about 30 minutes |
+
+You can run both at once — the Band Map makes its own cluster connection — but most of the time the Band Map alone is the quicker way to find a station to work on the band you're on.
+
+
+## Opening the Band Map
+
+On the dashboard, open the **DX & PROPAGATION** menu and click **Band Map**. A window titled **Band Map** opens and stays open beside the dashboard, so your meters and waterfall remain in view.
+
+> _[Figure: The Band Map window: the cluster Host/Port/Login row with Connect, Disconnect and Clear across the top; a 'Follow radio' toggle, a Band picker and the gold VFO readout on the next line; and the frequency-ordered spot list below, with one row highlighted green as the nearest to the dial]_
+
+
+## Connecting to a Cluster
+
+The Band Map shares the **same cluster login you already set** in the DX Cluster window, so the **Host**, **Port**, and **Login call** boxes are pre-filled. If you've never used the DX Cluster window, fill them in here — the values are saved and shared between the two windows.
+
+1. Check the **Host** (for example `dxc.nc7j.com`) and **Port** (a typical cluster uses 23 or 7373). If you need a cluster to try, the DX Cluster window has a ready-made list you can pick from; whatever you choose there appears here.
+2. Put your **Login call** — your own callsign — in the last box. Clusters require it to let you in.
+3. Click **Connect**. The status line at the bottom reports the connection and login. Spots begin arriving within a few seconds on an active band.
+4. Click **Disconnect** when you're done, or just close the window — closing it drops the connection automatically.
+
+> **Where the spots come from matters.** — An ordinary DX cluster carries spots that people type in by hand. A **Reverse Beacon Network (RBN)** node, by contrast, is fed by automatic receivers that report every CW, RTTY, or FT8 signal they decode — so an RBN node fills the map far more densely and is excellent for seeing real-time activity. You pick which to use by the Host/Port; the ready-made list in the DX Cluster window includes both kinds.
+
+
+## A Tour of the Window
+
+From top to bottom, the controls are:
+
+| Control | What it does |
+| --- | --- |
+| **Host** / **Port** / **Login call** | The DX cluster to connect to and the callsign you log in with. Shared with the DX Cluster window and saved for next time. |
+| **Connect** / **Disconnect** | Open or close the connection to the cluster. |
+| **Clear** | Empties the map. (New spots keep arriving while connected.) |
+| **Follow radio** | When on (the default), the map automatically shows whichever band your radio is tuned to. Turn it off to pin the map to one band of your choosing. |
+| **Band** | Picks which band to show. Enabled only when Follow radio is off. |
+| **VFO** readout (gold) | Your radio's current dial frequency and band — the reference the map is built around. (**VFO** stands for Variable Frequency Oscillator, radio shorthand for 'the frequency the radio is tuned to.') |
+| Spot list | The band map itself — one row per spotted station, ordered by frequency. |
+| Status line (green) | Plain-language messages about the connection. |
+
+
+## Following the Radio, or Picking a Band
+
+With **Follow radio** on, you never have to think about which band to show — tune the radio and the map follows, instantly switching to the new band's spots. This is the normal way to use it: the map always reflects where you're operating.
+
+Turn **Follow radio** off when you want to study a different band than the one you're on — for example, to see whether 15 meters is open while you listen on 20. The **Band** picker then lets you choose any band from 160 meters up to 70 centimeters, and the map stays on your choice until you change it or turn Follow radio back on.
+
+
+## Reading the Map
+
+Each row is one spotted station. The columns are:
+
+| Column | What it means |
+| --- | --- |
+| **kHz** | The station's frequency in kilohertz. Rows are sorted by this, lowest at the top. |
+| **Δ kHz** | How far the station is from your dial, with a sign: **+** means above your frequency, **-** means below. (The Greek letter **Δ**, delta, is math shorthand for 'the difference.') A spot at +3.5 is 3.5 kHz above where you're tuned. |
+| **DX** | The spotted station's callsign. A gold **★** in front marks a **new one** — a DXCC country you haven't worked yet (see below). |
+| **Comment** | Whatever the spotter typed — often the mode, a signal note, or a special-event name. |
+| **Spotter** | The callsign of whoever posted the spot (or the automatic node that heard it). |
+| **Tune** button | Jumps the radio to that station's frequency. See the next section. |
+
+The row shaded **green** is the spot closest to your current dial frequency — 'where you are' on the map. As you tune, the green highlight moves to follow you, so you can always see which spot you're nearest and what's just above and below it.
+
+> **The ★ means a country you still need.** — A gold **★** marks a spot whose **DXCC** entity isn't in your log yet. **DXCC** is the ARRL's **DX Century Club** — the standard list of the world's ~340 countries and territories that hams try to work them all. The Band Map checks each spot's country against this program's own QSO log; if you've never logged that country, it flags the spot as a 'new one' worth chasing. (The check uses this app's log; the DX Cluster window can additionally check your Ham Radio Deluxe history.)
+
+
+## Tuning to a Spot
+
+To work a station on the map, click the **Tune** button on its row. The radio immediately moves to that frequency (this is called a **QSY**, the old telegraph shorthand for 'change frequency'), and the status line confirms the station and frequency. The green 'nearest' highlight jumps to that row because your dial is now right on it.
+
+> **Tuning doesn't change your mode.** — The Tune button sets the **frequency** only; it does not switch the radio's mode. If the spot is a CW or digital signal and you're in a voice mode (or the reverse), set the correct mode on the dashboard or the front panel after tuning. Tuning never transmits — it only changes where the radio is listening.
+
+
+## How Spots Age Out
+
+A band map is only useful if it shows who is on the band **now**, so spots don't pile up forever. About every half minute the Band Map drops any spot older than roughly **30 minutes**, so stale reports quietly disappear and the map keeps reflecting current activity. If the same station is spotted again — including at a new frequency because they moved — the map updates that station's single row rather than adding a duplicate, so each callsign appears once, at its latest reported frequency. The **N on band** count at the bottom tells you how many stations are currently on the map for the shown band.
+
+
+## Troubleshooting
+
+- **"No spots appear."** First make sure you clicked **Connect** and the status line shows you're connected and logged in. Then check that spots are actually being posted for your band — a quiet band (or the dead of night on the high bands) simply has few spots. Switch **Follow radio** off and pick a busy band like 20 meters to confirm the connection is working.
+- **"It won't connect."** Check the **Host** and **Port** are right (try a different cluster from the DX Cluster window's list) and that your **Login call** is filled in. A firewall or network that blocks the cluster's port will also stop the connection; the status line shows the error.
+- **"The map is empty even though I'm connected."** You may be on a band with no current spots, or Follow radio has put you on a band (or a frequency the app reads as an unknown band) with nothing posted. Turn Follow radio off and choose 20 or 40 meters to see activity.
+- **"A station is shown at the wrong frequency."** The map shows the most recent spot for each callsign. If a station moved and someone re-spotted them, the row updates to the new frequency; until that happens it shows the last known one. Clusters also occasionally carry a mistyped spot — the Comment and Spotter columns help you judge.
+- **"The green highlight isn't on the station I'm hearing."** The green row is the spot nearest your **dial** frequency, which isn't always the station you're listening to (especially with several signals close together). Use the **Δ kHz** column to see exactly how far each spot is from your dial.
+- **"Tune moved the frequency but I hear nothing."** The mode may be wrong for that signal — Tune changes frequency only. Set the correct mode (CW, USB/LSB, or a digital mode) and check your filter width.
+
 The next chapter begins the reference section, starting with the complete Settings reference.
 
 
-# 50. Settings Reference
+# 51. Settings Reference
 
 *Every setting in the Settings window, what it does, and what to enter — in one place.*
 
@@ -6379,7 +6495,7 @@ All settings are kept in a single file, **settings.json**, in **Documents → Ic
 The next chapter is a consolidated Troubleshooting & FAQ covering the whole program.
 
 
-# 51. Troubleshooting & FAQ
+# 52. Troubleshooting & FAQ
 
 *The whole program's common problems and questions, gathered in one place.*
 
@@ -6483,7 +6599,7 @@ Find the area your problem falls under and scan its entries — each is a sympto
 The next chapter is a glossary of the ham-radio and program terms used throughout this manual.
 
 
-# 52. Glossary
+# 53. Glossary
 
 *Plain-language definitions of the ham-radio and program terms used in this manual.*
 
@@ -6599,7 +6715,7 @@ The entries are grouped by subject so related terms sit together. Each definitio
 The next chapter covers keyboard and navigation — how to get around the program by keyboard and mouse.
 
 
-# 53. Keyboard & Navigation Reference
+# 54. Keyboard & Navigation Reference
 
 *How to get around the program — honestly, what the keyboard does and doesn't do.*
 
@@ -6692,7 +6808,7 @@ Because the program uses standard UI controls, it inherits your operating system
 The next chapter covers where the program keeps its files, and how to back them up.
 
 
-# 54. Files, Folders & Backups
+# 55. Files, Folders & Backups
 
 *Where the program keeps everything, and how to keep it safe.*
 
@@ -6788,7 +6904,7 @@ A complete backup is simple: copy the whole **Documents → IcomRigControl** fol
 The final chapter lists the open-source components the program is built on, and the credits.
 
 
-# 55. Licenses & Credits
+# 56. Licenses & Credits
 
 *The open-source components the program is built on, the services it uses, and the acknowledgments.*
 

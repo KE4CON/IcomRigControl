@@ -60,6 +60,15 @@ public class AppSettings
     public string CabrilloCategoryOperator { get; set; } = "SINGLE-OP";
     public string CabrilloCategoryPower { get; set; } = "LOW";
 
+    // ── ICS forms export defaults (ICS Forms window) ────────────────────
+    // The incident-specific header values for the ICS 309 / 214 / 213 EMCOMM
+    // forms, remembered between sessions so the operator doesn't retype them.
+    // Editable on the form each time; operator-supplied, never guessed.
+    public string IcsIncidentName { get; set; } = "";
+    public string IcsOperatorName { get; set; } = "";
+    public string IcsPosition { get; set; } = "";
+    public string IcsHomeAgency { get; set; } = "";
+
     // ── Phase 9: Radio connection mode ──────────────────────────────────
     /// "Demo" (default, no hardware needed), "Serial" (local USB-connected
     /// radio), or "Remote" (connect over TCP to a CivTcpServer, e.g. a Pi

@@ -8,6 +8,32 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-06
 
+### ICS forms export — ICS 309, ICS 214, and ICS 213 (Wave 3)
+
+A new **ICS Forms (EMCOMM)** window (LOGGING menu) turns this program's own contact log into the
+standard emergency-communications paperwork, and composes a general message:
+
+- **ICS 309 Communications Log** — one row per radio contact (Date/Time · From · To · Subject),
+  built automatically from your QSOs. The traditional ARES/RACES/ACS communications log.
+- **ICS 214 Activity Log** — the official FEMA NIMS form; each contact becomes a "Notable
+  Activities" entry, with the numbered header fields (Incident Name, Operational Period, Name,
+  ICS Position, Home Agency) and the "Prepared by" footer.
+- **ICS 213 General Message** — the official FEMA NIMS single-message form you compose (To, From,
+  Subject, Message, Approved by), printed in the ten-block order with blank Reply/Replied-by lines.
+
+Each form shows a live fixed-width Preview and saves as plain **text** (to print) or **CSV** (to
+open in a spreadsheet or paste into an agency's own template). The two log forms can be limited to
+an **operational period** (UTC From/To), or cover the whole log. All header/message values are
+operator-supplied and remembered between sessions — the app never invents an incident name or a
+time. Receive-only: it reads the log and writes a file, never touching the radio.
+
+The ICS 214 and ICS 213 field names and column headers were taken verbatim from the official FEMA
+NIMS ICS Forms booklet (never-guess rule); the ICS 309 follows the layout the widely-used ARES/
+RACES and Winlink copies agree on (it is an amateur form, not a current federal one). Built on
+three pure, unit-tested exporters (`Ics309Exporter`, `Ics214Exporter`, `Ics213Message`) — 15 tests.
+New settings `IcsIncidentName` / `IcsOperatorName` / `IcsPosition` / `IcsHomeAgency`. New User
+Manual chapter 51 (reference chapters renumbered 51–56 → 52–57). _(PR to follow)_
+
 ### Band Map (Wave 2)
 
 A new **Band Map** window (DX & PROPAGATION menu) shows DX-cluster spots laid out by

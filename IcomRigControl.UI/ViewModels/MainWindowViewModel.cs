@@ -820,6 +820,13 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
         new Views.LogAnalyticsWindow { DataContext = vm }.Show();
     }
 
+    [RelayCommand]
+    private void OpenIcsForms()
+    {
+        var vm = new IcsFormsViewModel(_qsoLogger, _settingsService);
+        new Views.IcsFormsWindow { DataContext = vm }.Show();
+    }
+
     /// Speak the current frequency, mode, and signal on demand (the "Announce" button).
     /// Temporarily honors the master switch via the announcer; if voice is off, this is
     /// a no-op, so it's safe to leave on the toolbar.

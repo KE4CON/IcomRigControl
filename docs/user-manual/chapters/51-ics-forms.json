@@ -138,6 +138,6 @@
       "**\"The agency uses a different ICS 309 layout.\"** The ICS 309 isn't a single federal form, so templates vary. Save as CSV and copy the rows into the agency's own template, or hand over the text version — the information is the same.",
       "**\"The CSV looks jumbled in a text editor.\"** A CSV is meant for a spreadsheet, not a text editor. Open it in Excel, Numbers, Google Sheets, or LibreOffice and it lines up into columns. For something to read on screen, use **Save as Text…** instead."
     ]},
-    {"p": "The next chapter begins the reference section, starting with the complete Settings reference."}
+    {"p": "The next chapter covers Net Control — running a directed net, taking check-ins, and turning the roster into these same ICS forms."}
   ]
 }

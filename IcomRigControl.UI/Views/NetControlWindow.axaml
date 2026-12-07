@@ -1,0 +1,153 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:IcomRigControl.UI.ViewModels"
+        xmlns:s="using:IcomRigControl.Services"
+        mc:Ignorable="d" d:DesignWidth="760" d:DesignHeight="760"
+        x:Class="IcomRigControl.UI.Views.NetControlWindow"
+        x:DataType="vm:NetControlViewModel"
+        x:Name="Root"
+        Title="Net Control"
+        Width="760" Height="780"
+        Background="#1a1a1a">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto,Auto" Margin="16">
+
+        <!-- Title -->
+        <StackPanel Grid.Row="0" Spacing="4" Margin="0,0,0,10">
+            <TextBlock Text="Net Control" Foreground="White" FontWeight="Bold" FontSize="20"/>
+            <TextBlock Foreground="#b0b0b0" TextWrapping="Wrap" FontSize="12"
+                       Text="Run a directed net: take check-ins, track priority and traffic, call stations in turn, and export the net as a plain-text/CSV report or an ICS 309 communications log. This window never transmits."/>
+        </StackPanel>
+
+        <!-- Net header -->
+        <Border Grid.Row="1" Background="#0d0d0d" CornerRadius="6" Padding="12" Margin="0,0,0,10">
+            <StackPanel Spacing="8">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="Net name" Foreground="Gray" Width="90" VerticalAlignment="Center"/>
+                    <TextBox Text="{Binding NetName}" Width="300" PlaceholderText="e.g. Tuesday Night ARES Net"/>
+                    <TextBlock Text="NCO call" Foreground="Gray" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                    <TextBox Text="{Binding NetControlCall}" Width="120" PlaceholderText="KE4CON"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Content="Save net details" Command="{Binding SaveHeaderCommand}"
+                            Background="#2a2a2a" Foreground="White" Padding="12,6"/>
+                    <Button Content="Start new net (clear roster)" Command="{Binding StartNewNetCommand}"
+                            Background="#2a2a2a" Foreground="White" Padding="12,6"/>
+                </StackPanel>
+                <Expander Header="Preamble &amp; closing scripts (read on air)" Foreground="#b0b0b0">
+                    <StackPanel Spacing="6" Margin="0,6,0,0">
+                        <TextBlock Text="Preamble" Foreground="Gray" FontSize="12"/>
+                        <TextBox Text="{Binding Preamble}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="60"
+                                 PlaceholderText="What the NCO reads to open the net."/>
+                        <TextBlock Text="Closing" Foreground="Gray" FontSize="12"/>
+                        <TextBox Text="{Binding Closing}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="48"
+                                 PlaceholderText="What the NCO reads to close the net."/>
+                        <TextBlock Text="Click “Save net details” to keep these scripts for next time."
+                                   Foreground="Gray" FontSize="11"/>
+                    </StackPanel>
+                </Expander>
+            </StackPanel>
+        </Border>
+
+        <!-- Add check-in -->
+        <Border Grid.Row="2" Background="#0d0d0d" CornerRadius="6" Padding="12" Margin="0,0,0,10">
+            <StackPanel Spacing="8">
+                <TextBlock Text="Take a check-in" Foreground="White" FontWeight="Bold"/>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBox Text="{Binding NewCall}" Width="120" PlaceholderText="Call"
+                             ToolTip.Tip="The checking-in station's callsign"/>
+                    <TextBox Text="{Binding NewName}" Width="130" PlaceholderText="Name"/>
+                    <TextBox Text="{Binding NewLocation}" Width="150" PlaceholderText="Location"/>
+                    <ComboBox ItemsSource="{Binding Priorities}" SelectedItem="{Binding NewPriority}" Width="110"
+                              ToolTip.Tip="Priority: Routine, Welfare, Priority, or Emergency"/>
+                    <ToggleButton Content="Traffic" IsChecked="{Binding NewHasTraffic}" Padding="10,6"
+                                  ToolTip.Tip="The station has formal traffic (messages) to pass">
+                        <ToggleButton.Styles>
+                            <Style Selector="ToggleButton:checked /template/ ContentPresenter">
+                                <Setter Property="Background" Value="#6a4a10"/>
+                                <Setter Property="TextBlock.Foreground" Value="#ffe0a0"/>
+                            </Style>
+                            <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
+                                <Setter Property="Background" Value="#3a3a3a"/>
+                            </Style>
+                            <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
+                                <Setter Property="Background" Value="#7a5a20"/>
+                            </Style>
+                        </ToggleButton.Styles>
+                    </ToggleButton>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBox Text="{Binding NewComment}" Width="420" PlaceholderText="Comment (optional) — e.g. two messages for the EOC"/>
+                    <Button Content="Add check-in" Command="{Binding AddCheckInCommand}"
+                            Background="#2a3a5a" Foreground="White" Padding="16,6" FontWeight="Bold"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Roster -->
+        <ScrollViewer Grid.Row="3">
+            <ItemsControl ItemsSource="{Binding CheckIns}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="s:NetCheckIn">
+                        <Border Background="#0d0d0d" CornerRadius="6" Padding="10" Margin="0,0,0,6">
+                            <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto">
+                                <!-- Priority badge -->
+                                <Border Grid.Column="0" CornerRadius="4" Padding="8,4" MinWidth="86"
+                                        VerticalAlignment="Center" Margin="0,0,10,0"
+                                        Background="{Binding Priority, Converter={x:Static vm:NetPriorityBrushConverter.Instance}}">
+                                    <TextBlock Text="{Binding Priority, Converter={x:Static vm:NetPriorityLabelConverter.Instance}}"
+                                               Foreground="White" FontWeight="Bold" FontSize="11"
+                                               HorizontalAlignment="Center"/>
+                                </Border>
+                                <!-- Call + details -->
+                                <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Callsign}" Foreground="White" FontWeight="Bold" FontSize="16"/>
+                                    <TextBlock Foreground="#b0b0b0" FontSize="12"
+                                               Text="{Binding Converter={x:Static vm:NetCheckInSummaryConverter.Instance}}"/>
+                                </StackPanel>
+                                <!-- Called -->
+                                <Button Grid.Column="2" Margin="0,0,6,0" Padding="12,6"
+                                        Content="{Binding Acknowledged, Converter={x:Static vm:NetAckTextConverter.Instance}}"
+                                        Command="{Binding #Root.((vm:NetControlViewModel)DataContext).ToggleAckCommand}"
+                                        CommandParameter="{Binding}"
+                                        Background="#1a3a1a" Foreground="#b0ffb0"/>
+                                <!-- Log QSO -->
+                                <Button Grid.Column="3" Margin="0,0,6,0" Padding="10,6" Content="Log QSO"
+                                        Command="{Binding #Root.((vm:NetControlViewModel)DataContext).LogQsoCommand}"
+                                        CommandParameter="{Binding}"
+                                        Background="#2a2a2a" Foreground="White"/>
+                                <!-- Remove -->
+                                <Button Grid.Column="4" Padding="10,6" Content="Remove"
+                                        Command="{Binding #Root.((vm:NetControlViewModel)DataContext).RemoveCommand}"
+                                        CommandParameter="{Binding}"
+                                        Background="#3a1a1a" Foreground="#ffb0b0"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <!-- Summary + export -->
+        <Border Grid.Row="4" Background="#0d0d0d" CornerRadius="6" Padding="12" Margin="0,10,0,0">
+            <StackPanel Spacing="8">
+                <TextBlock Text="{Binding Summary}" Foreground="#88ccff" FontWeight="Bold" FontSize="13" TextWrapping="Wrap"/>
+                <WrapPanel>
+                    <Button Content="Save net report (text)" Click="OnSaveReportTextClick"
+                            Background="#2a3a5a" Foreground="White" Padding="12,6" Margin="0,0,8,8"/>
+                    <Button Content="Save net report (CSV)" Click="OnSaveReportCsvClick"
+                            Background="#2a2a2a" Foreground="White" Padding="12,6" Margin="0,0,8,8"/>
+                    <Button Content="Save as ICS 309 (text)" Click="OnSaveIcs309TextClick"
+                            Background="#2a2a2a" Foreground="White" Padding="12,6" Margin="0,0,8,8"/>
+                    <Button Content="Save as ICS 309 (CSV)" Click="OnSaveIcs309CsvClick"
+                            Background="#2a2a2a" Foreground="White" Padding="12,6" Margin="0,0,8,8"/>
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+
+        <TextBlock Grid.Row="5" Text="{Binding Status}" Foreground="#00ff88"
+                   TextWrapping="Wrap" FontSize="12" Margin="0,8,0,0"/>
+    </Grid>
+</Window>

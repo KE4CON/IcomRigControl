@@ -69,6 +69,15 @@ public class AppSettings
     public string IcsPosition { get; set; } = "";
     public string IcsHomeAgency { get; set; } = "";
 
+    // Net Control (directed-net operating aid): the net name, net-control
+    // operator (NCO) callsign, and the preamble/closing scripts the NCO reads,
+    // remembered between sessions. Operator-supplied; the roster itself is live
+    // (a net is a single sitting) and not persisted.
+    public string NetName { get; set; } = "";
+    public string NetControlCall { get; set; } = "";
+    public string NetPreamble { get; set; } = "";
+    public string NetClosing { get; set; } = "";
+
     // ── Phase 9: Radio connection mode ──────────────────────────────────
     /// "Demo" (default, no hardware needed), "Serial" (local USB-connected
     /// radio), or "Remote" (connect over TCP to a CivTcpServer, e.g. a Pi

@@ -1,0 +1,93 @@
+using Avalonia.Data.Converters;
+using Avalonia.Media;
+using System;
+using System.Globalization;
+using IcomRigControl.Services;
+
+namespace IcomRigControl.UI.ViewModels;
+
+/// <summary>The plain-language priority label for a check-in's priority (e.g. "EMERGENCY").</summary>
+public static class NetPriorityLabelConverter
+{
+    public static readonly NetPriorityLabelConverterInstance Instance = new();
+}
+
+public class NetPriorityLabelConverterInstance : IValueConverter
+{
+    public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+        => value is CheckInPriority p ? NetLog.PriorityLabel(p) : "";
+
+    public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
+        => throw new NotSupportedException();
+}
+
+/// <summary>A color for the priority badge: red Emergency, amber Priority, blue Welfare, gray Routine.</summary>
+public static class NetPriorityBrushConverter
+{
+    public static readonly NetPriorityBrushConverterInstance Instance = new();
+}
+
+public class NetPriorityBrushConverterInstance : IValueConverter
+{
+    private static readonly IBrush Emergency = new SolidColorBrush(Color.Parse("#7a1a1a"));
+    private static readonly IBrush Priority = new SolidColorBrush(Color.Parse("#6a4a10"));
+    private static readonly IBrush Welfare = new SolidColorBrush(Color.Parse("#1a3a5a"));
+    private static readonly IBrush Routine = new SolidColorBrush(Color.Parse("#2a2a2a"));
+
+    public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+        => value is CheckInPriority p
+            ? p switch
+            {
+                CheckInPriority.Emergency => Emergency,
+                CheckInPriority.Priority => Priority,
+                CheckInPriority.Welfare => Welfare,
+                _ => Routine,
+            }
+            : Routine;
+
+    public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
+        => throw new NotSupportedException();
+}
+
+/// <summary>The "called" button's label — "Mark called" when waiting, "✓ Called" once acknowledged.</summary>
+public static class NetAckTextConverter
+{
+    public static readonly NetAckTextConverterInstance Instance = new();
+}
+
+public class NetAckTextConverterInstance : IValueConverter
+{
+    public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+        => value is true ? "✓ Called" : "Mark called";
+
+    public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
+        => throw new NotSupportedException();
+}
+
+/// <summary>A one-line secondary description of a check-in: time, name/location, traffic, comment.</summary>
+public static class NetCheckInSummaryConverter
+{
+    public static readonly NetCheckInSummaryConverterInstance Instance = new();
+}
+
+public class NetCheckInSummaryConverterInstance : IValueConverter
+{
+    public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        if (value is not NetCheckIn c) return "";
+        var parts = new System.Collections.Generic.List<string>
+        {
+            c.TimeUtc.ToString("HHmm", CultureInfo.InvariantCulture) + "Z",
+        };
+        var who = new System.Collections.Generic.List<string>();
+        if (!string.IsNullOrWhiteSpace(c.Name)) who.Add(c.Name.Trim());
+        if (!string.IsNullOrWhiteSpace(c.Location)) who.Add(c.Location.Trim());
+        if (who.Count > 0) parts.Add(string.Join(", ", who));
+        if (c.HasTraffic) parts.Add("TRAFFIC");
+        if (!string.IsNullOrWhiteSpace(c.Comment)) parts.Add(c.Comment.Trim());
+        return string.Join("  ·  ", parts);
+    }
+
+    public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
+        => throw new NotSupportedException();
+}

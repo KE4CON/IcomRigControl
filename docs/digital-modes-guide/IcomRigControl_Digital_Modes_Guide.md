@@ -1034,6 +1034,8 @@ Crucially, **all your transmit safety still applies**, because the other program
 - If the **SWR guard** trips, transmit is cut off the same way it would be for a local transmission.
 - So you can safely leave TX-Inhibit on to let WSJT-X control tuning while you keep transmit locked out — ideal for watching FT8 traffic without being able to transmit.
 
+> **See also: Winlink (radio email).** — Winlink — email and ICS/Winlink forms over the radio — is driven the same way: IcomRigControl runs the open-source **Pat** engine, and Pat takes the radio's frequency and keying through this same **Rig Server**, so Receive-Only and the SWR guard still apply. Operate it from the dashboard's **REMOTE → Winlink** window, or point Pat at IcomRigControl from the **Companion Programs** window. It's covered in full in the main User Manual chapter "Winlink (Radio Email and Forms)".
+
 
 ## Troubleshooting
 

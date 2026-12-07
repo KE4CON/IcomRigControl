@@ -74,6 +74,17 @@
                                             </Style>
                                         </Button.Styles>
                                     </Button>
+                                    <Button Content="Point Pat at IcomRigControl"
+                                            IsVisible="{Binding CanConfigurePat}"
+                                            Command="{Binding #Root.((vm:CompanionLauncherViewModel)DataContext).PointPatAtRigServerCommand}"
+                                            Background="#2a3a5a" Foreground="White" Padding="14,6">
+                                        <Button.Styles>
+                                            <Style Selector="Button:pointerover /template/ ContentPresenter">
+                                                <Setter Property="Background" Value="#88ccff"/>
+                                                <Setter Property="TextBlock.Foreground" Value="Black"/>
+                                            </Style>
+                                        </Button.Styles>
+                                    </Button>
                                 </StackPanel>
 
                                 <TextBlock Text="{Binding Instructions}" Foreground="#b0b0b0"

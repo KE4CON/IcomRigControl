@@ -16,6 +16,7 @@ public partial class CompanionProgramRow : ObservableObject
     public CompanionApp App { get; }
     public string DisplayName { get; }
     public bool CanAutoConfigure { get; }   // WSJT-X only
+    public bool CanConfigurePat { get; }     // Pat only
     public string Instructions { get; }      // shown for launch-and-guide programs
 
     [ObservableProperty] private string _path = "";
@@ -26,6 +27,7 @@ public partial class CompanionProgramRow : ObservableObject
         App = app;
         DisplayName = CompanionLauncher.DisplayName(app);
         CanAutoConfigure = app == CompanionApp.Wsjtx;
+        CanConfigurePat = app == CompanionApp.Pat;
         Instructions = instructions;
     }
 }
@@ -95,8 +97,10 @@ public partial class CompanionLauncherViewModel : ViewModelBase
         { Path = s.FldigiPath });
 
         Programs.Add(new CompanionProgramRow(CompanionApp.Pat,
-            $"Pat can use the Rig Server directly: in its configuration add a Hamlib rig with address " +
-            $"{_rigServerAddress} (network = true). Start the Rig Server first.")
+            $"Pat is the Winlink engine. The button below points Pat at IcomRigControl for you (your call " +
+            $"sign and grid, the Rig Server at {_rigServerAddress}, and your chosen Winlink transport), " +
+            $"keeping your other Pat settings. Start the Rig Server first. For a full session, use the " +
+            $"REMOTE → Winlink window instead, which does this and runs Pat.")
         { Path = s.PatPath });
 
         foreach (var row in Programs) Detect(row);
@@ -178,5 +182,43 @@ public partial class CompanionLauncherViewModel : ViewModelBase
         var (_, _, message) = WsjtxConfigurator.Configure(
             iniPath, RigServerAddress, CompanionLauncher.IsRunning(CompanionApp.Wsjtx));
         row.Status = message ?? "Done.";
+    }
+
+    [RelayCommand]
+    private void PointPatAtRigServer()
+    {
+        var row = Programs.FirstOrDefault(p => p.App == CompanionApp.Pat);
+        if (row is null) return;
+
+        string? configPath = PatConfigWriter.DefaultConfigPath();
+        if (configPath is null)
+        {
+            row.Status = "Could not work out where Pat keeps its settings on this computer.";
+            return;
+        }
+
+        var s = _settingsService.Load();
+        var transport = System.Enum.TryParse<WinlinkTransport>(s.WinlinkTransport, out var t)
+            ? t
+            : WinlinkTransport.Pactor;
+
+        var input = new PatConfigInput
+        {
+            MyCall = s.MyCallsign,
+            Locator = s.MyGrid,
+            HttpAddr = $"localhost:{(s.WinlinkHttpPort <= 0 ? 8080 : s.WinlinkHttpPort)}",
+            RigctldAddress = $"localhost:{s.RigServerPort}",
+            Transport = transport,
+            PactorPath = s.WinlinkPactorPort,
+            PactorBaud = s.WinlinkPactorBaud <= 0 ? 57600 : s.WinlinkPactorBaud,
+            VaraAddr = string.IsNullOrWhiteSpace(s.WinlinkVaraAddr) ? "localhost:8300" : s.WinlinkVaraAddr,
+            VaraBandwidth = s.WinlinkVaraBandwidth,
+            VaraPttControl = true,
+        };
+
+        var (outcome, _, message) = PatConfigWriter.Configure(configPath, input);
+        row.Status = outcome == PatConfigWriter.Result.InvalidJson
+            ? (message ?? "Pat's settings file isn't valid — open Pat once to repair it, then retry.")
+            : (message ?? "Pat is now pointed at IcomRigControl.");
     }
 }

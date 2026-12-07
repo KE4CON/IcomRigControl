@@ -1616,6 +1616,20 @@ status panel; "Compose form" opens Pat's web GUI in the built-in browser pane); 
   tear-down every audio window (a central capture coordinator is the follow-up); Watermark→PlaceholderText to
   stay 0-warning. REMAINING for Winlink: step 4 (Companion Programs "Point Pat at IcomRigControl" button +
   Digital Modes guide note), step 5 (bundle the per-platform pat binary in packaging/CI). [[winlink-integration]]
+- STEP 4 DONE 2026-12-07 (PR #93): the Companion Programs "Point Pat at IcomRigControl" button + the Digital
+  Modes guide note. CompanionProgramRow gained CanConfigurePat (Pat only, mirroring CanAutoConfigure for
+  WSJT-X); CompanionLauncherViewModel.PointPatAtRigServer() builds a PatConfigInput from settings (MyCallsign/
+  MyGrid, RigctldAddress=localhost:RigServerPort, Transport parsed from WinlinkTransport, Pactor/VARA fields,
+  HttpAddr from WinlinkHttpPort) and calls PatConfigWriter.Configure(DefaultConfigPath,…) — same load-then-
+  modify writer the Winlink window uses, so the two can't drift; status reports Written/NoChange/InvalidJson.
+  A "Point Pat at IcomRigControl" button (IsVisible=CanConfigurePat) added to CompanionLauncherWindow beside
+  the WSJT-X one; the Pat row's guidance text rewritten to describe it + point at the Winlink window for a full
+  session. Digital Modes guide ch.09 (FT8/Rig Server) gained a one-callout "See also: Winlink" note + an
+  in_this_chapter entry — inserted as single-line blocks matching the file's hand-compact style (NOT a json.dump
+  round-trip, which reflowed the whole file — reverted and done surgically per the topical-grouping rule). No
+  new tests (UI + a one-line config call over the step-1 writer that's already tested); 0-warning; NO new NuGet.
+  Regenerated the Digital Modes guide + Changelog artifacts. REMAINING for Winlink: step 5 (bundle the per-
+  platform pat binary in packaging/CI). [[winlink-integration]]
 
 ## Possible Future Features (backlog — NOT scheduled, do not build without an explicit go)
 - ROTATOR CONTROL: antenna rotator az/el control (Yaesu GS-232 / Hy-Gain protocol over serial, or

@@ -156,6 +156,7 @@
                     <MenuItem Header="Awards" Command="{Binding OpenAwardsCommand}"/>
                     <MenuItem Header="Analytics" Command="{Binding OpenAnalyticsCommand}"/>
                     <MenuItem Header="ICS Forms (EMCOMM)" Command="{Binding OpenIcsFormsCommand}"/>
+                    <MenuItem Header="Net Control (EMCOMM)" Command="{Binding OpenNetControlCommand}"/>
                 </MenuItem>
 
                 <MenuItem Header="DECODE &amp; KEYER">

@@ -8,6 +8,33 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-06
 
+### Net Control (Wave 3)
+
+A new **Net Control (EMCOMM)** window (LOGGING menu) is the net control operator's clipboard for
+running a directed net:
+
+- **Take check-ins** — type a station's call (plus optional name, location, priority, a traffic
+  flag, and a comment) and it drops into the live roster, time-stamped in UTC. Duplicate callsigns
+  are refused so each station appears once.
+- **Four color-coded priorities** — Emergency (red), Priority (amber), Welfare (blue), Routine
+  (gray) — so urgent stations stand out and you call them first.
+- **Work the net** — a per-station **Mark called / ✓ Called** toggle tracks who you've
+  acknowledged, and a live tally ("12 checked in · 1 EMERGENCY · 3 with traffic · 4 not yet
+  called") updates as you go.
+- **Preamble & closing scripts** — a collapsible panel holds the text the NCO reads on air,
+  remembered between sessions.
+- **Export** — save the net as a printable **text** report, a **CSV**, or a standard **ICS 309
+  Communications Log** (text or CSV) that uses the exact same format as the ICS Forms window, so a
+  net drops straight into incident paperwork with no retyping.
+- **Log QSO** — optionally write any check-in into the program's own local QSO log (backup of
+  record).
+
+Receive/log-only — it reads only the current frequency and never keys the radio. Built on a pure,
+unit-tested `NetLog` core (roster tally, de-duplication, text/CSV report, and the ICS 309 bridge
+reusing `Ics309Exporter`) — 13 tests, suite 1170 green, 0-warning build, no new dependencies. New
+settings `NetName` / `NetControlCall` / `NetPreamble` / `NetClosing`. New User Manual chapter 52
+(reference chapters renumbered 52–57 → 53–58). _(PR #79)_
+
 ### ICS forms export — ICS 309, ICS 214, and ICS 213 (Wave 3)
 
 A new **ICS Forms (EMCOMM)** window (LOGGING menu) turns this program's own contact log into the

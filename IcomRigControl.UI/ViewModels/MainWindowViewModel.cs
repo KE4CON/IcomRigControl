@@ -827,6 +827,13 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
         new Views.IcsFormsWindow { DataContext = vm }.Show();
     }
 
+    [RelayCommand]
+    private void OpenNetControl()
+    {
+        var vm = new NetControlViewModel(_transceiver, _settingsService, _qsoLogger);
+        new Views.NetControlWindow { DataContext = vm }.Show();
+    }
+
     /// Speak the current frequency, mode, and signal on demand (the "Announce" button).
     /// Temporarily honors the master switch via the announcer; if voice is off, this is
     /// a no-op, so it's safe to leave on the toolbar.

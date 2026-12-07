@@ -105,6 +105,6 @@
       "**\"The green highlight isn't on the station I'm hearing.\"** The green row is the spot nearest your **dial** frequency, which isn't always the station you're listening to (especially with several signals close together). Use the **Δ kHz** column to see exactly how far each spot is from your dial.",
       "**\"Tune moved the frequency but I hear nothing.\"** The mode may be wrong for that signal — Tune changes frequency only. Set the correct mode (CW, USB/LSB, or a digital mode) and check your filter width."
     ]},
-    {"p": "The next chapter begins the reference section, starting with the complete Settings reference."}
+    {"p": "The next chapter covers ICS Forms — turning your contact log into the standard emergency-communications paperwork (ICS 309, ICS 214, and ICS 213)."}
   ]
 }

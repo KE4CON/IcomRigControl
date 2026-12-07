@@ -6318,10 +6318,157 @@ A band map is only useful if it shows who is on the band **now**, so spots don't
 - **"The green highlight isn't on the station I'm hearing."** The green row is the spot nearest your **dial** frequency, which isn't always the station you're listening to (especially with several signals close together). Use the **Δ kHz** column to see exactly how far each spot is from your dial.
 - **"Tune moved the frequency but I hear nothing."** The mode may be wrong for that signal — Tune changes frequency only. Set the correct mode (CW, USB/LSB, or a digital mode) and check your filter width.
 
+The next chapter covers ICS Forms — turning your contact log into the standard emergency-communications paperwork (ICS 309, ICS 214, and ICS 213).
+
+
+# 51. ICS Forms (Emergency-Communications Paperwork)
+
+*Turn your contact log into the standard incident forms — the ICS 309 Communications Log and the ICS 214 Activity Log — and compose an ICS 213 General Message, then save each as a text file or spreadsheet to print or hand in.*
+
+> **In a nutshell** — Open **ICS Forms (EMCOMM)** from the **LOGGING** menu. Pick a form at the top: the **ICS 309** communications log or the **ICS 214** activity log (both built automatically from your contacts), or the **ICS 213** general message (which you type out). Fill in the incident details on the left, watch the **Preview** on the right, then click **Save as Text…** or **Save as CSV…** to write a file you can print or hand to a served agency. Everything is yours to fill in — the app never invents an incident name or a time.
+
+
+## What the ICS Forms Window Is
+
+When you operate during a drill, a public-service event, or a real emergency, the agency you are helping usually wants your radio traffic written up on a standard form. These are **Incident Command System (ICS)** forms — the Incident Command System is the common management structure that fire, police, and emergency-management agencies across the United States use to run any incident, large or small. The **ICS Forms** window takes the contacts already sitting in this program's own log and lays them out on the two forms radio operators are asked for most — and it also lets you write up a single message on a third form.
+
+This is part of **emergency communications (EMCOMM)** — the volunteer radio work that groups like the **Amateur Radio Emergency Service (ARES)** and the **Radio Amateur Civil Emergency Service (RACES)** provide when normal communications fail. EMCOMM has its own paperwork conventions, and these three forms are the backbone of it.
+
+The window does not talk to the radio and never transmits. It reads your log, arranges it, and writes a file. That is all — so it is completely safe to open at any time, even mid-contact.
+
+> **It builds on your log — the backup of record.** — The ICS 309 and ICS 214 are built from this program's own **QSO** log (a QSO is a two-way radio contact; the term is old telegraph shorthand). Because this program always keeps its own local log no matter what other software is running, your forms are complete even if an external logger was closed or crashed. Log your contacts in the **QSO Logger** (or import an ADIF file into it), and they appear here.
+
+
+## A Word About the Three Forms
+
+The three forms do different jobs, and it helps to know which is which before you pick one:
+
+| Form | What it is | Where it comes from |
+| --- | --- | --- |
+| **ICS 309** | A Communications Log: one line for every radio contact — when, from whom, to whom, and the subject. | An amateur-radio / ARES / RACES form, built from your contacts automatically. |
+| **ICS 214** | An Activity Log: one line for every notable activity during your shift. Each of your contacts becomes one activity line. | A standard **Federal Emergency Management Agency (FEMA)** form, built from your contacts automatically. |
+| **ICS 213** | A General Message: one single message, with a place for a reply. You type this one out by hand. | A standard FEMA form; you compose it. |
+
+> **Why both a 309 and a 214?** — The ICS 309 is the amateur-radio community's traditional communications log and is what most **ARES**/**RACES** nets ask for. The ICS 214 is the official **FEMA National Incident Management System (NIMS)** activity log — the National Incident Management System is the federal framework the ICS belongs to — and an incident's paid staff are more likely to recognize it. This program offers both so you can hand over whichever the agency expects, from the same contacts, with no retyping.
+
+
+## Opening the Window
+
+On the dashboard, open the **LOGGING** menu and click **ICS Forms (EMCOMM)**. A window titled **ICS Forms (EMCOMM)** opens. It stays open beside the dashboard, so you can keep operating while you fill it in. The controls are on the left; a live **Preview** of the finished form fills the right.
+
+> _[Figure: The ICS Forms window: on the left, the Form picker at the top, then the header fields (Incident/Task Name, Radio Operator, and for the ICS 214 also ICS Position and Home Agency), the 'Limit to an operational period' toggle, and a 'Build / Refresh' button; on the right, the monospaced Preview of the chosen form with 'Save as Text…' and 'Save as CSV…' buttons and a green status line beneath]_
+
+
+## A Tour of the Window
+
+| Control | What it does |
+| --- | --- |
+| **Form** (drop-down) | Picks which of the three forms to make: ICS 309, ICS 214, or ICS 213. The fields on the left change to match the form you pick. |
+| **Incident / Task Name** | The name of the incident, event, or net — for example 'Winter Field Day 2026'. Appears at the top of every form. |
+| **Radio Operator** | Your name or callsign. For the ICS 309 this is the operator line and also fills the Station ID; for the ICS 214 it is the 'Name' and 'Prepared by' line. |
+| **ICS Position** (ICS 214 only) | Your role on the incident — for example 'Net Control' or 'Shelter Radio'. |
+| **Home Agency (and Unit)** (ICS 214 only) | The group you belong to — for example 'Sangamon County ARES'. |
+| **Limit to an operational period** | A toggle. Off, the form includes every contact in your log. On, two boxes appear so you can restrict it to a date-and-time window (see below). |
+| **Build / Refresh** | Re-reads your log and rebuilds the Preview. The Preview also rebuilds whenever you switch forms, and again the moment you save. |
+| **Preview** (right side) | The finished form, exactly as it will be saved, in a fixed-width font so the columns line up. |
+| **Save as Text… / Save as CSV…** | Writes the form to a file. See 'Saving as text or spreadsheet' below. |
+| **Status line** (green) | Tells you how many contacts went into the form, and confirms where a file was saved. |
+
+
+## Filling In the Shared Header
+
+The **Incident / Task Name** and **Radio Operator** boxes are used by both log forms (the ICS 309 and the ICS 214), so you only type them once — switching between those two forms keeps what you entered. The ICS 214 adds two more boxes, **ICS Position** and **Home Agency (and Unit)**, because the official form has those fields.
+
+Everything you type in the header is **remembered between sessions**. The next time you open the window your incident name, operator, position, and agency are already filled in, so during a multi-day event you set them once and forget them. The boxes are always editable, so you can change them whenever the incident changes.
+
+> **The operator is pre-filled from your callsign.** — The first time you open the window, the **Radio Operator** box is filled with your callsign from Settings (it uses your station callsign, falling back to your APRS or cluster-login call if that is blank). Change it to your name if the form you are handing in expects a person's name rather than a call.
+
+
+## Limiting to an Operational Period
+
+Incidents are run in **operational periods** — fixed blocks of time, often twelve hours, that a shift covers. When a form should show only the contacts from one shift rather than your whole log, turn on **Limit to an operational period**. Two boxes appear: **From** and **To**.
+
+Type each time in **Coordinated Universal Time (UTC)** — the worldwide 24-hour clock that all incident logs use — in the form the box shows you, for example `2026-12-06 1400` for the 6th of December 2026 at 2:00 p.m. UTC. You can leave one box empty to make that end open: a From with no To means 'everything from this time onward.'
+
+Only contacts whose time falls inside the window (including the exact start and end minute) go on the form. Turn the toggle back off to include your whole log again. When no period is set, the form's Operational Period line reads '(all logged contacts)' so a reader knows it is the complete log, not one shift.
+
+> **If a time box is blank or unclear, it is ignored — not guessed.** — If you type something the program can't read as a date and time, it treats that end of the window as open rather than guessing what you meant. Check the From/To boxes and the contact count on the status line to be sure the form covers the shift you intended.
+
+
+## The ICS 309 Communications Log
+
+Pick **ICS 309** to produce the communications log. Each contact in your log (within the operational period, if you set one) becomes one row. The columns follow the standard communications-log layout:
+
+| Column | What it holds |
+| --- | --- |
+| **Date/Time (UTC)** | When the contact happened, in UTC, as `YYYY-MM-DD HHMM`. |
+| **From** | Your station — your callsign. |
+| **To** | The station you contacted — their callsign. |
+| **Subject** | A plain-language summary: the mode and band with the frequency, the signal reports exchanged, and the operator's name and any notes you logged. For example 'USB on 20M (14.074 MHz) · RST 59/57 · John · net check-in.' |
+
+The header above the table carries the Incident Name, the Operational Period, the Radio Operator, the Station ID (your call), and the date and time the log was prepared. **Report Signal Strength and Tone (RST)** is the traditional readability/strength report hams exchange; it is shown as sent-over-received.
+
+> **The ICS 309 is an amateur-radio form.** — Unlike the ICS 214 and ICS 213, the ICS 309 is not a current federal FEMA form — it is the communications log long used by ARES, RACES, and ACS (Auxiliary Communications Service) groups, and different copies vary slightly. This program follows the layout those copies agree on: a header block over a **Date/Time · From · To · Subject** table. If your agency uses its own ICS 309 template, the saved spreadsheet (CSV) is easy to copy into it.
+
+
+## The ICS 214 Activity Log
+
+Pick **ICS 214** to produce the activity log — the official FEMA NIMS form. Each contact becomes one entry in section 7, the Activity Log, with two columns exactly as the real form prints them:
+
+| Column | What it holds |
+| --- | --- |
+| **Date/Time** | When the activity happened, in UTC, as `YYYY-MM-DD HHMM`. |
+| **Notable Activities** | A sentence describing the contact — for example 'Contacted W1ABC — USB on 20M (14.074 MHz) · RST 59/57 · net check-in.' |
+
+The header carries the official numbered fields: 1. Incident Name, 2. Operational Period, 3. Name, 4. ICS Position, 5. Home Agency (and Unit), and an 8. Prepared by line at the foot. These are the exact field names and numbers from the FEMA NIMS ICS Forms booklet, so an incident's planning staff will recognize the form immediately.
+
+
+## The ICS 213 General Message
+
+Pick **ICS 213** to compose a single message — a request, a report, or any note that needs to travel formally through the incident and come back with a reply. Unlike the two log forms, nothing here is filled from your contacts; you type the message. The fields are the official FEMA ones:
+
+| Field | What to put in it |
+| --- | --- |
+| **Incident Name (optional)** | The incident or event, if the message is part of one. |
+| **To (name and position)** | Who the message is for — for example 'John Smith, Net Control'. |
+| **From (name and position)** | Who it is from — pre-filled with your callsign; add your name and role. |
+| **Subject** | A short subject line. |
+| **Message** | The message itself. This box grows to several lines — type as much as you need. |
+| **Approved by — Name / Position/Title** | Who authorized the message, if your net requires an approver. |
+
+When you save, the form prints in the official ten-block order (Incident Name, To, From, Subject, Date, Time, Message, Approved by, Reply, Replied by) with a date and time stamped from when you built it. The **Reply** and **Replied by** blocks are left blank with a signature line, so the recipient can hand-write their reply on the printed sheet — exactly how the paper form is used.
+
+
+## Saving As Text or Spreadsheet
+
+Two buttons on the right save whatever the Preview shows:
+
+- **Save as Text…** writes a plain-text file (`.txt`) that looks just like the Preview — a tidy, fixed-width form ready to print or paste into an email or a Winlink message.
+- **Save as CSV…** writes a **comma-separated values (CSV)** file — a simple spreadsheet format that opens in Excel, Numbers, Google Sheets, or LibreOffice. Use this when the agency wants the log in a spreadsheet, or when you want to copy the rows into their own form template.
+
+1. Pick your form and fill in the header (or the message, for the ICS 213).
+2. Check the **Preview** on the right and the contact count on the status line.
+3. Click **Save as Text…** or **Save as CSV…**.
+4. In the dialog that appears, choose where to put the file. A sensible file name — such as `ICS-309_20261206_1432.txt`, stamped with the UTC date and time — is already filled in; change it if you like.
+5. Click **Save**. The green status line confirms the full path where the file was written.
+
+> **Printing.** — This program does not print directly (printing differs on every operating system). Save the file, then open it and print from your usual program — Notepad or TextEdit for the text file, or your spreadsheet program for the CSV. The fixed-width text file prints cleanly in any monospaced font.
+
+
+## Troubleshooting
+
+- **"The form is empty / shows no contacts."** The ICS 309 and ICS 214 are built from this program's QSO log. If you haven't logged any contacts yet, log some in the QSO Logger (or import an ADIF file), then click **Build / Refresh**. The ICS 213 is always blank until you type a message — that is normal.
+- **"My contacts aren't showing, but I know I made some."** Check the **Limit to an operational period** toggle. If it is on, only contacts inside the From/To window appear — widen the window or turn the toggle off to see your whole log. The status line shows how many contacts made it onto the form.
+- **"The times look wrong / off by several hours."** All incident logs use UTC, and so does this form. The times shown are UTC, not your local clock, on purpose — that is what an incident expects.
+- **"The operator or incident name is blank."** Type them in the boxes on the left; they are remembered for next time. The operator pre-fills from your callsign in Settings — set your callsign there (Settings → My Station) if it is empty.
+- **"I set a From/To time but nothing changed."** The time must be readable, for example `2026-12-06 1400`. If the program can't read what you typed, it treats that end of the window as open. Re-type it in the shown format and click **Build / Refresh**.
+- **"The agency uses a different ICS 309 layout."** The ICS 309 isn't a single federal form, so templates vary. Save as CSV and copy the rows into the agency's own template, or hand over the text version — the information is the same.
+- **"The CSV looks jumbled in a text editor."** A CSV is meant for a spreadsheet, not a text editor. Open it in Excel, Numbers, Google Sheets, or LibreOffice and it lines up into columns. For something to read on screen, use **Save as Text…** instead.
+
 The next chapter begins the reference section, starting with the complete Settings reference.
 
 
-# 51. Settings Reference
+# 52. Settings Reference
 
 *Every setting in the Settings window, what it does, and what to enter — in one place.*
 
@@ -6495,7 +6642,7 @@ All settings are kept in a single file, **settings.json**, in **Documents → Ic
 The next chapter is a consolidated Troubleshooting & FAQ covering the whole program.
 
 
-# 52. Troubleshooting & FAQ
+# 53. Troubleshooting & FAQ
 
 *The whole program's common problems and questions, gathered in one place.*
 
@@ -6599,7 +6746,7 @@ Find the area your problem falls under and scan its entries — each is a sympto
 The next chapter is a glossary of the ham-radio and program terms used throughout this manual.
 
 
-# 53. Glossary
+# 54. Glossary
 
 *Plain-language definitions of the ham-radio and program terms used in this manual.*
 
@@ -6715,7 +6862,7 @@ The entries are grouped by subject so related terms sit together. Each definitio
 The next chapter covers keyboard and navigation — how to get around the program by keyboard and mouse.
 
 
-# 54. Keyboard & Navigation Reference
+# 55. Keyboard & Navigation Reference
 
 *How to get around the program — honestly, what the keyboard does and doesn't do.*
 
@@ -6808,7 +6955,7 @@ Because the program uses standard UI controls, it inherits your operating system
 The next chapter covers where the program keeps its files, and how to back them up.
 
 
-# 55. Files, Folders & Backups
+# 56. Files, Folders & Backups
 
 *Where the program keeps everything, and how to keep it safe.*
 
@@ -6904,7 +7051,7 @@ A complete backup is simple: copy the whole **Documents → IcomRigControl** fol
 The final chapter lists the open-source components the program is built on, and the credits.
 
 
-# 56. Licenses & Credits
+# 57. Licenses & Credits
 
 *The open-source components the program is built on, the services it uses, and the acknowledgments.*
 

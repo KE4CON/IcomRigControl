@@ -22,9 +22,11 @@ per-chapter JSON and the change-log diary), so it is always current and can neve
   your choice. Built to feel at home on an iPad in portrait.
 - **Works offline.** Once loaded, it keeps working with no signal — the whole manual travels with you
   to the radio, the field, or a site with no Wi-Fi.
-- **Print one section.** Every chapter has a **Print this section** button; printing automatically
-  strips the navigation and search so you get a clean paper copy of just that chapter to keep by the
-  radio.
+- **Print one section.** Every chapter has a **Print this section** button. It opens just that
+  chapter on its own clean page (navigation and search stripped away) and prints it — a copy to keep
+  by the radio. On a computer the print dialog opens by itself; on an iPad or iPhone, where a
+  home-screen web app can't print on its own, the button opens the page in the browser and shows how
+  to print it (tap Share, then **Print**).
 - **Always the freshest copy, automatically.** A GitHub Pages workflow rebuilds and republishes the
   reader on every change, so the version on your iPad home screen updates itself. (The repository
   owner turns this on once in the repo's **Settings → Pages**.)

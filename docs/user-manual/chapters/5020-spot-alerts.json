@@ -1,0 +1,97 @@
+{
+  "order": 5020,
+  "title": "Smart DX Spot Alerts & \"New One!\" Detection",
+  "subtitle": "How IcomRigControl decides a spot is worth chasing — and tells you the moment one appears.",
+  "in_this_chapter": [
+    "What 'a new one' means",
+    "How the detection works",
+    "Why it checks the DXCC entity",
+    "Where your worked history comes from",
+    "Including your HRD history",
+    "The ★ marker, filter, and count",
+    "It updates as you operate",
+    "Phone alerts for new ones",
+    "A typical new-one workflow",
+    "Same country, different band",
+    "Worked here, confirmed at LoTW",
+    "The honest limits",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "IcomRigControl compares every incoming DX cluster spot against the countries (DXCC entities) you've already worked — from your own log plus your Ham Radio Deluxe history — and flags the ones you still need with a gold **★**. You can filter to just those, see a live count, and get a **phone alert** when a genuinely new country is spotted. It turns a flood of spots into a short list of the ones that advance your DXCC."}},
+
+    {"h1": "What 'a New One' Means"},
+    {"p": "In DX chasing, 'a new one' is a station whose **DXCC entity** (country/territory) you haven't worked before — the contact that moves your DXCC total up by one. Among hundreds of spots, only a few are new ones for any given operator, and they're the ones you don't want to miss. IcomRigControl's job here is to pick those out automatically so you don't have to remember which of the ~340 entities you still need."},
+    {"h1": "How the Detection Works"},
+    {"p": "For each spot that arrives on the DX cluster, IcomRigControl:"},
+    {"steps": [
+      "Reads the spotted station's **callsign** and works out its **DXCC entity** from the callsign's prefix.",
+      "Checks that entity against the set of entities you've **already worked**, built from your logs.",
+      "If you haven't worked that entity, it flags the spot as new — the gold **★** — and counts it."
+    ]},
+    {"p": "All of this happens live, as spots stream in, so the ★ marks and the 'new' count always reflect your current standing."},
+
+    {"h1": "Why It Checks the DXCC Entity"},
+    {"p": "The detection is **entity-based**, not just callsign-based — and that's deliberate. For DXCC, what matters isn't whether you've worked that exact operator, but whether you've worked that **country**. If you need, say, Mongolia, then *any* Mongolian station spotted is a new one for you, even one you've never seen before; and a station in a country you already have isn't new even if the specific call is unfamiliar. Flagging by entity matches how the award actually works, so the ★ points at genuine DXCC progress."},
+    {"callout": {"kind": "note", "label": "Prefix to country.", "text": "IcomRigControl maps a callsign's prefix to its DXCC entity using a built-in table of the common entities. That's how a spot for 'JA1XYZ' is recognized as Japan, or 'ZL...' as New Zealand, and compared against what you've worked. See 'the honest limits' below for the edges of that table."}},
+
+    {"h1": "Where Your Worked History Comes From"},
+    {"p": "The 'entities you've already worked' set is built from your logs, so the more complete your logged history, the more accurate the flagging. Two sources feed it:"},
+    {"bullets": [
+      "**IcomRigControl's own log** — every contact you've logged here counts immediately.",
+      "**Ham Radio Deluxe** — your whole HRD logbook history, **if** the HRD bridge is enabled in Settings."
+    ]},
+
+    {"h1": "Including Your HRD History"},
+    {"callout": {"kind": "important", "label": "Enable the HRD bridge for accurate 'new one' flags.", "text": "If most of your DXCC history lives in Ham Radio Deluxe but the HRD bridge is off, IcomRigControl only knows about contacts logged in this program — so it may flag countries you've actually already worked (in HRD) as 'new'. Turn on the HRD bridge (Settings → Ham Radio Deluxe) so the detection sees your real history and the ★ marks are trustworthy. The Awards chapter and the Installation Guide's HRD chapter cover the setup."}},
+
+    {"h1": "The ★ Marker, Filter, and Count"},
+    {"p": "The detection surfaces in the DX Cluster window three ways (also described in the previous chapter):"},
+    {"table": {
+      "headers": ["Element", "What it tells you"],
+      "widths": [1.8, 4.7],
+      "rows": [
+        ["Gold ★ on a spot", "This spot is a new DXCC entity for you — worth chasing."],
+        ["★ New only toggle", "Hides everything except the new ones, so you see only what advances your DXCC."],
+        ["★ N new count", "How many new-one spots are currently up, at a glance."]
+      ]
+    }},
+
+    {"h1": "It Updates as You Operate"},
+    {"p": "The detection recalculates as you go, so working a new one takes it off the 'need' list right away. Log a contact with that country, and subsequent spots for it stop being flagged — the count and the ★ marks reflect what you still need *now*, not what you needed when you opened the window. This keeps the list honest during an active session, so you're never chasing something you just worked."},
+
+    {"h1": "Phone Alerts for New Ones"},
+    {"p": "You don't have to be staring at the cluster window to catch a new one. If you enable **phone push alerts**, IcomRigControl sends a notification to your phone when a genuinely new DXCC entity is spotted — something like 'New one! <country> — <call> on <kHz>'. So you can be across the room or in another app and still get the tap on the shoulder that a needed country is on the air."},
+    {"callout": {"kind": "note", "label": "One alert per entity per session.", "text": "To avoid a buzzing phone, the alert fires once per new entity per session — you get told the first time a given country shows up, not for every repeat spot of it. Setting up push alerts (the free ntfy app and a topic) is covered in the 'Phone Push Alerts' chapter."}},
+
+    {"h1": "A Typical New-One Workflow"},
+    {"p": "Here's how the pieces come together in real operating, from alert to logged contact:"},
+    {"steps": [
+      "You're doing something else; your phone buzzes — 'New one! …' — because a needed country was spotted.",
+      "You open (or glance at) the DX Cluster window, optionally flip on **★ New only** to cut to the chase, and find the ★ spot.",
+      "You click **Tune** to QSY straight to it, and confirm it on the waterfall.",
+      "You work the station, then log it in the QSO Logger (callsign lookup fills the name/grid).",
+      "The ★ for that country disappears from new spots, your Awards DXCC count ticks up, and later you upload to LoTW to turn the contact into confirmed credit."
+    ]},
+    {"p": "That loop — alert, tune, work, log — is the whole point of the smart detection: it compresses 'is this worth my time?' into a glance at a gold star, so your attention goes to the contacts that actually grow your totals. On a big DXpedition day, when the cluster is a blur, the ★ and the 'new only' filter are what keep you focused on the handful of spots that matter to *you*."},
+
+    {"h1": "Worked Here, Confirmed at LoTW"},
+    {"p": "It's worth keeping two ideas separate. 'New one' here means a country you haven't **worked** — it's about deciding what to chase. Getting official DXCC *credit* is a separate step: the contact has to be **confirmed**, which happens through Logbook of the World (or cards). So the ★ helps you work new ones; LoTW (its own chapter) turns those worked contacts into confirmed credit. The Awards window shows your worked totals; the ★ shows which spots would add to them."},
+
+    {"h1": "Same Country, Different Band"},
+    {"p": "One subtlety worth understanding: DXCC is counted per entity overall, but many operators also chase each entity on *each band* (a '5-band DXCC', for example). The 'new one!' detection here flags a spot when the **entity** is one you haven't worked at all — it's aimed at the core DXCC chase. So a country you've worked on 20 meters won't be flagged when it's spotted on 40, even though it might be a new *band-country* for you. If per-band tracking matters to you, use the logger and Awards totals to see what you've worked where; the ★ is tuned to 'a country I still need,' which is the most common daily goal."},
+
+    {"h1": "The Honest Limits"},
+    {"callout": {"kind": "note", "label": "A curated country table, and 'worked' not 'confirmed'.", "text": "The prefix-to-entity table covers the common DXCC entities but isn't yet the full, exception-perfect official list, so a few unusual prefixes or special cases may be classified differently than the official DXCC list. And 'new one' is based on what you've *worked* in your logs, not on official *confirmations*. Treat the ★ as an excellent, practical guide to what to chase — not as a substitute for the awarding body's records. (A full country-file import is on the future list.)"}},
+
+    {"h1": "Troubleshooting"},
+    {"bullets": [
+      "**\"Countries I've already worked are flagged as new.\"** Your worked history isn't complete in IcomRigControl. Enable the **HRD bridge** so your HRD contacts count, and the flags will correct themselves.",
+      "**\"Nothing is ever flagged.\"** On a quiet band there may be no new ones up; or your logged history already covers what's spotted. Toggle **★ New only** to confirm, and check the HRD bridge is feeding in your history.",
+      "**\"A rare prefix wasn't recognized as new.\"** The entity table is a curated set (see the limits above); an unusual prefix may classify differently. You can still work and log it — the official award relies on confirmations regardless.",
+      "**\"I worked a new one but it's still flagged.\"** Log the contact (and Refresh the Awards window); the detection updates from your log. If it was logged only in another program not bridged in, IcomRigControl won't know yet.",
+      "**\"I'm not getting phone alerts for new ones.\"** Push alerts must be set up and enabled — see the 'Phone Push Alerts' chapter. The ★ marks in the window work regardless."
+    ]},
+    {"p": "The next chapter covers the Propagation window — the solar and band-condition data that tells you which bands are likely open."}
+  ]
+}

@@ -8,6 +8,18 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-07
 
+### User Manual reorganized into topical Parts (documentation)
+
+Grouped the User Manual's 61 chapters by subject into nine Parts — Getting Started · Operating
+the Radio · Logging & Awards · Digital Modes · DX & Propagation · APRS, D-STAR & IC-705 · Remote
+& Networking · Station Tools & EMCOMM · Reference — instead of the build-date order they had
+accumulated in, so related features now sit together (the IC-705 topics in one place, all the
+digital modes together, and so on). Chapters adopt a **gap-numbering** scheme (each Part a
+thousands range, chapters stepped by ten) so a future feature's chapter drops into its Part with
+no renumbering of the rest. No chapter content changed except the handful of "next chapter"
+transition lines the new order affected. This is now a global house documentation standard. The
+Programming Guide and Digital Modes Guide get the same grouping in a follow-up. _(PR #84)_
+
 ### IC-705 battery and power monitor (Wave 3)
 
 A new **IC-705 Battery** window (TOOLS & SETUP menu, shown only when the radio is set to the

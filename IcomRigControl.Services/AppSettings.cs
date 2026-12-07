@@ -96,6 +96,13 @@ public class AppSettings
     public int RigServerPort { get; set; } = 4532;
     public bool RigServerAllowLan { get; set; } = false;
 
+    // ── FT8 / WSJT-X traffic monitor (Wave 2) ────────────────────────────
+    // The UDP port WSJT-X broadcasts its decodes on (its "UDP Server port", default
+    // 2237). Address is empty for a plain localhost/unicast listen, or a multicast
+    // group (224.x–239.x) when WSJT-X is configured to multicast. Receive-only.
+    public int WsjtxTrafficPort { get; set; } = 2237;
+    public string WsjtxTrafficAddress { get; set; } = "";
+
     // ── Companion launcher (Phase 13) ────────────────────────────────────
     // Optional user-set paths to the companion programs' executables, used when
     // auto-detection does not find them (empty = auto-detect). WsjtxIniPath

@@ -8,6 +8,20 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-06
 
+### FT8 traffic monitor (Wave 2)
+
+A live **FT8 Traffic** monitor added to the DX & PROPAGATION menu. It listens to WSJT-X's own
+UDP broadcast feed and shows every signal WSJT-X decodes, inside IcomRigControl: a running list
+with the time, signal report (dB), real on-air frequency, callsign, grid, DXCC entity, and the
+decoded text — stations calling **CQ** highlighted in gold, with a ★ CQ-only filter and a running
+CQ count. Each row has a **QRZ** button to look the station up. It is strictly receive-only: it
+opens a UDP port and reads WSJT-X's messages, never transmitting or touching the radio. Turn on
+"Accept UDP requests" in WSJT-X (Settings → Reporting, port 2237) and click Start. The WSJT-X
+NetworkMessage protocol parser was grounded byte-for-byte on WSJT-X's own `NetworkMessage.hpp`
+and verified with packets built to that layout. New "FT8 Traffic" window and menu item; settings
+`WsjtxTrafficPort` (2237) and `WsjtxTrafficAddress` (blank = localhost; a 224–239 address =
+multicast). New User Manual chapter 49 (reference chapters renumbered 49–54 → 50–55). _(PR to follow)_
+
 ### Top toolbar replaced with a single menu bar
 
 The grouped rows of feature buttons across the top of the dashboard were replaced with one **menu

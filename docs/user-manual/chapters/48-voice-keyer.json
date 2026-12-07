@@ -108,6 +108,6 @@
       "**\"I deleted a message by mistake.\"** The recording file is still in Documents\\IcomRigControl\\VoiceKeyer. Add a message with the same name again to reuse it, or just re-record.",
       "**\"The radio keyed but no audio went out.\"** Make sure the computer's transmit audio reaches the radio (the same USB sound-card path the other modes use) and that the radio is in a voice mode. If RTTY/PSK transmit works, voice will too."
     ]},
-    {"p": "The next chapter begins the reference section, starting with the complete Settings reference."}
+    {"p": "The next chapter covers the FT8 Traffic monitor — a live view of what WSJT-X is hearing on the band."}
   ]
 }

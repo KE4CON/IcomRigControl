@@ -4630,6 +4630,21 @@ Below the coordinates, a details line shows any of the following that the radio 
 - If the radio has no fix yet, the box reads **No GPS fix**. Turn GPS on in the radio's own menu, give it a minute with a clear view of the sky, then click **Read my GPS** again.
 
 
+## Setting Your Station Grid From GPS
+
+Your **Maidenhead grid locator** (also called a grid square, for example **EN60ek**) is the short code that says where in the world your station is. The program uses it in several places: it is logged with your contacts, it counts as a multiplier in grid-based contests, and it is part of the message your **WSPR (Weak Signal Propagation Reporter)** beacon sends out. If you operate from more than one place — home, a park, a summit — that grid changes, and a wrong grid gives other operators the wrong location.
+
+Because the IC-705 has a built-in GPS, the program can fill in your grid for you, so you never have to look it up or work it out by hand. The **My GPS position** box shows the grid worked out from your current fix, and a single button saves it as your station grid.
+
+1. Click **Read my GPS**. Once the radio reports a fix, the coordinates appear in green and, just below them, the grid appears in amber — for example **Grid: EN60ek**.
+2. Click **Set as my station grid**. The program saves that grid as your station's grid locator.
+3. A confirmation appears at the bottom of the window, for example "Saved your station grid as EN60ek." That is all there is to it — the new grid is now used everywhere the program needs your grid.
+
+> **TIP** — Do this again whenever you move to a new operating location. One click re-reads the GPS and updates the grid everywhere at once — your log, your contest multipliers, and your WSPR beacon — so you are never beaconing an old grid from your last outing.
+
+> **GOOD TO KNOW** — The saved grid is six characters (field, square, and subsquare), which pins your location to a few kilometers — plenty for logging and awards. The WSPR beacon automatically uses just the first four characters, which is the length that mode expects. The **Set as my station grid** button stays grayed out until you have read a GPS fix, so you cannot save a blank or stale grid by accident.
+
+
 ## Seeing Other Stations (Received D-PRS)
 
 The middle section, **Received D-PRS stations**, is a live list of stations the radio has heard sending D-PRS positions over D-STAR. One row appears per call sign, and each row updates in place every time that station is heard again. There are two ways to fill the list.

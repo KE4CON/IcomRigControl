@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text;
 
 namespace IcomRigControl.Services;
 
@@ -54,5 +55,58 @@ public static class MaidenheadLocator
         lon += (2.0 / 24.0) / 2.0;
         lat += (1.0 / 24.0) / 2.0;
         return (lat, lon);
+    }
+
+    /// <summary>
+    /// Encode a latitude/longitude (degrees) to a Maidenhead locator — the inverse of
+    /// <see cref="ToLatLon"/>. <paramref name="chars"/> is 6 (default, subsquare precision,
+    /// e.g. "EN60ek") or 4 (square only, e.g. "EN60"); any other value is treated as 6.
+    /// Fields are upper-case A–R and subsquares lower-case a–x, the usual convention.
+    /// Returns null for a NaN or out-of-range coordinate (never throws).
+    ///
+    /// Grounded, not guessed: verified against the Wikipedia worked example (Munich
+    /// 48.146°N, 11.625°E ⇒ JN58td) and round-trips with <see cref="ToLatLon"/>. See
+    /// MaidenheadLocatorTests.
+    /// </summary>
+    public static string? FromLatLon(double latitude, double longitude, int chars = 6)
+    {
+        if (double.IsNaN(latitude) || double.IsNaN(longitude)) return null;
+        if (latitude < -90.0 || latitude > 90.0 || longitude < -180.0 || longitude > 180.0) return null;
+        if (chars != 4) chars = 6;
+
+        // Shift into positive ranges: longitude 0..360, latitude 0..180.
+        double lon = longitude + 180.0;
+        double lat = latitude + 90.0;
+        // Guard the exact upper edge so a pole / antimeridian stays in the last field (R/R).
+        if (lon >= 360.0) lon = 359.999999;
+        if (lat >= 180.0) lat = 179.999999;
+
+        var sb = new StringBuilder(6);
+
+        // Field: 18 columns of 20° / 18 rows of 10°, lettered A–R.
+        int fieldLon = (int)(lon / 20.0);
+        int fieldLat = (int)(lat / 10.0);
+        sb.Append((char)('A' + fieldLon));
+        sb.Append((char)('A' + fieldLat));
+        lon -= fieldLon * 20.0;
+        lat -= fieldLat * 10.0;
+
+        // Square: 10 columns of 2° / 10 rows of 1°, digits 0–9.
+        int sqLon = (int)(lon / 2.0);
+        int sqLat = (int)(lat / 1.0);
+        sb.Append((char)('0' + sqLon));
+        sb.Append((char)('0' + sqLat));
+        if (chars == 4) return sb.ToString();
+        lon -= sqLon * 2.0;
+        lat -= sqLat * 1.0;
+
+        // Subsquare: 24 columns of (2/24)° / 24 rows of (1/24)°, letters a–x.
+        int subLon = (int)(lon / (2.0 / 24.0));
+        int subLat = (int)(lat / (1.0 / 24.0));
+        if (subLon > 23) subLon = 23;
+        if (subLat > 23) subLat = 23;
+        sb.Append((char)('a' + subLon));
+        sb.Append((char)('a' + subLat));
+        return sb.ToString();
     }
 }

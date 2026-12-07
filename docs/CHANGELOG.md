@@ -8,6 +8,26 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-07
 
+### Go-Kit Banks (Wave 3)
+
+A new **Go-Kit Banks** window (TOOLS & SETUP menu) keeps named, portable sets of channels for a
+deployment — "County ARES", "SKYWARN", "Field Day":
+
+- **Banks** group channels under a deployment name; keep as many as you like.
+- Each **channel** has a name, frequency, mode, an optional CTCSS/PL tone (shown as a reminder),
+  and a note. **Apply** retunes the live VFO (frequency + mode) in one click.
+- **Export bank (share)…** writes the whole bank — name, notes, every channel — to a `.gokit.json`
+  file that can be **Imported** back on another machine or shared across a club, so a team runs from
+  one standard frequency set. Also **Export as text** (printable) and **CSV**.
+- Per-bank **notes** (net schedule, kit contents) travel with the exported file.
+
+Receive-only — Apply tunes but never keys, and (by design) does not write the repeater tone (that's
+a Memory-editor operation). Distinct from Operating Profiles (flat favorites) and Memory Channels
+(radio memory): go-kit banks group and are portable. Built on a pure, unit-tested `GoKit` core
+(channel description, text/CSV listing, JSON export/import) reusing the `OperatingProfiles` naming/
+frequency helpers — 8 tests, full suite 1188 green, 0-warning build, no new dependencies. New
+setting `GoKitBanks`. New User Manual chapter 54 (reference chapters renumbered 54–59 → 55–60). _(PR #81)_
+
 ### Radiogram / NTS (Wave 3)
 
 A new **Radiogram / NTS (EMCOMM)** window (LOGGING menu) composes, keeps, and prints formal

@@ -841,6 +841,13 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
         new Views.RadiogramWindow { DataContext = vm }.Show();
     }
 
+    [RelayCommand]
+    private void OpenGoKit()
+    {
+        var vm = new GoKitViewModel(_transceiver, _settingsService);
+        new Views.GoKitWindow { DataContext = vm }.Show();
+    }
+
     /// Speak the current frequency, mode, and signal on demand (the "Announce" button).
     /// Temporarily honors the master switch via the announcer; if voice is off, this is
     /// a no-op, so it's safe to leave on the toolbar.

@@ -23,12 +23,17 @@
                     <TextBlock Text="My GPS position" Foreground="#e0e0e0" FontWeight="Bold"/>
                     <TextBlock Text="{Binding MyPosition}" Foreground="#00ff88" FontFamily="Courier New" FontSize="15"/>
                     <TextBlock Text="{Binding MyDetails}" Foreground="#b0b0b0" FontSize="11" TextWrapping="Wrap"/>
+                    <TextBlock Text="{Binding MyGrid}" Foreground="#ffcf66" FontFamily="Courier New" FontSize="14"/>
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <Button Content="Read my GPS" Command="{Binding ReadMyGpsCommand}"
                                 Background="#3a6ea5" Foreground="White" Padding="10,5"/>
                         <Button Content="Show on map" Command="{Binding OpenMyPositionMapCommand}"
                                 IsEnabled="{Binding HasMyFix}"
                                 Background="#2a2a2a" Foreground="White" Padding="10,5"/>
+                        <Button Content="Set as my station grid" Command="{Binding SetGridFromGpsCommand}"
+                                IsEnabled="{Binding HasMyFix}"
+                                Background="#2a2a2a" Foreground="White" Padding="10,5"
+                                ToolTip.Tip="Save this grid square as your station's grid — used by the logger, contests, and the WSPR beacon."/>
                     </StackPanel>
                 </StackPanel>
             </Border>

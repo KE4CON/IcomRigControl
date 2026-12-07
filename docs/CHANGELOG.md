@@ -8,6 +8,17 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-07
 
+### Auto-grid from the IC-705 GPS (Wave 3)
+
+The **GPS / D-PRS** window (IC-705 only) can now set your station's **Maidenhead grid locator**
+from the radio's GPS fix with one click. After **Read my GPS**, the grid worked out from your
+position shows in amber (for example **Grid: EN60ek**); **Set as my station grid** saves it. That
+grid is what the program logs with your contacts, uses as a grid-based contest multiplier, and puts
+in your **WSPR** beacon — so a single click keeps the whole station correct whenever you move to a
+new operating location, with no looking it up by hand. Read/compute only — nothing here keys the
+radio. The latitude/longitude-to-grid math is grounded on the Wikipedia Maidenhead worked example
+(48.146°N, 11.625°E ⇒ JN58td) and round-trips with the existing grid decoder. _(PR #89)_
+
 ### Manuals web reader — read every guide on a phone or tablet, offline (documentation)
 
 Added an offline, searchable **web reader** that bundles every guide — the User Manual,

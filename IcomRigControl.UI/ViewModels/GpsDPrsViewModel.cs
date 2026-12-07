@@ -31,6 +31,7 @@ public partial class GpsDPrsViewModel : ViewModelBase
 
     [ObservableProperty] private string _myPosition = "—";
     [ObservableProperty] private string _myDetails = "";
+    [ObservableProperty] private string _myGrid = "";
     [ObservableProperty] private bool _hasMyFix;
     [ObservableProperty] private bool _autoRx;
     [ObservableProperty] private string _status =
@@ -104,6 +105,7 @@ public partial class GpsDPrsViewModel : ViewModelBase
         {
             MyPosition = "No GPS fix";
             MyDetails = "The radio has not reported a position. Check that GPS is on in the radio's menu and has a fix.";
+            MyGrid = "";
             _myLat = _myLon = null;
             Status = "The radio reported no GPS fix.";
             return;
@@ -112,6 +114,8 @@ public partial class GpsDPrsViewModel : ViewModelBase
         _myLon = pos.Longitude;
         MyPosition = FormatLatLon(pos.Latitude!.Value, pos.Longitude!.Value);
         MyDetails = DetailLine(pos.AltitudeMeters, pos.CourseDegrees, pos.SpeedKmh, pos.TimestampUtc);
+        string? grid = MaidenheadLocator.FromLatLon(pos.Latitude!.Value, pos.Longitude!.Value);
+        MyGrid = grid is null ? "" : $"Grid: {grid}";
         Status = $"Own GPS fix read at {DateTime.Now:HH:mm:ss}.";
     });
 
@@ -224,6 +228,24 @@ public partial class GpsDPrsViewModel : ViewModelBase
         var s = _settings.Load();
         mutate(s);
         _settings.Save(s);
+    }
+
+    /// Set the station's Maidenhead grid (AppSettings.MyGrid) from the last-read GPS fix.
+    /// MyGrid feeds the QSO logger, contest multipliers, and the WSPR beacon, so one click
+    /// here keeps the whole station's grid correct wherever you operate. Read/compute only —
+    /// nothing keys the radio.
+    [RelayCommand]
+    private void SetGridFromGps()
+    {
+        if (_myLat is not { } lat || _myLon is not { } lon)
+        {
+            Status = "Read your GPS fix first (click \"Read my GPS\").";
+            return;
+        }
+        string? grid = MaidenheadLocator.FromLatLon(lat, lon);
+        if (grid is null) { Status = "Could not work out a grid from that position."; return; }
+        Persist(s => s.MyGrid = grid);
+        Status = $"Saved your station grid as {grid}. It now applies to logging, contests, and the WSPR beacon.";
     }
 
     /// Open the radio's own position on OpenStreetMap at those coordinates.

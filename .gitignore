@@ -30,3 +30,8 @@ memory_debug.log
 activitylogger_debug.log
 *.csv
 settings.json
+
+# Manuals web reader — a pure build output (generated from docs/<guide>/chapters/*.json).
+# It is rebuilt fresh and deployed to GitHub Pages by .github/workflows/pages.yml, so it is
+# never committed and can never drift from its source.
+docs/reader/

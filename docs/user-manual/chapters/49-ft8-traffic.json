@@ -102,6 +102,6 @@
       "**\"The country (Entity) looks wrong.\"** The entity is guessed from the callsign prefix and isn't perfect for portable or unusual calls. Use the **QRZ** button for the authoritative location.",
       "**\"WSJT-X and IcomRigControl are on different computers.\"** Point WSJT-X's **UDP Server** at the other computer's network address (or use a multicast group), and make sure your firewall allows that UDP port. On the same computer, the default localhost setting just works."
     ]},
-    {"p": "The next chapter begins the reference section, starting with the complete Settings reference."}
+    {"p": "The next chapter covers the Band Map — the DX spots laid out by frequency around your dial."}
   ]
 }

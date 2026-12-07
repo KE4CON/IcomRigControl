@@ -2,7 +2,7 @@
 
 *Install the app, connect your Icom radio, and set up every integration — step by step, in plain language.*
 
-*Generated December 06, 2026 · Markdown is the living source of truth.*
+*Markdown is the living source of truth; the published PDF and Word carry the build date.*
 
 
 ---

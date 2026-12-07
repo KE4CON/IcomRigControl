@@ -180,6 +180,7 @@
 
                 <MenuItem Header="DX &amp; PROPAGATION">
                     <MenuItem Header="DX Cluster" Command="{Binding OpenDxClusterCommand}"/>
+                    <MenuItem Header="Band Map" Command="{Binding OpenBandmapCommand}"/>
                     <MenuItem Header="FT8 Traffic" Command="{Binding OpenFt8TrafficCommand}"/>
                     <MenuItem Header="Propagation" Command="{Binding OpenPropagationCommand}"/>
                     <MenuItem Header="Grey Line" Command="{Binding OpenGreyLineCommand}"/>

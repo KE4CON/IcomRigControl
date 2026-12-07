@@ -73,6 +73,10 @@ public class CivFrameBuilder
     public byte[] ReadVoltage() => Build(CivCommands.ReadMeter, CivCommands.MeterVd);
     public byte[] ReadCurrent() => Build(CivCommands.ReadMeter, CivCommands.MeterId);
 
+    /// Read the power-source type (command 1A 0B): the reply's data byte is
+    /// 00 = external power supply, 01 = battery pack. Chiefly for the IC-705.
+    public byte[] ReadPowerSource() => Build(CivCommands.MemorySetMenu, CivCommands.PowerSourceSub);
+
     /// Number of 0xFE wake-up bytes to send ahead of the power-ON command, to
     /// rouse the radio's CI-V processor out of standby. Icom/Hamlib use ~150 at
     /// 115200 baud; extra leading 0xFE bytes are harmless — they simply precede

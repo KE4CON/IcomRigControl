@@ -74,11 +74,14 @@ public static class MeterDecoder
         return 10.0;
     }
 
-    /// Supply voltage (Vd): 0-255 raw maps to 0-16V per IC-7300 spec.
+    /// Supply voltage (Vd): grounded on the IC-705/IC-7300 CI-V reference Vd-meter scale
+    /// (0000 = 0 V, 0075 = 5 V, 0241 = 16 V — i.e. 16 V at raw 241, NOT at 255), so volts =
+    /// raw × 16 / 241. On the IC-705 running on its battery pack this is the battery voltage
+    /// (the meter caps near 16 V). Verified against the reference, not assumed.
     public static double DecodeVoltage(ReadOnlySpan<byte> data)
     {
         int raw = DecodeRawLevel(data);
-        return raw / 255.0 * 16.0;
+        return raw * 16.0 / 241.0;
     }
 
     /// Current draw (Id): 0-255 raw maps to 0-25A per IC-7300 spec.

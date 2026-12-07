@@ -43,6 +43,10 @@ public class Transceiver : IAsyncDisposable
     public double SupplyVoltage { get; private set; }
     public double CurrentDraw { get; private set; }
 
+    /// Whether the radio is on external power or its battery pack (CI-V 1A 0B, chiefly the
+    /// IC-705). Unknown until first read; stays Unknown on radios that don't report it.
+    public PowerSource PowerSource { get; private set; } = PowerSource.Unknown;
+
     // ── Radio control state (command 14 levels, command 16 functions, attenuator) ──
     // Last-known value of each settable level (CI-V command 14 sub-command -> raw
     // 0-255) and function (command 16 sub-command -> value), updated both when we
@@ -91,6 +95,9 @@ public class Transceiver : IAsyncDisposable
     public event EventHandler<MyPosition>? MyPositionReceived;
     /// Raised when the radio reports a received D-PRS station (polled or auto-output).
     public event EventHandler<DPrsStation>? DPrsStationReceived;
+
+    /// Raised when the power-source type is read back (reply to 1A 0B).
+    public event EventHandler<PowerSource>? PowerSourceChanged;
 
     public event EventHandler<MeterSnapshot>? MeterUpdated;
     public event EventHandler<long>? FrequencyChanged;
@@ -380,6 +387,11 @@ public class Transceiver : IAsyncDisposable
     /// The reply arrives via ApplyFrame and raises DPrsStationReceived.
     public Task ReadDvRxPositionAsync(CancellationToken ct = default) =>
         _transport.WriteAsync(_builder.ReadDvRxPosition(), ct);
+
+    /// Ask the radio whether it is on external power or its battery pack (command 1A 0B,
+    /// chiefly the IC-705). The reply arrives via ApplyFrame and raises PowerSourceChanged.
+    public Task ReadPowerSourceAsync(CancellationToken ct = default) =>
+        _transport.WriteAsync(_builder.ReadPowerSource(), ct);
 
     // ── D-PRS transmit setup (command 1A 05 02 xx, IC-705) ───────────────────────
     // These configure D-PRS beaconing; they do not key the radio themselves. The one
@@ -740,6 +752,16 @@ public class Transceiver : IAsyncDisposable
 
             case CivCommands.ReadMeter when frame.SubCommand == CivCommands.MeterId:
                 CurrentDraw = MeterDecoder.DecodeCurrent(frame.Data);
+                break;
+
+            case CivCommands.MemorySetMenu when frame.SubCommand == CivCommands.PowerSourceSub:
+                if (frame.Data.Length > 0)
+                {
+                    PowerSource = frame.Data[0] == CivCommands.PowerSourceBattery
+                        ? PowerSource.Battery
+                        : PowerSource.External;
+                    PowerSourceChanged?.Invoke(this, PowerSource);
+                }
                 break;
 
             case CivCommands.PttTunerStatus when frame.SubCommand == CivCommands.PttRx:

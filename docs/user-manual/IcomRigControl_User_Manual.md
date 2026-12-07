@@ -6887,10 +6887,111 @@ To remove a single channel, click **Delete** on its row. To remove a whole bank,
 - **"My D-STAR channel was skipped."** D-STAR (DV) works only on the IC-705. On the IC-7300/MK2 it is left out, which the import report notes.
 - **"Importing my 217A PDF found nothing."** The PDF must be a fillable form (with real form fields), not a scan or a flattened printout. Export the worksheet from your spreadsheet as **CSV** instead — that's the reliable path (template at samples/ICS-217A-template.csv).
 
-The next chapter begins the reference section, starting with the complete Settings reference.
+The next chapter covers the IC-705 battery and power monitor; after it begins the reference section, starting with the complete Settings reference.
 
 
-# 55. Settings Reference
+# 55. IC-705 Battery and Power — IC-705 Only
+
+*Seeing whether the radio is on external power or its battery pack, watching the live supply voltage, and getting a low-battery warning.*
+
+> **In a nutshell** — If your radio is an IC-705, an **IC-705 Battery** item appears in the **TOOLS & SETUP** menu. Click it to open a small window that shows two honest facts the radio actually reports: whether it is running on an **external power supply** or its **battery pack**, and the **live supply voltage**. When the radio is on battery and the voltage drops to the level you set, a red **Battery low** warning appears. It is read-only — nothing here ever keys the radio. There is deliberately no "percent full" or "hours remaining", because the radio does not send that over the cable and a made-up number could mislead you in the field.
+
+
+## What This Window Is For
+
+The IC-705 is a portable radio: it can run from an external power supply (a bench supply, a battery pack with a regulator, a car) or from its own clip-on **battery pack**. When you are operating away from the mains — in the field, during an emergency, on a summit — the one thing you most want to know is **how your power is holding up**. This window gives you the honest answer the radio itself provides: which source you are on, and what the voltage is right now.
+
+The reading comes straight from the radio over the same USB control cable that carries everything else. The program asks the IC-705 two questions: "Are you on external power or the battery?" and "What is your supply voltage?" It shows exactly those two answers and nothing it had to guess.
+
+> **This is about the radio's power, not the computer's.** — The voltage shown is the IC-705's own supply voltage, measured inside the radio. It is not your laptop's battery, and it is not affected by how the computer is powered.
+
+
+## Who Has This Feature
+
+The power source and battery pack belong to the **IC-705**. The IC-7300 and IC-7300MK2 are base/desktop radios with no battery pack and no external-versus-battery choice — they simply run from whatever supply you connect. So the **IC-705 Battery** button is hidden for those radios. The button, and this whole window, appear only when the selected radio model is the IC-705.
+
+
+## The Supply Voltage Is Also on the Main Screen (All Radios)
+
+You do not need this window just to keep an eye on your voltage. The main dashboard's **meter strip** — the row of readings that is always visible, below the waterfall — includes a **SUPPLY** tile showing the supply voltage (for example **13.8V**) for **every** radio, the IC-7300 and MK2 included. That is the at-a-glance health check: if your power supply sags or spikes, you will see it there without opening anything.
+
+So on an IC-7300 or MK2, the SUPPLY tile is the whole story — a steady number near 13.8 V means the supply is healthy. On an IC-705 you get that same tile **plus** this dedicated window, which adds the two things only a portable radio needs: whether you are on battery, and a warning when that battery runs low.
+
+> **The voltage number is grounded, not approximate.** — The supply-voltage reading uses the radio's published measurement scale (its voltage meter reads true volts at the calibration points Icom specifies), so the number you see is the radio's real supply voltage, not a rough estimate.
+
+
+## Opening the Window
+
+Make sure the program is set to the IC-705. Open **Settings**, choose the IC-705 as the radio model (this takes effect on restart), and confirm the model badge at the top of the main window reads **IC-705**. Then click **IC-705 Battery** in the **TOOLS & SETUP** menu. A window titled **IC-705 Battery / Power** opens. It is non-modal, so it stays open beside your main dashboard while you operate.
+
+> _[Figure: The IC-705 Battery / Power window: a Power source box showing "External power supply" or "Battery pack" with a Refresh button; a large live Supply voltage reading; and a Low-battery warning level box with a volts spinner.]_
+
+From top to bottom the window has three boxes: **Power source**, **Supply voltage (live)**, and **Low-battery warning level**. A status line underneath reports what just happened, and a short note at the very bottom explains why there is no percentage or hours figure.
+
+
+## Power Source (External vs Battery)
+
+The **Power source** box tells you whether the IC-705 is running on an **External power supply** or its **Battery pack**. The radio decides this itself from its supply voltage and reports it; the program just shows the answer. When you open the window it asks the radio automatically, and you can ask again at any time with the **Refresh** button — handy right after you plug in or unplug an external supply, to confirm the radio noticed the change.
+
+Until the first answer comes back, the box reads **Unknown — click Refresh**. If it stays Unknown, the radio is not connected or not answering; connect on the main dashboard and press Refresh.
+
+| What it shows | What it means |
+| --- | --- |
+| External power supply | The radio is being fed from an outside source (bench supply, car, regulated battery through the DC jack). You are not drawing down the clip-on battery pack. |
+| Battery pack | The radio is running on its own clip-on battery pack. This is when the low-voltage warning matters — watch the voltage. |
+| Unknown — click Refresh | No answer yet. The radio is not connected or has not reported its power source. Connect and press Refresh. |
+
+
+## Supply Voltage (Live)
+
+The **Supply voltage (live)** box shows the radio's supply voltage as a big number, updating continuously as the program polls the radio's meters. On an external supply it will sit near your supply's voltage (around 13.8 V is typical). On the battery pack it will show the pack's voltage, which falls gradually as the pack discharges — that falling number is your fuel gauge.
+
+If the box shows a dash (**—**), no voltage has been read yet (not connected, or the meter poll has not run). Connect on the main dashboard and the number will begin updating on its own; there is no button to press for voltage.
+
+
+## The Low-Battery Warning and Its Level
+
+When the radio is on its **battery pack** and the voltage drops to or below the level you set, a red **⚠ Battery low — charge or swap the pack.** message appears under the voltage. This is your prompt to plug in or change the pack before the radio shuts itself down mid-contact.
+
+You choose the level in the **Low-battery warning level** box, in volts, with the spinner. The default is **6.5 V**, which suits the IC-705's standard two-cell lithium pack and gives you an early heads-up before the radio's own low-battery cutout. Set it higher if you want more warning time, lower if you want to run the pack further down. Your choice is saved and remembered the next time you open the window.
+
+> **The warning is deliberately battery-only.** — On an external supply the voltage sits near 13.8 V, which is a perfectly healthy number — so no warning shows there, even though 13.8 is well above the 6.5 battery threshold. The warning only makes sense against a battery that is discharging, so it appears only when the radio reports it is on battery. On external power you will simply see the voltage and no warning, which is correct.
+
+> **Want a sound or phone alert too?** — This window shows the warning on screen. If you want the program to speak the warning aloud or push it to your phone, add a **Supply V** rule in the **Alerts** window (TOOLS & SETUP → Alerts): set it to warn at or below your chosen voltage. That runs whether or not this window is open.
+
+
+## Why There Is No Percent or Hours-Remaining
+
+You might expect a "battery 60% full" bar or an "about 2 hours left" estimate, the way a phone shows. This window does not have one, and that is a deliberate honesty choice, not a missing feature.
+
+- **The radio does not send its charge level over the cable.** The IC-705 has a fuel-gauge display on its own front panel, but it does not make that percentage available to a computer over the control connection. The only power facts it shares are the source (external/battery) and the voltage — so those are the only ones shown.
+- **A percent guessed from voltage alone would be wrong.** A lithium pack's voltage does not track its remaining charge in a straight line — it holds fairly flat for most of the discharge, then falls off near the end. Turning a single voltage reading into a percentage would mislead you, especially in the flat middle where it would barely move and then plunge.
+- **An 'hours remaining' figure needs the current draw, which is not reliably available.** How long a battery lasts depends on how hard you are using the radio moment to moment (receiving sips power; transmitting at full output gulps it). Without a trustworthy live current figure, any hours number would be a guess dressed up as a fact — the last thing you want in an emergency.
+
+So the window sticks to what the radio truly measures: the source and the voltage. For an emergency station, a real voltage you can trust beats a comforting but invented percentage every time.
+
+
+## Honest Limitations
+
+- **IC-705 only.** The IC-7300 and MK2 have no battery pack, so the button is hidden for them; their supply voltage still shows in the main meter strip.
+- **No percent, no hours-remaining.** By design — the radio does not provide the data and a guess could mislead (see above).
+- **Read-only.** Nothing in this window keys or changes the radio; it only reads the power source and voltage.
+- **Pending real-hardware confirmation.** The power-source command is built exactly as Icom's official IC-705 CI-V reference specifies, and the voltage scale is grounded on the reference's calibration points, but the end-to-end behavior has not yet been confirmed against a real IC-705 (that happens in the hardware session). The number and the source should be correct; this note is simply the project's standard honesty gate.
+
+
+## Troubleshooting
+
+- **"There is no IC-705 Battery button."** The program is not set to the IC-705. Open **Settings**, choose IC-705 as the radio model, and restart. The top badge should then read "IC-705".
+- **"Power source stays Unknown."** The radio is not connected or not answering. Connect on the main dashboard, then press **Refresh**.
+- **"The voltage shows a dash."** No voltage has been read yet. Make sure you are connected; the number updates on its own once the meter poll runs.
+- **"It says Battery pack but I'm on my power supply."** The radio decides the source from its voltage. Confirm your supply is actually powering the radio (not just plugged into the wall), then press **Refresh**. If an external supply is feeding the DC jack properly, the radio should report External.
+- **"The Battery low warning won't go away."** Either the pack really is low — charge or swap it — or your warning level is set too high for the pack you are using. Raise or lower the **Low-battery warning level** to suit your battery.
+- **"I want the warning even when this window is closed."** Add a **Supply V** rule in the **Alerts** window; it runs in the background.
+
+The next chapters are the reference section: the full Settings reference, troubleshooting and FAQ, the glossary, and more.
+
+
+# 56. Settings Reference
 
 *Every setting in the Settings window, what it does, and what to enter — in one place.*
 
@@ -7064,7 +7165,7 @@ All settings are kept in a single file, **settings.json**, in **Documents → Ic
 The next chapter is a consolidated Troubleshooting & FAQ covering the whole program.
 
 
-# 56. Troubleshooting & FAQ
+# 57. Troubleshooting & FAQ
 
 *The whole program's common problems and questions, gathered in one place.*
 
@@ -7168,7 +7269,7 @@ Find the area your problem falls under and scan its entries — each is a sympto
 The next chapter is a glossary of the ham-radio and program terms used throughout this manual.
 
 
-# 57. Glossary
+# 58. Glossary
 
 *Plain-language definitions of the ham-radio and program terms used in this manual.*
 
@@ -7284,7 +7385,7 @@ The entries are grouped by subject so related terms sit together. Each definitio
 The next chapter covers keyboard and navigation — how to get around the program by keyboard and mouse.
 
 
-# 58. Keyboard & Navigation Reference
+# 59. Keyboard & Navigation Reference
 
 *How to get around the program — honestly, what the keyboard does and doesn't do.*
 
@@ -7377,7 +7478,7 @@ Because the program uses standard UI controls, it inherits your operating system
 The next chapter covers where the program keeps its files, and how to back them up.
 
 
-# 59. Files, Folders & Backups
+# 60. Files, Folders & Backups
 
 *Where the program keeps everything, and how to keep it safe.*
 
@@ -7473,7 +7574,7 @@ A complete backup is simple: copy the whole **Documents → IcomRigControl** fol
 The final chapter lists the open-source components the program is built on, and the credits.
 
 
-# 60. Licenses & Credits
+# 61. Licenses & Credits
 
 *The open-source components the program is built on, the services it uses, and the acknowledgments.*
 

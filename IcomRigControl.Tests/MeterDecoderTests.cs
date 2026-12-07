@@ -73,11 +73,27 @@ public class MeterDecoderTests
         Assert.True(result >= 9.0);
     }
 
+    // The IC-705/IC-7300 CI-V reference gives the Vd-meter scale as 0000=0 V, 0075=5 V,
+    // 0241=16 V — i.e. 16 V is reached at raw 241, not 255. These pin the grounded points.
     [Fact]
-    public void DecodeVoltage_MaxRaw_Is16Volts()
+    public void DecodeVoltage_Raw241_Is16Volts()
     {
-        var result = MeterDecoder.DecodeVoltage(new byte[] { 0x02, 0x55 });
-        Assert.Equal(16.0, result, precision: 0);
+        var result = MeterDecoder.DecodeVoltage(new byte[] { 0x02, 0x41 }); // 241
+        Assert.Equal(16.0, result, precision: 1);
+    }
+
+    [Fact]
+    public void DecodeVoltage_Raw75_Is5Volts()
+    {
+        var result = MeterDecoder.DecodeVoltage(new byte[] { 0x00, 0x75 }); // 75
+        Assert.Equal(5.0, result, precision: 1);
+    }
+
+    [Fact]
+    public void DecodeVoltage_ZeroRaw_IsZeroVolts()
+    {
+        var result = MeterDecoder.DecodeVoltage(new byte[] { 0x00, 0x00 });
+        Assert.Equal(0.0, result, precision: 1);
     }
 
     [Fact]

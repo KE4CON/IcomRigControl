@@ -902,6 +902,15 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     }
 
     [RelayCommand]
+    private void OpenBattery()
+    {
+        var vm = new BatteryViewModel(_transceiver, _settingsService);
+        new Views.BatteryWindow { DataContext = vm }.Show();
+        // Ask the radio its power source straight away; voltage arrives from the meter poll.
+        vm.RefreshCommand.Execute(null);
+    }
+
+    [RelayCommand]
     private void OpenBackupRestore()
     {
         var vm = new BackupRestoreViewModel(_dataFolder);

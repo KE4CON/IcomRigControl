@@ -1033,6 +1033,15 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     }
 
     [RelayCommand]
+    private void OpenWinlink()
+    {
+        var vm = new WinlinkViewModel(_settingsService);
+        var window = new Views.WinlinkWindow { DataContext = vm };
+        window.Closed += (_, _) => vm.Dispose();
+        window.Show();
+    }
+
+    [RelayCommand]
     private void OpenCwTrainer()
     {
         var vm = new CwTrainerViewModel(_settingsService, _audioPlayer);

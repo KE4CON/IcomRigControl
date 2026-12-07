@@ -236,8 +236,9 @@ _TEMPLATE = r"""<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>IcomRigControl Manuals</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!-- Deliberately NOT apple-mobile-web-app-capable: launching the home-screen icon inside a
+     standalone web app gives iOS no Share/Print button, so printing is impossible there. Opening
+     in Safari keeps the Share -> Print button available. Reading and offline still work. -->
 <meta name="apple-mobile-web-app-title" content="IcomRigControl">
 <meta name="theme-color" content="#14213d">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -503,7 +504,7 @@ _MANIFEST = """{
   "description": "All IcomRigControl guides in one offline, searchable reader.",
   "start_url": ".",
   "scope": ".",
-  "display": "standalone",
+  "display": "browser",
   "orientation": "any",
   "background_color": "#14213d",
   "theme_color": "#14213d",

@@ -8,6 +8,29 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-07
 
+### ICS 217A — Communications Resource Availability Worksheet (Wave 3)
+
+Go-Kit Banks now bridges, both directions, to the **ICS 217A** radio-resource worksheet — the
+incident master list of every frequency/channel available:
+
+- **Export** a bank as an ICS 217A worksheet (printable **text** or **CSV**), using the official
+  FEMA v3 columns (Channel Configuration · Channel Name/Trunked Radio System Talkgroup · Eligible
+  Users · RX/TX Freq N or W · RX/TX Tone/NAC · Mode A/D/M · Remarks), MHz to four decimals.
+- **Import ICS 217A…** (CSV, or best-effort fillable PDF) into a new bank — build the worksheet
+  first, then load the frequencies into the radio.
+- **Radio-fit filter (the key safeguard):** an imported worksheet is filtered to the radio selected
+  in Settings. A resource is left out — and listed in an **import report** with the reason — when its
+  mode isn't one the radio can operate (**DMR, P25/StarCom, NXDN, trunked** talkgroups; **D-STAR**
+  on a non-IC-705) or its frequency is outside the radio's range (e.g. 2 m on the HF-only IC-7300,
+  700/800 MHz on either). So one master 217A with everything in it can be imported on the IC-7300
+  or the IC-705 and each takes only what it can actually use — nothing unusable is ever loaded.
+
+Columns and conventions grounded on the real FEMA ICS Form 217A (v3). Lives inside the Go-Kit Banks
+window (no separate window). Pure, unit-tested `Ics217A` core (export, CSV/PDF import, per-radio
+`ToBank` filter) reusing the ICS-205 CSV/PDF parsing and `BandPlan` coverage — 12 tests, full suite
+1200 green, 0-warning build, no new dependencies. CSV template at `samples/ICS-217A-template.csv`;
+User Manual chapter 54 extended. _(PR #82)_
+
 ### Go-Kit Banks (Wave 3)
 
 A new **Go-Kit Banks** window (TOOLS & SETUP menu) keeps named, portable sets of channels for a

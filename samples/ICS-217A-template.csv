@@ -1,0 +1,9 @@
+Frequency Band,Channel Configuration,Channel Name/Trunked Radio System Talkgroup,Eligible Users,RX Freq N or W,RX Tone/NAC,TX Freq N or W,Tx Tone/NAC,"Mode (A, D or M)",Remarks
+HF,Simplex,HF NTS NET,ARES/RACES,7.2425 W,,7.2425 W,,A,40m regional traffic net (LSB)
+HF,Simplex,60m CH3,EmComm,5.3570 W,,5.3570 W,,A,60m channel 3 (USB)
+VHF,Simplex,2M CALL,All,146.5200 N,,146.5200 N,,A,2m national simplex calling (IC-705 only)
+VHF,Repeater,W9XYZ 146.94,Local ARES,146.9400 N,100.0,146.3400 N,100.0,A,County EOC repeater -600 kHz PL 100.0 (IC-705 only)
+UHF,Repeater,70CM LINK,EmComm,442.1000 N,103.5,447.1000 N,103.5,A,70cm linked repeater (IC-705 only)
+VHF,DV,DSTAR LOCAL,Amateur,145.6700 N,,144.0700 N,,D,D-STAR DV repeater (IC-705 only)
+700/800,Trunked,STARCOM21 TAC1,Public Safety,851.0125 N,NAC 293,806.0125 N,NAC 293,D,P25 trunked talkgroup — NOT usable on IC-7300/IC-705
+VHF,Simplex,DMR TAC,Public Safety,151.1375 N,CC1,151.1375 N,CC1,D,DMR color code 1 — NOT usable on IC-7300/IC-705

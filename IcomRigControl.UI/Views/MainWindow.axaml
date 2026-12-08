@@ -222,8 +222,8 @@
                     BorderBrush="{DynamicResource ThemeButtonBorder}" BorderThickness="1"
                     CornerRadius="4" Padding="10,4" HorizontalAlignment="Right" VerticalAlignment="Top">
                 <StackPanel Spacing="1">
-                    <TextBlock Text="{Binding Clock.LocalTime}" Foreground="{DynamicResource ThemeFreq}" FontFamily="Courier New" FontSize="13" FontWeight="Bold" HorizontalAlignment="Right"/>
-                    <TextBlock Text="{Binding Clock.UtcTime, StringFormat='UTC {0}'}" Foreground="{DynamicResource ThemeText}" FontFamily="Courier New" FontSize="13" FontWeight="Bold" HorizontalAlignment="Right"/>
+                    <TextBlock Text="{Binding Clock.LocalTime}" Foreground="{DynamicResource ThemeText}" FontFamily="Courier New" FontSize="14" FontWeight="Bold" HorizontalAlignment="Right"/>
+                    <TextBlock Text="{Binding Clock.UtcTime, StringFormat='UTC {0}'}" Foreground="{DynamicResource ThemeText}" FontFamily="Courier New" FontSize="14" FontWeight="Bold" HorizontalAlignment="Right"/>
                 </StackPanel>
             </Border>
           </Grid>
@@ -233,8 +233,8 @@
                 <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right">
                     <Button Classes="tool" Content="⟳" Command="{Binding Clock.CheckTimeCommand}" Padding="6,0"
                             ToolTip.Tip="Check the PC clock against internet time"/>
-                    <TextBlock Text="{Binding Clock.IdCountdown}" Foreground="{DynamicResource ThemeMuted}" FontFamily="Courier New"
-                               VerticalAlignment="Center" IsVisible="{Binding Clock.IdTimerEnabled}"/>
+                    <TextBlock Text="{Binding Clock.IdCountdown}" Foreground="{DynamicResource ThemeText}" FontFamily="Courier New"
+                               FontWeight="Bold" FontSize="14" VerticalAlignment="Center" IsVisible="{Binding Clock.IdTimerEnabled}"/>
                     <ToggleButton IsChecked="{Binding Clock.IdTimerEnabled}" Content="ID timer"
                                   Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeButtonText}"
                                   ToolTip.Tip="FCC §97.119: identify at least every 10 minutes. Reminds you when it's due.">
@@ -293,7 +293,14 @@
                             BorderBrush="{DynamicResource ThemeButtonBorder}" BorderThickness="2"
                             PointerPressed="Dial_PointerPressed" PointerMoved="Dial_PointerMoved" PointerReleased="Dial_PointerReleased"
                             ToolTip.Tip="Drag around the knob to tune — clockwise = up. Step size is set below.">
-                        <Grid>
+                        <!-- The indicator dot orbits the dial center as you drag,
+                             so the knob visibly "turns" and tracks the cursor. The
+                             code-behind drives this RotateTransform's Angle during a
+                             drag (via DialKnob.RenderTransform). -->
+                        <Grid x:Name="DialKnob" RenderTransformOrigin="50%,50%">
+                            <Grid.RenderTransform>
+                                <RotateTransform Angle="0"/>
+                            </Grid.RenderTransform>
                             <Ellipse Width="20" Height="20" Fill="{DynamicResource ThemeAccent}"
                                      HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,8,0,0"/>
                         </Grid>

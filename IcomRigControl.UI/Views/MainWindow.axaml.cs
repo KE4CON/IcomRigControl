@@ -84,7 +84,18 @@ public partial class MainWindow : Window
         _dialLastAngle = System.Math.Atan2(p.Y - _dialCenter.Y, p.X - _dialCenter.X);
         _dialResidual = 0;
         _dialTracking = true;
+        UpdateDialVisual(_dialLastAngle);
         e.Pointer.Capture(b);
+    }
+
+    // Point the indicator dot at the cursor so the knob visibly turns as you drag.
+    // The dot sits at the top (north) by default; a RotateTransform angle is
+    // clockwise degrees, and north is -90 deg in the Atan2 screen convention, so
+    // the clockwise turn from north to the cursor direction is (screenDeg + 90).
+    private void UpdateDialVisual(double screenAngleRad)
+    {
+        if (DialKnob?.RenderTransform is Avalonia.Media.RotateTransform rt)
+            rt.Angle = (screenAngleRad * 180.0 / System.Math.PI) + 90.0;
     }
 
     private void Dial_PointerMoved(object? sender, PointerEventArgs e)
@@ -99,6 +110,7 @@ public partial class MainWindow : Window
         if (delta > System.Math.PI) delta -= 2 * System.Math.PI;
         if (delta < -System.Math.PI) delta += 2 * System.Math.PI;
         _dialLastAngle = angle;
+        UpdateDialVisual(angle); // keep the knob turning with the cursor, every move
 
         // ~15 degrees (pi/12) of rotation = one tuning step.
         _dialResidual += delta / (System.Math.PI / 12.0);

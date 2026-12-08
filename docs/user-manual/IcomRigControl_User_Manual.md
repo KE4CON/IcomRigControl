@@ -2158,6 +2158,22 @@ This sends a small network message (an **N1MM-style "contactinfo" packet**) to a
 > **What gets sent, and what doesn't.** — Only contacts you log **live in IcomRigControl** are broadcast. Contacts that came *into* IcomRigControl from another program are never sent back out, so two programs pointed at each other can't echo a contact round and round. The broadcast carries the callsign, time, frequency, mode, signal reports, grid, name, and your notes — enough for the other logger to record the QSO.
 
 
+### Upload to a Cloudlog or Wavelog Web Logbook
+
+**Cloudlog** and **Wavelog** are web-based logbooks — you run one as a small website (or use a hosted one) and reach it from any browser or phone. IcomRigControl can send each QSO you log straight to one, so your web logbook fills in by itself. Again, it is **in addition to** IcomRigControl's own log, never instead of it: if the website is down or unreachable, your contact is still safely in the local log.
+
+You need three things from your Cloudlog/Wavelog site first: its **web address**, an **API key** (in Cloudlog, make one under Account → API Keys — a read-write key), and your **Station Profile ID** (a number — open your station profile and read it from the page's web address).
+
+1. Open **TOOLS & SETUP → Settings** and find the **Cloudlog / Wavelog (web logbook)** box.
+2. In **Site URL**, enter your logbook's address — for example https://log.example.com (just the main address; IcomRigControl adds the rest of the path for you).
+3. In **API Key**, paste the read-write API key you made on the site.
+4. In **Station Profile ID**, enter the number for the station you're logging under (usually 1 if you have only one).
+5. Turn on **Upload to Cloudlog/Wavelog** and click **Save**.
+6. Log a test contact — it should appear in your web logbook within a second or two.
+
+> **Your API key is kept private.** — The API key is a password for your logbook, so IcomRigControl stores it only in your own local settings file (never in anything shared or checked into the program's source). As with the live broadcast above, only contacts logged live here are uploaded — contacts mirrored in from another program are not.
+
+
 ## Troubleshooting
 
 - **"My contacts didn't appear in the other logger."** ADIF import is a manual step — export from IcomRigControl (Documents\IcomRigControl\Logs) and use the other program's Import → ADIF command. Re-import after new contacts, or set that logger to watch the file.
@@ -2167,6 +2183,7 @@ This sends a small network message (an **N1MM-style "contactinfo" packet**) to a
 - **"Which address do I use from another computer?"** Use this computer's network (IP) address and the Rig Server port, and make sure the Rig Server is set to allow other computers on your network (see the Rig Server chapter).
 - **"Do I still need the ADIF file if the logger reads the radio?"** Yes — radio control and the logbook are separate. The Rig Server shares the radio; ADIF (or the HRD bridge) shares the contacts.
 - **"Live QSO broadcast is on, but the other logger isn't getting my contacts."** Check three things: the **Destination (IP:Port)** matches the other logger's listening port (usually 12060); the other logger's "accept N1MM contacts" option is turned on; and nothing is blocking the port — if the two programs are on different computers, allow the port through Windows Firewall on the receiving computer.
+- **"Cloudlog/Wavelog upload isn't working."** Three usual causes: the **API key** must be a *read-write* key (a read-only one is rejected); the **Station Profile ID** must be the right number for your station (and its callsign must match the contact); and the **Site URL** should be just the main address (https://log.example.com) — IcomRigControl adds the rest. If it still fails, confirm you can reach the site in a browser from this computer.
 
 That completes the logging and external-program chapters. The next chapter opens the digital-modes section, starting with the CW Keyer — sending Morse and voice memories from the program.
 

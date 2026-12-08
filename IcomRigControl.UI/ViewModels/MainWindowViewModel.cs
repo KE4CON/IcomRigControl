@@ -38,6 +38,9 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     private RadioInfoUdpBroadcaster? _radioInfoBroadcaster;
     private ContactUdpListener? _contactListener;
     private ContactUdpBroadcaster? _contactBroadcaster;
+    private CloudlogUploader? _cloudlogUploader;
+    // One shared HttpClient for the lifetime of the app (avoids socket exhaustion).
+    private static readonly System.Net.Http.HttpClient _httpClient = new() { Timeout = TimeSpan.FromSeconds(20) };
     private ICallsignLookupSource? _callsignLookupSource;
     private LotwBridge? _lotwBridge;
     private HrdSqliteBridge? _hrdBridge;
@@ -553,6 +556,15 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
                 _contactBroadcaster.Start();
             }
 
+            // Push each live QSO to a Cloudlog/Wavelog web logbook (best-effort, never
+            // blocks local logging).
+            if (settings.CloudlogEnabled && !string.IsNullOrWhiteSpace(settings.CloudlogUrl))
+            {
+                _cloudlogUploader = new CloudlogUploader(_qsoLogger, _httpClient,
+                    settings.CloudlogUrl, settings.CloudlogApiKey, settings.CloudlogStationProfileId);
+                _cloudlogUploader.Start();
+            }
+
             AprsBeaconStatus = string.IsNullOrWhiteSpace(settings.AprsCallsign)
                 ? "APRS: no callsign configured (see Settings)"
                 : $"APRS: ready ({settings.AprsCallsign}-{settings.AprsSsid})";
@@ -563,6 +575,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
             if (settings.N1mmSendEnabled) activeIntegrations.Add("N1MM send");
             if (settings.N1mmReceiveEnabled) activeIntegrations.Add("N1MM receive");
             if (settings.ContactBroadcastEnabled) activeIntegrations.Add("QSO broadcast");
+            if (settings.CloudlogEnabled && !string.IsNullOrWhiteSpace(settings.CloudlogUrl)) activeIntegrations.Add("Cloudlog/Wavelog");
             if (_hrdBridge != null) activeIntegrations.Add("HRD bridge");
             if (_lotwBridge != null) activeIntegrations.Add("LoTW ready");
 
@@ -1268,6 +1281,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
             _contactListener?.Stop();
             _radioInfoBroadcaster?.Stop();
             _contactBroadcaster?.Stop();
+            _cloudlogUploader?.Stop();
             ApplySettings(_settingsService.Load());
         };
         settingsWindow.Show();
@@ -1334,6 +1348,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
         _contactListener?.Stop();
         _radioInfoBroadcaster?.Stop();
         _contactBroadcaster?.Stop();
+        _cloudlogUploader?.Stop();
         // Dispose the app-lifetime helpers that own timers / Transceiver event
         // subscriptions BEFORE the Transceiver, so their callbacks stop firing first.
         _scheduler?.Dispose();

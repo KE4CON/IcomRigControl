@@ -6,6 +6,31 @@ in, so it can always be traced back in the git history.
 
 ---
 
+## 2026-12-08
+
+### Push logged QSOs to a Cloudlog / Wavelog web logbook
+
+IcomRigControl can now **upload each QSO you log to a Cloudlog or Wavelog site automatically** —
+the web-logbook half of the "works with other loggers" story, alongside the N1MM broadcast. It's
+best-effort **on top of** IcomRigControl's own local log: if the site is down, your contact is
+still safely logged here.
+
+- Turn it on in **Settings → Cloudlog / Wavelog (web logbook)**: enter the site URL, a read-write
+  API key, and your station profile ID.
+- Only contacts logged **live here** are uploaded; contacts mirrored in from another program are
+  not (same echo-guard as the broadcast).
+- Grounded against Cloudlog's own API controller (`Api.php` `qso()`) and the Wavelog v1 docs —
+  `POST {site}/index.php/api/qso` with `{key, station_profile_id, type:"adif", string}`, success
+  is HTTP 201. Works with both Cloudlog and Wavelog.
+- The API key is a secret, so it's kept only in the local (git-ignored) settings file, like the
+  QRZ/HamQTH passwords.
+
+New `CloudlogClient` (pure endpoint/body builders + an injectable-HttpClient upload) and
+`CloudlogUploader` (hooks the `QsoLogged` event). 15 new tests. User Manual ch. 3070 gains an
+"Upload to a Cloudlog or Wavelog web logbook" section. _(PR #101)_
+
+---
+
 ## 2026-12-07
 
 ### JS8Call added to the Companion Programs hub

@@ -8,6 +8,30 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-08
 
+### Upload logged QSOs to Club Log in real time (DXCC tracking)
+
+IcomRigControl can now **send each QSO you log straight to your Club Log account** the moment you
+make it — the DXCC/award-tracking addition to the "works with other online logs" set, alongside the
+Cloudlog/Wavelog push and the N1MM broadcast. It's best-effort **on top of** IcomRigControl's own
+local log: if Club Log is unreachable, your contact is still safely logged here.
+
+- Turn it on in **Settings → Club Log (DXCC / award tracking)**: enter your Club Log login e-mail,
+  password, the callsign your log is filed under (blank = your station callsign), and your API key.
+- Uploads **one contact at a time, as you make them** — exactly what Club Log's real-time feature is
+  for. For a big first-time catch-up, use Club Log's own ADIF upload page instead (Club Log firewalls
+  programs that bulk-post to the real-time endpoint).
+- Only contacts logged **live here** are uploaded; contacts mirrored in from another program are not
+  (same echo-guard as the broadcast and Cloudlog push).
+- Grounded against Club Log's own official example form (`clublog.org/test_realtime.html`):
+  `POST https://clublog.org/realtime.php`, `multipart/form-data`, with exactly the fields
+  `email`, `password`, `callsign`, `api`, `adif`. Success is HTTP 200 ("QSO OK" / "QSO Modified").
+- The password and API key are secrets, so they're kept only in the local (git-ignored) settings
+  file, like the QRZ/HamQTH and Cloudlog credentials.
+
+New `ClubLogClient` (a pure form-field builder + an injectable-HttpClient upload) and
+`ClubLogUploader` (hooks the `QsoLogged` event). 12 new tests. User Manual ch. 3070 gains an
+"Upload to Club Log for DXCC tracking" section. _(PR #102)_
+
 ### Push logged QSOs to a Cloudlog / Wavelog web logbook
 
 IcomRigControl can now **upload each QSO you log to a Cloudlog or Wavelog site automatically** —

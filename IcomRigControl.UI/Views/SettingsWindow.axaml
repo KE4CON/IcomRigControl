@@ -435,6 +435,41 @@
             </StackPanel>
         </Border>
 
+        <TextBlock Text="Club Log (DXCC / award tracking)" Foreground="#88ccff" FontSize="14" FontWeight="Bold"/>
+        <Border Background="#0d0d0d" CornerRadius="6" Padding="12">
+            <StackPanel Spacing="8">
+                <TextBlock Text="Upload each QSO you log to your Club Log account in real time (one at a time, as you make them — Club Log asks that software not bulk-upload here). Leave off if you don't use Club Log. You need a Club Log API key: get one at clublog.org under Settings."
+                           Foreground="Gray" FontSize="11" TextWrapping="Wrap"/>
+                <TextBlock Text="Club Log e-mail (the e-mail you log in to Club Log with — not your callsign)" Foreground="Gray" FontSize="11"/>
+                <TextBox Text="{Binding ClubLogEmail}" PlaceholderText="you@example.com"/>
+                <TextBlock Text="Club Log password" Foreground="Gray" FontSize="11"/>
+                <TextBox Text="{Binding ClubLogPassword}" PasswordChar="•"/>
+                <TextBlock Text="Callsign the log is filed under (leave blank to use your station callsign)" Foreground="Gray" FontSize="11"/>
+                <TextBox Text="{Binding ClubLogCallsign}" PlaceholderText="(uses your station callsign)"/>
+                <TextBlock Text="API Key" Foreground="Gray" FontSize="11"/>
+                <TextBox Text="{Binding ClubLogApiKey}" PasswordChar="•"/>
+                <ToggleButton Content="{Binding ClubLogEnabled, Converter={x:Static vm:ClubLogUploadButtonTextConverter.Instance}}"
+                              IsChecked="{Binding ClubLogEnabled}"
+                              Width="260" HorizontalAlignment="Left"
+                              Background="#2a2a2a" Foreground="White" Margin="0,4,0,0">
+                    <ToggleButton.Styles>
+                        <Style Selector="ToggleButton:checked /template/ ContentPresenter">
+                            <Setter Property="Background" Value="#00ff88"/>
+                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                        </Style>
+                        <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
+                            <Setter Property="Background" Value="#00ff88"/>
+                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                        </Style>
+                        <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
+                            <Setter Property="Background" Value="#00cc70"/>
+                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                        </Style>
+                    </ToggleButton.Styles>
+                </ToggleButton>
+            </StackPanel>
+        </Border>
+
     </StackPanel>
     </ScrollViewer>
     </DockPanel>

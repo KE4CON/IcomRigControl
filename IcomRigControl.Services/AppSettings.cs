@@ -331,6 +331,17 @@ public class AppSettings
     public string CloudlogApiKey { get; set; } = "";
     public string CloudlogStationProfileId { get; set; } = "";
 
+    // ── Club Log real-time upload (DXCC / award tracking) ────────────────
+    // Upload each QSO logged live here to Club Log via realtime.php. Password and
+    // API key are secrets — settings.json is gitignored, like the QRZ/HamQTH
+    // passwords. Email is the registered Club Log account e-mail (not a callsign);
+    // callsign is the station call the log is filed under (falls back to MyCallsign).
+    public bool ClubLogEnabled { get; set; } = false;
+    public string ClubLogEmail { get; set; } = "";
+    public string ClubLogPassword { get; set; } = "";
+    public string ClubLogCallsign { get; set; } = "";
+    public string ClubLogApiKey { get; set; } = "";
+
     // ── Voice announcements (accessibility / hands-free) ─────────────────
     /// Master switch for spoken announcements (off by default). The sub-flags choose
     /// what gets spoken; all speak via the platform TTS (Windows SAPI, macOS say,

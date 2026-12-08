@@ -17,6 +17,34 @@ public class BcdCodecTests
         Assert.Equal(expected, result);
     }
 
+    // The eight selectable Center-mode scope ± half-spans and their 6-byte
+    // field (a fixed 0x00 pad byte + the standard 5-byte little-endian frequency
+    // BCD), grounded nibble-by-nibble on the IC-705 CI-V reference p.28
+    // "Command formats" diagram (six circled bytes ①..⑥).
+    [Theory]
+    [InlineData(2_500,   new byte[] { 0x00, 0x00, 0x25, 0x00, 0x00, 0x00 })]
+    [InlineData(5_000,   new byte[] { 0x00, 0x00, 0x50, 0x00, 0x00, 0x00 })]
+    [InlineData(10_000,  new byte[] { 0x00, 0x00, 0x00, 0x01, 0x00, 0x00 })]
+    [InlineData(25_000,  new byte[] { 0x00, 0x00, 0x50, 0x02, 0x00, 0x00 })]
+    [InlineData(50_000,  new byte[] { 0x00, 0x00, 0x00, 0x05, 0x00, 0x00 })]
+    [InlineData(100_000, new byte[] { 0x00, 0x00, 0x00, 0x10, 0x00, 0x00 })]
+    [InlineData(250_000, new byte[] { 0x00, 0x00, 0x00, 0x25, 0x00, 0x00 })]
+    [InlineData(500_000, new byte[] { 0x00, 0x00, 0x00, 0x50, 0x00, 0x00 })]
+    public void EncodeScopeSpanHz_MatchesReferenceVectors(long hz, byte[] expected)
+    {
+        Assert.Equal(expected, BcdCodec.EncodeScopeSpanHz(hz));
+        Assert.Equal(hz, BcdCodec.DecodeScopeSpanHz(expected));
+    }
+
+    [Theory]
+    [InlineData(2_500)]
+    [InlineData(25_000)]
+    [InlineData(500_000)]
+    public void ScopeSpan_RoundTrips(long hz)
+    {
+        Assert.Equal(hz, BcdCodec.DecodeScopeSpanHz(BcdCodec.EncodeScopeSpanHz(hz)));
+    }
+
     [Theory]
     [InlineData(new byte[] { 0x00, 0x40, 0x07, 0x14, 0x00 }, 14_074_000)]
     [InlineData(new byte[] { 0x00, 0x00, 0x20, 0x07, 0x00 }, 7_200_000)]

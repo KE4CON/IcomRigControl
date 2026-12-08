@@ -252,24 +252,37 @@ public class CivFrameBuilder
     public byte[] SetWaveformOutput(bool enabled) =>
         Build(CivCommands.ScopeControl, 0x11, new byte[] { enabled ? (byte)0x01 : (byte)0x00 });
 
-    /// Set the scope span in Hz (command 27h 15h). Icom expresses span as a
-    /// 3-byte BCD code selecting one of several fixed span presets, not a raw
-    /// frequency; this maps common span values to their known codes.
-    public byte[] SetScopeSpan(long spanHz)
+    /// Set the Center-mode scope span (command 27h 15h). The span value is the
+    /// radio's ± half-span in Hz, encoded as the 3-byte little-endian BCD the
+    /// IC-705/IC-7300 CI-V reference specifies (see BcdCodec.EncodeScopeSpanHz,
+    /// grounded on the reference p.27). The eight selectable half-spans are
+    /// 2.5 / 5 / 10 / 25 / 50 / 100 / 250 / 500 kHz; a value in between is
+    /// snapped down to the nearest selectable step so the radio always gets a
+    /// legal setting.
+    public byte[] SetScopeSpan(long halfSpanHz)
     {
-        byte code = spanHz switch
-        {
-            <= 2_500 => 0x00,
-            <= 5_000 => 0x01,
-            <= 10_000 => 0x02,
-            <= 20_000 => 0x03,
-            <= 50_000 => 0x04,
-            <= 100_000 => 0x05,
-            <= 200_000 => 0x06,
-            <= 500_000 => 0x07,
-            _ => 0x08 // 1MHz
-        };
-        return Build(CivCommands.ScopeControl, 0x15, new byte[] { code });
+        long snapped = SnapScopeSpan(halfSpanHz);
+        return Build(CivCommands.ScopeControl, 0x15, BcdCodec.EncodeScopeSpanHz(snapped));
+    }
+
+    /// Read the current Center-mode scope span (command 27h 15h, no data). The
+    /// radio replies with 27 15 followed by the 3-byte BCD half-span.
+    public byte[] ReadScopeSpan() => Build(CivCommands.ScopeControl, 0x15);
+
+    /// The eight ± half-spans (Hz) the Center-mode scope supports, smallest
+    /// first, per the IC-705 CI-V reference p.27.
+    public static readonly long[] ScopeSpanStepsHz =
+        { 2_500, 5_000, 10_000, 25_000, 50_000, 100_000, 250_000, 500_000 };
+
+    /// Snap an arbitrary ± half-span to the nearest selectable step at or below
+    /// it (never below the smallest step), so the radio is only ever sent a
+    /// legal span value.
+    public static long SnapScopeSpan(long halfSpanHz)
+    {
+        long chosen = ScopeSpanStepsHz[0];
+        foreach (long step in ScopeSpanStepsHz)
+            if (halfSpanHz >= step) chosen = step;
+        return chosen;
     }
 
     /// Set scope mode: 0=Center, 1=Fixed (command 27h 14h).

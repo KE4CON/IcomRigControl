@@ -91,4 +91,45 @@ public static class BcdCodec
         int dtenths  = bcd[2] & 0x0F;
         return (hundreds * 100 + tens * 10 + ones) + dtenths / 10.0;
     }
+
+    /// Encode a Center-mode spectrum-scope span value, in Hz, as the Icom 6-byte
+    /// field used by command 27 15 ("Scope span settings (in the Center mode
+    /// Scope)"). Byte layout, grounded nibble-by-nibble on the IC-705 CI-V
+    /// reference p.28 "Command formats" diagram (six circled bytes ①..⑥, NOT
+    /// assumed): byte0 = 0x00 (two fixed leading zero digits), then bytes 1..5 are
+    /// exactly the standard 5-byte little-endian operating-frequency BCD of the
+    /// span value — byte1 = (10 Hz &lt;&lt; 4) | 1 Hz, byte2 = (1 kHz &lt;&lt; 4) | 100 Hz,
+    /// byte3 = (100 kHz &lt;&lt; 4) | 10 kHz, byte4 = (10 MHz &lt;&lt; 4) | 1 MHz,
+    /// byte5 = (1 GHz &lt;&lt; 4) | 100 MHz. The value is the radio's ± half-span, so the
+    /// eight selectable spans encode as: 2500 (±2.5 kHz) -&gt; 00 00 25 00 00 00,
+    /// 5000 -&gt; 00 00 50 00 00 00, 10000 -&gt; 00 00 00 01 00 00,
+    /// 25000 -&gt; 00 00 50 02 00 00, 50000 -&gt; 00 00 00 05 00 00,
+    /// 100000 -&gt; 00 00 00 10 00 00, 250000 -&gt; 00 00 00 25 00 00,
+    /// 500000 -&gt; 00 00 00 50 00 00.
+    public static byte[] EncodeScopeSpanHz(long spanHz)
+    {
+        if (spanHz < 0) spanHz = 0;
+        var freq = EncodeFrequency(spanHz); // 5-byte little-endian BCD (bytes ②..⑥)
+        return new byte[] { 0x00, freq[0], freq[1], freq[2], freq[3], freq[4] };
+    }
+
+    /// Decode a command-27-15 scope-span reply (the 6-byte field: a fixed 0x00
+    /// pad byte followed by the standard 5-byte little-endian frequency BCD) back
+    /// to the radio's ± half-span in Hz. Inverse of EncodeScopeSpanHz. Tolerant of
+    /// a short reply by decoding whatever frequency bytes follow the pad.
+    public static long DecodeScopeSpanHz(ReadOnlySpan<byte> bcd)
+    {
+        if (bcd.Length < 2) return 0;
+        // Skip the leading 0x00 pad byte; the rest is little-endian frequency BCD.
+        var freq = bcd.Slice(1);
+        long hz = 0, multiplier = 1;
+        foreach (var b in freq)
+        {
+            hz += (b & 0x0F) * multiplier;
+            multiplier *= 10;
+            hz += ((b >> 4) & 0x0F) * multiplier;
+            multiplier *= 10;
+        }
+        return hz;
+    }
 }

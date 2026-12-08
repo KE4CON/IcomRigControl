@@ -98,6 +98,18 @@ Winlink needs the Pat program, which could not be bundled automatically this bui
 Install Pat ${PAT_VERSION} (or newer) yourself from https://github.com/la5nta/pat/releases
 and point the Winlink window (REMOTE -> Winlink) at it. Reason: $1
 EOF
+  # On a Mac, Pat's own release page has no simple installer (Intel .pkg only, no Apple
+  # Silicon build), so Pat's author publishes a Homebrew tap — the easiest manual path,
+  # and it compiles a NATIVE binary (Apple Silicon included). Point Mac users at it.
+  if [[ "$RID" == osx-* ]]; then
+    cat >> "$PATDIR/INSTALL-PAT.txt" <<'EOF'
+
+On a Mac the simplest way to install Pat yourself is Homebrew:
+  brew install la5nta/tap/pat
+That builds a native binary for your Mac (both Apple Silicon and Intel). Then enter the
+path it reports (run "which pat") in the Winlink window.
+EOF
+  fi
   echo "fetch-pat: $1 — staged INSTALL-PAT.txt instead." >&2
 }
 
@@ -178,6 +190,11 @@ if [[ "$RID" == "osx-arm64" ]]; then
 Pat ${PAT_VERSION} has no native Apple Silicon build, so this is the Intel (amd64) binary. It
 runs on Apple Silicon through Rosetta 2. If Winlink reports Pat will not start, install Rosetta
 once with:  softwareupdate --install-rosetta --agree-to-license
+
+Prefer a native Apple Silicon Pat? Install it with Homebrew (Pat's author's own tap, which
+compiles a native binary), then point the Winlink window at it:
+  brew install la5nta/tap/pat
+  which pat        # the path to enter in REMOTE -> Winlink
 EOF
 fi
 

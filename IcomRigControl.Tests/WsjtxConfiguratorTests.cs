@@ -155,6 +155,7 @@ public class CompanionLauncherTests
     [InlineData(CompanionApp.Pat, "Pat (Winlink)")]
     [InlineData(CompanionApp.GridTracker, "GridTracker")]
     [InlineData(CompanionApp.JtAlert, "JTAlert")]
+    [InlineData(CompanionApp.Js8Call, "JS8Call")]
     public void DisplayName_IsHumanReadable(CompanionApp app, string expected)
         => Assert.Equal(expected, CompanionLauncher.DisplayName(app));
 
@@ -165,6 +166,7 @@ public class CompanionLauncherTests
     [InlineData(CompanionApp.Pat)]
     [InlineData(CompanionApp.GridTracker)]
     [InlineData(CompanionApp.JtAlert)]
+    [InlineData(CompanionApp.Js8Call)]
     public void EveryApp_HasDisplayProcessAndCandidates(CompanionApp app)
     {
         Assert.False(string.IsNullOrWhiteSpace(CompanionLauncher.DisplayName(app)));
@@ -190,5 +192,13 @@ public class CompanionLauncherTests
             p => p.EndsWith(@"\GridTracker2.exe", StringComparison.OrdinalIgnoreCase));
         Assert.Contains(CompanionLauncher.CandidatePaths(CompanionApp.JtAlert),
             p => p.EndsWith(@"\JTAlert.exe", StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
+    public void CandidatePaths_GroundedExecutableName_ForJs8Call()
+    {
+        // JS8Call's executable is JS8Call.exe (grounded from the JS8Call build guide).
+        Assert.Contains(CompanionLauncher.CandidatePaths(CompanionApp.Js8Call),
+            p => p.EndsWith(@"\JS8Call.exe", StringComparison.OrdinalIgnoreCase));
     }
 }

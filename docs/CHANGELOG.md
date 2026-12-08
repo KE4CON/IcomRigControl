@@ -8,6 +8,21 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-07
 
+### JS8Call added to the Companion Programs hub
+
+**JS8Call** — keyboard-to-keyboard weak-signal messaging (a cousin of FT8, by KN4CRD) — is now a
+card in **REMOTE → Companion Programs**, so you can detect and launch it from one place. Like
+WSJT-X, it's a separate program that takes the radio's USB sound card itself and controls the
+radio over CAT, so it uses IcomRigControl **as its radio** over the Rig Server: in JS8Call
+**File → Settings → Radio**, set **Rig** to **Hamlib NET rigctl**, enter the rig address, and
+**PTT Method** to **CAT** (start the Rig Server first). Receive-Only and the SWR guard still
+protect transmit; don't run it at the same time as another sound-card digital mode. JS8Call runs
+on Windows, macOS, and Linux.
+
+Executable name grounded (`JS8Call.exe`, from the JS8Call build guide), with the usual
+detect-or-paste-path fallback. 3 new tests. User Manual ch. 7020 (Companion Programs) gains the
+JS8Call row. _(PR #100)_
+
 ### Live QSO broadcast to other loggers (N1MM-style contactinfo)
 
 IcomRigControl can now **broadcast each QSO you log, live over the network**, in the standard

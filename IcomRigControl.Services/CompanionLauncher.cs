@@ -17,6 +17,7 @@ public enum CompanionApp
     Pat,
     GridTracker,
     JtAlert,
+    Js8Call,
 }
 
 /// <summary>
@@ -42,6 +43,7 @@ public static class CompanionLauncher
         CompanionApp.Pat => "Pat (Winlink)",
         CompanionApp.GridTracker => "GridTracker",
         CompanionApp.JtAlert => "JTAlert",
+        CompanionApp.Js8Call => "JS8Call",
         _ => app.ToString(),
     };
 
@@ -57,6 +59,7 @@ public static class CompanionLauncher
         CompanionApp.Pat => "pat",
         CompanionApp.GridTracker => "GridTracker2",
         CompanionApp.JtAlert => "JTAlert",
+        CompanionApp.Js8Call => "JS8Call",
         _ => app.ToString(),
     };
 
@@ -131,6 +134,16 @@ public static class CompanionLauncher
             {
                 @"%ProgramFiles(x86)%\HamApps\JTAlert\JTAlert.exe",
                 @"%ProgramFiles%\HamApps\JTAlert\JTAlert.exe",
+            },
+            // JS8Call (KN4CRD) is a WSJT-X-family Qt app; its executable is JS8Call.exe
+            // (name grounded from the JS8Call build guide). Its Inno-Setup installer's
+            // default folder isn't officially documented, so these are the likely
+            // locations to CHECK — the user's Browse override wins on a miss.
+            CompanionApp.Js8Call => new[]
+            {
+                @"%ProgramFiles%\JS8Call\JS8Call.exe",
+                @"%ProgramFiles(x86)%\JS8Call\JS8Call.exe",
+                @"%LOCALAPPDATA%\Programs\JS8Call\JS8Call.exe",
             },
             _ => Array.Empty<string>(),
         };

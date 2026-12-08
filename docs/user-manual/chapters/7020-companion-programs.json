@@ -111,7 +111,7 @@
       "h1": "Each Program And How It Shares The Radio"
     },
     {
-      "p": "As of this build the window covers nine programs. Each card’s note tells you the sharing method; here they are side by side:"
+      "p": "As of this build the window covers ten programs. Each card’s note tells you the sharing method; here they are side by side:"
     },
     {
       "table": {
@@ -155,6 +155,10 @@
           [
             "**JTAlert**",
             "Also attaches to WSJT-X’s decode stream, not the radio. Runs alongside; see the WSJT-X decode companions section below for the HRD coexistence rule. Windows only."
+          ],
+          [
+            "**JS8Call**",
+            "Keyboard-to-keyboard weak-signal messaging. Like WSJT-X it uses the radio’s USB sound card itself and controls the radio over CAT, so point it at the Rig Server: in JS8Call **File → Settings → Radio**, set **Rig** to **Hamlib NET rigctl**, enter the rig address shown, and **PTT Method** to **CAT**. Don’t run it at the same time as another sound-card digital mode. Windows, macOS, and Linux."
           ]
         ]
       }

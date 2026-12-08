@@ -8,6 +8,22 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-07
 
+### Grid Map (VUCC) — a world map of every grid square you've worked
+
+New **Logging → Grid Map (VUCC)** window. It draws every Maidenhead grid square in your log
+as a green box on a world map, with your own station as a red diamond, so you can see your
+grid coverage at a glance and how it builds toward VUCC (the VHF/UHF Century Club award). A
+line at the top counts your unique grids against the 100-grid milestone.
+
+- Reads grids from this app's log **plus** your Ham Radio Deluxe logbook (if the HRD bridge is
+  on) — the same source as the Awards window. Read-only: it never touches the radio.
+- Reuses the shared world-map projection + coastline used by the satellite and beacon maps
+  (one projection, never a second copy that can drift), and the grid-square geometry is
+  derived from the already-verified Maidenhead decoder so the box and the decoder can't
+  disagree (a grid square is exactly 2° × 1°; FN31 → the New York box, 41–42°N / 74–72°W).
+- 12 new tests for the grid-square bounds. User Manual new ch. 3035 (Grid Map), slotted next
+  to Awards. _(PR #96)_
+
 ### Project license stated plainly: GPL-3.0-or-later
 
 Made IcomRigControl's own license explicit and consistent everywhere. The program is — and

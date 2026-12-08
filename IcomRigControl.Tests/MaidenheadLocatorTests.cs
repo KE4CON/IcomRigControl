@@ -69,3 +69,62 @@ public class MaidenheadEncoderTests
         Assert.StartsWith("AA", MaidenheadLocator.FromLatLon(-90.0, -180.0)!);
     }
 }
+
+/// <summary>
+/// Tests for MaidenheadLocator.GridSquareBounds (used by the VUCC grid map to draw each worked
+/// grid square as a cell). Grounded: a grid square is exactly 2° wide × 1° tall, and FN31 (the
+/// New York box) spans 41–42°N, 74–72°W (center 41.5°N, 73°W). The bounds must bracket the
+/// decoder's own center so the two can never drift.
+/// </summary>
+public class MaidenheadGridBoundsTests
+{
+    [Fact]
+    public void GridSquareBounds_Fn31_IsTheNewYorkBox()
+    {
+        var b = MaidenheadLocator.GridSquareBounds("FN31");
+        Assert.NotNull(b);
+        Assert.Equal(41.0, b!.Value.South, 6);
+        Assert.Equal(-74.0, b.Value.West, 6);
+        Assert.Equal(42.0, b.Value.North, 6);
+        Assert.Equal(-72.0, b.Value.East, 6);
+    }
+
+    [Theory]
+    [InlineData("FN31")]   // northern hemisphere, western longitude
+    [InlineData("GF15")]   // southern hemisphere, western longitude
+    [InlineData("JN58")]   // northern hemisphere, eastern longitude
+    [InlineData("RE78")]   // far southeast
+    public void GridSquareBounds_IsAlwaysTwoByOneAndBracketsTheCenter(string grid)
+    {
+        var b = MaidenheadLocator.GridSquareBounds(grid);
+        Assert.NotNull(b);
+        // Exactly 2° of longitude, 1° of latitude.
+        Assert.Equal(2.0, b!.Value.East - b.Value.West, 6);
+        Assert.Equal(1.0, b.Value.North - b.Value.South, 6);
+        // The decoder's center must sit exactly in the middle of the bounds (no drift).
+        var c = MaidenheadLocator.ToLatLon(grid);
+        Assert.NotNull(c);
+        Assert.Equal(c!.Value.Latitude, (b.Value.South + b.Value.North) / 2.0, 6);
+        Assert.Equal(c.Value.Longitude, (b.Value.West + b.Value.East) / 2.0, 6);
+    }
+
+    [Fact]
+    public void GridSquareBounds_SixCharLocator_UsesContainingSquare()
+    {
+        // A 6-char locator resolves to the same 2°×1° square as its 4-char prefix.
+        Assert.Equal(MaidenheadLocator.GridSquareBounds("FN31"),
+                     MaidenheadLocator.GridSquareBounds("FN31pr"));
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("F")]
+    [InlineData("FN")]       // field+? only — not a full square
+    [InlineData("12AB")]     // digits where a field belongs
+    [InlineData("FNXY")]     // letters where the square digits belong
+    public void GridSquareBounds_Invalid_ReturnsNull(string? grid)
+    {
+        Assert.Null(MaidenheadLocator.GridSquareBounds(grid));
+    }
+}

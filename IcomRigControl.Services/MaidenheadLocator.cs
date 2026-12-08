@@ -58,6 +58,27 @@ public static class MaidenheadLocator
     }
 
     /// <summary>
+    /// The latitude/longitude bounds of a grid SQUARE (the 4-character field+square, e.g.
+    /// "FN31"), as (South, West, North, East) in degrees. A square is exactly 2° wide
+    /// (longitude) and 1° tall (latitude). A 6-character locator is accepted and its
+    /// containing square is used. Returns null for anything that is not a well-formed
+    /// locator (never throws).
+    ///
+    /// Derived from the already-verified <see cref="ToLatLon"/> center ± half a cell, so it
+    /// cannot drift from the decoder. Example (grounded): "FN31" → South 41, West −74,
+    /// North 42, East −72 (center 41.5°N, 73°W). See MaidenheadLocatorTests.
+    /// </summary>
+    public static (double South, double West, double North, double East)? GridSquareBounds(string? locator)
+    {
+        if (string.IsNullOrWhiteSpace(locator)) return null;
+        string g = locator.Trim();
+        if (g.Length > 4) g = g[..4];        // the containing square of a 6-char locator
+        if (g.Length != 4) return null;
+        if (ToLatLon(g) is not { } c) return null;
+        return (c.Latitude - 0.5, c.Longitude - 1.0, c.Latitude + 0.5, c.Longitude + 1.0);
+    }
+
+    /// <summary>
     /// Encode a latitude/longitude (degrees) to a Maidenhead locator — the inverse of
     /// <see cref="ToLatLon"/>. <paramref name="chars"/> is 6 (default, subsquare precision,
     /// e.g. "EN60ek") or 4 (square only, e.g. "EN60"); any other value is treated as 6.

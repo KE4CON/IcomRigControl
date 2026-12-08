@@ -154,6 +154,7 @@
                     <MenuItem Header="QSO Logger" Command="{Binding OpenQsoLoggerCommand}"/>
                     <MenuItem Header="Memory Editor" Command="{Binding OpenMemoryEditorCommand}"/>
                     <MenuItem Header="Awards" Command="{Binding OpenAwardsCommand}"/>
+                    <MenuItem Header="Grid Map (VUCC)" Command="{Binding OpenGridMapCommand}"/>
                     <MenuItem Header="Analytics" Command="{Binding OpenAnalyticsCommand}"/>
                     <MenuItem Header="ICS Forms (EMCOMM)" Command="{Binding OpenIcsFormsCommand}"/>
                     <MenuItem Header="Net Control (EMCOMM)" Command="{Binding OpenNetControlCommand}"/>

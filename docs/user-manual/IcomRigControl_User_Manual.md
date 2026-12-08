@@ -1604,10 +1604,110 @@ The **Refresh** button recounts everything from the current log(s). Click it aft
 - **"The status line says it couldn't read HRD."** Check the HRD Logbook database path and that the bridge is on — see the Installation Guide's HRD chapter. Your own log still counts in the meantime.
 - **"My worked total is higher than my confirmed total elsewhere."** That's normal and expected: this window counts what you've **worked** from your log, while confirmations (for the official award) come from LoTW once the other station uploads too. Use this window to see what you've worked; use LoTW to turn those into confirmed credit.
 
+The next chapter covers the Grid Map — a world map of every grid square you've worked, and your progress toward VUCC.
+
+
+# 13. Grid Map (VUCC)
+
+*A world map of every Maidenhead grid square you've worked — your grid coverage, and progress toward VUCC, at a glance.*
+
+> **In a nutshell** — Open **Logging → Grid Map (VUCC)** to see every Maidenhead grid square you've worked drawn as a green box on a world map, with your own station marked as a red diamond. The boxes come straight from your log (this app's, plus Ham Radio Deluxe if the bridge is on). A line at the top counts your unique grids and compares it to the **100-grid VUCC milestone**. Click **Refresh** after logging to redraw. It only reads your log — it never touches the radio.
+
+
+## What the Grid Map Is
+
+The Grid Map is a picture of where you've been on the air. Amateur radio divides the whole world into a tidy lattice of boxes called grid squares, and this window fills in — in green — every box you've made a contact in. Over time the green spreads outward from your home location, and the map becomes a satisfying, at-a-glance record of your station's reach: which parts of the world you've worked, and the empty regions you haven't reached yet.
+
+It is the visual companion to the **grid squares** tile in the Awards window. Awards gives you the number; the Grid Map shows you the shape of it on a globe. Like Awards, it is purely a read-out of your log — it does not tune, transmit, or change anything on the radio.
+
+
+## Grid Squares and VUCC, in Plain Words
+
+A **grid square** comes from the **Maidenhead Locator System**, the standard way hams describe where they are with a short code like `FN31` or `EM79`. The world is split into boxes that are **2 degrees of longitude wide and 1 degree of latitude tall** — roughly 100 by 70 miles at mid-latitudes. The four-character code names one box. (You'll also see six-character codes like `FN31pr` that pinpoint a smaller spot inside the box; the map uses the four-character box.)
+
+**VUCC** stands for the **VHF/UHF Century Club**, an award from the American Radio Relay League (ARRL) earned by confirming contacts in a set number of different grid squares on a single band. On the 6-meter and 2-meter bands the target is **100 grids**; on 70 centimeters and higher bands it's 50. It is the VHF and UHF world's answer to DXCC — instead of chasing countries, you chase grid squares. This map is built around that pursuit, which is why the 100-grid mark is the headline milestone.
+
+> **A working view, not an official tally.** — VUCC is counted per band and needs confirmed contacts (through Logbook of the World or paper QSLs). This map counts the unique grids in your log across all bands, worked (not necessarily confirmed). So treat the number as an excellent running guide to your progress — the official award still comes from the ARRL once your contacts are confirmed.
+
+
+## Opening the Grid Map
+
+In the menu bar at the top of the main window, click **Logging**, then **Grid Map (VUCC)**. A window titled **Worked Grid Squares (VUCC)** opens. At the top is the title, a gold VUCC progress line, a small legend, and a **Refresh** button. Below that, filling most of the window, is the world map. A status line sits under the map, and a **"What this map shows"** panel at the very bottom explains it in plain language right where you're looking.
+
+> _[Figure: The Grid Map window: the VUCC progress line and legend across the top, the world map filling the middle with green worked-grid boxes and a red diamond at the operator's location, and the status line below]_
+
+
+## What's on the Map
+
+The map is a flat (equirectangular) map of the world — the same base map used by the satellite tracker and the beacon map elsewhere in the program, with a dark ocean, faint latitude/longitude lines, and the coastlines of the continents. On top of that backdrop you'll see:
+
+| On the map | What it means |
+| --- | --- |
+| A green box | A grid square you've worked. Each box is exactly 2° of longitude by 1° of latitude, drawn where that grid square actually sits on the globe. |
+| A cluster of green boxes | A region you've worked heavily — often your own continent, or a direction your antenna favors. |
+| A red diamond | Your own station, placed from the latitude and longitude in Settings (the same position the APRS and map features use). |
+| Faint grey lines | A 30° reference graticule (lines of latitude and longitude) to help you judge where things are. |
+
+
+## The Count and the VUCC Line
+
+The gold line near the top is your progress in words. While you're working toward the milestone it reads like **'63 / 100 grid squares toward VUCC (37 to go)'**, and once you pass a hundred it becomes **'128 grid squares — past the 100-grid VUCC milestone! 🎉'**. The '(N to go)' is your shopping list: exactly how many more unique grids you need to reach the headline mark.
+
+The status line beneath the map tells you how many squares were actually plotted and which logs they came from — for example **'128 grid squares plotted (this app + 1,100 from HRD).'** If the HRD bridge is off, it says so and reminds you that you can enable it to fold in your HRD history.
+
+
+## Where the Squares Come From
+
+The map reads grid squares straight from your logged contacts. Two sources feed it, exactly as the Awards window does:
+
+- **IcomRigControl's own log** — every contact you've logged in this program that has a grid square recorded.
+- **Ham Radio Deluxe (HRD)** — your HRD logbook history too, **if** you've turned on the HRD bridge in Settings.
+
+> **Your own log always counts; HRD is a bonus.** — IcomRigControl's own log is always read. Turning on HRD simply folds in your HRD history on top. If HRD is off, unavailable, or its database can't be read, the map still draws — it just shows the squares from this app's log only.
+
+
+## How a Contact Puts a Square on the Map
+
+A contact draws a box **only if it has a grid square logged**. The program works out the box from whatever grid is in the contact's **Grid** field — a four- or six-character Maidenhead locator. If a contact has no grid recorded, it simply doesn't appear on this map (though it still counts for DXCC, which comes from the callsign).
+
+> **Log the grid to see the box.** — Let callsign lookup fill in the Grid field when you log, or type it in yourself. Grid squares are part of the exchange in most digital modes (FT8 sends them automatically) and many VHF/UHF contacts, so if you operate those, your map will fill in on its own as you log.
+
+
+## Including Your HRD History
+
+If most of your contacts live in Ham Radio Deluxe, turn on the **HRD bridge** so the map draws those grids too. In **Settings → Ham Radio Deluxe**, switch the HRD Bridge toggle on and point it at your HRD logbook file (the Installation Guide's HRD chapter walks through it step by step). Then click **Refresh** here, and your whole operating history appears on the map, not just the contacts you've made in this program.
+
+
+## Refreshing
+
+The **Refresh** button re-reads your log(s) and redraws every box. Click it after logging new contacts, or after turning on the HRD bridge, to bring the map and the VUCC line up to date. The window also loads your history automatically when it opens, so most of the time it's already current.
+
+
+## Reading the Map
+
+Watch for the shape, not just the count. A tight cluster of green around your home shows your reliable local and regional coverage. Green reaching across an ocean shows a band opening you caught or a path your antenna favors. Big empty regions are your to-do list — a direction to point an antenna, a band to try, or a part of the world to listen for during the next opening. Because the map grows as you log, it turns the abstract 'grids worked' number into a goal you can actually see filling in.
+
+> **Pair it with the band tools.** — Before a VHF contest or a 6-meter opening, glance at the map to see which nearby grids you're still missing, then use the DX cluster and the waterfall to hunt them. On HF, the same map doubles as a fun picture of your worldwide reach.
+
+
+## This Map Versus a Live Decode Map
+
+If you also run FT8 with WSJT-X, you may use a companion program like **GridTracker** that paints a live map of stations being decoded right now. The two maps answer different questions and work well side by side: GridTracker shows **what's on the air this minute**, drawn from WSJT-X's live decodes; this Grid Map shows **what you've already worked**, drawn from your own log. One helps you spot a new grid calling; the other shows you whether you still need it.
+
+
+## Troubleshooting
+
+- **"The map is empty / almost empty."** You may not have grid squares logged yet. Grids only draw if a contact has a grid recorded — log the **Grid** field (callsign lookup fills it in), and for your older history turn on the **HRD bridge** and click **Refresh**.
+- **"My old contacts aren't shown."** They're probably in HRD, not this app's log. Enable the **HRD bridge** (Settings → Ham Radio Deluxe) and **Refresh**; the status line will then show the HRD count.
+- **"There's no red diamond for my station."** Your location isn't set. Enter your latitude and longitude in **Settings** (the same position APRS uses); then reopen the map.
+- **"I just logged a contact with a grid but it's not on the map."** Click **Refresh** to redraw from the current log.
+- **"A box looks like it's in the wrong place."** Grid boxes are drawn from the Maidenhead code in the log. If a contact has a mistyped grid, its box will land where that code points — correct the grid in the log and Refresh.
+- **"My worked grids here are more than my confirmed VUCC total."** That's normal: this map counts what you've **worked** from your log, while VUCC needs **confirmed** contacts on a single band. Use this map to see what you've worked; use LoTW and the ARRL for the official count.
+
 The next chapter covers Logbook Analytics — statistics and charts drawn from your own contact log.
 
 
-# 13. Logbook Analytics
+# 14. Logbook Analytics
 
 *A dashboard of totals and simple charts drawn from your own station log.*
 
@@ -1733,7 +1833,7 @@ The tiles tell you the size and variety of your station's history; the busiest-h
 See the QSO Logger chapter for how contacts get into the log, and the Awards chapter for DXCC, Worked All States, and grid-square award tracking that also draws on your Ham Radio Deluxe history.
 
 
-# 14. Logbook of the World (LoTW)
+# 15. Logbook of the World (LoTW)
 
 *Signing and uploading your contacts to ARRL's confirmation system, and seeing which are confirmed.*
 
@@ -1835,7 +1935,7 @@ Because the matching happens on ARRL's servers, nothing about it touches your ra
 The next chapter covers the other logging integrations — Ham Radio Deluxe, N1MM Logger+, and WSJT-X.
 
 
-# 15. Ham Radio Deluxe, N1MM & WSJT-X
+# 16. Ham Radio Deluxe, N1MM & WSJT-X
 
 *Sharing your log with other popular programs — reading HRD, and exchanging contacts over the network.*
 
@@ -1942,7 +2042,7 @@ This chapter is about what the integrations do once they're running. The step-by
 That completes the logging and external-program integrations. The next chapter opens the digital-modes section, starting with the CW Keyer — sending Morse and voice memories from the program.
 
 
-# 16. The CW Keyer
+# 17. The CW Keyer
 
 *Sending Morse-code messages and voice memories at the click of a button, using the radio's own keyer.*
 
@@ -2061,7 +2161,7 @@ Because the radio sends the Morse at your set speed, everything above comes out 
 The next chapter covers decoding CW you receive — reading Morse on the screen, and the Zero Beat and CW Auto tuning aids.
 
 
-# 17. CW Decode & Zero Beat
+# 18. CW Decode & Zero Beat
 
 *Reading Morse code on the screen, and letting the program tune you exactly onto a signal.*
 
@@ -2156,7 +2256,7 @@ Decoded letters scroll through the main text area as they're copied. Use **Clear
 The next chapter covers the CW Trainer — learning to copy Morse code by sound.
 
 
-# 18. CW Trainer (Learn Morse by Sound)
+# 19. CW Trainer (Learn Morse by Sound)
 
 *A sound-first Morse code copy trainer that plays characters, lets you type what you hear, and scores your copy — the Long Island CW Club way.*
 
@@ -2287,7 +2387,7 @@ The CW Trainer is a focused learning aid, and it is worth being clear about what
 The next chapter covers the CW Send Trainer, which turns things around: it gives you a target, plays its rhythm, and then grades *your* keying by reading it back with the same CW reader the app uses on real signals.
 
 
-# 19. CW Send Trainer (Practice Sending, Graded Strictly)
+# 20. CW Send Trainer (Practice Sending, Graded Strictly)
 
 *Key a Morse target back by hand and have the program's own code reader tell you honestly what it heard.*
 
@@ -2417,7 +2517,7 @@ This is a focused practice tool, and a few things are worth knowing up front so 
 The next chapter covers RTTY — decoding radioteletype and transmitting it from the keyboard.
 
 
-# 20. RTTY Decode & Transmit
+# 21. RTTY Decode & Transmit
 
 *Reading radioteletype, auto-measuring a signal's shift and speed, and typing RTTY on the air.*
 
@@ -2527,7 +2627,7 @@ There are two ways to transmit, for two styles of operating:
 The next chapter covers PSK31 — a narrow, keyboard-to-keyboard digital mode you can decode and transmit right in the program.
 
 
-# 21. PSK31 Digital Mode (Decode and Transmit)
+# 22. PSK31 Digital Mode (Decode and Transmit)
 
 *Reading and sending the popular keyboard-to-keyboard PSK31 chat mode straight off the radio's sound card, with no extra software.*
 
@@ -2656,7 +2756,7 @@ PSK31 decode is a genuine help, but it is not magic. Knowing where it falls shor
 The next chapter covers MT63 — the rugged, wide, 64-tone text mode used for emergency traffic nets.
 
 
-# 22. MT63 Digital Mode (Transmit and Receive)
+# 23. MT63 Digital Mode (Transmit and Receive)
 
 *Sending and reading the rugged 64-tone EMCOMM text mode, straight through the radio's USB sound card with no extra software.*
 
@@ -2789,7 +2889,7 @@ The three bandwidths, each in Short or Long interleave, are the standard MT63 se
 The next chapter covers Feld-Hell — another rugged mode, this one painting letters as a dot picture rather than decoding them as text.
 
 
-# 23. Feld-Hell Digital Mode (Transmit and Receive)
+# 24. Feld-Hell Digital Mode (Transmit and Receive)
 
 *Sending and reading Hellschreiber, the old-fashioned "fuzzy" mode that paints letters as a picture you read by eye.*
 
@@ -2913,7 +3013,7 @@ If you want to keep what you saw, use your operating system's screenshot feature
 That completes Feld-Hell in both directions. Open the Transmit and Receive windows side by side on a Feld-Hell frequency to both send and read a contact.
 
 
-# 24. SSTV Image Mode (Transmit and Receive)
+# 25. SSTV Image Mode (Transmit and Receive)
 
 *Sending still pictures over the air as sound, and receiving incoming pictures that build on the screen line by line.*
 
@@ -3039,7 +3139,7 @@ The **SSTV Receive** window listens to the radio's receive audio, detects the mo
 The next chapter covers WSPR — a tiny beacon mode that reports how far your signal is reaching.
 
 
-# 25. WSPR Transmit (Beacon Your Signal Worldwide)
+# 26. WSPR Transmit (Beacon Your Signal Worldwide)
 
 *Send a tiny beacon and let listening stations all over the world report back where your signal landed and how strong it was.*
 
@@ -3173,7 +3273,7 @@ WSPR reports go to a public website, not back into the app. To see who heard you
 WSPR rounds out the in-app digital modes with a mode built for the quietest signals of all — one you can leave running at a watt and watch reach the other side of the world.
 
 
-# 26. Saving & Printing Decoded Text
+# 27. Saving & Printing Decoded Text
 
 *Keeping a copy of the CW and RTTY you've decoded — and getting it onto paper.*
 
@@ -3295,7 +3395,7 @@ Because every Save makes a new, timestamped file, the Decoded folder gradually f
 That completes Part IV. The next part moves into chasing DX — the DX Cluster, spot alerts, propagation, grey-line timing, and push alerts.
 
 
-# 27. The DX Cluster
+# 28. The DX Cluster
 
 *A live feed of who's on the air where — with one-click tuning, 'new one!' highlighting, and spot posting.*
 
@@ -3419,7 +3519,7 @@ The spots table fills up over a session. **Clear** empties it to start fresh —
 The next chapter goes deeper into the 'new one!' detection — how IcomRigControl decides what's new, and the phone alerts it can send when one appears.
 
 
-# 28. Smart DX Spot Alerts & "New One!" Detection
+# 29. Smart DX Spot Alerts & "New One!" Detection
 
 *How IcomRigControl decides a spot is worth chasing — and tells you the moment one appears.*
 
@@ -3524,7 +3624,7 @@ One subtlety worth understanding: DXCC is counted per entity overall, but many o
 The next chapter covers the Propagation window — the solar and band-condition data that tells you which bands are likely open.
 
 
-# 29. Propagation & Band Conditions
+# 30. Propagation & Band Conditions
 
 *The solar numbers and band outlook that tell you which bands are likely open right now.*
 
@@ -3628,7 +3728,7 @@ Propagation data is most powerful alongside the other tools. Use it to **choose 
 The next chapter covers grey-line timing — using sunrise and sunset to catch the enhanced low-band DX window.
 
 
-# 30. Grey-Line DX Timing
+# 31. Grey-Line DX Timing
 
 *Catching the enhanced propagation window along the sunrise/sunset line.*
 
@@ -3727,7 +3827,7 @@ Click **Refresh** to recompute — for example after you set or change your loca
 The next chapter covers phone push alerts — getting a notification on your phone when something you care about happens, like a new one being spotted.
 
 
-# 31. Phone Push Alerts
+# 32. Phone Push Alerts
 
 *Getting a notification on your phone when a needed country is spotted — even when you're away from the radio.*
 
@@ -3833,7 +3933,7 @@ Because ntfy is just a topic, you can subscribe **more than one device** — you
 That completes the DX and propagation tools so far. The next chapter covers the NCDXF Beacon Monitor — following the international beacon network to see which bands are open.
 
 
-# 32. NCDXF Beacon Monitor (Propagation by Region)
+# 33. NCDXF Beacon Monitor (Propagation by Region)
 
 *Watch 18 worldwide beacon stations take turns on five bands, and let the program show you which parts of the world you can reach right now.*
 
@@ -4004,7 +4104,7 @@ The map window carries the same explanation in a panel at the bottom titled **Wh
 The next chapter covers Satellite Tracking and Doppler auto-tune — predicting amateur-satellite passes and following a bird through the sky.
 
 
-# 33. Satellite Tracking and Doppler Auto-Tune
+# 34. Satellite Tracking and Doppler Auto-Tune
 
 *Predict amateur-satellite passes over your location, see where a bird is in the sky, and let the program keep your receiver tuned through a pass by itself.*
 
@@ -4144,7 +4244,7 @@ The map's coastlines are drawn from public-domain world map data built into the 
 The next chapter opens the APRS, D-STAR & IC-705 section, starting with the HF APRS station — receiving and messaging APRS on the high-frequency bands.
 
 
-# 34. The HF APRS Station
+# 35. The HF APRS Station
 
 *Decoding HF APRS packets off the air, seeing who's beaconing, and exchanging short text messages — all from the radio's receive audio.*
 
@@ -4320,7 +4420,7 @@ Here is what APRS-Command gives you on 2 meters and 70 centimeters that IcomRigC
 The next chapter covers the APRS beacon — sending your own position out over HF, manually or automatically.
 
 
-# 35. The APRS Beacon
+# 36. The APRS Beacon
 
 *Sending your own position out over HF — once by hand, or automatically on a timer.*
 
@@ -4465,7 +4565,7 @@ If you just want to get on HF APRS cleanly the first time, here's a safe startin
 The next chapter covers D-STAR digital voice on the IC-705.
 
 
-# 36. D-STAR (DV) — IC-705 Only
+# 37. D-STAR (DV) — IC-705 Only
 
 *Setting your digital-voice call signs and message, switching to DV mode, and seeing who is calling you — on the IC-705.*
 
@@ -4588,7 +4688,7 @@ A dash (—) in a row means nothing has been received for that field yet. There 
 The next chapter covers GPS and D-PRS on the IC-705 — showing your own position, listing nearby stations' positions, and beaconing your location over D-STAR.
 
 
-# 37. GPS and D-PRS — IC-705 Only
+# 38. GPS and D-PRS — IC-705 Only
 
 *Reading your own GPS fix, seeing other stations' positions over D-STAR, and setting up a position beacon.*
 
@@ -4745,7 +4845,7 @@ The transmit section has four parts, top to bottom. **GPS source** tells the rad
 The next chapter covers the IC-705 battery and power monitor.
 
 
-# 38. IC-705 Battery and Power — IC-705 Only
+# 39. IC-705 Battery and Power — IC-705 Only
 
 *Seeing whether the radio is on external power or its battery pack, watching the live supply voltage, and getting a low-battery warning.*
 
@@ -4846,7 +4946,7 @@ So the window sticks to what the radio truly measures: the source and the voltag
 The next chapter opens the Remote & Networking section with the Rig Server — using this radio from WSJT-X, N1MM+, and other programs over the network.
 
 
-# 39. Rig Server (Use This Radio From WSJT-X, N1MM+, and Other Programs)
+# 40. Rig Server (Use This Radio From WSJT-X, N1MM+, and Other Programs)
 
 *Let other ham programs drive your radio over the network, through IcomRigControl, with nothing extra to install.*
 
@@ -4974,7 +5074,7 @@ Everything that normally protects your radio still works when another program is
 The next chapter covers the Companion Programs window, which can launch your other station programs and point WSJT-X at this rig server for you in one place.
 
 
-# 40. Companion Programs, Sharing One Radio & CAT Port Sharing
+# 41. Companion Programs, Sharing One Radio & CAT Port Sharing
 
 *Running IcomRigControl alongside WSJT-X, N1MM+, Ham Radio Deluxe, and your other station software — and the helpers that make them share one radio.*
 
@@ -5115,7 +5215,7 @@ One more honest point: because all the programs’ traffic and the radio’s rep
 The next chapter covers Winlink — sending and receiving email and forms over the radio, with IcomRigControl driving the Pat engine for you.
 
 
-# 41. Winlink (Radio Email and Forms)
+# 42. Winlink (Radio Email and Forms)
 
 *Send and receive email and ICS/Winlink forms over the radio, with IcomRigControl driving the Pat engine for you.*
 
@@ -5229,7 +5329,7 @@ Because the radio is driven through IcomRigControl's **Computer Aided Transceive
 The next chapter covers the Band DVR — recording and rewinding the radio so you can replay what you just heard.
 
 
-# 42. The Band DVR — Record & Rewind the Radio
+# 43. The Band DVR — Record & Rewind the Radio
 
 *"Who was that? — rewind." Instant replay, continuous recording, automatic per-QSO clips, and a waterfall rewind.*
 
@@ -5357,7 +5457,7 @@ The DVR captures the radio's receive audio through the same USB sound-card conne
 The next chapter covers remote audio — streaming the radio's live audio to and from another computer over the network.
 
 
-# 43. Remote Audio
+# 44. Remote Audio
 
 *Hearing the radio and talking through it over the network — full-duplex live audio between the radio's computer and yours.*
 
@@ -5473,7 +5573,7 @@ Network audio always has some delay (latency) — the time for sound to be captu
 The next chapter covers the phone/tablet web remote — operating the radio from any browser, with nothing to install on the phone.
 
 
-# 44. The Phone / Tablet Web Remote
+# 45. The Phone / Tablet Web Remote
 
 *Operate the radio from any phone or tablet browser — nothing to install, just open a web page.*
 
@@ -5586,7 +5686,7 @@ For an always-available web remote, run it from the headless server on the Raspb
 The next chapter covers operating over the network with the remote CI-V control link — the foundation the audio and web features build on.
 
 
-# 45. Operating Over the Network
+# 46. Operating Over the Network
 
 *Running a full IcomRigControl against a radio that lives on another computer — the remote CI-V control link.*
 
@@ -5721,7 +5821,7 @@ The intended deployment is a Raspberry Pi (a Pi 4 or 5, 2 GB minimum) sitting at
 The next chapter covers the station scheduler — having the radio carry out timed actions automatically, which pairs naturally with an unattended remote station.
 
 
-# 46. The Station Scheduler
+# 47. The Station Scheduler
 
 *Having the radio carry out timed actions automatically — for nets, skeds, and unattended operation.*
 
@@ -5841,7 +5941,7 @@ The scheduler shines on a station you're not sitting at. Combined with remote po
 The next chapter covers Operating Profiles — one-click saved frequency-and-mode setups for the spots you visit most.
 
 
-# 47. Operating Profiles
+# 48. Operating Profiles
 
 *One-click saved setups that jump the radio to a favorite frequency and mode in an instant.*
 
@@ -5956,7 +6056,7 @@ Operating profiles are a deliberately simple tool, and it helps to know their ed
 The next chapter covers Alerts — rules that watch the radio's meters and warn you on-screen, by phone, or by voice the moment a value crosses a limit you set.
 
 
-# 48. Alerts (Meter Watch Rules)
+# 49. Alerts (Meter Watch Rules)
 
 *Rules that watch a radio meter and warn you — on screen, on your phone, or out loud — the moment a value crosses a limit you set.*
 
@@ -6090,7 +6190,7 @@ Near the bottom of the window is a box labeled **Alerts fired this session**. Ea
 The next chapter covers Backup and Restore — saving your settings and logs to a single file you can keep safe or move to another computer.
 
 
-# 49. Backup and Restore
+# 50. Backup and Restore
 
 *Save your settings, logs, reference files, decoded text, and recordings into one ZIP file, and bring them all back later.*
 
@@ -6204,7 +6304,7 @@ When Overwrite is off and the backup holds a file you already have, the status l
 The next chapter covers the Voice Keyer — recording spoken messages and sending them with one click — after which the reference chapters begin.
 
 
-# 50. The Voice Keyer
+# 51. The Voice Keyer
 
 *Record spoken messages once — your CQ call, a contest exchange, a quick 73 — and send any of them with a single click.*
 
@@ -6324,7 +6424,7 @@ Each message's recording is an ordinary **WAV** sound file saved on your own com
 The next chapter covers the FT8 Traffic monitor — a live view of what WSJT-X is hearing on the band.
 
 
-# 51. The FT8 Traffic Monitor
+# 52. The FT8 Traffic Monitor
 
 *See the live FT8 decodes from WSJT-X right inside IcomRigControl — who is calling CQ, their grid and country, the real frequency, and how strong they are.*
 
@@ -6436,7 +6536,7 @@ FT8 works differently from voice: in WSJT-X your radio's dial stays parked on a 
 The next chapter covers the Band Map — the DX spots laid out by frequency around your dial.
 
 
-# 52. The Band Map
+# 53. The Band Map
 
 *See the DX spots laid out by frequency around your dial — who is where on the band right now — and click any of them to jump straight there.*
 
@@ -6551,7 +6651,7 @@ A band map is only useful if it shows who is on the band **now**, so spots don't
 The next chapter covers ICS Forms — turning your contact log into the standard emergency-communications paperwork (ICS 309, ICS 214, and ICS 213).
 
 
-# 53. ICS Forms (Emergency-Communications Paperwork)
+# 54. ICS Forms (Emergency-Communications Paperwork)
 
 *Turn your contact log into the standard incident forms — the ICS 309 Communications Log and the ICS 214 Activity Log — and compose an ICS 213 General Message, then save each as a text file or spreadsheet to print or hand in.*
 
@@ -6698,7 +6798,7 @@ Two buttons on the right save whatever the Preview shows:
 The next chapter covers Net Control — running a directed net, taking check-ins, and turning the roster into these same ICS forms.
 
 
-# 54. Net Control
+# 55. Net Control
 
 *Run a directed net from one window — take check-ins, track who has priority traffic, call stations in turn, and hand the whole net over as a finished ICS form.*
 
@@ -6834,7 +6934,7 @@ Click **Start new net (clear roster)** to wipe the roster and restart the net's 
 The next chapter covers the Radiogram window — composing and logging formal National Traffic System messages.
 
 
-# 55. Radiogram (NTS)
+# 56. Radiogram (NTS)
 
 *Write, count, and keep formal National Traffic System messages — the standard radiogram — with the word count figured for you and the preamble laid out to the ARRL standard.*
 
@@ -6973,7 +7073,7 @@ Click **Save…** on any logged message to write it to a plain-text file whereve
 The next chapter covers Go-Kit Banks — named, portable sets of channels you carry into the field.
 
 
-# 56. Go-Kit Banks
+# 57. Go-Kit Banks
 
 *Keep a named set of channels ready for each place you operate — the county net, SKYWARN, Field Day — jump to any of them with one click, share the whole set as a file, and move frequencies to and from an ICS 217A radio-resource worksheet.*
 
@@ -7120,7 +7220,7 @@ To remove a single channel, click **Delete** on its row. To remove a whole bank,
 The next chapter begins the reference section, starting with the complete Settings reference.
 
 
-# 57. Settings Reference
+# 58. Settings Reference
 
 *Every setting in the Settings window, what it does, and what to enter — in one place.*
 
@@ -7294,7 +7394,7 @@ All settings are kept in a single file, **settings.json**, in **Documents → Ic
 The next chapter is a consolidated Troubleshooting & FAQ covering the whole program.
 
 
-# 58. Troubleshooting & FAQ
+# 59. Troubleshooting & FAQ
 
 *The whole program's common problems and questions, gathered in one place.*
 
@@ -7398,7 +7498,7 @@ Find the area your problem falls under and scan its entries — each is a sympto
 The next chapter is a glossary of the ham-radio and program terms used throughout this manual.
 
 
-# 59. Glossary
+# 60. Glossary
 
 *Plain-language definitions of the ham-radio and program terms used in this manual.*
 
@@ -7514,7 +7614,7 @@ The entries are grouped by subject so related terms sit together. Each definitio
 The next chapter covers keyboard and navigation — how to get around the program by keyboard and mouse.
 
 
-# 60. Keyboard & Navigation Reference
+# 61. Keyboard & Navigation Reference
 
 *How to get around the program — honestly, what the keyboard does and doesn't do.*
 
@@ -7607,7 +7707,7 @@ Because the program uses standard UI controls, it inherits your operating system
 The next chapter covers where the program keeps its files, and how to back them up.
 
 
-# 61. Files, Folders & Backups
+# 62. Files, Folders & Backups
 
 *Where the program keeps everything, and how to keep it safe.*
 
@@ -7703,7 +7803,7 @@ A complete backup is simple: copy the whole **Documents → IcomRigControl** fol
 The final chapter lists the open-source components the program is built on, and the credits.
 
 
-# 62. Licenses & Credits
+# 63. Licenses & Credits
 
 *The open-source components the program is built on, the services it uses, and the acknowledgments.*
 

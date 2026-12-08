@@ -1711,7 +1711,7 @@ The next chapter covers Logbook Analytics — statistics and charts drawn from y
 
 *A dashboard of totals and simple charts drawn from your own station log.*
 
-> **In a nutshell** — Click **Analytics** in the **LOGGING** menu to see your logbook as numbers and simple charts — a row of stat tiles (total contacts, countries, states, grids, unique calls), then bar charts for **QSOs by year**, **Active hours (UTC)**, **Bands**, **Modes**, **DXCC entities over time (cumulative)**, and **Top entities**. Everything is figured from this app's own log, so no radio needs to be connected. Click **Refresh** after logging new contacts to update every number.
+> **In a nutshell** — Click **Analytics** in the **LOGGING** menu to see your logbook as numbers and simple charts — a row of stat tiles (total contacts, countries, states, grids, unique calls), an **Operating records** panel, then bar charts for **QSOs by year**, **Active hours (UTC)**, **QSOs by day of week**, **QSOs by month**, **Bands**, **Modes**, **DXCC entities over time (cumulative)**, and **Top entities**. Everything is figured from this app's own log (including any ADIF you have imported), so no radio needs to be connected. Click **Refresh** after logging new contacts to update every number.
 
 
 ## What Logbook Analytics Is
@@ -1723,9 +1723,9 @@ It is a read-only dashboard — it only looks at your log and draws pictures. It
 
 ## Where The Numbers Come From (An Honest Word On Scope)
 
-Everything on this screen is computed from **IcomRigControl's own QSO log** — the local, plain-text log this program keeps as your backup of record. That log carries the date, time, band, and mode of every contact, which is exactly what the time-of-day and per-year charts need, so those charts are accurate and complete for contacts logged here.
+Everything on this screen is computed from **IcomRigControl's own QSO log** — the local, plain-text log this program keeps as your backup of record. That log carries the date, time, band, and mode of every contact, which is exactly what the time-of-day, day-of-week, per-month, and per-year charts need, so those charts are accurate and complete for contacts logged here.
 
-> **Contacts that live only in Ham Radio Deluxe are not counted here yet.** — If you also log in **Ham Radio Deluxe (HRD)**, those HRD-only contacts are counted in the **Awards** window but **not** on this Analytics screen. Folding HRD's history into these totals is a noted future improvement. For now, read Analytics as a picture of the contacts in this app's log. If you want the whole picture to appear here, log (or import an ADIF file) into this app.
+> **Use another logging program? Import its ADIF and it counts here too.** — Analytics counts the contacts in **this app's log** — and that log includes anything you have **imported from an ADIF file**. **ADIF** stands for **Amateur Data Interchange Format (the standard file every logging program can export)**. So if your history lives in another logger — **Ham Radio Deluxe (HRD)**, Log4OM, DXKeeper, N1MM, or any other — export it to an ADIF file and import it here (see the QSO Logger chapter), and every one of those contacts is folded into these totals and charts, complete with its date, time, band, and mode. There is no need for separate per-program support: ADIF is the one universal bridge, and it carries the timestamps the time charts need. One narrower note: the **Awards** window can *also* read your HRD history directly, but that direct read gives only callsign, band, and entity — not times — so for the day-of-week, month, and hour charts, importing the ADIF is the way to include a contact.
 
 > **There is no world map here.** — In keeping with the rest of the program, Analytics shows **no map** of where you have worked. The **Top entities** chart — a plain list of the countries you have worked the most, with a count — stands in for a world heatmap. It tells you the same thing a colored map would, without the extra weight.
 
@@ -1734,7 +1734,7 @@ Everything on this screen is computed from **IcomRigControl's own QSO log** — 
 
 On the main dashboard, find the menu bar across the top. In the **LOGGING** menu, click **Analytics**. A window titled **Logbook Analytics** opens. You do not need to be connected to a radio.
 
-> _[Figure: The Logbook Analytics window: the Logbook Analytics header with a one-line summary and date range, a Refresh button, a row of stat tiles (QSOs, entities, states, grids, calls), the yellow busiest-hour line, and the stacked bar charts for QSOs by year, Active hours (UTC), Bands, Modes, DXCC entities over time (cumulative), and Top entities.]_
+> _[Figure: The Logbook Analytics window: the Logbook Analytics header with a one-line summary and date range, a Refresh button, a row of stat tiles (QSOs, entities, states, grids, calls), the yellow busiest-hour line, the Operating records panel, and the stacked bar charts for QSOs by year, Active hours (UTC), QSOs by day of week (UTC), QSOs by month (UTC), Bands, Modes, DXCC entities over time (cumulative), and Top entities.]_
 
 
 ## The Header And Date Range
@@ -1766,6 +1766,20 @@ Across the top of the scrolling area is a row of five **stat tiles** — a big g
 Just below the tiles is a single yellow line naming your **busiest hour** — the hour of the day in which you have logged the most contacts. It is shown in two clocks at once, for example "Busiest hour: 01:00 UTC (20:00 local) — 312 QSOs." **UTC** stands for **Coordinated Universal Time (the single world clock hams use so everyone logs the same time no matter their time zone)**; the program also converts it to your computer's own local time, in parentheses, so you do not have to do the math. If your log is empty, this line does not appear.
 
 
+## Operating Records
+
+Below the busiest-hour line is a small dark **Operating records** panel — a single plain-language line that sums up your operating rhythm. It appears only when you have at least one contact. It reads like this: "Active on 486 days · 3.2 QSOs per active day · best day 2024-06-29 with 57 · longest streak 14 days in a row." Each phrase is described in the table below.
+
+| Phrase | What it means |
+| --- | --- |
+| Active on N days | The number of distinct calendar dates (in UTC) on which you logged at least one contact. A day you worked thirty stations and a day you worked one each count as one active day. |
+| N QSOs per active day | Your average contacts on the days you actually operated — total contacts divided by active days. It ignores the days you were off the air, so it answers "when I do get on, how much do I work?" rather than a misleadingly small all-days average. |
+| best day YYYY-MM-DD with N | The single UTC calendar date on which you logged the most contacts, and how many. Ties go to the earliest such date. This is usually a contest day or a special activation. |
+| longest streak N days in a row | The longest run of consecutive calendar days (UTC) on which you logged at least one contact. A single day with no contact breaks the streak and starts the count over. |
+
+> **Records are in UTC, like the rest of Analytics.** — "Day," "best day," and "streak" are all counted by the **UTC** calendar date, not your local date. If you often operate late in the evening local time, a single session can straddle two UTC dates — that is normal and matches how each contact is stored and logged.
+
+
 ## QSOs By Year
 
 The first bar chart, titled **QSOs by year**, has one horizontal bar per calendar year. Each row shows the year on the left, a green bar in the middle whose length is proportional to that year's contact count, and the exact count on the right. The busiest year has the longest bar; the others are scaled against it.
@@ -1778,6 +1792,18 @@ The first bar chart, titled **QSOs by year**, has one horizontal bar per calenda
 The chart titled **Active hours (UTC)** is different from the others: it is **24 small vertical bars**, one for each hour of the day from 00 to 23, drawn left to right inside a dark panel. The taller a bar, the more contacts you have logged in that hour of the day. It paints a quick picture of when you tend to be on the air — a tall clump in the evening, say, or a scattering around a contest weekend.
 
 The hours are in **UTC**, not your local time, because that is how contacts are logged. Hover your mouse over any bar to see the exact count for that hour as a small tooltip. The little number under each bar is the hour label (00 through 23).
+
+
+## When You Operate (Day Of Week And Month)
+
+Two more small vertical-bar charts, drawn the same way as Active hours, show the rhythm of your operating across the week and across the year. Like the hour chart, the taller the bar, the more contacts, and hovering a bar shows its exact count.
+
+| Chart | What it shows |
+| --- | --- |
+| QSOs by day of week (UTC) | Seven bars, Sunday through Saturday, labeled Sun…Sat. It shows which days of the week you are most active — a tall Saturday and Sunday is the classic weekend-operator pattern. |
+| QSOs by month (UTC) | Twelve bars, January through December, labeled Jan…Dec. It shows your seasonal pattern — for example a summer dip, or spikes in the months that hold the big contests you enter. |
+
+Both charts are grouped by the **UTC** day and month of each contact, the same clock the rest of Analytics uses. They are a quick way to see habits you might not notice contact by contact — that you rarely get on midweek, say, or that one month of the year carries most of your activity.
 
 
 ## Bands And Modes
@@ -1815,7 +1841,7 @@ Near the top of the window, under the date range, is a single **Refresh** button
 
 ## How To Read It All Together
 
-The tiles tell you the size and variety of your station's history; the busiest-hour line and Active-hours chart tell you *when* you operate; Bands and Modes tell you *how*; and the two DXCC charts tell you *how far you have reached* and *where your contacts come from*. Taken together they turn a long list of contacts into a short, honest story about your operating — useful for award planning, for spotting a band you have been neglecting, or just for the satisfaction of watching the numbers grow.
+The tiles tell you the size and variety of your station's history; the Operating-records panel, the busiest-hour line, and the hour/day-of-week/month charts tell you *when* you operate; Bands and Modes tell you *how*; and the two DXCC charts tell you *how far you have reached* and *where your contacts come from*. Taken together they turn a long list of contacts into a short, honest story about your operating — useful for award planning, for spotting a band you have been neglecting, or just for the satisfaction of watching the numbers grow.
 
 > **Keep logging here to keep this honest.** — Because Analytics counts only this app's log, the more faithfully you log (or import) contacts into IcomRigControl, the truer this picture becomes. If most of your operating is logged only elsewhere, these charts will under-count you — see the QSO Logger chapter for logging and ADIF import, and the Awards chapter for award tracking that also reads your HRD history.
 
@@ -1824,7 +1850,9 @@ The tiles tell you the size and variety of your station's history; the busiest-h
 
 - **"Every tile reads zero and the charts are empty."** Your log has no contacts yet (or none in this app's log). Log a contact in the QSO Logger, or import an ADIF file, then click **Refresh**. The summary line will also tell you the log is empty.
 - **"I just logged a contact but the numbers didn't change."** The window figures once when it opens. Click **Refresh** to recompute from the current log.
-- **"My DXCC count looks low compared to Ham Radio Deluxe."** Analytics counts only this app's own log; contacts that live only in HRD are not folded in here yet (they are counted in the Awards window). Import your history into this app if you want it reflected here.
+- **"My DXCC count looks low compared to Ham Radio Deluxe (or another logger)."** Analytics counts this app's own log, which includes anything you have imported from an ADIF file. Export your history from the other program to ADIF and import it here (QSO Logger chapter), then click **Refresh**, and it will all be counted — with full dates and times.
+- **"The Operating records panel is missing."** It only appears once you have at least one contact. If your log is empty, log or import a contact and click **Refresh**.
+- **"My longest streak looks shorter than I expected."** The streak counts **consecutive** UTC calendar days with at least one contact; a single blank day resets it. Also remember the day is UTC, so a late-evening local session may fall on the next UTC date.
 - **"The busiest-hour line shows an hour I wasn't on the air."** It is in UTC, not local time. The parentheses give the same moment in your computer's local time — check that instead.
 - **"A year I didn't operate still has a bar in QSOs by year."** That is on purpose — empty in-between years are shown as (near-)empty bars so the timeline doesn't hide gaps.
 - **"The band or mode labels look wrong or lumped together."** Analytics reports exactly what is stored in each contact's band and mode fields; fix a mislabeled contact in the QSO Logger, then **Refresh**.

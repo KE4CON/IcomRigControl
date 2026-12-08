@@ -36,11 +36,14 @@ public partial class LogAnalyticsViewModel : ViewModelBase
     [ObservableProperty] private string _dateRange = "";
     [ObservableProperty] private string _summary = "";
     [ObservableProperty] private string _busiestHour = "";
+    [ObservableProperty] private string _operatingRecords = "";
 
     public ObservableCollection<ChartBar> ByBand { get; } = new();
     public ObservableCollection<ChartBar> ByMode { get; } = new();
     public ObservableCollection<ChartBar> ByYear { get; } = new();
     public ObservableCollection<ChartBar> ByHour { get; } = new();        // 24 vertical bars
+    public ObservableCollection<ChartBar> ByDayOfWeek { get; } = new();   // 7 vertical bars
+    public ObservableCollection<ChartBar> ByMonth { get; } = new();       // 12 vertical bars
     public ObservableCollection<ChartBar> EntityGrowth { get; } = new();
     public ObservableCollection<ChartBar> TopEntities { get; } = new();
 
@@ -78,6 +81,17 @@ public partial class LogAnalyticsViewModel : ViewModelBase
         }
         else BusiestHour = "";
 
+        // Operating records — one plain-language line the skimmer can read at a glance.
+        if (r.TotalQsos > 0 && r.BestDay is { } best)
+        {
+            OperatingRecords =
+                $"Active on {r.ActiveDays:N0} day{(r.ActiveDays == 1 ? "" : "s")} · " +
+                $"{r.AvgQsosPerActiveDay:0.0} QSOs per active day · " +
+                $"best day {best:yyyy-MM-dd} with {r.BestDayCount:N0} · " +
+                $"longest streak {r.LongestDailyStreak:N0} day{(r.LongestDailyStreak == 1 ? "" : "s")} in a row";
+        }
+        else OperatingRecords = "";
+
         FillHorizontal(ByBand, r.ByBand);
         FillHorizontal(ByMode, r.ByMode);
         FillHorizontal(ByYear, r.ByYear.Select(y => new CategoryCount(y.Year.ToString(), y.Count)).ToList());
@@ -85,6 +99,9 @@ public partial class LogAnalyticsViewModel : ViewModelBase
         FillHorizontal(EntityGrowth,
             r.EntityGrowthByYear.Select(y => new CategoryCount(y.Year.ToString(), y.Count)).ToList());
         FillVertical(ByHour, r.ByUtcHour);
+        // Day-of-week and month: vertical bars, short labels (Sun…Sat, Jan…Dec).
+        FillVerticalCategories(ByDayOfWeek, r.ByDayOfWeek);
+        FillVerticalCategories(ByMonth, r.ByMonthOfYear);
     }
 
     private static void FillHorizontal(ObservableCollection<ChartBar> target, IReadOnlyList<CategoryCount> source)
@@ -101,6 +118,18 @@ public partial class LogAnalyticsViewModel : ViewModelBase
         int max = hourly.Count == 0 ? 0 : hourly.Max();
         for (int h = 0; h < hourly.Count; h++)
             target.Add(new ChartBar($"{h:00}", hourly[h], BarLength(hourly[h], max, VBarMax)));
+    }
+
+    // Vertical bars labeled by a category name (day/month), shortened to 3 letters.
+    private static void FillVerticalCategories(ObservableCollection<ChartBar> target, IReadOnlyList<CategoryCount> source)
+    {
+        target.Clear();
+        int max = source.Count == 0 ? 0 : source.Max(c => c.Count);
+        foreach (CategoryCount c in source)
+        {
+            string label = c.Label.Length > 3 ? c.Label[..3] : c.Label;
+            target.Add(new ChartBar(label, c.Count, BarLength(c.Count, max, VBarMax)));
+        }
     }
 
     // Proportional length; a non-zero count always shows at least a sliver so it's visible.

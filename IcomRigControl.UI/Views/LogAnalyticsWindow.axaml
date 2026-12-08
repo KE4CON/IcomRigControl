@@ -75,6 +75,15 @@
 
                 <TextBlock Text="{Binding BusiestHour}" Foreground="#ffcc00" FontSize="12"/>
 
+                <!-- Operating records -->
+                <Border Background="#0d0d0d" CornerRadius="6" Padding="10"
+                        IsVisible="{Binding OperatingRecords, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                    <StackPanel Spacing="3">
+                        <TextBlock Text="Operating records" Foreground="#88ccff" FontWeight="Bold" FontSize="13"/>
+                        <TextBlock Text="{Binding OperatingRecords}" Foreground="#cfcfcf" FontSize="12" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+
                 <!-- QSOs by year -->
                 <StackPanel Spacing="4">
                     <TextBlock Text="QSOs by year" Foreground="#88ccff" FontWeight="Bold" FontSize="13"/>
@@ -108,6 +117,54 @@
                                                 ToolTip.Tip="{Binding Count}"/>
                                         <TextBlock Grid.Row="1" Text="{Binding Label}" Foreground="Gray"
                                                    FontSize="7" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Border>
+                </StackPanel>
+
+                <!-- When you operate: day of week (UTC) -->
+                <StackPanel Spacing="4">
+                    <TextBlock Text="QSOs by day of week (UTC)" Foreground="#88ccff" FontWeight="Bold" FontSize="13"/>
+                    <Border Background="#0d0d0d" CornerRadius="6" Padding="8,6">
+                        <ItemsControl ItemsSource="{Binding ByDayOfWeek}" Height="112">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:ChartBar">
+                                    <Grid RowDefinitions="*,Auto" Margin="1,0">
+                                        <Border Grid.Row="0" Background="#00ccff" CornerRadius="1"
+                                                Width="18" Height="{Binding Length}"
+                                                VerticalAlignment="Bottom" HorizontalAlignment="Center"
+                                                ToolTip.Tip="{Binding Count}"/>
+                                        <TextBlock Grid.Row="1" Text="{Binding Label}" Foreground="Gray"
+                                                   FontSize="9" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Border>
+                </StackPanel>
+
+                <!-- When you operate: month of year (UTC) -->
+                <StackPanel Spacing="4">
+                    <TextBlock Text="QSOs by month (UTC)" Foreground="#88ccff" FontWeight="Bold" FontSize="13"/>
+                    <Border Background="#0d0d0d" CornerRadius="6" Padding="8,6">
+                        <ItemsControl ItemsSource="{Binding ByMonth}" Height="112">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:ChartBar">
+                                    <Grid RowDefinitions="*,Auto" Margin="1,0">
+                                        <Border Grid.Row="0" Background="#00ccff" CornerRadius="1"
+                                                Width="12" Height="{Binding Length}"
+                                                VerticalAlignment="Bottom" HorizontalAlignment="Center"
+                                                ToolTip.Tip="{Binding Count}"/>
+                                        <TextBlock Grid.Row="1" Text="{Binding Label}" Foreground="Gray"
+                                                   FontSize="8" HorizontalAlignment="Center" Margin="0,2,0,0"/>
                                     </Grid>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>

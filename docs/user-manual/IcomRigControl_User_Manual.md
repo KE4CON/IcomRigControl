@@ -5255,7 +5255,7 @@ At the very top the window shows the exact **Rig address to enter** in any progr
 
 ## Each Program And How It Shares The Radio
 
-As of this build the window covers nine programs. Each card’s note tells you the sharing method; here they are side by side:
+As of this build the window covers ten programs. Each card’s note tells you the sharing method; here they are side by side:
 
 | Program | How it shares the radio with IcomRigControl |
 | --- | --- |
@@ -5268,6 +5268,7 @@ As of this build the window covers nine programs. Each card’s note tells you t
 | **Pat (Winlink)** | Can use the Rig Server directly: in Pat’s configuration add a Hamlib rig at the rig address shown, with network turned on. Start the Rig Server first. |
 | **GridTracker** | Attaches to WSJT-X’s decode stream, **not** the radio — nothing to share. Runs alongside; see the WSJT-X decode companions section below. Windows, macOS, and Linux. |
 | **JTAlert** | Also attaches to WSJT-X’s decode stream, not the radio. Runs alongside; see the WSJT-X decode companions section below for the HRD coexistence rule. Windows only. |
+| **JS8Call** | Keyboard-to-keyboard weak-signal messaging. Like WSJT-X it uses the radio’s USB sound card itself and controls the radio over CAT, so point it at the Rig Server: in JS8Call **File → Settings → Radio**, set **Rig** to **Hamlib NET rigctl**, enter the rig address shown, and **PTT Method** to **CAT**. Don’t run it at the same time as another sound-card digital mode. Windows, macOS, and Linux. |
 
 
 ## WSJT-X Decode Companions: GridTracker And JTAlert

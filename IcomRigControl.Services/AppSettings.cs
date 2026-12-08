@@ -151,6 +151,7 @@ public class AppSettings
     // WSJT-X companion tools that attach to its UDP decode stream (not the radio).
     public string GridTrackerPath { get; set; } = "";
     public string JtAlertPath { get; set; } = "";
+    public string Js8CallPath { get; set; } = "";
     // com0com CAT-port-sharing helper (2026-12-05). Overrides for the two Windows-only
     // executables when auto-detection misses them, plus the last real radio CAT port and
     // baud the user planned a split for. Empty/zero = use defaults.

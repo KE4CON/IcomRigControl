@@ -122,6 +122,17 @@ public partial class CompanionLauncherViewModel : ViewModelBase
             "Windows-only (so is HRD); on macOS/Linux use GridTracker instead.")
         { Path = s.JtAlertPath });
 
+        Programs.Add(new CompanionProgramRow(CompanionApp.Js8Call,
+            $"JS8Call is keyboard-to-keyboard weak-signal messaging (a cousin of FT8). Like WSJT-X " +
+            $"it's a separate program that uses the radio's USB sound card itself and controls the " +
+            $"radio over CAT — so point it at IcomRigControl as its radio: in JS8Call open File → " +
+            $"Settings → Radio, set Rig to \"Hamlib NET rigctl\", enter {_rigServerAddress}, and set " +
+            $"PTT Method to CAT. Start the Rig Server first (REMOTE → Rig Server). IcomRigControl keeps " +
+            $"CAT; JS8Call takes the sound card, so don't run it and another sound-card digital mode at " +
+            $"once. Receive-Only and the SWR guard still protect transmit. JS8Call runs on Windows, " +
+            $"macOS, and Linux.")
+        { Path = s.Js8CallPath });
+
         foreach (var row in Programs) Detect(row);
     }
 
@@ -141,6 +152,7 @@ public partial class CompanionLauncherViewModel : ViewModelBase
                 case CompanionApp.Pat: s.PatPath = row.Path; break;
                 case CompanionApp.GridTracker: s.GridTrackerPath = row.Path; break;
                 case CompanionApp.JtAlert: s.JtAlertPath = row.Path; break;
+                case CompanionApp.Js8Call: s.Js8CallPath = row.Path; break;
             }
         }
         _settingsService.Save(s);

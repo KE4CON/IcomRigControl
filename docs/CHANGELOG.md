@@ -8,6 +8,27 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-08
 
+### Logbook Analytics — operating rhythm and records
+
+Logbook Analytics gained a new row of insight into **when** you operate, plus a plain-language
+**Operating records** panel — all computed from this app's own log (including any ADIF you have
+imported), still read-only and needing no radio.
+
+- **Operating records** panel: active days (distinct UTC dates with a contact), average QSOs per
+  active day, your single best day and its count, and your longest run of consecutive active days.
+- **QSOs by day of week (UTC)** — seven vertical bars, Sun…Sat — shows your weekday vs. weekend
+  pattern.
+- **QSOs by month (UTC)** — twelve vertical bars, Jan…Dec — shows your seasonal/contest pattern.
+- Clarified the scope note: because imported ADIF history already lands in this app's log, exporting
+  from **any** other logger (HRD, Log4OM, DXKeeper, N1MM, …) to ADIF and importing it here folds it
+  into every Analytics total and chart — with full dates and times. ADIF is the one universal bridge;
+  no per-program readers are needed. (The Awards window can additionally read HRD directly, but that
+  path carries no times, so the hour/day/month charts need the ADIF import.)
+
+All new figures are pure tallies in `LogAnalytics` (`ByDayOfWeek`, `ByMonthOfYear`, `ActiveDays`,
+`BestDay`/`BestDayCount`, `LongestDailyStreak`, `AvgQsosPerActiveDay`); 3 new tests. User Manual
+ch. 3040 updated. No new dependencies.
+
 ### Upload logged QSOs to eQSL.cc
 
 IcomRigControl can now **send each QSO you log straight to your eQSL.cc account** the moment you make

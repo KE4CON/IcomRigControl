@@ -8,6 +8,28 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-08
 
+### Macros & scripting — the engine (no buttons yet)
+
+Groundwork for a big feature: **macros and scripts** — named, saved sequences of radio actions you
+can run with one click or a function key (for example "set 20 m FT8", "call CQ on CW", or a repeating
+band-check). This change adds the engine only; the window to write and run them comes next, and its
+full plain-language manual chapter will be written with you then (you asked that the macro
+documentation leave nothing unexplained).
+
+- A small, safe **macro language**: one command per line — `FREQ`, `MODE`, `PTT`, `CW`, `WAIT`,
+  `FILTER`, `SPLIT`, `POWER`, `SAY`, `LOG` — with `REPEAT <n> … END` and `REPEAT FOREVER … END` loops
+  (which can nest). Blank lines and `#` / `//` comments are ignored.
+- Every line is **checked when you save it**, so a bad command, a wrong mode, or a missing `END` is
+  caught up front with a plain-English message and the line number — a saved macro is known-good
+  before it ever runs.
+- **Transmit safety:** running a macro drives the real radio through the same code as everything else,
+  so **Receive-Only (TX Inhibit)** and the **SWR guard** still block keying. And a macro can **never
+  leave the radio keyed** — the runner always unkeys when it finishes, stops, or errors.
+- **Stop any time:** a running macro (including a `REPEAT FOREVER`) stops promptly when asked.
+
+Engine only — no user-visible buttons in this change. Pure, fully managed, cross-platform (runs on the
+Pi); 36 new tests. PR #117.
+
 ### See and control the radio from Home Assistant (MQTT)
 
 Your radio can now appear in **Home Assistant**, the popular free smart-home program, over **MQTT**

@@ -1666,6 +1666,24 @@ architectural change. See memory [[feature-expansion-2026-12]].
   0-warning build; cross-platform (managed MQTTnet, runs on the Pi). User Manual ch.7027. HONEST SCOPE:
   MQTT itself has no message-level auth — documented as trusted-network-only w/ broker user+password.
   [[feature-expansion-2026-12]]
+- W6 (b) Macro / scripting — engine PART 1 IMPLEMENTED 2026-12-08 (PR #117, engine only, CHANGELOG only
+  — NO manual chapter yet; the manual chapter is PART 2 with the UI, where the docs plan is discussed
+  with the user first, per [[macro-scripting-docs]]). A small, safe, in-house line-based macro language
+  (NO scripting-runtime NuGet): verbs FREQ/MODE/PTT/CW/WAIT/FILTER/SPLIT/POWER/SAY/LOG + REPEAT <n>…END
+  and REPEAT FOREVER…END (nestable); '#' and '//' comments. Pure MacroScript.Parse (Services) validates
+  every argument at parse time (unknown verb, bad freq/mode/on-off/wait/filter, CW>30 chars, unmatched
+  REPEAT/END) with line numbers — a saved Macro is known-good before it runs; reuses OperatingProfiles
+  .ParseFrequencyHz (unambiguous) for FREQ and a local AcceptedModes list mirroring Transceiver
+  .StringToModeCode. MacroRunner executes a parsed program against an injected IMacroActions sink
+  (so fully unit-testable): sequential + REPEAT loops, WAIT = Task.Delay(ct), honors the
+  CancellationToken throughout (Stop), and ALWAYS unkeys (PttAsync(false) in finally) on complete/stop/
+  error — a macro can never leave the radio keyed. Real sink TransceiverMacroActions routes keying
+  (PTT, CW) through the Transceiver, so TransmitInhibited + the SWR guard still apply; SAY/LOG via
+  optional callbacks (UI wires speech later). AppSettings.Macros (List<Macro{Name,Script,FunctionKey}>,
+  load-then-modify; JSON round-trip tested). 36 tests; 0-warning; no new NuGet; cross-platform (runs on
+  the Pi). PART 2 (next PR): Macros window — list/edit/run/stop, live step highlight + run log, F-key
+  binding — and the exhaustive plain-language User Manual chapter (discuss docs plan first).
+  [[feature-expansion-2026-12]] [[macro-scripting-docs]]
 
 ## Winlink Integration — "One Roof" (IN PROGRESS, started 2026-12-07; design PR #78)
 The "big section" after Wave 3: bring Winlink (radio email + ICS/Winlink forms) inside IcomRigControl

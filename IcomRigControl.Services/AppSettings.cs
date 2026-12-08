@@ -294,6 +294,11 @@ public class AppSettings
     // the engine only reads meters and notifies, it never keys or tunes.
     public List<AlertRule> AlertRules { get; set; } = new();
 
+    // Macros / scripts — named sequences of radio actions (freq/mode/PTT/CW/wait/repeat…)
+    // the operator runs with one click or a function key. All keying inside a macro routes
+    // through the Transceiver, so TX-Inhibit + the SWR guard still apply.
+    public List<Macro> Macros { get; set; } = new();
+
     // Voice keyer — software voice memories recorded to WAV files on the PC and played
     // into the radio's transmit audio on one click (honoring TX-Inhibit + the SWR guard).
     public List<VoiceKeyerMessage> VoiceKeyerMessages { get; set; } = new();

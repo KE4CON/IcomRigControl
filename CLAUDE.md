@@ -1759,6 +1759,17 @@ status panel; "Compose form" opens Pat's web GUI in the built-in browser pane); 
   i386). 0-warning build; NO new NuGet. User Manual ch.9060 + CHANGELOG. This COMPLETES the Winlink
   integration (steps 1-5: engine config → transport policy → Winlink window → Companion button → bundling).
   [[winlink-integration]]
+- macOS HOMEBREW FALLBACK NOTE 2026-12-08: prompted by a ham-group thread (relayed by the user) noting
+  Pat's own GitHub releases have NO simple Mac installer (Intel .pkg only, no Apple Silicon build), and
+  Pat's author publishes a Homebrew tap as the easy Mac path. Our bundling is unaffected — Pat still ships
+  INSIDE the installer on every platform, so users don't run brew — but the manual-install FALLBACK docs
+  were made Mac-aware and corrected for the bundling: fetch-pat.sh's INSTALL-PAT.txt (shown only when
+  bundling fails) and the osx-arm64 README now recommend `brew install la5nta/tap/pat` (a NATIVE Apple
+  Silicon binary) over the Intel-under-Rosetta note; and the User Manual Winlink chapter (7025), which
+  still wrongly said "IcomRigControl does not include Pat — download it," was corrected to "Pat usually
+  comes bundled; the Pat-path box is pre-filled," with the Homebrew one-liner as the Mac fallback (callout,
+  field description, startup step, and troubleshooting row). Docs-only + the one shell script; no code,
+  no new NuGet. [[winlink-integration]]
 
 ## Possible Future Features (backlog — NOT scheduled, do not build without an explicit go)
 - ROTATOR CONTROL: antenna rotator az/el control (Yaesu GS-232 / Hy-Gain protocol over serial, or

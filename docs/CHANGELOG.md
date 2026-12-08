@@ -8,6 +8,24 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-08
 
+### Mac users: the easy way to install Pat (Homebrew), and clearer "Pat is bundled" wording
+
+Pat (the Winlink engine) already ships **inside** IcomRigControl on every platform, so the Pat
+path is normally filled in for you and there's nothing to install. But Pat's *own* download page
+has no simple Mac installer (Intel-only, no Apple-Silicon build), which led some Mac users to think
+Winlink wasn't supported. Clarified the docs and the fallback note:
+
+- The **Winlink** chapter no longer says "IcomRigControl does not include Pat — download it." It now
+  explains Pat comes **bundled** (the Pat-program box is already filled in), with a manual install only
+  needed in the rare case your copy didn't include it.
+- **On a Mac, the simplest manual install is Homebrew:** `brew install la5nta/tap/pat` (it builds a
+  native binary for Apple Silicon or Intel), then `which pat` gives the path to enter. This is now in
+  the chapter's callout, the field description, the start-up steps, and the troubleshooting list.
+- The bundled-install fallback note (`INSTALL-PAT.txt`) and the Apple-Silicon readme now recommend the
+  Homebrew tap for a native binary instead of only pointing at Rosetta.
+
+No code change — documentation and the packaging fallback note only.
+
 ### Automatic transcripts of your contacts (plus a delete-safety check on recordings)
 
 Every contact that gets a per-QSO audio clip (saved while the **Band DVR** is monitoring) is now

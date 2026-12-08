@@ -11,8 +11,10 @@
     "Recording to a file",
     "Where recordings go and how big they are",
     "Automatic per-QSO clips",
+    "Automatic transcripts of your contacts",
     "The recordings manager",
-    "Playing and deleting recordings",
+    "Opening and deleting recordings and transcripts",
+    "The \"are you absolutely sure?\" safety check",
     "A note on the audio device",
     "Troubleshooting"
   ],
@@ -25,7 +27,7 @@
 
     {"h1": "Opening the Window"},
     {"p": "On the dashboard, click **Band DVR**. A window titled **Band DVR** opens, headed with the reminder **'Record and rewind the radio. Monitor keeps the last 60 seconds ready to replay.'** It has monitor controls, replay buttons, an embedded waterfall for replay, a record-to-file toggle, a recordings manager, and a status line."},
-    {"screenshot": "The Band DVR window: Start Monitor / Stop, the Replay last 30s / 60s / waterfall buttons, the embedded replay waterfall strip, the Record to file toggle, and the recordings manager list with per-file Play/Del buttons"},
+    {"screenshot": "The Band DVR window: Start Monitor / Stop, the Replay last 30s / 60s / waterfall buttons, the embedded replay waterfall strip, the Record to file toggle, and the recordings manager list (audio clips and transcripts) with per-file Open/Del buttons"},
 
     {"h1": "Start and Stop Monitoring"},
     {"p": "Monitoring is the on-switch for everything the DVR does — it's what feeds the rolling buffer and makes replay and per-QSO clips possible."},
@@ -84,28 +86,48 @@
     ]},
     {"callout": {"kind": "important", "label": "Audio never blocks your log.", "text": "True to this program's backup-of-record discipline, attaching a clip can never prevent a contact from being logged. If saving the audio fails for any reason, the QSO is still written to your log — the audio is a bonus, never a dependency. Your log is always the priority."}},
 
+    {"h1": "Automatic Transcripts of Your Contacts"},
+    {"p": "When the DVR saves a per-QSO clip, the program also **transcribes it to text** in the background — turning the spoken words of the contact into a written note you can read, search, and keep. The transcription runs entirely **on your own computer** (no internet, nothing uploaded), using an offline speech-to-text engine, so it works in the field with no connection. It happens a few seconds after you log the contact, quietly, without you doing anything."},
+    {"bullets": [
+      "The transcript is saved as a plain **.txt** file right next to the audio clip, with the same name (for example `QSO_W1AW_2026-12-08_143000.wav` gets `QSO_W1AW_2026-12-08_143000.txt`).",
+      "In the QSO Logger, a contact whose audio has been transcribed shows a **📝** button on its row — click it to read the transcript, or hover over it to see the text in a tooltip (see the QSO Logger chapter).",
+      "Transcripts appear in the recordings manager below, alongside the audio clips, so you can open or delete them the same way."
+    ]},
+    {"callout": {"kind": "note", "label": "Transcripts are a helpful hint, not a court record.", "text": "Software speech-to-text is very good but not perfect — it can mis-hear callsigns, numbers, and words on a noisy or weak signal, and it is tuned for English. Treat a transcript as a quick written reminder of what was said, and fall back to the audio clip itself (the ♪ button) when the exact words matter. The first time it runs, the engine downloads its language model once (about 140 MB) to your Documents folder; after that it works offline."}},
+
     {"h1": "The Recordings Manager"},
-    {"p": "The lower part of the window is a built-in file manager for everything the DVR has saved, so you never have to go digging in folders. It lists both the continuous recordings and the per-QSO clips, each with its name and size, and a running **total size** so you can see how much disk you're using at a glance."},
+    {"p": "The lower part of the window is a built-in file manager for everything the DVR has saved, so you never have to go digging in folders. It lists the continuous recordings, the per-QSO audio clips, **and the per-QSO transcripts**, each with its name and size, and a running **total size** so you can see how much disk you're using at a glance."},
     {"table": {
       "headers": ["Control", "What it does"],
       "widths": [1.8, 4.7],
       "rows": [
         ["Refresh", "Re-scans the folders and updates the list and total size."],
         ["Open folder", "Opens the recordings folder in your system's file browser."],
-        ["Delete all", "Deletes every listed recording (asks nothing extra — be sure)."],
-        ["Play (per row)", "Plays that recording through your computer."],
-        ["Del (per row)", "Deletes just that one recording."]
+        ["Delete all", "Deletes every listed file — recordings and transcripts (asks you to confirm first)."],
+        ["Open (per row)", "Opens that file: an audio clip plays, a transcript opens in your text editor."],
+        ["Del (per row)", "Deletes just that one file (asks you to confirm first)."]
       ]
     }},
 
-    {"h1": "Playing and Deleting Recordings"},
+    {"h1": "Opening and Deleting Recordings and Transcripts"},
     {"steps": [
       "Click **Refresh** to make sure the list is current.",
-      "Click **Play** on any row to listen to that file through your computer's speakers.",
-      "Click **Del** on a row to delete just that file, or **Delete all** to clear everything.",
-      "Use **Open folder** if you'd rather work with the files directly — copy them elsewhere, email one, or open them in another player."
+      "Click **Open** on any row — an audio clip (.wav) plays through your speakers; a transcript (.txt) opens in your text editor.",
+      "Click **Del** on a row to delete just that file, or **Delete all** to clear everything. Either way, a confirmation box appears first (see below).",
+      "Use **Open folder** if you'd rather work with the files directly — copy them elsewhere, email one, or open them in another program."
     ]},
-    {"callout": {"kind": "warning", "label": "Delete all is permanent.", "text": "Delete all and the per-row Del remove the files from disk. There's no trash step inside the app, so a deleted recording is gone. If a recording matters, copy it somewhere safe (Open folder makes that easy) before clearing the list."}},
+
+    {"h1": "The \"Are You Absolutely Sure?\" Safety Check"},
+    {"p": "Deleting a file here removes it from disk for good — there is no trash step inside the app. So that a stray click can never wipe a recording you wanted, **every delete asks you to confirm first.** When you click **Del** on a row, or **Delete all**, a box pops up headed **'⚠ Are you absolutely sure?'** naming what will be removed, with the reminder **'This cannot be undone.'** and two buttons:"},
+    {"table": {
+      "headers": ["Button", "What it does"],
+      "widths": [1.8, 4.7],
+      "rows": [
+        ["Cancel", "Closes the box and deletes nothing. This is the safe choice if you clicked by mistake."],
+        ["Delete", "Confirms — the file (or all files) are permanently removed."]
+      ]
+    }},
+    {"callout": {"kind": "warning", "label": "Deletes are permanent once confirmed.", "text": "After you click Delete in the confirmation box, the file is gone — there's no undo and no recycle bin inside the app. The confirmation is there to catch an accidental click, but once you confirm, a recording or transcript that matters is only recoverable if you copied it somewhere safe first (Open folder makes that easy)."}},
 
     {"h1": "A Note on the Audio Device"},
     {"p": "The DVR captures the radio's receive audio through the same USB sound-card connection the CW decoder, RTTY decoder, HF APRS receiver, and web remote use. On Windows (and macOS) several of these can share the one audio device at once. On a Raspberry Pi, the Linux audio system (ALSA) is stricter and may report the device busy if two features try to capture at the same time — if that happens, stop one feature before starting another."},
@@ -117,7 +139,10 @@
       "**\"Record to file won't turn on.\"** Recording requires monitoring. Start Monitor first, then the Record toggle becomes available.",
       "**\"My QSOs don't have audio clips.\"** The DVR must be monitoring at the time you log for a clip to save. Start Monitor before operating, and keep it running while you log.",
       "**\"The DVR won't start / audio device busy.\"** Another audio feature may hold the capture device, especially on a Pi (ALSA). Stop CW/RTTY decode, HF APRS, or the web-remote audio, then start the DVR.",
-      "**\"The recordings folder is filling up.\"** Continuous recording adds ~80 MB/hour. Use the recordings manager to delete what you don't need, or turn off Record to file and rely on instant replay (which uses no disk).",
+      "**\"The recordings folder is filling up.\"** Continuous recording adds ~80 MB/hour, and per-QSO clips and transcripts add up over time. Use the recordings manager to delete what you don't need (each delete asks you to confirm), or turn off Record to file and rely on instant replay (which uses no disk).",
+      "**\"My contacts don't get transcripts.\"** Transcripts come from the per-QSO audio clips, so the DVR must be monitoring when you log. Also, the very first transcript downloads a ~140 MB language model, which needs an internet connection once; after that it works offline. A clip with no clear speech (silence, data modes, very weak signal) may produce an empty transcript and no 📝 button.",
+      "**\"The 📝 transcript button shows the wrong words.\"** Speech-to-text mis-hears on noisy or weak audio and is tuned for English. Use the ♪ audio clip for the exact words; the transcript is a quick reminder, not a precise record.",
+      "**\"I clicked Del/Delete all by accident.\"** You didn't lose anything — a confirmation box appears first. Click **Cancel** and nothing is deleted. Files are only removed after you click **Delete** in that box.",
       "**\"Where exactly are my files?\"** Click Open folder — it takes you straight to them, wherever your Documents folder actually lives (including a cloud-synced location)."
     ]},
     {"p": "The next chapter covers remote audio — streaming the radio's live audio to and from another computer over the network."}

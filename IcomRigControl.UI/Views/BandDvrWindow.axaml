@@ -69,7 +69,7 @@
                     </ToggleButton.Styles>
                     <TextBlock Text="⏺ Record to file"/>
                 </ToggleButton>
-                <TextBlock Text="Recordings are WAV files at 11 kHz (~1.3 MB/min) in Documents → IcomRigControl. Per-QSO clips save automatically while monitoring."
+                <TextBlock Text="Recordings are WAV files at 11 kHz (~1.3 MB/min) in Documents → IcomRigControl. Per-QSO clips save automatically while monitoring, and each is transcribed to a matching .txt. Both show in the list below to open or delete."
                            Foreground="Gray" FontSize="11" TextWrapping="Wrap"/>
             </StackPanel>
         </Border>
@@ -95,7 +95,8 @@
                                     <TextBlock Grid.Column="0" Text="{Binding Name}" Foreground="#e0e0e0"
                                                FontFamily="Courier New" FontSize="12" Padding="6,5" TextTrimming="CharacterEllipsis"/>
                                     <TextBlock Grid.Column="1" Text="{Binding SizeText}" Foreground="Gray" Padding="4,5"/>
-                                    <Button Grid.Column="2" Content="Play" Margin="2"
+                                    <Button Grid.Column="2" Content="Open" Margin="2"
+                                            ToolTip.Tip="Open this file — a recording plays, a transcript opens in your text editor"
                                             Command="{Binding $parent[ItemsControl].((vm:BandDvrViewModel)DataContext).PlayRecordingCommand}"
                                             CommandParameter="{Binding}" Background="#2a2a2a" Foreground="White"/>
                                     <Button Grid.Column="3" Content="Del" Margin="2"

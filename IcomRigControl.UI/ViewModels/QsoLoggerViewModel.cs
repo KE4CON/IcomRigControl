@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using IcomRigControl.Services;
@@ -194,6 +195,10 @@ public partial class QsoLoggerViewModel : ViewModelBase
             Qsos.Add(qso);
         }
 
+        // When a QSO's audio finishes transcribing in the background, swap the matching
+        // row for a copy carrying the transcript so the "view transcript" button appears.
+        _qsoLogger.QsoTranscribedEvent += OnQsoTranscribed;
+
         // Cabrillo export defaults from settings; pre-fill the contest id for the
         // initially-selected contest.
         _cabrilloCategoryOperator = string.IsNullOrWhiteSpace(_settings.CabrilloCategoryOperator)
@@ -219,6 +224,36 @@ public partial class QsoLoggerViewModel : ViewModelBase
         if (qso?.AudioFile is not { } path || !System.IO.File.Exists(path)) return;
         try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(path) { UseShellExecute = true }); }
         catch { /* no default handler — ignore */ }
+    }
+
+    /// Opens the background transcription of a QSO's audio in the default text viewer.
+    /// The durable copy is a .txt beside the WAV clip.
+    [RelayCommand]
+    private void ViewTranscript(QsoRecord? qso)
+    {
+        if (qso?.AudioFile is not { } audio) return;
+        string txt = System.IO.Path.ChangeExtension(audio, ".txt");
+        if (!System.IO.File.Exists(txt)) return;
+        try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(txt) { UseShellExecute = true }); }
+        catch { /* no default handler — ignore */ }
+    }
+
+    /// Background transcription finished: replace the matching row (by its unique audio
+    /// clip path) with a copy carrying the transcript, so HasTranscript flips and the
+    /// view-transcript button shows. Marshaled to the UI thread.
+    private void OnQsoTranscribed(object? sender, QsoTranscribed e)
+    {
+        Dispatcher.UIThread.Post(() =>
+        {
+            for (int i = 0; i < Qsos.Count; i++)
+            {
+                if (Qsos[i].AudioFile == e.Qso.AudioFile)
+                {
+                    Qsos[i] = Qsos[i] with { Transcript = e.Transcript };
+                    break;
+                }
+            }
+        });
     }
 
     [RelayCommand]

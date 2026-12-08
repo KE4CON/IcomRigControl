@@ -8,6 +8,31 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-08
 
+### Automatic transcripts of your contacts (plus a delete-safety check on recordings)
+
+Every contact that gets a per-QSO audio clip (saved while the **Band DVR** is monitoring) is now
+also **transcribed to text** automatically, in the background, a few seconds after you log it. The
+transcription runs entirely **on your own computer** — offline, nothing uploaded — using a managed
+speech-to-text engine that works on Windows, macOS, Linux, and the Raspberry Pi:
+
+- In the **QSO Logger**, a transcribed contact shows a new **📝** button on its row (next to the
+  ♪ audio button). Click it to open the transcript in your text editor, or hover to read it in a
+  tooltip.
+- The transcript is saved as a plain **.txt** file right next to the audio clip (same name), so it
+  persists and can be opened in any program.
+- Both the audio clips and the transcripts now appear in the **Band DVR recordings manager**, where
+  you can open or delete them — so the files don't pile up unmanaged.
+- Transcription is tuned for English and, like the audio, **can never block or delay logging a
+  contact** (backup-of-record discipline). It's a quick written reminder, not a precise record —
+  play the audio clip when the exact words matter. The first transcript downloads a one-time
+  ~140 MB language model (needs an internet connection just that once); after that it works offline.
+
+**File-delete safety:** deleting a recording or transcript in the Band DVR manager now always pops
+an **"⚠ Are you absolutely sure?"** confirmation first (for both the per-file **Del** and
+**Delete all**), so a stray click can't wipe a recording you wanted. Click **Cancel** and nothing
+is deleted. (The engine for this feature landed in PR #113; this PR adds the wiring, the QSO-log
+button, the recordings-manager integration, and the delete confirmations.)
+
 ### Scope controls: set the span, reference level, and Center/Fixed mode from the program
 
 The spectrum scope now has its own little control strip along the top — a **Span** box, a

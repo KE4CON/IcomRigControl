@@ -43,6 +43,9 @@ if [[ ! -f "$PUBLISH_DIR/$APP_EXE" ]]; then
     -o "$PUBLISH_DIR"
 fi
 
+# ── 1b. Bundle the Pat (Winlink) engine beside the app ────────────────────────
+bash "$REPO_ROOT/scripts/fetch-pat.sh" "$RID" "$PUBLISH_DIR"
+
 # ── 2. .deb ───────────────────────────────────────────────────────────────────
 build_deb() {
   local DEB_NAME="icomrigcontrol_${VERSION}_${DEB_ARCH}.deb"

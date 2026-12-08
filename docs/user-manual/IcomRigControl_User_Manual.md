@@ -7727,6 +7727,7 @@ The program stands on the shoulders of these open-source libraries. Each is the 
 | Microsoft.Data.Sqlite | Reading and writing SQLite databases (used for the Ham Radio Deluxe logbook bridge). | MIT |
 | SQLitePCLRaw | The native SQLite engine that Microsoft.Data.Sqlite builds on. | Apache-2.0 |
 | Concentus | A fully-managed (pure C#) implementation of the Opus audio codec, used for remote audio — chosen because it needs no native library, so it runs on every platform including the Raspberry Pi. | Opus/BSD-style |
+| Pat (la5nta/pat) | The Winlink radio-email engine, by Martin Hebnes Pedersen (LA5NTA). IcomRigControl bundles the Pat program and drives it from the Winlink window. Its full license text ships beside the program, in a 'pat' folder next to IcomRigControl. | MIT |
 
 
 ## A Note on the Licenses

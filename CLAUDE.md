@@ -1630,6 +1630,31 @@ status panel; "Compose form" opens Pat's web GUI in the built-in browser pane); 
   new tests (UI + a one-line config call over the step-1 writer that's already tested); 0-warning; NO new NuGet.
   Regenerated the Digital Modes guide + Changelog artifacts. REMAINING for Winlink: step 5 (bundle the per-
   platform pat binary in packaging/CI). [[winlink-integration]]
+- STEP 5 DONE 2026-12-07 (PR #94, FINAL — the Pat engine now ships inside the installers): no more separate
+  Pat download. New `scripts/fetch-pat.sh <rid> <dest>` downloads the pinned Pat v1.1.0 release asset for the
+  rid, SHA-256-verifies it against a HARDCODED hash (taken from the real v1.1.0 assets via
+  `gh release view v1.1.0 --repo la5nta/pat` + `sha256sum`, NOT guessed — win-x64→windows_i386.zip
+  b5854b1…, linux-x64→linux_amd64.tar.gz 0154a38…, linux-arm64→linux_arm64.tar.gz c41f443…,
+  osx-x64→darwin_amd64.pkg 2e91cbc…), extracts the `pat`/`pat.exe` binary, and stages it at `<dest>/pat/`.
+  APPLE SILICON: Pat publishes no native arm64 build, but Pat is Go and open-source, so osx-arm64 BUILDS A
+  NATIVE arm64 binary from the pinned source tag via `go install github.com/la5nta/pat@v1.1.0`
+  (GOOS=darwin GOARCH=arm64) — Go's module checksum database verifies the source, so it's a trustworthy
+  supply chain without a pinned binary hash; falls back to the Intel .pkg binary + a Rosetta note if Go is
+  absent. NEVER fails the packaging build — a download/checksum/extract failure stages an INSTALL-PAT.txt
+  how-to and exits 0; a tampered asset fails the SHA check and is NOT staged. LICENSE COMPLIANCE (user
+  confirmed 2026-12-07 — building from source changes nothing: Pat stays MIT, our code stays GPLv3, Pat runs
+  as a SEPARATE PROCESS so no linking/interaction): `stage_license()` fetches Pat's full MIT LICENSE text from
+  the v1.1.0 tag into `PAT-LICENSE.txt` beside the binary (MIT requires shipping the license + copyright), and
+  Pat is credited in User Manual ch.9060 (Licenses & Credits). App side: `PatConfigWriter.BundledPatPath()`
+  returns `<AppContext.BaseDirectory>/pat/pat(.exe)` if present else null; WinlinkViewModel + the Companion
+  Programs Pat row default their Pat path to it (still overridable). Wiring: `release.yml` build job gained a
+  "Bundle the Pat engine" step (+ `actions/setup-go@v5` gated on rid==osx-arm64, in both the build and
+  installer-macos jobs); all three installer scripts (make-windows-installer.ps1, make-linux-packages.sh,
+  make-macos-app.sh) call fetch-pat after their `dotnet publish` so NSIS `File /r` / `cp -R` ship the pat/
+  folder. Tested fetch-pat locally for linux-arm64 (correct aarch64 ELF + full MIT text) and win-x64 (PE32
+  i386). 0-warning build; NO new NuGet. User Manual ch.9060 + CHANGELOG. This COMPLETES the Winlink
+  integration (steps 1-5: engine config → transport policy → Winlink window → Companion button → bundling).
+  [[winlink-integration]]
 
 ## Possible Future Features (backlog — NOT scheduled, do not build without an explicit go)
 - ROTATOR CONTROL: antenna rotator az/el control (Yaesu GS-232 / Hy-Gain protocol over serial, or

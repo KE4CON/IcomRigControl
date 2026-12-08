@@ -8,6 +8,27 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-07
 
+### Winlink integration — step 5 (final): the Pat engine ships inside the installers
+
+The last Winlink piece — you no longer have to download Pat separately. Every release now
+**bundles the Pat program** right inside the IcomRigControl installer for your platform, and the
+Winlink window finds it automatically (it still lets you point at your own copy if you prefer).
+
+- **Windows, Linux (x64 and Raspberry Pi arm64)** get the matching prebuilt Pat 1.1.0 binary,
+  checked against a known fingerprint so a corrupted or tampered download is never shipped.
+- **Apple Silicon Macs** get a **native build** of Pat — Pat publishes no Apple Silicon binary, so
+  (since Pat is open source) the release build compiles one from Pat's own source, verified through
+  Go's module checksum system. Intel Macs use Pat's official Intel build. (If for any reason the
+  native build can't be made, it falls back to the Intel binary, which runs through Rosetta 2.)
+- If bundling ever can't complete on a given build, the package includes a short note telling you
+  how to install Pat by hand — Winlink still works, you just point it at your own Pat.
+
+**License:** Pat is free, open-source software under the MIT License by Martin Hebnes Pedersen
+(LA5NTA). We honor that fully — Pat's complete license text ships in the `pat` folder beside the
+program, and Pat is credited in the manual's Licenses & Credits chapter. This completes the Winlink
+integration (engine config → transport policy → the Winlink window → the Companion Programs button →
+bundling). _(PR #94)_
+
 ### Winlink integration — step 4 of the build: "Point Pat at IcomRigControl" and a guide note
 
 A convenience and a signpost to round out the Winlink work:

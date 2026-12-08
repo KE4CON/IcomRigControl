@@ -316,6 +316,10 @@ public class AppSettings
     public bool N1mmReceiveEnabled { get; set; } = false;
     public List<(string Ip, int Port)> N1mmDestinations { get; set; } = new();
     public int ContactListenPort { get; set; } = 12070;
+    // Broadcast each QSO logged live in THIS program as an N1MM-style contactinfo
+    // packet to N1mmDestinations, so other loggers (Log4OM, N1MM+, DXKeeper, …)
+    // record it automatically. Distinct from N1mmSendEnabled (which sends rig STATE).
+    public bool ContactBroadcastEnabled { get; set; } = false;
 
     // ── Voice announcements (accessibility / hands-free) ─────────────────
     /// Master switch for spoken announcements (off by default). The sub-flags choose

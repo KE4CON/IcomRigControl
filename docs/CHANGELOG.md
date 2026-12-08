@@ -8,6 +8,25 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-07
 
+### Live QSO broadcast to other loggers (N1MM-style contactinfo)
+
+IcomRigControl can now **broadcast each QSO you log, live over the network**, in the standard
+N1MM "contactinfo" format — so another logger (Log4OM, N1MM+, DXKeeper, HRD, …) records the
+contact automatically, with no file to export. It's the automatic counterpart to ADIF, and it's
+**in addition to** IcomRigControl's own backup-of-record log, never instead of it.
+
+- Turn it on in **Settings → N1MM / WSJT-X Integration → Broadcast QSOs**, set the destination
+  (IP:port, default 12060).
+- Only contacts logged **live here** are sent; contacts mirrored *in* from another program are
+  never re-broadcast, so two programs pointed at each other can't echo a contact in a loop.
+- Grounded against N1MM's own External UDP Messages spec — in particular the frequency fields
+  are emitted in the spec's **units of 10 Hz** (verified against the spec's own 352519 example),
+  so third-party loggers show the right frequency.
+
+New `ContactPacketBuilder` (pure/grounded) + `ContactUdpBroadcaster` (hooks a new
+`QsoLogger.QsoLogged` event that fires only on live logging). 12 new tests. User Manual ch. 3070
+gains a "Turn on live QSO broadcast" section. _(PR #99)_
+
 ### New manual chapter: using other logging programs (for people who don't run HRD)
 
 A new User Manual chapter, **"Using Other Logging Programs"** (ch. 3070, right after the HRD /

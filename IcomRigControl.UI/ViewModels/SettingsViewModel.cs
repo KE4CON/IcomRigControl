@@ -204,6 +204,9 @@ public partial class SettingsViewModel : ViewModelBase
     private int _contactListenPort = 12070;
 
     [ObservableProperty]
+    private bool _contactBroadcastEnabled;
+
+    [ObservableProperty]
     private string _statusMessage = "";
 
     public SettingsViewModel(SettingsService settingsService)
@@ -278,6 +281,7 @@ public partial class SettingsViewModel : ViewModelBase
         N1mmSendEnabled = settings.N1mmSendEnabled;
         N1mmReceiveEnabled = settings.N1mmReceiveEnabled;
         ContactListenPort = settings.ContactListenPort;
+        ContactBroadcastEnabled = settings.ContactBroadcastEnabled;
 
         if (settings.N1mmDestinations.Count > 0)
         {
@@ -346,6 +350,7 @@ public partial class SettingsViewModel : ViewModelBase
             settings.N1mmReceiveEnabled = N1mmReceiveEnabled;
             settings.N1mmDestinations = destinations;
             settings.ContactListenPort = ContactListenPort;
+            settings.ContactBroadcastEnabled = ContactBroadcastEnabled;
 
             settings.SwrGuardEnabled = SwrGuardEnabled;
             settings.SwrGuardThreshold = SwrGuardThreshold;

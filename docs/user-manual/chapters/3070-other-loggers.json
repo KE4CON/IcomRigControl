@@ -13,6 +13,7 @@
     "Which one should your friends pick?",
     "Setting one up, step by step",
     "Automatic versus manual logging",
+    "Turn on live QSO broadcast",
     "Troubleshooting"
   ],
   "blocks": [
@@ -209,7 +210,29 @@
       "p": "ADIF import is a **manual** step — you export and import a file when you want to sync. The **Rig Server** is **live** — the logger always sees the real radio. Many operators are perfectly happy logging in IcomRigControl (the backup of record) and exporting ADIF now and then, or logging in their other program while it reads the radio from the Rig Server."
     },
     {
-      "p": "For tighter, **automatic** contact sharing — where a contact logged here appears in the other program by itself — IcomRigControl has the Ham Radio Deluxe bridge today, and additional automatic hooks for other loggers (such as a live network broadcast and a push to web loggers like Cloudlog) are being added. Watch the change log for those; the ADIF and Rig Server methods above already cover everyone in the meantime."
+      "p": "For tighter, **automatic** contact sharing — where a contact you log here appears in the other program by itself, with no file to export — IcomRigControl can **broadcast each QSO live over your network** the moment you log it, in the standard N1MM format that other loggers already understand."
+    },
+    {
+      "h2": "Turn On Live QSO Broadcast"
+    },
+    {
+      "p": "This sends a small network message (an **N1MM-style \"contactinfo\" packet**) to a logger of your choice every time you log a contact in IcomRigControl. Loggers like Log4OM, N1MM+, and DXKeeper can listen for these and add the contact automatically — the same way they accept contacts from N1MM itself. It is in addition to IcomRigControl's own log, never instead of it."
+    },
+    {
+      "steps": [
+        "Open **TOOLS & SETUP → Settings** and find the **N1MM / WSJT-X Integration** box.",
+        "In the **Destination (IP:Port)** field, enter the address of the computer running the other logger and the port it listens on. On the same computer that is 127.0.0.1 and usually port 12060 — for example 127.0.0.1:12060. From another computer, use that computer's network address, for example 192.168.1.50:12060.",
+        "Turn on **Broadcast QSOs** (the button reads \"Broadcast QSOs: ON\").",
+        "Click **Save**. In the other logger, turn on its \"accept contacts from N1MM\" (or \"N1MM broadcast\") option and set it to the same port.",
+        "Log a test contact in IcomRigControl — it should appear in the other logger within a second."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "What gets sent, and what doesn't.",
+        "text": "Only contacts you log **live in IcomRigControl** are broadcast. Contacts that came *into* IcomRigControl from another program are never sent back out, so two programs pointed at each other can't echo a contact round and round. The broadcast carries the callsign, time, frequency, mode, signal reports, grid, name, and your notes — enough for the other logger to record the QSO."
+      }
     },
     {
       "h1": "Troubleshooting"
@@ -221,7 +244,8 @@
         "**\"The logger connects but can't transmit.\"** Check that **Receive-Only (TX-Inhibit)** is off in IcomRigControl — it deliberately blocks keying from every program, this one included.",
         "**\"I'm on a Mac / Raspberry Pi and HRD won't install.\"** That's expected — HRD is Windows-only. Use a cross-platform logger instead (CQRLOG on Linux/Pi, MacLoggerDX or QLog on Mac, or a web logger like Cloudlog).",
         "**\"Which address do I use from another computer?\"** Use this computer's network (IP) address and the Rig Server port, and make sure the Rig Server is set to allow other computers on your network (see the Rig Server chapter).",
-        "**\"Do I still need the ADIF file if the logger reads the radio?\"** Yes — radio control and the logbook are separate. The Rig Server shares the radio; ADIF (or the HRD bridge) shares the contacts."
+        "**\"Do I still need the ADIF file if the logger reads the radio?\"** Yes — radio control and the logbook are separate. The Rig Server shares the radio; ADIF (or the HRD bridge) shares the contacts.",
+        "**\"Live QSO broadcast is on, but the other logger isn't getting my contacts.\"** Check three things: the **Destination (IP:Port)** matches the other logger's listening port (usually 12060); the other logger's \"accept N1MM contacts\" option is turned on; and nothing is blocking the port — if the two programs are on different computers, allow the port through Windows Firewall on the receiving computer."
       ]
     },
     {

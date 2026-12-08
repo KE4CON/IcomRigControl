@@ -377,6 +377,28 @@
                 </ToggleButton>
                 <TextBlock Text="Listen Port" Foreground="Gray" FontSize="11"/>
                 <NumericUpDown Value="{Binding ContactListenPort}" Minimum="1" Maximum="65535"/>
+
+                <TextBlock Text="Broadcast my logged QSOs to other loggers (to the Destination above)"
+                           Foreground="Gray" FontSize="11" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                <ToggleButton Content="{Binding ContactBroadcastEnabled, Converter={x:Static vm:ContactBroadcastButtonTextConverter.Instance}}"
+                              IsChecked="{Binding ContactBroadcastEnabled}"
+                              Width="200" HorizontalAlignment="Left"
+                              Background="#2a2a2a" Foreground="White">
+                    <ToggleButton.Styles>
+                        <Style Selector="ToggleButton:checked /template/ ContentPresenter">
+                            <Setter Property="Background" Value="#00ff88"/>
+                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                        </Style>
+                        <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
+                            <Setter Property="Background" Value="#00ff88"/>
+                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                        </Style>
+                        <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
+                            <Setter Property="Background" Value="#00cc70"/>
+                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                        </Style>
+                    </ToggleButton.Styles>
+                </ToggleButton>
             </StackPanel>
         </Border>
 

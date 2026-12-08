@@ -212,37 +212,64 @@ public class DemoCivTransport : ICivTransport
 
     private byte[] BuildWaveformReply()
     {
-        // Low, gently-varying noise floor (small variation frame to frame,
-        // not a full re-roll) plus a few FIXED-position signals that persist
-        // across sweeps, so they render as real-looking vertical streaks.
+        // Textured noise floor: a slowly-undulating base (neighboring bins
+        // correlate, like real receiver noise) with fine per-bin fuzz on top,
+        // NOT flat random — a real scope's floor has a gentle rolling texture.
         var data = new byte[475];
+        double floor = 14;
         for (int i = 0; i < data.Length; i++)
         {
-            data[i] = (byte)_rng.Next(8, 25);
+            floor += (_rng.NextDouble() - 0.5) * 3.0;         // slow random walk
+            floor = Math.Clamp(floor, 9, 20);
+            data[i] = (byte)Math.Clamp((int)Math.Round(floor) + _rng.Next(-2, 4), 0, 255);
         }
 
         foreach (var (center, width, baseHeight) in _demoSignals)
         {
             // Small random jitter in strength so it's not perfectly static,
             // but the position never moves — that's what makes it look real.
-            int height = Math.Clamp(baseHeight + _rng.Next(-20, 20), 0, 255);
+            int height = Math.Clamp(baseHeight + _rng.Next(-15, 15), 0, 255);
+            int core = Math.Max(1, width);   // occupied-bandwidth half-width
 
-            // Draw each signal as a rounded (Gaussian) hump with per-bin noise and
-            // noisy skirts, not a straight-edged triangle — so the demo trace looks
-            // like a real spectrum scope (jagged, not a smooth geometric shape). The
-            // real radio streams genuine data; this just makes the no-hardware demo
-            // honest about what a signal actually looks like.
-            double sigma = Math.Max(1.0, width / 1.6);
-            int reach = (int)Math.Ceiling(sigma * 3);
+            // A real signal isn't a smooth envelope — it's a CLUSTER of fine
+            // spectral spikes (voice/data energy) that flicker independently
+            // inside its bandwidth, on a ragged baseline, with noisy skirts.
+            // Build it that way so the waterfall looks alive and jagged, never a
+            // geometric cone. (The real radio streams genuine data; this just
+            // makes the no-hardware demo honest about what a signal looks like.)
+
+            // 1) Ragged baseline + noisy skirts across the occupied band, so the
+            //    spikes read as one coherent signal, not scattered dots.
+            double skirt = width * 1.3;
+            int reach = core + (int)Math.Ceiling(skirt);
             for (int x = Math.Max(0, center - reach); x < Math.Min(data.Length, center + reach); x++)
             {
-                int dist = x - center;
-                double bell = height * Math.Exp(-(dist * dist) / (2.0 * sigma * sigma));
-                // Jitter grows toward the noisy base of the signal and shrinks at the
-                // sharp peak, so the top stays defined while the skirts look ragged.
-                int jitter = _rng.Next(-7, 8) + _rng.Next(-5, 6);
-                int val = (int)Math.Round(bell) + jitter;
-                data[x] = (byte)Math.Clamp(Math.Max(data[x], val), 0, 255);
+                int dist = Math.Abs(x - center);
+                double baseLevel;
+                if (dist <= core)
+                    baseLevel = height * (0.30 + _rng.NextDouble() * 0.25);   // 30-55%, uneven
+                else
+                {
+                    double t = (dist - core) / skirt;                        // 0 at edge -> 1 far out
+                    baseLevel = height * 0.45 * (1.0 - t) - _rng.Next(0, 10); // noisy fall to floor
+                }
+                data[x] = (byte)Math.Clamp(Math.Max(data[x], (int)Math.Round(baseLevel)), 0, 255);
+            }
+
+            // 2) Sharp spectral components ON TOP, at random spots across the
+            //    band, each its own height — the jagged peaks of real energy.
+            int components = Math.Max(3, core + 1);
+            for (int c = 0; c < components; c++)
+            {
+                int peakPos = center + _rng.Next(-core, core + 1);
+                int peakHeight = (int)(height * (0.55 + _rng.NextDouble() * 0.45)); // 55-100%
+                int peakWidth = _rng.Next(1, 3);                                     // narrow
+                for (int x = Math.Max(0, peakPos - peakWidth); x <= Math.Min(data.Length - 1, peakPos + peakWidth); x++)
+                {
+                    int d = Math.Abs(x - peakPos);
+                    int v = peakHeight - d * (peakHeight / (peakWidth + 1)) - _rng.Next(0, 8);
+                    data[x] = (byte)Math.Clamp(Math.Max(data[x], v), 0, 255);
+                }
             }
         }
 

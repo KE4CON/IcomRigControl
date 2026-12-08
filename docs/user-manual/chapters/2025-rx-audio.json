@@ -1,0 +1,109 @@
+{
+  "order": 2025,
+  "title": "RX Audio — Equalizer and Notch",
+  "subtitle": "Shape the receive audio to your ears and silence a tuning whistle, all in software.",
+  "in_this_chapter": [
+    "What this window is for",
+    "Receive-only — it never transmits",
+    "Opening the window",
+    "Choosing the radio's audio as the input",
+    "The three tone sliders (equalizer)",
+    "The notch: killing a whistle",
+    "Manual notch versus Auto",
+    "Where the sound comes out",
+    "How it works under the hood",
+    "Tips",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Open **RX Audio EQ / Notch** from the **DECODE & KEYER** menu, pick your radio's USB audio as the input, and click **Start**. Three sliders — **Low**, **Mid**, **High** — let you shape the tone of what you hear, and the **Notch** removes a single annoying whistle. Turn on **Auto** and the notch finds the whistle for you. None of this touches the radio or goes on the air — it only changes the sound coming out of your computer."}},
+
+    {"h1": "What This Window Is For"},
+    {"p": "Sometimes a signal is perfectly readable but just unpleasant to listen to: too bassy, too tinny, or spoiled by a steady high-pitched tone (a 'heterodyne', the whistle you get when another carrier is near the one you're listening to). This window lets you fix that in software, using your computer, without reaching for the radio's own menus."},
+    {"p": "It does two jobs. First, a three-band **equalizer (EQ)** — a tone control that boosts or cuts the low, middle, and high parts of the sound, exactly like the bass and treble knobs on a stereo. Second, a **notch** — a very narrow filter that removes one single pitch, so a whistle vanishes while voices and code carry on untouched. The term **equalizer (EQ)** just means 'tone shaper'; you'll see 'EQ' used for it from here on."},
+    {"callout": {"kind": "note", "label": "This is separate from the radio's own filters.", "text": "Your IC-7300, IC-7300MK2, or IC-705 already has its own noise reduction, noise blanker, and notch built in (reachable from the Radio Controls drawer on the main window). The RX Audio window does NOT replace or change those — it works on the audio *after* it reaches the computer. You can use one, the other, or both together, whatever sounds best."}},
+
+    {"h1": "Receive-Only — It Never Transmits"},
+    {"p": "Everything in this window happens on the receive side. It listens to the audio coming from the radio and plays a reshaped version out of your computer's speakers or headphones. It has no push-to-talk, it cannot key the radio, and it cannot change anything inside the radio. You can experiment with every control freely, even with the master **Receive-Only** switch turned on — the worst that can happen is the sound changes."},
+
+    {"h1": "Opening the Window"},
+    {"steps": [
+      "On the main window, click the **DECODE & KEYER** menu along the top.",
+      "Choose **RX Audio EQ / Notch**.",
+      "A window titled **RX Audio — EQ & Notch** opens. It stays open alongside the main dashboard, so your meters, waterfall, and controls remain visible."
+    ]},
+    {"screenshot": "The RX Audio window: the Start/Stop/Flatten buttons and input picker across the top, the three tone sliders (Low, Mid, High) in the middle, and the Notch section with its on/Auto toggles and frequency box below"},
+
+    {"h1": "Choosing the Radio's Audio as the Input"},
+    {"p": "Before you start, tell the window where the radio's received audio is coming in. This is the same USB sound device the digital-mode decoders use — when the radio is connected by its single Universal Serial Bus (USB) cable, that cable carries the audio as well as the control signals."},
+    {"steps": [
+      "Find the **Radio audio input** dropdown near the top.",
+      "If you have more than one input device, pick the one that is your radio's audio (its name usually includes the radio's name or 'USB Audio CODEC').",
+      "If you only have one input, you can leave it on **System default input** and it will work."
+    ]},
+    {"p": "Then click **Start**. The status line at the bottom changes to say it is listening, and you should hear the radio's receive audio from your computer, now shaped by whatever the sliders and notch are set to. Click **Stop** to end the monitor."},
+    {"callout": {"kind": "note", "label": "You can only choose the input before Start.", "text": "The input dropdown is locked while the monitor is running, so you can't accidentally yank the audio out from under it. Click **Stop**, change the input, then **Start** again if you need to switch devices."}},
+
+    {"h1": "The Three Tone Sliders (Equalizer)"},
+    {"p": "Three sliders shape the tone. Each one boosts (slide right, a positive number) or cuts (slide left, a negative number) one part of the sound, measured in **decibels (dB)** — the standard unit for 'how much louder or quieter'. The number to the right of each slider shows its current setting; 0 dB means that band is left flat (unchanged)."},
+    {"table": {
+      "headers": ["Slider", "What it affects", "Turn it up to…", "Turn it down to…"],
+      "widths": [0.9, 2.0, 1.8, 1.8],
+      "rows": [
+        ["**Low**", "The low end (around 300 Hz) — warmth and rumble.", "add body to a thin, tinny voice.", "cut rumble, hum, and low-frequency noise."],
+        ["**Mid**", "The midrange (around 1 kHz) — where speech and CW sit.", "bring a weak voice or code tone forward.", "push back a harsh or boxy midrange."],
+        ["**High**", "The high end (around 2.4 kHz) — crispness and hiss.", "sharpen a muffled signal so words are clearer.", "tame hiss and sharp static crashes."]
+      ]
+    }},
+    {"p": "The sliders work live — you hear the change as you move them, with no clicks or dropouts. There's no right answer; adjust until the signal is comfortable to listen to. If you've wandered too far and want to start over, click **Flatten EQ** to set all three back to 0 dB."},
+    {"callout": {"kind": "tip", "label": "A good starting point for tired ears.", "text": "For a long listening session on voice, a small **Low** cut and a gentle **Mid** boost often makes speech clearer and less fatiguing. For CW (Morse), a narrow signal lives in the midrange — a **Mid** boost with the **High** pulled down can make the code tone stand out from hiss."}},
+
+    {"h1": "The Notch: Killing a Whistle"},
+    {"p": "A **notch** is a very narrow filter that removes a single pitch and leaves everything else alone. Its main use is a **heterodyne** — the steady whistle you hear when another signal's carrier lands close to the one you're listening to. The notch reaches in and silences just that one tone."},
+    {"steps": [
+      "Turn on the **Notch on** button (it highlights when active).",
+      "If you want to set the pitch yourself, make sure **Auto** is off, then type or spin the **Frequency (Hz)** box to match the whistle's pitch until it disappears.",
+      "A yellow readout shows where the notch currently sits, e.g. 'Notch at 1000 Hz'."
+    ]},
+    {"p": "Because the notch is narrow, it removes the whistle without obviously dulling a voice or losing readable code. If you can still hear a bit of the tone, nudge the frequency up or down a little until it drops away."},
+
+    {"h1": "Manual Notch Versus Auto"},
+    {"p": "Finding a whistle's exact pitch by hand can be fiddly. The **Auto** button does it for you: while it's on, the window keeps measuring the loudest steady tone in the audio and parks the notch right on it. When a whistle appears, it is caught and removed automatically; the yellow readout updates to show where Auto put the notch (e.g. 'Auto-notch parked at 1480 Hz')."},
+    {"table": {
+      "headers": ["Mode", "When to use it", "How to set it"],
+      "widths": [1.3, 2.7, 2.5],
+      "rows": [
+        ["**Manual**", "You know the whistle's pitch, or want the notch to stay exactly where you put it.", "Turn **Auto** off and set the **Frequency (Hz)** box by hand."],
+        ["**Auto**", "A whistle comes and goes, or its pitch drifts, and you'd rather not chase it.", "Turn **Notch on**, then turn **Auto** on — it finds and follows the loudest tone."]
+      ]
+    }},
+    {"callout": {"kind": "note", "label": "Auto chases the loudest steady tone.", "text": "Auto parks on whatever single tone is strongest. On a busy voice signal with no whistle, it may wander, so turn Auto off (or the notch off) when there's nothing to remove. It's at its best when there's one clear, annoying whistle to kill."}},
+
+    {"h1": "Where the Sound Comes Out"},
+    {"p": "The shaped audio plays out of your computer's normal default speakers or headphones — the same ones your computer uses for everything else. There's nothing to set for this; just make sure your computer's own volume is up and the right output is selected in your operating system. The radio's own speaker is independent: if you don't want to hear the radio twice, turn the radio's volume down and listen through the computer."},
+
+    {"h1": "How It Works Under the Hood"},
+    {"p": "For the curious: the tone shaping and the notch are done with **digital signal processing (DSP)** — math applied to the audio samples as they stream through. Each tone band and the notch are 'biquad' filters built from the standard, widely-used audio-filter formulas, so they behave exactly like the tone and notch controls in professional audio gear. The whole chain runs on your computer, works the same on Windows, macOS, Linux, and the Raspberry Pi, and adds no measurable delay you'd notice in conversation."},
+
+    {"h1": "Tips"},
+    {"bullets": [
+      "**Start flat.** Click **Flatten EQ** and listen before you touch anything, so you know what you're changing from.",
+      "**Small moves.** A few decibels is usually plenty — big boosts can bring up noise along with the signal.",
+      "**Let Auto handle a drifting whistle.** If a heterodyne wanders in pitch, Auto follows it so you don't have to.",
+      "**Use it with the radio's DSP, not instead of it.** The radio's noise reduction can quiet the background; this EQ then makes what's left pleasant to hear.",
+      "**Headphones help.** Tone shaping and a notch are easiest to judge on headphones, where you hear detail the speaker blurs."
+    ]},
+
+    {"h1": "Troubleshooting"},
+    {"bullets": [
+      "**\"I clicked Start but hear nothing.\"** Check that the **Radio audio input** is set to the radio's USB audio, that your computer's output volume is up, and that the radio is actually receiving something. The status line reports if it couldn't open the audio device.",
+      "**\"Could not start' appears.\"** Another program may already be using the radio's audio input, or the device name changed. Close the other program (or pick the device again) and click Start.",
+      "**\"The notch isn't removing the whistle.\"** With **Auto** off, the **Frequency (Hz)** box must match the whistle's pitch — nudge it up and down until the tone drops. Or just turn **Auto** on and let it find the tone.",
+      "**\"Auto keeps jumping around.\"** There's no single strong whistle for it to lock onto, so it chases whatever is loudest. Turn **Auto** off (set the notch by hand) or turn the **Notch** off when there's nothing to remove.",
+      "**\"The audio sounds thin or boomy.\"** That's the EQ doing its job from a previous session — click **Flatten EQ** to reset all three sliders to 0 dB and start fresh.",
+      "**\"There's a slight echo.\"** You're hearing both the radio's own speaker and the computer. Turn the radio's volume down and listen through the computer only.",
+      "**\"It works but the input list is empty.\"** Your computer sees no audio input devices — check that the radio's USB cable is connected and its audio device is installed, then reopen the window."
+    ]},
+    {"p": "The next chapter covers transmitting itself — push-to-talk, powering the radio on and off remotely, and the master Receive-Only switch that all of this safety depends on."}
+  ]
+}

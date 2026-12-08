@@ -435,4 +435,16 @@ public class AppSettings
     /// Observer antenna height above sea level, meters. Used for pass geometry; 0 is fine
     /// for casual use (a few meters of height barely moves LEO look angles).
     public double StationAltitudeMeters { get; set; } = 0;
+
+    // --- RX audio equalizer / notch (the RX EQ window) ---------------------------
+    // A software receive-audio tone shaper + heterodyne notch, applied to a monitored
+    // audio path on the PC. Receive-only (plays processed RX audio; never transmits).
+    public double RxEqLowDb { get; set; } = 0;        // low-band (~300 Hz) boost/cut, dB
+    public double RxEqMidDb { get; set; } = 0;        // mid-band (~1 kHz) boost/cut, dB
+    public double RxEqHighDb { get; set; } = 0;       // high-band (~2.4 kHz) boost/cut, dB
+    public bool RxEqNotchEnabled { get; set; } = false;
+    public double RxEqNotchHz { get; set; } = 1000;   // manual notch center frequency
+    public bool RxEqNotchAuto { get; set; } = false;  // auto-park the notch on the loudest tone
+    public string RxEqCaptureDevice { get; set; } = "";   // input (radio RX audio); "" = default
+    public string RxEqOutputDevice { get; set; } = "";    // output (PC speakers); "" = default
 }

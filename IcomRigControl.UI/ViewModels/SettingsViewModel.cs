@@ -240,6 +240,15 @@ public partial class SettingsViewModel : ViewModelBase
     private string _qrzLogbookApiKey = "";
 
     [ObservableProperty]
+    private bool _eqslEnabled;
+
+    [ObservableProperty]
+    private string _eqslUsername = "";
+
+    [ObservableProperty]
+    private string _eqslPassword = "";
+
+    [ObservableProperty]
     private string _statusMessage = "";
 
     public SettingsViewModel(SettingsService settingsService)
@@ -326,6 +335,9 @@ public partial class SettingsViewModel : ViewModelBase
         ClubLogApiKey = settings.ClubLogApiKey;
         QrzLogbookEnabled = settings.QrzLogbookEnabled;
         QrzLogbookApiKey = settings.QrzLogbookApiKey;
+        EqslEnabled = settings.EqslEnabled;
+        EqslUsername = settings.EqslUsername;
+        EqslPassword = settings.EqslPassword;
 
         if (settings.N1mmDestinations.Count > 0)
         {
@@ -406,6 +418,9 @@ public partial class SettingsViewModel : ViewModelBase
             settings.ClubLogApiKey = (ClubLogApiKey ?? "").Trim();
             settings.QrzLogbookEnabled = QrzLogbookEnabled;
             settings.QrzLogbookApiKey = (QrzLogbookApiKey ?? "").Trim();
+            settings.EqslEnabled = EqslEnabled;
+            settings.EqslUsername = (EqslUsername ?? "").Trim();
+            settings.EqslPassword = EqslPassword ?? "";
 
             settings.SwrGuardEnabled = SwrGuardEnabled;
             settings.SwrGuardThreshold = SwrGuardThreshold;

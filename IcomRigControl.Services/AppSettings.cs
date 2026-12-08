@@ -350,6 +350,14 @@ public class AppSettings
     public bool QrzLogbookEnabled { get; set; } = false;
     public string QrzLogbookApiKey { get; set; } = "";
 
+    // ── eQSL.cc upload ───────────────────────────────────────────────────
+    // Upload each QSO logged live here to the operator's eQSL.cc account via its
+    // real-time ADIF interface. The username is the eQSL account callsign; the
+    // password is a secret, so it lives only in the gitignored settings.json.
+    public bool EqslEnabled { get; set; } = false;
+    public string EqslUsername { get; set; } = "";
+    public string EqslPassword { get; set; } = "";
+
     // ── Voice announcements (accessibility / hands-free) ─────────────────
     /// Master switch for spoken announcements (off by default). The sub-flags choose
     /// what gets spoken; all speak via the platform TTS (Windows SAPI, macOS say,

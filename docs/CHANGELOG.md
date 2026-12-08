@@ -8,6 +8,28 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-08
 
+### Upload logged QSOs to eQSL.cc
+
+IcomRigControl can now **send each QSO you log straight to your eQSL.cc account** the moment you make
+it — the last of the "works with other online logs" set (ClubLog, QRZ, Cloudlog/Wavelog, and the
+N1MM broadcast). Best-effort **on top of** IcomRigControl's own local log: if eQSL is unreachable,
+your contact is still safely logged here.
+
+- Turn it on in **Settings → eQSL.cc (upload)**: your eQSL **username** (your callsign / account
+  name) and your eQSL **password** (eQSL has no separate API key).
+- Only contacts logged **live here** are uploaded; contacts mirrored in from another program are not
+  (same echo-guard as the other uploaders). Duplicates are reported, never added twice.
+- Grounded against eQSL's own real-time interface spec (`eqsl.cc/qslcard/ImportADIF.txt`): a
+  multipart `POST https://www.eqsl.cc/qslcard/ImportADIF.cfm` with the ADIF in the `Filename` file
+  field and `EQSL_USER` / `EQSL_PSWD` as raw form fields; success is "Result: x out of y records
+  added". We POST over HTTPS so the password never rides in a URL.
+- The password is a secret, kept only in the local (git-ignored) settings file, like the QRZ/HamQTH,
+  Cloudlog, Club Log, and QRZ-logbook credentials.
+
+New `EqslClient` (pure ADIF-file builder + result/message parsers + an injectable-HttpClient upload)
+and `EqslUploader` (hooks the `QsoLogged` event). 16 new tests. User Manual ch. 3070 gains an
+"Upload to eQSL.cc" section — completing the QRZ / eQSL / Club Log upload trio. _(PR #104)_
+
 ### Upload logged QSOs to your QRZ.com logbook
 
 IcomRigControl can now **send each QSO you log straight into your QRZ.com logbook** the moment you

@@ -38,15 +38,42 @@ public class ScopeFrameBuilderTests
     }
 
     [Fact]
-    public void SetScopeSpan_EncodesFrequencyCorrectly()
+    public void SetScopeSpan_EncodesHalfSpanAsBcd()
     {
         var builder = new CivFrameBuilder(CivCommands.Addr7300);
-        // 50 kHz span
+        // ±50 kHz half-span -> 27 15 00 00 05 (grounded, IC-705 CI-V ref p.27)
         var frame = builder.SetScopeSpan(50_000);
 
-        Assert.Equal(CivCommands.ScopeControl, frame[4]);
-        Assert.Equal(0x15, frame[5]);
-        Assert.Equal(0xFD, frame[^1]);
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x27, 0x15, 0x00, 0x00, 0x05, 0xFD }, frame);
+    }
+
+    [Fact]
+    public void SetScopeSpan_SnapsNonStandardValueDownToNearestStep()
+    {
+        var builder = new CivFrameBuilder(CivCommands.Addr7300);
+        // 30 kHz is not a selectable step; snaps down to ±25 kHz -> 00 50 02.
+        var frame = builder.SetScopeSpan(30_000);
+
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x27, 0x15, 0x00, 0x50, 0x02, 0xFD }, frame);
+    }
+
+    [Fact]
+    public void ReadScopeSpan_SendsCommand2715WithNoData()
+    {
+        var builder = new CivFrameBuilder(CivCommands.Addr7300);
+        var frame = builder.ReadScopeSpan();
+
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x27, 0x15, 0xFD }, frame);
+    }
+
+    [Theory]
+    [InlineData(2_500, 2_500)]
+    [InlineData(1_000, 2_500)]   // below the smallest step -> smallest step
+    [InlineData(30_000, 25_000)] // between steps -> nearest at/below
+    [InlineData(600_000, 500_000)]
+    public void SnapScopeSpan_PicksNearestSelectableStepAtOrBelow(long input, long expected)
+    {
+        Assert.Equal(expected, CivFrameBuilder.SnapScopeSpan(input));
     }
 
     [Fact]

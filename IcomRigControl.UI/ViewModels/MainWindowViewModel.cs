@@ -291,6 +291,12 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
         _transceiver.SplitChanged += (_, on) =>
             Dispatcher.UIThread.Post(() => _splitToggle?.SetFromValue(on));
 
+        // The radio's scope span is polled while the scope runs; when it changes
+        // (including a change made on the radio's own front panel) redraw the
+        // frequency axis labels so they stay honest against the waterfall.
+        _transceiver.SpanChanged += (_, _) =>
+            Dispatcher.UIThread.Post(UpdateAxisLabels);
+
         BuildControls();
 
         _logger = new ActivityLogger(_transceiver, System.IO.Path.Combine(docsFolder, "Logs"));

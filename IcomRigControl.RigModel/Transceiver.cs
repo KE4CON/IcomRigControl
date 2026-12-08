@@ -74,8 +74,17 @@ public class Transceiver : IAsyncDisposable
 
     public bool IsScopeRunning { get; private set; }
 
+    /// The full width of the Center-mode scope display, in Hz (low edge to high
+    /// edge). The radio's own span setting is the ± half-span, so this is twice
+    /// that. Kept in sync with the radio by polling command 27 15 while the
+    /// scope runs, so a span change made on the radio's own front panel is
+    /// reflected in the app's axis labels and click-to-tune. See CLAUDE.md.
     public long CurrentSpanHz { get; private set; } = 50_000;
     public int[] LastWaveform { get; private set; } = Array.Empty<int>();
+
+    /// Raised when the scope span read back from the radio changes (argument is
+    /// the full display width in Hz, i.e. twice the radio's ± half-span).
+    public event EventHandler<long>? SpanChanged;
 
     // ── D-STAR / DV state (IC-705) ──────────────────────────────────────────────
     // Last call signs / message we sent to the radio (cached so the UI reflects what
@@ -663,7 +672,8 @@ public class Transceiver : IAsyncDisposable
         await Task.Delay(50, ct);
         await _transport.WriteAsync(_builder.SetWaveformOutput(true), ct);
         await Task.Delay(50, ct);
-        await _transport.WriteAsync(_builder.SetScopeSpan(spanHz), ct);
+        // spanHz is the full display width; the radio's 27 15 value is the ± half-span.
+        await _transport.WriteAsync(_builder.SetScopeSpan(spanHz / 2), ct);
         await Task.Delay(50, ct);
 
         CurrentSpanHz = spanHz;
@@ -685,11 +695,21 @@ public class Transceiver : IAsyncDisposable
 
     private async Task ScopeLoopAsync(TimeSpan interval, CancellationToken ct)
     {
+        // Re-read the radio's span roughly once a second (not every sweep — it
+        // changes rarely) so a front-panel span change stays reflected in the
+        // app's axis labels. The reply is handled in ApplyFrame (27 15).
+        double sweepSeconds = interval.TotalSeconds <= 0 ? 0.3 : interval.TotalSeconds;
+        int spanEvery = Math.Max(1, (int)Math.Round(1.0 / sweepSeconds));
+        int sweep = 0;
+
         while (!ct.IsCancellationRequested)
         {
             try
             {
                 await _transport.WriteAsync(_builder.ReadWaveformData(), ct);
+                if (sweep % spanEvery == 0)
+                    await _transport.WriteAsync(_builder.ReadScopeSpan(), ct);
+                sweep++;
             }
             catch (OperationCanceledException)
             {
@@ -802,6 +822,22 @@ public class Transceiver : IAsyncDisposable
             case CivCommands.ScopeControl when frame.SubCommand == 0x00:
                 LastWaveform = ScopeDataDecoder.Decode(frame.Data);
                 WaveformUpdated?.Invoke(this, LastWaveform);
+                break;
+
+            // Scope span read-back (command 27 15): the radio reports its ±
+            // half-span as 3-byte BCD. Store twice that as the full display
+            // width and announce it only when it actually changed, so the UI
+            // relabels the axis after a span change made on the radio itself.
+            case CivCommands.ScopeControl when frame.SubCommand == 0x15 && frame.Data.Length >= 3:
+                {
+                    long halfSpan = BcdCodec.DecodeScopeSpanHz(frame.Data);
+                    long fullWidth = halfSpan * 2;
+                    if (fullWidth > 0 && fullWidth != CurrentSpanHz)
+                    {
+                        CurrentSpanHz = fullWidth;
+                        SpanChanged?.Invoke(this, fullWidth);
+                    }
+                }
                 break;
 
             // D-STAR received data (command 20). The parser leaves 0x20 with no

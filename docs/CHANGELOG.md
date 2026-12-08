@@ -8,6 +8,24 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-08
 
+### Scope span now stays in sync with the radio (correct axis labels either way)
+
+The frequency numbers across the top of the waterfall — and where a click lands when you
+click-to-tune — are only right if the program knows how wide a slice of the band the scope is
+showing (its **span**). Until now the program only tracked the span it set itself, so if you
+changed the span on the **radio's own menu**, the picture re-scaled but the labels and
+click-to-tune did **not** — they stayed on the old span, which is a quietly wrong and misleading
+state. Now the program reads the radio's span back about once a second while the scope is
+running, so a span change made anywhere — in the program or on the radio — keeps the labels and
+click-to-tune honest against what you actually see.
+
+This also corrects a mistaken note in the previous entry: the spectrum scope's **span is in fact
+reachable over CI-V** (command 27 15), and so is the **reference level** (27 19) — earlier notes
+said they weren't. The span-set command was also fixed to the real byte format from the IC-705
+CI-V reference (it had been sending a non-standard value). Making span and reference level
+_adjustable from the program_ is a possible next step. Grounded byte-for-byte on the IC-705 CI-V
+reference (p. 26–27); 19 new tests. _(PR #110)_
+
 ### Full radio-control parity — every CI-V control now in the panel
 
 The main-window **Radio Controls drawer** now mirrors every radio front-panel/menu control that

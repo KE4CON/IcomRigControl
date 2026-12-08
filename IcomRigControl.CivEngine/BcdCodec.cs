@@ -91,4 +91,38 @@ public static class BcdCodec
         int dtenths  = bcd[2] & 0x0F;
         return (hundreds * 100 + tens * 10 + ones) + dtenths / 10.0;
     }
+
+    /// Encode a Center-mode spectrum-scope span value, in Hz, as the Icom 3-byte
+    /// little-endian BCD used by command 27 15 ("Scope span settings (in the
+    /// Center mode Scope)"). It is the same little-endian per-nibble BCD as an
+    /// operating frequency, truncated to the low 3 bytes (6 digits) — which
+    /// covers the whole span range (maximum 500 kHz). Byte layout:
+    /// byte0 = (10 Hz digit &lt;&lt; 4) | 1 Hz digit, byte1 = (1 kHz &lt;&lt; 4) | 100 Hz,
+    /// byte2 = (100 kHz &lt;&lt; 4) | 10 kHz. The value is the radio's ± half-span, so
+    /// the eight selectable spans encode as: 2500 (±2.5 kHz) -&gt; 00 25 00,
+    /// 5000 -&gt; 00 50 00, 10000 -&gt; 00 00 01, 25000 -&gt; 00 50 02, 50000 -&gt; 00 00 05,
+    /// 100000 -&gt; 00 00 10, 250000 -&gt; 00 00 25, 500000 -&gt; 00 00 50. Grounded
+    /// byte-for-byte on the IC-705 CI-V reference p.27, not assumed.
+    public static byte[] EncodeScopeSpanHz(long spanHz)
+    {
+        if (spanHz < 0) spanHz = 0;
+        var full = EncodeFrequency(spanHz); // 5-byte little-endian BCD
+        return new byte[] { full[0], full[1], full[2] };
+    }
+
+    /// Decode a command-27-15 scope-span reply (the low 3 little-endian BCD
+    /// bytes) back to the radio's ± half-span in Hz. Inverse of EncodeScopeSpanHz.
+    public static long DecodeScopeSpanHz(ReadOnlySpan<byte> bcd)
+    {
+        long hz = 0, multiplier = 1;
+        int n = bcd.Length < 3 ? bcd.Length : 3;
+        for (int i = 0; i < n; i++)
+        {
+            hz += (bcd[i] & 0x0F) * multiplier;
+            multiplier *= 10;
+            hz += ((bcd[i] >> 4) & 0x0F) * multiplier;
+            multiplier *= 10;
+        }
+        return hz;
+    }
 }

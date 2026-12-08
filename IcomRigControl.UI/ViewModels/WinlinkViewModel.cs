@@ -60,7 +60,8 @@ public partial class WinlinkViewModel : ViewModelBase, IDisposable
         _settingsService = settingsService;
         var s = settingsService.Load();
         _rigServerPort = s.RigServerPort;
-        _patPath = s.PatPath;
+        // Prefer a Pat the operator already set; otherwise fall back to a copy bundled with the app.
+        _patPath = !string.IsNullOrWhiteSpace(s.PatPath) ? s.PatPath : (PatConfigWriter.BundledPatPath() ?? "");
         _pactorPort = s.WinlinkPactorPort;
         _pactorBaud = s.WinlinkPactorBaud <= 0 ? 57600 : s.WinlinkPactorBaud;
 

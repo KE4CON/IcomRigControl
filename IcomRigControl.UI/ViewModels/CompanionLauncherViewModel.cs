@@ -101,7 +101,7 @@ public partial class CompanionLauncherViewModel : ViewModelBase
             $"sign and grid, the Rig Server at {_rigServerAddress}, and your chosen Winlink transport), " +
             $"keeping your other Pat settings. Start the Rig Server first. For a full session, use the " +
             $"REMOTE → Winlink window instead, which does this and runs Pat.")
-        { Path = s.PatPath });
+        { Path = !string.IsNullOrWhiteSpace(s.PatPath) ? s.PatPath : (PatConfigWriter.BundledPatPath() ?? "") });
 
         foreach (var row in Programs) Detect(row);
     }

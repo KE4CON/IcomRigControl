@@ -234,6 +234,22 @@ public static class PatConfigWriter
         catch { return null; }
     }
 
+    /// <summary>
+    /// The path to the Pat binary bundled with IcomRigControl, if present. Packaging stages it
+    /// at <c>&lt;app folder&gt;/pat/pat</c> (<c>pat.exe</c> on Windows) via scripts/fetch-pat.sh.
+    /// Returns null when no bundled copy is shipped (the operator then points at their own Pat).
+    /// </summary>
+    public static string? BundledPatPath()
+    {
+        try
+        {
+            string exe = OperatingSystem.IsWindows() ? "pat.exe" : "pat";
+            string p = Path.Combine(AppContext.BaseDirectory, "pat", exe);
+            return File.Exists(p) ? p : null;
+        }
+        catch { return null; }
+    }
+
     /// <summary>The outcome of writing Pat's config.</summary>
     public enum Result
     {

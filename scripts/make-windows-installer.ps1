@@ -51,6 +51,10 @@ if (-not (Test-Path (Join-Path $PublishDir $AppExe))) {
 
 New-Item -ItemType Directory -Force -Path $InstallerDir | Out-Null
 
+# ── 1a. Bundle the Pat (Winlink) engine beside the app ────────────────────────
+Write-Host "Bundling the Pat (Winlink) engine..."
+& bash (Join-Path $RepoRoot "scripts/fetch-pat.sh") "win-x64" $PublishDir
+
 # ── 1b. Sign the app (optional, credential-gated) ─────────────────────────────
 # Signs the app BEFORE it is packed into the installer. Skips cleanly if signing
 # is not configured, leaving unsigned output.

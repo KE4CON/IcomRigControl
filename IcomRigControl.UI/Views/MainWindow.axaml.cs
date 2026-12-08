@@ -22,10 +22,31 @@ public partial class MainWindow : Window
         {
             vm.TransceiverInstance.WaveformUpdated += (_, waveform) =>
             {
-                Dispatcher.UIThread.Post(() => Waterfall.PushSweep(waveform));
+                Dispatcher.UIThread.Post(() =>
+                {
+                    Waterfall.PushSweep(waveform);
+                    Trace.PushSweep(waveform);
+                });
             };
+            Trace.MarkerPlaced += OnTraceMarkerPlaced;
         }
     }
+
+    /// The user clicked the spectrum trace in marker mode: turn the 0..1 position into a
+    /// frequency (via the same center/span mapping the axis labels and click-to-tune use)
+    /// and drop a labeled marker.
+    private void OnTraceMarkerPlaced(object? sender, double fraction)
+    {
+        if (DataContext is not MainWindowViewModel vm) return;
+        long center = vm.TransceiverInstance.FrequencyHz;
+        long span = vm.TransceiverInstance.CurrentSpanHz;
+        int pixelX = (int)(fraction * 474);
+        long freq = CivEngine.WaterfallFrequencyMapper.PixelToFrequency(pixelX, 475, center, span);
+        Trace.AddMarker(fraction, CivEngine.WaterfallFrequencyMapper.FormatFrequencyLabel(freq));
+    }
+
+    private void ResetPeak_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) => Trace.ResetPeakHold();
+    private void ClearMarkers_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) => Trace.ClearMarkers();
 
     /// Handles a click on the waterfall: computes the click position as a
     /// 0.0-1.0 fraction of the control's width and asks the ViewModel to

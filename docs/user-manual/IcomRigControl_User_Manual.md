@@ -588,6 +588,25 @@ With a little practice the shapes on the waterfall tell you what *kind* of signa
 > **The waterfall is a band-finder.** — Use the shapes to decide where to go: a row of evenly-spaced FT8 blocks tells you the digital watering hole is busy; scattered voice smears show an active phone band; a dead-dark scope says the band is closed. You can size up conditions in seconds without turning the dial.
 
 
+## The Spectrum Trace: Peak Hold, Persistence, and Markers
+
+Just above the waterfall is a second, thinner picture of the same band: the **spectrum trace**. Where the waterfall shows history scrolling downward over time, the trace shows the band *right now* as a single wavy line — tall green peaks where signals are, low flat green where the band is quiet. Think of the waterfall as the chart recorder and the trace as the live needle. It uses the same data and lines up left-to-right with the same frequencies, so a bump on the trace sits directly above its streak on the waterfall.
+
+A small row of buttons runs along the top of the trace. Each one turns on an extra tool that makes the live picture more useful. You can use any of them together, and none of them touches the radio — they only change how IcomRigControl draws the trace on your screen.
+
+| Button | What it does |
+| --- | --- |
+| **Peak Hold** | Turns on a second, yellow line that remembers the highest point each frequency has reached and then sinks back down very slowly. A signal that blips on for only a split second — too briefly to catch on the moving trace — leaves a yellow mark that lingers for a few seconds so you can see it was there and go tune it. |
+| **Reset** | Clears the yellow Peak-Hold line and starts it fresh from the live trace. Use it after you've changed bands or when old peaks are cluttering the picture. |
+| **Persist** (Persistence) | Draws faint green 'ghosts' of the last several moments of the trace behind the live line, fading from dim to bright. This is like a slow camera exposure: a steady signal builds a solid glow, while a brief pop shows as one faint ghost. It makes it easy to tell a constant signal from a fleeting one. |
+| **Markers** | Turns on marker mode. While it's on, click anywhere on the trace to drop a labeled pink vertical line at that spot; the label shows the frequency you clicked. Use markers to flag a net frequency, a DX station's spot, or where you expect something to appear, so you can keep an eye on it. While Markers is on, clicking the trace places a marker instead of tuning — turn it off to go back to normal. |
+| **Clear** | Removes all the pink markers you've placed. |
+
+> **Peak Hold catches the ones that got away.** — On a busy band, signals flash on and off faster than your eye can follow. Turn on **Peak Hold** and let it run for a few seconds — the yellow line fills in a 'skyline' of every frequency that had activity, even the quick ones, so you can see at a glance where the action is and click straight to it on the waterfall below.
+
+> **These are view tools, not radio settings.** — Peak Hold, Persistence, and Markers all live inside IcomRigControl and only change what you see on screen. They don't change anything on the radio, they don't affect the waterfall or the audio, and they never transmit. Turn them on and off freely — the worst that happens is the picture looks different.
+
+
 ## Click to Tune
 
 This is the scope's most useful trick. See a signal you want to hear? Click it.
@@ -630,6 +649,9 @@ How bright signals appear — and how much of the faint background 'grass' you s
 - **"It's laggy over the network or on a phone."** The waterfall is live data over the link; a slow network adds delay. See the Remote Audio and Web Remote chapters for what to expect remotely.
 - **"The whole band looks solid bright / all noise."** You may have a very strong local signal or high noise, or the radio's reference level/span is set wide. Adjust the scope's reference level and span on the radio; the display shows whatever the radio produces.
 - **"I can't see weak signals next to a strong one."** Narrow the span on the radio to zoom in, which spreads the signals out and makes weak ones easier to spot and click.
+- **"Clicking the spectrum trace isn't tuning the radio."** The **Markers** button is probably on, which turns clicks on the trace into marker drops instead of tuning. Turn Markers off, then click again — or click on the waterfall below, which always tunes.
+- **"The yellow Peak-Hold line is covered in old peaks."** Press **Reset** to clear it and start fresh; it then rebuilds from whatever is on the band now.
+- **"I placed markers by mistake / there are too many."** Press **Clear** to remove all of them at once, then turn Markers off if you don't want to place more.
 
 The next chapter reads the other half of the dashboard's live data — the meters — and covers the SWR safety cut-out that protects your radio while transmitting.
 

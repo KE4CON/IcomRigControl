@@ -8,6 +8,24 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-08
 
+### Spectrum trace with Peak Hold, Persistence, and Markers
+
+The main-window spectrum scope gained a live **spectrum trace** above the waterfall — a single
+wavy line showing the band *right now* — with three on-screen tools you can toggle from a button row:
+
+- **Peak Hold** — a slow-decaying yellow line that remembers the highest point each frequency has
+  reached, so a signal that blips on too briefly to catch on the moving trace still leaves a mark
+  that lingers for a few seconds. A **Reset** button clears it.
+- **Persistence** — faint fading "phosphor" ghosts of the last several sweeps behind the live line,
+  making a steady signal easy to tell from a fleeting pop.
+- **Markers** — click the trace to drop a labeled pink vertical line at that frequency (a net, a DX
+  spot, a frequency to watch); a **Clear** button removes them all.
+
+All three are view-only: they change only what you see on screen, never the radio, the waterfall, the
+audio, or anything on the air. The peak-hold math (a pure, unit-tested max-hold accumulator with a
+per-sweep decay) lives in the engine layer; the trace itself is a theme-independent custom-drawn
+control fed the same spectrum data the waterfall receives. _(PR #107)_
+
 ### Live "right now" band forecast in the Propagation window
 
 The Propagation window gained IcomRigControl's own **live band forecast** — a "what can I work

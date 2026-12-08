@@ -395,8 +395,27 @@
 
         <!-- Row 3: the HERO — spectrum scope / waterfall, fills all spare height -->
         <Border Grid.Row="3" Classes="panel" Padding="8" ClipToBounds="True">
-            <Grid RowDefinitions="Auto,Auto,*">
-                <TextBlock Grid.Row="0" Text="Spectrum Scope (click to tune)" Foreground="{DynamicResource ThemeMuted}" FontSize="11" Margin="0,0,0,2"/>
+            <Grid RowDefinitions="Auto,Auto,Auto,*">
+                <DockPanel Grid.Row="0" Margin="0,0,0,2">
+                    <!-- Trace display toggles (right); label (left) -->
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="4">
+                        <ToggleButton Content="Peak Hold" FontSize="10" Padding="6,2"
+                                      IsChecked="{Binding #Trace.PeakHoldEnabled, Mode=TwoWay}"
+                                      ToolTip.Tip="Hold the highest level each frequency reaches (slow decay) — catches brief signals."/>
+                        <Button Content="Reset" FontSize="10" Padding="6,2" Click="ResetPeak_Click"
+                                ToolTip.Tip="Clear the peak-hold line."/>
+                        <ToggleButton Content="Persist" FontSize="10" Padding="6,2"
+                                      IsChecked="{Binding #Trace.PersistenceEnabled, Mode=TwoWay}"
+                                      ToolTip.Tip="Phosphor ghost of the last few sweeps, so a signal lingers briefly."/>
+                        <ToggleButton Content="Markers" FontSize="10" Padding="6,2"
+                                      IsChecked="{Binding #Trace.MarkerModeEnabled, Mode=TwoWay}"
+                                      ToolTip.Tip="Click the trace to drop a frequency marker (instead of tuning)."/>
+                        <Button Content="Clear" FontSize="10" Padding="6,2" Click="ClearMarkers_Click"
+                                ToolTip.Tip="Remove all markers."/>
+                    </StackPanel>
+                    <TextBlock Text="Spectrum Scope (click to tune)" Foreground="{DynamicResource ThemeMuted}"
+                               FontSize="11" VerticalAlignment="Center"/>
+                </DockPanel>
                 <ItemsControl Grid.Row="1" ItemsSource="{Binding AxisLabels}" HorizontalAlignment="Stretch">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
@@ -409,7 +428,9 @@
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
-                <views:WaterfallControl Grid.Row="2" x:Name="Waterfall" MinHeight="120"
+                <views:SpectrumTraceControl Grid.Row="2" x:Name="Trace" Height="90"
+                                            HorizontalAlignment="Stretch" ClipToBounds="True"/>
+                <views:WaterfallControl Grid.Row="3" x:Name="Waterfall" MinHeight="120"
                                         HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
                                         ClipToBounds="True"
                                         PointerPressed="Waterfall_PointerPressed"/>

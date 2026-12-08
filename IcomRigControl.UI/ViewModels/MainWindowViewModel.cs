@@ -941,7 +941,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     [RelayCommand]
     private void OpenPropagation()
     {
-        var propWindow = new Views.PropagationWindow { DataContext = new PropagationViewModel() };
+        var propWindow = new Views.PropagationWindow { DataContext = new PropagationViewModel(_settingsService) };
         propWindow.Show();
     }
 

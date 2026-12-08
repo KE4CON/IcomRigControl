@@ -8,6 +8,10 @@
     "The four solar numbers",
     "Reading the solar numbers",
     "The band-conditions list",
+    "The live band forecast (right now)",
+    "Choosing a path (your location or a DX grid)",
+    "The next-24-hours outlook",
+    "What this is — and what ActivationPlanner is for",
     "Where the data comes from",
     "Putting the numbers to use",
     "Refreshing",
@@ -16,7 +20,7 @@
     "Troubleshooting"
   ],
   "blocks": [
-    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Click **Propagation** to see the current solar numbers — **SFI** (solar flux), **Sunspots**, **A index**, and **K index** — and a per-band day/night conditions list. In short: higher solar flux and sunspots mean the higher bands are more likely open, while high A/K numbers (geomagnetic disturbance) hurt propagation, especially on the low bands and near the poles. Click **Refresh** to pull the latest. The data comes from a public solar-data service over the internet."}},
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Click **Propagation** to see the current solar numbers — **SFI** (solar flux), **Sunspots**, **A index**, and **K index** — a per-band day/night conditions list, and a **live band forecast** that estimates, from today's real numbers, which bands are usable **right now** from your location (or to a DX station's grid you type in), plus a color-coded **next-24-hours outlook**. In short: higher solar flux and sunspots mean the higher bands are more likely open, while high A/K numbers (geomagnetic disturbance) hurt propagation, especially on the low bands and near the poles. Click **Refresh** to pull the latest. This window is about **right now** — for planning a path on a future date, use the companion **ActivationPlanner** (see below)."}},
 
     {"h1": "What This Tells You"},
     {"p": "Which bands are 'open' — usable for long-distance contacts — depends heavily on the Sun. Solar activity energizes the ionosphere, the upper-atmosphere layer that reflects HF signals back to Earth. The Propagation window gathers the key solar numbers and a band-by-band outlook so you can decide where to operate before you spend time tuning around: if 10 meters is wide open, that's where the DX is; if conditions are disturbed, you might drop to a lower band."},
@@ -24,7 +28,7 @@
 
     {"h1": "Opening the Window"},
     {"p": "On the dashboard, click **Propagation**. A window titled **Propagation** opens, headed **Band conditions & solar data**. At the top are four big solar-number tiles; below them a list of bands with their conditions; and at the bottom a **Refresh** button and a status line."},
-    {"screenshot": "The Propagation window: the SFI, Sunspots, A index, and K index tiles across the top, the per-band conditions list below, and the Refresh button with its status line"},
+    {"screenshot": "The Propagation window: the SFI, Sunspots, A index, and K index tiles across the top; the Live band forecast section with its DX-grid box, Forecast button, and color-coded per-band chips; the Next 24 hours (UTC) outlook grid with its legend; the modeled band-conditions list; the 'What this is' note pointing to ActivationPlanner; and the Refresh button with its status line"},
 
     {"h1": "The Four Solar Numbers"},
     {"table": {
@@ -60,6 +64,42 @@
       ]
     }},
     {"p": "Scan it to pick a band: a 'Good' daytime rating on the higher bands says go chase DX up high; 'Good' night ratings on the low bands say that's where to be after dark."},
+    {"p": "That list (from the solar-data service) is a broad, worldwide day/night model. The next section turns it into something aimed at **you** — your location, your paths, and the next 24 hours."},
+
+    {"h1": "The Live Band Forecast (Right Now)"},
+    {"p": "Below the band-conditions list is the **Live band forecast — right now** section. This is IcomRigControl's own estimate, computed on your computer from today's real solar flux and K index, of how each HF band looks for **your** station at this moment. It lists every HF band (160, 80, 40, 30, 20, 17, 15, 12, and 10 meters) with a colored rating chip and a short reason."},
+    {"table": {
+      "headers": ["Chip color", "Rating", "What it means"],
+      "widths": [1.3, 1.2, 4.0],
+      "rows": [
+        ["Green", "Good", "The band should be usable now — worth calling or tuning across."],
+        ["Amber", "Fair", "Marginal — openings are possible but patchy or weak."],
+        ["Orange", "Poor", "Unlikely, but not impossible on a strong signal or a brief opening."],
+        ["Gray", "Closed", "Effectively shut right now — don't expect contacts."]
+      ]
+    }},
+    {"p": "The short reason beside each chip tells you *why* — for example 'night — F2 ionization faded' for a high band after dark, 'daytime D-layer absorption' for 80 meters at noon, 'grey-line enhancement' when you're in the sunrise/sunset window, or 'geomagnetic storm (K=6)' when the field is disturbed. A yellow summary line above the list names the best bands right now and whether it's day or night on the path."},
+    {"callout": {"kind": "note", "label": "It uses your real location.", "text": "The forecast needs to know where you are. It uses the latitude/longitude from **Settings**, or failing that your Maidenhead **grid**. If you haven't set either, the section asks you to — set your location in Settings and it will fill in. (This is the same location the Grey Line and Satellite windows use.)"}},
+
+    {"h1": "Choosing a Path (Your Location or a DX Grid)"},
+    {"p": "By default the forecast is for your own location — a general 'what can I work from here' picture. But propagation is really about a **path** between two points, so you can aim it at a specific DX station."},
+    {"steps": [
+      "In the **DX grid** box, type the Maidenhead grid square of the station or area you want to work — at least the first four characters, for example **IO91** (England) or **PM95** (Japan). Leave it blank for a general forecast from your location.",
+      "Click **Forecast**.",
+      "The line below the box shows the path: its distance in kilometers and the beam heading in degrees (for example 'Path to IO91: 6,340 km, bearing 46°'). The band ratings and the outlook then reflect that path — its length and whether it's in daylight or darkness at the midpoint."
+    ]},
+    {"p": "A grid square is the short letter-and-number location code hams exchange (yours is on your QRZ page, or the program can show it). Four characters is enough; more is fine and simply ignored for this estimate."},
+    {"callout": {"kind": "tip", "label": "Why the midpoint matters.", "text": "For a long path, what counts is the ionosphere in the *middle* — a path from a dark evening here to a sunlit morning there is 'lit' where it bounces. The forecaster figures day or night at the path's midpoint, which is why a DX path can rate differently from your local conditions."}},
+
+    {"h1": "The Next-24-Hours Outlook"},
+    {"p": "Under the forecast is the **Next 24 hours (UTC)** grid — one row per band, and across each row 24 small colored cells, one per hour, left-most = now. The colors are the same green/amber/orange/gray Good/Fair/Poor/Closed scale, so you can see at a glance when a band opens and closes through the day and night. Hover a cell to see its hour. A legend sits just below the grid."},
+    {"p": "Read it to time your operating: a band that's gray now but turns green in a few hours tells you when to come back; the low bands greening up after dark and the high bands greening at your midday are the classic daily rhythm, shown at a glance."},
+    {"callout": {"kind": "important", "label": "The outlook moves the Sun, not the space weather.", "text": "Across those 24 hours only **day and night** change — today's solar flux and K index are held **steady** the whole way across. That's deliberate and honest: nobody can predict tomorrow's solar weather from a live number, so the outlook shows how the openings shift purely as the Sun sweeps the path, assuming conditions hold. If a solar storm blows in overnight, reality will differ — predicting *that* is exactly the job of the forward-looking VOACAP planner described next."}},
+
+    {"h1": "What This Is — and What ActivationPlanner Is For"},
+    {"p": "It's worth being clear about what this forecaster is, so you trust it for the right things. It is a **live, right-now estimate** — a transparent rule of thumb that combines today's actual solar numbers with the deterministic geometry of day, night, and the grey line. It is **not** a physics simulation: it does not compute an exact Maximum Usable Frequency (**MUF**, the highest frequency the ionosphere will reflect on a path) or predicted signal strengths. Treat its ratings as a well-informed starting point, not a guarantee — real openings can beat it, and the DX cluster and waterfall always show you what's truly happening."},
+    {"p": "If what you want is the **other** kind of answer — 'for a trip three weeks from now, statistically what are my best bands and times from this spot to that one?' — that is a forward, statistical prediction, and it's the job of a full propagation engine called **VOACAP (Voice of America Coverage Analysis Program)**, the long-established model the serious planning tools use."},
+    {"callout": {"kind": "tip", "label": "The companion planner: ActivationPlanner.", "text": "IcomRigControl is the **live, at-the-radio** tool — 'what can I work right now?' For forward planning — picking the band and hour for a path on a future date, with real VOACAP point-to-point predictions and antenna modeling — use the author's companion program **ActivationPlanner** (KE4CON), which is built around exactly that. It's free and open source at github.com/KE4CON/ActivationPlanner. The two pair up: this window for now, ActivationPlanner for planning ahead. They're separate programs on purpose — different jobs — and you only need ActivationPlanner when you want the forward-looking view."}},
 
     {"h1": "Where the Data Comes From"},
     {"p": "The solar numbers and band outlook are fetched over the internet from a public ham-radio solar-data service (the same kind of data behind the familiar solar-conditions banners). IcomRigControl reads it and lays it out in tiles and a list. Because it's fetched live, it reflects current space weather — and because it's an internet fetch, it needs a connection (see 'If no data appears')."},
@@ -93,7 +133,10 @@
       "**\"The status line reports a fetch error.\"** The solar-data service may be momentarily unavailable or your connection is down. Wait and Refresh; the rest of the app is unaffected.",
       "**\"What's a 'good' SFI?\"** As a rough guide, 100+ is good for the high bands and 150+ is excellent; below ~70 the upper bands are often poor. Pair it with low A/K for the best conditions.",
       "**\"The band list disagrees with what I'm hearing.\"** The list is a broad model; local effects, time of day, and short-lived openings (like summer sporadic-E on 10/6 m) can beat it in either direction. Treat it as a starting point and let the cluster and waterfall show you what's truly open.",
-      "**\"High SFI but the bands still seem dead.\"** Check the A and K numbers — a geomagnetic storm (high A/K) can flatten propagation even when the solar flux is high. Give the field a day to settle, and favor paths that avoid high latitudes meanwhile."
+      "**\"High SFI but the bands still seem dead.\"** Check the A and K numbers — a geomagnetic storm (high A/K) can flatten propagation even when the solar flux is high. Give the field a day to settle, and favor paths that avoid high latitudes meanwhile.",
+      "**\"The live forecast says to set my location.\"** It needs your latitude/longitude or grid. Open **Settings**, enter your location (or grid), save, then reopen the Propagation window. It's the same location the Grey Line and Satellite windows use.",
+      "**\"I typed a DX grid but the path didn't change.\"** Enter at least the first four characters of a valid Maidenhead grid (e.g. **IO91**), then click **Forecast**. If the box is blank or too short, the forecast stays on your own location and the line says so.",
+      "**\"The 24-hour outlook looks the same no matter the solar numbers I imagine.\"** The outlook holds today's solar flux and K index steady and moves only day/night — so across the row, only the Sun changes. For a forecast that accounts for *future* solar weather on a future date, use ActivationPlanner's VOACAP (see 'What this is')."
     ]},
     {"p": "The next chapter covers grey-line timing — using sunrise and sunset to catch the enhanced low-band DX window."}
   ]

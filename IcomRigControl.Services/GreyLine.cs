@@ -48,6 +48,39 @@ public static class GreyLine
         return (FromJulian(jRise), FromJulian(jSet));
     }
 
+    /// <summary>
+    /// Whether the sun is above the horizon at the location at the given UTC moment — the
+    /// day/night flag the propagation forecaster needs for a path's midpoint. Uses the
+    /// verified <see cref="SunriseSunset"/> for ordinary latitudes; at polar latitudes,
+    /// where the sun neither rises nor sets that day, it is daylight exactly when the
+    /// solar declination shares the hemisphere (sign) of the latitude (circumpolar day).
+    /// </summary>
+    public static bool IsDaylight(double latDeg, double lonDeg, DateTime utc)
+    {
+        var r = SunriseSunset(latDeg, lonDeg, utc.Date);
+        if (r is { } rs)
+        {
+            // Normal case: daylight between sunrise and sunset on that UTC date. For the
+            // rare numeric wrap (sunset earlier in the day than sunrise, at far-western
+            // longitudes), daylight is everything outside the night gap.
+            return rs.SunriseUtc <= rs.SunsetUtc
+                ? utc >= rs.SunriseUtc && utc <= rs.SunsetUtc
+                : utc >= rs.SunriseUtc || utc <= rs.SunsetUtc;
+        }
+        // Polar day/night: circumpolar daylight when declination and latitude agree in sign.
+        double dec = SolarDeclinationDeg(utc);
+        return latDeg != 0 && Math.Sign(dec) == Math.Sign(latDeg);
+    }
+
+    /// <summary>
+    /// Solar declination in degrees for a UTC date — the standard approximation
+    /// δ = −23.44° · cos(360°/365 · (N + 10)), where N is the day of the year (Wikipedia,
+    /// "Position of the Sun"). Good to a fraction of a degree, which is all the polar
+    /// day/night test in <see cref="IsDaylight"/> needs.
+    /// </summary>
+    public static double SolarDeclinationDeg(DateTime utc) =>
+        -23.44 * Math.Cos((360.0 / 365.0) * (utc.DayOfYear + 10) * Deg);
+
     private static double Mod360(double x) => ((x % 360) + 360) % 360;
     private static double ToJulian(DateTime utc) => utc.ToOADate() + 2415018.5;
     private static DateTime FromJulian(double jd) => DateTime.SpecifyKind(DateTime.FromOADate(jd - 2415018.5), DateTimeKind.Utc);

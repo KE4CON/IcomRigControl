@@ -5126,7 +5126,7 @@ At the very top the window shows the exact **Rig address to enter** in any progr
 
 ## Each Program And How It Shares The Radio
 
-As of this build the window covers seven programs. Each card’s note tells you the sharing method; here they are side by side:
+As of this build the window covers nine programs. Each card’s note tells you the sharing method; here they are side by side:
 
 | Program | How it shares the radio with IcomRigControl |
 | --- | --- |
@@ -5137,6 +5137,21 @@ As of this build the window covers seven programs. Each card’s note tells you 
 | **ActivationPlanner** | A planning tool — it does not control the radio at all, so it simply runs alongside with nothing to set up. |
 | **fldigi** | Drives the radio over its own CAT (RigCAT / Hamlib / flrig), not a network rigctld, so it cannot use the Rig Server. Give fldigi its own CI-V path (com0com + a splitter), or let IcomRigControl keep CAT and use fldigi for audio only. |
 | **Pat (Winlink)** | Can use the Rig Server directly: in Pat’s configuration add a Hamlib rig at the rig address shown, with network turned on. Start the Rig Server first. |
+| **GridTracker** | Attaches to WSJT-X’s decode stream, **not** the radio — nothing to share. Runs alongside; see the WSJT-X decode companions section below. Windows, macOS, and Linux. |
+| **JTAlert** | Also attaches to WSJT-X’s decode stream, not the radio. Runs alongside; see the WSJT-X decode companions section below for the HRD coexistence rule. Windows only. |
+
+
+## WSJT-X Decode Companions: GridTracker And JTAlert
+
+Two popular programs ride along with **WSJT-X**: **GridTracker**, which paints the FT8 and FT4 stations being decoded right now on a live world grid map, and **JTAlert**, which pops up alerts when WSJT-X decodes something you want (a needed callsign, a new DXCC entity, a new state or grid, a CQ). Both are listed in the Companion Programs window so you can launch them from one place.
+
+The important thing to understand is that **neither one controls the radio**. They listen to the stream of decode and contact messages that WSJT-X sends out over the local network (using the User Datagram Protocol, UDP). So in this setup IcomRigControl is the **radio** (through the Rig Server), WSJT-X runs FT8, and GridTracker and JTAlert sit downstream of WSJT-X. That means they **already work alongside IcomRigControl** with nothing to configure on the radio side — there is no control cable to share.
+
+> **If more than one program listens to WSJT-X, use multicast.** — WSJT-X normally sends its UDP messages to one place. IcomRigControl has its own WSJT-X listener (for logging), and GridTracker and JTAlert each want the stream too. To let them all receive it, in WSJT-X open **Settings → Reporting** and set the **UDP Server** to a multicast address such as 239.255.0.0 (any of the programs’ own docs will confirm a value). Then every listener gets every decode — no program steals the stream from the others.
+
+> **JTAlert and Ham Radio Deluxe: one rule avoids the classic clash.** — Both JTAlert and HRD can log WSJT-X contacts, and operators have long hit conflicts (port contention, double-logged QSOs) when both try to grab the WSJT-X stream at once. The fix is simple: let **JTAlert** own the WSJT-X stream and have JTAlert log **into** HRD (JTAlert has a built-in HRD logging option). Do **not** also turn on HRD’s own WSJT-X capture. One program reads the stream; one write reaches the log. JTAlert and HRD are both Windows-only; on a Mac, Linux, or Raspberry Pi, use GridTracker instead (it is cross-platform).
+
+GridTracker also pairs naturally with IcomRigControl’s own **Grid Map (VUCC)** window: GridTracker shows what is on the air this minute from live decodes, while the Grid Map shows the grid squares you have already worked, from your log. Different questions, side by side.
 
 
 ## Pointing WSJT-X At IcomRigControl

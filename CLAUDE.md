@@ -1568,6 +1568,22 @@ architectural change. See memory [[feature-expansion-2026-12]].
   setting so IcomRigControl's logger + GridTracker + JTAlert all receive decodes; guidance bakes in the known
   HRD↔JTAlert conflict fix = let JTAlert own the UDP and log INTO HRD, don't double-capture). JTAlert + HRD are
   Windows-only; GridTracker is cross-platform. See [[feature-expansion-2026-12]].
+- W4 (b) GridTracker + JTAlert in the Companion Programs hub — IMPLEMENTED 2026-12-07 (PR #97; the
+  user-asked GridTracker/JTAlert item from the W4(a) note above). Both added to CompanionLauncher
+  (enum GridTracker/JtAlert + DisplayName + ProcessName GridTracker2/JTAlert + CandidatePaths) and the
+  Companion Programs window as two more cards with detect/launch + per-program guidance. They attach to
+  WSJT-X's UDP decode stream, NOT the radio, so there is NOTHING to configure on the radio side — the
+  guidance explains (1) if several programs read WSJT-X's UDP, set WSJT-X Settings→Reporting→UDP Server to
+  a MULTICAST address so IcomRigControl's logger + GridTracker + JTAlert all receive it; (2) the HRD↔JTAlert
+  fix = let JTAlert own the stream and log INTO HRD, don't enable HRD's own WSJT-X capture. Exe names
+  GROUNDED via web search (GridTracker2.exe — current Electron build, per-user %LOCALAPPDATA%\Programs or
+  all-users %ProgramFiles%; older v1 GridTracker.exe under Program Files\GridTracker; JTAlert.exe under
+  HamApps\JTAlert) — candidates to CHECK, Browse override wins on a miss (the FindExecutable pattern).
+  AppSettings GridTrackerPath/JtAlertPath (load-then-modify). JTAlert + HRD Windows-only; GridTracker
+  cross-platform (noted in-app + manual). 4 new tests (DisplayName + EveryApp theories extended + a grounded
+  GridTracker2.exe/JTAlert.exe candidate test). 0-warning build; no new NuGet. User Manual ch.7020 gains a
+  "WSJT-X decode companions" section + the 2 table rows. NO UDP fan-out built (JTAlert already rebroadcasts;
+  the user chose the hub+guide option). [[feature-expansion-2026-12]]
 
 ## Winlink Integration — "One Roof" (IN PROGRESS, started 2026-12-07; design PR #78)
 The "big section" after Wave 3: bring Winlink (radio email + ICS/Winlink forms) inside IcomRigControl

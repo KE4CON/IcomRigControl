@@ -153,6 +153,8 @@ public class CompanionLauncherTests
     [InlineData(CompanionApp.ActivationPlanner, "ActivationPlanner")]
     [InlineData(CompanionApp.Fldigi, "fldigi")]
     [InlineData(CompanionApp.Pat, "Pat (Winlink)")]
+    [InlineData(CompanionApp.GridTracker, "GridTracker")]
+    [InlineData(CompanionApp.JtAlert, "JTAlert")]
     public void DisplayName_IsHumanReadable(CompanionApp app, string expected)
         => Assert.Equal(expected, CompanionLauncher.DisplayName(app));
 
@@ -161,6 +163,8 @@ public class CompanionLauncherTests
     [InlineData(CompanionApp.ActivationPlanner)]
     [InlineData(CompanionApp.Fldigi)]
     [InlineData(CompanionApp.Pat)]
+    [InlineData(CompanionApp.GridTracker)]
+    [InlineData(CompanionApp.JtAlert)]
     public void EveryApp_HasDisplayProcessAndCandidates(CompanionApp app)
     {
         Assert.False(string.IsNullOrWhiteSpace(CompanionLauncher.DisplayName(app)));
@@ -176,5 +180,15 @@ public class CompanionLauncherTests
             p => p.EndsWith(@"\Aprs.Desktop.exe", StringComparison.OrdinalIgnoreCase));
         Assert.Contains(CompanionLauncher.CandidatePaths(CompanionApp.ActivationPlanner),
             p => p.EndsWith(@"\ActivationPlanner.UI.exe", StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
+    public void CandidatePaths_GroundedExecutableNames_ForWsjtxCompanions()
+    {
+        // GridTracker's current build is GridTracker2.exe; JTAlert is JTAlert.exe (HamApps).
+        Assert.Contains(CompanionLauncher.CandidatePaths(CompanionApp.GridTracker),
+            p => p.EndsWith(@"\GridTracker2.exe", StringComparison.OrdinalIgnoreCase));
+        Assert.Contains(CompanionLauncher.CandidatePaths(CompanionApp.JtAlert),
+            p => p.EndsWith(@"\JTAlert.exe", StringComparison.OrdinalIgnoreCase));
     }
 }

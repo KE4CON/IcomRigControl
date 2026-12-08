@@ -41,20 +41,25 @@ public class ScopeFrameBuilderTests
     public void SetScopeSpan_EncodesHalfSpanAsBcd()
     {
         var builder = new CivFrameBuilder(CivCommands.Addr7300);
-        // ±50 kHz half-span -> 27 15 00 00 05 (grounded, IC-705 CI-V ref p.27)
+        // ±50 kHz half-span -> 27 15 00 00 00 05 00 00 (6-byte field: 0x00 pad +
+        // 5-byte little-endian frequency BCD; grounded, IC-705 CI-V ref p.28)
         var frame = builder.SetScopeSpan(50_000);
 
-        Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x27, 0x15, 0x00, 0x00, 0x05, 0xFD }, frame);
+        Assert.Equal(
+            new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x27, 0x15, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0xFD },
+            frame);
     }
 
     [Fact]
     public void SetScopeSpan_SnapsNonStandardValueDownToNearestStep()
     {
         var builder = new CivFrameBuilder(CivCommands.Addr7300);
-        // 30 kHz is not a selectable step; snaps down to ±25 kHz -> 00 50 02.
+        // 30 kHz is not a selectable step; snaps down to ±25 kHz -> 00 00 50 02 00 00.
         var frame = builder.SetScopeSpan(30_000);
 
-        Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x27, 0x15, 0x00, 0x50, 0x02, 0xFD }, frame);
+        Assert.Equal(
+            new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x27, 0x15, 0x00, 0x00, 0x50, 0x02, 0x00, 0x00, 0xFD },
+            frame);
     }
 
     [Fact]

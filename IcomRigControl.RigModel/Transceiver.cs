@@ -825,10 +825,12 @@ public class Transceiver : IAsyncDisposable
                 break;
 
             // Scope span read-back (command 27 15): the radio reports its ±
-            // half-span as 3-byte BCD. Store twice that as the full display
-            // width and announce it only when it actually changed, so the UI
-            // relabels the axis after a span change made on the radio itself.
-            case CivCommands.ScopeControl when frame.SubCommand == 0x15 && frame.Data.Length >= 3:
+            // half-span as a 6-byte field (a fixed 0x00 pad byte + the standard
+            // 5-byte little-endian frequency BCD — grounded on the IC-705 CI-V
+            // reference p.28). Store twice that as the full display width and
+            // announce it only when it actually changed, so the UI relabels the
+            // axis after a span change made on the radio itself.
+            case CivCommands.ScopeControl when frame.SubCommand == 0x15 && frame.Data.Length >= 6:
                 {
                     long halfSpan = BcdCodec.DecodeScopeSpanHz(frame.Data);
                     long fullWidth = halfSpan * 2;

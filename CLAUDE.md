@@ -529,14 +529,18 @@ left on the OLD span — silently wrong). FIX: while the scope runs, Transceiver
 polls the span read (27 15) ~once/sec; ApplyFrame parses the reply and, on a real change, updates
 CurrentSpanHz and raises a new SpanChanged event; MainWindowViewModel re-runs UpdateAxisLabels on it
 (click-to-tune + markers already read CurrentSpanHz live, so they follow for free). NEVER-GUESS GROUNDING
-(IC-705 CI-V reference pp.26-27, extracted from the real PDF): command 27 15 span = a 3-byte little-endian
-BCD *frequency* = the radio's ± HALF-span (2.5/5/10/25/50/100/250/500 kHz → e.g. ±50 kHz = 00 00 05,
-±25 kHz = 00 50 02); the app's CurrentSpanHz is the FULL display width (what WaterfallFrequencyMapper uses:
-center ± span/2), so read = 2×half, set = half = full/2. New BcdCodec.EncodeScopeSpanHz/DecodeScopeSpanHz +
-CivFrameBuilder.ReadScopeSpan/SnapScopeSpan; the OLD CivFrameBuilder.SetScopeSpan was BROKEN (sent a made-up
-single preset-code byte 0x00-0x08, not the BCD frequency — would not have worked on real hardware) and is now
-correct. 19 new tests (8 grounded span BCD vectors + round-trips, builder frame+snap, ReadScopeSpan, span
-reply doubles+fires+dedupes, StartScope sends the right half-span). CORRECTS A LOCKED CLAIM: the scope span
+(IC-705 CI-V reference p.28 "Command formats" diagram, rendered from the real PDF and read nibble-by-nibble —
+NOT assumed): command 27 15 span = a 6-byte field (circled bytes ①..⑥) = a fixed 0x00 pad byte followed by the
+standard 5-byte little-endian operating-frequency BCD of the radio's ± HALF-span (2.5/5/10/25/50/100/250/500 kHz
+→ e.g. ±50 kHz = 00 00 00 05 00 00, ±25 kHz = 00 00 50 02 00 00, ±2.5 kHz = 00 00 25 00 00 00); the app's
+CurrentSpanHz is the FULL display width (what WaterfallFrequencyMapper uses: center ± span/2), so read = 2×half,
+set = half = full/2. New BcdCodec.EncodeScopeSpanHz/DecodeScopeSpanHz + CivFrameBuilder.ReadScopeSpan/
+SnapScopeSpan; the OLD CivFrameBuilder.SetScopeSpan was BROKEN (sent a made-up single preset-code byte
+0x00-0x08, not the real field — would not have worked on real hardware) and is now correct. NEVER-GUESS CATCH:
+an interim pass of this very fix shipped a WRONG 3-byte span field (truncated frequency BCD, no pad byte); it was
+caught before merge by rendering the p.28 diagram at high zoom and counting the six circled bytes — the field is
+6 bytes, not 3. 19 new tests (8 grounded 6-byte span vectors + round-trips, builder frame+snap, ReadScopeSpan,
+span reply doubles+fires+dedupes, StartScope sends the right half-span). CORRECTS A LOCKED CLAIM: the scope span
 (27 15) AND reference level (27 19) ARE in CI-V after all — the "not in CI-V" exclusion above and in the
 RS-BA1 section was wrong (an earlier un-grounded assumption). Making span + ref-level *settable from the
 program* (not just synced/read) is a pending user decision, NOT yet built. Fixed mode (edge freqs via the

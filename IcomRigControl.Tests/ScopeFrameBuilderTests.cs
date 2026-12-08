@@ -91,4 +91,67 @@ public class ScopeFrameBuilderTests
         Assert.Equal(0x00, frame[5]);
         Assert.Equal(0xFD, frame[^1]);
     }
+
+    // Command 27 14 is a TWO-byte field (0000=CENTER, 0001=FIX) per the IC-705/
+    // IC-7300 CI-V command table — a one-byte field (the old bug) is not legal.
+    [Fact]
+    public void SetScopeMode_Center_SendsTwoByteField()
+    {
+        var builder = new CivFrameBuilder(CivCommands.Addr7300);
+        var frame = builder.SetScopeMode(ScopeDisplayMode.Center);
+        Assert.Equal(
+            new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x27, 0x14, 0x00, 0x00, 0xFD }, frame);
+    }
+
+    [Fact]
+    public void SetScopeMode_Fixed_SendsTwoByteField()
+    {
+        var builder = new CivFrameBuilder(CivCommands.Addr7300);
+        var frame = builder.SetScopeMode(ScopeDisplayMode.Fixed);
+        Assert.Equal(
+            new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x27, 0x14, 0x00, 0x01, 0xFD }, frame);
+    }
+
+    [Fact]
+    public void ReadScopeMode_SendsCommand2714WithNoData()
+    {
+        var builder = new CivFrameBuilder(CivCommands.Addr7300);
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x27, 0x14, 0xFD }, builder.ReadScopeMode());
+    }
+
+    // Command 27 19 reference level: the 4-byte field (see BcdCodec). +12.5 dB ->
+    // 00 12 50 00.
+    [Fact]
+    public void SetScopeRefLevel_EncodesFourByteField()
+    {
+        var builder = new CivFrameBuilder(CivCommands.Addr7300);
+        var frame = builder.SetScopeRefLevel(12.5);
+        Assert.Equal(
+            new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x27, 0x19, 0x00, 0x12, 0x50, 0x00, 0xFD }, frame);
+    }
+
+    [Fact]
+    public void ReadScopeRefLevel_SendsCommand2719WithNoData()
+    {
+        var builder = new CivFrameBuilder(CivCommands.Addr7300);
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x27, 0x19, 0xFD }, builder.ReadScopeRefLevel());
+    }
+
+    // Command 27 16 Fixed edge number: 2-byte field 0001~0003.
+    [Fact]
+    public void SetFixedEdgeNumber_SendsTwoByteField()
+    {
+        var builder = new CivFrameBuilder(CivCommands.Addr7300);
+        var frame = builder.SetFixedEdgeNumber(2);
+        Assert.Equal(
+            new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x27, 0x16, 0x00, 0x02, 0xFD }, frame);
+    }
+
+    [Fact]
+    public void SetFixedEdgeNumber_ClampsToOneThroughThree()
+    {
+        var builder = new CivFrameBuilder(CivCommands.Addr7300);
+        Assert.Equal(0x01, builder.SetFixedEdgeNumber(0)[7]);
+        Assert.Equal(0x03, builder.SetFixedEdgeNumber(9)[7]);
+    }
 }

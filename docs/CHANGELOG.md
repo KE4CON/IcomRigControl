@@ -8,6 +8,30 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-08
 
+### Scope controls: set the span, reference level, and Center/Fixed mode from the program
+
+The spectrum scope now has its own little control strip along the top — a **Span** box, a
+**Ref** slider, and a **Center / Fixed** mode button — so you can drive the scope from the
+program instead of digging through the radio's menus:
+
+- **Span** picks how wide a slice of the band the scope shows (5 kHz up to 1 MHz). Narrow it
+  to zoom in for fine tuning; widen it to survey a big stretch of band.
+- **Reference level** (−20.0 … +20.0 dB, in half-dB steps) slides the whole picture up or down
+  so weak or strong signals sit where you can see them. It only changes how the scope is drawn.
+- **Center vs. Fixed mode** switches between the scope tracking your operating frequency
+  (Center) and showing a fixed band segment that doesn't move as you tune (Fixed). The
+  frequency numbers along the top — and click-to-tune — now re-label correctly in **both**
+  modes, which they did not do before: in Fixed mode the axis follows the radio's fixed edge
+  frequencies instead of your VFO.
+
+All three controls also stay in step with the radio the other way: change the span, reference
+level, or Center/Fixed mode on the radio's own front panel and the program updates to match
+within about a second. The commands are grounded byte-for-byte on Icom's published CI-V
+reference (the Center/Fixed command had a latent one-byte bug — it needs a two-byte field — now
+fixed), and the live scope geometry is read straight from the waveform data the radio streams.
+The less-common controls are correct on paper and awaiting a final check on real hardware.
+_(PR #112)_
+
 ### Correct meter readings — the voltage and current meters are now right for each radio
 
 The supply-voltage (Vd) and drain-current (Id) meters are **calibrated differently on each

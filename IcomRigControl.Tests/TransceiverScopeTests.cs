@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using IcomRigControl.CivEngine;
 using IcomRigControl.RigModel;
@@ -101,5 +102,103 @@ public class TransceiverScopeTests
         var expected = new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x27, 0x15, 0x00, 0x00, 0x50, 0x02, 0x00, 0x00, 0xFD };
         Assert.Contains(transport.WrittenFrames, f => f.AsSpan().SequenceEqual(expected));
         Assert.Equal(50_000, tx.CurrentSpanHz);
+    }
+
+    private static byte[] CenterWaveformFrame(long centerHz, long halfSpanHz, params byte[] points)
+    {
+        var b = new List<byte> { 0xFE, 0xFE, 0xE0, 0x94, 0x27, 0x00, 0x00, 0x01, 0x01, 0x00 };
+        b.AddRange(BcdCodec.EncodeFrequency(centerHz));
+        b.AddRange(BcdCodec.EncodeFrequency(halfSpanHz));
+        b.Add(0x00);
+        b.AddRange(points);
+        b.Add(0xFD);
+        return b.ToArray();
+    }
+
+    [Fact]
+    public void CenterWaveformHeader_SetsGeometryAndPointsAndFiresGeometryEvent()
+    {
+        var transport = new FakeCivTransport();
+        var tx = new Transceiver(transport, RadioModel.IC7300);
+
+        bool geometryFired = false;
+        tx.ScopeGeometryChanged += (_, _) => geometryFired = true;
+
+        transport.SimulateIncoming(CenterWaveformFrame(14_074_000, 25_000, 0x11, 0x22, 0x33));
+
+        Assert.Equal(ScopeDisplayMode.Center, tx.ScopeMode);
+        Assert.Equal(14_074_000, tx.ScopeCenterHz);
+        Assert.Equal(50_000, tx.CurrentSpanHz);
+        Assert.Equal(new[] { 0x11, 0x22, 0x33 }, tx.LastWaveform);
+        Assert.True(geometryFired);
+    }
+
+    [Fact]
+    public void FixedWaveformHeader_SetsFixedModeAndEdgesAndFiresModeEvent()
+    {
+        var transport = new FakeCivTransport();
+        var tx = new Transceiver(transport, RadioModel.IC7300);
+
+        ScopeDisplayMode? raisedMode = null;
+        tx.ScopeModeChanged += (_, m) => raisedMode = m;
+
+        var b = new List<byte> { 0xFE, 0xFE, 0xE0, 0x94, 0x27, 0x00, 0x00, 0x01, 0x01, 0x01 };
+        b.AddRange(BcdCodec.EncodeFrequency(14_000_000));
+        b.AddRange(BcdCodec.EncodeFrequency(14_100_000));
+        b.Add(0x00);
+        b.Add(0xFD);
+        transport.SimulateIncoming(b.ToArray());
+
+        Assert.Equal(ScopeDisplayMode.Fixed, tx.ScopeMode);
+        Assert.Equal(14_000_000, tx.ScopeLowerEdgeHz);
+        Assert.Equal(14_100_000, tx.ScopeHigherEdgeHz);
+        Assert.Equal(100_000, tx.CurrentSpanHz);
+        Assert.Equal(ScopeDisplayMode.Fixed, raisedMode);
+    }
+
+    [Fact]
+    public void ModeReadBack_2714_UpdatesScopeModeAndFiresEvent()
+    {
+        var transport = new FakeCivTransport();
+        var tx = new Transceiver(transport, RadioModel.IC7300);
+
+        ScopeDisplayMode? raised = null;
+        tx.ScopeModeChanged += (_, m) => raised = m;
+
+        // 27 14 00 01 = FIX mode.
+        transport.SimulateIncoming(new byte[] { 0xFE, 0xFE, 0xE0, 0x94, 0x27, 0x14, 0x00, 0x01, 0xFD });
+
+        Assert.Equal(ScopeDisplayMode.Fixed, tx.ScopeMode);
+        Assert.Equal(ScopeDisplayMode.Fixed, raised);
+    }
+
+    [Fact]
+    public void RefLevelReadBack_2719_UpdatesRefLevelAndFiresEvent()
+    {
+        var transport = new FakeCivTransport();
+        var tx = new Transceiver(transport, RadioModel.IC7300);
+
+        double? raised = null;
+        tx.ScopeRefLevelChanged += (_, db) => raised = db;
+
+        // 27 19 00 12 50 00 = +12.5 dB.
+        transport.SimulateIncoming(new byte[] { 0xFE, 0xFE, 0xE0, 0x94, 0x27, 0x19, 0x00, 0x12, 0x50, 0x00, 0xFD });
+
+        Assert.Equal(12.5, tx.ScopeRefLevelDb, precision: 1);
+        Assert.Equal(12.5, raised!.Value, precision: 1);
+    }
+
+    [Fact]
+    public async Task SetScopeModeAsync_SendsTwoByteModeFrame()
+    {
+        var transport = new FakeCivTransport();
+        var tx = new Transceiver(transport, RadioModel.IC7300);
+        await tx.ConnectAsync();
+
+        await tx.SetScopeModeAsync(ScopeDisplayMode.Fixed);
+
+        var expected = new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x27, 0x14, 0x00, 0x01, 0xFD };
+        Assert.Contains(transport.WrittenFrames, f => f.AsSpan().SequenceEqual(expected));
+        Assert.Equal(ScopeDisplayMode.Fixed, tx.ScopeMode);
     }
 }

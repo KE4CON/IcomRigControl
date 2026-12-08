@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Linq;
 using System.Net.Http;
 using System.Threading.Tasks;
 using Avalonia.Threading;
@@ -180,6 +181,102 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     [ObservableProperty]
     private long _tuningStepHz = 10;
 
+    // ── Scope controls: span, reference level, Center/Fixed mode ──────────────
+    // The axis centre: the live scope centre from the waveform header (correct in
+    // both Center and Fixed mode); falls back to the operating frequency before the
+    // first header arrives.
+    public long ScopeAxisCenterHz =>
+        _transceiver.ScopeCenterHz > 0 ? _transceiver.ScopeCenterHz : _transceiver.FrequencyHz;
+
+    // Set true while applying a value read back from the radio, so the property
+    // setters below don't echo it straight back as a new command.
+    private bool _applyingScopeFromRadio;
+
+    /// Center (false) vs Fixed (true) scope display mode. Bound to a toggle in the
+    /// panel; setting it sends command 27 14.
+    [ObservableProperty]
+    private bool _scopeFixedMode;
+
+    partial void OnScopeFixedModeChanged(bool value)
+    {
+        OnPropertyChanged(nameof(ScopeModeLabel));
+        if (_applyingScopeFromRadio) return;
+        _ = _transceiver.SetScopeModeAsync(value ? ScopeDisplayMode.Fixed : ScopeDisplayMode.Center);
+    }
+
+    public string ScopeModeLabel => ScopeFixedMode ? "Fixed" : "Center";
+
+    /// Scope reference level in dB (-20.0 .. +20.0, 0.5 dB steps). Bound to a slider;
+    /// setting it sends command 27 19.
+    [ObservableProperty]
+    private double _scopeRefLevelDb;
+
+    partial void OnScopeRefLevelDbChanged(double value)
+    {
+        if (_applyingScopeFromRadio) return;
+        _ = _transceiver.SetScopeRefLevelAsync(value);
+    }
+
+    /// The current full-width span, formatted for display (e.g. "50 kHz").
+    [ObservableProperty]
+    private string _scopeSpanLabel = "50 kHz";
+
+    /// Selectable full-width spans (twice the radio's ± half-span steps), with
+    /// display labels, for the span ComboBox.
+    public IReadOnlyList<ScopeSpanOption> ScopeSpanOptions { get; } = new long[]
+    {
+        5_000, 10_000, 20_000, 50_000, 100_000, 200_000, 500_000, 1_000_000
+    }.Select(h => new ScopeSpanOption(h, FormatSpan(h))).ToList();
+
+    /// The span the user picked in the ComboBox; setting it sends command 27 15.
+    [ObservableProperty]
+    private ScopeSpanOption? _selectedScopeSpan;
+
+    partial void OnSelectedScopeSpanChanged(ScopeSpanOption? value)
+    {
+        if (value == null || _applyingScopeFromRadio || !IsConnected) return;
+        _ = SetScopeSpanAsync(value.Hz);
+    }
+
+    private async Task SetScopeSpanAsync(long full)
+    {
+        await _transceiver.SetScopeSpanAsync(full);
+        ScopeSpanLabel = FormatSpan(_transceiver.CurrentSpanHz);
+        UpdateAxisLabels();
+    }
+
+    /// Set the span ComboBox selection to match the radio's current span, without
+    /// re-sending a set command (guarded).
+    private void SyncScopeSpanSelection()
+    {
+        var match = ScopeSpanOptions.FirstOrDefault(o => o.Hz == _transceiver.CurrentSpanHz);
+        if (match == null || match == SelectedScopeSpan) return;
+        _applyingScopeFromRadio = true;
+        SelectedScopeSpan = match;
+        _applyingScopeFromRadio = false;
+    }
+
+    private void SetScopeModeFromRadio(bool fixedMode)
+    {
+        _applyingScopeFromRadio = true;
+        ScopeFixedMode = fixedMode;
+        _applyingScopeFromRadio = false;
+    }
+
+    private void SetScopeRefLevelFromRadio(double db)
+    {
+        _applyingScopeFromRadio = true;
+        ScopeRefLevelDb = db;
+        _applyingScopeFromRadio = false;
+    }
+
+    private static string FormatSpan(long fullWidthHz)
+    {
+        if (fullWidthHz >= 1_000_000)
+            return (fullWidthHz / 1_000_000.0).ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) + " MHz";
+        return (fullWidthHz / 1_000.0).ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) + " kHz";
+    }
+
     public MainWindowViewModel()
     {
         var docsFolder = System.IO.Path.Combine(
@@ -296,8 +393,31 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
         // frequency axis labels so they stay honest against the waterfall.
         _transceiver.SpanChanged += (_, _) =>
             Dispatcher.UIThread.Post(UpdateAxisLabels);
+        // Scope geometry (Center/Fixed mode, centre, edges) arrives live from the
+        // waveform header; relabel the axis in BOTH modes and keep the mode toggle
+        // and reference-level readout honest.
+        _transceiver.ScopeGeometryChanged += (_, _) =>
+            Dispatcher.UIThread.Post(() =>
+            {
+                UpdateAxisLabels();
+                ScopeSpanLabel = FormatSpan(_transceiver.CurrentSpanHz);
+                SyncScopeSpanSelection();
+            });
+        _transceiver.SpanChanged += (_, _) =>
+            Dispatcher.UIThread.Post(SyncScopeSpanSelection);
+        _transceiver.ScopeModeChanged += (_, mode) =>
+            Dispatcher.UIThread.Post(() =>
+                SetScopeModeFromRadio(mode is ScopeDisplayMode.Fixed or ScopeDisplayMode.ScrollFixed));
+        _transceiver.ScopeRefLevelChanged += (_, db) =>
+            Dispatcher.UIThread.Post(() => SetScopeRefLevelFromRadio(db));
 
         BuildControls();
+
+        // Seed the span selector to the default 50 kHz full width (guarded so it
+        // doesn't send a command before the radio is connected).
+        _applyingScopeFromRadio = true;
+        SelectedScopeSpan = ScopeSpanOptions.FirstOrDefault(o => o.Hz == 50_000);
+        _applyingScopeFromRadio = false;
 
         _logger = new ActivityLogger(_transceiver, System.IO.Path.Combine(docsFolder, "Logs"));
         _qsoLogger = new QsoLogger(_transceiver, System.IO.Path.Combine(docsFolder, "Logs"));
@@ -337,7 +457,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     private void UpdateAxisLabels()
     {
         var labels = WaterfallFrequencyMapper.GenerateAxisLabels(
-            _transceiver.FrequencyHz, _transceiver.CurrentSpanHz, labelCount: 5);
+            ScopeAxisCenterHz, _transceiver.CurrentSpanHz, labelCount: 5);
 
         AxisLabels.Clear();
         foreach (var label in labels)
@@ -357,7 +477,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
 
         int pixelX = (int)(clickFraction * 474); // 475 data points, 0-474
         long targetFreq = WaterfallFrequencyMapper.PixelToFrequency(
-            pixelX, dataPointCount: 475, _transceiver.FrequencyHz, _transceiver.CurrentSpanHz);
+            pixelX, dataPointCount: 475, ScopeAxisCenterHz, _transceiver.CurrentSpanHz);
 
         await _transceiver.SetFrequencyAsync(targetFreq);
     }
@@ -1479,3 +1599,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
 
 /// One frequency axis label for the waterfall display.
 public record WaterfallAxisLabelViewModel(string Text);
+
+/// A selectable spectrum-scope span: the full display width in Hz plus a display
+/// label (e.g. 50000 -> "50 kHz").
+public record ScopeSpanOption(long Hz, string Label);

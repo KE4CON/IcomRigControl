@@ -132,4 +132,71 @@ public static class BcdCodec
         }
         return hz;
     }
+
+    /// Encode a spectrum-scope reference level, in dB, as the Icom 4-byte field
+    /// used by command 27 19 ("Scope Reference level settings"). Byte layout,
+    /// grounded nibble-by-nibble on the IC-705 CI-V reference p.27 "Command
+    /// formats" diagram (eight nibbles, NOT assumed): byte0 = 0x00 (two fixed
+    /// zero digits); byte1 = (10 dB digit &lt;&lt; 4) | 1 dB digit; byte2 = (0.1 dB
+    /// digit &lt;&lt; 4) | 0 (the 0.01 dB digit is fixed 0); byte3 = sign
+    /// (0x00 = + / 0x01 = -). Adjustable range -20.0 dB .. +20.0 dB in 0.5 dB
+    /// steps, so the value is clamped and snapped to the nearest 0.5 dB.
+    /// Examples: +12.5 -&gt; 00 12 50 00; -20.0 -&gt; 00 20 00 01; 0.0 -&gt; 00 00 00 00;
+    /// +5.5 -&gt; 00 05 50 00.
+    public static byte[] EncodeScopeRefLevel(double db)
+    {
+        // Clamp to the adjustable range and snap to the 0.5 dB grid.
+        if (db < -20.0) db = -20.0;
+        if (db > 20.0) db = 20.0;
+        double snapped = Math.Round(db * 2.0, MidpointRounding.AwayFromZero) / 2.0;
+        byte sign = snapped < 0 ? (byte)0x01 : (byte)0x00;
+        double mag = Math.Abs(snapped);
+        int whole = (int)mag;                 // 0..20
+        int tens = (whole / 10) % 10;         // 10 dB digit: 0, 1, 2
+        int ones = whole % 10;                // 1 dB digit: 0..9
+        int tenths = (int)Math.Round((mag - whole) * 10.0, MidpointRounding.AwayFromZero) % 10; // 0 or 5
+        return new byte[]
+        {
+            0x00,
+            (byte)((tens << 4) | ones),
+            (byte)(tenths << 4),
+            sign,
+        };
+    }
+
+    /// Decode a command-27-19 scope reference-level reply (the 4-byte field) back
+    /// to dB. Inverse of EncodeScopeRefLevel. Tolerant of a short reply.
+    public static double DecodeScopeRefLevel(ReadOnlySpan<byte> bcd)
+    {
+        if (bcd.Length < 4) return 0;
+        int tens = (bcd[1] >> 4) & 0x0F;
+        int ones = bcd[1] & 0x0F;
+        int tenths = (bcd[2] >> 4) & 0x0F;
+        double mag = tens * 10 + ones + tenths / 10.0;
+        return bcd[3] == 0x01 ? -mag : mag;
+    }
+
+    /// Decode a 5-byte scope edge/center frequency as it appears inside the
+    /// command 27 00 waveform-data header (Fixed/Scroll modes send a lower and a
+    /// higher edge; Center modes send a center frequency). Standard little-endian
+    /// frequency BCD, EXCEPT the top nibble (the 1 GHz digit) may be 0xF, which
+    /// per the IC-705/IC-7300 CI-V reference p.26 means "the lower edge frequency
+    /// is a negative value" — it is a sign flag, not a digit, so the magnitude is
+    /// decoded with that nibble treated as 0 and the result negated. Grounded on
+    /// the reference, not assumed.
+    public static long DecodeScopeEdgeFrequency(ReadOnlySpan<byte> bcd)
+    {
+        if (bcd.Length < 5) return 0;
+        bool negative = ((bcd[4] >> 4) & 0x0F) == 0x0F;
+        long hz = 0, multiplier = 1;
+        for (int i = 0; i < 5; i++)
+        {
+            int lo = bcd[i] & 0x0F;
+            int hi = (bcd[i] >> 4) & 0x0F;
+            if (i == 4 && negative) hi = 0; // the 0xF is a sign flag, not a digit
+            hz += lo * multiplier; multiplier *= 10;
+            hz += hi * multiplier; multiplier *= 10;
+        }
+        return negative ? -hz : hz;
+    }
 }

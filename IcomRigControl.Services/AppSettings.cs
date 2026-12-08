@@ -322,6 +322,15 @@ public class AppSettings
     // record it automatically. Distinct from N1mmSendEnabled (which sends rig STATE).
     public bool ContactBroadcastEnabled { get; set; } = false;
 
+    // ── Cloudlog / Wavelog web-logbook push ─────────────────────────────
+    // Upload each QSO logged live here to a Cloudlog/Wavelog instance via its v1
+    // HTTP API. The API key is a secret — settings.json is gitignored, like the
+    // QRZ/HamQTH passwords. Station profile id is a number from the Cloudlog UI.
+    public bool CloudlogEnabled { get; set; } = false;
+    public string CloudlogUrl { get; set; } = "";
+    public string CloudlogApiKey { get; set; } = "";
+    public string CloudlogStationProfileId { get; set; } = "";
+
     // ── Voice announcements (accessibility / hands-free) ─────────────────
     /// Master switch for spoken announcements (off by default). The sub-flags choose
     /// what gets spoken; all speak via the platform TTS (Windows SAPI, macOS say,

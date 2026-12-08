@@ -207,6 +207,18 @@ public partial class SettingsViewModel : ViewModelBase
     private bool _contactBroadcastEnabled;
 
     [ObservableProperty]
+    private bool _cloudlogEnabled;
+
+    [ObservableProperty]
+    private string _cloudlogUrl = "";
+
+    [ObservableProperty]
+    private string _cloudlogApiKey = "";
+
+    [ObservableProperty]
+    private string _cloudlogStationProfileId = "";
+
+    [ObservableProperty]
     private string _statusMessage = "";
 
     public SettingsViewModel(SettingsService settingsService)
@@ -282,6 +294,10 @@ public partial class SettingsViewModel : ViewModelBase
         N1mmReceiveEnabled = settings.N1mmReceiveEnabled;
         ContactListenPort = settings.ContactListenPort;
         ContactBroadcastEnabled = settings.ContactBroadcastEnabled;
+        CloudlogEnabled = settings.CloudlogEnabled;
+        CloudlogUrl = settings.CloudlogUrl;
+        CloudlogApiKey = settings.CloudlogApiKey;
+        CloudlogStationProfileId = settings.CloudlogStationProfileId;
 
         if (settings.N1mmDestinations.Count > 0)
         {
@@ -351,6 +367,10 @@ public partial class SettingsViewModel : ViewModelBase
             settings.N1mmDestinations = destinations;
             settings.ContactListenPort = ContactListenPort;
             settings.ContactBroadcastEnabled = ContactBroadcastEnabled;
+            settings.CloudlogEnabled = CloudlogEnabled;
+            settings.CloudlogUrl = (CloudlogUrl ?? "").Trim();
+            settings.CloudlogApiKey = (CloudlogApiKey ?? "").Trim();
+            settings.CloudlogStationProfileId = (CloudlogStationProfileId ?? "").Trim();
 
             settings.SwrGuardEnabled = SwrGuardEnabled;
             settings.SwrGuardThreshold = SwrGuardThreshold;

@@ -1650,6 +1650,22 @@ architectural change. See memory [[feature-expansion-2026-12]].
   GridTracker2.exe/JTAlert.exe candidate test). 0-warning build; no new NuGet. User Manual ch.7020 gains a
   "WSJT-X decode companions" section + the 2 table rows. NO UDP fan-out built (JTAlert already rebroadcasts;
   the user chose the hub+guide option). [[feature-expansion-2026-12]]
+- W6 (a) MQTT / Home Assistant bridge — IMPLEMENTED 2026-12-08 (PR #116, first Wave 6 feature). Publishes
+  the radio to Home Assistant over MQTT using HA's MQTT Discovery, and accepts Mode/PTT commands back.
+  Layer 3, consumes ONLY the Transceiver, so keying still routes through SetPttAsync → TransmitInhibited +
+  SWR guard apply (an HA "Transmit ON" is refused when inhibited; the switch snaps back to OFF via a
+  state republish). Pure HomeAssistantDiscovery (topic layout + per-entity discovery-config JSON, invariant
+  state formatting) + HomeAssistantMqttBridge (connect w/ LWT availability, retained discovery + state,
+  subscribe mode/transmit command topics, publish on FrequencyChanged/ModeChanged/PttChanged/MeterUpdated;
+  resilient — broker I/O never throws into the Transceiver's event dispatch). Entities under one HA device:
+  sensors Frequency(MHz)/Signal(dBm)/SWR/Power(%)/Supply(V), a Mode select (the exact 9 modes SetModeAsync
+  accepts), a Transmit switch. MqttViewModel + MqttWindow (REMOTE menu "Home Assistant (MQTT)"); AppSettings
+  Mqtt* (load-then-modify; MqttPassword stored in gitignored settings.json — never committed). MQTTnet 5.2
+  API grounded by reflecting the real net10.0 assembly (MqttClientFactory, WithWill*/WithCredentials,
+  WithRetainFlag, ConvertPayloadToString, WithTopicFilter) before writing — not assumed. 17 discovery tests;
+  0-warning build; cross-platform (managed MQTTnet, runs on the Pi). User Manual ch.7027. HONEST SCOPE:
+  MQTT itself has no message-level auth — documented as trusted-network-only w/ broker user+password.
+  [[feature-expansion-2026-12]]
 
 ## Winlink Integration — "One Roof" (IN PROGRESS, started 2026-12-07; design PR #78)
 The "big section" after Wave 3: bring Winlink (radio email + ICS/Winlink forms) inside IcomRigControl
@@ -1974,6 +1990,10 @@ status panel; "Compose form" opens Pat's web GUI in the built-in browser pane); 
   Whisper.net.AllRuntimes (that drags in CUDA/Vulkan/CoreML/OpenVINO — x64-only GPU bloat we
   don't want). The ggml model is downloaded once to Documents/IcomRigControl/models (not bundled;
   best-effort + manual fallback, like cty.dat). Added 2026-12-08.
+- MQTTnet 5.2.0.1603 (Services) — fully-managed MQTT client for the Wave 6 Home Assistant bridge.
+  No native dependency, so it runs on Windows, macOS, Linux, AND the Raspberry Pi/ARM64 (confirmed
+  restores on net10.0). Used by HomeAssistantMqttBridge to publish the radio's state + accept
+  mode/PTT commands over MQTT. Added 2026-12-08.
 ## What NOT to do
 - Do not implement features out of phase order without explicit instruction
 - Do not add NuGet packages without listing them here first

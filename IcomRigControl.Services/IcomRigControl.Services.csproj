@@ -16,6 +16,10 @@
          linux-arm64 (Pi) — NOT AllRuntimes (that drags in CUDA/Vulkan/CoreML). -->
     <PackageReference Include="Whisper.net" Version="1.9.1" />
     <PackageReference Include="Whisper.net.Runtime" Version="1.9.1" />
+    <!-- MQTT / Home Assistant bridge (Wave 6). MQTTnet is the standard fully-managed
+         MQTT client (no native deps), so it runs on Windows, macOS, Linux, and the
+         Raspberry Pi/ARM64 — same cross-platform posture as Concentus. -->
+    <PackageReference Include="MQTTnet" Version="5.2.0.1603" />
   </ItemGroup>
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>

@@ -128,6 +128,21 @@ public class AppSettings
     public int RigServerPort { get; set; } = 4532;
     public bool RigServerAllowLan { get; set; } = false;
 
+    // ── MQTT / Home Assistant bridge (Wave 6) ────────────────────────────
+    // Publishes the radio's live state to an MQTT broker using Home Assistant's
+    // MQTT Discovery, so HA auto-creates entities; a few controls (mode, PTT) are
+    // accepted back over command topics (PTT still honors Receive-Only + SWR guard).
+    public bool MqttEnabled { get; set; } = false;
+    public string MqttBroker { get; set; } = "";       // broker host/IP (e.g. 192.168.1.10)
+    public int MqttPort { get; set; } = 1883;
+    public string MqttUsername { get; set; } = "";     // blank = anonymous
+    public string MqttPassword { get; set; } = "";     // settings.json is gitignored
+    public string MqttBaseTopic { get; set; } = "icomrigcontrol";
+    public string MqttDiscoveryPrefix { get; set; } = "homeassistant";
+    // Stable per-station id baked into unique_ids/topics so two stations on one broker
+    // don't collide. Blank = derived from the machine name.
+    public string MqttStationId { get; set; } = "";
+
     // ── FT8 / WSJT-X traffic monitor (Wave 2) ────────────────────────────
     // The UDP port WSJT-X broadcasts its decodes on (its "UDP Server port", default
     // 2237). Address is empty for a plain localhost/unicast listen, or a multicast

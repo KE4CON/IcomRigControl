@@ -8,6 +8,28 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-08
 
+### See and control the radio from Home Assistant (MQTT)
+
+Your radio can now appear in **Home Assistant**, the popular free smart-home program, over **MQTT**
+(the lightweight messaging system smart-home devices use). Open the new **Home Assistant (MQTT)** item
+in the **REMOTE** menu, type your MQTT broker's address (usually the Home Assistant machine, port 1883),
+and click **Connect** — the radio shows up in Home Assistant on its own, with nothing to configure by hand.
+
+- **What appears:** a single device with live **Frequency**, **Signal**, **SWR**, **Power output**, and
+  **Supply voltage** sensors, a **Mode** selector (that also sets the mode), and a **Transmit (PTT)**
+  switch (that also keys the radio).
+- **Safe by design:** keying from Home Assistant goes through the same radio code as everything else, so
+  **Receive-Only (TX Inhibit)** and the **SWR guard** still block transmit — and the Transmit switch snaps
+  back to off if keying was refused.
+- **Automatic setup:** uses Home Assistant's MQTT Discovery, so you don't edit any Home Assistant files.
+  Cross-platform (Windows, macOS, Linux, Raspberry Pi) — the MQTT library is fully managed, no native parts.
+- **Security:** MQTT has no built-in protection, so use a broker on your own trusted network, give it a
+  username and password, and don't expose it to the internet. Your broker password is saved only on this
+  computer (settings.json, kept out of the shared code).
+
+Added `MQTTnet` as a dependency (fully managed, cross-platform including the Pi). New User Manual chapter
+in Part 7 (Remote & Networking). PR #116.
+
 ### Mac users: the easy way to install Pat (Homebrew), and clearer "Pat is bundled" wording
 
 Pat (the Winlink engine) already ships **inside** IcomRigControl on every platform, so the Pat

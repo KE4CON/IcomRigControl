@@ -1,0 +1,97 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:IcomRigControl.UI.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="620" d:DesignHeight="560"
+        x:Class="IcomRigControl.UI.Views.MqttWindow"
+        x:DataType="vm:MqttViewModel"
+        Title="Home Assistant (MQTT)"
+        Width="620" Height="560"
+        Background="#1a1a1a">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" Margin="16">
+
+        <StackPanel Grid.Row="0" Spacing="8" Margin="0,0,0,10">
+            <TextBlock Text="Show the radio in Home Assistant over your network (MQTT)."
+                       Foreground="#88ccff" FontWeight="Bold" TextWrapping="Wrap"/>
+            <TextBlock TextWrapping="Wrap" Foreground="Gray"
+                       Text="Connect to your MQTT broker (Home Assistant's built-in Mosquitto add-on, or any broker). The radio appears in Home Assistant automatically as a device with frequency, signal, SWR, power and supply-voltage sensors, a Mode selector, and a Transmit (PTT) switch. Keep this window open while Home Assistant uses the radio."/>
+        </StackPanel>
+
+        <Border Grid.Row="1" Background="#0d0d0d" CornerRadius="6" Padding="12" Margin="0,0,0,10">
+            <Grid ColumnDefinitions="140,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="8" ColumnSpacing="10">
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Broker address" Foreground="Gray" VerticalAlignment="Center"/>
+                <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding Broker}" IsEnabled="{Binding !IsConnected}"
+                         PlaceholderText="e.g. 192.168.1.50  (the computer running Home Assistant)"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Port" Foreground="Gray" VerticalAlignment="Center"/>
+                <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                    <TextBox Text="{Binding Port}" Width="90" IsEnabled="{Binding !IsConnected}"/>
+                    <TextBlock Text="(1883 is the usual MQTT port)" Foreground="Gray" VerticalAlignment="Center" FontSize="11"/>
+                </StackPanel>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Username" Foreground="Gray" VerticalAlignment="Center"/>
+                <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Username}" IsEnabled="{Binding !IsConnected}"
+                         PlaceholderText="(leave blank if your broker allows anonymous access)"/>
+
+                <TextBlock Grid.Row="3" Grid.Column="0" Text="Password" Foreground="Gray" VerticalAlignment="Center"/>
+                <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding Password}" PasswordChar="•" IsEnabled="{Binding !IsConnected}"/>
+
+                <TextBlock Grid.Row="4" Grid.Column="0" Text="Station name" Foreground="Gray" VerticalAlignment="Center"/>
+                <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding StationId}" IsEnabled="{Binding !IsConnected}"
+                         PlaceholderText="(optional — names the device in Home Assistant; blank uses this computer's name)"/>
+
+                <TextBlock Grid.Row="5" Grid.Column="0" Text="Base topic" Foreground="Gray" VerticalAlignment="Center"/>
+                <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding BaseTopic}" IsEnabled="{Binding !IsConnected}"
+                         PlaceholderText="icomrigcontrol"/>
+
+                <TextBlock Grid.Row="6" Grid.Column="0" Text="Discovery prefix" Foreground="Gray" VerticalAlignment="Center"/>
+                <TextBox Grid.Row="6" Grid.Column="1" Text="{Binding DiscoveryPrefix}" IsEnabled="{Binding !IsConnected}"
+                         PlaceholderText="homeassistant  (only change this if you changed it in HA)"/>
+            </Grid>
+        </Border>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8" Margin="0,0,0,10">
+            <Button Content="Connect" Command="{Binding ConnectCommand}" IsEnabled="{Binding !IsConnected}"
+                    Background="#2a2a2a" Foreground="White" Padding="14,6">
+                <Button.Styles>
+                    <Style Selector="Button:pointerover /template/ ContentPresenter">
+                        <Setter Property="Background" Value="#00ff88"/>
+                        <Setter Property="TextBlock.Foreground" Value="Black"/>
+                    </Style>
+                </Button.Styles>
+            </Button>
+            <Button Content="Disconnect" Command="{Binding DisconnectCommand}" IsEnabled="{Binding IsConnected}"
+                    Background="#5a2a2a" Foreground="White" Padding="14,6">
+                <Button.Styles>
+                    <Style Selector="Button:pointerover /template/ ContentPresenter">
+                        <Setter Property="Background" Value="Red"/>
+                        <Setter Property="TextBlock.Foreground" Value="White"/>
+                    </Style>
+                </Button.Styles>
+            </Button>
+            <TextBlock VerticalAlignment="Center" Margin="12,0,0,0" FontWeight="Bold"
+                       Foreground="#00ff88" Text="● Connected" IsVisible="{Binding IsConnected}"/>
+        </StackPanel>
+
+        <Border Grid.Row="3" Background="#0d0d0d" CornerRadius="6" Padding="12">
+            <StackPanel Spacing="6">
+                <TextBlock Text="What shows up in Home Assistant:" Foreground="#88ccff" FontWeight="Bold"/>
+                <TextBlock Foreground="#cccccc" TextWrapping="Wrap"
+                           Text="• Sensors: Frequency (MHz), Signal (dBm), SWR, Power output (%), Supply voltage (V)"/>
+                <TextBlock Foreground="#cccccc" TextWrapping="Wrap"
+                           Text="• Mode: a selector (LSB, USB, CW, RTTY, FM, …) that both shows and sets the mode"/>
+                <TextBlock Foreground="#cccccc" TextWrapping="Wrap"
+                           Text="• Transmit (PTT): a switch that keys and unkeys the radio"/>
+                <TextBlock Margin="0,6,0,0" Foreground="#d4a017" TextWrapping="Wrap" FontSize="12"
+                           Text="Transmit safety: if Receive-Only (TX Inhibit) is on, or the SWR guard trips, Home Assistant turning the Transmit switch ON is refused — the switch snaps back to OFF. The same protections as the main window."/>
+                <TextBlock Margin="0,6,0,0" Foreground="Gray" TextWrapping="Wrap" FontSize="11"
+                           Text="Your broker password is saved on this computer in settings.json (not shared in the project). Use a broker on your own trusted network."/>
+            </StackPanel>
+        </Border>
+
+        <TextBlock Grid.Row="4" Text="{Binding Status}" Foreground="#00ff88" FontSize="12"
+                   TextWrapping="Wrap" Margin="0,10,0,0"/>
+    </Grid>
+</Window>

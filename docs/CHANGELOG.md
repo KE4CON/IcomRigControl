@@ -8,6 +8,24 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-07
 
+### Project license stated plainly: GPL-3.0-or-later
+
+Made IcomRigControl's own license explicit and consistent everywhere. The program is — and
+always was — free and open-source; its license is the **GNU General Public License v3
+(GPL-3.0-or-later)**, the same license family used by APRS-Command, WSJT-X, and fldigi. In
+plain terms: you're free to use, study, share, and modify it, and if you pass along a changed
+version you make your source available under the same terms.
+
+- The full GPLv3 text was already in the repo's `LICENSE` file; this just states it clearly
+  where people look — a new **License** section in the README and a plain-language paragraph
+  in the manual's *Licenses &amp; Credits* chapter.
+- Fixed one spot that disagreed: the Linux **RPM** package metadata said `License: Proprietary`
+  — now correctly `GPL-3.0-or-later`.
+- Clarified how the licenses fit together: IcomRigControl is GPLv3; the components it bundles
+  keep their own, separate, permissive licenses (Pat = MIT, Avalonia/CommunityToolkit/NAudio =
+  MIT, SQLitePCLRaw = Apache-2.0, Concentus = BSD-style), which is normal and compatible. Each
+  component's own license text ships with it. _(PR #95)_
+
 ### Winlink integration — step 5 (final): the Pat engine ships inside the installers
 
 The last Winlink piece — you no longer have to download Pat separately. Every release now

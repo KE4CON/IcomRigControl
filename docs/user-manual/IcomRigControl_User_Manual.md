@@ -7707,12 +7707,14 @@ The final chapter lists the open-source components the program is built on, and 
 
 *The open-source components the program is built on, the services it uses, and the acknowledgments.*
 
-> **In a nutshell** — IcomRigControl is free and open-source. It's built on a small set of well-regarded open-source libraries — Avalonia (the cross-platform user interface), the CommunityToolkit MVVM helpers, NAudio (Windows audio), Microsoft.Data.Sqlite with SQLitePCLRaw (for the Ham Radio Deluxe bridge), and Concentus (a pure-C# Opus audio codec for remote audio). It also uses a few free online services (solar data, aprs.fi, ntfy) and works alongside ARRL's TQSL. The authoritative license text for each component ships with it; this chapter credits them.
+> **In a nutshell** — IcomRigControl is free and open-source, released under the GNU General Public License v3 (GPL-3.0-or-later). It's built on a small set of well-regarded open-source libraries — Avalonia (the cross-platform user interface), the CommunityToolkit MVVM helpers, NAudio (Windows audio), Microsoft.Data.Sqlite with SQLitePCLRaw (for the Ham Radio Deluxe bridge), and Concentus (a pure-C# Opus audio codec for remote audio). It also uses a few free online services (solar data, aprs.fi, ntfy) and works alongside ARRL's TQSL. The authoritative license text for each component ships with it; this chapter credits them.
 
 
 ## About the Program Itself
 
 IcomRigControl is free to use and open-source, written by Jim, KE4CON. Being open-source means the source code is available to read, learn from, and extend — in the author's words, if you want it to do something more, you (or anyone) can add it. The program costs nothing and carries no subscription.
+
+IcomRigControl is released under the GNU General Public License, version 3 (GPL-3.0-or-later). In plain terms, that means you are free to use it, study it, share it, and change it — and if you pass along your own modified version, you must make your changed source code available under the same terms, so the next person has the same freedoms you did. This is the same family of license used by much of the ham-radio software world (for example WSJT-X and fldigi) and by the author's companion program, APRS-Command. The complete, authoritative license text ships with the program in a file named LICENSE.
 
 
 ## Open-Source Components
@@ -7732,7 +7734,7 @@ The program stands on the shoulders of these open-source libraries. Each is the 
 
 ## A Note on the Licenses
 
-The licenses listed above are the standard terms these widely-used components are distributed under. The MIT and Apache-2.0 licenses are permissive open-source licenses that allow the software to be used freely, including in a program given away for free like this one. Concentus is a C# port of the Opus codec and carries Opus's permissive, BSD-style license (with copyright held by the Xiph.Org Foundation, Skype Limited, and the Opus contributors).
+A quick word on how these fit together. IcomRigControl's own code is GPL-3.0-or-later (see "About the Program Itself" above). The components in the table each keep their own, separate license — which is normal and perfectly compatible: a permissive component (MIT, Apache-2.0, BSD-style) can be used inside a GPL program freely. The MIT and Apache-2.0 licenses are permissive open-source licenses that allow the software to be used freely, including in a program given away for free like this one. Concentus is a C# port of the Opus codec and carries Opus's permissive, BSD-style license (with copyright held by the Xiph.Org Foundation, Skype Limited, and the Opus contributors). Pat, the Winlink engine the program bundles, is MIT-licensed by Martin Hebnes Pedersen (LA5NTA); it runs as a separate helper program, and its own license text ships in a folder named "pat" beside IcomRigControl.
 
 > **The shipped license file is authoritative.** — License terms can change between versions, and the definitive text for each component is the license file distributed with that component (and in its source repository). If you need the exact, current terms — for example to redistribute the program yourself — read the license files that accompany these libraries rather than relying on the summary here.
 

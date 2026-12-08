@@ -37,6 +37,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
 
     private RadioInfoUdpBroadcaster? _radioInfoBroadcaster;
     private ContactUdpListener? _contactListener;
+    private ContactUdpBroadcaster? _contactBroadcaster;
     private ICallsignLookupSource? _callsignLookupSource;
     private LotwBridge? _lotwBridge;
     private HrdSqliteBridge? _hrdBridge;
@@ -536,6 +537,22 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
                 _contactListener.Start();
             }
 
+            // Broadcast each QSO logged live here as an N1MM-style contactinfo packet
+            // (contacts OUT), so other loggers record it automatically. Uses the same
+            // destinations as the rig-state broadcaster above.
+            if (settings.ContactBroadcastEnabled)
+            {
+                string myCall = !string.IsNullOrWhiteSpace(settings.MyCallsign)
+                    ? settings.MyCallsign
+                    : (!string.IsNullOrWhiteSpace(settings.AprsCallsign) ? settings.AprsCallsign : settings.DxClusterLoginCall);
+                _contactBroadcaster = new ContactUdpBroadcaster(_qsoLogger, myCall, settings.MyGrid, Environment.MachineName);
+                foreach (var (ip, port) in settings.N1mmDestinations)
+                {
+                    _contactBroadcaster.AddDestination(ip, port);
+                }
+                _contactBroadcaster.Start();
+            }
+
             AprsBeaconStatus = string.IsNullOrWhiteSpace(settings.AprsCallsign)
                 ? "APRS: no callsign configured (see Settings)"
                 : $"APRS: ready ({settings.AprsCallsign}-{settings.AprsSsid})";
@@ -545,6 +562,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
             if (settings.ConnectionMode == "Serial") activeIntegrations.Add($"Serial radio ({settings.SerialPortName})");
             if (settings.N1mmSendEnabled) activeIntegrations.Add("N1MM send");
             if (settings.N1mmReceiveEnabled) activeIntegrations.Add("N1MM receive");
+            if (settings.ContactBroadcastEnabled) activeIntegrations.Add("QSO broadcast");
             if (_hrdBridge != null) activeIntegrations.Add("HRD bridge");
             if (_lotwBridge != null) activeIntegrations.Add("LoTW ready");
 
@@ -1249,6 +1267,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
             // transport at construction time.
             _contactListener?.Stop();
             _radioInfoBroadcaster?.Stop();
+            _contactBroadcaster?.Stop();
             ApplySettings(_settingsService.Load());
         };
         settingsWindow.Show();
@@ -1314,6 +1333,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     {
         _contactListener?.Stop();
         _radioInfoBroadcaster?.Stop();
+        _contactBroadcaster?.Stop();
         // Dispose the app-lifetime helpers that own timers / Transceiver event
         // subscriptions BEFORE the Transceiver, so their callbacks stop firing first.
         _scheduler?.Dispose();

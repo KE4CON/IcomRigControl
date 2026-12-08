@@ -38,6 +38,13 @@ public class QsoLogger
     /// monitoring, LogQso attaches a WAV clip to the QSO. See CLAUDE.md per-QSO audio.
     public IQsoAudioSource? AudioSource { get; set; }
 
+    /// Raised when a NEW contact is logged live in THIS program (LogQso only) — not
+    /// for contacts mirrored in from another program over UDP (LogReceivedQso) or
+    /// bulk-imported from ADIF, so a subscriber that re-broadcasts logged QSOs to
+    /// other loggers can never echo a received contact back out (no feedback loop).
+    /// Fired after the QSO is durably committed. Handlers must never throw back here.
+    public event EventHandler<QsoRecord>? QsoLogged;
+
     /// In-memory-only constructor (no write-through persistence).
     public QsoLogger(Transceiver transceiver)
     {
@@ -100,6 +107,11 @@ public class QsoLogger
         );
 
         Commit(qso);
+
+        // Announce the live contact (e.g. for broadcasting to other loggers). The
+        // QSO is already safely committed above, so a misbehaving handler can never
+        // affect the log; guard anyway so nothing thrown here bubbles to the caller.
+        try { QsoLogged?.Invoke(this, qso); } catch { }
 
         return qso;
     }

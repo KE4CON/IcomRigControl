@@ -2193,6 +2193,22 @@ You need four things from Club Log first, all found after you sign in at clublog
 > **Your Club Log password and key are kept private.** — Your Club Log password and API key are stored only in your own local settings file (never in anything shared or checked into the program's source), the same as your QRZ and Cloudlog credentials. Only contacts logged live here are uploaded — contacts mirrored in from another program are not.
 
 
+### Upload to Your QRZ.com Logbook
+
+If you keep your log on **QRZ.com**, IcomRigControl can send each QSO straight into your QRZ logbook the moment you log it. As with the other online logs above, it is **in addition to** IcomRigControl's own log, never instead of it — if QRZ is unreachable, your contact is still safely in the local log.
+
+> **This is the QRZ logbook key — not your QRZ login.** — QRZ uses two different things. Your QRZ **username and password** (set elsewhere in Settings) are for *looking up* callsigns. Uploading to your logbook needs a separate **logbook API key** — a long code tied to one specific logbook. They are not the same, and the API key is the one you need here.
+
+To find your QRZ logbook API key: sign in at qrz.com, open your **Logbook**, go to its **Settings**, and look for the **API** section — it shows an access key (a long code with dashes). Copy that. Note that **uploading QSOs to QRZ requires a QRZ subscription** (looking at your own log on the website is free, but the upload interface is a paid feature on QRZ's side).
+
+1. Open **TOOLS & SETUP → Settings** and find the **QRZ.com Logbook (upload)** box.
+2. In **Logbook API Key**, paste the access key from your QRZ logbook's Settings → API page.
+3. Turn on **Upload to QRZ logbook** and click **Save**.
+4. Log a test contact — it should appear in your QRZ logbook within a second or two.
+
+> **Duplicates are left alone, and your key is kept private.** — If a contact is already in your QRZ logbook, IcomRigControl does not overwrite it — QRZ reports it as a duplicate and the existing entry (including any confirmation) is left untouched. Your logbook API key is stored only in your own local settings file, never in anything shared. As with the others, only contacts logged live here are uploaded — contacts mirrored in from another program are not.
+
+
 ## Troubleshooting
 
 - **"My contacts didn't appear in the other logger."** ADIF import is a manual step — export from IcomRigControl (Documents\IcomRigControl\Logs) and use the other program's Import → ADIF command. Re-import after new contacts, or set that logger to watch the file.
@@ -2204,6 +2220,7 @@ You need four things from Club Log first, all found after you sign in at clublog
 - **"Live QSO broadcast is on, but the other logger isn't getting my contacts."** Check three things: the **Destination (IP:Port)** matches the other logger's listening port (usually 12060); the other logger's "accept N1MM contacts" option is turned on; and nothing is blocking the port — if the two programs are on different computers, allow the port through Windows Firewall on the receiving computer.
 - **"Cloudlog/Wavelog upload isn't working."** Three usual causes: the **API key** must be a *read-write* key (a read-only one is rejected); the **Station Profile ID** must be the right number for your station (and its callsign must match the contact); and the **Site URL** should be just the main address (https://log.example.com) — IcomRigControl adds the rest. If it still fails, confirm you can reach the site in a browser from this computer.
 - **"Club Log upload isn't working."** Check that the **e-mail** is your Club Log login address (not your callsign), the **password** and **API key** are both correct, and the **callsign** matches the log you're filing under. Club Log blocks programs that keep sending bad logins, so if sign-in details are wrong, fix them before trying again. Remember this uploads one contact at a time — for a big first-time catch-up, use Club Log's own ADIF upload page on its website instead.
+- **"QRZ logbook upload isn't working."** Three usual causes: you pasted your QRZ *login password* instead of the **logbook API key** (they're different — the key is on your logbook's Settings → API page); the QSO's date is **outside your logbook's date range** (each QRZ logbook covers the dates its callsign was licensed, and QRZ rejects contacts outside that); or your QRZ account doesn't have the **subscription** QRZ requires for uploading. If QRZ reports a duplicate, that's normal — the contact is already there and was left as-is.
 
 That completes the logging and external-program chapters. The next chapter opens the digital-modes section, starting with the CW Keyer — sending Morse and voice memories from the program.
 

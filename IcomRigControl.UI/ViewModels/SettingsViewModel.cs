@@ -234,6 +234,12 @@ public partial class SettingsViewModel : ViewModelBase
     private string _clubLogApiKey = "";
 
     [ObservableProperty]
+    private bool _qrzLogbookEnabled;
+
+    [ObservableProperty]
+    private string _qrzLogbookApiKey = "";
+
+    [ObservableProperty]
     private string _statusMessage = "";
 
     public SettingsViewModel(SettingsService settingsService)
@@ -318,6 +324,8 @@ public partial class SettingsViewModel : ViewModelBase
         ClubLogPassword = settings.ClubLogPassword;
         ClubLogCallsign = settings.ClubLogCallsign;
         ClubLogApiKey = settings.ClubLogApiKey;
+        QrzLogbookEnabled = settings.QrzLogbookEnabled;
+        QrzLogbookApiKey = settings.QrzLogbookApiKey;
 
         if (settings.N1mmDestinations.Count > 0)
         {
@@ -396,6 +404,8 @@ public partial class SettingsViewModel : ViewModelBase
             settings.ClubLogPassword = ClubLogPassword ?? "";
             settings.ClubLogCallsign = (ClubLogCallsign ?? "").Trim();
             settings.ClubLogApiKey = (ClubLogApiKey ?? "").Trim();
+            settings.QrzLogbookEnabled = QrzLogbookEnabled;
+            settings.QrzLogbookApiKey = (QrzLogbookApiKey ?? "").Trim();
 
             settings.SwrGuardEnabled = SwrGuardEnabled;
             settings.SwrGuardThreshold = SwrGuardThreshold;

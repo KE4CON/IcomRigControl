@@ -8,6 +8,24 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-07
 
+### New manual chapter: using other logging programs (for people who don't run HRD)
+
+A new User Manual chapter, **"Using Other Logging Programs"** (ch. 3070, right after the HRD /
+N1MM / WSJT-X chapter), for operators who want to use IcomRigControl without Ham Radio Deluxe.
+It explains, in plain language, that IcomRigControl is not tied to any one logbook:
+
+- **ADIF** export/import moves your contacts into **any** logger ever made.
+- The **Rig Server** (Hamlib NET rigctl) lets almost any logger use IcomRigControl **as its
+  radio** — with Receive-Only and the SWR guard still in force.
+- A by-operating-system table of popular choices: **Log4OM** (Windows), **CQRLOG** (Linux/Pi),
+  **QLog** (cross-platform), **Cloudlog / Wavelog** (web), **DXKeeper**, **N3FJP ACLog**,
+  **MacLoggerDX** — with how each connects and which to pick on Windows, Mac, Linux/Pi, or for a
+  club.
+
+The chapter is explicit that **Ham Radio Deluxe stays fully supported** (it is the author's own
+logger, and the HRD bridge is unchanged); these are additional options for people who don't run
+it. Documentation only — no code change. _(PR #98)_
+
 ### GridTracker and JTAlert added to the Companion Programs hub
 
 The two programs most often run with WSJT-X now appear in **REMOTE → Companion Programs**, so

@@ -191,7 +191,7 @@
       ]
     },
     {
-      "p": "That completes the logging and external-program integrations. The next chapter opens the digital-modes section, starting with the CW Keyer — sending Morse and voice memories from the program."
+      "p": "That covers Ham Radio Deluxe, N1MM+, and WSJT-X. The next chapter is for anyone who does not run Ham Radio Deluxe — it shows the other logging programs that work with IcomRigControl, on every operating system, through two open standards."
     }
   ]
 }

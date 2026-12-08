@@ -2039,10 +2039,125 @@ This chapter is about what the integrations do once they're running. The step-by
 - **"A contact didn't copy to HRD."** The write is best-effort and never blocks your own log. Confirm the HRD bridge is on and the database path is writable; your contact is safely in IcomRigControl's log regardless.
 - **"I stopped using one of these programs."** Just turn its toggle off in Settings and Save. IcomRigControl keeps logging to its own file as always.
 
-That completes the logging and external-program integrations. The next chapter opens the digital-modes section, starting with the CW Keyer — sending Morse and voice memories from the program.
+That covers Ham Radio Deluxe, N1MM+, and WSJT-X. The next chapter is for anyone who does not run Ham Radio Deluxe — it shows the other logging programs that work with IcomRigControl, on every operating system, through two open standards.
 
 
-# 17. The CW Keyer
+# 17. Using Other Logging Programs
+
+*You don't have to use Ham Radio Deluxe — IcomRigControl works with almost any logger, on any operating system, through two open standards.*
+
+> **In a nutshell** — IcomRigControl is not tied to any one logbook program. Every logger can read its contacts through a standard file format called **ADIF**, and almost every logger can use IcomRigControl **as its radio** over the **Rig Server** (the Hamlib network standard). So whether someone runs **Log4OM** on Windows, **CQRLOG** on a Raspberry Pi, **MacLoggerDX** on a Mac, or a web logger like **Cloudlog**, it works — no Ham Radio Deluxe required. And IcomRigControl always keeps its own complete log no matter what.
+
+
+## The Short Version
+
+Some operators don't use Ham Radio Deluxe and want to know whether IcomRigControl fits their logbook. It does. This chapter explains, in plain language, how IcomRigControl works with other logging programs, which popular ones are worth looking at, and how to connect them. The good news up front: you don't need any special bridge for most of them — two open standards already do the job, and they work on Windows, macOS, Linux, and the Raspberry Pi.
+
+
+## Ham Radio Deluxe Is Still Fully Supported
+
+Nothing here replaces Ham Radio Deluxe. If you use **HRD** as your logger, keep using it — the built-in HRD bridge still reads your HRD logbook for Awards and the Grid Map exactly as before, and that is unchanged. This chapter is simply for people who **don't** run HRD (it is a Windows-only commercial product) and want to know what else works. Think of it as adding choices, not taking anything away.
+
+> **HRD stays the author's own logger.** — IcomRigControl's author uses Ham Radio Deluxe day to day, so the HRD bridge is a first-class, maintained feature. The options below sit alongside it for everyone else.
+
+
+## You Always Have IcomRigControl's Own Log
+
+Before anything else, remember this: IcomRigControl keeps its **own** complete log of every contact, in a plain, standard file, no matter which other program you do or don't use. This is the program's backup-of-record design — your contacts are safe here even if an outside logger is closed, crashed, or was never set up. So "using another logger" never means trusting your only copy to that other program; it means getting your contacts **into** it, on top of the copy you already have.
+
+
+## The Two Ways Any Logger Connects
+
+There are two separate things a logger might do with IcomRigControl, and it helps to keep them apart:
+
+- **Hold your contacts** — the logbook of record, where your QSOs live. This is handled by **ADIF** (a file format every logger reads).
+- **Control the radio** — read the frequency, set the mode, key the transmitter. This is handled by the **Rig Server** (the Hamlib network standard), so the logger drives the same radio IcomRigControl is connected to.
+
+A program might do one, the other, or both. Understanding which one you need makes setup obvious.
+
+
+## Way 1: ADIF — Move Your Contacts Anywhere
+
+**ADIF** (the **Amateur Data Interchange Format**) is the universal file format for ham-radio contacts — a plain text file, usually ending in `.adi`, that every logging program on the market can import and export. IcomRigControl writes your log in ADIF automatically, so getting your contacts into another logger is as simple as exporting an ADIF file here and importing it there.
+
+Because ADIF is universal, this path works with **every** logger ever made — the ones listed later in this chapter and any others. It is the single most portable thing about your log: your contacts are never locked into one program.
+
+> **Where your ADIF log lives.** — IcomRigControl saves your log as ADIF files in your Documents folder, under IcomRigControl\Logs. You can import those straight into any other logger, or set that logger to import new ones periodically. Nothing is hidden in a private database — it's an open, standard file.
+
+
+## Way 2: the Rig Server — Share the Radio
+
+The second connection is **radio control**. IcomRigControl includes a **Rig Server** that speaks the **Hamlib network standard** (often shown in other programs as "Hamlib NET rigctl" or "rigctld"). Turn it on (REMOTE → Rig Server → Start), and any logger that understands Hamlib can use IcomRigControl **as its radio** — it reads your frequency and mode and can key the transmitter, all while IcomRigControl stays connected to the rig. This is the same mechanism WSJT-X and N1MM+ use; the Rig Server and Companion Programs chapters cover it in full.
+
+This matters because it means you don't have to fight over the one control cable. IcomRigControl owns the radio; the logger talks to IcomRigControl. Any Hamlib-aware logger — which is nearly all of them — can do this.
+
+> **Transmit safety still applies.** — Because an outside logger controls the radio through the Rig Server, IcomRigControl's safety features still apply: Receive-Only (TX-Inhibit) and the SWR guard sit in the path, so the logger cannot key the radio when you've locked out transmit. You keep one set of safety rules no matter which program is driving.
+
+
+## The Popular Loggers, by Operating System
+
+Here are well-regarded logging programs that work with IcomRigControl, grouped by what computer they run on. IcomRigControl itself runs on Windows, macOS, Linux, and the Raspberry Pi — and since Ham Radio Deluxe is Windows-only, the cross-platform choices matter most for Mac, Linux, and Pi users:
+
+| Logger | Runs on | How it connects to IcomRigControl |
+| --- | --- | --- |
+| **Log4OM** (v2) | Windows | The most popular free Ham Radio Deluxe alternative. Imports/exports ADIF; uses the Rig Server for radio control (Hamlib). A strong all-round logbook. |
+| **CQRLOG** | Linux (incl. Raspberry Pi) | A free, Linux-native logger — the natural stand-in for HRD on a Pi or a Linux laptop. ADIF import/export; uses the Rig Server (Hamlib) for control. |
+| **QLog** | Windows, macOS, Linux | A modern, free, cross-platform logbook. ADIF; Hamlib radio control via the Rig Server. A good single choice if you mix operating systems. |
+| **Cloudlog / Wavelog** | Web (any OS) | A logbook you run as a small website and reach from any browser or phone. ADIF import; also has a web interface (API) that newer automatic hooks can push contacts to. Great for a club or a multi-computer station. |
+| **DXKeeper (DXLab Suite)** | Windows | A long-established free suite. ADIF; radio control through DXLab's Commander plus Hamlib/the Rig Server. |
+| **N3FJP ACLog** | Windows | A simple, popular logger. ADIF import/export; Hamlib radio control via the Rig Server. |
+| **MacLoggerDX** | macOS | A polished Mac logger. ADIF; Hamlib/rigctl radio control via the Rig Server. |
+
+> **This is a starting list, not a limit.** — Because the two connection methods are open standards, these are just well-known examples. Any logger that imports ADIF (all of them) and/or speaks Hamlib (nearly all of them) will work the same way, even if it isn't named here.
+
+
+## Which One Should Your Friends Pick?
+
+- **On Windows, and want the closest thing to HRD's logbook:** **Log4OM** is the usual recommendation — free, full-featured, actively maintained.
+- **On a Raspberry Pi or Linux:** **CQRLOG** is the natural choice (HRD doesn't run there at all), with **QLog** as a lighter cross-platform option.
+- **On a Mac:** **MacLoggerDX** or **QLog**.
+- **For a club, or to reach your log from several computers and your phone:** **Cloudlog** or **Wavelog** (a browser-based logbook).
+- **Mixing operating systems and want one program everywhere:** **QLog**.
+
+
+## Setting One Up, Step by Step
+
+The exact menus differ between programs, but the pattern is always the same. To move your existing contacts in:
+
+1. In IcomRigControl, export your log to an ADIF file (it already keeps one in Documents\IcomRigControl\Logs).
+2. In the other logger, choose its **Import** command (often File → Import → ADIF) and pick that `.adi` file.
+3. Confirm the contact count matches, and you're done — your history is now in both programs.
+
+To let the other logger control the radio through IcomRigControl:
+
+1. In IcomRigControl, connect to your radio, then open **REMOTE → Rig Server** and click **Start**. Note the address it shows (by default 127.0.0.1 and port 4532 on the same computer).
+2. In the other logger, open its radio/CAT setup and choose the **Hamlib NET rigctl** (or **rigctld**/**Hamlib network**) option.
+3. Enter the address from step 1 (for example 127.0.0.1:4532 on the same computer, or this computer's network address and port from another machine).
+4. Test it: the logger should read your current frequency and mode. Transmit control obeys IcomRigControl's Receive-Only and SWR safety settings.
+
+> **Never type a placeholder literally.** — Where a logger asks for the address, use your real value — 127.0.0.1:4532 for the same computer, or something like 192.168.1.50:4532 from another computer on your network — not the words shown as an example here.
+
+
+## Automatic Versus Manual Logging
+
+ADIF import is a **manual** step — you export and import a file when you want to sync. The **Rig Server** is **live** — the logger always sees the real radio. Many operators are perfectly happy logging in IcomRigControl (the backup of record) and exporting ADIF now and then, or logging in their other program while it reads the radio from the Rig Server.
+
+For tighter, **automatic** contact sharing — where a contact logged here appears in the other program by itself — IcomRigControl has the Ham Radio Deluxe bridge today, and additional automatic hooks for other loggers (such as a live network broadcast and a push to web loggers like Cloudlog) are being added. Watch the change log for those; the ADIF and Rig Server methods above already cover everyone in the meantime.
+
+
+## Troubleshooting
+
+- **"My contacts didn't appear in the other logger."** ADIF import is a manual step — export from IcomRigControl (Documents\IcomRigControl\Logs) and use the other program's Import → ADIF command. Re-import after new contacts, or set that logger to watch the file.
+- **"The other logger won't control the radio."** Make sure the **Rig Server** is started (REMOTE → Rig Server → Start), and that the logger is set to **Hamlib NET rigctl** at the exact address and port the Rig Server shows.
+- **"The logger connects but can't transmit."** Check that **Receive-Only (TX-Inhibit)** is off in IcomRigControl — it deliberately blocks keying from every program, this one included.
+- **"I'm on a Mac / Raspberry Pi and HRD won't install."** That's expected — HRD is Windows-only. Use a cross-platform logger instead (CQRLOG on Linux/Pi, MacLoggerDX or QLog on Mac, or a web logger like Cloudlog).
+- **"Which address do I use from another computer?"** Use this computer's network (IP) address and the Rig Server port, and make sure the Rig Server is set to allow other computers on your network (see the Rig Server chapter).
+- **"Do I still need the ADIF file if the logger reads the radio?"** Yes — radio control and the logbook are separate. The Rig Server shares the radio; ADIF (or the HRD bridge) shares the contacts.
+
+That completes the logging and external-program chapters. The next chapter opens the digital-modes section, starting with the CW Keyer — sending Morse and voice memories from the program.
+
+
+# 18. The CW Keyer
 
 *Sending Morse-code messages and voice memories at the click of a button, using the radio's own keyer.*
 
@@ -2161,7 +2276,7 @@ Because the radio sends the Morse at your set speed, everything above comes out 
 The next chapter covers decoding CW you receive — reading Morse on the screen, and the Zero Beat and CW Auto tuning aids.
 
 
-# 18. CW Decode & Zero Beat
+# 19. CW Decode & Zero Beat
 
 *Reading Morse code on the screen, and letting the program tune you exactly onto a signal.*
 
@@ -2256,7 +2371,7 @@ Decoded letters scroll through the main text area as they're copied. Use **Clear
 The next chapter covers the CW Trainer — learning to copy Morse code by sound.
 
 
-# 19. CW Trainer (Learn Morse by Sound)
+# 20. CW Trainer (Learn Morse by Sound)
 
 *A sound-first Morse code copy trainer that plays characters, lets you type what you hear, and scores your copy — the Long Island CW Club way.*
 
@@ -2387,7 +2502,7 @@ The CW Trainer is a focused learning aid, and it is worth being clear about what
 The next chapter covers the CW Send Trainer, which turns things around: it gives you a target, plays its rhythm, and then grades *your* keying by reading it back with the same CW reader the app uses on real signals.
 
 
-# 20. CW Send Trainer (Practice Sending, Graded Strictly)
+# 21. CW Send Trainer (Practice Sending, Graded Strictly)
 
 *Key a Morse target back by hand and have the program's own code reader tell you honestly what it heard.*
 
@@ -2517,7 +2632,7 @@ This is a focused practice tool, and a few things are worth knowing up front so 
 The next chapter covers RTTY — decoding radioteletype and transmitting it from the keyboard.
 
 
-# 21. RTTY Decode & Transmit
+# 22. RTTY Decode & Transmit
 
 *Reading radioteletype, auto-measuring a signal's shift and speed, and typing RTTY on the air.*
 
@@ -2627,7 +2742,7 @@ There are two ways to transmit, for two styles of operating:
 The next chapter covers PSK31 — a narrow, keyboard-to-keyboard digital mode you can decode and transmit right in the program.
 
 
-# 22. PSK31 Digital Mode (Decode and Transmit)
+# 23. PSK31 Digital Mode (Decode and Transmit)
 
 *Reading and sending the popular keyboard-to-keyboard PSK31 chat mode straight off the radio's sound card, with no extra software.*
 
@@ -2756,7 +2871,7 @@ PSK31 decode is a genuine help, but it is not magic. Knowing where it falls shor
 The next chapter covers MT63 — the rugged, wide, 64-tone text mode used for emergency traffic nets.
 
 
-# 23. MT63 Digital Mode (Transmit and Receive)
+# 24. MT63 Digital Mode (Transmit and Receive)
 
 *Sending and reading the rugged 64-tone EMCOMM text mode, straight through the radio's USB sound card with no extra software.*
 
@@ -2889,7 +3004,7 @@ The three bandwidths, each in Short or Long interleave, are the standard MT63 se
 The next chapter covers Feld-Hell — another rugged mode, this one painting letters as a dot picture rather than decoding them as text.
 
 
-# 24. Feld-Hell Digital Mode (Transmit and Receive)
+# 25. Feld-Hell Digital Mode (Transmit and Receive)
 
 *Sending and reading Hellschreiber, the old-fashioned "fuzzy" mode that paints letters as a picture you read by eye.*
 
@@ -3013,7 +3128,7 @@ If you want to keep what you saw, use your operating system's screenshot feature
 That completes Feld-Hell in both directions. Open the Transmit and Receive windows side by side on a Feld-Hell frequency to both send and read a contact.
 
 
-# 25. SSTV Image Mode (Transmit and Receive)
+# 26. SSTV Image Mode (Transmit and Receive)
 
 *Sending still pictures over the air as sound, and receiving incoming pictures that build on the screen line by line.*
 
@@ -3139,7 +3254,7 @@ The **SSTV Receive** window listens to the radio's receive audio, detects the mo
 The next chapter covers WSPR — a tiny beacon mode that reports how far your signal is reaching.
 
 
-# 26. WSPR Transmit (Beacon Your Signal Worldwide)
+# 27. WSPR Transmit (Beacon Your Signal Worldwide)
 
 *Send a tiny beacon and let listening stations all over the world report back where your signal landed and how strong it was.*
 
@@ -3273,7 +3388,7 @@ WSPR reports go to a public website, not back into the app. To see who heard you
 WSPR rounds out the in-app digital modes with a mode built for the quietest signals of all — one you can leave running at a watt and watch reach the other side of the world.
 
 
-# 27. Saving & Printing Decoded Text
+# 28. Saving & Printing Decoded Text
 
 *Keeping a copy of the CW and RTTY you've decoded — and getting it onto paper.*
 
@@ -3395,7 +3510,7 @@ Because every Save makes a new, timestamped file, the Decoded folder gradually f
 That completes Part IV. The next part moves into chasing DX — the DX Cluster, spot alerts, propagation, grey-line timing, and push alerts.
 
 
-# 28. The DX Cluster
+# 29. The DX Cluster
 
 *A live feed of who's on the air where — with one-click tuning, 'new one!' highlighting, and spot posting.*
 
@@ -3519,7 +3634,7 @@ The spots table fills up over a session. **Clear** empties it to start fresh —
 The next chapter goes deeper into the 'new one!' detection — how IcomRigControl decides what's new, and the phone alerts it can send when one appears.
 
 
-# 29. Smart DX Spot Alerts & "New One!" Detection
+# 30. Smart DX Spot Alerts & "New One!" Detection
 
 *How IcomRigControl decides a spot is worth chasing — and tells you the moment one appears.*
 
@@ -3624,7 +3739,7 @@ One subtlety worth understanding: DXCC is counted per entity overall, but many o
 The next chapter covers the Propagation window — the solar and band-condition data that tells you which bands are likely open.
 
 
-# 30. Propagation & Band Conditions
+# 31. Propagation & Band Conditions
 
 *The solar numbers and band outlook that tell you which bands are likely open right now.*
 
@@ -3728,7 +3843,7 @@ Propagation data is most powerful alongside the other tools. Use it to **choose 
 The next chapter covers grey-line timing — using sunrise and sunset to catch the enhanced low-band DX window.
 
 
-# 31. Grey-Line DX Timing
+# 32. Grey-Line DX Timing
 
 *Catching the enhanced propagation window along the sunrise/sunset line.*
 
@@ -3827,7 +3942,7 @@ Click **Refresh** to recompute — for example after you set or change your loca
 The next chapter covers phone push alerts — getting a notification on your phone when something you care about happens, like a new one being spotted.
 
 
-# 32. Phone Push Alerts
+# 33. Phone Push Alerts
 
 *Getting a notification on your phone when a needed country is spotted — even when you're away from the radio.*
 
@@ -3933,7 +4048,7 @@ Because ntfy is just a topic, you can subscribe **more than one device** — you
 That completes the DX and propagation tools so far. The next chapter covers the NCDXF Beacon Monitor — following the international beacon network to see which bands are open.
 
 
-# 33. NCDXF Beacon Monitor (Propagation by Region)
+# 34. NCDXF Beacon Monitor (Propagation by Region)
 
 *Watch 18 worldwide beacon stations take turns on five bands, and let the program show you which parts of the world you can reach right now.*
 
@@ -4104,7 +4219,7 @@ The map window carries the same explanation in a panel at the bottom titled **Wh
 The next chapter covers Satellite Tracking and Doppler auto-tune — predicting amateur-satellite passes and following a bird through the sky.
 
 
-# 34. Satellite Tracking and Doppler Auto-Tune
+# 35. Satellite Tracking and Doppler Auto-Tune
 
 *Predict amateur-satellite passes over your location, see where a bird is in the sky, and let the program keep your receiver tuned through a pass by itself.*
 
@@ -4244,7 +4359,7 @@ The map's coastlines are drawn from public-domain world map data built into the 
 The next chapter opens the APRS, D-STAR & IC-705 section, starting with the HF APRS station — receiving and messaging APRS on the high-frequency bands.
 
 
-# 35. The HF APRS Station
+# 36. The HF APRS Station
 
 *Decoding HF APRS packets off the air, seeing who's beaconing, and exchanging short text messages — all from the radio's receive audio.*
 
@@ -4420,7 +4535,7 @@ Here is what APRS-Command gives you on 2 meters and 70 centimeters that IcomRigC
 The next chapter covers the APRS beacon — sending your own position out over HF, manually or automatically.
 
 
-# 36. The APRS Beacon
+# 37. The APRS Beacon
 
 *Sending your own position out over HF — once by hand, or automatically on a timer.*
 
@@ -4565,7 +4680,7 @@ If you just want to get on HF APRS cleanly the first time, here's a safe startin
 The next chapter covers D-STAR digital voice on the IC-705.
 
 
-# 37. D-STAR (DV) — IC-705 Only
+# 38. D-STAR (DV) — IC-705 Only
 
 *Setting your digital-voice call signs and message, switching to DV mode, and seeing who is calling you — on the IC-705.*
 
@@ -4688,7 +4803,7 @@ A dash (—) in a row means nothing has been received for that field yet. There 
 The next chapter covers GPS and D-PRS on the IC-705 — showing your own position, listing nearby stations' positions, and beaconing your location over D-STAR.
 
 
-# 38. GPS and D-PRS — IC-705 Only
+# 39. GPS and D-PRS — IC-705 Only
 
 *Reading your own GPS fix, seeing other stations' positions over D-STAR, and setting up a position beacon.*
 
@@ -4845,7 +4960,7 @@ The transmit section has four parts, top to bottom. **GPS source** tells the rad
 The next chapter covers the IC-705 battery and power monitor.
 
 
-# 39. IC-705 Battery and Power — IC-705 Only
+# 40. IC-705 Battery and Power — IC-705 Only
 
 *Seeing whether the radio is on external power or its battery pack, watching the live supply voltage, and getting a low-battery warning.*
 
@@ -4946,7 +5061,7 @@ So the window sticks to what the radio truly measures: the source and the voltag
 The next chapter opens the Remote & Networking section with the Rig Server — using this radio from WSJT-X, N1MM+, and other programs over the network.
 
 
-# 40. Rig Server (Use This Radio From WSJT-X, N1MM+, and Other Programs)
+# 41. Rig Server (Use This Radio From WSJT-X, N1MM+, and Other Programs)
 
 *Let other ham programs drive your radio over the network, through IcomRigControl, with nothing extra to install.*
 
@@ -5074,7 +5189,7 @@ Everything that normally protects your radio still works when another program is
 The next chapter covers the Companion Programs window, which can launch your other station programs and point WSJT-X at this rig server for you in one place.
 
 
-# 41. Companion Programs, Sharing One Radio & CAT Port Sharing
+# 42. Companion Programs, Sharing One Radio & CAT Port Sharing
 
 *Running IcomRigControl alongside WSJT-X, N1MM+, Ham Radio Deluxe, and your other station software — and the helpers that make them share one radio.*
 
@@ -5230,7 +5345,7 @@ One more honest point: because all the programs’ traffic and the radio’s rep
 The next chapter covers Winlink — sending and receiving email and forms over the radio, with IcomRigControl driving the Pat engine for you.
 
 
-# 42. Winlink (Radio Email and Forms)
+# 43. Winlink (Radio Email and Forms)
 
 *Send and receive email and ICS/Winlink forms over the radio, with IcomRigControl driving the Pat engine for you.*
 
@@ -5344,7 +5459,7 @@ Because the radio is driven through IcomRigControl's **Computer Aided Transceive
 The next chapter covers the Band DVR — recording and rewinding the radio so you can replay what you just heard.
 
 
-# 43. The Band DVR — Record & Rewind the Radio
+# 44. The Band DVR — Record & Rewind the Radio
 
 *"Who was that? — rewind." Instant replay, continuous recording, automatic per-QSO clips, and a waterfall rewind.*
 
@@ -5472,7 +5587,7 @@ The DVR captures the radio's receive audio through the same USB sound-card conne
 The next chapter covers remote audio — streaming the radio's live audio to and from another computer over the network.
 
 
-# 44. Remote Audio
+# 45. Remote Audio
 
 *Hearing the radio and talking through it over the network — full-duplex live audio between the radio's computer and yours.*
 
@@ -5588,7 +5703,7 @@ Network audio always has some delay (latency) — the time for sound to be captu
 The next chapter covers the phone/tablet web remote — operating the radio from any browser, with nothing to install on the phone.
 
 
-# 45. The Phone / Tablet Web Remote
+# 46. The Phone / Tablet Web Remote
 
 *Operate the radio from any phone or tablet browser — nothing to install, just open a web page.*
 
@@ -5701,7 +5816,7 @@ For an always-available web remote, run it from the headless server on the Raspb
 The next chapter covers operating over the network with the remote CI-V control link — the foundation the audio and web features build on.
 
 
-# 46. Operating Over the Network
+# 47. Operating Over the Network
 
 *Running a full IcomRigControl against a radio that lives on another computer — the remote CI-V control link.*
 
@@ -5836,7 +5951,7 @@ The intended deployment is a Raspberry Pi (a Pi 4 or 5, 2 GB minimum) sitting at
 The next chapter covers the station scheduler — having the radio carry out timed actions automatically, which pairs naturally with an unattended remote station.
 
 
-# 47. The Station Scheduler
+# 48. The Station Scheduler
 
 *Having the radio carry out timed actions automatically — for nets, skeds, and unattended operation.*
 
@@ -5956,7 +6071,7 @@ The scheduler shines on a station you're not sitting at. Combined with remote po
 The next chapter covers Operating Profiles — one-click saved frequency-and-mode setups for the spots you visit most.
 
 
-# 48. Operating Profiles
+# 49. Operating Profiles
 
 *One-click saved setups that jump the radio to a favorite frequency and mode in an instant.*
 
@@ -6071,7 +6186,7 @@ Operating profiles are a deliberately simple tool, and it helps to know their ed
 The next chapter covers Alerts — rules that watch the radio's meters and warn you on-screen, by phone, or by voice the moment a value crosses a limit you set.
 
 
-# 49. Alerts (Meter Watch Rules)
+# 50. Alerts (Meter Watch Rules)
 
 *Rules that watch a radio meter and warn you — on screen, on your phone, or out loud — the moment a value crosses a limit you set.*
 
@@ -6205,7 +6320,7 @@ Near the bottom of the window is a box labeled **Alerts fired this session**. Ea
 The next chapter covers Backup and Restore — saving your settings and logs to a single file you can keep safe or move to another computer.
 
 
-# 50. Backup and Restore
+# 51. Backup and Restore
 
 *Save your settings, logs, reference files, decoded text, and recordings into one ZIP file, and bring them all back later.*
 
@@ -6319,7 +6434,7 @@ When Overwrite is off and the backup holds a file you already have, the status l
 The next chapter covers the Voice Keyer — recording spoken messages and sending them with one click — after which the reference chapters begin.
 
 
-# 51. The Voice Keyer
+# 52. The Voice Keyer
 
 *Record spoken messages once — your CQ call, a contest exchange, a quick 73 — and send any of them with a single click.*
 
@@ -6439,7 +6554,7 @@ Each message's recording is an ordinary **WAV** sound file saved on your own com
 The next chapter covers the FT8 Traffic monitor — a live view of what WSJT-X is hearing on the band.
 
 
-# 52. The FT8 Traffic Monitor
+# 53. The FT8 Traffic Monitor
 
 *See the live FT8 decodes from WSJT-X right inside IcomRigControl — who is calling CQ, their grid and country, the real frequency, and how strong they are.*
 
@@ -6551,7 +6666,7 @@ FT8 works differently from voice: in WSJT-X your radio's dial stays parked on a 
 The next chapter covers the Band Map — the DX spots laid out by frequency around your dial.
 
 
-# 53. The Band Map
+# 54. The Band Map
 
 *See the DX spots laid out by frequency around your dial — who is where on the band right now — and click any of them to jump straight there.*
 
@@ -6666,7 +6781,7 @@ A band map is only useful if it shows who is on the band **now**, so spots don't
 The next chapter covers ICS Forms — turning your contact log into the standard emergency-communications paperwork (ICS 309, ICS 214, and ICS 213).
 
 
-# 54. ICS Forms (Emergency-Communications Paperwork)
+# 55. ICS Forms (Emergency-Communications Paperwork)
 
 *Turn your contact log into the standard incident forms — the ICS 309 Communications Log and the ICS 214 Activity Log — and compose an ICS 213 General Message, then save each as a text file or spreadsheet to print or hand in.*
 
@@ -6813,7 +6928,7 @@ Two buttons on the right save whatever the Preview shows:
 The next chapter covers Net Control — running a directed net, taking check-ins, and turning the roster into these same ICS forms.
 
 
-# 55. Net Control
+# 56. Net Control
 
 *Run a directed net from one window — take check-ins, track who has priority traffic, call stations in turn, and hand the whole net over as a finished ICS form.*
 
@@ -6949,7 +7064,7 @@ Click **Start new net (clear roster)** to wipe the roster and restart the net's 
 The next chapter covers the Radiogram window — composing and logging formal National Traffic System messages.
 
 
-# 56. Radiogram (NTS)
+# 57. Radiogram (NTS)
 
 *Write, count, and keep formal National Traffic System messages — the standard radiogram — with the word count figured for you and the preamble laid out to the ARRL standard.*
 
@@ -7088,7 +7203,7 @@ Click **Save…** on any logged message to write it to a plain-text file whereve
 The next chapter covers Go-Kit Banks — named, portable sets of channels you carry into the field.
 
 
-# 57. Go-Kit Banks
+# 58. Go-Kit Banks
 
 *Keep a named set of channels ready for each place you operate — the county net, SKYWARN, Field Day — jump to any of them with one click, share the whole set as a file, and move frequencies to and from an ICS 217A radio-resource worksheet.*
 
@@ -7235,7 +7350,7 @@ To remove a single channel, click **Delete** on its row. To remove a whole bank,
 The next chapter begins the reference section, starting with the complete Settings reference.
 
 
-# 58. Settings Reference
+# 59. Settings Reference
 
 *Every setting in the Settings window, what it does, and what to enter — in one place.*
 
@@ -7409,7 +7524,7 @@ All settings are kept in a single file, **settings.json**, in **Documents → Ic
 The next chapter is a consolidated Troubleshooting & FAQ covering the whole program.
 
 
-# 59. Troubleshooting & FAQ
+# 60. Troubleshooting & FAQ
 
 *The whole program's common problems and questions, gathered in one place.*
 
@@ -7513,7 +7628,7 @@ Find the area your problem falls under and scan its entries — each is a sympto
 The next chapter is a glossary of the ham-radio and program terms used throughout this manual.
 
 
-# 60. Glossary
+# 61. Glossary
 
 *Plain-language definitions of the ham-radio and program terms used in this manual.*
 
@@ -7629,7 +7744,7 @@ The entries are grouped by subject so related terms sit together. Each definitio
 The next chapter covers keyboard and navigation — how to get around the program by keyboard and mouse.
 
 
-# 61. Keyboard & Navigation Reference
+# 62. Keyboard & Navigation Reference
 
 *How to get around the program — honestly, what the keyboard does and doesn't do.*
 
@@ -7722,7 +7837,7 @@ Because the program uses standard UI controls, it inherits your operating system
 The next chapter covers where the program keeps its files, and how to back them up.
 
 
-# 62. Files, Folders & Backups
+# 63. Files, Folders & Backups
 
 *Where the program keeps everything, and how to keep it safe.*
 
@@ -7818,7 +7933,7 @@ A complete backup is simple: copy the whole **Documents → IcomRigControl** fol
 The final chapter lists the open-source components the program is built on, and the credits.
 
 
-# 63. Licenses & Credits
+# 64. Licenses & Credits
 
 *The open-source components the program is built on, the services it uses, and the acknowledgments.*
 

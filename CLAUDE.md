@@ -1546,6 +1546,28 @@ architectural change. See memory [[feature-expansion-2026-12]].
   trip). 0-warning build; suite green; no new NuGet. User Manual new ch.48 (reference chapters renumbered
   48-53 -> 49-54). NEXT: the main-window menu-bar conversion as its own PR (see [[menu-bar-redesign]]),
   THEN resume W2 (FT8/WSJT-X traffic monitor, Bandmap).
+- W4 (a) Grid Map (VUCC) — IMPLEMENTED 2026-12-07 (PR #96, first Wave 4 feature; built after the Winlink
+  "big section" + the GPLv3 license formalization). A "Grid Map (VUCC)" item in the LOGGING menu opens a
+  world map that fills in every Maidenhead grid square in the log as a green 2°×1° cell, with the operator's
+  station as a red diamond; a gold line counts unique grids vs the 100-grid VUCC milestone. RECEIVE/READ-ONLY
+  (draws from the log, drives nothing). Reuses the SHARED WorldMapProjection + coastline (satellite + NCDXF
+  maps) — one projection, never a second copy. Grid-cell geometry is DERIVED from the already-verified
+  MaidenheadLocator.ToLatLon decoder via a new pure MaidenheadLocator.GridSquareBounds (center ± half a cell,
+  so the box can never drift from the decoder; grounded: a square is exactly 2° lon × 1° lat, FN31 → 41–42°N /
+  74–72°W, verified in tests). Reads this app's QsoLogger + HRD bridge (same source as the Awards window).
+  CivEngine-free: GridMapViewModel (Cells + ObserverPoint + VUCC line, loads like AwardsViewModel.RefreshAsync)
+  + GridMapControl : Control (shared projection, repaints on CollectionChanged per the custom-control rule) +
+  GridMapWindow; OpenGridMap command + menu item next to Awards. 12 new tests (MaidenheadGridBoundsTests:
+  FN31 box, 2°×1° + brackets-the-center across 4 hemispheres, 6-char uses containing square, invalid→null).
+  0-warning build; no new NuGet. User Manual new ch.3035 (Grid Map, slotted between Awards 3030 and Analytics
+  3040 by gap-numbering; Awards' forward-reference updated). HONEST SCOPE: v1 counts unique grids across ALL
+  bands (worked, not confirmed) as a working VUCC view — real VUCC is per-band + confirmed. [[satellite-tracking]]
+  NEXT in W4: QRZ/eQSL/ClubLog uploads, Analytics expansion, Propagation prediction. ALSO QUEUED (user asked
+  2026-12-07): add GridTracker + JTAlert to the Companion Programs hub (they attach to WSJT-X's UDP decode
+  stream, NOT the radio, so they already coexist — the value is detect/launch + guiding the WSJT-X UDP-multicast
+  setting so IcomRigControl's logger + GridTracker + JTAlert all receive decodes; guidance bakes in the known
+  HRD↔JTAlert conflict fix = let JTAlert own the UDP and log INTO HRD, don't double-capture). JTAlert + HRD are
+  Windows-only; GridTracker is cross-platform. See [[feature-expansion-2026-12]].
 
 ## Winlink Integration — "One Roof" (IN PROGRESS, started 2026-12-07; design PR #78)
 The "big section" after Wave 3: bring Winlink (radio email + ICS/Winlink forms) inside IcomRigControl

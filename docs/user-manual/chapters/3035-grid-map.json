@@ -1,0 +1,186 @@
+{
+  "order": 3035,
+  "title": "Grid Map (VUCC)",
+  "subtitle": "A world map of every Maidenhead grid square you've worked — your grid coverage, and progress toward VUCC, at a glance.",
+  "in_this_chapter": [
+    "What the grid map is",
+    "Grid squares and VUCC, in plain words",
+    "Opening the grid map",
+    "What's on the map",
+    "The count and the VUCC line",
+    "Where the squares come from",
+    "How a contact puts a square on the map",
+    "Including your HRD history",
+    "Refreshing",
+    "Reading the map",
+    "This map versus a live decode map",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "In a nutshell",
+        "text": "Open **Logging → Grid Map (VUCC)** to see every Maidenhead grid square you've worked drawn as a green box on a world map, with your own station marked as a red diamond. The boxes come straight from your log (this app's, plus Ham Radio Deluxe if the bridge is on). A line at the top counts your unique grids and compares it to the **100-grid VUCC milestone**. Click **Refresh** after logging to redraw. It only reads your log — it never touches the radio."
+      }
+    },
+    {
+      "h1": "What the Grid Map Is"
+    },
+    {
+      "p": "The Grid Map is a picture of where you've been on the air. Amateur radio divides the whole world into a tidy lattice of boxes called grid squares, and this window fills in — in green — every box you've made a contact in. Over time the green spreads outward from your home location, and the map becomes a satisfying, at-a-glance record of your station's reach: which parts of the world you've worked, and the empty regions you haven't reached yet."
+    },
+    {
+      "p": "It is the visual companion to the **grid squares** tile in the Awards window. Awards gives you the number; the Grid Map shows you the shape of it on a globe. Like Awards, it is purely a read-out of your log — it does not tune, transmit, or change anything on the radio."
+    },
+    {
+      "h1": "Grid Squares and VUCC, in Plain Words"
+    },
+    {
+      "p": "A **grid square** comes from the **Maidenhead Locator System**, the standard way hams describe where they are with a short code like `FN31` or `EM79`. The world is split into boxes that are **2 degrees of longitude wide and 1 degree of latitude tall** — roughly 100 by 70 miles at mid-latitudes. The four-character code names one box. (You'll also see six-character codes like `FN31pr` that pinpoint a smaller spot inside the box; the map uses the four-character box.)"
+    },
+    {
+      "p": "**VUCC** stands for the **VHF/UHF Century Club**, an award from the American Radio Relay League (ARRL) earned by confirming contacts in a set number of different grid squares on a single band. On the 6-meter and 2-meter bands the target is **100 grids**; on 70 centimeters and higher bands it's 50. It is the VHF and UHF world's answer to DXCC — instead of chasing countries, you chase grid squares. This map is built around that pursuit, which is why the 100-grid mark is the headline milestone."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "A working view, not an official tally.",
+        "text": "VUCC is counted per band and needs confirmed contacts (through Logbook of the World or paper QSLs). This map counts the unique grids in your log across all bands, worked (not necessarily confirmed). So treat the number as an excellent running guide to your progress — the official award still comes from the ARRL once your contacts are confirmed."
+      }
+    },
+    {
+      "h1": "Opening the Grid Map"
+    },
+    {
+      "p": "In the menu bar at the top of the main window, click **Logging**, then **Grid Map (VUCC)**. A window titled **Worked Grid Squares (VUCC)** opens. At the top is the title, a gold VUCC progress line, a small legend, and a **Refresh** button. Below that, filling most of the window, is the world map. A status line sits under the map, and a **\"What this map shows\"** panel at the very bottom explains it in plain language right where you're looking."
+    },
+    {
+      "screenshot": "The Grid Map window: the VUCC progress line and legend across the top, the world map filling the middle with green worked-grid boxes and a red diamond at the operator's location, and the status line below"
+    },
+    {
+      "h1": "What's on the Map"
+    },
+    {
+      "p": "The map is a flat (equirectangular) map of the world — the same base map used by the satellite tracker and the beacon map elsewhere in the program, with a dark ocean, faint latitude/longitude lines, and the coastlines of the continents. On top of that backdrop you'll see:"
+    },
+    {
+      "table": {
+        "headers": [
+          "On the map",
+          "What it means"
+        ],
+        "widths": [
+          1.9,
+          4.6
+        ],
+        "rows": [
+          [
+            "A green box",
+            "A grid square you've worked. Each box is exactly 2° of longitude by 1° of latitude, drawn where that grid square actually sits on the globe."
+          ],
+          [
+            "A cluster of green boxes",
+            "A region you've worked heavily — often your own continent, or a direction your antenna favors."
+          ],
+          [
+            "A red diamond",
+            "Your own station, placed from the latitude and longitude in Settings (the same position the APRS and map features use)."
+          ],
+          [
+            "Faint grey lines",
+            "A 30° reference graticule (lines of latitude and longitude) to help you judge where things are."
+          ]
+        ]
+      }
+    },
+    {
+      "h1": "The Count and the VUCC Line"
+    },
+    {
+      "p": "The gold line near the top is your progress in words. While you're working toward the milestone it reads like **'63 / 100 grid squares toward VUCC (37 to go)'**, and once you pass a hundred it becomes **'128 grid squares — past the 100-grid VUCC milestone! 🎉'**. The '(N to go)' is your shopping list: exactly how many more unique grids you need to reach the headline mark."
+    },
+    {
+      "p": "The status line beneath the map tells you how many squares were actually plotted and which logs they came from — for example **'128 grid squares plotted (this app + 1,100 from HRD).'** If the HRD bridge is off, it says so and reminds you that you can enable it to fold in your HRD history."
+    },
+    {
+      "h1": "Where the Squares Come From"
+    },
+    {
+      "p": "The map reads grid squares straight from your logged contacts. Two sources feed it, exactly as the Awards window does:"
+    },
+    {
+      "bullets": [
+        "**IcomRigControl's own log** — every contact you've logged in this program that has a grid square recorded.",
+        "**Ham Radio Deluxe (HRD)** — your HRD logbook history too, **if** you've turned on the HRD bridge in Settings."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "Your own log always counts; HRD is a bonus.",
+        "text": "IcomRigControl's own log is always read. Turning on HRD simply folds in your HRD history on top. If HRD is off, unavailable, or its database can't be read, the map still draws — it just shows the squares from this app's log only."
+      }
+    },
+    {
+      "h1": "How a Contact Puts a Square on the Map"
+    },
+    {
+      "p": "A contact draws a box **only if it has a grid square logged**. The program works out the box from whatever grid is in the contact's **Grid** field — a four- or six-character Maidenhead locator. If a contact has no grid recorded, it simply doesn't appear on this map (though it still counts for DXCC, which comes from the callsign)."
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "Log the grid to see the box.",
+        "text": "Let callsign lookup fill in the Grid field when you log, or type it in yourself. Grid squares are part of the exchange in most digital modes (FT8 sends them automatically) and many VHF/UHF contacts, so if you operate those, your map will fill in on its own as you log."
+      }
+    },
+    {
+      "h1": "Including Your HRD History"
+    },
+    {
+      "p": "If most of your contacts live in Ham Radio Deluxe, turn on the **HRD bridge** so the map draws those grids too. In **Settings → Ham Radio Deluxe**, switch the HRD Bridge toggle on and point it at your HRD logbook file (the Installation Guide's HRD chapter walks through it step by step). Then click **Refresh** here, and your whole operating history appears on the map, not just the contacts you've made in this program."
+    },
+    {
+      "h1": "Refreshing"
+    },
+    {
+      "p": "The **Refresh** button re-reads your log(s) and redraws every box. Click it after logging new contacts, or after turning on the HRD bridge, to bring the map and the VUCC line up to date. The window also loads your history automatically when it opens, so most of the time it's already current."
+    },
+    {
+      "h1": "Reading the Map"
+    },
+    {
+      "p": "Watch for the shape, not just the count. A tight cluster of green around your home shows your reliable local and regional coverage. Green reaching across an ocean shows a band opening you caught or a path your antenna favors. Big empty regions are your to-do list — a direction to point an antenna, a band to try, or a part of the world to listen for during the next opening. Because the map grows as you log, it turns the abstract 'grids worked' number into a goal you can actually see filling in."
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "Pair it with the band tools.",
+        "text": "Before a VHF contest or a 6-meter opening, glance at the map to see which nearby grids you're still missing, then use the DX cluster and the waterfall to hunt them. On HF, the same map doubles as a fun picture of your worldwide reach."
+      }
+    },
+    {
+      "h1": "This Map Versus a Live Decode Map"
+    },
+    {
+      "p": "If you also run FT8 with WSJT-X, you may use a companion program like **GridTracker** that paints a live map of stations being decoded right now. The two maps answer different questions and work well side by side: GridTracker shows **what's on the air this minute**, drawn from WSJT-X's live decodes; this Grid Map shows **what you've already worked**, drawn from your own log. One helps you spot a new grid calling; the other shows you whether you still need it."
+    },
+    {
+      "h1": "Troubleshooting"
+    },
+    {
+      "bullets": [
+        "**\"The map is empty / almost empty.\"** You may not have grid squares logged yet. Grids only draw if a contact has a grid recorded — log the **Grid** field (callsign lookup fills it in), and for your older history turn on the **HRD bridge** and click **Refresh**.",
+        "**\"My old contacts aren't shown.\"** They're probably in HRD, not this app's log. Enable the **HRD bridge** (Settings → Ham Radio Deluxe) and **Refresh**; the status line will then show the HRD count.",
+        "**\"There's no red diamond for my station.\"** Your location isn't set. Enter your latitude and longitude in **Settings** (the same position APRS uses); then reopen the map.",
+        "**\"I just logged a contact with a grid but it's not on the map.\"** Click **Refresh** to redraw from the current log.",
+        "**\"A box looks like it's in the wrong place.\"** Grid boxes are drawn from the Maidenhead code in the log. If a contact has a mistyped grid, its box will land where that code points — correct the grid in the log and Refresh.",
+        "**\"My worked grids here are more than my confirmed VUCC total.\"** That's normal: this map counts what you've **worked** from your log, while VUCC needs **confirmed** contacts on a single band. Use this map to see what you've worked; use LoTW and the ARRL for the official count."
+      ]
+    },
+    {
+      "p": "The next chapter covers Logbook Analytics — statistics and charts drawn from your own contact log."
+    }
+  ]
+}

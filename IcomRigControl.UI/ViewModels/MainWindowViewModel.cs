@@ -814,6 +814,13 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     }
 
     [RelayCommand]
+    private void OpenGridMap()
+    {
+        var vm = new GridMapViewModel(_qsoLogger, _settingsService);
+        new Views.GridMapWindow { DataContext = vm }.Show();
+    }
+
+    [RelayCommand]
     private void OpenAnalytics()
     {
         var vm = new LogAnalyticsViewModel(_qsoLogger);

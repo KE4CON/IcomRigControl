@@ -5800,10 +5800,139 @@ Because the radio is driven through IcomRigControl's **Computer Aided Transceive
 - **"It will not key the radio."** Transmit is being blocked on purpose. Check whether **Receive-Only (TX Inhibit)** is on, and make sure the **Rig Server** window is open and started so Pat can reach the radio.
 - **"It says it would not touch Pat's settings file."** Pat's settings file on your computer is not valid and IcomRigControl refused to overwrite it rather than risk destroying it. Open Pat once on its own to let it repair the file, then come back.
 
+The next chapter covers the Home Assistant (MQTT) feature — showing and controlling the radio from your smart-home setup.
+
+
+# 45. Home Assistant (Show and Control the Radio From Your Smart Home)
+
+*Publish the radio's live status to Home Assistant over MQTT, and let Home Assistant change mode and key the transmitter — safely.*
+
+> **In a nutshell** — This feature puts your radio into **Home Assistant** — the popular free smart-home program — so you can see its frequency, signal, and other meters on a wall dashboard or your phone, and even change mode or key the transmitter from an automation. Open the **Home Assistant (MQTT)** window from the **REMOTE** menu, type the address of your **MQTT** broker (usually the computer running Home Assistant, port **1883**), and click **Connect**. The radio shows up in Home Assistant on its own, with no files to edit. Keep the window open while Home Assistant is using the radio.
+
+
+## What This Feature Is For
+
+**Home Assistant** is a widely used, free, open-source program for running a smart home — lights, sensors, thermostats, and dashboards, often on a small computer or a Raspberry Pi that is always on. Many hams already run it. This feature lets your radio join that world as just another device.
+
+The link is made with **Message Queuing Telemetry Transport (MQTT)** — a simple, lightweight messaging system that smart-home gadgets use to publish their status and receive commands. A central program called an **MQTT broker** (most commonly the free **Mosquitto** add-on that installs inside Home Assistant) passes those messages around. IcomRigControl connects to that broker, publishes the radio's live status, and listens for commands coming back.
+
+The clever part is **MQTT Discovery**: IcomRigControl announces each piece of the radio to Home Assistant in the exact form Home Assistant expects, so the radio appears automatically as a device with named sensors and controls. You do not edit any Home Assistant configuration files, and you do not write any code.
+
+With the radio in Home Assistant you can, for example, show its frequency and signal strength on a kitchen tablet, flash a light when the transmitter keys up, have a dashboard button switch the radio to a calling frequency, or log supply voltage over time on a graph.
+
+
+## What You Need Before You Start
+
+- **Home Assistant**, already set up and running on your network (on its own box, a Raspberry Pi, or a computer).
+- **An MQTT broker** reachable on your network. The easiest is the **Mosquitto broker** add-on inside Home Assistant (install it from Home Assistant's **Settings > Add-ons** store, then start it). Any other MQTT broker works too.
+- **The MQTT integration** turned on in Home Assistant (**Settings > Devices & services > Add integration > MQTT**), pointed at that broker. This is what makes discovered devices appear.
+- **The broker's address** — the **Internet Protocol (IP) address** of the computer running it, such as **192.168.1.50** — and, if your broker requires one, a **username and password**.
+
+> **Not sure of the broker address?** — If Mosquitto runs inside Home Assistant, the broker address is simply the address of your Home Assistant machine. You can find that in Home Assistant under **Settings > System > Network**, or it may be a name like **homeassistant.local**. The port is almost always **1883**.
+
+
+## Opening The Window
+
+On the main dashboard, open the **REMOTE** menu and click **Home Assistant (MQTT)**. A window titled **Home Assistant (MQTT)** opens. At the top is a short explanation. Below that is a settings panel with the broker address, port, username, password, station name, base topic, and discovery prefix. Under the settings are the **Connect** and **Disconnect** buttons and a green **● Connected** indicator. A panel lists exactly what will appear in Home Assistant, and a green status line runs along the bottom.
+
+> _[Figure: The Home Assistant (MQTT) window: the broker address and port boxes, username and password, station name, base topic and discovery prefix, the Connect and Disconnect buttons, the 'what shows up in Home Assistant' panel, and the status line.]_
+
+
+## The Settings, One By One
+
+Here is every box in the window and what to put in it. Most people only need to fill in the broker address and, if their broker asks for one, a username and password — everything else has a sensible default.
+
+| Setting | What it is | What it means / what to do |
+| --- | --- | --- |
+| **Broker address** | A text box. | The address of the computer running your MQTT broker. Type its real IP address, for example **192.168.1.50**, or a name such as **homeassistant.local**. Do not type the words shown as a hint — put your own value. |
+| **Port** | A number box, default **1883**. | The network port the broker listens on. **1883** is the standard MQTT port and is almost always correct. Change it only if you know your broker uses a different one. |
+| **Username** | A text box. | The broker login name, if it requires one. Leave it blank if your broker allows anonymous connections. For Mosquitto in Home Assistant, this is usually a Home Assistant user you created for it. |
+| **Password** | A hidden text box. | The matching password, if any. It is stored on this computer only (see 'A Word About Security'). Leave blank if the broker needs none. |
+| **Station name** | A text box (optional). | A short name that labels the radio's device in Home Assistant, such as **shack** or **ic705**. Leave it blank to use this computer's own name. Letters, numbers, and dashes only — anything else is turned into an underscore. |
+| **Base topic** | A text box, default **icomrigcontrol**. | The first part of the MQTT message addresses IcomRigControl uses. The default is fine. Change it only if it would clash with something else on your broker. |
+| **Discovery prefix** | A text box, default **homeassistant**. | Must match the 'discovery prefix' set in Home Assistant's MQTT integration — which is **homeassistant** unless you changed it. Leave it alone unless you know you changed it in Home Assistant. |
+
+
+## Connecting For The First Time
+
+1. Make sure your MQTT broker is running and the MQTT integration is set up in Home Assistant (see 'What You Need Before You Start').
+2. In IcomRigControl, connect to your radio as usual and confirm the frequency reads correctly.
+3. Open the **Home Assistant (MQTT)** window from the **REMOTE** menu.
+4. Type your broker's **Broker address** (for example **192.168.1.50**) and check the **Port** is **1883**.
+5. If your broker needs a login, fill in **Username** and **Password**. Otherwise leave them blank.
+6. Optionally type a **Station name** so the device has a friendly label in Home Assistant.
+7. Click **Connect**. The status line turns green and reads that the radio is published, and the **● Connected** indicator appears.
+8. Switch to Home Assistant and open **Settings > Devices & services > MQTT**. A new device named **IcomRigControl (your station name)** appears, with the radio's sensors and controls under it.
+9. When you are finished, click **Disconnect**, or simply close the window (closing it disconnects).
+
+> **Keep the window open while in use.** — The radio stays in Home Assistant only while this window is open. **Closing the window disconnects**, and Home Assistant then shows the radio as **unavailable** until you connect again. Leave the window open (minimized is fine) for as long as you want Home Assistant to see the radio.
+
+
+## What Appears In Home Assistant
+
+Once connected, Home Assistant shows a single device for the radio with the following items (called 'entities' in Home Assistant). Five are read-only displays; two can also control the radio.
+
+| Entity | Type | What it shows / does |
+| --- | --- | --- |
+| **Frequency** | Sensor (read-only). | The current receive frequency in megahertz, such as **14.074000**. |
+| **Signal** | Sensor (read-only). | The received signal strength in decibels relative to a milliwatt (dBm), from the S-meter. |
+| **SWR** | Sensor (read-only). | The **Standing Wave Ratio (SWR)** — how well the antenna is matched — read while transmitting. |
+| **Power output** | Sensor (read-only). | Transmit power as a percentage of full output. |
+| **Supply voltage** | Sensor (read-only). | The radio's supply voltage in volts. |
+| **Mode** | Selector (shows and sets). | The current mode (USB, LSB, CW, RTTY, FM, and so on). Picking a new one changes the radio's mode. |
+| **Transmit (PTT)** | Switch (shows and sets). | Whether the radio is transmitting. Turning it on keys the transmitter (**Push-To-Talk, PTT**); turning it off unkeys it — subject to the safety rules below. |
+
+The values update live as you tune and operate the radio, so a Home Assistant dashboard tracks the real dial within about a second.
+
+
+## Using It In Dashboards And Automations
+
+Because the radio is now ordinary Home Assistant entities, you use them exactly like any other. A few ideas:
+
+- Put the **Frequency**, **Signal**, and **SWR** sensors on a dashboard card so you can glance at the band from another room or your phone.
+- Make an automation that flashes a lamp or sends a phone notification when the **Transmit (PTT)** switch turns on — a simple 'on air' light.
+- Add a dashboard button that sets **Mode** to **USB** and (with the radio's own controls) jumps to a favorite net frequency.
+- Graph **Supply voltage** over time to watch a battery during portable or emergency operation.
+
+> **The Mode selector and Transmit switch reflect reality.** — If something changes the radio's mode — you, or another program — the **Mode** selector in Home Assistant follows it. And if Home Assistant asks to key the transmitter but keying is blocked (see below), the **Transmit** switch snaps back to **off**, so the dashboard never lies about whether the radio is actually on the air.
+
+
+## Transmit Safety Still Applies
+
+Commands from Home Assistant pass through IcomRigControl's own radio code — they do not reach the radio directly — so every transmit protection still works.
+
+- If **Receive-Only (TX Inhibit)** is on (the big red banner on the dashboard), Home Assistant turning the **Transmit** switch on is **refused** — IcomRigControl will not key, and the switch returns to off.
+- If the **SWR guard** trips, transmit is cut off exactly as it would be for a local transmission.
+
+> **Watch-only mode.** — If you want Home Assistant to see the radio but never key it, leave **Receive-Only (TX Inhibit)** on. The sensors and the **Mode** selector keep working; only keying is locked out.
+
+
+## A Word About Security
+
+> **Anyone who can reach your broker can control the radio.** — MQTT does not, by itself, protect the messages. Anyone who can connect to your broker and knows the topics could retune your radio and key your transmitter. Run your broker on a network you control — your own home network or a Virtual Private Network (VPN) — and give it a **username and password** rather than allowing anonymous access. Do not expose your broker directly to the internet.
+
+Your broker password is saved on this computer in the program's settings file (settings.json), which is kept out of the project's shared code. Even so, treat it like any other password and use a broker only on a trusted network.
+
+
+## Running It On A Raspberry Pi
+
+This feature uses a fully managed MQTT library with no special system parts, so it runs on every platform IcomRigControl supports, including a Raspberry Pi. If your station computer is a Pi running the full IcomRigControl window, open the **Home Assistant (MQTT)** window there and connect exactly as above. This is a natural fit when Home Assistant and the radio share one always-on Pi in the shack.
+
+
+## Troubleshooting
+
+- **"It says it could not connect."** Check the **Broker address** and **Port** are right (usually the Home Assistant machine and **1883**). Make sure the broker (for example the Mosquitto add-on) is actually running. If the broker needs a login, fill in **Username** and **Password**. The status line shows the broker's own error message to help.
+- **"It connects, but nothing shows up in Home Assistant."** The MQTT **integration** must be set up in Home Assistant (**Settings > Devices & services**), not just the broker add-on. Also confirm the **Discovery prefix** here matches the one in Home Assistant's MQTT integration — both should be **homeassistant** unless you changed it.
+- **"The radio shows as unavailable in Home Assistant."** Either this window is closed (reopen it and click **Connect**), or the connection dropped. Reconnecting republishes everything.
+- **"The Transmit switch flips back to off by itself."** Keying was refused on purpose — **Receive-Only (TX Inhibit)** is on, or the **SWR guard** tripped. Turn off Receive-Only if you want Home Assistant to transmit, and fix any antenna problem behind an SWR trip.
+- **"Two of my radios both show as the same device."** Give each one a different **Station name** so each gets its own device in Home Assistant.
+- **"The frequency lags a moment behind the real dial."** That is normal refresh timing — it catches up within about a second and is not an error.
+- **"I changed a setting but it did not take effect."** Settings are applied when you **Connect**. Click **Disconnect**, change the value, then **Connect** again.
+
 The next chapter covers the Band DVR — recording and rewinding the radio so you can replay what you just heard.
 
 
-# 45. The Band DVR — Record & Rewind the Radio
+# 46. The Band DVR — Record & Rewind the Radio
 
 *"Who was that? — rewind." Instant replay, continuous recording, automatic per-QSO clips, and a waterfall rewind.*
 
@@ -5955,7 +6084,7 @@ The DVR captures the radio's receive audio through the same USB sound-card conne
 The next chapter covers remote audio — streaming the radio's live audio to and from another computer over the network.
 
 
-# 46. Remote Audio
+# 47. Remote Audio
 
 *Hearing the radio and talking through it over the network — full-duplex live audio between the radio's computer and yours.*
 
@@ -6071,7 +6200,7 @@ Network audio always has some delay (latency) — the time for sound to be captu
 The next chapter covers the phone/tablet web remote — operating the radio from any browser, with nothing to install on the phone.
 
 
-# 47. The Phone / Tablet Web Remote
+# 48. The Phone / Tablet Web Remote
 
 *Operate the radio from any phone or tablet browser — nothing to install, just open a web page.*
 
@@ -6184,7 +6313,7 @@ For an always-available web remote, run it from the headless server on the Raspb
 The next chapter covers operating over the network with the remote CI-V control link — the foundation the audio and web features build on.
 
 
-# 48. Operating Over the Network
+# 49. Operating Over the Network
 
 *Running a full IcomRigControl against a radio that lives on another computer — the remote CI-V control link.*
 
@@ -6319,7 +6448,7 @@ The intended deployment is a Raspberry Pi (a Pi 4 or 5, 2 GB minimum) sitting at
 The next chapter covers the station scheduler — having the radio carry out timed actions automatically, which pairs naturally with an unattended remote station.
 
 
-# 49. The Station Scheduler
+# 50. The Station Scheduler
 
 *Having the radio carry out timed actions automatically — for nets, skeds, and unattended operation.*
 
@@ -6439,7 +6568,7 @@ The scheduler shines on a station you're not sitting at. Combined with remote po
 The next chapter covers Operating Profiles — one-click saved frequency-and-mode setups for the spots you visit most.
 
 
-# 50. Operating Profiles
+# 51. Operating Profiles
 
 *One-click saved setups that jump the radio to a favorite frequency and mode in an instant.*
 
@@ -6554,7 +6683,7 @@ Operating profiles are a deliberately simple tool, and it helps to know their ed
 The next chapter covers Alerts — rules that watch the radio's meters and warn you on-screen, by phone, or by voice the moment a value crosses a limit you set.
 
 
-# 51. Alerts (Meter Watch Rules)
+# 52. Alerts (Meter Watch Rules)
 
 *Rules that watch a radio meter and warn you — on screen, on your phone, or out loud — the moment a value crosses a limit you set.*
 
@@ -6688,7 +6817,7 @@ Near the bottom of the window is a box labeled **Alerts fired this session**. Ea
 The next chapter covers Backup and Restore — saving your settings and logs to a single file you can keep safe or move to another computer.
 
 
-# 52. Backup and Restore
+# 53. Backup and Restore
 
 *Save your settings, logs, reference files, decoded text, and recordings into one ZIP file, and bring them all back later.*
 
@@ -6802,7 +6931,7 @@ When Overwrite is off and the backup holds a file you already have, the status l
 The next chapter covers the Voice Keyer — recording spoken messages and sending them with one click — after which the reference chapters begin.
 
 
-# 53. The Voice Keyer
+# 54. The Voice Keyer
 
 *Record spoken messages once — your CQ call, a contest exchange, a quick 73 — and send any of them with a single click.*
 
@@ -6922,7 +7051,7 @@ Each message's recording is an ordinary **WAV** sound file saved on your own com
 The next chapter covers the FT8 Traffic monitor — a live view of what WSJT-X is hearing on the band.
 
 
-# 54. The FT8 Traffic Monitor
+# 55. The FT8 Traffic Monitor
 
 *See the live FT8 decodes from WSJT-X right inside IcomRigControl — who is calling CQ, their grid and country, the real frequency, and how strong they are.*
 
@@ -7034,7 +7163,7 @@ FT8 works differently from voice: in WSJT-X your radio's dial stays parked on a 
 The next chapter covers the Band Map — the DX spots laid out by frequency around your dial.
 
 
-# 55. The Band Map
+# 56. The Band Map
 
 *See the DX spots laid out by frequency around your dial — who is where on the band right now — and click any of them to jump straight there.*
 
@@ -7149,7 +7278,7 @@ A band map is only useful if it shows who is on the band **now**, so spots don't
 The next chapter covers ICS Forms — turning your contact log into the standard emergency-communications paperwork (ICS 309, ICS 214, and ICS 213).
 
 
-# 56. ICS Forms (Emergency-Communications Paperwork)
+# 57. ICS Forms (Emergency-Communications Paperwork)
 
 *Turn your contact log into the standard incident forms — the ICS 309 Communications Log and the ICS 214 Activity Log — and compose an ICS 213 General Message, then save each as a text file or spreadsheet to print or hand in.*
 
@@ -7296,7 +7425,7 @@ Two buttons on the right save whatever the Preview shows:
 The next chapter covers Net Control — running a directed net, taking check-ins, and turning the roster into these same ICS forms.
 
 
-# 57. Net Control
+# 58. Net Control
 
 *Run a directed net from one window — take check-ins, track who has priority traffic, call stations in turn, and hand the whole net over as a finished ICS form.*
 
@@ -7432,7 +7561,7 @@ Click **Start new net (clear roster)** to wipe the roster and restart the net's 
 The next chapter covers the Radiogram window — composing and logging formal National Traffic System messages.
 
 
-# 58. Radiogram (NTS)
+# 59. Radiogram (NTS)
 
 *Write, count, and keep formal National Traffic System messages — the standard radiogram — with the word count figured for you and the preamble laid out to the ARRL standard.*
 
@@ -7571,7 +7700,7 @@ Click **Save…** on any logged message to write it to a plain-text file whereve
 The next chapter covers Go-Kit Banks — named, portable sets of channels you carry into the field.
 
 
-# 59. Go-Kit Banks
+# 60. Go-Kit Banks
 
 *Keep a named set of channels ready for each place you operate — the county net, SKYWARN, Field Day — jump to any of them with one click, share the whole set as a file, and move frequencies to and from an ICS 217A radio-resource worksheet.*
 
@@ -7718,7 +7847,7 @@ To remove a single channel, click **Delete** on its row. To remove a whole bank,
 The next chapter begins the reference section, starting with the complete Settings reference.
 
 
-# 60. Settings Reference
+# 61. Settings Reference
 
 *Every setting in the Settings window, what it does, and what to enter — in one place.*
 
@@ -7892,7 +8021,7 @@ All settings are kept in a single file, **settings.json**, in **Documents → Ic
 The next chapter is a consolidated Troubleshooting & FAQ covering the whole program.
 
 
-# 61. Troubleshooting & FAQ
+# 62. Troubleshooting & FAQ
 
 *The whole program's common problems and questions, gathered in one place.*
 
@@ -7996,7 +8125,7 @@ Find the area your problem falls under and scan its entries — each is a sympto
 The next chapter is a glossary of the ham-radio and program terms used throughout this manual.
 
 
-# 62. Glossary
+# 63. Glossary
 
 *Plain-language definitions of the ham-radio and program terms used in this manual.*
 
@@ -8112,7 +8241,7 @@ The entries are grouped by subject so related terms sit together. Each definitio
 The next chapter covers keyboard and navigation — how to get around the program by keyboard and mouse.
 
 
-# 63. Keyboard & Navigation Reference
+# 64. Keyboard & Navigation Reference
 
 *How to get around the program — honestly, what the keyboard does and doesn't do.*
 
@@ -8205,7 +8334,7 @@ Because the program uses standard UI controls, it inherits your operating system
 The next chapter covers where the program keeps its files, and how to back them up.
 
 
-# 64. Files, Folders & Backups
+# 65. Files, Folders & Backups
 
 *Where the program keeps everything, and how to keep it safe.*
 
@@ -8301,7 +8430,7 @@ A complete backup is simple: copy the whole **Documents → IcomRigControl** fol
 The final chapter lists the open-source components the program is built on, and the credits.
 
 
-# 65. Licenses & Credits
+# 66. Licenses & Credits
 
 *The open-source components the program is built on, the services it uses, and the acknowledgments.*
 

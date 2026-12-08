@@ -1285,6 +1285,15 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     }
 
     [RelayCommand]
+    private void OpenMqtt()
+    {
+        var vm = new MqttViewModel(_transceiver, _radioModel, _settingsService);
+        var window = new Views.MqttWindow { DataContext = vm };
+        window.Closed += async (_, _) => await vm.DisposeAsync();
+        window.Show();
+    }
+
+    [RelayCommand]
     private void OpenCompanionLauncher()
     {
         var vm = new CompanionLauncherViewModel(_settingsService);

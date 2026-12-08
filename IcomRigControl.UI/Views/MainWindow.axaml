@@ -199,6 +199,7 @@
                     <MenuItem Header="Rig Server" Command="{Binding OpenRigServerCommand}"/>
                     <MenuItem Header="Companion Programs" Command="{Binding OpenCompanionLauncherCommand}"/>
                     <MenuItem Header="Winlink" Command="{Binding OpenWinlinkCommand}"/>
+                    <MenuItem Header="Home Assistant (MQTT)" Command="{Binding OpenMqttCommand}"/>
                 </MenuItem>
 
                 <MenuItem Header="TOOLS &amp; SETUP">

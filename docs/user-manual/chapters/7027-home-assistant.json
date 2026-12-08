@@ -1,0 +1,285 @@
+{
+  "order": 7027,
+  "title": "Home Assistant (Show and Control the Radio From Your Smart Home)",
+  "subtitle": "Publish the radio's live status to Home Assistant over MQTT, and let Home Assistant change mode and key the transmitter — safely.",
+  "in_this_chapter": [
+    "What this feature is for",
+    "What you need before you start",
+    "Opening the window",
+    "The settings, one by one",
+    "Connecting for the first time",
+    "What appears in Home Assistant",
+    "Using it in dashboards and automations",
+    "Transmit safety still applies",
+    "A word about security",
+    "Running it on a Raspberry Pi",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "In a nutshell",
+        "text": "This feature puts your radio into **Home Assistant** — the popular free smart-home program — so you can see its frequency, signal, and other meters on a wall dashboard or your phone, and even change mode or key the transmitter from an automation. Open the **Home Assistant (MQTT)** window from the **REMOTE** menu, type the address of your **MQTT** broker (usually the computer running Home Assistant, port **1883**), and click **Connect**. The radio shows up in Home Assistant on its own, with no files to edit. Keep the window open while Home Assistant is using the radio."
+      }
+    },
+    {
+      "h1": "What This Feature Is For"
+    },
+    {
+      "p": "**Home Assistant** is a widely used, free, open-source program for running a smart home — lights, sensors, thermostats, and dashboards, often on a small computer or a Raspberry Pi that is always on. Many hams already run it. This feature lets your radio join that world as just another device."
+    },
+    {
+      "p": "The link is made with **Message Queuing Telemetry Transport (MQTT)** — a simple, lightweight messaging system that smart-home gadgets use to publish their status and receive commands. A central program called an **MQTT broker** (most commonly the free **Mosquitto** add-on that installs inside Home Assistant) passes those messages around. IcomRigControl connects to that broker, publishes the radio's live status, and listens for commands coming back."
+    },
+    {
+      "p": "The clever part is **MQTT Discovery**: IcomRigControl announces each piece of the radio to Home Assistant in the exact form Home Assistant expects, so the radio appears automatically as a device with named sensors and controls. You do not edit any Home Assistant configuration files, and you do not write any code."
+    },
+    {
+      "p": "With the radio in Home Assistant you can, for example, show its frequency and signal strength on a kitchen tablet, flash a light when the transmitter keys up, have a dashboard button switch the radio to a calling frequency, or log supply voltage over time on a graph."
+    },
+    {
+      "h1": "What You Need Before You Start"
+    },
+    {
+      "bullets": [
+        "**Home Assistant**, already set up and running on your network (on its own box, a Raspberry Pi, or a computer).",
+        "**An MQTT broker** reachable on your network. The easiest is the **Mosquitto broker** add-on inside Home Assistant (install it from Home Assistant's **Settings > Add-ons** store, then start it). Any other MQTT broker works too.",
+        "**The MQTT integration** turned on in Home Assistant (**Settings > Devices & services > Add integration > MQTT**), pointed at that broker. This is what makes discovered devices appear.",
+        "**The broker's address** — the **Internet Protocol (IP) address** of the computer running it, such as **192.168.1.50** — and, if your broker requires one, a **username and password**."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "Not sure of the broker address?",
+        "text": "If Mosquitto runs inside Home Assistant, the broker address is simply the address of your Home Assistant machine. You can find that in Home Assistant under **Settings > System > Network**, or it may be a name like **homeassistant.local**. The port is almost always **1883**."
+      }
+    },
+    {
+      "h1": "Opening The Window"
+    },
+    {
+      "p": "On the main dashboard, open the **REMOTE** menu and click **Home Assistant (MQTT)**. A window titled **Home Assistant (MQTT)** opens. At the top is a short explanation. Below that is a settings panel with the broker address, port, username, password, station name, base topic, and discovery prefix. Under the settings are the **Connect** and **Disconnect** buttons and a green **● Connected** indicator. A panel lists exactly what will appear in Home Assistant, and a green status line runs along the bottom."
+    },
+    {
+      "screenshot": "The Home Assistant (MQTT) window: the broker address and port boxes, username and password, station name, base topic and discovery prefix, the Connect and Disconnect buttons, the 'what shows up in Home Assistant' panel, and the status line."
+    },
+    {
+      "h1": "The Settings, One By One"
+    },
+    {
+      "p": "Here is every box in the window and what to put in it. Most people only need to fill in the broker address and, if their broker asks for one, a username and password — everything else has a sensible default."
+    },
+    {
+      "table": {
+        "headers": [
+          "Setting",
+          "What it is",
+          "What it means / what to do"
+        ],
+        "rows": [
+          [
+            "**Broker address**",
+            "A text box.",
+            "The address of the computer running your MQTT broker. Type its real IP address, for example **192.168.1.50**, or a name such as **homeassistant.local**. Do not type the words shown as a hint — put your own value."
+          ],
+          [
+            "**Port**",
+            "A number box, default **1883**.",
+            "The network port the broker listens on. **1883** is the standard MQTT port and is almost always correct. Change it only if you know your broker uses a different one."
+          ],
+          [
+            "**Username**",
+            "A text box.",
+            "The broker login name, if it requires one. Leave it blank if your broker allows anonymous connections. For Mosquitto in Home Assistant, this is usually a Home Assistant user you created for it."
+          ],
+          [
+            "**Password**",
+            "A hidden text box.",
+            "The matching password, if any. It is stored on this computer only (see 'A Word About Security'). Leave blank if the broker needs none."
+          ],
+          [
+            "**Station name**",
+            "A text box (optional).",
+            "A short name that labels the radio's device in Home Assistant, such as **shack** or **ic705**. Leave it blank to use this computer's own name. Letters, numbers, and dashes only — anything else is turned into an underscore."
+          ],
+          [
+            "**Base topic**",
+            "A text box, default **icomrigcontrol**.",
+            "The first part of the MQTT message addresses IcomRigControl uses. The default is fine. Change it only if it would clash with something else on your broker."
+          ],
+          [
+            "**Discovery prefix**",
+            "A text box, default **homeassistant**.",
+            "Must match the 'discovery prefix' set in Home Assistant's MQTT integration — which is **homeassistant** unless you changed it. Leave it alone unless you know you changed it in Home Assistant."
+          ]
+        ],
+        "widths": [
+          1.9,
+          1.6,
+          3.0
+        ]
+      }
+    },
+    {
+      "h1": "Connecting For The First Time"
+    },
+    {
+      "steps": [
+        "Make sure your MQTT broker is running and the MQTT integration is set up in Home Assistant (see 'What You Need Before You Start').",
+        "In IcomRigControl, connect to your radio as usual and confirm the frequency reads correctly.",
+        "Open the **Home Assistant (MQTT)** window from the **REMOTE** menu.",
+        "Type your broker's **Broker address** (for example **192.168.1.50**) and check the **Port** is **1883**.",
+        "If your broker needs a login, fill in **Username** and **Password**. Otherwise leave them blank.",
+        "Optionally type a **Station name** so the device has a friendly label in Home Assistant.",
+        "Click **Connect**. The status line turns green and reads that the radio is published, and the **● Connected** indicator appears.",
+        "Switch to Home Assistant and open **Settings > Devices & services > MQTT**. A new device named **IcomRigControl (your station name)** appears, with the radio's sensors and controls under it.",
+        "When you are finished, click **Disconnect**, or simply close the window (closing it disconnects)."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "Keep the window open while in use.",
+        "text": "The radio stays in Home Assistant only while this window is open. **Closing the window disconnects**, and Home Assistant then shows the radio as **unavailable** until you connect again. Leave the window open (minimized is fine) for as long as you want Home Assistant to see the radio."
+      }
+    },
+    {
+      "h1": "What Appears In Home Assistant"
+    },
+    {
+      "p": "Once connected, Home Assistant shows a single device for the radio with the following items (called 'entities' in Home Assistant). Five are read-only displays; two can also control the radio."
+    },
+    {
+      "table": {
+        "headers": [
+          "Entity",
+          "Type",
+          "What it shows / does"
+        ],
+        "rows": [
+          [
+            "**Frequency**",
+            "Sensor (read-only).",
+            "The current receive frequency in megahertz, such as **14.074000**."
+          ],
+          [
+            "**Signal**",
+            "Sensor (read-only).",
+            "The received signal strength in decibels relative to a milliwatt (dBm), from the S-meter."
+          ],
+          [
+            "**SWR**",
+            "Sensor (read-only).",
+            "The **Standing Wave Ratio (SWR)** — how well the antenna is matched — read while transmitting."
+          ],
+          [
+            "**Power output**",
+            "Sensor (read-only).",
+            "Transmit power as a percentage of full output."
+          ],
+          [
+            "**Supply voltage**",
+            "Sensor (read-only).",
+            "The radio's supply voltage in volts."
+          ],
+          [
+            "**Mode**",
+            "Selector (shows and sets).",
+            "The current mode (USB, LSB, CW, RTTY, FM, and so on). Picking a new one changes the radio's mode."
+          ],
+          [
+            "**Transmit (PTT)**",
+            "Switch (shows and sets).",
+            "Whether the radio is transmitting. Turning it on keys the transmitter (**Push-To-Talk, PTT**); turning it off unkeys it — subject to the safety rules below."
+          ]
+        ],
+        "widths": [
+          1.7,
+          1.5,
+          3.3
+        ]
+      }
+    },
+    {
+      "p": "The values update live as you tune and operate the radio, so a Home Assistant dashboard tracks the real dial within about a second."
+    },
+    {
+      "h1": "Using It In Dashboards And Automations"
+    },
+    {
+      "p": "Because the radio is now ordinary Home Assistant entities, you use them exactly like any other. A few ideas:"
+    },
+    {
+      "bullets": [
+        "Put the **Frequency**, **Signal**, and **SWR** sensors on a dashboard card so you can glance at the band from another room or your phone.",
+        "Make an automation that flashes a lamp or sends a phone notification when the **Transmit (PTT)** switch turns on — a simple 'on air' light.",
+        "Add a dashboard button that sets **Mode** to **USB** and (with the radio's own controls) jumps to a favorite net frequency.",
+        "Graph **Supply voltage** over time to watch a battery during portable or emergency operation."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "The Mode selector and Transmit switch reflect reality.",
+        "text": "If something changes the radio's mode — you, or another program — the **Mode** selector in Home Assistant follows it. And if Home Assistant asks to key the transmitter but keying is blocked (see below), the **Transmit** switch snaps back to **off**, so the dashboard never lies about whether the radio is actually on the air."
+      }
+    },
+    {
+      "h1": "Transmit Safety Still Applies"
+    },
+    {
+      "p": "Commands from Home Assistant pass through IcomRigControl's own radio code — they do not reach the radio directly — so every transmit protection still works."
+    },
+    {
+      "bullets": [
+        "If **Receive-Only (TX Inhibit)** is on (the big red banner on the dashboard), Home Assistant turning the **Transmit** switch on is **refused** — IcomRigControl will not key, and the switch returns to off.",
+        "If the **SWR guard** trips, transmit is cut off exactly as it would be for a local transmission."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "Watch-only mode.",
+        "text": "If you want Home Assistant to see the radio but never key it, leave **Receive-Only (TX Inhibit)** on. The sensors and the **Mode** selector keep working; only keying is locked out."
+      }
+    },
+    {
+      "h1": "A Word About Security"
+    },
+    {
+      "callout": {
+        "kind": "warning",
+        "label": "Anyone who can reach your broker can control the radio.",
+        "text": "MQTT does not, by itself, protect the messages. Anyone who can connect to your broker and knows the topics could retune your radio and key your transmitter. Run your broker on a network you control — your own home network or a Virtual Private Network (VPN) — and give it a **username and password** rather than allowing anonymous access. Do not expose your broker directly to the internet."
+      }
+    },
+    {
+      "p": "Your broker password is saved on this computer in the program's settings file (settings.json), which is kept out of the project's shared code. Even so, treat it like any other password and use a broker only on a trusted network."
+    },
+    {
+      "h1": "Running It On A Raspberry Pi"
+    },
+    {
+      "p": "This feature uses a fully managed MQTT library with no special system parts, so it runs on every platform IcomRigControl supports, including a Raspberry Pi. If your station computer is a Pi running the full IcomRigControl window, open the **Home Assistant (MQTT)** window there and connect exactly as above. This is a natural fit when Home Assistant and the radio share one always-on Pi in the shack."
+    },
+    {
+      "h1": "Troubleshooting"
+    },
+    {
+      "bullets": [
+        "**\"It says it could not connect.\"** Check the **Broker address** and **Port** are right (usually the Home Assistant machine and **1883**). Make sure the broker (for example the Mosquitto add-on) is actually running. If the broker needs a login, fill in **Username** and **Password**. The status line shows the broker's own error message to help.",
+        "**\"It connects, but nothing shows up in Home Assistant.\"** The MQTT **integration** must be set up in Home Assistant (**Settings > Devices & services**), not just the broker add-on. Also confirm the **Discovery prefix** here matches the one in Home Assistant's MQTT integration — both should be **homeassistant** unless you changed it.",
+        "**\"The radio shows as unavailable in Home Assistant.\"** Either this window is closed (reopen it and click **Connect**), or the connection dropped. Reconnecting republishes everything.",
+        "**\"The Transmit switch flips back to off by itself.\"** Keying was refused on purpose — **Receive-Only (TX Inhibit)** is on, or the **SWR guard** tripped. Turn off Receive-Only if you want Home Assistant to transmit, and fix any antenna problem behind an SWR trip.",
+        "**\"Two of my radios both show as the same device.\"** Give each one a different **Station name** so each gets its own device in Home Assistant.",
+        "**\"The frequency lags a moment behind the real dial.\"** That is normal refresh timing — it catches up within about a second and is not an error.",
+        "**\"I changed a setting but it did not take effect.\"** Settings are applied when you **Connect**. Click **Disconnect**, change the value, then **Connect** again."
+      ]
+    },
+    {
+      "p": "The next chapter covers the Band DVR — recording and rewinding the radio so you can replay what you just heard."
+    }
+  ]
+}

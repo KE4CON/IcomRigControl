@@ -59,6 +59,26 @@ public class MeterDecoderTests
         Assert.Equal(0.0, result);
     }
 
+    // Po meter (15 11) is NON-LINEAR, identical on all three radios:
+    // 0000=0%, 0143=50%, 0213=100%. Grounded on all three CI-V references.
+    [Theory]
+    [InlineData(new byte[] { 0x00, 0x00 }, 0.0)]
+    [InlineData(new byte[] { 0x01, 0x43 }, 50.0)]   // raw 143 = 50%
+    [InlineData(new byte[] { 0x02, 0x13 }, 100.0)]  // raw 213 = 100%
+    [InlineData(new byte[] { 0x02, 0x55 }, 100.0)]  // above 213 stays 100%
+    public void DecodePower_MatchesNonLinearScale(byte[] data, double expected)
+        => Assert.Equal(expected, MeterDecoder.DecodePower(data), precision: 0);
+
+    // ALC meter (15 13): 0000=Minimum, 0120=Maximum (identical on all three). The old
+    // raw/255 formula read full-scale ALC (raw 120) as only ~47%.
+    [Theory]
+    [InlineData(new byte[] { 0x00, 0x00 }, 0.0)]
+    [InlineData(new byte[] { 0x00, 0x60 }, 50.0)]   // raw 60 = half of max(120)
+    [InlineData(new byte[] { 0x01, 0x20 }, 100.0)]  // raw 120 = Maximum
+    [InlineData(new byte[] { 0x02, 0x55 }, 100.0)]  // above 120 stays 100%
+    public void DecodeAlc_MaxesAt120(byte[] data, double expected)
+        => Assert.Equal(expected, MeterDecoder.DecodeAlc(data), precision: 0);
+
     [Fact]
     public void DecodeSwr_ZeroRaw_Is1to1()
     {
@@ -73,33 +93,65 @@ public class MeterDecoderTests
         Assert.True(result >= 9.0);
     }
 
-    // The IC-705/IC-7300 CI-V reference gives the Vd-meter scale as 0000=0 V, 0075=5 V,
-    // 0241=16 V — i.e. 16 V is reached at raw 241, not 255. These pin the grounded points.
+    // Vd meter (15 15) is MODEL-SPECIFIC. IC-705 (battery): 0000=0 V, 0075=5 V, 0241=16 V.
+    // Both profiles reach 16 V at raw 241. Grounded on all three CI-V references.
     [Fact]
-    public void DecodeVoltage_Raw241_Is16Volts()
+    public void DecodeVoltage_Ic705_Raw75_Is5Volts()
+        => Assert.Equal(5.0, MeterDecoder.DecodeVoltage(new byte[] { 0x00, 0x75 }, MeterProfile.Ic705), precision: 1);
+
+    [Fact]
+    public void DecodeVoltage_Ic705_Raw241_Is16Volts()
+        => Assert.Equal(16.0, MeterDecoder.DecodeVoltage(new byte[] { 0x02, 0x41 }, MeterProfile.Ic705), precision: 1);
+
+    // IC-7300 family (PSU): 0000=0 V, 0013=10 V, 0241=16 V. The 0-10 V band is compressed
+    // into raw 0-13, so raw 13 reads 10 V (where the IC-705 would read ~0.9 V).
+    [Fact]
+    public void DecodeVoltage_Ic7300_Raw13_Is10Volts()
+        => Assert.Equal(10.0, MeterDecoder.DecodeVoltage(new byte[] { 0x00, 0x13 }, MeterProfile.Ic7300Family), precision: 1);
+
+    [Fact]
+    public void DecodeVoltage_Ic7300_Raw241_Is16Volts()
+        => Assert.Equal(16.0, MeterDecoder.DecodeVoltage(new byte[] { 0x02, 0x41 }, MeterProfile.Ic7300Family), precision: 1);
+
+    [Fact]
+    public void DecodeVoltage_Models_DifferAtRaw13()
     {
-        var result = MeterDecoder.DecodeVoltage(new byte[] { 0x02, 0x41 }); // 241
-        Assert.Equal(16.0, result, precision: 1);
+        var v705 = MeterDecoder.DecodeVoltage(new byte[] { 0x00, 0x13 }, MeterProfile.Ic705);     // ~0.86 V
+        var v7300 = MeterDecoder.DecodeVoltage(new byte[] { 0x00, 0x13 }, MeterProfile.Ic7300Family); // 10 V
+        Assert.True(v7300 - v705 > 8.0, $"models should differ sharply at raw 13 (705={v705}, 7300={v7300})");
     }
 
     [Fact]
-    public void DecodeVoltage_Raw75_Is5Volts()
+    public void DecodeVoltage_BothModels_ZeroRaw_IsZeroVolts()
     {
-        var result = MeterDecoder.DecodeVoltage(new byte[] { 0x00, 0x75 }); // 75
-        Assert.Equal(5.0, result, precision: 1);
+        Assert.Equal(0.0, MeterDecoder.DecodeVoltage(new byte[] { 0x00, 0x00 }, MeterProfile.Ic705), precision: 1);
+        Assert.Equal(0.0, MeterDecoder.DecodeVoltage(new byte[] { 0x00, 0x00 }, MeterProfile.Ic7300Family), precision: 1);
     }
 
+    // Id meter (15 16) is MODEL-SPECIFIC. IC-705 (QRP): 0000=0 A, 0121=2 A, 0241=4 A.
     [Fact]
-    public void DecodeVoltage_ZeroRaw_IsZeroVolts()
-    {
-        var result = MeterDecoder.DecodeVoltage(new byte[] { 0x00, 0x00 });
-        Assert.Equal(0.0, result, precision: 1);
-    }
+    public void DecodeCurrent_Ic705_Raw121_Is2Amps()
+        => Assert.Equal(2.0, MeterDecoder.DecodeCurrent(new byte[] { 0x01, 0x21 }, MeterProfile.Ic705), precision: 1);
 
     [Fact]
-    public void DecodeCurrent_MaxRaw_Is25Amps()
+    public void DecodeCurrent_Ic705_Raw241_Is4Amps()
+        => Assert.Equal(4.0, MeterDecoder.DecodeCurrent(new byte[] { 0x02, 0x41 }, MeterProfile.Ic705), precision: 1);
+
+    // IC-7300 family (100 W): 0000=0 A, 0097=10 A, 0146=15 A, 0241=25 A.
+    [Fact]
+    public void DecodeCurrent_Ic7300_Raw97_Is10Amps()
+        => Assert.Equal(10.0, MeterDecoder.DecodeCurrent(new byte[] { 0x00, 0x97 }, MeterProfile.Ic7300Family), precision: 1);
+
+    [Fact]
+    public void DecodeCurrent_Ic7300_Raw241_Is25Amps()
+        => Assert.Equal(25.0, MeterDecoder.DecodeCurrent(new byte[] { 0x02, 0x41 }, MeterProfile.Ic7300Family), precision: 1);
+
+    // The old single raw/255*25 formula read a full-scale IC-705 (raw 241) as ~23.6 A; the
+    // model-aware decode now correctly reads 4 A — a large, honesty-critical difference.
+    [Fact]
+    public void DecodeCurrent_Ic705_FullScale_IsNot25Amps()
     {
-        var result = MeterDecoder.DecodeCurrent(new byte[] { 0x02, 0x55 });
-        Assert.Equal(25.0, result, precision: 0);
+        var a = MeterDecoder.DecodeCurrent(new byte[] { 0x02, 0x41 }, MeterProfile.Ic705);
+        Assert.True(a < 5.0, $"IC-705 full-scale Id must be ~4 A, got {a}");
     }
 }

@@ -8,6 +8,28 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-08
 
+### Correct meter readings — the voltage and current meters are now right for each radio
+
+The supply-voltage (Vd) and drain-current (Id) meters are **calibrated differently on each
+radio**, and the program had been using one formula for all of them — so some readings were
+wrong. This came out of a top-to-bottom check of Icom's own CI-V command tables for all three
+radios (IC-7300, IC-7300MK2, IC-705). The reason is physical: the **IC-705** is a 10-watt radio
+that runs on a battery, so its meters read a small range (battery volts up to 16 V, current up
+to about 4 A). The **IC-7300 and IC-7300MK2** are 100-watt radios on a power supply, so their
+meters read a different range (the useful 10–16 V band, and current up to about 25 A). The
+program now picks the right scale for whichever radio you selected. Before this, a full-current
+reading on the IC-705 showed about 23 A instead of 4 A, and the IC-7300's voltage read several
+volts low.
+
+The same check also found two scale errors that were wrong on **all three** radios and are now
+fixed: the **power (Po) meter** is not a straight line (half power is reached partway up the
+scale), and the **ALC meter** reaches its maximum partway up the scale too — both had been read
+as if they ran the full way, so power read low and ALC read very low. The good news from the
+check: apart from these meters, every command the program sends is **identical** across all three
+radios, so the program's one shared command set is correct — only the meter calibration needed to
+be made radio-specific. Grounded byte-for-byte against all three official CI-V references. _(PR
+#111)_
+
 ### Scope span now stays in sync with the radio (correct axis labels either way)
 
 The frequency numbers across the top of the waterfall — and where a click lands when you

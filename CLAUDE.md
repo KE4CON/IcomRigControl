@@ -546,6 +546,29 @@ RS-BA1 section was wrong (an earlier un-grounded assumption). Making span + ref-
 program* (not just synced/read) is a pending user decision, NOT yet built. Fixed mode (edge freqs via the
 27 00 stream / 27 1E) is still not handled — the axis assumes Center mode; a Fixed-mode axis is a separate
 follow-up. User Manual ch.2010 block updated. Suite 1419 green.
+CROSS-MODEL CI-V AUDIT (2026-12-08) — the user asked, during the scope-span work, for an exhaustive
+check that the IC-7300, IC-7300MK2 and IC-705 really share the one CI-V command table the code uses
+(the code switches only the CI-V address: 7300=0x94, MK2=0xB6, 705=0xA4). Verified byte-by-byte against
+ALL THREE primary references, rendered from the real PDFs and read, NOT assumed: the IC-705 CI-V Reference,
+the IC-7300MK2 CI-V Reference (icomuk.co.uk link is DEAD now — got it from northcom.se sample_id 724), and
+the original IC-7300 Full Manual §19 (both the icomuk + k-state copies are DEAD — got it from rigreference.com;
+the 2016 full manual carries the CI-V table on pp.154-161/165). RESULT: every shared command/sub the program
+sends is IDENTICAL on all three — frequency/mode 03-06, VFO/mem 07/08, split 0F, step 10, att 11, levels 14
+(01-19), functions 16 (02-50), tones 1B, PTT 1C, power 18, and the WHOLE scope set 27 (00 waveform / 10 on-off /
+11 output / 14 center-fix 2-byte / 15 span 6-byte / 16 edge / 19 ref-level / 1A sweep / 1D VBW / 1E fixed-edge)
+is byte-identical. 705-only D-STAR (1F/20/22) + GPS (23, 1A 05 02xx) are correctly gated by IsIc705 so they
+can never reach a 7300/MK2. The ONE genuine model difference found: the Vd and Id METER CALIBRATION scales
+differ (the IC-705 is a 10 W battery/QRP radio, the 7300/MK2 are 100 W desk radios on a PSU):
+  Vd (15 15): 705 = 0000=0V/0075=5V/0241=16V (linear);  7300 & MK2 = 0000=0V/0013=10V/0241=16V (compressed low).
+  Id (15 16): 705 = 0000=0A/0121=2A/0241=4A;             7300 & MK2 = 0000=0A/0097=10A/0146=15A/0241=25A.
+  (S-meter 15 02, Po 15 11, SWR 15 12, ALC 15 13 are identical on all three; COMP 15 14 top end differs trivially.)
+RESOLUTION (own PR, meter-scaling-models): MeterDecoder is now MODEL-AWARE — a CivEngine MeterProfile {Ic705,
+Ic7300Family} selects the Vd/Id breakpoints, and Transceiver maps its RadioModel to it. ALSO fixed two UNIVERSAL
+meter bugs the audit exposed (same wrong formula on all three): Po (15 11) is non-linear 0/143=50%/213=100% — was
+linear raw/255; and ALC (15 13) maxes at raw 120 not 255 — was raw/255 (under-read ~2.1x). New DecodePower +
+DecodeAlc; DecodeVoltage/DecodeCurrent now take a MeterProfile. This RETIRES the long-standing "meter scaling
+pending / shares the IC-7300 decoder" caveat for the formulas themselves; only the final on-air confirmation on
+each real radio remains (hardware session). Grounding PDFs saved under the session scratchpad. [[cross-model-civ-audit]]
 RADIO MODEL BADGE at the top of the main window — IMPLEMENTED 2026-12-04 (user asked for the
 selected model to be shown "at the top of the program … so people know they're using the program
 for the correct model"). MainWindowViewModel.RadioModelName (set once at construction from

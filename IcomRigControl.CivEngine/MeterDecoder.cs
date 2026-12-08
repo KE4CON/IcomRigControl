@@ -1,9 +1,27 @@
 namespace IcomRigControl.CivEngine;
 
 /// <summary>
+/// Which radio's meter calibration to apply. The S-meter, Po, SWR and ALC scales are
+/// byte-for-byte identical across the IC-7300, IC-7300MK2 and IC-705 (verified against
+/// all three CI-V references), but the supply-voltage (Vd) and drain-current (Id) meters
+/// differ by model: the IC-705 is a 10 W battery/QRP radio (Vd 0-16 V linear, Id 0-4 A),
+/// while the IC-7300 and IC-7300MK2 are 100 W desk radios on a power supply (Vd compressed
+/// into the 10-16 V operating region, Id 0-25 A). Grounded on the three references, not
+/// assumed — see the cross-model audit notes in CLAUDE.md.
+/// </summary>
+public enum MeterProfile
+{
+    /// IC-705 (battery/QRP) Vd and Id scales.
+    Ic705,
+    /// IC-7300 and IC-7300MK2 (desk/100 W) Vd and Id scales.
+    Ic7300Family,
+}
+
+/// <summary>
 /// Decodes raw CI-V meter level bytes (2-byte BCD, 00 00 to 02 55) into real-world units.
-/// All IC-7300 meters (S-meter, power, SWR, ALC, Vd, Id) share this same 0-255 raw scale
-/// but map to different physical ranges.
+/// All meters share the same 0-255 raw transport scale but map to different physical ranges,
+/// and several of those ranges are non-linear and/or model-specific. Every mapping below is
+/// grounded on the official IC-7300 / IC-7300MK2 / IC-705 CI-V references.
 /// </summary>
 public static class MeterDecoder
 {
@@ -16,16 +34,34 @@ public static class MeterDecoder
         return hi * 100 + lo;
     }
 
-    /// S-meter: 0-255 raw maps to S0-S9+60dB. Approximate dBm using standard S-unit steps (6dB/S-unit).
+    /// Piecewise-linear interpolation across a radio's published calibration breakpoints.
+    /// Values at or beyond the first/last breakpoint clamp to that breakpoint's value.
+    /// Breakpoints must be sorted ascending by raw.
+    private static double Piecewise(int raw, (int raw, double val)[] pts)
+    {
+        if (raw <= pts[0].raw) return pts[0].val;
+        if (raw >= pts[^1].raw) return pts[^1].val;
+        for (int i = 0; i < pts.Length - 1; i++)
+        {
+            var (r0, v0) = pts[i];
+            var (r1, v1) = pts[i + 1];
+            if (raw >= r0 && raw <= r1)
+            {
+                double t = (raw - r0) / (double)(r1 - r0);
+                return v0 + t * (v1 - v0);
+            }
+        }
+        return pts[^1].val;
+    }
+
+    /// S-meter (15 02): 0-255 raw maps to S0-S9+60dB. Identical on all three radios
+    /// (0000=S0, 0120=S9, 0241=S9+60dB). dBm anchors on the universal S9 = -73 dBm
+    /// standard, 6 dB per S-unit, so S0 = -127 dBm and S9+60dB = -13 dBm. (The raw->S-unit
+    /// breakpoints are the hardware-specific part; the S-unit->dBm mapping is the IARU
+    /// standard.)
     public static (int sUnit, double dBm) DecodeSMeter(ReadOnlySpan<byte> data)
     {
         int raw = DecodeRawLevel(data);
-        // IC-7300: 0=S0, 120=S9, 241=S9+60dB (per Icom S-meter calibration table).
-        // dBm anchors on the universal S9 = -73 dBm standard, 6 dB per S-unit,
-        // so S0 = -127 dBm and S9+60dB = -13 dBm. (The raw->S-unit breakpoints
-        // are the hardware-specific part; the S-unit->dBm mapping is the IARU
-        // standard.) Previously the anchor was inverted, yielding physically
-        // impossible positive dBm for received signals.
         if (raw <= 120)
         {
             int sUnit = (int)Math.Round(raw / 120.0 * 9);
@@ -40,27 +76,38 @@ public static class MeterDecoder
         }
     }
 
-    /// RF power / ALC / SWR-raw: 0-255 maps to 0-100% linear.
-    public static double DecodePercent(ReadOnlySpan<byte> data)
-    {
-        int raw = DecodeRawLevel(data);
-        return Math.Clamp(raw / 255.0 * 100.0, 0, 100);
-    }
+    /// Po / RF power-output meter (15 11): NON-LINEAR, identical on all three radios —
+    /// 0000=0%, 0143=50%, 0213=100% (and flat at 100% above raw 213). The earlier linear
+    /// raw/255 formula under-read power badly (e.g. raw 213 read 84% instead of 100%).
+    public static double DecodePower(ReadOnlySpan<byte> data)
+        => Piecewise(DecodeRawLevel(data),
+            new (int, double)[] { (0, 0.0), (143, 50.0), (213, 100.0), (255, 100.0) });
 
-    /// SWR meter: 0-255 raw maps to SWR ratio 1.0-infinity (Icom's non-linear SWR scale).
-    /// Approximation per Icom's published curve: raw 0=1.0, raw 48=1.5, raw 80=2.0, raw 120=3.0, raw 240=infinity(clamped to 10.0 for display)
+    /// ALC meter (15 13): 0000=Minimum, 0120=Maximum — identical on all three radios.
+    /// Reported as 0-100% of the meter's maximum. The earlier raw/255 formula under-read
+    /// ALC by ~2.1x (full-scale ALC at raw 120 read 47% instead of 100%).
+    public static double DecodeAlc(ReadOnlySpan<byte> data)
+        => Piecewise(DecodeRawLevel(data),
+            new (int, double)[] { (0, 0.0), (120, 100.0), (255, 100.0) });
+
+    /// Generic linear 0-100% for level read-backs that genuinely span 0000-0255 linearly
+    /// (e.g. noise-reduction / noise-blanker level). Kept for those callers; NOT for the
+    /// Po or ALC meters (which are non-linear — use DecodePower / DecodeAlc).
+    public static double DecodePercent(ReadOnlySpan<byte> data)
+        => Math.Clamp(DecodeRawLevel(data) / 255.0 * 100.0, 0, 100);
+
+    /// SWR meter (15 12): 0-255 raw maps to the SWR ratio on Icom's non-linear curve,
+    /// identical on all three radios (raw 0=1.0, 48=1.5, 80=2.0, 120=3.0, 170=5.0,
+    /// 240=10.0+). Clamped to 10.0 for display at the high end.
     public static double DecodeSwr(ReadOnlySpan<byte> data)
     {
         int raw = DecodeRawLevel(data);
         if (raw <= 0) return 1.0;
         if (raw >= 240) return 10.0;
-
-        // Piecewise linear approximation across Icom's known reference points
         (int raw, double swr)[] points =
         {
             (0, 1.0), (48, 1.5), (80, 2.0), (120, 3.0), (170, 5.0), (240, 10.0)
         };
-
         for (int i = 0; i < points.Length - 1; i++)
         {
             var (r0, s0) = points[i];
@@ -74,20 +121,30 @@ public static class MeterDecoder
         return 10.0;
     }
 
-    /// Supply voltage (Vd): grounded on the IC-705/IC-7300 CI-V reference Vd-meter scale
-    /// (0000 = 0 V, 0075 = 5 V, 0241 = 16 V — i.e. 16 V at raw 241, NOT at 255), so volts =
-    /// raw × 16 / 241. On the IC-705 running on its battery pack this is the battery voltage
-    /// (the meter caps near 16 V). Verified against the reference, not assumed.
-    public static double DecodeVoltage(ReadOnlySpan<byte> data)
+    /// Supply-voltage (Vd) meter (15 15), MODEL-SPECIFIC:
+    ///  - IC-705 (battery/QRP): 0000=0 V, 0075=5 V, 0241=16 V — essentially linear.
+    ///  - IC-7300 / IC-7300MK2 (PSU): 0000=0 V, 0013=10 V, 0241=16 V — the 0-10 V region is
+    ///    compressed into raw 0-13 and the useful 10-16 V operating band fills the rest.
+    /// The old single raw*16/241 formula was right only for the IC-705; on the 7300/MK2 it
+    /// read a ~13.8 V supply as ~10 V. Grounded on all three CI-V references.
+    public static double DecodeVoltage(ReadOnlySpan<byte> data, MeterProfile profile)
     {
         int raw = DecodeRawLevel(data);
-        return raw * 16.0 / 241.0;
+        return profile == MeterProfile.Ic705
+            ? Piecewise(raw, new (int, double)[] { (0, 0.0), (75, 5.0), (241, 16.0) })
+            : Piecewise(raw, new (int, double)[] { (0, 0.0), (13, 10.0), (241, 16.0) });
     }
 
-    /// Current draw (Id): 0-255 raw maps to 0-25A per IC-7300 spec.
-    public static double DecodeCurrent(ReadOnlySpan<byte> data)
+    /// Drain-current (Id) meter (15 16), MODEL-SPECIFIC:
+    ///  - IC-705 (battery/QRP): 0000=0 A, 0121=2 A, 0241=4 A.
+    ///  - IC-7300 / IC-7300MK2 (100 W): 0000=0 A, 0097=10 A, 0146=15 A, 0241=25 A.
+    /// The old raw/255*25 formula read a full-scale IC-705 (raw 241) as ~23.6 A instead of
+    /// 4 A. Grounded on all three CI-V references.
+    public static double DecodeCurrent(ReadOnlySpan<byte> data, MeterProfile profile)
     {
         int raw = DecodeRawLevel(data);
-        return raw / 255.0 * 25.0;
+        return profile == MeterProfile.Ic705
+            ? Piecewise(raw, new (int, double)[] { (0, 0.0), (121, 2.0), (241, 4.0) })
+            : Piecewise(raw, new (int, double)[] { (0, 0.0), (97, 10.0), (146, 15.0), (241, 25.0) });
     }
 }

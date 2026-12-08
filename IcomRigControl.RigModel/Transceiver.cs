@@ -13,6 +13,7 @@ public class Transceiver : IAsyncDisposable
     private readonly CivFrameBuilder _builder;
     private readonly CivFrameParser _parser;
     private readonly byte _radioAddress;
+    private readonly MeterProfile _meterProfile;
 
     private CancellationTokenSource? _pollCts;
     private Task? _pollTask;
@@ -128,6 +129,11 @@ public class Transceiver : IAsyncDisposable
             RadioModel.IC705 => CivCommands.Addr705,
             _ => CivCommands.Addr7300
         };
+        // The Vd/Id meter scales differ between the battery/QRP IC-705 and the
+        // desk/100 W IC-7300 family — see MeterProfile and the cross-model audit.
+        _meterProfile = model == RadioModel.IC705
+            ? MeterProfile.Ic705
+            : MeterProfile.Ic7300Family;
         _builder = new CivFrameBuilder(_radioAddress);
         _parser = new CivFrameParser();
 
@@ -782,7 +788,7 @@ public class Transceiver : IAsyncDisposable
                 break;
 
             case CivCommands.ReadMeter when frame.SubCommand == CivCommands.MeterPower:
-                RfPowerPercent = MeterDecoder.DecodePercent(frame.Data);
+                RfPowerPercent = MeterDecoder.DecodePower(frame.Data);
                 break;
 
             case CivCommands.ReadMeter when frame.SubCommand == CivCommands.MeterSwr:
@@ -790,15 +796,15 @@ public class Transceiver : IAsyncDisposable
                 break;
 
             case CivCommands.ReadMeter when frame.SubCommand == CivCommands.MeterAlc:
-                AlcLevel = MeterDecoder.DecodePercent(frame.Data);
+                AlcLevel = MeterDecoder.DecodeAlc(frame.Data);
                 break;
 
             case CivCommands.ReadMeter when frame.SubCommand == CivCommands.MeterVd:
-                SupplyVoltage = MeterDecoder.DecodeVoltage(frame.Data);
+                SupplyVoltage = MeterDecoder.DecodeVoltage(frame.Data, _meterProfile);
                 break;
 
             case CivCommands.ReadMeter when frame.SubCommand == CivCommands.MeterId:
-                CurrentDraw = MeterDecoder.DecodeCurrent(frame.Data);
+                CurrentDraw = MeterDecoder.DecodeCurrent(frame.Data, _meterProfile);
                 break;
 
             case CivCommands.MemorySetMenu when frame.SubCommand == CivCommands.PowerSourceSub:

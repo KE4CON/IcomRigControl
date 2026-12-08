@@ -164,6 +164,11 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     private readonly Dictionary<byte, ToggleControlViewModel> _toggleBySub = new();
     private readonly Dictionary<byte, SteppedControlViewModel> _steppedBySub = new();
     private ToggleControlViewModel? _attenuatorToggle;
+    private ToggleControlViewModel? _splitToggle;
+
+    /// FM CTCSS tone-frequency pickers (repeater TX tone and RX tone squelch).
+    public ToneFrequencyViewModel? RepeaterToneVm { get; private set; }
+    public ToneFrequencyViewModel? ToneSquelchVm { get; private set; }
 
     /// Whether the collapsible radio-controls drawer is shown. Collapsed by default
     /// so the waterfall is the hero on open; the user opens the drawer when they
@@ -283,6 +288,8 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
             });
         _transceiver.AttenuatorChanged += (_, on) =>
             Dispatcher.UIThread.Post(() => _attenuatorToggle?.SetFromValue(on));
+        _transceiver.SplitChanged += (_, on) =>
+            Dispatcher.UIThread.Post(() => _splitToggle?.SetFromValue(on));
 
         BuildControls();
 
@@ -653,6 +660,11 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
         Level(RxLevels, CivCommands.SqlLevel, "Squelch", 0, 100, "%");
         Level(RxLevels, CivCommands.NrLevel, "NR level", 0, 100, "%");
         Level(RxLevels, CivCommands.NbLevel, "NB level", 0, 100, "%");
+        // Passband/notch position controls read 0=CCW..128=center..255=CW, so show them
+        // centered on 0 (−50 full-left … +50 full-right).
+        Level(RxLevels, CivCommands.PbtInner, "PBT 1", -50, 50, "");
+        Level(RxLevels, CivCommands.PbtOuter, "PBT 2", -50, 50, "");
+        Level(RxLevels, CivCommands.NotchPosition, "Notch pos", -50, 50, "");
 
         Level(TxLevels, CivCommands.RfPower, "RF power", 0, 100, "%");
         Level(TxLevels, CivCommands.MicGain, "Mic gain", 0, 100, "%");
@@ -660,6 +672,11 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
         Level(TxLevels, CivCommands.MonitorLevel, "Monitor", 0, 100, "%");
         Level(TxLevels, CivCommands.CwSpeed, "CW speed", 6, 48, "wpm");
         Level(TxLevels, CivCommands.CwPitch, "CW pitch", 300, 900, "Hz");
+        // CW break-in delay maps raw 0..255 to 2.0..13.0 dot-lengths (IC-705 reference).
+        Level(TxLevels, CivCommands.BreakInDelay, "BK-IN delay", 2, 13, "");
+        Level(TxLevels, CivCommands.VoxGain, "VOX gain", 0, 100, "%");
+        Level(TxLevels, CivCommands.AntiVoxGain, "Anti-VOX", 0, 100, "%");
+        Level(TxLevels, CivCommands.BacklightLevel, "Backlight", 0, 100, "%");
 
         void Toggle(string label, byte sub)
         {
@@ -677,11 +694,18 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
         Toggle("VOX", CivCommands.FuncVox);
         Toggle("TPF", CivCommands.FuncTwinPeak);
         Toggle("Dial lock", CivCommands.FuncDialLock);
+        Toggle("Tone", CivCommands.FuncRepeaterTone);   // repeater (TX) CTCSS tone on/off
+        Toggle("TSQL", CivCommands.FuncToneSquelch);    // tone squelch (RX) on/off
 
         // Attenuator is command 11, not a command-16 function, so it gets its own setter.
         _attenuatorToggle = new ToggleControlViewModel("ATT 20dB", null,
             on => _transceiver.SetAttenuatorAsync(on));
         FunctionToggles.Add(_attenuatorToggle);
+
+        // Split is command 0F (not a command-16 function); own setter + optimistic state.
+        _splitToggle = new ToggleControlViewModel("Split", null,
+            on => _transceiver.SetSplitAsync(on));
+        FunctionToggles.Add(_splitToggle);
 
         var preamp = new SteppedControlViewModel("Preamp", CivCommands.FuncPreamp,
             new (byte, string)[]
@@ -704,6 +728,32 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
             v => _transceiver.SetFunctionAsync(CivCommands.FuncAgc, v));
         SteppedControls.Add(agc);
         _steppedBySub[CivCommands.FuncAgc] = agc;
+
+        // IF filter select (FIL1/2/3). SetFilterAsync re-sends the current mode with the
+        // chosen filter byte (command 06 carries mode+filter together). Read-back comes via
+        // the mode reply, not a function read, so this is NOT registered in _steppedBySub.
+        var filter = new SteppedControlViewModel("Filter", 0xFF,
+            new (byte, string)[] { (1, "FIL1"), (2, "FIL2"), (3, "FIL3") },
+            v => _transceiver.SetFilterAsync(v));
+        SteppedControls.Add(filter);
+
+        // CW break-in (16 47): OFF / Semi / Full.
+        var breakIn = new SteppedControlViewModel("BK-IN", CivCommands.FuncBreakIn,
+            new (byte, string)[]
+            {
+                (CivCommands.BreakInOff, "OFF"),
+                (CivCommands.BreakInSemi, "SEMI"),
+                (CivCommands.BreakInFull, "FULL"),
+            },
+            v => _transceiver.SetFunctionAsync(CivCommands.FuncBreakIn, v));
+        SteppedControls.Add(breakIn);
+        _steppedBySub[CivCommands.FuncBreakIn] = breakIn;
+
+        // FM CTCSS tone frequencies (1B 00 repeater / 1B 01 tone squelch) — pickers.
+        RepeaterToneVm = new ToneFrequencyViewModel("Repeater tone",
+            hz => _transceiver.SetRepeaterToneFrequencyAsync(hz));
+        ToneSquelchVm = new ToneFrequencyViewModel("TSQL tone",
+            hz => _transceiver.SetToneSquelchFrequencyAsync(hz));
     }
 
     /// Nudge the frequency by a number of tuning steps (the tuning dial calls this

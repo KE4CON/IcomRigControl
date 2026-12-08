@@ -8,6 +8,25 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-08
 
+### Full radio-control parity — every CI-V control now in the panel
+
+The main-window **Radio Controls drawer** now mirrors every radio front-panel/menu control that
+the radio exposes to computer control (CI-V). On top of the controls already there, this adds:
+
+- **Receive sliders:** PBT 1 / PBT 2 (twin passband tuning) and the manual-notch position.
+- **Transmit sliders:** CW break-in delay, VOX gain, anti-VOX, and the display backlight.
+- **Function switches:** repeater **Tone**, **TSQL** tone squelch, and **Split**.
+- **Stepped controls:** **Filter** (FIL1 / FIL2 / FIL3) and CW **break-in** (OFF / Semi / Full).
+- **FM TONES panel:** two CTCSS tone-frequency pickers (the standard 50-tone set) for the
+  repeater tone and tone squelch.
+
+The only radio settings the program still can't reach are the ones Icom didn't put on CI-V —
+mainly the **spectrum scope's reference level and span**, which stay on the radio. New control
+frames are byte-correct against the IC-705/IC-7300 reference; the less-common ones are still
+pending confirmation on live hardware (if one misbehaves, set it on the radio and let us know).
+All three supported radios (IC-7300, IC-7300MK2, IC-705) share the same CI-V control set, so one
+panel serves them all. 3 new tests. _(PR #109)_
+
 ### RX audio equalizer and notch (shape the receive sound, kill a whistle)
 
 A new **RX Audio EQ / Notch** window (DECODE & KEYER menu) processes the radio's receive audio

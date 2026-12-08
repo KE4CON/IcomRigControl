@@ -112,4 +112,55 @@ public class RadioControlsTransceiverTests
         await Task.Delay(50);
         Assert.False(tx.AttenuatorOn);
     }
+
+    [Fact]
+    public async Task SetSplitAsync_SendsCommand0F_CachesState_AndRaisesEvent()
+    {
+        var transport = new FakeCivTransport();
+        var tx = new Transceiver(transport, RadioModel.IC7300);
+        await tx.ConnectAsync();
+
+        bool? raised = null;
+        tx.SplitChanged += (_, on) => raised = on;
+
+        await tx.SetSplitAsync(true);
+        // FE FE 94 E0 0F 01 FD
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x0F, 0x01, 0xFD },
+                     transport.WrittenFrames.Last());
+        Assert.True(tx.SplitOn);
+        Assert.Equal(true, raised);
+
+        await tx.SetSplitAsync(false);
+        // FE FE 94 E0 0F 00 FD
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x0F, 0x00, 0xFD },
+                     transport.WrittenFrames.Last());
+        Assert.False(tx.SplitOn);
+        Assert.Equal(false, raised);
+    }
+
+    [Fact]
+    public async Task SetRepeaterToneFrequencyAsync_Sends1B00_WithCtcssBcd()
+    {
+        var transport = new FakeCivTransport();
+        var tx = new Transceiver(transport, RadioModel.IC7300);
+        await tx.ConnectAsync();
+
+        await tx.SetRepeaterToneFrequencyAsync(88.5);
+        // FE FE 94 E0 1B 00 00 08 85 FD  (88.5 Hz -> 00 08 85 per the IC-705 reference)
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x1B, 0x00, 0x00, 0x08, 0x85, 0xFD },
+                     transport.WrittenFrames.Last());
+    }
+
+    [Fact]
+    public async Task SetToneSquelchFrequencyAsync_Sends1B01_WithCtcssBcd()
+    {
+        var transport = new FakeCivTransport();
+        var tx = new Transceiver(transport, RadioModel.IC7300);
+        await tx.ConnectAsync();
+
+        await tx.SetToneSquelchFrequencyAsync(100.0);
+        // FE FE 94 E0 1B 01 00 10 00 FD  (100.0 Hz -> 00 10 00 per the IC-705 reference)
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x1B, 0x01, 0x00, 0x10, 0x00, 0xFD },
+                     transport.WrittenFrames.Last());
+    }
 }

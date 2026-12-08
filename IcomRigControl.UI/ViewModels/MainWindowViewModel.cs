@@ -1252,6 +1252,18 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     }
 
     [RelayCommand]
+    private void OpenRxAudio()
+    {
+        var vm = new RxAudioViewModel(_settingsService);
+        var window = new Views.RxAudioWindow
+        {
+            DataContext = vm
+        };
+        window.Closed += async (_, _) => await vm.DisposeAsync();
+        window.Show();
+    }
+
+    [RelayCommand]
     private void OpenSstvReceive()
     {
         var sstvViewModel = new SstvReceiveViewModel(_settingsService);

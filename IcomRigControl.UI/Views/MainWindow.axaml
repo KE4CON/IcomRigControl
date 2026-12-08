@@ -176,6 +176,7 @@
                     <MenuItem Header="WSPR Transmit" Command="{Binding OpenWsprTransmitCommand}"/>
                     <MenuItem Header="Keyer" Command="{Binding OpenCwKeyerCommand}"/>
                     <MenuItem Header="Voice Keyer" Command="{Binding OpenVoiceKeyerCommand}"/>
+                    <MenuItem Header="RX Audio EQ / Notch" Command="{Binding OpenRxAudioCommand}"/>
                     <MenuItem Header="D-STAR" Command="{Binding OpenDStarCommand}"
                               IsVisible="{Binding IsIc705}"/>
                     <MenuItem Header="GPS / D-PRS" Command="{Binding OpenGpsDPrsCommand}"

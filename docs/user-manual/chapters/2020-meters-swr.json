@@ -95,6 +95,6 @@
       "**\"Supply voltage sags a lot on transmit.\"** Your power supply or DC wiring may be undersized for the current the radio draws at full power — check the Current Draw reading against your supply's rating.",
       "**\"The S-meter seems stuck.\"** It follows what you're tuned to; on a dead-quiet frequency it rests at the noise floor. Tune to a known signal (or watch the waterfall) to confirm it responds."
     ]},
-    {"p": "The next chapter covers transmitting itself — push-to-talk, powering the radio on and off remotely, and the master Receive-Only switch that all of this safety depends on."}
+    {"p": "The next chapter stays on the receive side: shaping the audio you hear with a software equalizer and silencing a tuning whistle with a notch — all without touching the radio."}
   ]
 }

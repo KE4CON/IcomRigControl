@@ -758,10 +758,123 @@ The Supply Voltage and Current Draw readings are most useful when you're running
 - **"Supply voltage sags a lot on transmit."** Your power supply or DC wiring may be undersized for the current the radio draws at full power — check the Current Draw reading against your supply's rating.
 - **"The S-meter seems stuck."** It follows what you're tuned to; on a dead-quiet frequency it rests at the noise floor. Tune to a known signal (or watch the waterfall) to confirm it responds.
 
+The next chapter stays on the receive side: shaping the audio you hear with a software equalizer and silencing a tuning whistle with a notch — all without touching the radio.
+
+
+# 7. RX Audio — Equalizer and Notch
+
+*Shape the receive audio to your ears and silence a tuning whistle, all in software.*
+
+> **In a nutshell** — Open **RX Audio EQ / Notch** from the **DECODE & KEYER** menu, pick your radio's USB audio as the input, and click **Start**. Three sliders — **Low**, **Mid**, **High** — let you shape the tone of what you hear, and the **Notch** removes a single annoying whistle. Turn on **Auto** and the notch finds the whistle for you. None of this touches the radio or goes on the air — it only changes the sound coming out of your computer.
+
+
+## What This Window Is For
+
+Sometimes a signal is perfectly readable but just unpleasant to listen to: too bassy, too tinny, or spoiled by a steady high-pitched tone (a 'heterodyne', the whistle you get when another carrier is near the one you're listening to). This window lets you fix that in software, using your computer, without reaching for the radio's own menus.
+
+It does two jobs. First, a three-band **equalizer (EQ)** — a tone control that boosts or cuts the low, middle, and high parts of the sound, exactly like the bass and treble knobs on a stereo. Second, a **notch** — a very narrow filter that removes one single pitch, so a whistle vanishes while voices and code carry on untouched. The term **equalizer (EQ)** just means 'tone shaper'; you'll see 'EQ' used for it from here on.
+
+> **This is separate from the radio's own filters.** — Your IC-7300, IC-7300MK2, or IC-705 already has its own noise reduction, noise blanker, and notch built in (reachable from the Radio Controls drawer on the main window). The RX Audio window does NOT replace or change those — it works on the audio *after* it reaches the computer. You can use one, the other, or both together, whatever sounds best.
+
+
+## Receive-Only — It Never Transmits
+
+Everything in this window happens on the receive side. It listens to the audio coming from the radio and plays a reshaped version out of your computer's speakers or headphones. It has no push-to-talk, it cannot key the radio, and it cannot change anything inside the radio. You can experiment with every control freely, even with the master **Receive-Only** switch turned on — the worst that can happen is the sound changes.
+
+
+## Opening the Window
+
+1. On the main window, click the **DECODE & KEYER** menu along the top.
+2. Choose **RX Audio EQ / Notch**.
+3. A window titled **RX Audio — EQ & Notch** opens. It stays open alongside the main dashboard, so your meters, waterfall, and controls remain visible.
+
+> _[Figure: The RX Audio window: the Start/Stop/Flatten buttons and input picker across the top, the three tone sliders (Low, Mid, High) in the middle, and the Notch section with its on/Auto toggles and frequency box below]_
+
+
+## Choosing the Radio's Audio as the Input
+
+Before you start, tell the window where the radio's received audio is coming in. This is the same USB sound device the digital-mode decoders use — when the radio is connected by its single Universal Serial Bus (USB) cable, that cable carries the audio as well as the control signals.
+
+1. Find the **Radio audio input** dropdown near the top.
+2. If you have more than one input device, pick the one that is your radio's audio (its name usually includes the radio's name or 'USB Audio CODEC').
+3. If you only have one input, you can leave it on **System default input** and it will work.
+
+Then click **Start**. The status line at the bottom changes to say it is listening, and you should hear the radio's receive audio from your computer, now shaped by whatever the sliders and notch are set to. Click **Stop** to end the monitor.
+
+> **You can only choose the input before Start.** — The input dropdown is locked while the monitor is running, so you can't accidentally yank the audio out from under it. Click **Stop**, change the input, then **Start** again if you need to switch devices.
+
+
+## The Three Tone Sliders (Equalizer)
+
+Three sliders shape the tone. Each one boosts (slide right, a positive number) or cuts (slide left, a negative number) one part of the sound, measured in **decibels (dB)** — the standard unit for 'how much louder or quieter'. The number to the right of each slider shows its current setting; 0 dB means that band is left flat (unchanged).
+
+| Slider | What it affects | Turn it up to… | Turn it down to… |
+| --- | --- | --- | --- |
+| **Low** | The low end (around 300 Hz) — warmth and rumble. | add body to a thin, tinny voice. | cut rumble, hum, and low-frequency noise. |
+| **Mid** | The midrange (around 1 kHz) — where speech and CW sit. | bring a weak voice or code tone forward. | push back a harsh or boxy midrange. |
+| **High** | The high end (around 2.4 kHz) — crispness and hiss. | sharpen a muffled signal so words are clearer. | tame hiss and sharp static crashes. |
+
+The sliders work live — you hear the change as you move them, with no clicks or dropouts. There's no right answer; adjust until the signal is comfortable to listen to. If you've wandered too far and want to start over, click **Flatten EQ** to set all three back to 0 dB.
+
+> **A good starting point for tired ears.** — For a long listening session on voice, a small **Low** cut and a gentle **Mid** boost often makes speech clearer and less fatiguing. For CW (Morse), a narrow signal lives in the midrange — a **Mid** boost with the **High** pulled down can make the code tone stand out from hiss.
+
+
+## The Notch: Killing a Whistle
+
+A **notch** is a very narrow filter that removes a single pitch and leaves everything else alone. Its main use is a **heterodyne** — the steady whistle you hear when another signal's carrier lands close to the one you're listening to. The notch reaches in and silences just that one tone.
+
+1. Turn on the **Notch on** button (it highlights when active).
+2. If you want to set the pitch yourself, make sure **Auto** is off, then type or spin the **Frequency (Hz)** box to match the whistle's pitch until it disappears.
+3. A yellow readout shows where the notch currently sits, e.g. 'Notch at 1000 Hz'.
+
+Because the notch is narrow, it removes the whistle without obviously dulling a voice or losing readable code. If you can still hear a bit of the tone, nudge the frequency up or down a little until it drops away.
+
+
+## Manual Notch Versus Auto
+
+Finding a whistle's exact pitch by hand can be fiddly. The **Auto** button does it for you: while it's on, the window keeps measuring the loudest steady tone in the audio and parks the notch right on it. When a whistle appears, it is caught and removed automatically; the yellow readout updates to show where Auto put the notch (e.g. 'Auto-notch parked at 1480 Hz').
+
+| Mode | When to use it | How to set it |
+| --- | --- | --- |
+| **Manual** | You know the whistle's pitch, or want the notch to stay exactly where you put it. | Turn **Auto** off and set the **Frequency (Hz)** box by hand. |
+| **Auto** | A whistle comes and goes, or its pitch drifts, and you'd rather not chase it. | Turn **Notch on**, then turn **Auto** on — it finds and follows the loudest tone. |
+
+> **Auto chases the loudest steady tone.** — Auto parks on whatever single tone is strongest. On a busy voice signal with no whistle, it may wander, so turn Auto off (or the notch off) when there's nothing to remove. It's at its best when there's one clear, annoying whistle to kill.
+
+
+## Where the Sound Comes Out
+
+The shaped audio plays out of your computer's normal default speakers or headphones — the same ones your computer uses for everything else. There's nothing to set for this; just make sure your computer's own volume is up and the right output is selected in your operating system. The radio's own speaker is independent: if you don't want to hear the radio twice, turn the radio's volume down and listen through the computer.
+
+
+## How It Works Under the Hood
+
+For the curious: the tone shaping and the notch are done with **digital signal processing (DSP)** — math applied to the audio samples as they stream through. Each tone band and the notch are 'biquad' filters built from the standard, widely-used audio-filter formulas, so they behave exactly like the tone and notch controls in professional audio gear. The whole chain runs on your computer, works the same on Windows, macOS, Linux, and the Raspberry Pi, and adds no measurable delay you'd notice in conversation.
+
+
+## Tips
+
+- **Start flat.** Click **Flatten EQ** and listen before you touch anything, so you know what you're changing from.
+- **Small moves.** A few decibels is usually plenty — big boosts can bring up noise along with the signal.
+- **Let Auto handle a drifting whistle.** If a heterodyne wanders in pitch, Auto follows it so you don't have to.
+- **Use it with the radio's DSP, not instead of it.** The radio's noise reduction can quiet the background; this EQ then makes what's left pleasant to hear.
+- **Headphones help.** Tone shaping and a notch are easiest to judge on headphones, where you hear detail the speaker blurs.
+
+
+## Troubleshooting
+
+- **"I clicked Start but hear nothing."** Check that the **Radio audio input** is set to the radio's USB audio, that your computer's output volume is up, and that the radio is actually receiving something. The status line reports if it couldn't open the audio device.
+- **"Could not start' appears."** Another program may already be using the radio's audio input, or the device name changed. Close the other program (or pick the device again) and click Start.
+- **"The notch isn't removing the whistle."** With **Auto** off, the **Frequency (Hz)** box must match the whistle's pitch — nudge it up and down until the tone drops. Or just turn **Auto** on and let it find the tone.
+- **"Auto keeps jumping around."** There's no single strong whistle for it to lock onto, so it chases whatever is loudest. Turn **Auto** off (set the notch by hand) or turn the **Notch** off when there's nothing to remove.
+- **"The audio sounds thin or boomy."** That's the EQ doing its job from a previous session — click **Flatten EQ** to reset all three sliders to 0 dB and start fresh.
+- **"There's a slight echo."** You're hearing both the radio's own speaker and the computer. Turn the radio's volume down and listen through the computer only.
+- **"It works but the input list is empty."** Your computer sees no audio input devices — check that the radio's USB cable is connected and its audio device is installed, then reopen the window.
+
 The next chapter covers transmitting itself — push-to-talk, powering the radio on and off remotely, and the master Receive-Only switch that all of this safety depends on.
 
 
-# 7. Transmitting Safely — PTT, Power, and Receive-Only
+# 8. Transmitting Safely — PTT, Power, and Receive-Only
 
 *Keying the transmitter, powering the radio on and off, and the master switch that blocks all transmit.*
 
@@ -870,7 +983,7 @@ It's worth knowing all the ways IcomRigControl can key the radio, because every 
 The next chapter covers Memory Channels — reading, editing, and writing your radio's stored memory channels in bulk.
 
 
-# 8. Memory Channels — The Bulk Editor
+# 9. Memory Channels — The Bulk Editor
 
 *Read your radio's stored channels onto the computer, edit them all at once, and write them back.*
 
@@ -1035,7 +1148,7 @@ Because the editor lets you work the whole list at once, it's easy to keep a tid
 The next chapter covers the station clock and the 10-minute FCC identification timer that keeps your operating legal.
 
 
-# 9. The Station Clock & FCC 10-Minute ID Timer
+# 10. The Station Clock & FCC 10-Minute ID Timer
 
 *Local and UTC time, a one-click internet time check, and a reminder to identify your station.*
 
@@ -1141,7 +1254,7 @@ In the United States, FCC rule §97.119 requires you to transmit your station id
 That completes the everyday operating controls. The next part of the manual moves into logging — starting with the QSO Logger, where your contacts are recorded.
 
 
-# 10. The QSO Logger
+# 11. The QSO Logger
 
 *Recording every contact you make — the fields, automatic look-ups, contest mode, per-contact audio, and exporting.*
 
@@ -1391,7 +1504,7 @@ Your contacts are saved on your own computer, under your **Documents** folder in
 The next chapter covers setting up callsign look-ups — Callook, HamQTH, and QRZ — so the Lookup button can fill in names and grids for you.
 
 
-# 11. Callsign Lookup
+# 12. Callsign Lookup
 
 *Filling in a station's name, grid, and location automatically from an online directory.*
 
@@ -1517,7 +1630,7 @@ Look-ups never get in the way of logging. If lookup is turned off, you have no i
 The next chapter covers the Awards window — tracking your DXCC entities, grid squares, and Worked All States progress.
 
 
-# 12. Awards Tracking
+# 13. Awards Tracking
 
 *See your progress toward DXCC, Worked All States, and grid-square totals — from your own log and HRD.*
 
@@ -1629,7 +1742,7 @@ The **Refresh** button recounts everything from the current log(s). Click it aft
 The next chapter covers the Grid Map — a world map of every grid square you've worked, and your progress toward VUCC.
 
 
-# 13. Grid Map (VUCC)
+# 14. Grid Map (VUCC)
 
 *A world map of every Maidenhead grid square you've worked — your grid coverage, and progress toward VUCC, at a glance.*
 
@@ -1729,7 +1842,7 @@ If you also run FT8 with WSJT-X, you may use a companion program like **GridTrac
 The next chapter covers Logbook Analytics — statistics and charts drawn from your own contact log.
 
 
-# 14. Logbook Analytics
+# 15. Logbook Analytics
 
 *A dashboard of totals and simple charts drawn from your own station log.*
 
@@ -1883,7 +1996,7 @@ The tiles tell you the size and variety of your station's history; the Operating
 See the QSO Logger chapter for how contacts get into the log, and the Awards chapter for DXCC, Worked All States, and grid-square award tracking that also draws on your Ham Radio Deluxe history.
 
 
-# 15. Logbook of the World (LoTW)
+# 16. Logbook of the World (LoTW)
 
 *Signing and uploading your contacts to ARRL's confirmation system, and seeing which are confirmed.*
 
@@ -1985,7 +2098,7 @@ Because the matching happens on ARRL's servers, nothing about it touches your ra
 The next chapter covers the other logging integrations — Ham Radio Deluxe, N1MM Logger+, and WSJT-X.
 
 
-# 16. Ham Radio Deluxe, N1MM & WSJT-X
+# 17. Ham Radio Deluxe, N1MM & WSJT-X
 
 *Sharing your log with other popular programs — reading HRD, and exchanging contacts over the network.*
 
@@ -2092,7 +2205,7 @@ This chapter is about what the integrations do once they're running. The step-by
 That covers Ham Radio Deluxe, N1MM+, and WSJT-X. The next chapter is for anyone who does not run Ham Radio Deluxe — it shows the other logging programs that work with IcomRigControl, on every operating system, through two open standards.
 
 
-# 17. Using Other Logging Programs
+# 18. Using Other Logging Programs
 
 *You don't have to use Ham Radio Deluxe — IcomRigControl works with almost any logger, on any operating system, through two open standards.*
 
@@ -2293,7 +2406,7 @@ You need two things: your eQSL.cc **username** (this is simply your callsign —
 That completes the logging and external-program chapters. The next chapter opens the digital-modes section, starting with the CW Keyer — sending Morse and voice memories from the program.
 
 
-# 18. The CW Keyer
+# 19. The CW Keyer
 
 *Sending Morse-code messages and voice memories at the click of a button, using the radio's own keyer.*
 
@@ -2412,7 +2525,7 @@ Because the radio sends the Morse at your set speed, everything above comes out 
 The next chapter covers decoding CW you receive — reading Morse on the screen, and the Zero Beat and CW Auto tuning aids.
 
 
-# 19. CW Decode & Zero Beat
+# 20. CW Decode & Zero Beat
 
 *Reading Morse code on the screen, and letting the program tune you exactly onto a signal.*
 
@@ -2507,7 +2620,7 @@ Decoded letters scroll through the main text area as they're copied. Use **Clear
 The next chapter covers the CW Trainer — learning to copy Morse code by sound.
 
 
-# 20. CW Trainer (Learn Morse by Sound)
+# 21. CW Trainer (Learn Morse by Sound)
 
 *A sound-first Morse code copy trainer that plays characters, lets you type what you hear, and scores your copy — the Long Island CW Club way.*
 
@@ -2638,7 +2751,7 @@ The CW Trainer is a focused learning aid, and it is worth being clear about what
 The next chapter covers the CW Send Trainer, which turns things around: it gives you a target, plays its rhythm, and then grades *your* keying by reading it back with the same CW reader the app uses on real signals.
 
 
-# 21. CW Send Trainer (Practice Sending, Graded Strictly)
+# 22. CW Send Trainer (Practice Sending, Graded Strictly)
 
 *Key a Morse target back by hand and have the program's own code reader tell you honestly what it heard.*
 
@@ -2768,7 +2881,7 @@ This is a focused practice tool, and a few things are worth knowing up front so 
 The next chapter covers RTTY — decoding radioteletype and transmitting it from the keyboard.
 
 
-# 22. RTTY Decode & Transmit
+# 23. RTTY Decode & Transmit
 
 *Reading radioteletype, auto-measuring a signal's shift and speed, and typing RTTY on the air.*
 
@@ -2878,7 +2991,7 @@ There are two ways to transmit, for two styles of operating:
 The next chapter covers PSK31 — a narrow, keyboard-to-keyboard digital mode you can decode and transmit right in the program.
 
 
-# 23. PSK31 Digital Mode (Decode and Transmit)
+# 24. PSK31 Digital Mode (Decode and Transmit)
 
 *Reading and sending the popular keyboard-to-keyboard PSK31 chat mode straight off the radio's sound card, with no extra software.*
 
@@ -3007,7 +3120,7 @@ PSK31 decode is a genuine help, but it is not magic. Knowing where it falls shor
 The next chapter covers MT63 — the rugged, wide, 64-tone text mode used for emergency traffic nets.
 
 
-# 24. MT63 Digital Mode (Transmit and Receive)
+# 25. MT63 Digital Mode (Transmit and Receive)
 
 *Sending and reading the rugged 64-tone EMCOMM text mode, straight through the radio's USB sound card with no extra software.*
 
@@ -3140,7 +3253,7 @@ The three bandwidths, each in Short or Long interleave, are the standard MT63 se
 The next chapter covers Feld-Hell — another rugged mode, this one painting letters as a dot picture rather than decoding them as text.
 
 
-# 25. Feld-Hell Digital Mode (Transmit and Receive)
+# 26. Feld-Hell Digital Mode (Transmit and Receive)
 
 *Sending and reading Hellschreiber, the old-fashioned "fuzzy" mode that paints letters as a picture you read by eye.*
 
@@ -3264,7 +3377,7 @@ If you want to keep what you saw, use your operating system's screenshot feature
 That completes Feld-Hell in both directions. Open the Transmit and Receive windows side by side on a Feld-Hell frequency to both send and read a contact.
 
 
-# 26. SSTV Image Mode (Transmit and Receive)
+# 27. SSTV Image Mode (Transmit and Receive)
 
 *Sending still pictures over the air as sound, and receiving incoming pictures that build on the screen line by line.*
 
@@ -3390,7 +3503,7 @@ The **SSTV Receive** window listens to the radio's receive audio, detects the mo
 The next chapter covers WSPR — a tiny beacon mode that reports how far your signal is reaching.
 
 
-# 27. WSPR Transmit (Beacon Your Signal Worldwide)
+# 28. WSPR Transmit (Beacon Your Signal Worldwide)
 
 *Send a tiny beacon and let listening stations all over the world report back where your signal landed and how strong it was.*
 
@@ -3524,7 +3637,7 @@ WSPR reports go to a public website, not back into the app. To see who heard you
 WSPR rounds out the in-app digital modes with a mode built for the quietest signals of all — one you can leave running at a watt and watch reach the other side of the world.
 
 
-# 28. Saving & Printing Decoded Text
+# 29. Saving & Printing Decoded Text
 
 *Keeping a copy of the CW and RTTY you've decoded — and getting it onto paper.*
 
@@ -3646,7 +3759,7 @@ Because every Save makes a new, timestamped file, the Decoded folder gradually f
 That completes Part IV. The next part moves into chasing DX — the DX Cluster, spot alerts, propagation, grey-line timing, and push alerts.
 
 
-# 29. The DX Cluster
+# 30. The DX Cluster
 
 *A live feed of who's on the air where — with one-click tuning, 'new one!' highlighting, and spot posting.*
 
@@ -3770,7 +3883,7 @@ The spots table fills up over a session. **Clear** empties it to start fresh —
 The next chapter goes deeper into the 'new one!' detection — how IcomRigControl decides what's new, and the phone alerts it can send when one appears.
 
 
-# 30. Smart DX Spot Alerts & "New One!" Detection
+# 31. Smart DX Spot Alerts & "New One!" Detection
 
 *How IcomRigControl decides a spot is worth chasing — and tells you the moment one appears.*
 
@@ -3875,7 +3988,7 @@ One subtlety worth understanding: DXCC is counted per entity overall, but many o
 The next chapter covers the Propagation window — the solar and band-condition data that tells you which bands are likely open.
 
 
-# 31. Propagation & Band Conditions
+# 32. Propagation & Band Conditions
 
 *The solar numbers and band outlook that tell you which bands are likely open right now.*
 
@@ -4031,7 +4144,7 @@ Propagation data is most powerful alongside the other tools. Use it to **choose 
 The next chapter covers grey-line timing — using sunrise and sunset to catch the enhanced low-band DX window.
 
 
-# 32. Grey-Line DX Timing
+# 33. Grey-Line DX Timing
 
 *Catching the enhanced propagation window along the sunrise/sunset line.*
 
@@ -4130,7 +4243,7 @@ Click **Refresh** to recompute — for example after you set or change your loca
 The next chapter covers phone push alerts — getting a notification on your phone when something you care about happens, like a new one being spotted.
 
 
-# 33. Phone Push Alerts
+# 34. Phone Push Alerts
 
 *Getting a notification on your phone when a needed country is spotted — even when you're away from the radio.*
 
@@ -4236,7 +4349,7 @@ Because ntfy is just a topic, you can subscribe **more than one device** — you
 That completes the DX and propagation tools so far. The next chapter covers the NCDXF Beacon Monitor — following the international beacon network to see which bands are open.
 
 
-# 34. NCDXF Beacon Monitor (Propagation by Region)
+# 35. NCDXF Beacon Monitor (Propagation by Region)
 
 *Watch 18 worldwide beacon stations take turns on five bands, and let the program show you which parts of the world you can reach right now.*
 
@@ -4407,7 +4520,7 @@ The map window carries the same explanation in a panel at the bottom titled **Wh
 The next chapter covers Satellite Tracking and Doppler auto-tune — predicting amateur-satellite passes and following a bird through the sky.
 
 
-# 35. Satellite Tracking and Doppler Auto-Tune
+# 36. Satellite Tracking and Doppler Auto-Tune
 
 *Predict amateur-satellite passes over your location, see where a bird is in the sky, and let the program keep your receiver tuned through a pass by itself.*
 
@@ -4547,7 +4660,7 @@ The map's coastlines are drawn from public-domain world map data built into the 
 The next chapter opens the APRS, D-STAR & IC-705 section, starting with the HF APRS station — receiving and messaging APRS on the high-frequency bands.
 
 
-# 36. The HF APRS Station
+# 37. The HF APRS Station
 
 *Decoding HF APRS packets off the air, seeing who's beaconing, and exchanging short text messages — all from the radio's receive audio.*
 
@@ -4723,7 +4836,7 @@ Here is what APRS-Command gives you on 2 meters and 70 centimeters that IcomRigC
 The next chapter covers the APRS beacon — sending your own position out over HF, manually or automatically.
 
 
-# 37. The APRS Beacon
+# 38. The APRS Beacon
 
 *Sending your own position out over HF — once by hand, or automatically on a timer.*
 
@@ -4868,7 +4981,7 @@ If you just want to get on HF APRS cleanly the first time, here's a safe startin
 The next chapter covers D-STAR digital voice on the IC-705.
 
 
-# 38. D-STAR (DV) — IC-705 Only
+# 39. D-STAR (DV) — IC-705 Only
 
 *Setting your digital-voice call signs and message, switching to DV mode, and seeing who is calling you — on the IC-705.*
 
@@ -4991,7 +5104,7 @@ A dash (—) in a row means nothing has been received for that field yet. There 
 The next chapter covers GPS and D-PRS on the IC-705 — showing your own position, listing nearby stations' positions, and beaconing your location over D-STAR.
 
 
-# 39. GPS and D-PRS — IC-705 Only
+# 40. GPS and D-PRS — IC-705 Only
 
 *Reading your own GPS fix, seeing other stations' positions over D-STAR, and setting up a position beacon.*
 
@@ -5148,7 +5261,7 @@ The transmit section has four parts, top to bottom. **GPS source** tells the rad
 The next chapter covers the IC-705 battery and power monitor.
 
 
-# 40. IC-705 Battery and Power — IC-705 Only
+# 41. IC-705 Battery and Power — IC-705 Only
 
 *Seeing whether the radio is on external power or its battery pack, watching the live supply voltage, and getting a low-battery warning.*
 
@@ -5249,7 +5362,7 @@ So the window sticks to what the radio truly measures: the source and the voltag
 The next chapter opens the Remote & Networking section with the Rig Server — using this radio from WSJT-X, N1MM+, and other programs over the network.
 
 
-# 41. Rig Server (Use This Radio From WSJT-X, N1MM+, and Other Programs)
+# 42. Rig Server (Use This Radio From WSJT-X, N1MM+, and Other Programs)
 
 *Let other ham programs drive your radio over the network, through IcomRigControl, with nothing extra to install.*
 
@@ -5377,7 +5490,7 @@ Everything that normally protects your radio still works when another program is
 The next chapter covers the Companion Programs window, which can launch your other station programs and point WSJT-X at this rig server for you in one place.
 
 
-# 42. Companion Programs, Sharing One Radio & CAT Port Sharing
+# 43. Companion Programs, Sharing One Radio & CAT Port Sharing
 
 *Running IcomRigControl alongside WSJT-X, N1MM+, Ham Radio Deluxe, and your other station software — and the helpers that make them share one radio.*
 
@@ -5534,7 +5647,7 @@ One more honest point: because all the programs’ traffic and the radio’s rep
 The next chapter covers Winlink — sending and receiving email and forms over the radio, with IcomRigControl driving the Pat engine for you.
 
 
-# 43. Winlink (Radio Email and Forms)
+# 44. Winlink (Radio Email and Forms)
 
 *Send and receive email and ICS/Winlink forms over the radio, with IcomRigControl driving the Pat engine for you.*
 
@@ -5648,7 +5761,7 @@ Because the radio is driven through IcomRigControl's **Computer Aided Transceive
 The next chapter covers the Band DVR — recording and rewinding the radio so you can replay what you just heard.
 
 
-# 44. The Band DVR — Record & Rewind the Radio
+# 45. The Band DVR — Record & Rewind the Radio
 
 *"Who was that? — rewind." Instant replay, continuous recording, automatic per-QSO clips, and a waterfall rewind.*
 
@@ -5776,7 +5889,7 @@ The DVR captures the radio's receive audio through the same USB sound-card conne
 The next chapter covers remote audio — streaming the radio's live audio to and from another computer over the network.
 
 
-# 45. Remote Audio
+# 46. Remote Audio
 
 *Hearing the radio and talking through it over the network — full-duplex live audio between the radio's computer and yours.*
 
@@ -5892,7 +6005,7 @@ Network audio always has some delay (latency) — the time for sound to be captu
 The next chapter covers the phone/tablet web remote — operating the radio from any browser, with nothing to install on the phone.
 
 
-# 46. The Phone / Tablet Web Remote
+# 47. The Phone / Tablet Web Remote
 
 *Operate the radio from any phone or tablet browser — nothing to install, just open a web page.*
 
@@ -6005,7 +6118,7 @@ For an always-available web remote, run it from the headless server on the Raspb
 The next chapter covers operating over the network with the remote CI-V control link — the foundation the audio and web features build on.
 
 
-# 47. Operating Over the Network
+# 48. Operating Over the Network
 
 *Running a full IcomRigControl against a radio that lives on another computer — the remote CI-V control link.*
 
@@ -6140,7 +6253,7 @@ The intended deployment is a Raspberry Pi (a Pi 4 or 5, 2 GB minimum) sitting at
 The next chapter covers the station scheduler — having the radio carry out timed actions automatically, which pairs naturally with an unattended remote station.
 
 
-# 48. The Station Scheduler
+# 49. The Station Scheduler
 
 *Having the radio carry out timed actions automatically — for nets, skeds, and unattended operation.*
 
@@ -6260,7 +6373,7 @@ The scheduler shines on a station you're not sitting at. Combined with remote po
 The next chapter covers Operating Profiles — one-click saved frequency-and-mode setups for the spots you visit most.
 
 
-# 49. Operating Profiles
+# 50. Operating Profiles
 
 *One-click saved setups that jump the radio to a favorite frequency and mode in an instant.*
 
@@ -6375,7 +6488,7 @@ Operating profiles are a deliberately simple tool, and it helps to know their ed
 The next chapter covers Alerts — rules that watch the radio's meters and warn you on-screen, by phone, or by voice the moment a value crosses a limit you set.
 
 
-# 50. Alerts (Meter Watch Rules)
+# 51. Alerts (Meter Watch Rules)
 
 *Rules that watch a radio meter and warn you — on screen, on your phone, or out loud — the moment a value crosses a limit you set.*
 
@@ -6509,7 +6622,7 @@ Near the bottom of the window is a box labeled **Alerts fired this session**. Ea
 The next chapter covers Backup and Restore — saving your settings and logs to a single file you can keep safe or move to another computer.
 
 
-# 51. Backup and Restore
+# 52. Backup and Restore
 
 *Save your settings, logs, reference files, decoded text, and recordings into one ZIP file, and bring them all back later.*
 
@@ -6623,7 +6736,7 @@ When Overwrite is off and the backup holds a file you already have, the status l
 The next chapter covers the Voice Keyer — recording spoken messages and sending them with one click — after which the reference chapters begin.
 
 
-# 52. The Voice Keyer
+# 53. The Voice Keyer
 
 *Record spoken messages once — your CQ call, a contest exchange, a quick 73 — and send any of them with a single click.*
 
@@ -6743,7 +6856,7 @@ Each message's recording is an ordinary **WAV** sound file saved on your own com
 The next chapter covers the FT8 Traffic monitor — a live view of what WSJT-X is hearing on the band.
 
 
-# 53. The FT8 Traffic Monitor
+# 54. The FT8 Traffic Monitor
 
 *See the live FT8 decodes from WSJT-X right inside IcomRigControl — who is calling CQ, their grid and country, the real frequency, and how strong they are.*
 
@@ -6855,7 +6968,7 @@ FT8 works differently from voice: in WSJT-X your radio's dial stays parked on a 
 The next chapter covers the Band Map — the DX spots laid out by frequency around your dial.
 
 
-# 54. The Band Map
+# 55. The Band Map
 
 *See the DX spots laid out by frequency around your dial — who is where on the band right now — and click any of them to jump straight there.*
 
@@ -6970,7 +7083,7 @@ A band map is only useful if it shows who is on the band **now**, so spots don't
 The next chapter covers ICS Forms — turning your contact log into the standard emergency-communications paperwork (ICS 309, ICS 214, and ICS 213).
 
 
-# 55. ICS Forms (Emergency-Communications Paperwork)
+# 56. ICS Forms (Emergency-Communications Paperwork)
 
 *Turn your contact log into the standard incident forms — the ICS 309 Communications Log and the ICS 214 Activity Log — and compose an ICS 213 General Message, then save each as a text file or spreadsheet to print or hand in.*
 
@@ -7117,7 +7230,7 @@ Two buttons on the right save whatever the Preview shows:
 The next chapter covers Net Control — running a directed net, taking check-ins, and turning the roster into these same ICS forms.
 
 
-# 56. Net Control
+# 57. Net Control
 
 *Run a directed net from one window — take check-ins, track who has priority traffic, call stations in turn, and hand the whole net over as a finished ICS form.*
 
@@ -7253,7 +7366,7 @@ Click **Start new net (clear roster)** to wipe the roster and restart the net's 
 The next chapter covers the Radiogram window — composing and logging formal National Traffic System messages.
 
 
-# 57. Radiogram (NTS)
+# 58. Radiogram (NTS)
 
 *Write, count, and keep formal National Traffic System messages — the standard radiogram — with the word count figured for you and the preamble laid out to the ARRL standard.*
 
@@ -7392,7 +7505,7 @@ Click **Save…** on any logged message to write it to a plain-text file whereve
 The next chapter covers Go-Kit Banks — named, portable sets of channels you carry into the field.
 
 
-# 58. Go-Kit Banks
+# 59. Go-Kit Banks
 
 *Keep a named set of channels ready for each place you operate — the county net, SKYWARN, Field Day — jump to any of them with one click, share the whole set as a file, and move frequencies to and from an ICS 217A radio-resource worksheet.*
 
@@ -7539,7 +7652,7 @@ To remove a single channel, click **Delete** on its row. To remove a whole bank,
 The next chapter begins the reference section, starting with the complete Settings reference.
 
 
-# 59. Settings Reference
+# 60. Settings Reference
 
 *Every setting in the Settings window, what it does, and what to enter — in one place.*
 
@@ -7713,7 +7826,7 @@ All settings are kept in a single file, **settings.json**, in **Documents → Ic
 The next chapter is a consolidated Troubleshooting & FAQ covering the whole program.
 
 
-# 60. Troubleshooting & FAQ
+# 61. Troubleshooting & FAQ
 
 *The whole program's common problems and questions, gathered in one place.*
 
@@ -7817,7 +7930,7 @@ Find the area your problem falls under and scan its entries — each is a sympto
 The next chapter is a glossary of the ham-radio and program terms used throughout this manual.
 
 
-# 61. Glossary
+# 62. Glossary
 
 *Plain-language definitions of the ham-radio and program terms used in this manual.*
 
@@ -7933,7 +8046,7 @@ The entries are grouped by subject so related terms sit together. Each definitio
 The next chapter covers keyboard and navigation — how to get around the program by keyboard and mouse.
 
 
-# 62. Keyboard & Navigation Reference
+# 63. Keyboard & Navigation Reference
 
 *How to get around the program — honestly, what the keyboard does and doesn't do.*
 
@@ -8026,7 +8139,7 @@ Because the program uses standard UI controls, it inherits your operating system
 The next chapter covers where the program keeps its files, and how to back them up.
 
 
-# 63. Files, Folders & Backups
+# 64. Files, Folders & Backups
 
 *Where the program keeps everything, and how to keep it safe.*
 
@@ -8122,7 +8235,7 @@ A complete backup is simple: copy the whole **Documents → IcomRigControl** fol
 The final chapter lists the open-source components the program is built on, and the credits.
 
 
-# 64. Licenses & Credits
+# 65. Licenses & Credits
 
 *The open-source components the program is built on, the services it uses, and the acknowledgments.*
 

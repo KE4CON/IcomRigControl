@@ -8,6 +8,26 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-08
 
+### RX audio equalizer and notch (shape the receive sound, kill a whistle)
+
+A new **RX Audio EQ / Notch** window (DECODE & KEYER menu) processes the radio's receive audio
+in software, on the computer, and plays the shaped result to the PC speakers:
+
+- A **three-band equalizer** (Low / Mid / High, ±12 dB) to tailor the receive tone, with a
+  **Flatten EQ** button to reset to flat.
+- A **notch** that removes a single steady tone (a heterodyne / tuning whistle) while leaving
+  voices and code untouched — set the frequency by hand, or turn on **Auto** and it finds the
+  loudest whistle and parks the notch on it, following it if it drifts.
+
+Everything is **receive-only**: it shapes only what you hear, never touches the radio's own
+filters, and never transmits. Controls are live (sliders re-shape the running audio with no
+restart), settings persist, and it works on every platform including the Raspberry Pi.
+
+Under the hood: standard biquad filters (the canonical RBJ "Audio EQ Cookbook" peaking/notch
+formulas — grounded, not invented) in a pure, unit-tested `RxAudioEqualizer`; the auto-notch
+finds the dominant tone with a Goertzel passband sweep (`DominantTone`); a resilient
+`RxAudioProcessorService` wires capture → shaping → playback. 11 new tests. _(PR #108)_
+
 ### Spectrum trace with Peak Hold, Persistence, and Markers
 
 The main-window spectrum scope gained a live **spectrum trace** above the waterfall — a single

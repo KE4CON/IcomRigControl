@@ -1956,6 +1956,13 @@ status panel; "Compose form" opens Pat's web GUI in the built-in browser pane); 
 - PdfPig 0.1.9 (Services) — pure-managed (MIT) PDF reader, used by Ics205Importer to read a
   fillable ICS-205 PDF's AcroForm fields. Fully managed like Concentus, so it runs on the Pi.
   Added 2026-12-02 for the ICS-205 import feature.
+- Whisper.net 1.9.1 + Whisper.net.Runtime 1.9.1 (Services) — offline speech-to-text for Wave 5c
+  per-QSO transcription. Whisper.net is the managed wrapper; the CPU Runtime carries the native
+  whisper.cpp libs and its NuGet page lists win/mac/linux incl. linux-arm64 + linux-arm, so it
+  runs on the Pi (needs glibc >= 2.31 / libstdc++6, which Pi OS Bookworm has). Deliberately NOT
+  Whisper.net.AllRuntimes (that drags in CUDA/Vulkan/CoreML/OpenVINO — x64-only GPU bloat we
+  don't want). The ggml model is downloaded once to Documents/IcomRigControl/models (not bundled;
+  best-effort + manual fallback, like cty.dat). Added 2026-12-08.
 ## What NOT to do
 - Do not implement features out of phase order without explicit instruction
 - Do not add NuGet packages without listing them here first

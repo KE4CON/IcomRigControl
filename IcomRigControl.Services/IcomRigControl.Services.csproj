@@ -11,6 +11,11 @@
     <PackageReference Include="PdfPig" Version="0.1.9" />
     <PackageReference Include="NAudio" Version="2.3.0" />
     <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="3.50.3" />
+    <!-- Per-QSO transcription (Wave 5c). Whisper.net is the managed wrapper; the
+         CPU Runtime carries the native whisper.cpp libs for win/mac/linux incl.
+         linux-arm64 (Pi) — NOT AllRuntimes (that drags in CUDA/Vulkan/CoreML). -->
+    <PackageReference Include="Whisper.net" Version="1.9.1" />
+    <PackageReference Include="Whisper.net.Runtime" Version="1.9.1" />
   </ItemGroup>
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>

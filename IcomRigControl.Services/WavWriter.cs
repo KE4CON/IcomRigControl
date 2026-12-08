@@ -45,13 +45,17 @@ public sealed class WavWriter : IDisposable
 
     public void Dispose() => Close();
 
-    private void WriteHeader(int dataBytes)
+    private void WriteHeader(int dataBytes) => WriteHeaderTo(_fs, _sampleRate, dataBytes);
+
+    // The one RIFF/WAVE header implementation, shared by the streaming file writer
+    // and the in-memory builder below so there is a single source of truth.
+    private static void WriteHeaderTo(Stream stream, int sampleRate, int dataBytes)
     {
         const short channels = 1, bitsPerSample = 16;
-        int byteRate = _sampleRate * channels * bitsPerSample / 8;
+        int byteRate = sampleRate * channels * bitsPerSample / 8;
         short blockAlign = channels * bitsPerSample / 8;
 
-        var w = new BinaryWriter(_fs, System.Text.Encoding.ASCII, leaveOpen: true);
+        var w = new BinaryWriter(stream, System.Text.Encoding.ASCII, leaveOpen: true);
         w.Write("RIFF"u8.ToArray());
         w.Write(36 + dataBytes);          // file size - 8
         w.Write("WAVE"u8.ToArray());
@@ -59,7 +63,7 @@ public sealed class WavWriter : IDisposable
         w.Write(16);                      // fmt chunk size
         w.Write((short)1);                // PCM
         w.Write(channels);
-        w.Write(_sampleRate);
+        w.Write(sampleRate);
         w.Write(byteRate);
         w.Write(blockAlign);
         w.Write(bitsPerSample);
@@ -73,5 +77,19 @@ public sealed class WavWriter : IDisposable
     {
         using var writer = new WavWriter(path, sampleRateHz);
         writer.Write(samples);
+    }
+
+    /// Builds a complete 16-bit mono WAV (header + data) in memory. Used to hand a
+    /// WAV stream to a consumer that needs one (e.g. the transcription engine), with
+    /// no temp file. Same header layout as the streaming writer.
+    public static byte[] BuildWavBytes(short[] samples, int sampleRateHz)
+    {
+        using var ms = new MemoryStream();
+        int dataBytes = samples.Length * 2;
+        WriteHeaderTo(ms, sampleRateHz, dataBytes);
+        var bytes = new byte[dataBytes];
+        Buffer.BlockCopy(samples, 0, bytes, 0, dataBytes);
+        ms.Write(bytes, 0, bytes.Length);
+        return ms.ToArray();
     }
 }

@@ -8,6 +8,29 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-08
 
+### Upload logged QSOs to your QRZ.com logbook
+
+IcomRigControl can now **send each QSO you log straight into your QRZ.com logbook** the moment you
+make it — another member of the "works with other online logs" set (alongside the Club Log and
+Cloudlog/Wavelog pushes and the N1MM broadcast). Best-effort **on top of** IcomRigControl's own
+local log: if QRZ is unreachable, your contact is still safely logged here.
+
+- Turn it on in **Settings → QRZ.com Logbook (upload)**: paste your **logbook API key** — the key on
+  your QRZ logbook's Settings → API page. (This is **not** your QRZ login; that one, used for
+  callsign lookups, is separate. Uploading requires a QRZ subscription on QRZ's side.)
+- Only contacts logged **live here** are uploaded; contacts mirrored in from another program are not
+  (same echo-guard as the other uploaders). Duplicates are **not** overwritten — QRZ reports the
+  duplicate and the existing entry (and any confirmation) is left untouched.
+- Grounded against QRZ's own Logbook API Developer Guide: `POST https://logbook.qrz.com/api`,
+  form-encoded `KEY` + `ACTION=INSERT` + `ADIF`, response `RESULT=OK` / `FAIL` / `AUTH`, and QRZ's
+  required identifiable `User-Agent` (sent as `IcomRigControl/1.0`, no personal detail).
+- The logbook API key is a secret, so it's kept only in the local (git-ignored) settings file, like
+  the QRZ/HamQTH, Cloudlog, and Club Log credentials.
+
+New `QrzLogbookClient` (a pure response parser + an injectable-HttpClient upload) and
+`QrzLogbookUploader` (hooks the `QsoLogged` event). 11 new tests. User Manual ch. 3070 gains an
+"Upload to your QRZ.com logbook" section. _(PR #103)_
+
 ### Upload logged QSOs to Club Log in real time (DXCC tracking)
 
 IcomRigControl can now **send each QSO you log straight to your Club Log account** the moment you

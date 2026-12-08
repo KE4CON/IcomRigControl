@@ -342,6 +342,14 @@ public class AppSettings
     public string ClubLogCallsign { get; set; } = "";
     public string ClubLogApiKey { get; set; } = "";
 
+    // ── QRZ.com Logbook upload ───────────────────────────────────────────
+    // Upload each QSO logged live here to the operator's QRZ.com logbook via its
+    // Logbook API. The logbook ACCESS KEY is a per-logbook key found on the QRZ
+    // website — DISTINCT from the QRZ XML-lookup subscription (QrzUsername/Password
+    // above). It's a secret, so it lives only in the gitignored settings.json.
+    public bool QrzLogbookEnabled { get; set; } = false;
+    public string QrzLogbookApiKey { get; set; } = "";
+
     // ── Voice announcements (accessibility / hands-free) ─────────────────
     /// Master switch for spoken announcements (off by default). The sub-flags choose
     /// what gets spoken; all speak via the platform TTS (Windows SAPI, macOS say,

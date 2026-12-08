@@ -219,6 +219,21 @@ public partial class SettingsViewModel : ViewModelBase
     private string _cloudlogStationProfileId = "";
 
     [ObservableProperty]
+    private bool _clubLogEnabled;
+
+    [ObservableProperty]
+    private string _clubLogEmail = "";
+
+    [ObservableProperty]
+    private string _clubLogPassword = "";
+
+    [ObservableProperty]
+    private string _clubLogCallsign = "";
+
+    [ObservableProperty]
+    private string _clubLogApiKey = "";
+
+    [ObservableProperty]
     private string _statusMessage = "";
 
     public SettingsViewModel(SettingsService settingsService)
@@ -298,6 +313,11 @@ public partial class SettingsViewModel : ViewModelBase
         CloudlogUrl = settings.CloudlogUrl;
         CloudlogApiKey = settings.CloudlogApiKey;
         CloudlogStationProfileId = settings.CloudlogStationProfileId;
+        ClubLogEnabled = settings.ClubLogEnabled;
+        ClubLogEmail = settings.ClubLogEmail;
+        ClubLogPassword = settings.ClubLogPassword;
+        ClubLogCallsign = settings.ClubLogCallsign;
+        ClubLogApiKey = settings.ClubLogApiKey;
 
         if (settings.N1mmDestinations.Count > 0)
         {
@@ -371,6 +391,11 @@ public partial class SettingsViewModel : ViewModelBase
             settings.CloudlogUrl = (CloudlogUrl ?? "").Trim();
             settings.CloudlogApiKey = (CloudlogApiKey ?? "").Trim();
             settings.CloudlogStationProfileId = (CloudlogStationProfileId ?? "").Trim();
+            settings.ClubLogEnabled = ClubLogEnabled;
+            settings.ClubLogEmail = (ClubLogEmail ?? "").Trim();
+            settings.ClubLogPassword = ClubLogPassword ?? "";
+            settings.ClubLogCallsign = (ClubLogCallsign ?? "").Trim();
+            settings.ClubLogApiKey = (ClubLogApiKey ?? "").Trim();
 
             settings.SwrGuardEnabled = SwrGuardEnabled;
             settings.SwrGuardThreshold = SwrGuardThreshold;

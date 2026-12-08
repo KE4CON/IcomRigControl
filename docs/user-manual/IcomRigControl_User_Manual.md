@@ -2174,6 +2174,25 @@ You need three things from your Cloudlog/Wavelog site first: its **web address**
 > **Your API key is kept private.** — The API key is a password for your logbook, so IcomRigControl stores it only in your own local settings file (never in anything shared or checked into the program's source). As with the live broadcast above, only contacts logged live here are uploaded — contacts mirrored in from another program are not.
 
 
+### Upload to Club Log for DXCC Tracking
+
+**Club Log** is a free, popular online service for tracking **DXCC** (the **DX Century Club** award — contacting 100 different countries) and for checking your contacts against the big DXpeditions. IcomRigControl can send each QSO you log straight to your Club Log account the instant you make it, so Club Log keeps up with your operating in real time. As with everything in this chapter, it is **in addition to** IcomRigControl's own log, never instead of it — if Club Log is unreachable, your contact is still safely in the local log.
+
+You need four things from Club Log first, all found after you sign in at clublog.org: the **e-mail address** you log in with (this is your Club Log login — not your callsign), your **password**, your **callsign** (the one your log is filed under), and an **API key**. The API key is a short code Club Log issues to programs; open your Club Log settings to find or request one.
+
+1. Open **TOOLS & SETUP → Settings** and find the **Club Log (DXCC / award tracking)** box.
+2. In **Club Log e-mail**, enter the e-mail address you use to sign in to Club Log — for example you@example.com (not your callsign).
+3. In **Club Log password**, type your Club Log password.
+4. In **Callsign**, enter the callsign your Club Log log is under. If you leave it blank, IcomRigControl uses your station callsign from the My Station settings.
+5. In **API Key**, paste the API key from your Club Log settings.
+6. Turn on **Upload to Club Log** and click **Save**.
+7. Log a test contact — it should appear in your Club Log within a few seconds.
+
+> **One contact at a time — don't bulk-upload here.** — This live upload sends contacts one at a time, as you make them — exactly what Club Log's real-time feature is for. It is not a way to upload an old log in bulk. If you have a big backlog of past contacts to load into Club Log for the first time, export an ADIF file from IcomRigControl (Documents\IcomRigControl\Logs) and use Club Log's own ADIF upload page on its website for that one-time catch-up, then leave this turned on for new contacts going forward.
+
+> **Your Club Log password and key are kept private.** — Your Club Log password and API key are stored only in your own local settings file (never in anything shared or checked into the program's source), the same as your QRZ and Cloudlog credentials. Only contacts logged live here are uploaded — contacts mirrored in from another program are not.
+
+
 ## Troubleshooting
 
 - **"My contacts didn't appear in the other logger."** ADIF import is a manual step — export from IcomRigControl (Documents\IcomRigControl\Logs) and use the other program's Import → ADIF command. Re-import after new contacts, or set that logger to watch the file.
@@ -2184,6 +2203,7 @@ You need three things from your Cloudlog/Wavelog site first: its **web address**
 - **"Do I still need the ADIF file if the logger reads the radio?"** Yes — radio control and the logbook are separate. The Rig Server shares the radio; ADIF (or the HRD bridge) shares the contacts.
 - **"Live QSO broadcast is on, but the other logger isn't getting my contacts."** Check three things: the **Destination (IP:Port)** matches the other logger's listening port (usually 12060); the other logger's "accept N1MM contacts" option is turned on; and nothing is blocking the port — if the two programs are on different computers, allow the port through Windows Firewall on the receiving computer.
 - **"Cloudlog/Wavelog upload isn't working."** Three usual causes: the **API key** must be a *read-write* key (a read-only one is rejected); the **Station Profile ID** must be the right number for your station (and its callsign must match the contact); and the **Site URL** should be just the main address (https://log.example.com) — IcomRigControl adds the rest. If it still fails, confirm you can reach the site in a browser from this computer.
+- **"Club Log upload isn't working."** Check that the **e-mail** is your Club Log login address (not your callsign), the **password** and **API key** are both correct, and the **callsign** matches the log you're filing under. Club Log blocks programs that keep sending bad logins, so if sign-in details are wrong, fix them before trying again. Remember this uploads one contact at a time — for a big first-time catch-up, use Club Log's own ADIF upload page on its website instead.
 
 That completes the logging and external-program chapters. The next chapter opens the digital-modes section, starting with the CW Keyer — sending Morse and voice memories from the program.
 

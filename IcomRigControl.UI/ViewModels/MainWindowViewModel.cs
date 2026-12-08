@@ -39,6 +39,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     private ContactUdpListener? _contactListener;
     private ContactUdpBroadcaster? _contactBroadcaster;
     private CloudlogUploader? _cloudlogUploader;
+    private ClubLogUploader? _clubLogUploader;
     // One shared HttpClient for the lifetime of the app (avoids socket exhaustion).
     private static readonly System.Net.Http.HttpClient _httpClient = new() { Timeout = TimeSpan.FromSeconds(20) };
     private ICallsignLookupSource? _callsignLookupSource;
@@ -565,6 +566,24 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
                 _cloudlogUploader.Start();
             }
 
+            // Push each live QSO to Club Log (DXCC/award tracking) in real time
+            // (best-effort, never blocks local logging). Callsign falls back to the
+            // station callsign if the Club Log-specific one is left blank.
+            if (settings.ClubLogEnabled
+                && !string.IsNullOrWhiteSpace(settings.ClubLogEmail)
+                && !string.IsNullOrWhiteSpace(settings.ClubLogPassword)
+                && !string.IsNullOrWhiteSpace(settings.ClubLogApiKey))
+            {
+                string clubCall = !string.IsNullOrWhiteSpace(settings.ClubLogCallsign)
+                    ? settings.ClubLogCallsign
+                    : (!string.IsNullOrWhiteSpace(settings.MyCallsign)
+                        ? settings.MyCallsign
+                        : (!string.IsNullOrWhiteSpace(settings.AprsCallsign) ? settings.AprsCallsign : settings.DxClusterLoginCall));
+                _clubLogUploader = new ClubLogUploader(_qsoLogger, _httpClient,
+                    settings.ClubLogEmail, settings.ClubLogPassword, clubCall, settings.ClubLogApiKey);
+                _clubLogUploader.Start();
+            }
+
             AprsBeaconStatus = string.IsNullOrWhiteSpace(settings.AprsCallsign)
                 ? "APRS: no callsign configured (see Settings)"
                 : $"APRS: ready ({settings.AprsCallsign}-{settings.AprsSsid})";
@@ -576,6 +595,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
             if (settings.N1mmReceiveEnabled) activeIntegrations.Add("N1MM receive");
             if (settings.ContactBroadcastEnabled) activeIntegrations.Add("QSO broadcast");
             if (settings.CloudlogEnabled && !string.IsNullOrWhiteSpace(settings.CloudlogUrl)) activeIntegrations.Add("Cloudlog/Wavelog");
+            if (settings.ClubLogEnabled && !string.IsNullOrWhiteSpace(settings.ClubLogEmail)) activeIntegrations.Add("Club Log");
             if (_hrdBridge != null) activeIntegrations.Add("HRD bridge");
             if (_lotwBridge != null) activeIntegrations.Add("LoTW ready");
 
@@ -1282,6 +1302,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
             _radioInfoBroadcaster?.Stop();
             _contactBroadcaster?.Stop();
             _cloudlogUploader?.Stop();
+            _clubLogUploader?.Stop();
             ApplySettings(_settingsService.Load());
         };
         settingsWindow.Show();
@@ -1349,6 +1370,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
         _radioInfoBroadcaster?.Stop();
         _contactBroadcaster?.Stop();
         _cloudlogUploader?.Stop();
+        _clubLogUploader?.Stop();
         // Dispose the app-lifetime helpers that own timers / Transceiver event
         // subscriptions BEFORE the Transceiver, so their callbacks stop firing first.
         _scheduler?.Dispose();

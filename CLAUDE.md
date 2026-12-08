@@ -503,6 +503,25 @@ knob; auto-drive to a target ALC for digital modes is a roadmap follow-up (see t
 Controls that send but aren't hardware-confirmed must say so (same honesty gate as the ICS-205
 tone/split write). This supersedes the "clarify direction first" note above for THIS pass —
 direction is now set; the Comprehensive User Manual gate is still separately pending.
+FULL CI-V CONTROL PARITY — IMPLEMENTED 2026-12-08 (user directive: "everything that the radio has that
+we can do" — mirror every radio front-panel/menu control that CI-V exposes; the ONLY deliberate
+exclusions are the scope reference level + span, which aren't in CI-V). Expanded the drawer beyond the
+part-2 set: new RX level sliders PBT 1 / PBT 2 (14 07/08, center-mapped -50..+50) and Notch position
+(14 0D); new TX sliders BK-IN delay (14 0F, mapped 2.0-13.0 dots per the reference), VOX gain (14 16),
+Anti-VOX (14 17), Backlight (14 19); new function toggles Tone (16 42) / TSQL (16 43) / Split; new
+stepped controls Filter (FIL1/2/3 via SetFilterAsync — re-sends mode+filter, read-back via the mode
+reply so NOT in _steppedBySub) and BK-IN (16 47 OFF/Semi/Full); and an FM-TONES panel with two CTCSS
+pickers (the standard 50-tone EIA/TIA-603 set) wired to new Transceiver.SetRepeaterToneFrequencyAsync /
+SetToneSquelchFrequencyAsync (1B 00/01, via the already-tested BcdCodec.EncodeCtcssTone). Split is its
+own command (0F) so Transceiver gained SetSplitAsync + SplitOn + SplitChanged (optimistic state, no
+plain split-read polled); the UI mirrors it like the attenuator toggle. RefreshControlsAsync now also
+reads the new readable subs (07/08/0D/17/19 levels, 42/43 funcs). Everything else reused the existing
+generic SetLevelAsync/SetFunctionAsync + the auto-wiring drawer ItemsControls (new Level/Toggle/Stepped
+entries flow in with two-way state for free). 3 new Transceiver tests (split frame+state+event, repeater
++TSQL tone BCD frames); User Manual ch.1020 drawer section expanded + a "mirrors the radio's own controls"
+parity callout (names the scope-ref/span exclusion + the honesty gate). HONEST GATE: the new control
+frames are byte-correct per the IC-705/7300 reference but the less-common ones are PENDING real-hardware
+confirmation (same gate as ICS-205 tone/split). ALC remains READ-ONLY (see above).
 RADIO MODEL BADGE at the top of the main window — IMPLEMENTED 2026-12-04 (user asked for the
 selected model to be shown "at the top of the program … so people know they're using the program
 for the correct model"). MainWindowViewModel.RadioModelName (set once at construction from

@@ -59,6 +59,9 @@ public class Transceiver : IAsyncDisposable
     public IReadOnlyDictionary<byte, int> Levels => _levels;
     public IReadOnlyDictionary<byte, int> Functions => _functions;
     public bool AttenuatorOn { get; private set; }
+    /// Whether split (transmit on a different VFO) is on. Set optimistically when
+    /// SetSplitAsync is called (the IC-7300/705 have no plain split-read we poll).
+    public bool SplitOn { get; private set; }
 
     /// Raised when a level value changes (set or read back): (sub-command, raw 0-255).
     public event EventHandler<(byte Sub, int Raw)>? LevelChanged;
@@ -66,6 +69,8 @@ public class Transceiver : IAsyncDisposable
     public event EventHandler<(byte Sub, int Value)>? FunctionChanged;
     /// Raised when the attenuator on/off state changes.
     public event EventHandler<bool>? AttenuatorChanged;
+    /// Raised when the split on/off state changes.
+    public event EventHandler<bool>? SplitChanged;
 
     public bool IsScopeRunning { get; private set; }
 
@@ -487,6 +492,25 @@ public class Transceiver : IAsyncDisposable
     public Task ReadAttenuatorAsync(CancellationToken ct = default) =>
         _transport.WriteAsync(_builder.ReadAttenuator(), ct);
 
+    /// Turn split on or off (command 0F): transmit on the unselected VFO. State is
+    /// tracked optimistically (there is no plain split-read we poll).
+    public async Task SetSplitAsync(bool on, CancellationToken ct = default)
+    {
+        await _transport.WriteAsync(_builder.SetSplit(on), ct);
+        SplitOn = on;
+        SplitChanged?.Invoke(this, on);
+    }
+
+    /// Set the repeater (TX) CTCSS tone frequency in Hz, e.g. 88.5 (command 1B 00).
+    /// FM repeater work; pair with the Tone function toggle (16 42) to use it.
+    public Task SetRepeaterToneFrequencyAsync(double toneHz, CancellationToken ct = default) =>
+        _transport.WriteAsync(_builder.SetRepeaterToneFrequency(toneHz), ct);
+
+    /// Set the tone-squelch (RX) CTCSS frequency in Hz (command 1B 01). Pair with the
+    /// TSQL function toggle (16 43) to use it.
+    public Task SetToneSquelchFrequencyAsync(double toneHz, CancellationToken ct = default) =>
+        _transport.WriteAsync(_builder.SetToneSquelchFrequency(toneHz), ct);
+
     /// Read the common control set (the levels and functions the panel shows) so the
     /// UI can populate on connect and reflect the radio's real state. Reads are spaced
     /// slightly so the CI-V bus isn't flooded; replies arrive asynchronously and fill
@@ -498,7 +522,9 @@ public class Transceiver : IAsyncDisposable
             CivCommands.AfGain, CivCommands.RfGain, CivCommands.SqlLevel, CivCommands.NrLevel,
             CivCommands.CwPitch, CivCommands.RfPower, CivCommands.MicGain, CivCommands.CwSpeed,
             CivCommands.CompLevel, CivCommands.BreakInDelay, CivCommands.NbLevel,
-            CivCommands.MonitorLevel, CivCommands.VoxGain,
+            CivCommands.MonitorLevel, CivCommands.VoxGain, CivCommands.AntiVoxGain,
+            CivCommands.NotchPosition, CivCommands.PbtInner, CivCommands.PbtOuter,
+            CivCommands.BacklightLevel,
         };
         byte[] funcSubs =
         {
@@ -506,6 +532,7 @@ public class Transceiver : IAsyncDisposable
             CivCommands.FuncNoiseReduct, CivCommands.FuncAutoNotch, CivCommands.FuncCompressor,
             CivCommands.FuncMonitor, CivCommands.FuncVox, CivCommands.FuncBreakIn,
             CivCommands.FuncManualNotch, CivCommands.FuncTwinPeak, CivCommands.FuncDialLock,
+            CivCommands.FuncRepeaterTone, CivCommands.FuncToneSquelch,
         };
 
         try

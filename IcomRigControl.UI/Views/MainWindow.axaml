@@ -594,6 +594,33 @@
                     </Border>
                 </Grid>
 
+                <!-- FM CTCSS tone frequencies (pair with the Tone / TSQL function toggles) -->
+                <Border Classes="panel" Padding="10">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="FM TONES (CTCSS)" Foreground="{DynamicResource ThemeMuted}" FontSize="10" FontWeight="Bold"/>
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <StackPanel Orientation="Horizontal" Spacing="6" DataContext="{Binding RepeaterToneVm}">
+                                <TextBlock Text="{Binding Label}" Foreground="{DynamicResource ThemeText}" FontSize="12" VerticalAlignment="Center"/>
+                                <ComboBox ItemsSource="{Binding Tones}" SelectedItem="{Binding SelectedTone}" MinWidth="100"
+                                          ToolTip.Tip="Repeater (transmit) CTCSS tone. Turn on the 'Tone' function toggle above to use it.">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate><TextBlock Text="{Binding StringFormat='{}{0:0.0} Hz'}"/></DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="6" DataContext="{Binding ToneSquelchVm}">
+                                <TextBlock Text="{Binding Label}" Foreground="{DynamicResource ThemeText}" FontSize="12" VerticalAlignment="Center"/>
+                                <ComboBox ItemsSource="{Binding Tones}" SelectedItem="{Binding SelectedTone}" MinWidth="100"
+                                          ToolTip.Tip="Tone squelch (receive) CTCSS tone. Turn on the 'TSQL' function toggle above to use it.">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate><TextBlock Text="{Binding StringFormat='{}{0:0.0} Hz'}"/></DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
                 <!-- Activity log + APRS beacon + integrations -->
                 <Border Classes="panel" Padding="10">
                     <StackPanel Spacing="8">

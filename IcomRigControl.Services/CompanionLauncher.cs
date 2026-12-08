@@ -15,6 +15,8 @@ public enum CompanionApp
     ActivationPlanner,
     Fldigi,
     Pat,
+    GridTracker,
+    JtAlert,
 }
 
 /// <summary>
@@ -38,6 +40,8 @@ public static class CompanionLauncher
         CompanionApp.ActivationPlanner => "ActivationPlanner",
         CompanionApp.Fldigi => "fldigi",
         CompanionApp.Pat => "Pat (Winlink)",
+        CompanionApp.GridTracker => "GridTracker",
+        CompanionApp.JtAlert => "JTAlert",
         _ => app.ToString(),
     };
 
@@ -51,6 +55,8 @@ public static class CompanionLauncher
         CompanionApp.ActivationPlanner => "ActivationPlanner.UI",
         CompanionApp.Fldigi => "fldigi",
         CompanionApp.Pat => "pat",
+        CompanionApp.GridTracker => "GridTracker2",
+        CompanionApp.JtAlert => "JTAlert",
         _ => app.ToString(),
     };
 
@@ -110,6 +116,21 @@ public static class CompanionLauncher
                 @"%ProgramFiles%\pat\pat.exe",
                 @"%LOCALAPPDATA%\pat\pat.exe",
                 @"%USERPROFILE%\pat\pat.exe",
+            },
+            // GridTracker2 (current, Electron) installs per-user or all-users; the older
+            // GridTracker 1.x lived under Program Files\GridTracker. All are candidates to
+            // CHECK; the Browse override wins on a miss.
+            CompanionApp.GridTracker => new[]
+            {
+                @"%LOCALAPPDATA%\Programs\GridTracker2\GridTracker2.exe",
+                @"%ProgramFiles%\GridTracker2\GridTracker2.exe",
+                @"%ProgramFiles(x86)%\GridTracker\GridTracker.exe",
+                @"%ProgramFiles%\GridTracker\GridTracker.exe",
+            },
+            CompanionApp.JtAlert => new[]
+            {
+                @"%ProgramFiles(x86)%\HamApps\JTAlert\JTAlert.exe",
+                @"%ProgramFiles%\HamApps\JTAlert\JTAlert.exe",
             },
             _ => Array.Empty<string>(),
         };

@@ -103,6 +103,25 @@ public partial class CompanionLauncherViewModel : ViewModelBase
             $"REMOTE → Winlink window instead, which does this and runs Pat.")
         { Path = !string.IsNullOrWhiteSpace(s.PatPath) ? s.PatPath : (PatConfigWriter.BundledPatPath() ?? "") });
 
+        Programs.Add(new CompanionProgramRow(CompanionApp.GridTracker,
+            "GridTracker shows FT8/decode activity live on a grid map. It attaches to WSJT-X's UDP " +
+            "decode stream, NOT the radio, so it needs nothing from IcomRigControl and runs alongside — " +
+            "IcomRigControl stays the radio (Rig Server), WSJT-X runs FT8, GridTracker rides WSJT-X's " +
+            "output. If more than one program reads WSJT-X's UDP (IcomRigControl's own logger listener " +
+            "plus GridTracker and/or JTAlert), set WSJT-X → Settings → Reporting → UDP Server to a " +
+            "multicast address (e.g. 239.255.0.0) so they all receive it. GridTracker runs on Windows, " +
+            "macOS, and Linux.")
+        { Path = s.GridTrackerPath });
+
+        Programs.Add(new CompanionProgramRow(CompanionApp.JtAlert,
+            "JTAlert pops alerts on WSJT-X decodes (wanted callsign, new DXCC/state/grid, CQ). Like " +
+            "GridTracker it attaches to WSJT-X's UDP stream, not the radio, so it just runs alongside. " +
+            "To avoid the classic HRD↔JTAlert clash: let JTAlert own the WSJT-X UDP stream and have " +
+            "JTAlert log INTO Ham Radio Deluxe (its built-in HRD logging) — do NOT also turn on HRD's " +
+            "own WSJT-X capture, or you get port contention and double-logged QSOs. JTAlert is " +
+            "Windows-only (so is HRD); on macOS/Linux use GridTracker instead.")
+        { Path = s.JtAlertPath });
+
         foreach (var row in Programs) Detect(row);
     }
 
@@ -120,6 +139,8 @@ public partial class CompanionLauncherViewModel : ViewModelBase
                 case CompanionApp.ActivationPlanner: s.ActivationPlannerPath = row.Path; break;
                 case CompanionApp.Fldigi: s.FldigiPath = row.Path; break;
                 case CompanionApp.Pat: s.PatPath = row.Path; break;
+                case CompanionApp.GridTracker: s.GridTrackerPath = row.Path; break;
+                case CompanionApp.JtAlert: s.JtAlertPath = row.Path; break;
             }
         }
         _settingsService.Save(s);

@@ -8,6 +8,26 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-07
 
+### GridTracker and JTAlert added to the Companion Programs hub
+
+The two programs most often run with WSJT-X now appear in **REMOTE → Companion Programs**, so
+you can launch them from one place: **GridTracker** (the live FT8 grid map) and **JTAlert**
+(decode alerts). Both attach to WSJT-X's UDP decode stream, **not** the radio, so they already
+coexist with IcomRigControl — the hub detects and launches them and guides the settings that
+matter:
+
+- If more than one program reads WSJT-X's stream (IcomRigControl's own logger plus GridTracker
+  and/or JTAlert), point WSJT-X's **Settings → Reporting → UDP Server** at a **multicast**
+  address so they all receive it.
+- The classic **JTAlert ↔ HRD** clash (port contention, double-logged QSOs) is avoided by one
+  rule, now in the guidance: let **JTAlert own the WSJT-X stream and log into HRD**; don't also
+  turn on HRD's own WSJT-X capture.
+- JTAlert and HRD are Windows-only; **GridTracker is cross-platform** (Windows/macOS/Linux).
+
+Executable names grounded (GridTracker2.exe / JTAlert.exe), with the usual detect-or-paste-path
+fallback. 4 new tests. User Manual ch. 7020 (Companion Programs) gains a "WSJT-X decode
+companions" section. _(PR #97)_
+
 ### Grid Map (VUCC) — a world map of every grid square you've worked
 
 New **Logging → Grid Map (VUCC)** window. It draws every Maidenhead grid square in your log

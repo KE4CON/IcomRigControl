@@ -253,9 +253,9 @@ public class CivFrameBuilder
         Build(CivCommands.ScopeControl, 0x11, new byte[] { enabled ? (byte)0x01 : (byte)0x00 });
 
     /// Set the Center-mode scope span (command 27h 15h). The span value is the
-    /// radio's ± half-span in Hz, encoded as the 3-byte little-endian BCD the
-    /// IC-705/IC-7300 CI-V reference specifies (see BcdCodec.EncodeScopeSpanHz,
-    /// grounded on the reference p.27). The eight selectable half-spans are
+    /// radio's ± half-span in Hz, encoded as the 6-byte field the IC-705/IC-7300
+    /// CI-V reference specifies (see BcdCodec.EncodeScopeSpanHz, grounded on the
+    /// reference p.27). The eight selectable half-spans are
     /// 2.5 / 5 / 10 / 25 / 50 / 100 / 250 / 500 kHz; a value in between is
     /// snapped down to the nearest selectable step so the radio always gets a
     /// legal setting.
@@ -285,9 +285,39 @@ public class CivFrameBuilder
         return chosen;
     }
 
-    /// Set scope mode: 0=Center, 1=Fixed (command 27h 14h).
-    public byte[] SetScopeMode(bool fixedMode) =>
-        Build(CivCommands.ScopeControl, 0x14, new byte[] { fixedMode ? (byte)0x01 : (byte)0x00 });
+    /// Set the scope Center/Fixed display mode (command 27h 14h). The data field
+    /// is TWO bytes per the IC-705/IC-7300 CI-V command table ("0000 = CENTER
+    /// mode, 0001 = FIX mode"), grounded on the reference, not assumed — a bare
+    /// one-byte field (the old form) is not a legal frame.
+    public byte[] SetScopeMode(ScopeDisplayMode mode) =>
+        Build(CivCommands.ScopeControl, 0x14, new byte[] { 0x00, (byte)mode });
+
+    /// Read the current scope Center/Fixed display mode (command 27h 14h, no data).
+    /// The radio replies with 27 14 followed by the 2-byte mode field.
+    public byte[] ReadScopeMode() => Build(CivCommands.ScopeControl, 0x14);
+
+    /// Set the scope reference level (command 27h 19h), in dB, over the radio's
+    /// -20.0 .. +20.0 dB range in 0.5 dB steps. Encoded as the 4-byte field
+    /// grounded on the CI-V reference p.27 (see BcdCodec.EncodeScopeRefLevel).
+    public byte[] SetScopeRefLevel(double db) =>
+        Build(CivCommands.ScopeControl, 0x19, BcdCodec.EncodeScopeRefLevel(db));
+
+    /// Read the current scope reference level (command 27h 19h, no data). The
+    /// radio replies with 27 19 followed by the 4-byte reference-level field.
+    public byte[] ReadScopeRefLevel() => Build(CivCommands.ScopeControl, 0x19);
+
+    /// Set the Fixed-mode edge-pair number (command 27h 16h): 1, 2 or 3. The data
+    /// field is two bytes (0001 ~ 0003) per the CI-V command table, grounded on
+    /// the reference, not assumed.
+    public byte[] SetFixedEdgeNumber(int edgeNumber)
+    {
+        if (edgeNumber < 1) edgeNumber = 1;
+        if (edgeNumber > 3) edgeNumber = 3;
+        return Build(CivCommands.ScopeControl, 0x16, new byte[] { 0x00, (byte)edgeNumber });
+    }
+
+    /// Read the current Fixed-mode edge-pair number (command 27h 16h, no data).
+    public byte[] ReadFixedEdgeNumber() => Build(CivCommands.ScopeControl, 0x16);
 
     /// Request the current waveform data sweep (command 27h 00h).
     /// The radio replies with a multi-byte payload containing up to 475

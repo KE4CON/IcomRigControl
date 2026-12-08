@@ -8,6 +8,7 @@
     "Center frequency and span",
     "Reading the waterfall",
     "Recognizing what you're looking at",
+    "Scope controls: span, reference level, Center vs. Fixed",
     "The spectrum trace: Peak Hold, Persistence, and Markers",
     "Click to tune",
     "Where the picture comes from",
@@ -57,6 +58,29 @@
       ]
     }},
     {"callout": {"kind": "tip", "label": "The waterfall is a band-finder.", "text": "Use the shapes to decide where to go: a row of evenly-spaced FT8 blocks tells you the digital watering hole is busy; scattered voice smears show an active phone band; a dead-dark scope says the band is closed. You can size up conditions in seconds without turning the dial."}},
+
+    {"h1": "The Scope Controls: Span, Reference Level, and Center vs. Fixed"},
+    {"p": "Running along the top of the scope, just above the row of frequency numbers, is a small strip of three controls: a **Mode** button, a **Span** box, and a **Ref** slider. These let you change what slice of the band the scope shows and how the picture is scaled — and the first two talk straight to the radio, so the radio's own screen changes to match."},
+
+    {"h2": "Span — how wide a slice you see"},
+    {"p": "The **Span** box sets how wide a chunk of the band the scope shows at once, from a narrow 5 kHz up to a wide 1 MHz. Click the box and pick a width. A **narrow** span (say 10 kHz) spreads a small part of the band across the whole screen, so you see fine detail and can separate two signals that sit close together — good for working a pileup. A **wide** span (say 500 kHz) shows a big stretch of the band at once, so you can spot activity far from where you're tuned — good for hunting. The radio offers eight fixed widths; if you pick a value the radio doesn't have, it uses the nearest one at or below your choice."},
+    {"callout": {"kind": "tip", "label": "Narrow span = zoom in.", "text": "Think of span like the zoom on a camera. Narrow it to zoom in on one signal and tune precisely; widen it to step back and see the whole neighborhood. The frequency numbers along the top re-label themselves every time you change the span, so a click-to-tune is always accurate."}},
+
+    {"h2": "Reference level — sliding the picture up or down"},
+    {"p": "The **Ref** slider sets the scope's **reference level**, from −20.0 to +20.0 decibels (dB) in half-dB steps. It slides the whole picture up or down so the signals sit where you can see them. If the waterfall looks washed-out and bright everywhere (too much background showing), lower the reference level to push the noise down so real signals stand out. If the band looks nearly black and you suspect you're missing weak ones, raise it to lift everything into view. It changes only how the scope is drawn — it does not change what you hear or affect your receive sensitivity."},
+
+    {"h2": "Center mode vs. Fixed mode"},
+    {"p": "The **Mode** button switches the scope between its two ways of deciding which frequencies to show. The button's label tells you which one you're in — it reads **Center** or **Fixed** — and clicking it flips to the other. Here is the difference in plain terms:"},
+    {"table": {
+      "headers": ["Mode", "What it does"],
+      "widths": [1.4, 5.1],
+      "rows": [
+        ["**Center**", "The scope is always centered on your operating frequency, and shows the span's width split evenly to either side of it. As you tune the radio, the whole picture slides with you so you are always in the middle. This is the everyday mode: tune around and the scope follows."],
+        ["**Fixed**", "The scope shows a **fixed** stretch of band between a low edge and a high edge that don't move, no matter where you tune inside them. Your operating frequency can sit anywhere in the window (or scroll off the edge). This is handy for watching one whole band segment — say the FT8 watering hole or a net's calling area — without the picture jumping every time you tune."]
+      ]
+    }},
+    {"p": "When you switch modes the frequency numbers along the top re-label themselves to match, so click-to-tune stays accurate either way. In Center mode they run low-to-high around your operating frequency; in Fixed mode they run from the fixed low edge to the fixed high edge."},
+    {"callout": {"kind": "note", "label": "The controls stay in step with the radio.", "text": "If you change the span, reference level, or Center/Fixed mode on the radio's own front panel instead of in the program, IcomRigControl notices within about a second and updates the Span box, the Ref slider, and the Mode button to match — so the program and the radio never disagree. (These controls are built straight from Icom's published command list; the less-common ones are confirmed correct on paper and awaiting a final check against a real radio, the same honesty note that applies to the other radio controls.)"}},
 
     {"h1": "The Spectrum Trace: Peak Hold, Persistence, and Markers"},
     {"p": "Just above the waterfall is a second, thinner picture of the same band: the **spectrum trace**. Where the waterfall shows history scrolling downward over time, the trace shows the band *right now* as a single wavy line — tall green peaks where signals are, low flat green where the band is quiet. Think of the waterfall as the chart recorder and the trace as the live needle. It uses the same data and lines up left-to-right with the same frequencies, so a bump on the trace sits directly above its streak on the waterfall."},

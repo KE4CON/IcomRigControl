@@ -87,6 +87,32 @@ public class Transceiver : IAsyncDisposable
     /// the full display width in Hz, i.e. twice the radio's ± half-span).
     public event EventHandler<long>? SpanChanged;
 
+    /// The current scope display mode (Center / Fixed / Scroll), read live from the
+    /// command 27 00 waveform header and from 27 14 read-backs. Defaults to Center.
+    public ScopeDisplayMode ScopeMode { get; private set; } = ScopeDisplayMode.Center;
+
+    /// The centre frequency of the scope display, in Hz. In Center mode this tracks
+    /// the operating frequency; in Fixed mode it is the midpoint of the two edge
+    /// frequencies. Driven live by the 27 00 waveform header so the axis is correct
+    /// in BOTH modes. Falls back to the operating frequency until the first header
+    /// arrives (so a freshly-started Center scope still labels correctly).
+    public long ScopeCenterHz { get; private set; }
+
+    /// The Fixed-mode lower and higher edge frequencies, in Hz (0 in Center mode).
+    public long ScopeLowerEdgeHz { get; private set; }
+    public long ScopeHigherEdgeHz { get; private set; }
+
+    /// The scope reference level, in dB (-20.0 .. +20.0), last set or read back.
+    public double ScopeRefLevelDb { get; private set; }
+
+    /// Raised when the scope geometry (mode, centre, span or edges) read from the
+    /// waveform header changes — the UI relabels the frequency axis in response.
+    public event EventHandler? ScopeGeometryChanged;
+    /// Raised when the scope display mode (Center/Fixed/Scroll) changes.
+    public event EventHandler<ScopeDisplayMode>? ScopeModeChanged;
+    /// Raised when the scope reference level is read back from the radio.
+    public event EventHandler<double>? ScopeRefLevelChanged;
+
     // ── D-STAR / DV state (IC-705) ──────────────────────────────────────────────
     // Last call signs / message we sent to the radio (cached so the UI reflects what
     // was set), plus the most recently decoded received call signs and message.
@@ -683,6 +709,12 @@ public class Transceiver : IAsyncDisposable
         await Task.Delay(50, ct);
 
         CurrentSpanHz = spanHz;
+        // Seed the scope centre from the operating frequency so the Center-mode axis
+        // is correct immediately; the first 27 00 header will confirm/replace it.
+        ScopeCenterHz = FrequencyHz;
+        // Read the current mode and reference level once so the UI reflects them.
+        await _transport.WriteAsync(_builder.ReadScopeMode(), ct);
+        await _transport.WriteAsync(_builder.ReadScopeRefLevel(), ct);
         IsScopeRunning = true;
         _scopeCts = new CancellationTokenSource();
         _scopeTask = Task.Run(() => ScopeLoopAsync(sweepInterval, _scopeCts.Token));
@@ -699,6 +731,78 @@ public class Transceiver : IAsyncDisposable
         IsScopeRunning = false;
     }
 
+    /// Apply a scope geometry read from the 27 00 waveform header, updating the
+    /// mode / centre / span / edge state and raising the relevant events only when
+    /// something actually changed (so the UI relabels the axis without churn).
+    private void ApplyScopeGeometry(ScopeGeometry geo)
+    {
+        bool modeChanged = geo.Mode != ScopeMode;
+        bool geometryChanged = modeChanged
+            || geo.CenterHz != ScopeCenterHz
+            || geo.SpanHz != CurrentSpanHz
+            || geo.LowerEdgeHz != ScopeLowerEdgeHz
+            || geo.HigherEdgeHz != ScopeHigherEdgeHz;
+
+        ScopeMode = geo.Mode;
+        ScopeCenterHz = geo.CenterHz;
+        ScopeLowerEdgeHz = geo.LowerEdgeHz;
+        ScopeHigherEdgeHz = geo.HigherEdgeHz;
+        if (geo.SpanHz > 0) CurrentSpanHz = geo.SpanHz;
+
+        if (modeChanged) ScopeModeChanged?.Invoke(this, geo.Mode);
+        if (geometryChanged) ScopeGeometryChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    /// Set the Center-mode scope span to a full display width in Hz (the radio's
+    /// 27 15 value is the ± half-span, so this sends half). The value is snapped to
+    /// the nearest supported step by the frame builder. Updates CurrentSpanHz.
+    public async Task SetScopeSpanAsync(long fullWidthHz, CancellationToken ct = default)
+    {
+        await _transport.WriteAsync(_builder.SetScopeSpan(fullWidthHz / 2), ct);
+        long snappedHalf = CivFrameBuilder.SnapScopeSpan(fullWidthHz / 2);
+        long newFull = snappedHalf * 2;
+        if (newFull > 0 && newFull != CurrentSpanHz)
+        {
+            CurrentSpanHz = newFull;
+            SpanChanged?.Invoke(this, newFull);
+            ScopeGeometryChanged?.Invoke(this, EventArgs.Empty);
+        }
+    }
+
+    /// Set the scope Center/Fixed display mode (command 27 14). Optimistic: updates
+    /// ScopeMode immediately; the next waveform header confirms it.
+    public async Task SetScopeModeAsync(ScopeDisplayMode mode, CancellationToken ct = default)
+    {
+        await _transport.WriteAsync(_builder.SetScopeMode(mode), ct);
+        if (mode != ScopeMode)
+        {
+            ScopeMode = mode;
+            ScopeModeChanged?.Invoke(this, mode);
+            ScopeGeometryChanged?.Invoke(this, EventArgs.Empty);
+        }
+    }
+
+    /// Read the scope Center/Fixed display mode (reply handled in ApplyFrame).
+    public Task ReadScopeModeAsync(CancellationToken ct = default) =>
+        _transport.WriteAsync(_builder.ReadScopeMode(), ct);
+
+    /// Set the scope reference level, in dB (-20.0 .. +20.0, 0.5 dB steps;
+    /// command 27 19). Optimistic: updates ScopeRefLevelDb immediately.
+    public async Task SetScopeRefLevelAsync(double db, CancellationToken ct = default)
+    {
+        await _transport.WriteAsync(_builder.SetScopeRefLevel(db), ct);
+        double snapped = Math.Round(Math.Clamp(db, -20.0, 20.0) * 2.0, MidpointRounding.AwayFromZero) / 2.0;
+        if (Math.Abs(snapped - ScopeRefLevelDb) > 0.001)
+        {
+            ScopeRefLevelDb = snapped;
+            ScopeRefLevelChanged?.Invoke(this, snapped);
+        }
+    }
+
+    /// Read the scope reference level (reply handled in ApplyFrame).
+    public Task ReadScopeRefLevelAsync(CancellationToken ct = default) =>
+        _transport.WriteAsync(_builder.ReadScopeRefLevel(), ct);
+
     private async Task ScopeLoopAsync(TimeSpan interval, CancellationToken ct)
     {
         // Re-read the radio's span roughly once a second (not every sweep — it
@@ -714,7 +818,12 @@ public class Transceiver : IAsyncDisposable
             {
                 await _transport.WriteAsync(_builder.ReadWaveformData(), ct);
                 if (sweep % spanEvery == 0)
+                {
+                    // Poll the span and the Center/Fixed mode roughly once a second so
+                    // a change made on the radio's own front panel stays reflected.
                     await _transport.WriteAsync(_builder.ReadScopeSpan(), ct);
+                    await _transport.WriteAsync(_builder.ReadScopeMode(), ct);
+                }
                 sweep++;
             }
             catch (OperationCanceledException)
@@ -826,8 +935,23 @@ public class Transceiver : IAsyncDisposable
                 break;
 
             case CivCommands.ScopeControl when frame.SubCommand == 0x00:
-                LastWaveform = ScopeDataDecoder.Decode(frame.Data);
-                WaveformUpdated?.Invoke(this, LastWaveform);
+                {
+                    // Parse the 27 00 waveform frame: a structured division-01 frame
+                    // carries the live geometry (mode + centre/span or edges); any
+                    // other frame is treated as raw data points. Grounded on the
+                    // CI-V reference p.26 (see ScopeWaveform).
+                    int[] points = ScopeWaveform.Parse(frame.Data, out var geometry);
+                    if (geometry != null)
+                        ApplyScopeGeometry(geometry);
+                    // A header-only (USB division-01) frame carries no points; keep
+                    // the previous waveform so the display doesn't blank between the
+                    // header and the data segments.
+                    if (points.Length > 0)
+                    {
+                        LastWaveform = points;
+                        WaveformUpdated?.Invoke(this, LastWaveform);
+                    }
+                }
                 break;
 
             // Scope span read-back (command 27 15): the radio reports its ±
@@ -844,6 +968,36 @@ public class Transceiver : IAsyncDisposable
                     {
                         CurrentSpanHz = fullWidth;
                         SpanChanged?.Invoke(this, fullWidth);
+                    }
+                }
+                break;
+
+            // Scope Center/Fixed mode read-back (command 27 14, 2-byte field
+            // 0000=CENTER / 0001=FIX, grounded on the CI-V command table).
+            case CivCommands.ScopeControl when frame.SubCommand == 0x14 && frame.Data.Length >= 2:
+                {
+                    byte modeByte = frame.Data[1];
+                    if (modeByte <= 0x03)
+                    {
+                        var mode = (ScopeDisplayMode)modeByte;
+                        if (mode != ScopeMode)
+                        {
+                            ScopeMode = mode;
+                            ScopeModeChanged?.Invoke(this, mode);
+                            ScopeGeometryChanged?.Invoke(this, EventArgs.Empty);
+                        }
+                    }
+                }
+                break;
+
+            // Scope reference-level read-back (command 27 19, 4-byte field).
+            case CivCommands.ScopeControl when frame.SubCommand == 0x19 && frame.Data.Length >= 4:
+                {
+                    double db = BcdCodec.DecodeScopeRefLevel(frame.Data);
+                    if (Math.Abs(db - ScopeRefLevelDb) > 0.001)
+                    {
+                        ScopeRefLevelDb = db;
+                        ScopeRefLevelChanged?.Invoke(this, db);
                     }
                 }
                 break;

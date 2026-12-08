@@ -396,7 +396,7 @@
 
         <!-- Row 3: the HERO — spectrum scope / waterfall, fills all spare height -->
         <Border Grid.Row="3" Classes="panel" Padding="8" ClipToBounds="True">
-            <Grid RowDefinitions="Auto,Auto,Auto,*">
+            <Grid RowDefinitions="Auto,Auto,Auto,Auto,*">
                 <DockPanel Grid.Row="0" Margin="0,0,0,2">
                     <!-- Trace display toggles (right); label (left) -->
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="4">
@@ -417,7 +417,37 @@
                     <TextBlock Text="Spectrum Scope (click to tune)" Foreground="{DynamicResource ThemeMuted}"
                                FontSize="11" VerticalAlignment="Center"/>
                 </DockPanel>
-                <ItemsControl Grid.Row="1" ItemsSource="{Binding AxisLabels}" HorizontalAlignment="Stretch">
+                <!-- Scope control strip: Center/Fixed mode, span, reference level -->
+                <WrapPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,4">
+                    <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center" Margin="0,0,14,0">
+                        <TextBlock Text="Mode" Foreground="{DynamicResource ThemeMuted}" FontSize="10" VerticalAlignment="Center"/>
+                        <ToggleButton Content="{Binding ScopeModeLabel}" IsChecked="{Binding ScopeFixedMode, Mode=TwoWay}"
+                                      FontSize="10" Padding="8,2" MinWidth="58"
+                                      ToolTip.Tip="Switch the scope between Center mode (centred on your operating frequency) and Fixed mode (a fixed band between two edge frequencies). The axis relabels to match."/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center" Margin="0,0,14,0">
+                        <TextBlock Text="Span" Foreground="{DynamicResource ThemeMuted}" FontSize="10" VerticalAlignment="Center"/>
+                        <ComboBox ItemsSource="{Binding ScopeSpanOptions}" SelectedItem="{Binding SelectedScopeSpan, Mode=TwoWay}"
+                                  FontSize="10" MinWidth="86" VerticalAlignment="Center"
+                                  ToolTip.Tip="How wide a slice of band the scope shows (Center mode). Narrower = more frequency detail.">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Label}" FontSize="10"/>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                        <TextBlock Text="Ref" Foreground="{DynamicResource ThemeMuted}" FontSize="10" VerticalAlignment="Center"/>
+                        <Slider Minimum="-20" Maximum="20" TickFrequency="0.5" IsSnapToTickEnabled="True"
+                                Value="{Binding ScopeRefLevelDb, Mode=TwoWay}" Width="130" VerticalAlignment="Center"
+                                ToolTip.Tip="Scope reference level: shifts the whole display up or down so weak or strong signals sit where you can see them (-20 to +20 dB)."/>
+                        <TextBlock Text="{Binding ScopeRefLevelDb, StringFormat='{}{0:+0.0;-0.0;0.0} dB'}"
+                                   Foreground="{DynamicResource ThemeAccentText}" FontSize="10" VerticalAlignment="Center" MinWidth="46"/>
+                    </StackPanel>
+                </WrapPanel>
+
+                <ItemsControl Grid.Row="2" ItemsSource="{Binding AxisLabels}" HorizontalAlignment="Stretch">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
                             <UniformGrid Rows="1" HorizontalAlignment="Stretch"/>
@@ -429,9 +459,9 @@
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
-                <views:SpectrumTraceControl Grid.Row="2" x:Name="Trace" Height="90"
+                <views:SpectrumTraceControl Grid.Row="3" x:Name="Trace" Height="90"
                                             HorizontalAlignment="Stretch" ClipToBounds="True"/>
-                <views:WaterfallControl Grid.Row="3" x:Name="Waterfall" MinHeight="120"
+                <views:WaterfallControl Grid.Row="4" x:Name="Waterfall" MinHeight="120"
                                         HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
                                         ClipToBounds="True"
                                         PointerPressed="Waterfall_PointerPressed"/>

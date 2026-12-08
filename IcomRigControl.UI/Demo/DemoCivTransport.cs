@@ -15,6 +15,12 @@ public class DemoCivTransport : ICivTransport
     private int _selectedMemoryChannel = 0;
     private bool _scopeOn = false;
 
+    // Scope state the demo tracks so the waveform header it sends reflects what the
+    // app set: Center/Fixed mode (27 14), ± half-span (27 15), reference level (27 19).
+    private byte _scopeMode = 0x00;            // 00=Center, 01=Fixed
+    private long _scopeSpanHalfHz = 25_000;    // ±25 kHz -> 50 kHz full display
+    private double _scopeRefDb = 0.0;
+
     // Fixed demo "signals" that stay at the same position across sweeps,
     // like real transmissions do, so the waterfall shows recognizable
     // vertical streaks instead of random flicker.
@@ -130,6 +136,40 @@ public class DemoCivTransport : ICivTransport
             case CivCommands.ScopeControl when subCommand == 0x00:
                 SimulateReply(BuildWaveformReply());
                 break;
+
+            // Scope span (27 15): a frame with a payload sets the ± half-span; a
+            // bare read frame asks for it.
+            case CivCommands.ScopeControl when subCommand == 0x15:
+                {
+                    var payload = ScopePayload(data);
+                    if (payload.Length >= 6)
+                        _scopeSpanHalfHz = BcdCodec.DecodeScopeSpanHz(payload);
+                    else
+                        SimulateReply(BuildScopeReply(0x15, BcdCodec.EncodeScopeSpanHz(_scopeSpanHalfHz)));
+                }
+                break;
+
+            // Scope Center/Fixed mode (27 14): 2-byte 00/mode set, or read.
+            case CivCommands.ScopeControl when subCommand == 0x14:
+                {
+                    var payload = ScopePayload(data);
+                    if (payload.Length >= 2)
+                        _scopeMode = payload[1];
+                    else
+                        SimulateReply(BuildScopeReply(0x14, new byte[] { 0x00, _scopeMode }));
+                }
+                break;
+
+            // Scope reference level (27 19): 4-byte set, or read.
+            case CivCommands.ScopeControl when subCommand == 0x19:
+                {
+                    var payload = ScopePayload(data);
+                    if (payload.Length >= 4)
+                        _scopeRefDb = BcdCodec.DecodeScopeRefLevel(payload);
+                    else
+                        SimulateReply(BuildScopeReply(0x19, BcdCodec.EncodeScopeRefLevel(_scopeRefDb)));
+                }
+                break;
         }
 
         return Task.CompletedTask;
@@ -187,16 +227,69 @@ public class DemoCivTransport : ICivTransport
             // but the position never moves — that's what makes it look real.
             int height = Math.Clamp(baseHeight + _rng.Next(-20, 20), 0, 255);
 
-            for (int x = Math.Max(0, center - width); x < Math.Min(data.Length, center + width); x++)
+            // Draw each signal as a rounded (Gaussian) hump with per-bin noise and
+            // noisy skirts, not a straight-edged triangle — so the demo trace looks
+            // like a real spectrum scope (jagged, not a smooth geometric shape). The
+            // real radio streams genuine data; this just makes the no-hardware demo
+            // honest about what a signal actually looks like.
+            double sigma = Math.Max(1.0, width / 1.6);
+            int reach = (int)Math.Ceiling(sigma * 3);
+            for (int x = Math.Max(0, center - reach); x < Math.Min(data.Length, center + reach); x++)
             {
-                int dist = Math.Abs(x - center);
-                int falloff = Math.Max(0, height - dist * (height / Math.Max(1, width)));
-                data[x] = (byte)Math.Max(data[x], falloff);
+                int dist = x - center;
+                double bell = height * Math.Exp(-(dist * dist) / (2.0 * sigma * sigma));
+                // Jitter grows toward the noisy base of the signal and shrinks at the
+                // sharp peak, so the top stays defined while the skirts look ragged.
+                int jitter = _rng.Next(-7, 8) + _rng.Next(-5, 6);
+                int val = (int)Math.Round(bell) + jitter;
+                data[x] = (byte)Math.Clamp(Math.Max(data[x], val), 0, 255);
             }
         }
 
+        // Emit a real structured LAN-style waveform frame (grounded on the CI-V
+        // reference p.26): ① VFO=00, ② current division=01, ③ max division=01 (LAN,
+        // single frame), ④ mode, ⑤ 10-byte geometry (Center: centre + span; Fixed:
+        // lower + higher edge), ⑥ out-of-range=00, then the 475 data points.
+        long fullSpan = _scopeSpanHalfHz * 2;
+        byte[] geo = new byte[10];
+        if (_scopeMode == 0x00 || _scopeMode == 0x02) // Center / Scroll-C
+        {
+            Array.Copy(BcdCodec.EncodeFrequency(_frequencyHz), 0, geo, 0, 5);
+            Array.Copy(BcdCodec.EncodeFrequency(_scopeSpanHalfHz), 0, geo, 5, 5);
+        }
+        else // Fixed / Scroll-F: synthesise a window around the operating frequency
+        {
+            long lower = _frequencyHz - _scopeSpanHalfHz;
+            long higher = _frequencyHz + _scopeSpanHalfHz;
+            Array.Copy(BcdCodec.EncodeFrequency(Math.Max(0, lower)), 0, geo, 0, 5);
+            Array.Copy(BcdCodec.EncodeFrequency(higher), 0, geo, 5, 5);
+        }
+
         var frame = new List<byte> { 0xFE, 0xFE, 0xE0, 0x94, CivCommands.ScopeControl, 0x00 };
-        frame.AddRange(data);
+        frame.Add(0x00);        // ① selected VFO
+        frame.Add(0x01);        // ② current division
+        frame.Add(0x01);        // ③ max division (LAN single frame)
+        frame.Add(_scopeMode);  // ④ scope mode
+        frame.AddRange(geo);    // ⑤ geometry (10 bytes)
+        frame.Add(0x00);        // ⑥ in range
+        frame.AddRange(data);   // ⑦ 475 waveform points
+        frame.Add(0xFD);
+        return frame.ToArray();
+    }
+
+    /// The scope sub-command payload (the bytes after FE FE dst src 27 sub, before
+    /// the trailing FD). Empty for a bare read frame.
+    private static byte[] ScopePayload(byte[] frame)
+    {
+        // frame = FE FE dst src 27 sub [payload...] FD
+        if (frame.Length <= 7) return Array.Empty<byte>();
+        return frame[6..^1];
+    }
+
+    private static byte[] BuildScopeReply(byte subCommand, byte[] payload)
+    {
+        var frame = new List<byte> { 0xFE, 0xFE, 0xE0, 0x94, CivCommands.ScopeControl, subCommand };
+        frame.AddRange(payload);
         frame.Add(0xFD);
         return frame.ToArray();
     }

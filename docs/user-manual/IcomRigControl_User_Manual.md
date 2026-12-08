@@ -5711,7 +5711,7 @@ IcomRigControl is the **cockpit**; **Pat** is the **engine**. Pat is a free, ope
 
 Two things are shared with the rest of the program so your station stays consistent. First, your call sign and grid come from **Settings**, so you set them once. Second, the radio's frequency and transmit are driven through IcomRigControl's **Rig Server** (covered in its own chapter), which means the same Receive-Only and SWR protections that guard every other transmission also guard a Winlink session.
 
-> **Pat usually comes bundled — and you need a Winlink account.** — In most builds the **Pat** program ships **inside** IcomRigControl, so the **Pat program** box in this window is already filled in and you don't have to install anything. If your build did not include Pat (a note named `INSTALL-PAT.txt` sits in the program's folder when that happens), install Pat yourself once and point this window at it. **On a Mac the simplest way to install Pat is Homebrew:** run `brew install la5nta/tap/pat` in Terminal — it builds a native copy for your Mac (Apple Silicon or Intel) — then run `which pat` and enter that path here. On Windows and Linux, download Pat from the official Pat releases page. You also need a free **Winlink account** (a registered call sign) to use the network end to end; register at the official Winlink site. Serious over-the-air use also needs the right modem for your chosen transport (see the next section).
+> **Pat comes bundled — and you need a Winlink account.** — The **Pat** program ships **inside** IcomRigControl, so the **Pat program** box in this window is already filled in and you don't have to install anything. (In the rare case your copy didn't come with Pat, you'll find a note named `INSTALL-PAT.txt` in the program's folder; then install Pat yourself once and point this window at it. **On a Mac the simplest way to install Pat is Homebrew:** run `brew install la5nta/tap/pat` in Terminal — it builds a native copy for your Mac, Apple Silicon or Intel — then run `which pat` and enter that path here. On Windows and Linux, download Pat from the official Pat releases page.) You also need a free **Winlink account** (a registered call sign) to use the network end to end; register at the official Winlink site. Serious over-the-air use also needs the right modem for your chosen transport (see the next section).
 
 
 ## Opening The Window
@@ -5743,7 +5743,7 @@ Pick a transport and click **Check**. The line beneath turns **green** with a sh
 | **Carry traffic over** | A dropdown of the available transports. | Choose Pactor, VARA, or Telnet. The list only shows what can run on this computer. You can only change it while Pat is stopped. |
 | **Check** | A button. | Tests whether the chosen transport is ready right now and shows a green or red reason line. |
 | **SCS modem port** / **Baud** | Text boxes, shown only for Pactor. | The serial port your SCS modem uses (for example **COM3** on Windows, or **/dev/ttyUSB0** on Linux/Mac) and its speed (**57600** is the usual value). Use your real port name. |
-| **Pat program** | A text box. | The full path to the **pat** program on this computer. Usually pre-filled with the copy bundled inside IcomRigControl; only change it if you installed Pat yourself. It is remembered. |
+| **Pat program** | A text box. | The full path to the **pat** program on this computer. Comes pre-filled with the copy bundled inside IcomRigControl; only change it if you installed Pat yourself. It is remembered. |
 | **Start** | A button. | Points Pat at IcomRigControl, then launches it. Disabled while Pat is already running. |
 | **Stop** | A button. | Shuts Pat down. Closing the window also stops it. |
 | **Open Winlink (compose & forms)** | A button. | Opens Pat's own message-and-forms screen in your web browser. Enabled once Pat is running. |
@@ -5757,7 +5757,7 @@ Pick a transport and click **Check**. The line beneath turns **green** with a sh
 3. Open the **Rig Server** window from the **REMOTE** menu and click **Start**, so Pat can control the radio through IcomRigControl (leave that window open).
 4. Open the **Winlink** window. Choose your transport and click **Check** until the line is green.
 5. If you chose **Pactor**, type your SCS modem's **port** and **baud**. If you chose **VARA**, start the VARA program first.
-6. Check the **Pat program** box — it is usually already filled in with the bundled Pat. Only type a path if it's empty (because your build didn't include Pat); on a Mac, `brew install la5nta/tap/pat` then `which pat` gives you that path.
+6. Leave the **Pat program** box as it is — it's already filled in with the bundled Pat. (Only type a path if it's empty because your copy didn't include Pat; on a Mac, `brew install la5nta/tap/pat` then `which pat` gives you that path.)
 7. Click **Start**. IcomRigControl writes Pat's settings to point at itself (keeping all your other Pat settings untouched) and launches Pat. The status line reports it starting up, then **Ready**.
 8. Click **Open Winlink** to work with your messages.
 
@@ -5792,7 +5792,7 @@ Because the radio is driven through IcomRigControl's **Computer Aided Transceive
 
 ## Troubleshooting
 
-- **"Start does nothing / it says to set the Pat path."** The **Pat program** box is empty or points at a file that is not there. In most builds it's pre-filled with the bundled Pat; if it's empty, your build didn't include Pat. On a Mac, install it with `brew install la5nta/tap/pat`, run `which pat`, and paste that path. On Windows/Linux, download Pat from the official releases page and enter its full path. Then try again.
+- **"Start does nothing / it says to set the Pat path."** The **Pat program** box is empty or points at a file that is not there. It normally comes pre-filled with the bundled Pat; if it's empty, your copy didn't include Pat. On a Mac, install it with `brew install la5nta/tap/pat`, run `which pat`, and paste that path. On Windows/Linux, download Pat from the official releases page and enter its full path. Then try again.
 - **"The readiness line is red."** Read what it says and fix that one thing: start VARA first; connect and select your SCS modem's port; or check your internet for Telnet. Then click **Check** again.
 - **"Open Winlink is greyed out."** Pat is not running yet. Click **Start** first; once the status shows it is up, the button enables.
 - **"The status says Pat is not responding."** Pat may still be starting, or it may have failed to launch. Give it a few seconds; if it does not come up, confirm the Pat path and that nothing else is already using Pat's web port.

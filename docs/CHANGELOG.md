@@ -16,8 +16,8 @@ has no simple Mac installer (Intel-only, no Apple-Silicon build), which led some
 Winlink wasn't supported. Clarified the docs and the fallback note:
 
 - The **Winlink** chapter no longer says "IcomRigControl does not include Pat — download it." It now
-  explains Pat usually comes **bundled** (the Pat-program box is pre-filled), and only needs a manual
-  install if your build didn't include it.
+  explains Pat comes **bundled** (the Pat-program box is already filled in), with a manual install only
+  needed in the rare case your copy didn't include it.
 - **On a Mac, the simplest manual install is Homebrew:** `brew install la5nta/tap/pat` (it builds a
   native binary for Apple Silicon or Intel), then `which pat` gives the path to enter. This is now in
   the chapter's callout, the field description, the start-up steps, and the troubleshooting list.

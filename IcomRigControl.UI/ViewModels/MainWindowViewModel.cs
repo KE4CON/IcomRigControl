@@ -425,6 +425,10 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
         // monitoring, each logged QSO gets a short audio clip attached.
         _bandRecorder = new BandRecorder(AudioDevices.CreateCapture());
         _qsoLogger.AudioSource = _bandRecorder;
+        // Offline per-QSO transcription (Whisper). Runs in the background after a QSO is
+        // logged and never touches the log path. Cross-platform (managed Whisper.net CPU
+        // runtime), so it works on Windows, macOS, Linux, and the Pi.
+        _qsoLogger.Transcription = new TranscriptionService(new WhisperTranscriber());
         // Waterfall history buffer — just listens to the scope that's already running.
         _scopeRecorder = new ScopeRecorder(_transceiver);
         _aprsBeaconService = new AprsBeaconService(_transceiver, _audioPlayer);

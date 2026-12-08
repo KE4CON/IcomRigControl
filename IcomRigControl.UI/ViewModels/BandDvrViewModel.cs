@@ -27,6 +27,11 @@ public partial class BandDvrViewModel : ViewModelBase, IDisposable
     /// the frames into its waterfall control (kept in the view to stay MVVM-clean).
     public event Action<IReadOnlyList<int[]>>? WaterfallReplayRequested;
 
+    /// Set by the window code-behind to pop an "are you absolutely sure?" dialog before
+    /// an irreversible delete. Returns true only if the user confirms. When unset (e.g.
+    /// a headless test), deletes proceed — the guard is a UI safety, not a lock.
+    public Func<string, Task<bool>>? ConfirmDeleteAsync { get; set; }
+
     [ObservableProperty] private bool _isMonitoring;
     [ObservableProperty] private bool _isRecording;
     [ObservableProperty] private string _totalSize = "";
@@ -126,7 +131,12 @@ public partial class BandDvrViewModel : ViewModelBase, IDisposable
         foreach (string dir in new[] { BandRecorder.RecordingsDir, BandRecorder.QsoAudioDir })
         {
             if (!Directory.Exists(dir)) continue;
-            foreach (var fi in new DirectoryInfo(dir).GetFiles("*.wav").OrderByDescending(f => f.LastWriteTime))
+            // Audio clips (*.wav) and their per-QSO transcripts (*.txt) both live here,
+            // so the operator can cull whichever pile up. Newest first.
+            foreach (var fi in new DirectoryInfo(dir).GetFiles()
+                         .Where(f => f.Extension.Equals(".wav", StringComparison.OrdinalIgnoreCase)
+                                  || f.Extension.Equals(".txt", StringComparison.OrdinalIgnoreCase))
+                         .OrderByDescending(f => f.LastWriteTime))
             {
                 Recordings.Add(new RecordingRow(fi.Name, fi.FullName, SizeText(fi.Length)));
                 total += fi.Length;
@@ -139,22 +149,28 @@ public partial class BandDvrViewModel : ViewModelBase, IDisposable
     private void PlayRecording(RecordingRow? row)
     {
         if (row is null) return;
+        // Opens in the default handler: a WAV plays, a .txt transcript opens in the editor.
         try { Process.Start(new ProcessStartInfo(row.Path) { UseShellExecute = true }); }
-        catch (Exception ex) { Status = $"Could not play: {ex.Message}"; }
+        catch (Exception ex) { Status = $"Could not open: {ex.Message}"; }
     }
 
     [RelayCommand]
-    private void DeleteRecording(RecordingRow? row)
+    private async Task DeleteRecording(RecordingRow? row)
     {
         if (row is null) return;
+        if (ConfirmDeleteAsync is { } confirm &&
+            !await confirm($"Delete “{row.Name}”?")) return;
         try { File.Delete(row.Path); Status = $"Deleted {row.Name}."; }
         catch (Exception ex) { Status = $"Delete failed: {ex.Message}"; }
         RefreshRecordings();
     }
 
     [RelayCommand]
-    private void DeleteAllRecordings()
+    private async Task DeleteAllRecordings()
     {
+        if (Recordings.Count == 0) { Status = "Nothing to delete."; return; }
+        if (ConfirmDeleteAsync is { } confirm &&
+            !await confirm($"Delete ALL {Recordings.Count} file(s) — every recording and transcript listed here?")) return;
         int deleted = 0;
         foreach (var row in Recordings.ToList())
         {

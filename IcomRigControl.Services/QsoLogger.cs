@@ -38,6 +38,19 @@ public class QsoLogger
     /// monitoring, LogQso attaches a WAV clip to the QSO. See CLAUDE.md per-QSO audio.
     public IQsoAudioSource? AudioSource { get; set; }
 
+    /// Optional offline speech-to-text service. When set AND a QSO got an audio clip,
+    /// LogQso transcribes that clip IN THE BACKGROUND after the QSO is committed, writes
+    /// the text to a .txt beside the WAV, and raises <see cref="QsoTranscribed"/>. This
+    /// is strictly a bonus annotation: it runs off the logging path, never blocks a log
+    /// write, and never throws toward the caller (backup-of-record discipline).
+    public TranscriptionService? Transcription { get; set; }
+
+    /// Raised (on a background thread) when a logged QSO's audio has been transcribed.
+    /// Carries the original QSO, the transcript text, and the .txt file path. A UI
+    /// subscriber should marshal to its own thread before touching UI state. Handlers
+    /// must never throw back here.
+    public event EventHandler<QsoTranscribed>? QsoTranscribedEvent;
+
     /// Raised when a NEW contact is logged live in THIS program (LogQso only) — not
     /// for contacts mirrored in from another program over UDP (LogReceivedQso) or
     /// bulk-imported from ADIF, so a subscriber that re-broadcasts logged QSOs to
@@ -112,6 +125,28 @@ public class QsoLogger
         // QSO is already safely committed above, so a misbehaving handler can never
         // affect the log; guard anyway so nothing thrown here bubbles to the caller.
         try { QsoLogged?.Invoke(this, qso); } catch { }
+
+        // Transcribe the clip in the background, if both a clip and a transcriber are
+        // present. Fully isolated from the log path: Task.Run off this thread, every
+        // step guarded, and failures silently yield no transcript.
+        if (audioFile is not null && Transcription is { } transcription)
+        {
+            _ = Task.Run(async () =>
+            {
+                try
+                {
+                    string? text = await transcription.TranscribeFileAsync(audioFile).ConfigureAwait(false);
+                    if (string.IsNullOrWhiteSpace(text)) return;
+
+                    // Durable copy: a .txt beside the WAV (QSO_<call>_<time>.txt).
+                    string txtPath = Path.ChangeExtension(audioFile, ".txt");
+                    try { File.WriteAllText(txtPath, text); } catch { /* disk/lock — keep the in-app text */ }
+
+                    try { QsoTranscribedEvent?.Invoke(this, new QsoTranscribed(qso, text!, txtPath)); } catch { }
+                }
+                catch { /* transcription is a bonus — never disturb anything */ }
+            });
+        }
 
         return qso;
     }
@@ -227,3 +262,6 @@ public class QsoLogger
     /// Map a frequency in Hz to its amateur radio band designation.
     /// Uses standard US/IARU band edges.
 }
+
+/// A completed background transcription of a logged QSO's audio clip.
+public record QsoTranscribed(QsoRecord Qso, string Transcript, string TranscriptFile);

@@ -19,7 +19,12 @@ public partial class BandDvrWindow : Window
     {
         if (_vm is not null) _vm.WaterfallReplayRequested -= ReplayWaterfallFrames;
         _vm = DataContext as BandDvrViewModel;
-        if (_vm is not null) _vm.WaterfallReplayRequested += ReplayWaterfallFrames;
+        if (_vm is not null)
+        {
+            _vm.WaterfallReplayRequested += ReplayWaterfallFrames;
+            // Guard every delete with an "are you absolutely sure?" modal.
+            _vm.ConfirmDeleteAsync = msg => ConfirmDialog.ShowAsync(this, msg);
+        }
     }
 
     // Redraw the buffered scope history into the waterfall control (reusing its exact

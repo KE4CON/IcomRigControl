@@ -1290,7 +1290,7 @@ That completes the everyday operating controls. The next part of the manual move
 
 # 11. The QSO Logger
 
-*Recording every contact you make — the fields, automatic look-ups, contest mode, per-contact audio, and exporting.*
+*Recording every contact you make — the fields, automatic look-ups, contest mode, per-contact audio and transcripts, and exporting.*
 
 > **In a nutshell** — Open the **QSO Logger**, type the other station's **Callsign** (click **Lookup** to auto-fill their name and grid), add the signal reports, and click **Log QSO**. The frequency, band, mode, and time are filled in from the radio automatically. Every contact is saved permanently on your computer; you can **Export ADIF**, **Import ADIF** (pull in a log from another program), or **Upload Log** to Logbook of the World anytime. A **Contest Mode** adds exchange fields and live scoring for nine built-in contests — Field Day, RTTY Roundup, 10-Meter, VHF, Winter Field Day, International DX, the Illinois QSO Party, CQ WW DX, and CQ WPX — with a **View official rules** link beside each. Your own state and section are set once in **Settings → My Station** and pre-filled for you.
 
@@ -1475,7 +1475,7 @@ Below the entry form, every contact you've logged this session is listed, newest
 | Mode | The mode used (e.g. `USB`, `CW`). |
 | RST S/R | The signal reports — Sent / Received. |
 | LoTW | A check mark (✓) once the contact is confirmed via Logbook of the World (after you Check Confirmations). |
-| Name | The other operator's name, plus a ♪ play button when the contact has saved audio (see below). |
+| Name | The other operator's name, plus a ♪ play button when the contact has saved audio, and a 📝 button when that audio has been transcribed to text (see below). |
 
 
 ## Per-Contact Audio (the ♪ Button)
@@ -1483,6 +1483,13 @@ Below the entry form, every contact you've logged this session is listed, newest
 If you were monitoring with the Band DVR when you logged a contact, IcomRigControl automatically saves a short recording of that QSO's audio and attaches it to the log row. Those rows show a **♪** button in the Name column; click it to play the contact back — useful for confirming a call you weren't sure of, or just reliving a nice QSO.
 
 > **Audio comes from the Band DVR.** — Per-contact audio is captured only while the Band DVR is monitoring (see the Band DVR chapter). If you weren't monitoring, the contact simply logs with no ♪ button — the log entry itself is never affected. Saving the audio can never block or delay logging the contact.
+
+
+## Per-Contact Transcripts (the 📝 Button)
+
+A few seconds after a contact with saved audio is logged, IcomRigControl **transcribes that clip to text** in the background, entirely on your own computer (offline — nothing is uploaded). When the transcript is ready, a **📝** button appears on the row, right after the ♪ button. Click it to open the transcript in your text editor, or hover over it to read the text in a tooltip. The transcript is also saved as a plain `.txt` file next to the audio clip, and both show up in the Band DVR's recordings manager where you can open or delete them.
+
+> **Transcripts are a quick reminder, not a precise record.** — The offline speech-to-text engine is good but not perfect — it can mis-hear callsigns, numbers, and words on weak or noisy audio, and it is tuned for English. Use the 📝 transcript as a fast written reminder of what was said, and play the ♪ audio clip itself when the exact words matter. The first transcript downloads a one-time ~140 MB language model (an internet connection is needed just that once); after that it runs offline. Like the audio, a transcript can never block or delay logging the contact.
 
 
 ## Exporting to ADIF
@@ -1528,6 +1535,7 @@ Your contacts are saved on your own computer, under your **Documents** folder in
 - **"The score shows no claimed total, just counts and a note."** That's deliberate for contests whose final score can't be computed from the log alone (Field Day, Winter Field Day, VHF, CQ WW, CQ WPX). The QSO and multiplier counts shown are correct; use the official rules or N1MM+ for the final claimed score.
 - **"Import ADIF didn't add anything."** If every contact in the file is already in your log, all of them are skipped as duplicates — the status line will say so. Check you picked the right file; a file that can't be read reports an error and changes nothing.
 - **"No ♪ button on my contacts."** Per-contact audio is saved only while the Band DVR is monitoring. Start monitoring in the Band DVR before working the contacts.
+- **"No 📝 button on my contacts."** The transcript comes from the saved audio, so there has to be a ♪ clip first (the Band DVR must be monitoring). The button appears a few seconds after logging, once transcription finishes; the very first time, the engine downloads its ~140 MB language model, which needs an internet connection once. A clip with no clear speech may produce no transcript.
 - **"The LoTW column shows no check marks."** You must set up LoTW/TQSL, Upload your log, then Check Confirmations — and the other station must also have uploaded. See the LoTW chapter.
 - **"Will closing the program lose my log?"** No. Every contact is written to your permanent local log as you log it; the 'this session' count just resets to zero next time you open the window.
 - **"The rate line isn't showing."** It only appears when **Contest Mode** is on and you've logged at least one contact. Log a contact and it will appear.
@@ -5813,7 +5821,7 @@ It's a genuinely useful operating aid: in a pileup, a contest, or a busy net, in
 
 On the dashboard, click **Band DVR**. A window titled **Band DVR** opens, headed with the reminder **'Record and rewind the radio. Monitor keeps the last 60 seconds ready to replay.'** It has monitor controls, replay buttons, an embedded waterfall for replay, a record-to-file toggle, a recordings manager, and a status line.
 
-> _[Figure: The Band DVR window: Start Monitor / Stop, the Replay last 30s / 60s / waterfall buttons, the embedded replay waterfall strip, the Record to file toggle, and the recordings manager list with per-file Play/Del buttons]_
+> _[Figure: The Band DVR window: Start Monitor / Stop, the Replay last 30s / 60s / waterfall buttons, the embedded replay waterfall strip, the Record to file toggle, and the recordings manager list (audio clips and transcripts) with per-file Open/Del buttons]_
 
 
 ## Start and Stop Monitoring
@@ -5882,27 +5890,48 @@ Here's a quietly powerful feature: while the DVR is monitoring, **logging a cont
 > **Audio never blocks your log.** — True to this program's backup-of-record discipline, attaching a clip can never prevent a contact from being logged. If saving the audio fails for any reason, the QSO is still written to your log — the audio is a bonus, never a dependency. Your log is always the priority.
 
 
+## Automatic Transcripts of Your Contacts
+
+When the DVR saves a per-QSO clip, the program also **transcribes it to text** in the background — turning the spoken words of the contact into a written note you can read, search, and keep. The transcription runs entirely **on your own computer** (no internet, nothing uploaded), using an offline speech-to-text engine, so it works in the field with no connection. It happens a few seconds after you log the contact, quietly, without you doing anything.
+
+- The transcript is saved as a plain **.txt** file right next to the audio clip, with the same name (for example `QSO_W1AW_2026-12-08_143000.wav` gets `QSO_W1AW_2026-12-08_143000.txt`).
+- In the QSO Logger, a contact whose audio has been transcribed shows a **📝** button on its row — click it to read the transcript, or hover over it to see the text in a tooltip (see the QSO Logger chapter).
+- Transcripts appear in the recordings manager below, alongside the audio clips, so you can open or delete them the same way.
+
+> **Transcripts are a helpful hint, not a court record.** — Software speech-to-text is very good but not perfect — it can mis-hear callsigns, numbers, and words on a noisy or weak signal, and it is tuned for English. Treat a transcript as a quick written reminder of what was said, and fall back to the audio clip itself (the ♪ button) when the exact words matter. The first time it runs, the engine downloads its language model once (about 140 MB) to your Documents folder; after that it works offline.
+
+
 ## The Recordings Manager
 
-The lower part of the window is a built-in file manager for everything the DVR has saved, so you never have to go digging in folders. It lists both the continuous recordings and the per-QSO clips, each with its name and size, and a running **total size** so you can see how much disk you're using at a glance.
+The lower part of the window is a built-in file manager for everything the DVR has saved, so you never have to go digging in folders. It lists the continuous recordings, the per-QSO audio clips, **and the per-QSO transcripts**, each with its name and size, and a running **total size** so you can see how much disk you're using at a glance.
 
 | Control | What it does |
 | --- | --- |
 | Refresh | Re-scans the folders and updates the list and total size. |
 | Open folder | Opens the recordings folder in your system's file browser. |
-| Delete all | Deletes every listed recording (asks nothing extra — be sure). |
-| Play (per row) | Plays that recording through your computer. |
-| Del (per row) | Deletes just that one recording. |
+| Delete all | Deletes every listed file — recordings and transcripts (asks you to confirm first). |
+| Open (per row) | Opens that file: an audio clip plays, a transcript opens in your text editor. |
+| Del (per row) | Deletes just that one file (asks you to confirm first). |
 
 
-## Playing and Deleting Recordings
+## Opening and Deleting Recordings and Transcripts
 
 1. Click **Refresh** to make sure the list is current.
-2. Click **Play** on any row to listen to that file through your computer's speakers.
-3. Click **Del** on a row to delete just that file, or **Delete all** to clear everything.
-4. Use **Open folder** if you'd rather work with the files directly — copy them elsewhere, email one, or open them in another player.
+2. Click **Open** on any row — an audio clip (.wav) plays through your speakers; a transcript (.txt) opens in your text editor.
+3. Click **Del** on a row to delete just that file, or **Delete all** to clear everything. Either way, a confirmation box appears first (see below).
+4. Use **Open folder** if you'd rather work with the files directly — copy them elsewhere, email one, or open them in another program.
 
-> **Delete all is permanent.** — Delete all and the per-row Del remove the files from disk. There's no trash step inside the app, so a deleted recording is gone. If a recording matters, copy it somewhere safe (Open folder makes that easy) before clearing the list.
+
+## The "Are You Absolutely Sure?" Safety Check
+
+Deleting a file here removes it from disk for good — there is no trash step inside the app. So that a stray click can never wipe a recording you wanted, **every delete asks you to confirm first.** When you click **Del** on a row, or **Delete all**, a box pops up headed **'⚠ Are you absolutely sure?'** naming what will be removed, with the reminder **'This cannot be undone.'** and two buttons:
+
+| Button | What it does |
+| --- | --- |
+| Cancel | Closes the box and deletes nothing. This is the safe choice if you clicked by mistake. |
+| Delete | Confirms — the file (or all files) are permanently removed. |
+
+> **Deletes are permanent once confirmed.** — After you click Delete in the confirmation box, the file is gone — there's no undo and no recycle bin inside the app. The confirmation is there to catch an accidental click, but once you confirm, a recording or transcript that matters is only recoverable if you copied it somewhere safe first (Open folder makes that easy).
 
 
 ## A Note on the Audio Device
@@ -5917,7 +5946,10 @@ The DVR captures the radio's receive audio through the same USB sound-card conne
 - **"Record to file won't turn on."** Recording requires monitoring. Start Monitor first, then the Record toggle becomes available.
 - **"My QSOs don't have audio clips."** The DVR must be monitoring at the time you log for a clip to save. Start Monitor before operating, and keep it running while you log.
 - **"The DVR won't start / audio device busy."** Another audio feature may hold the capture device, especially on a Pi (ALSA). Stop CW/RTTY decode, HF APRS, or the web-remote audio, then start the DVR.
-- **"The recordings folder is filling up."** Continuous recording adds ~80 MB/hour. Use the recordings manager to delete what you don't need, or turn off Record to file and rely on instant replay (which uses no disk).
+- **"The recordings folder is filling up."** Continuous recording adds ~80 MB/hour, and per-QSO clips and transcripts add up over time. Use the recordings manager to delete what you don't need (each delete asks you to confirm), or turn off Record to file and rely on instant replay (which uses no disk).
+- **"My contacts don't get transcripts."** Transcripts come from the per-QSO audio clips, so the DVR must be monitoring when you log. Also, the very first transcript downloads a ~140 MB language model, which needs an internet connection once; after that it works offline. A clip with no clear speech (silence, data modes, very weak signal) may produce an empty transcript and no 📝 button.
+- **"The 📝 transcript button shows the wrong words."** Speech-to-text mis-hears on noisy or weak audio and is tuned for English. Use the ♪ audio clip for the exact words; the transcript is a quick reminder, not a precise record.
+- **"I clicked Del/Delete all by accident."** You didn't lose anything — a confirmation box appears first. Click **Cancel** and nothing is deleted. Files are only removed after you click **Delete** in that box.
 - **"Where exactly are my files?"** Click Open folder — it takes you straight to them, wherever your Documents folder actually lives (including a cloud-synced location).
 
 The next chapter covers remote audio — streaming the radio's live audio to and from another computer over the network.

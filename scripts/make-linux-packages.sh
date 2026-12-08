@@ -132,7 +132,7 @@ Name:      icomrigcontrol
 Version:   $VERSION
 Release:   1%{?dist}
 Summary:   Control software for Icom IC-7300, IC-7300MK2 and IC-705
-License:   Proprietary
+License:   GPL-3.0-or-later
 URL:       https://github.com/KE4CON/IcomRigControl
 Source0:   %{name}-%{version}.tar.gz
 BuildArch: $RPM_ARCH

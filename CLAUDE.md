@@ -1932,6 +1932,15 @@ status panel; "Compose form" opens Pat's web GUI in the built-in browser pane); 
   control-only (freq/mode/PTT/basic S-meter) with NO waterfall/Band-DVR/click-to-tune on those
   radios — it would be clearly marked "control only, no scope," sitting BESIDE the three fully-tested,
   full-waterfall Icoms, never replacing them. See [[multiradio-future]].
+- RECORD REAL SCOPE -> REPLAY IN DEMO MODE — user idea 2026-12-08 (while reviewing the demo
+  waterfall's realism): instead of the synthetic signal generator, capture a minute of the user's
+  OWN radio's live scope sweeps to a file and loop-replay it in demo mode, so the no-hardware demo
+  is genuinely his real band (authentic + fully owned/licensable — the right version of "use a real
+  recording", since an SSB AUDIO clip is the wrong data type: the waterfall is whole-band RF scope
+  data, not one signal's 2.4 kHz audio). Groundwork exists: ScopeRecorder already keeps scope sweeps
+  in memory for the Band-DVR waterfall rewind; this extends it to save-to-file + replay-in-demo. Keep
+  the synthetic generator as the always-available fallback. NOT scheduled — do during/after the
+  hardware session when a real capture can be made; needs an explicit go.
 - (add other parked ideas here as they come up, with a one-line rationale.)
 ## NuGet Packages (list here BEFORE adding — see "What NOT to do")
 - Avalonia 12.x (UI), CommunityToolkit.Mvvm (MVVM).

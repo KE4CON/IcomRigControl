@@ -41,6 +41,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     private CloudlogUploader? _cloudlogUploader;
     private ClubLogUploader? _clubLogUploader;
     private QrzLogbookUploader? _qrzUploader;
+    private EqslUploader? _eqslUploader;
     // One shared HttpClient for the lifetime of the app (avoids socket exhaustion).
     private static readonly System.Net.Http.HttpClient _httpClient = new() { Timeout = TimeSpan.FromSeconds(20) };
     private ICallsignLookupSource? _callsignLookupSource;
@@ -593,6 +594,16 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
                 _qrzUploader.Start();
             }
 
+            // Push each live QSO to the operator's eQSL.cc account (best-effort, never
+            // blocks local logging).
+            if (settings.EqslEnabled
+                && !string.IsNullOrWhiteSpace(settings.EqslUsername)
+                && !string.IsNullOrWhiteSpace(settings.EqslPassword))
+            {
+                _eqslUploader = new EqslUploader(_qsoLogger, _httpClient, settings.EqslUsername, settings.EqslPassword);
+                _eqslUploader.Start();
+            }
+
             AprsBeaconStatus = string.IsNullOrWhiteSpace(settings.AprsCallsign)
                 ? "APRS: no callsign configured (see Settings)"
                 : $"APRS: ready ({settings.AprsCallsign}-{settings.AprsSsid})";
@@ -606,6 +617,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
             if (settings.CloudlogEnabled && !string.IsNullOrWhiteSpace(settings.CloudlogUrl)) activeIntegrations.Add("Cloudlog/Wavelog");
             if (settings.ClubLogEnabled && !string.IsNullOrWhiteSpace(settings.ClubLogEmail)) activeIntegrations.Add("Club Log");
             if (settings.QrzLogbookEnabled && !string.IsNullOrWhiteSpace(settings.QrzLogbookApiKey)) activeIntegrations.Add("QRZ logbook");
+            if (settings.EqslEnabled && !string.IsNullOrWhiteSpace(settings.EqslUsername)) activeIntegrations.Add("eQSL.cc");
             if (_hrdBridge != null) activeIntegrations.Add("HRD bridge");
             if (_lotwBridge != null) activeIntegrations.Add("LoTW ready");
 
@@ -1314,6 +1326,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
             _cloudlogUploader?.Stop();
             _clubLogUploader?.Stop();
             _qrzUploader?.Stop();
+            _eqslUploader?.Stop();
             ApplySettings(_settingsService.Load());
         };
         settingsWindow.Show();
@@ -1383,6 +1396,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
         _cloudlogUploader?.Stop();
         _clubLogUploader?.Stop();
         _qrzUploader?.Stop();
+        _eqslUploader?.Stop();
         // Dispose the app-lifetime helpers that own timers / Transceiver event
         // subscriptions BEFORE the Transceiver, so their callbacks stop firing first.
         _scheduler?.Dispose();

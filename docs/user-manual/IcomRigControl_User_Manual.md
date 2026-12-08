@@ -2209,6 +2209,23 @@ To find your QRZ logbook API key: sign in at qrz.com, open your **Logbook**, go 
 > **Duplicates are left alone, and your key is kept private.** — If a contact is already in your QRZ logbook, IcomRigControl does not overwrite it — QRZ reports it as a duplicate and the existing entry (including any confirmation) is left untouched. Your logbook API key is stored only in your own local settings file, never in anything shared. As with the others, only contacts logged live here are uploaded — contacts mirrored in from another program are not.
 
 
+### Upload to eQSL.cc
+
+**eQSL.cc** is a free electronic-QSL service — instead of mailing paper cards, you and the other operator exchange confirmations online, and eQSL offers its own awards. IcomRigControl can send each QSO you log straight to your eQSL.cc account the moment you make it, so your eQSL OutBox keeps up automatically. As always, it is **in addition to** IcomRigControl's own log — if eQSL is unreachable, your contact is still safely in the local log.
+
+You need two things: your eQSL.cc **username** (this is simply your callsign — the name of your eQSL account) and your eQSL.cc **password** (the one you log in to eQSL.cc with — there is no separate API key for eQSL).
+
+1. Open **TOOLS & SETUP → Settings** and find the **eQSL.cc (upload)** box.
+2. In **eQSL username**, enter your callsign exactly as your eQSL account is registered (including any /P or /M if that's how the account is set up).
+3. In **eQSL password**, type your eQSL.cc password.
+4. Turn on **Upload to eQSL.cc** and click **Save**.
+5. Log a test contact — it should land in your eQSL.cc OutBox within a second or two.
+
+> **Duplicates are reported, not duplicated; your password stays private.** — If a contact is already in your eQSL account, eQSL reports it as a duplicate and nothing is added twice. Your eQSL password is sent only over a secure (HTTPS) connection and stored only in your own local settings file, never in anything shared. Only contacts logged live here are uploaded — contacts mirrored in from another program are not.
+
+> **More than one eQSL account under the same callsign?** — Some operators have several eQSL accounts for the same callsign (for example a home station and a holiday/portable QTH). eQSL sorts a contact into the right one by its date, so make sure your accounts are "attached" to each other in your eQSL.cc profile and that each one's start/end dates are correct — otherwise a contact can land in the wrong account or be refused.
+
+
 ## Troubleshooting
 
 - **"My contacts didn't appear in the other logger."** ADIF import is a manual step — export from IcomRigControl (Documents\IcomRigControl\Logs) and use the other program's Import → ADIF command. Re-import after new contacts, or set that logger to watch the file.
@@ -2221,6 +2238,7 @@ To find your QRZ logbook API key: sign in at qrz.com, open your **Logbook**, go 
 - **"Cloudlog/Wavelog upload isn't working."** Three usual causes: the **API key** must be a *read-write* key (a read-only one is rejected); the **Station Profile ID** must be the right number for your station (and its callsign must match the contact); and the **Site URL** should be just the main address (https://log.example.com) — IcomRigControl adds the rest. If it still fails, confirm you can reach the site in a browser from this computer.
 - **"Club Log upload isn't working."** Check that the **e-mail** is your Club Log login address (not your callsign), the **password** and **API key** are both correct, and the **callsign** matches the log you're filing under. Club Log blocks programs that keep sending bad logins, so if sign-in details are wrong, fix them before trying again. Remember this uploads one contact at a time — for a big first-time catch-up, use Club Log's own ADIF upload page on its website instead.
 - **"QRZ logbook upload isn't working."** Three usual causes: you pasted your QRZ *login password* instead of the **logbook API key** (they're different — the key is on your logbook's Settings → API page); the QSO's date is **outside your logbook's date range** (each QRZ logbook covers the dates its callsign was licensed, and QRZ rejects contacts outside that); or your QRZ account doesn't have the **subscription** QRZ requires for uploading. If QRZ reports a duplicate, that's normal — the contact is already there and was left as-is.
+- **"eQSL.cc upload isn't working."** Check that the **username** is your callsign exactly as your eQSL account is registered and the **password** is correct — eQSL rejects a sign-in that doesn't match. If you have more than one eQSL account for the same callsign, attach them in your eQSL profile and set each one's dates (see the tip above). A "Duplicate" result is normal — the contact is already in your eQSL account. If eQSL says it's down for maintenance, that's on eQSL's side; try again in a few minutes.
 
 That completes the logging and external-program chapters. The next chapter opens the digital-modes section, starting with the CW Keyer — sending Morse and voice memories from the program.
 

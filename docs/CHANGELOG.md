@@ -8,6 +8,31 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-08
 
+### Live "right now" band forecast in the Propagation window
+
+The Propagation window gained IcomRigControl's own **live band forecast** — a "what can I work
+*right now*?" estimate computed on your computer from today's real solar flux and K-index, aimed at
+**your** location (or a DX station's grid you type in).
+
+- Per-band Good/Fair/Poor/Closed ratings (160–10 m) with a plain reason for each (e.g. "night — F2
+  faded", "daytime D-layer absorption", "grey-line enhancement", "geomagnetic storm (K=6)").
+- Optional **DX grid** input: enter a Maidenhead grid and it forecasts that path, showing its
+  distance and beam heading and judging day/night at the path midpoint.
+- A color-coded **next-24-hours outlook** grid (one row per band, one cell per hour) that moves only
+  day/night while holding today's solar numbers steady — honestly labeled, because predicting future
+  solar weather is a different job.
+- An honest "what this is" note: it's a live estimate (a transparent rule of thumb — no exact MUF, no
+  signal strength), **not** a forward VOACAP prediction. For forward, statistical path planning on a
+  future date, it points the operator to the companion **ActivationPlanner** (KE4CON) and its real
+  VOACAP engine. The two pair up: IcomRigControl for now, ActivationPlanner for planning ahead.
+
+Grounded (never-guess): the solar-flux→band ladder follows hamqsl.com's own published SFI table (our
+live-data source); the K-index downgrade follows NOAA SWPC's G-scale HF wording; the day/night band
+behaviour is standard HF-propagation guidance; and the new great-circle geometry is verified against
+known city-pair distances/bearings. New pure engines `PropagationForecast` and `GeoMath`, plus
+`GreyLine.IsDaylight`/`SolarDeclinationDeg`; 30 new tests. User Manual ch. 5030 reworked. No new
+dependencies.
+
 ### Logbook Analytics — operating rhythm and records
 
 Logbook Analytics gained a new row of insight into **when** you operate, plus a plain-language

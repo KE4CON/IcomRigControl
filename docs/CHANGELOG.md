@@ -8,6 +8,28 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-09
 
+### Radio Menu — the window (change any radio setting from the computer)
+
+The screen that puts the engine to work: a new **Radio Menu** window (menu: **Tools &
+Setup > Radio Menu**) that mirrors your radio's own built-in SET menu on the computer.
+
+- Open it and it reads every setting's current value live from the radio and lists them
+  by group — **Function**, **Display**, **Connectors**, and the rest — exactly the groups
+  the radio uses. Each setting shows a plain-English name and the right control for it: an
+  **On/Off** switch, a choice **dropdown**, a −5…+5 trim slider, or a 0–100% level slider.
+- Change one and it's sent to the radio immediately — the same as changing it on the
+  radio's own menu, with no separate "apply all". Change a setting on the radio's front
+  panel and the window updates to match. A **Re-read from radio** button refreshes
+  everything on demand.
+- It loads **your** radio's menu (the item numbers differ by model), so the IC-705 shows
+  its D-STAR/GPS groups that the IC-7300 and MK2 don't have. It never transmits, so it
+  works with Receive-Only on.
+- A new full User Manual chapter (**Radio Menu**) explains it step by step. The demo mode
+  remembers and echoes settings, so the screen is usable without a radio attached.
+
+Honest note: the everyday settings are well proven; a few of the less-common ones are
+byte-correct per Icom's reference but await a check on real hardware.
+
 ### Radio Menu — the engine (Phase 1)
 
 The plumbing behind the upcoming **Radio Menu** screen, which will mirror the radio's own

@@ -1,0 +1,236 @@
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Globalization;
+using System.Linq;
+using System.Threading.Tasks;
+using Avalonia.Data.Converters;
+using Avalonia.Threading;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using IcomRigControl.RigModel;
+using IcomRigControl.Services;
+
+namespace IcomRigControl.UI.ViewModels;
+
+// The data-driven Radio Menu: one editor view-model per SET-menu item type, built from the
+// selected radio's catalog (RadioMenuCatalog). Each editor writes via the generic
+// Transceiver.SetSetItemAsync and updates itself from read-backs — the same _suppress
+// read-back discipline as the front-panel control VMs. The window renders each by its type
+// via implicit DataTemplates. Adding an item is a catalog (JSON) edit, not code.
+
+/// Base for a single SET-menu item editor.
+public abstract class SetItemViewModel : ObservableObject
+{
+    protected readonly Transceiver Tx;
+    protected readonly SetItemDef Def;
+    protected bool Suppress;
+
+    protected SetItemViewModel(Transceiver tx, SetItemDef def) { Tx = tx; Def = def; }
+
+    public byte Hi => Def.Hi;
+    public byte Lo => Def.Lo;
+    public string Name => Def.Name;
+    public string ItemCode => Def.Item;
+    public string? Subpath => string.IsNullOrWhiteSpace(Def.Subpath) ? null : Def.Subpath;
+
+    /// Update the editor from the radio's value bytes, without echoing a set back.
+    public abstract void ApplyBytes(byte[] bytes);
+
+    /// Write a logical value (toggle 0/1, enum code, signed −5..+5, level raw 0-255);
+    /// the catalog encodes it to the item's own bytes. Does not key the radio.
+    protected Task WriteAsync(int value) =>
+        Tx.SetSetItemAsync(Def.Hi, Def.Lo, RadioMenuCatalog.Encode(Def, value));
+}
+
+/// On/off item (type "toggle") → a ToggleButton.
+public partial class ToggleItemViewModel : SetItemViewModel
+{
+    [ObservableProperty] private bool _isOn;
+    public ToggleItemViewModel(Transceiver tx, SetItemDef def) : base(tx, def) { }
+
+    partial void OnIsOnChanged(bool value)
+    {
+        if (Suppress) return;
+        _ = WriteAsync(value ? 1 : 0);
+    }
+
+    public override void ApplyBytes(byte[] bytes)
+    {
+        var d = RadioMenuCatalog.Decode(Def, bytes);
+        if (d is null) return;
+        Suppress = true; IsOn = d != 0; Suppress = false;
+    }
+}
+
+public record EnumOption(int Code, string Label)
+{
+    public override string ToString() => Label;
+}
+
+/// Choice item (type "enum") → a ComboBox of code→label options.
+public partial class EnumItemViewModel : SetItemViewModel
+{
+    public IReadOnlyList<EnumOption> Options { get; }
+    [ObservableProperty] private EnumOption? _selected;
+
+    public EnumItemViewModel(Transceiver tx, SetItemDef def) : base(tx, def)
+    {
+        var list = new List<EnumOption>();
+        if (def.Options is { Count: > 0 })
+            foreach (var kv in def.Options.OrderBy(k => k.Key))
+                list.Add(new EnumOption(kv.Key, string.IsNullOrWhiteSpace(kv.Value) ? kv.Key.ToString() : kv.Value));
+        else
+            for (int i = def.Min; i <= def.Max; i++) list.Add(new EnumOption(i, i.ToString()));
+        Options = list;
+    }
+
+    partial void OnSelectedChanged(EnumOption? value)
+    {
+        if (Suppress || value is null) return;
+        _ = WriteAsync(value.Code);
+    }
+
+    public override void ApplyBytes(byte[] bytes)
+    {
+        var d = RadioMenuCatalog.Decode(Def, bytes);
+        if (d is null) return;
+        Suppress = true;
+        Selected = Options.FirstOrDefault(o => o.Code == d) ?? Options.FirstOrDefault();
+        Suppress = false;
+    }
+}
+
+/// Signed trim (type "signed", −5…+5) → a small slider with a signed readout.
+public partial class SignedItemViewModel : SetItemViewModel
+{
+    [ObservableProperty] private double _value;
+    public SignedItemViewModel(Transceiver tx, SetItemDef def) : base(tx, def) { _value = def.Min; }
+
+    public double Minimum => Def.Min;
+    public double Maximum => Def.Max;
+    public string ValueText { get { int v = (int)Math.Round(Value); return v > 0 ? $"+{v}" : v.ToString(); } }
+
+    partial void OnValueChanged(double value)
+    {
+        OnPropertyChanged(nameof(ValueText));
+        if (Suppress) return;
+        _ = WriteAsync((int)Math.Round(value));
+    }
+
+    public override void ApplyBytes(byte[] bytes)
+    {
+        var d = RadioMenuCatalog.Decode(Def, bytes);
+        if (d is null) return;
+        Suppress = true; Value = d.Value; Suppress = false;
+    }
+}
+
+/// Level (type "level", raw 0-255) → a 0–100% slider.
+public partial class LevelItemViewModel : SetItemViewModel
+{
+    [ObservableProperty] private double _percent;
+    public LevelItemViewModel(Transceiver tx, SetItemDef def) : base(tx, def) { }
+
+    public string ValueText => $"{(int)Math.Round(Percent)}%";
+
+    partial void OnPercentChanged(double value)
+    {
+        OnPropertyChanged(nameof(ValueText));
+        if (Suppress) return;
+        _ = WriteAsync((int)Math.Round(value / 100.0 * 255.0));
+    }
+
+    public override void ApplyBytes(byte[] bytes)
+    {
+        var d = RadioMenuCatalog.Decode(Def, bytes);
+        if (d is null) return;
+        Suppress = true; Percent = d.Value / 255.0 * 100.0; Suppress = false;
+    }
+}
+
+/// One category of items (Function, Display, Connectors …).
+public sealed class RadioMenuCategory
+{
+    public string Name { get; }
+    public ObservableCollection<SetItemViewModel> Items { get; } = new();
+    public RadioMenuCategory(string name) => Name = name;
+}
+
+/// The Radio Menu window's VM: loads the selected radio's catalog, builds a typed editor
+/// per item grouped by category, reads every value back on open, and keeps editors in sync
+/// with front-panel changes via Transceiver.SetItemChanged.
+public partial class RadioMenuViewModel : ObservableObject, IDisposable
+{
+    private readonly Transceiver _tx;
+    private readonly Dictionary<(byte Hi, byte Lo), SetItemViewModel> _byItem = new();
+
+    public string Title { get; }
+    public string Source { get; }
+    public ObservableCollection<RadioMenuCategory> Categories { get; } = new();
+
+    [ObservableProperty] private string _status = "";
+
+    public RadioMenuViewModel(Transceiver tx, RadioModel model)
+    {
+        _tx = tx;
+        var cat = RadioMenuCatalog.Load(model);
+        Title = $"{cat.ModelName} — Radio Menu";
+        Source = cat.Source;
+
+        foreach (var grp in cat.ByCategory)
+        {
+            var c = new RadioMenuCategory(grp.Key);
+            foreach (var def in grp)
+            {
+                if (!def.Editable) continue; // read-only/info items aren't shown as editors in v1
+                SetItemViewModel? vm = def.Type switch
+                {
+                    "toggle" => new ToggleItemViewModel(tx, def),
+                    "enum"   => new EnumItemViewModel(tx, def),
+                    "signed" => new SignedItemViewModel(tx, def),
+                    "level"  => new LevelItemViewModel(tx, def),
+                    _        => null,
+                };
+                if (vm is null) continue;
+                c.Items.Add(vm);
+                _byItem[(def.Hi, def.Lo)] = vm;
+            }
+            if (c.Items.Count > 0) Categories.Add(c);
+        }
+
+        Status = $"{_byItem.Count} settings in {Categories.Count} groups";
+        _tx.SetItemChanged += OnSetItemChanged;
+    }
+
+    private void OnSetItemChanged(object? sender, (byte Hi, byte Lo, byte[] Value) e)
+    {
+        if (_byItem.TryGetValue((e.Hi, e.Lo), out var vm))
+            Dispatcher.UIThread.Post(() => vm.ApplyBytes(e.Value));
+    }
+
+    /// Read every shown item's current value from the radio. Called on open and by the
+    /// Refresh button. Paced so the read loop never floods the serial link.
+    [RelayCommand]
+    private async Task RefreshAsync()
+    {
+        Status = "Reading settings from the radio…";
+        foreach (var (hi, lo) in _byItem.Keys.ToList())
+        {
+            try { await _tx.ReadSetItemAsync(hi, lo); await Task.Delay(15); }
+            catch { /* a read failure must never break the loop */ }
+        }
+        Status = $"{_byItem.Count} settings in {Categories.Count} groups";
+    }
+
+    public void Dispose() => _tx.SetItemChanged -= OnSetItemChanged;
+}
+
+/// ToggleButton content for a Radio Menu on/off item (dedicated per the ToggleButton rule).
+public sealed class RadioMenuOnOffConverter : IValueConverter
+{
+    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        value is true ? "On" : "Off";
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        throw new NotSupportedException();
+}

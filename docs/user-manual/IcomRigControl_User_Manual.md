@@ -6802,10 +6802,132 @@ This works on all three supported radios — the **IC-7300**, the **IC-7300MK2**
 - **"The radio still forgets the time when I turn it off."** That's the dead backup battery itself — setting the clock from the computer doesn't recharge or replace it. Either replace the coin battery, or just leave **Set automatically when the radio connects** switched on so the clock is corrected at every startup.
 - **"I don't see the IC-705 GPS choice."** That source only appears on the IC-705; the IC-7300 and MK2 don't have a GPS receiver to read.
 
+The next chapter covers the Radio Menu — your radio's own SET menu, mirrored on the computer screen so you can read and change any setting with a click.
+
+
+# 53. Radio Menu
+
+*Your radio's own SET menu, mirrored on the computer's big screen — read every setting live and change any of them with a click, instead of squinting at the radio's tiny display.*
+
+> **In a nutshell** — **Radio Menu** shows your radio's own built-in settings menu on the computer screen. Open **Tools & Setup > Radio Menu** and the window reads every setting live from the radio and lists it by group. Change one — flip a switch, pick a choice, drag a slider — and it is sent to the radio straight away, exactly as if you had changed it on the radio's own menu. It never transmits, so it is safe even with Receive-Only on.
+
+
+## What This Does
+
+Every Icom radio has a built-in **SET menu** — the long list of settings you reach by pressing the radio's MENU button and scrolling through screens of options: beep volume, meter peak-hold, the CW keyer's speed, what the front sockets do, display colors, and dozens more. On the radio itself you reach these through a small touch screen or a tuning knob, one tiny screen at a time.
+
+The **Radio Menu** window brings that whole list onto your computer. It reads the current value of each setting live from the radio, lays them out by group on a page you can scroll, and lets you change any of them with an ordinary mouse click. There is nothing to memorize and nothing to type in codes for — you see a plain-English name and a normal control (a switch, a dropdown, or a slider) for each setting.
+
+It talks to the radio over the same control connection the rest of IcomRigControl uses — the **Icom Communications Interface (CI-V)** link that runs over your USB cable. You never see any of that; you just read and change settings on a tidy screen.
+
+
+## The Radio's Own Menu, on the Big Screen
+
+The point of this window is comfort and clarity. The radio's own menu is perfectly capable, but it is small, it is deep, and finding one setting can mean paging through several screens with a knob. On the computer you get the whole menu at once: big readable text, settings grouped under clear headings, and a scroll bar — so a setting that takes five button presses on the radio is right there in front of you.
+
+It is also the place that will keep growing. Rather than build a separate little window for every single radio setting, IcomRigControl mirrors them all here, in one data-driven screen. As more of the radio's menu is covered, it simply appears in this window — no new screens to learn.
+
+> **This is the 'big-screen duplicate' of the radio.** — The whole idea behind IcomRigControl is to give you, on the computer, everything the radio shows on its own screen — only bigger and easier. The Radio Menu window is the clearest example: it is the radio's settings menu, duplicated where you can actually read it.
+
+
+## It Loads Your Radio's Menu
+
+The three supported radios do not number their menu settings the same way — the very same setting can live at a different internal address on each model. Because of that, the Radio Menu does not show a generic one-size-fits-all list. It loads the menu that belongs to the radio you have selected in Settings, so what you see matches your actual radio. Pick the IC-705 and you get the IC-705's menu; pick the IC-7300 and you get the IC-7300's.
+
+This is why you may see different groups on different radios. The IC-705, for example, has settings for its D-STAR digital voice and its GPS that the IC-7300 and IC-7300MK2 simply do not have, so those groups appear only when an IC-705 is selected. You never choose which list to load — the program picks the right one for your radio automatically.
+
+> **If you change radios, restart the program.** — The Radio Menu loads the menu for whichever radio is chosen in Settings at the time. If you switch the selected model in Settings, close and reopen IcomRigControl so the correct menu is loaded.
+
+
+## Opening the Window
+
+From the menu bar across the top of the main window, click **Tools & Setup**, then **Radio Menu**. A window titled **Radio Menu** opens with your radio's model name at the top. The moment it opens, it reads every setting's current value from the radio, so after a short pause the controls fill in with the values the radio is actually using right now.
+
+> _[Figure: The Radio Menu window: the radio model name and a short explanation at the top, a 'Re-read from radio' button and a status line, and below them the settings grouped under headings (Function, Display, Connectors, and so on), each setting a plain-named row with a switch, dropdown, or slider]_
+
+
+## How the Screen Is Laid Out
+
+The settings are organized into the same groups the radio uses — headings such as **Function**, **Display**, **Connectors**, **Tone Control/TBW**, and more. Each heading is a shaded bar, and under it sits a row for every setting in that group. Each row shows the setting's name on the left (and, where it helps, a smaller line of context beneath the name) and the control you use to change it on the right.
+
+The list can be long — a radio's full menu has well over a hundred settings — so the window scrolls. Use the scroll bar or your mouse wheel to move down through the groups. A status line near the top tells you how many settings are shown and in how many groups.
+
+
+## The Kinds of Settings You'll See
+
+Every setting is shown with the kind of control that fits it, so you always know what you are choosing:
+
+| Control | What it looks like | What it's for |
+| --- | --- | --- |
+| On/off switch | A button that reads **On** or **Off** and highlights when on. | A setting that is simply turned on or off — a beep, a confirmation, a feature enable. |
+| Choice list | A dropdown you open to pick one named option. | A setting with a short list of named choices — a display pattern, a meter style, a socket's function. |
+| Trim slider | A small slider that runs from −5 through 0 to +5, with the number shown beside it. | A fine adjustment around a center point — a reference level, a color tint, a timing nudge. |
+| Level slider | A slider from 0 to 100% with the percentage shown beside it. | A setting that runs over a range — a volume, a gain, a brightness, a speed. |
+
+You do not need to know which kind a setting is in advance — the right control is simply there on each row. The percentage on a level slider is a friendly way to show the radio's own 0-to-maximum range, so 50% means 'halfway up', whatever the underlying units are.
+
+
+## Changing a Setting
+
+Changing a setting here works exactly like changing it on the radio's own menu: the change takes effect immediately. There is no separate 'Save' or 'Apply all' button — the moment you flip a switch, pick from a list, or let go of a slider, that one setting is sent to the radio, and the radio acts on it at once. This is deliberate: it mirrors the real menu, where turning a knob changes the setting there and then, with no surprise batch of changes applied later.
+
+1. Make sure the radio is connected (the main window shows it as connected).
+2. Open **Tools & Setup > Radio Menu** and wait a moment for the values to fill in.
+3. Scroll to the group you want — for example **Function** or **Display**.
+4. Change the setting: click an on/off button, open a dropdown and choose, or drag a slider.
+5. Look at the radio to confirm the change took — the radio's own display or behavior will reflect it straight away.
+
+> **One setting at a time, just like the real menu.** — Because each change is sent on its own, you can never accidentally apply a whole screen of changes at once. Change one thing, see it happen, move on — exactly the rhythm of the radio's own menu, only easier to read.
+
+
+## It Stays in Step with the Radio
+
+The window does not just push changes one way. If you change one of these same settings on the radio's own front panel while the Radio Menu window is open, the matching control on screen updates itself to match. The computer and the radio show the same thing, whichever one you change it on — so the window is always a true picture of the radio, not a stale snapshot.
+
+
+## Re-reading From the Radio
+
+The window reads everything once when it opens. If you want to refresh the values at any time — say the radio has been doing a lot on its own, or you just want to be certain the screen matches the radio — click **Re-read from radio**. It asks the radio for the current value of every setting again and updates the controls. The status line shows while it is working.
+
+
+## What You'll See — and What You Won't
+
+The Radio Menu shows the settings the radio lets the computer read and change over the control link. That is the large majority of the SET menu, but not quite every line on the radio, and it is worth being honest about the edges:
+
+- **Settings the computer can read and change** make up the list you see here — the great bulk of the menu.
+- **Read-only information** the radio reports but won't let you change (for example a firmware version or an internal voltage) is not shown here as an editable control; you'll find live readings like voltage on the main window's meters instead.
+- **A few radio-only housekeeping items** that have no control-link command at all — things that only make sense while standing at the radio — simply aren't present. Nothing is hidden to deceive you; if a setting can't be reached over the cable, it can't appear here.
+
+> **Some of the less-common settings await a real-hardware check.** — Every setting here is built from Icom's own published control references, and the everyday ones are well proven. A handful of the less-common settings are byte-correct per the reference but have not yet been confirmed against a real radio. If one of them doesn't behave as its name suggests on your rig, that's worth reporting — treat the unusual ones with a little care until you've seen them work on your own radio.
+
+
+## Grounded in the Radio's Own Reference
+
+Nothing in this window is guesswork. Each setting's name, its type of control, and the exact command used to read and change it were taken directly from Icom's official CI-V reference for your radio model — the same documents the manufacturer publishes for programmers. The small print at the top of the window names the reference the list was built from, so you can always trace a setting back to its source.
+
+
+## This Never Transmits
+
+Reading and changing menu settings only moves numbers in and out of the radio's memory — it never keys the transmitter. That means the Radio Menu works even when **Receive-Only** (the big red transmit-inhibit banner) is switched on. You can open it and change settings at any time without any risk of going on the air.
+
+
+## Which Radios
+
+The Radio Menu works on all three supported radios — the **IC-7300**, the **IC-7300MK2**, and the **IC-705** — and, as described above, loads the correct menu for whichever one you have selected. The IC-705 will show the most settings, because it has the extra D-STAR, GPS, and connectivity features the two IC-7300 models do not.
+
+
+## Troubleshooting
+
+- **"The controls are blank / nothing filled in."** The radio has to be connected first, and the values take a moment to arrive. Connect the radio on the main window, open the Radio Menu, and wait a few seconds; if it still looks empty, click **Re-read from radio**.
+- **"A value on screen doesn't match the radio."** Click **Re-read from radio** to pull every current value again. If you changed something on the radio's front panel and the screen didn't follow, re-reading will sync it.
+- **"I changed a setting and nothing happened on the radio."** Confirm the radio is still connected. A very small number of less-common settings are pending a real-hardware check (see the note above) — if an everyday setting won't take, re-read and try once more; if an unusual one won't, please report it.
+- **"I can't find a setting I know is on my radio's menu."** It may be a read-only or radio-only item that has no control-link command (see 'What you'll see'). Live readings such as supply voltage live on the main window's meters, not here.
+- **"I switched radios in Settings and the groups look wrong."** The menu is loaded for the model selected when the program started. Close and reopen IcomRigControl after changing the selected radio.
+
 The next chapter covers Operating Profiles — one-click saved frequency-and-mode setups for the spots you visit most.
 
 
-# 53. Operating Profiles
+# 54. Operating Profiles
 
 *One-click saved setups that jump the radio to a favorite frequency and mode in an instant.*
 
@@ -6920,7 +7042,7 @@ Operating profiles are a deliberately simple tool, and it helps to know their ed
 The next chapter covers Macros & Scripts — saving a list of radio actions under a name and running the whole list with one click or a function key.
 
 
-# 54. Macros & Scripts (Make the Radio Do a List of Things for You)
+# 55. Macros & Scripts (Make the Radio Do a List of Things for You)
 
 *Save a list of radio actions under a name, then run the whole list with one click or a function key.*
 
@@ -7166,7 +7288,7 @@ When you click **Save** and a line is not right, the macro is not saved; instead
 The next chapter covers Alerts — rules that watch the radio's meters and warn you on-screen, by phone, or by voice the moment a value crosses a limit you set.
 
 
-# 55. Alerts (Meter Watch Rules)
+# 56. Alerts (Meter Watch Rules)
 
 *Rules that watch a radio meter and warn you — on screen, on your phone, or out loud — the moment a value crosses a limit you set.*
 
@@ -7300,7 +7422,7 @@ Near the bottom of the window is a box labeled **Alerts fired this session**. Ea
 The next chapter covers Backup and Restore — saving your settings and logs to a single file you can keep safe or move to another computer.
 
 
-# 56. Backup and Restore
+# 57. Backup and Restore
 
 *Save your settings, logs, reference files, decoded text, and recordings into one ZIP file, and bring them all back later.*
 
@@ -7414,7 +7536,7 @@ When Overwrite is off and the backup holds a file you already have, the status l
 The next chapter covers the Voice Keyer — recording spoken messages and sending them with one click — after which the reference chapters begin.
 
 
-# 57. The Voice Keyer
+# 58. The Voice Keyer
 
 *Record spoken messages once — your CQ call, a contest exchange, a quick 73 — and send any of them with a single click.*
 
@@ -7534,7 +7656,7 @@ Each message's recording is an ordinary **WAV** sound file saved on your own com
 The next chapter covers the FT8 Traffic monitor — a live view of what WSJT-X is hearing on the band.
 
 
-# 58. The FT8 Traffic Monitor
+# 59. The FT8 Traffic Monitor
 
 *See the live FT8 decodes from WSJT-X right inside IcomRigControl — who is calling CQ, their grid and country, the real frequency, and how strong they are.*
 
@@ -7646,7 +7768,7 @@ FT8 works differently from voice: in WSJT-X your radio's dial stays parked on a 
 The next chapter covers the Band Map — the DX spots laid out by frequency around your dial.
 
 
-# 59. The Band Map
+# 60. The Band Map
 
 *See the DX spots laid out by frequency around your dial — who is where on the band right now — and click any of them to jump straight there.*
 
@@ -7761,7 +7883,7 @@ A band map is only useful if it shows who is on the band **now**, so spots don't
 The next chapter covers ICS Forms — turning your contact log into the standard emergency-communications paperwork (ICS 309, ICS 214, and ICS 213).
 
 
-# 60. ICS Forms (Emergency-Communications Paperwork)
+# 61. ICS Forms (Emergency-Communications Paperwork)
 
 *Turn your contact log into the standard incident forms — the ICS 309 Communications Log and the ICS 214 Activity Log — and compose an ICS 213 General Message, then save each as a text file or spreadsheet to print or hand in.*
 
@@ -7908,7 +8030,7 @@ Two buttons on the right save whatever the Preview shows:
 The next chapter covers Net Control — running a directed net, taking check-ins, and turning the roster into these same ICS forms.
 
 
-# 61. Net Control
+# 62. Net Control
 
 *Run a directed net from one window — take check-ins, track who has priority traffic, call stations in turn, and hand the whole net over as a finished ICS form.*
 
@@ -8044,7 +8166,7 @@ Click **Start new net (clear roster)** to wipe the roster and restart the net's 
 The next chapter covers the Radiogram window — composing and logging formal National Traffic System messages.
 
 
-# 62. Radiogram (NTS)
+# 63. Radiogram (NTS)
 
 *Write, count, and keep formal National Traffic System messages — the standard radiogram — with the word count figured for you and the preamble laid out to the ARRL standard.*
 
@@ -8183,7 +8305,7 @@ Click **Save…** on any logged message to write it to a plain-text file whereve
 The next chapter covers Go-Kit Banks — named, portable sets of channels you carry into the field.
 
 
-# 63. Go-Kit Banks
+# 64. Go-Kit Banks
 
 *Keep a named set of channels ready for each place you operate — the county net, SKYWARN, Field Day — jump to any of them with one click, share the whole set as a file, and move frequencies to and from an ICS 217A radio-resource worksheet.*
 
@@ -8330,7 +8452,7 @@ To remove a single channel, click **Delete** on its row. To remove a whole bank,
 The next chapter begins the reference section, starting with the complete Settings reference.
 
 
-# 64. Settings Reference
+# 65. Settings Reference
 
 *Every setting in the Settings window, what it does, and what to enter — in one place.*
 
@@ -8504,7 +8626,7 @@ All settings are kept in a single file, **settings.json**, in **Documents → Ic
 The next chapter is a consolidated Troubleshooting & FAQ covering the whole program.
 
 
-# 65. Troubleshooting & FAQ
+# 66. Troubleshooting & FAQ
 
 *The whole program's common problems and questions, gathered in one place.*
 
@@ -8608,7 +8730,7 @@ Find the area your problem falls under and scan its entries — each is a sympto
 The next chapter is a glossary of the ham-radio and program terms used throughout this manual.
 
 
-# 66. Glossary
+# 67. Glossary
 
 *Plain-language definitions of the ham-radio and program terms used in this manual.*
 
@@ -8724,7 +8846,7 @@ The entries are grouped by subject so related terms sit together. Each definitio
 The next chapter covers keyboard and navigation — how to get around the program by keyboard and mouse.
 
 
-# 67. Keyboard & Navigation Reference
+# 68. Keyboard & Navigation Reference
 
 *How to get around the program — honestly, what the keyboard does and doesn't do.*
 
@@ -8817,7 +8939,7 @@ Because the program uses standard UI controls, it inherits your operating system
 The next chapter is the Macro Command Card — the whole macro language on one page for quick reference.
 
 
-# 68. Macro Command Card (Quick Reference)
+# 69. Macro Command Card (Quick Reference)
 
 *The whole macro language on one page, for when you are writing a macro and just need a reminder.*
 
@@ -8871,7 +8993,7 @@ LOG Ready
 The next chapter covers where the program keeps its files, and how to back them up.
 
 
-# 69. Files, Folders & Backups
+# 70. Files, Folders & Backups
 
 *Where the program keeps everything, and how to keep it safe.*
 
@@ -8967,7 +9089,7 @@ A complete backup is simple: copy the whole **Documents → IcomRigControl** fol
 The final chapter lists the open-source components the program is built on, and the credits.
 
 
-# 70. Licenses & Credits
+# 71. Licenses & Credits
 
 *The open-source components the program is built on, the services it uses, and the acknowledgments.*
 

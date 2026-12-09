@@ -149,6 +149,7 @@
                     <MenuItem Header="Alerts" Command="{Binding OpenAlertsCommand}"/>
                     <MenuItem Header="Scheduler" Command="{Binding OpenSchedulerCommand}"/>
                     <MenuItem Header="Set Radio Clock" Command="{Binding OpenSetClockCommand}"/>
+                    <MenuItem Header="Radio Menu" Command="{Binding OpenRadioMenuCommand}"/>
                     <MenuItem Header="HF APRS" Command="{Binding OpenAprsReceiveCommand}"/>
                     <MenuItem Header="Backup &amp; Restore" Command="{Binding OpenBackupRestoreCommand}"/>
                     <MenuItem Header="IC-705 Battery" Command="{Binding OpenBatteryCommand}"

@@ -1056,6 +1056,13 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     }
 
     [RelayCommand]
+    private void OpenRadioMenu()
+    {
+        var vm = new RadioMenuViewModel(_transceiver, _transceiver.Model);
+        new Views.RadioMenuWindow { DataContext = vm }.Show();
+    }
+
+    [RelayCommand]
     private void OpenAprsReceive()
     {
         if (_aprsBeaconService == null) return;

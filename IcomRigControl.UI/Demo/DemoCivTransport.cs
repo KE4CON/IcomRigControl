@@ -50,6 +50,10 @@ public class DemoCivTransport : ICivTransport
         { 10, (50_313_000, 0x01) },
     };
 
+    // SET-menu (1A 05) item values the demo radio "remembers": a write stores the value,
+    // a bare read echoes it back, so the Radio Menu screen is demoable without hardware.
+    private readonly Dictionary<(byte Hi, byte Lo), byte[]> _demoSetItems = new();
+
     public bool IsOpen { get; private set; }
     public event EventHandler<byte[]>? DataReceived;
 
@@ -129,6 +133,29 @@ public class DemoCivTransport : ICivTransport
 
             case CivCommands.ReadMode:
                 SimulateReply(BuildModeReply());
+                break;
+
+            // SET-menu item (1A 05 <hi> <lo> [value]): a frame with a value stores it; a
+            // bare read frame echoes the stored value back (or 0x00 if never set).
+            case CivCommands.MemorySetMenu when subCommand == CivCommands.GpsSetSub && data.Length >= 9:
+                {
+                    byte hi = data[6], lo = data[7];
+                    if (data.Length > 9)                       // write: …1A 05 hi lo value… FD
+                    {
+                        _demoSetItems[(hi, lo)] = data[8..^1];
+                    }
+                    else                                       // read: …1A 05 hi lo FD
+                    {
+                        var val = _demoSetItems.TryGetValue((hi, lo), out var v) ? v : new byte[] { 0x00 };
+                        var reply = new byte[8 + val.Length + 1];
+                        reply[0] = 0xFE; reply[1] = 0xFE; reply[2] = 0xE0; reply[3] = 0x94;
+                        reply[4] = CivCommands.MemorySetMenu; reply[5] = CivCommands.GpsSetSub;
+                        reply[6] = hi; reply[7] = lo;
+                        val.CopyTo(reply, 8);
+                        reply[^1] = 0xFD;
+                        SimulateReply(reply);
+                    }
+                }
                 break;
 
             case CivCommands.ScopeControl when subCommand == 0x10:

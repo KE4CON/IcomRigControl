@@ -6,6 +6,30 @@ in, so it can always be traced back in the git history.
 
 ---
 
+## 2026-12-09
+
+### Radio Menu — the engine (Phase 1)
+
+The plumbing behind the upcoming **Radio Menu** screen, which will mirror the radio's own
+SET menu over the control cable. This is engine-only groundwork — nothing visible in the app
+yet — built on the grounded per-radio catalogs added in Phase 0.
+
+- The control layer gained generic **read and write of any SET-menu item** by its number
+  (CI-V `1A 05`): `SetMenuItem`/`ReadMenuItem` in the frame builder, and
+  `SetSetItemAsync`/`ReadSetItemAsync` on the Transceiver, which cache each value and raise a
+  `SetItemChanged` event when a value is set or read back from the radio. None of these key the
+  radio. The existing clock writer now rides on the same generic path.
+- A new **`RadioMenuCatalog`** loads **just the selected radio's** catalog file (the per-radio
+  JSON, so the IC-705, IC-7300MK2, and IC-7300 each get their own item numbers — e.g. "Beep
+  Level" is item `0029` on the 705 but `0022` on the MK2) and converts a plain value to/from the
+  exact bytes each setting wants (on/off, a choice, a −5…+5 trim, or a 0–255 level).
+- 14 new tests (per-model write frames, read-back parsing, catalog loading, and value
+  conversion); full suite green; 0-warning build; no new packages.
+
+The Radio Menu **window** is the next phase.
+
+---
+
 ## 2026-12-08
 
 ### WSPR receive — the window (see who you're hearing)

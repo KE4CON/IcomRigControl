@@ -64,14 +64,22 @@ public class Transceiver : IAsyncDisposable
     // changes. Keyed by the verified CivCommands sub-command constants.
     private readonly Dictionary<byte, int> _levels = new();
     private readonly Dictionary<byte, int> _functions = new();
+    // Raw value bytes of SET-menu items (command 1A 05), keyed by the (item hi, item lo)
+    // number. Type-agnostic here — the RadioMenuCatalog (Services) coerces value⇄bytes by
+    // the item's catalog type. Stays in sync as items are set here or read back.
+    private readonly Dictionary<(byte Hi, byte Lo), byte[]> _setItems = new();
 
     public IReadOnlyDictionary<byte, int> Levels => _levels;
     public IReadOnlyDictionary<byte, int> Functions => _functions;
+    public IReadOnlyDictionary<(byte Hi, byte Lo), byte[]> SetItems => _setItems;
     public bool AttenuatorOn { get; private set; }
     /// Whether split (transmit on a different VFO) is on. Set optimistically when
     /// SetSplitAsync is called (the IC-7300/705 have no plain split-read we poll).
     public bool SplitOn { get; private set; }
 
+    /// Raised when a SET-menu item value changes (set or read back): (item hi, item lo,
+    /// raw value bytes in the item's own format).
+    public event EventHandler<(byte Hi, byte Lo, byte[] Value)>? SetItemChanged;
     /// Raised when a level value changes (set or read back): (sub-command, raw 0-255).
     public event EventHandler<(byte Sub, int Raw)>? LevelChanged;
     /// Raised when a function value changes (set or read back): (sub-command, value).
@@ -559,6 +567,21 @@ public class Transceiver : IAsyncDisposable
     public Task ReadLevelAsync(byte sub, CancellationToken ct = default) =>
         _transport.WriteAsync(_builder.ReadLevel(sub), ct);
 
+    /// Write a SET-menu item (command 1A 05) by its (item hi, item lo) number. The value
+    /// bytes are already in the item's own format (the RadioMenuCatalog encodes them);
+    /// caches the value and raises SetItemChanged. None of the SET items key the radio.
+    public async Task SetSetItemAsync(byte hi, byte lo, byte[] value, CancellationToken ct = default)
+    {
+        await _transport.WriteAsync(_builder.SetMenuItem(hi, lo, value), ct);
+        _setItems[(hi, lo)] = value;
+        SetItemChanged?.Invoke(this, (hi, lo, value));
+    }
+
+    /// Request a SET-menu item's current value; the reply updates SetItems and raises
+    /// SetItemChanged through the normal parse path.
+    public Task ReadSetItemAsync(byte hi, byte lo, CancellationToken ct = default) =>
+        _transport.WriteAsync(_builder.ReadMenuItem(hi, lo), ct);
+
     /// Set a stepped function (preamp 0/1/2, AGC 1/2/3, break-in 0/1/2).
     public async Task SetFunctionAsync(byte sub, byte value, CancellationToken ct = default)
     {
@@ -982,6 +1005,19 @@ public class Transceiver : IAsyncDisposable
                         ? PowerSource.Battery
                         : PowerSource.External;
                     PowerSourceChanged?.Invoke(this, PowerSource);
+                }
+                break;
+
+            // A SET-menu item read-back / echo: 1A 05 <item hi> <item lo> <value…>.
+            // (PowerSourceSub above is a specific 1A 0B case and is matched first.)
+            case CivCommands.MemorySetMenu when frame.SubCommand == CivCommands.GpsSetSub
+                                                && frame.Data.Length >= 3:
+                {
+                    var hi = frame.Data[0];
+                    var lo = frame.Data[1];
+                    var value = frame.Data[2..];
+                    _setItems[(hi, lo)] = value;
+                    SetItemChanged?.Invoke(this, (hi, lo, value));
                 }
                 break;
 

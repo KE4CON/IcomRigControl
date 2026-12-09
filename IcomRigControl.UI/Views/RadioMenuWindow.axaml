@@ -8,13 +8,31 @@
         x:DataType="vm:RadioMenuViewModel"
         Title="Radio Menu"
         Width="640" Height="720"
-        Background="{DynamicResource ThemeBackground}">
+        Background="#000000">
+
+    <!-- Black background + white lettering to match the radio's own SET-menu screen. Colors are
+         fixed here (not theme brushes) so the screen looks like the rig regardless of app theme. -->
 
     <Window.Resources>
         <vm:RadioMenuOnOffConverter x:Key="OnOff"/>
     </Window.Resources>
 
     <Window.Styles>
+        <!-- Tappable category header bar. -->
+        <Style Selector="Button.cat">
+            <Setter Property="Background" Value="#141414"/>
+            <Setter Property="BorderBrush" Value="#2a2a2a"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        </Style>
+        <Style Selector="Button.cat:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#242424"/>
+            <Setter Property="BorderBrush" Value="#3a6ea5"/>
+        </Style>
+
         <!-- ToggleButton look: full three-selector set (CLAUDE.md ToggleButton rule). -->
         <Style Selector="ToggleButton">
             <Setter Property="Background" Value="#2a2a2a"/>
@@ -37,18 +55,15 @@
         </Style>
     </Window.Styles>
 
-    <!-- One editor DataTemplate per item view-model type; the inner ItemsControl picks
-         the matching template implicitly by the item's runtime type. -->
+    <!-- One editor DataTemplate per item view-model type; the inner ItemsControl picks the
+         matching template implicitly by the item's runtime type. Sub-path is shown once per
+         sub-section header, so item rows carry only the setting name + its editor. -->
     <Window.DataTemplates>
 
         <!-- On/off → ToggleButton -->
         <DataTemplate DataType="vm:ToggleItemViewModel">
             <Grid ColumnDefinitions="*,Auto" Margin="0,5">
-                <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="1">
-                    <TextBlock Text="{Binding Name}" Foreground="{DynamicResource ThemeText}"/>
-                    <TextBlock Text="{Binding Subpath}" Foreground="#888" FontSize="11"
-                               IsVisible="{Binding Subpath, Converter={x:Static ObjectConverters.IsNotNull}}"/>
-                </StackPanel>
+                <TextBlock Grid.Column="0" Text="{Binding Name}" Foreground="White" VerticalAlignment="Center"/>
                 <ToggleButton Grid.Column="1" IsChecked="{Binding IsOn}"
                               Content="{Binding IsOn, Converter={StaticResource OnOff}}"/>
             </Grid>
@@ -57,11 +72,7 @@
         <!-- Choice → ComboBox -->
         <DataTemplate DataType="vm:EnumItemViewModel">
             <Grid ColumnDefinitions="*,Auto" Margin="0,5">
-                <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="1">
-                    <TextBlock Text="{Binding Name}" Foreground="{DynamicResource ThemeText}"/>
-                    <TextBlock Text="{Binding Subpath}" Foreground="#888" FontSize="11"
-                               IsVisible="{Binding Subpath, Converter={x:Static ObjectConverters.IsNotNull}}"/>
-                </StackPanel>
+                <TextBlock Grid.Column="0" Text="{Binding Name}" Foreground="White" VerticalAlignment="Center"/>
                 <ComboBox Grid.Column="1" MinWidth="150"
                           ItemsSource="{Binding Options}"
                           SelectedItem="{Binding Selected}"/>
@@ -71,67 +82,72 @@
         <!-- Signed trim (−5…+5) → slider + readout -->
         <DataTemplate DataType="vm:SignedItemViewModel">
             <Grid ColumnDefinitions="*,160,44" Margin="0,5">
-                <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="1">
-                    <TextBlock Text="{Binding Name}" Foreground="{DynamicResource ThemeText}"/>
-                    <TextBlock Text="{Binding Subpath}" Foreground="#888" FontSize="11"
-                               IsVisible="{Binding Subpath, Converter={x:Static ObjectConverters.IsNotNull}}"/>
-                </StackPanel>
+                <TextBlock Grid.Column="0" Text="{Binding Name}" Foreground="White" VerticalAlignment="Center"/>
                 <Slider Grid.Column="1" Minimum="{Binding Minimum}" Maximum="{Binding Maximum}"
                         Value="{Binding Value}" TickFrequency="1" IsSnapToTickEnabled="True"
                         VerticalAlignment="Center"/>
                 <TextBlock Grid.Column="2" Text="{Binding ValueText}" VerticalAlignment="Center"
-                           HorizontalAlignment="Right" Foreground="{DynamicResource ThemeText}"
-                           FontFamily="Courier New"/>
+                           HorizontalAlignment="Right" Foreground="White" FontFamily="Courier New"/>
             </Grid>
         </DataTemplate>
 
         <!-- Level (0-255) → 0–100% slider + readout -->
         <DataTemplate DataType="vm:LevelItemViewModel">
             <Grid ColumnDefinitions="*,160,44" Margin="0,5">
-                <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="1">
-                    <TextBlock Text="{Binding Name}" Foreground="{DynamicResource ThemeText}"/>
-                    <TextBlock Text="{Binding Subpath}" Foreground="#888" FontSize="11"
-                               IsVisible="{Binding Subpath, Converter={x:Static ObjectConverters.IsNotNull}}"/>
-                </StackPanel>
+                <TextBlock Grid.Column="0" Text="{Binding Name}" Foreground="White" VerticalAlignment="Center"/>
                 <Slider Grid.Column="1" Minimum="0" Maximum="100"
                         Value="{Binding Percent}" VerticalAlignment="Center"/>
                 <TextBlock Grid.Column="2" Text="{Binding ValueText}" VerticalAlignment="Center"
-                           HorizontalAlignment="Right" Foreground="{DynamicResource ThemeText}"
-                           FontFamily="Courier New"/>
+                           HorizontalAlignment="Right" Foreground="White" FontFamily="Courier New"/>
             </Grid>
+        </DataTemplate>
+
+        <!-- Sub-section: an optional sub-header (RX / TX / …) over its items -->
+        <DataTemplate DataType="vm:RadioMenuSubsection">
+            <StackPanel Margin="0,2,0,6">
+                <TextBlock Text="{Binding Name}" Foreground="#9a9a9a" FontSize="12" FontWeight="SemiBold"
+                           Margin="0,4,0,2" IsVisible="{Binding HasName}"/>
+                <ItemsControl ItemsSource="{Binding Items}"/>
+            </StackPanel>
         </DataTemplate>
 
     </Window.DataTemplates>
 
     <DockPanel Margin="14">
 
-        <!-- Header: title + source + Refresh + status -->
+        <!-- Header: title + help + Refresh + status -->
         <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,10">
-            <TextBlock Text="{Binding Title}" FontSize="18" FontWeight="Bold"
-                       Foreground="{DynamicResource ThemeText}"/>
-            <TextBlock Text="These are the radio's own SET-menu settings, read live over the control cable. Changing one sends it to the radio immediately."
-                       Foreground="#999" TextWrapping="Wrap" FontSize="12"/>
+            <TextBlock Text="{Binding Title}" FontSize="18" FontWeight="Bold" Foreground="White"/>
+            <TextBlock Text="The radio's own SET menu, in the same groups and order as the rig's screen. Tap a group to open it. Values are read live over the control cable; changing one sends it to the radio immediately."
+                       Foreground="#9a9a9a" TextWrapping="Wrap" FontSize="12"/>
             <Grid ColumnDefinitions="*,Auto" Margin="0,4,0,0">
                 <TextBlock Grid.Column="0" Text="{Binding Status}" VerticalAlignment="Center"
-                           Foreground="#999" FontSize="12"/>
-                <Button Grid.Column="1" Content="Re-read from radio" Command="{Binding RefreshCommand}"/>
+                           Foreground="#9a9a9a" FontSize="12"/>
+                <Button Grid.Column="1" Content="Re-read from radio" Command="{Binding RefreshCommand}"
+                        Background="#243b5a" Foreground="White"/>
             </Grid>
             <TextBlock Text="{Binding Source, StringFormat='Grounded in: {0}'}"
                        Foreground="#666" FontSize="11" TextWrapping="Wrap"/>
         </StackPanel>
 
-        <!-- Category groups, each with its items -->
+        <!-- Category groups: tap a header to expand its items -->
         <ScrollViewer>
             <ItemsControl ItemsSource="{Binding Categories}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate DataType="vm:RadioMenuCategory">
-                        <StackPanel Margin="0,0,0,14">
-                            <Border Background="{DynamicResource ThemeButtonBackground}"
-                                    CornerRadius="4" Padding="10,5" Margin="0,0,0,4">
-                                <TextBlock Text="{Binding Name}" FontWeight="Bold"
-                                           Foreground="{DynamicResource ThemeText}"/>
-                            </Border>
-                            <ItemsControl ItemsSource="{Binding Items}" Margin="8,0,0,0"/>
+                        <StackPanel Margin="0,0,0,6">
+                            <Button Classes="cat" Command="{Binding ToggleCommand}">
+                                <Grid ColumnDefinitions="Auto,*,Auto">
+                                    <TextBlock Grid.Column="0" Text="{Binding HeaderGlyph}" Foreground="#e0b000"
+                                               FontSize="13" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding Name}" Foreground="White"
+                                               FontWeight="Bold" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="2" Text="{Binding Count}" Foreground="#777"
+                                               FontSize="11" VerticalAlignment="Center"/>
+                                </Grid>
+                            </Button>
+                            <ItemsControl ItemsSource="{Binding Subsections}" IsVisible="{Binding IsExpanded}"
+                                          Margin="14,2,0,0"/>
                         </StackPanel>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>

@@ -8,6 +8,28 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-09
 
+### Radio Menu — made to look and feel like the radio's own menu
+
+The Radio Menu now mirrors the rig's own SET menu far more faithfully, so you don't have to
+re-learn where anything lives:
+
+- **Same groups, same order.** The setting groups now appear in the exact order the radio
+  shows them (Tone Control/TBW, Function, Connectors, Display, and so on, per model), and
+  the settings inside each group are in the radio's own order too.
+- **Tap to open.** Groups start closed, like a table of contents; tap a heading (▸) to drop
+  its settings down (▾) and tap again to close — the same drill-in/drill-out feel as the rig.
+  Sub-sections the radio nests (for example Tone Control/TBW's RX and TX halves) show under
+  small grey sub-headings.
+- **Black screen, white lettering**, to match the radio's own display.
+- **Real on-screen names.** For the **IC-705** and **IC-7300MK2**, each setting's name, group,
+  sub-section and order were re-grounded against the radio's own operating manual (read
+  column-by-column from the real pages), so they read just like the rig. The **IC-7300** is
+  now correctly grouped and ordered; tidying its labels word-for-word (and adding its Tone
+  Control settings) is a planned follow-up.
+
+Nothing about how it talks to the radio changed — it still reads and writes over CI-V and
+never transmits. 1,580 tests green.
+
 ### Radio Menu — one-click button on the main window
 
 The **Radio Menu** is a screen you'll use often, so it now has its own **☰ Radio Menu**

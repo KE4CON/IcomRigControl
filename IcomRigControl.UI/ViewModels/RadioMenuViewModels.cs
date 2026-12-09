@@ -149,12 +149,31 @@ public partial class LevelItemViewModel : SetItemViewModel
     }
 }
 
-/// One category of items (Function, Display, Connectors …).
-public sealed class RadioMenuCategory
+/// A sub-section within a category (e.g. Tone Control/TBW → "RX", "TX"): items that share a
+/// sub-path, shown under a small sub-header, the way the radio groups them on its own screen.
+public sealed class RadioMenuSubsection
+{
+    public string? Name { get; }
+    public bool HasName => !string.IsNullOrWhiteSpace(Name);
+    public ObservableCollection<SetItemViewModel> Items { get; } = new();
+    public RadioMenuSubsection(string? name) => Name = name;
+}
+
+/// One category of items (Function, Display, Connectors …), collapsible like the radio's SET
+/// menu: tap the header to open it. Items are grouped into sub-sections by their sub-path.
+public sealed partial class RadioMenuCategory : ObservableObject
 {
     public string Name { get; }
-    public ObservableCollection<SetItemViewModel> Items { get; } = new();
+    public ObservableCollection<RadioMenuSubsection> Subsections { get; } = new();
+    [ObservableProperty] private bool _isExpanded;
+
     public RadioMenuCategory(string name) => Name = name;
+
+    public int Count => Subsections.Sum(s => s.Items.Count);
+    public string HeaderGlyph => IsExpanded ? "▾" : "▸";
+    partial void OnIsExpandedChanged(bool value) => OnPropertyChanged(nameof(HeaderGlyph));
+
+    [RelayCommand] private void Toggle() => IsExpanded = !IsExpanded;
 }
 
 /// The Radio Menu window's VM: loads the selected radio's catalog, builds a typed editor
@@ -181,6 +200,8 @@ public partial class RadioMenuViewModel : ObservableObject, IDisposable
         foreach (var grp in cat.ByCategory)
         {
             var c = new RadioMenuCategory(grp.Key);
+            RadioMenuSubsection? sub = null;
+            string? curSub = "\u0001"; // sentinel so the first item always opens a sub-section
             foreach (var def in grp)
             {
                 if (!def.Editable) continue; // read-only/info items aren't shown as editors in v1
@@ -193,10 +214,17 @@ public partial class RadioMenuViewModel : ObservableObject, IDisposable
                     _        => null,
                 };
                 if (vm is null) continue;
-                c.Items.Add(vm);
+                var sp = string.IsNullOrWhiteSpace(def.Subpath) ? null : def.Subpath;
+                if (sub is null || sp != curSub)
+                {
+                    sub = new RadioMenuSubsection(sp);
+                    c.Subsections.Add(sub);
+                    curSub = sp;
+                }
+                sub.Items.Add(vm);
                 _byItem[(def.Hi, def.Lo)] = vm;
             }
-            if (c.Items.Count > 0) Categories.Add(c);
+            if (c.Count > 0) Categories.Add(c);
         }
 
         Status = $"{_byItem.Count} settings in {Categories.Count} groups";

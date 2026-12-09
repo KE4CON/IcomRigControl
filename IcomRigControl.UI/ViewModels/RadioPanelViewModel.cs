@@ -228,11 +228,18 @@ public partial class RadioPanelViewModel : ViewModelBase
     partial void OnScopeFixedModeChanged(bool value)
     {
         OnPropertyChanged(nameof(ScopeModeLabel));
+        OnPropertyChanged(nameof(ScopeSpanEnabled));
         if (_applyingScopeFromRadio) return;
         _ = _transceiver.SetScopeModeAsync(value ? ScopeDisplayMode.Fixed : ScopeDisplayMode.Center);
     }
 
     public string ScopeModeLabel => ScopeFixedMode ? "Fixed" : "Center";
+
+    /// The Center-mode span picker is only meaningful in Center mode. In Fixed mode the
+    /// displayed width is the fixed band's edge-to-edge span (read live from the radio),
+    /// which the span selector can't change — so it is disabled, and the current fixed
+    /// width is shown in the span label instead.
+    public bool ScopeSpanEnabled => !ScopeFixedMode;
 
     /// Scope reference level in dB (-20.0 .. +20.0, 0.5 dB steps). Setting it sends 27 19.
     [ObservableProperty]

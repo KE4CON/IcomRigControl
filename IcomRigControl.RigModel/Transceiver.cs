@@ -99,6 +99,13 @@ public class Transceiver : IAsyncDisposable
     /// command 27 00 waveform header and from 27 14 read-backs. Defaults to Center.
     public ScopeDisplayMode ScopeMode { get; private set; } = ScopeDisplayMode.Center;
 
+    /// True when the scope is in a Fixed-type display mode (Fixed or Scroll-F). In
+    /// these modes the display width is the span between the two edge frequencies
+    /// carried by the 27 00 waveform header — NOT the Center-mode ± half-span set by
+    /// command 27 15 — so the 27 15 span read-back must not be allowed to overwrite it.
+    public bool IsScopeFixedMode =>
+        ScopeMode is ScopeDisplayMode.Fixed or ScopeDisplayMode.ScrollFixed;
+
     /// The centre frequency of the scope display, in Hz. In Center mode this tracks
     /// the operating frequency; in Fixed mode it is the midpoint of the two edge
     /// frequencies. Driven live by the 27 00 waveform header so the axis is correct
@@ -867,10 +874,14 @@ public class Transceiver : IAsyncDisposable
                 await _transport.WriteAsync(_builder.ReadWaveformData(), ct);
                 if (sweep % spanEvery == 0)
                 {
-                    // Poll the span and the Center/Fixed mode roughly once a second so
-                    // a change made on the radio's own front panel stays reflected.
-                    await _transport.WriteAsync(_builder.ReadScopeSpan(), ct);
+                    // Poll the Center/Fixed mode roughly once a second so a change made on
+                    // the radio's own front panel stays reflected. Poll the Center-mode span
+                    // only when actually in a Center mode — in Fixed mode the 27 15 value is
+                    // meaningless for the display width (that comes from the 27 00 edges), so
+                    // reading it back would only risk clobbering the correct Fixed-mode axis.
                     await _transport.WriteAsync(_builder.ReadScopeMode(), ct);
+                    if (!IsScopeFixedMode)
+                        await _transport.WriteAsync(_builder.ReadScopeSpan(), ct);
                 }
                 sweep++;
             }
@@ -1010,6 +1021,12 @@ public class Transceiver : IAsyncDisposable
             // axis after a span change made on the radio itself.
             case CivCommands.ScopeControl when frame.SubCommand == 0x15 && frame.Data.Length >= 6:
                 {
+                    // In Fixed/Scroll-F mode the 27 15 value is the (now irrelevant)
+                    // Center-mode ± half-span; the real display width is the edge-to-edge
+                    // span from the 27 00 header. Ignoring it here keeps the Fixed-mode
+                    // axis from being clobbered by the stale Center-mode span setting.
+                    if (IsScopeFixedMode)
+                        break;
                     long halfSpan = BcdCodec.DecodeScopeSpanHz(frame.Data);
                     long fullWidth = halfSpan * 2;
                     if (fullWidth > 0 && fullWidth != CurrentSpanHz)

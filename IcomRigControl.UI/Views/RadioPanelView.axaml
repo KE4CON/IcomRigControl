@@ -237,14 +237,19 @@
                     <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center" Margin="0,0,14,0">
                         <TextBlock Text="Span" Foreground="{DynamicResource ThemeMuted}" FontSize="10" VerticalAlignment="Center"/>
                         <ComboBox ItemsSource="{Binding ScopeSpanOptions}" SelectedItem="{Binding SelectedScopeSpan, Mode=TwoWay}"
+                                  IsEnabled="{Binding ScopeSpanEnabled}"
                                   FontSize="10" MinWidth="86" VerticalAlignment="Center"
-                                  ToolTip.Tip="How wide a slice of band the scope shows (Center mode). Narrower = more frequency detail.">
+                                  ToolTip.Tip="How wide a slice of band the scope shows (Center mode). Narrower = more frequency detail. In Fixed mode the width is set by the radio's edge frequencies, so this is disabled and the current fixed width is shown beside it.">
                             <ComboBox.ItemTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding Label}" FontSize="10"/>
                                 </DataTemplate>
                             </ComboBox.ItemTemplate>
                         </ComboBox>
+                        <!-- In Fixed mode the span picker is disabled; show the live fixed
+                             band width (edge-to-edge, read from the radio) here instead. -->
+                        <TextBlock Text="{Binding ScopeSpanLabel}" IsVisible="{Binding ScopeFixedMode}"
+                                   Foreground="{DynamicResource ThemeAccentText}" FontSize="10" VerticalAlignment="Center"/>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
                         <TextBlock Text="Ref" Foreground="{DynamicResource ThemeMuted}" FontSize="10" VerticalAlignment="Center"/>

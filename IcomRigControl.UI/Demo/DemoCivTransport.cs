@@ -20,6 +20,14 @@ public class DemoCivTransport : ICivTransport
     private byte _scopeMode = 0x00;            // 00=Center, 01=Fixed
     private long _scopeSpanHalfHz = 25_000;    // ±25 kHz -> 50 kHz full display
     private double _scopeRefDb = 0.0;
+    // Fixed-mode edges: pinned once, when Fixed mode is entered, to a static 100 kHz
+    // window snapped to the operating frequency. Unlike Center mode they do NOT follow
+    // tuning — that is the whole point of Fixed mode, and it lets the no-hardware demo
+    // show the fixed axis staying put while the frequency marker moves across it. The
+    // 100 kHz width also differs from the Center-mode ± half-span (50 kHz), so the demo
+    // would reveal any regression of the "27 15 must not clobber the Fixed width" fix.
+    private long _fixedLowerHz;
+    private long _fixedHigherHz;
 
     // Fixed demo "signals" that stay at the same position across sweeps,
     // like real transmissions do, so the waterfall shows recognizable
@@ -154,7 +162,19 @@ public class DemoCivTransport : ICivTransport
                 {
                     var payload = ScopePayload(data);
                     if (payload.Length >= 2)
+                    {
+                        byte prev = _scopeMode;
                         _scopeMode = payload[1];
+                        bool wasFixed = prev is 0x01 or 0x03;
+                        bool nowFixed = _scopeMode is 0x01 or 0x03;
+                        // Entering Fixed mode: pin a static 100 kHz window to the current
+                        // frequency. It stays put while the operator tunes within it.
+                        if (nowFixed && !wasFixed)
+                        {
+                            _fixedLowerHz = (_frequencyHz / 100_000) * 100_000;
+                            _fixedHigherHz = _fixedLowerHz + 100_000;
+                        }
+                    }
                     else
                         SimulateReply(BuildScopeReply(0x14, new byte[] { 0x00, _scopeMode }));
                 }
@@ -277,19 +297,22 @@ public class DemoCivTransport : ICivTransport
         // reference p.26): ① VFO=00, ② current division=01, ③ max division=01 (LAN,
         // single frame), ④ mode, ⑤ 10-byte geometry (Center: centre + span; Fixed:
         // lower + higher edge), ⑥ out-of-range=00, then the 475 data points.
-        long fullSpan = _scopeSpanHalfHz * 2;
         byte[] geo = new byte[10];
         if (_scopeMode == 0x00 || _scopeMode == 0x02) // Center / Scroll-C
         {
             Array.Copy(BcdCodec.EncodeFrequency(_frequencyHz), 0, geo, 0, 5);
             Array.Copy(BcdCodec.EncodeFrequency(_scopeSpanHalfHz), 0, geo, 5, 5);
         }
-        else // Fixed / Scroll-F: synthesise a window around the operating frequency
+        else // Fixed / Scroll-F: a static window that does NOT move with tuning.
         {
-            long lower = _frequencyHz - _scopeSpanHalfHz;
-            long higher = _frequencyHz + _scopeSpanHalfHz;
-            Array.Copy(BcdCodec.EncodeFrequency(Math.Max(0, lower)), 0, geo, 0, 5);
-            Array.Copy(BcdCodec.EncodeFrequency(higher), 0, geo, 5, 5);
+            // Lazily pin the window if we somehow entered Fixed without a 27 14 set.
+            if (_fixedHigherHz <= _fixedLowerHz)
+            {
+                _fixedLowerHz = (_frequencyHz / 100_000) * 100_000;
+                _fixedHigherHz = _fixedLowerHz + 100_000;
+            }
+            Array.Copy(BcdCodec.EncodeFrequency(Math.Max(0, _fixedLowerHz)), 0, geo, 0, 5);
+            Array.Copy(BcdCodec.EncodeFrequency(_fixedHigherHz), 0, geo, 5, 5);
         }
 
         var frame = new List<byte> { 0xFE, 0xFE, 0xE0, 0x94, CivCommands.ScopeControl, 0x00 };

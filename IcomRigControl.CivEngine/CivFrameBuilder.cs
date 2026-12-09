@@ -408,4 +408,19 @@ public class CivFrameBuilder
 
     /// Select which stored D-PRS comment (No.1-4) is used (1A 05 0296): 00=No.1..03=No.4.
     public byte[] SelectDPrsComment(byte which) => BuildGpsSet(CivCommands.GpsCommentSelLo, which);
+
+    // ── Clock / date / UTC-offset: Time-Set menu items (command 1A 05 &lt;hi&gt; &lt;lo&gt;) ──
+    // A settings write is 1A 05 &lt;item hi&gt; &lt;item lo&gt; &lt;data&gt;. The clock item numbers
+    // differ per radio (IC-7300 00 94/95/96, IC-7300MK2 01 32/33/36, IC-705 01 65/66/70)
+    // so the model-aware Transceiver passes the item bytes in; the data-byte formats are
+    // identical (see BcdCodec.EncodeDate/EncodeTime/EncodeUtcOffset). Grounded on the
+    // IC-705 and IC-7300MK2 CI-V references.
+    public byte[] SetTimeSetItem(byte itemHi, byte itemLo, params byte[] data)
+    {
+        var d = new byte[2 + data.Length];
+        d[0] = itemHi;
+        d[1] = itemLo;
+        data.CopyTo(d, 2);
+        return Build(CivCommands.MemorySetMenu, CivCommands.GpsSetSub, d);
+    }
 }

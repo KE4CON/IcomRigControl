@@ -14,6 +14,14 @@ public class Transceiver : IAsyncDisposable
     private readonly CivFrameParser _parser;
     private readonly byte _radioAddress;
     private readonly MeterProfile _meterProfile;
+    private readonly ClockItems _clockItems;
+
+    /// The per-radio CI-V Time-Set item numbers (command 1A 05 &lt;Hi&gt; &lt;lo&gt;). The three
+    /// supported radios use DIFFERENT item numbers — grounded on the IC-705 and
+    /// IC-7300MK2 CI-V references and the long-used IC-7300 community tooling. The data
+    /// formats are identical (BcdCodec.EncodeDate/EncodeTime/EncodeUtcOffset). Ntp is
+    /// null on the plain IC-7300 (no NTP-function item). See the Set-Radio-Clock grounding.
+    private readonly record struct ClockItems(byte Hi, byte DateLo, byte TimeLo, byte UtcLo, byte? NtpLo);
 
     private CancellationTokenSource? _pollCts;
     private Task? _pollTask;
@@ -165,6 +173,16 @@ public class Transceiver : IAsyncDisposable
         _meterProfile = model == RadioModel.IC705
             ? MeterProfile.Ic705
             : MeterProfile.Ic7300Family;
+        // Clock Time-Set item numbers differ per radio (CI-V 1A 05). Grounded:
+        //   IC-7300    date 00 94 | time 00 95 | UTC 00 96 (no NTP item)
+        //   IC-7300MK2 date 01 32 | time 01 33 | NTP 01 34 | UTC 01 36
+        //   IC-705     date 01 65 | time 01 66 | NTP 01 67 | UTC 01 70
+        _clockItems = model switch
+        {
+            RadioModel.IC7300MK2 => new ClockItems(0x01, 0x32, 0x33, 0x36, 0x34),
+            RadioModel.IC705     => new ClockItems(0x01, 0x65, 0x66, 0x70, 0x67),
+            _                    => new ClockItems(0x00, 0x94, 0x95, 0x96, null), // IC-7300
+        };
         _builder = new CivFrameBuilder(_radioAddress);
         _parser = new CivFrameParser();
 
@@ -213,6 +231,31 @@ public class Transceiver : IAsyncDisposable
     /// Power the radio OFF via CI-V (18 00).
     public Task PowerOffAsync(CancellationToken ct = default) =>
         _transport.WriteAsync(_builder.PowerOff(), ct);
+
+    /// True if this radio exposes an NTP-function Time-Set item (IC-705 / IC-7300MK2).
+    /// The plain IC-7300 has no such item, so we only ever push date/time/offset to it.
+    public bool HasNtpSetting => _clockItems.NtpLo.HasValue;
+
+    /// Set the radio's internal clock over CI-V (Time-Set group 1A 05). Writes the DATE,
+    /// the 24-hour LOCAL TIME, and the UTC OFFSET so the radio's clock AND its UTC readout
+    /// are both correct. The item numbers are model-specific (see <see cref="ClockItems"/>);
+    /// the byte formats are grounded in BcdCodec. Setting the clock never keys the radio, so
+    /// it is allowed even under Receive-Only. This is the fix for a radio whose coin-cell
+    /// backup battery is dead (it loses the clock at every power-off). localTime is the
+    /// wall-clock LOCAL time to store; utcOffset is the operator's offset from UTC
+    /// (e.g. −05:00 for US Eastern), stored so the radio's UTC readout is right too.
+    public async Task SetClockAsync(DateTime localTime, TimeSpan utcOffset, CancellationToken ct = default)
+    {
+        await _transport.WriteAsync(
+            _builder.SetTimeSetItem(_clockItems.Hi, _clockItems.DateLo,
+                BcdCodec.EncodeDate(localTime.Year, localTime.Month, localTime.Day)), ct);
+        await _transport.WriteAsync(
+            _builder.SetTimeSetItem(_clockItems.Hi, _clockItems.TimeLo,
+                BcdCodec.EncodeTime(localTime.Hour, localTime.Minute)), ct);
+        await _transport.WriteAsync(
+            _builder.SetTimeSetItem(_clockItems.Hi, _clockItems.UtcLo,
+                BcdCodec.EncodeUtcOffset(utcOffset)), ct);
+    }
 
     /// Transmit a CW message (command 17). The text is filtered to the radio's
     /// supported characters and capped at 30. No-op if nothing sendable remains.

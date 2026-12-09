@@ -1,0 +1,212 @@
+{
+  "order": 8015,
+  "title": "Set Radio Clock",
+  "subtitle": "Setting your radio's date and time from the computer — the cure for a radio that forgets the clock when a weak backup battery can no longer hold it.",
+  "in_this_chapter": [
+    "What this does",
+    "Why you'd want it (the dead-battery problem)",
+    "Opening the window",
+    "Choosing where the time comes from",
+    "The three time sources",
+    "Setting the clock now",
+    "Setting it automatically on connect",
+    "What actually gets sent to the radio",
+    "The UTC offset and Daylight Saving",
+    "This never transmits",
+    "Which radios",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "In a nutshell",
+        "text": "**Set Radio Clock** writes the date and time into your radio from the computer, so the radio shows the right time. Open **Tools & Setup > Set Radio Clock**, pick where the time should come from — **this computer's clock**, **internet time**, or (on the IC-705) the radio's **GPS** — and click **Set clock now**. You can also tick **Set automatically when the radio connects** so it happens by itself every time. It does not transmit, so it is safe even with Receive-Only on."
+      }
+    },
+    {
+      "h1": "What This Does"
+    },
+    {
+      "p": "Your radio keeps its own clock, shown on its display and stamped onto features like the voice recorder and the spectrum scope's time markers. **Set Radio Clock** sends the current date, the time of day, and your time-zone offset from the computer into the radio over the control cable, so the radio's clock matches reality in one click. There is nothing to type in by hand on the radio's own menus."
+    },
+    {
+      "p": "It talks to the radio using the same control connection the rest of IcomRigControl uses — the **Icom Communications Interface (CI-V)** link over your USB cable. You do not need to know anything about that; you just pick a time source and press a button."
+    },
+    {
+      "h1": "Why You'd Want It (the Dead-Battery Problem)"
+    },
+    {
+      "p": "Inside the IC-7300 (and its relatives) is a tiny coin-shaped backup battery whose only job is to remember the clock while the radio is switched off. These batteries are famous for going flat after a few years. When that happens, the radio forgets the date and time every single time you turn it off, and powers back up showing a default date and a wrong time."
+    },
+    {
+      "p": "That is annoying on its own, and it also quietly spoils anything that records the time — logged timestamps read from the radio, time-stamped recordings, and so on. Replacing the battery is the permanent fix, but it means opening the radio. **Set Radio Clock** is the easy answer: leave the battery alone and just set the clock from the computer each time you start up — or let the program do it for you automatically (see below)."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "You don't have to have a dead battery to use this.",
+        "text": "Even with a healthy battery, this is the quickest way to get the radio's clock exactly right — handy before time-sensitive operating like digital modes or a logged contest, especially if you set it from internet time or GPS."
+      }
+    },
+    {
+      "h1": "Opening the Window"
+    },
+    {
+      "p": "From the menu bar at the top of the main window, click **Tools & Setup**, then **Set Radio Clock**. A window titled **Set Radio Clock** opens. It has a short explanation, a **Time from:** dropdown, a **Set clock now** button, a **Set automatically when the radio connects** toggle, and a status box along the bottom that tells you what happened."
+    },
+    {
+      "screenshot": "The Set Radio Clock window: the 'Time from:' dropdown showing the time-source choices, the 'Set clock now' button, the 'Set automatically when the radio connects' toggle beside it, and the status box below"
+    },
+    {
+      "h1": "Choosing Where the Time Comes From"
+    },
+    {
+      "p": "The **Time from:** dropdown is how you pick the source of the correct time. Open it and choose one. Whatever you pick is remembered for next time."
+    },
+    {
+      "p": "When you choose **Internet time (NTP)**, a second box, **Time server:**, appears so you can change which internet time server is used. The default, **pool.ntp.org**, is a free public service and works almost everywhere — leave it alone unless you have a reason to change it."
+    },
+    {
+      "h1": "The Three Time Sources"
+    },
+    {
+      "table": {
+        "headers": [
+          "Source",
+          "Where the time comes from",
+          "When to use it"
+        ],
+        "widths": [
+          1.8,
+          3.0,
+          1.8
+        ],
+        "rows": [
+          [
+            "This computer's clock",
+            "Your PC's own date and time, exactly as Windows, macOS, or Linux reports it.",
+            "The everyday choice. As good as your computer's clock is."
+          ],
+          [
+            "Internet time (NTP)",
+            "The exact time from an internet time server, using the Network Time Protocol (NTP). Corrects for a computer clock that has drifted.",
+            "When you want the time dead-on and you're online."
+          ],
+          [
+            "IC-705 GPS",
+            "The time straight from the satellites, read from the IC-705's built-in GPS receiver.",
+            "In the field on the IC-705, especially with no internet."
+          ]
+        ]
+      }
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "Acronyms, in plain words.",
+        "text": "**Network Time Protocol (NTP)** is the standard way computers get the exact time from the internet. **Global Positioning System (GPS)** is the satellite system that also carries an extremely accurate clock — which is why the IC-705, with its built-in GPS, can tell your radio the time without any internet at all."
+      }
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "The GPS option only shows on the IC-705.",
+        "text": "GPS time is read from the radio's own GPS receiver, which only the IC-705 has. On the IC-7300 and IC-7300MK2 the dropdown simply doesn't list it — those radios use the computer clock or internet time."
+      }
+    },
+    {
+      "h1": "Setting the Clock Now"
+    },
+    {
+      "steps": [
+        "Make sure the radio is connected (the main window shows it as connected).",
+        "Open **Tools & Setup > Set Radio Clock**.",
+        "In **Time from:**, choose your source — **This computer's clock**, **Internet time (NTP)**, or **IC-705 GPS**.",
+        "If you chose internet time and want a different server, type it in the **Time server:** box; otherwise leave **pool.ntp.org**.",
+        "Click **Set clock now**.",
+        "Read the status box. On success it tells you the exact local time and offset it set and where that time came from — for example 'Radio clock set to 2026-12-08 13:05 (UTC-05:00) from this computer's clock.'"
+      ]
+    },
+    {
+      "p": "Look at the radio's own display to confirm the time now reads correctly. That's it — the clock is set."
+    },
+    {
+      "h1": "Setting It Automatically on Connect"
+    },
+    {
+      "p": "If your backup battery is dead, setting the clock by hand at every startup gets old fast. Turn on the **Set automatically when the radio connects** toggle and IcomRigControl will set the clock for you — from whichever source you last chose — every time it connects to the radio. Set it and forget it: the radio's clock is corrected the moment the program links up, with no clicks."
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "The best 'dead battery' setup.",
+        "text": "Choose **Internet time (NTP)** (or **IC-705 GPS** in the field) as your source and switch on **Set automatically when the radio connects**. Now, no matter that the radio forgot the time overnight, it's put right to the exact second as soon as you start operating — automatically."
+      }
+    },
+    {
+      "h1": "What Actually Gets Sent to the Radio"
+    },
+    {
+      "p": "Setting the clock sends the radio three small pieces of information:"
+    },
+    {
+      "bullets": [
+        "**The date** — year, month, and day.",
+        "**The time** — the local time of day, on a 24-hour clock.",
+        "**The UTC offset** — how far your local time is ahead of or behind world time, so the radio's world-time readout is right too."
+      ]
+    },
+    {
+      "p": "All three are read from the source you picked and sent in one go. You don't enter any of them by hand."
+    },
+    {
+      "h1": "The UTC Offset and Daylight Saving"
+    },
+    {
+      "p": "Ham radio runs on **Coordinated Universal Time (UTC)** — the single world time zone everyone shares, so stations in different countries agree on when a contact happened. Your radio stores both your local time and your offset from UTC, so it can show either. IcomRigControl works out the offset for you from your computer's time-zone setting, and it gets Daylight Saving Time right — if your clocks have 'sprung forward' or 'fallen back', the offset it sends reflects that automatically."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "Keep your computer's time zone correct.",
+        "text": "Because the offset is taken from your computer's time-zone setting, that setting needs to be right for your location. If the radio's UTC readout looks off by a whole number of hours after setting the clock, check your computer's time zone first."
+      }
+    },
+    {
+      "h1": "This Never Transmits"
+    },
+    {
+      "p": "Setting the clock only writes numbers into the radio's settings — it never keys the transmitter. That means it works even when **Receive-Only** (the big red transmit-inhibit banner) is switched on. You can safely set the clock at any time without worrying about going on the air."
+    },
+    {
+      "h1": "Which Radios"
+    },
+    {
+      "p": "This works on all three supported radios — the **IC-7300**, the **IC-7300MK2**, and the **IC-705** — because all three let the computer set their clock over the control link. The only difference you'll notice is that the **IC-705 GPS** source appears only when you're using an IC-705."
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "Confirm on your own radio the first time.",
+        "text": "The exact commands for each model are taken from Icom's own control references, and the date and time are the well-proven part. The world-time (UTC offset) direction on the original IC-7300 is the one detail worth a quick check on real hardware: after setting the clock, glance at the radio's UTC readout and make sure it's ahead/behind correctly. If it's reversed, let us know — it's a one-line fix."
+      }
+    },
+    {
+      "h1": "Troubleshooting"
+    },
+    {
+      "bullets": [
+        "**\"Nothing happened / it says the radio isn't connected.\"** The radio has to be connected first. Connect it on the main window, then set the clock.",
+        "**\"Internet time failed.\"** The status box will say it couldn't reach the time server. Check your internet connection, or switch the source to **This computer's clock**, which needs no internet.",
+        "**\"GPS says there's no fix yet.\"** On the IC-705, the GPS needs a clear view of the sky and a minute or two to lock on. Turn the radio's GPS on (see the GPS / D-PRS chapter), wait for a fix, then set the clock.",
+        "**\"The date/time is right but world time (UTC) looks an hour off.\"** That's usually your computer's time zone or Daylight Saving setting. Fix the computer's time zone and set the clock again.",
+        "**\"The radio still forgets the time when I turn it off.\"** That's the dead backup battery itself — setting the clock from the computer doesn't recharge or replace it. Either replace the coin battery, or just leave **Set automatically when the radio connects** switched on so the clock is corrected at every startup.",
+        "**\"I don't see the IC-705 GPS choice.\"** That source only appears on the IC-705; the IC-7300 and MK2 don't have a GPS receiver to read."
+      ]
+    },
+    {
+      "p": "The next chapter covers Operating Profiles — one-click saved frequency-and-mode setups for the spots you visit most."
+    }
+  ]
+}

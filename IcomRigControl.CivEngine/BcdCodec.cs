@@ -199,4 +199,87 @@ public static class BcdCodec
         }
         return negative ? -hz : hz;
     }
+
+    // ── Clock / date / UTC-offset (command 1A 05 Time-Set group) ─────────────────
+    // Every field is packed as plain BCD of the human-readable value, grounded on the
+    // IC-705 and IC-7300MK2 CI-V references (Time Set group) and the long-used IC-7300
+    // community tooling. The per-radio ITEM NUMBERS differ and live in Transceiver;
+    // these encoders only produce the data bytes, which are identical across the three.
+
+    /// One byte of BCD for a value 0-99 (tens in the high nibble, ones in the low).
+    private static byte Bcd2(int value)
+    {
+        if (value < 0) value = 0;
+        if (value > 99) value = 99;
+        return (byte)(((value / 10) << 4) | (value % 10));
+    }
+
+    /// Encode a date as 4 BCD bytes YYYY MM DD, e.g. 2026-12-08 -&gt; 20 26 12 08.
+    /// This is the data for the Time-Set "Date" item (IC-7300 1A 05 0094,
+    /// IC-7300MK2 1A 05 0132, IC-705 1A 05 0165).
+    public static byte[] EncodeDate(int year, int month, int day) => new[]
+    {
+        Bcd2(year / 100),   // century (20)
+        Bcd2(year % 100),   // year within century (26)
+        Bcd2(month),
+        Bcd2(day),
+    };
+
+    /// Decode a 4-byte YYYYMMDD BCD date back to (year, month, day).
+    public static (int Year, int Month, int Day) DecodeDate(ReadOnlySpan<byte> bcd)
+    {
+        if (bcd.Length < 4) return (0, 0, 0);
+        int century = ((bcd[0] >> 4) & 0x0F) * 10 + (bcd[0] & 0x0F);
+        int yy      = ((bcd[1] >> 4) & 0x0F) * 10 + (bcd[1] & 0x0F);
+        int month   = ((bcd[2] >> 4) & 0x0F) * 10 + (bcd[2] & 0x0F);
+        int day     = ((bcd[3] >> 4) & 0x0F) * 10 + (bcd[3] & 0x0F);
+        return (century * 100 + yy, month, day);
+    }
+
+    /// Encode a 24-hour time as 2 BCD bytes HH MM, e.g. 13:05 -&gt; 13 05.
+    /// Data for the Time-Set "Time" item (IC-7300 0095, MK2 0133, IC-705 0166).
+    public static byte[] EncodeTime(int hour, int minute) => new[]
+    {
+        Bcd2(hour),
+        Bcd2(minute),
+    };
+
+    /// Decode a 2-byte HHMM BCD time back to (hour, minute).
+    public static (int Hour, int Minute) DecodeTime(ReadOnlySpan<byte> bcd)
+    {
+        if (bcd.Length < 2) return (0, 0);
+        int hour   = ((bcd[0] >> 4) & 0x0F) * 10 + (bcd[0] & 0x0F);
+        int minute = ((bcd[1] >> 4) & 0x0F) * 10 + (bcd[1] & 0x0F);
+        return (hour, minute);
+    }
+
+    /// Encode a UTC offset as 3 bytes: HH MM (BCD of the absolute offset) then a sign
+    /// byte — 0x00 = + (ahead of UTC / east), 0x01 = − (behind UTC / west). Grounded
+    /// verbatim on the IC-705 and IC-7300MK2 CI-V reference UTC-offset format diagrams
+    /// ("00=+ (plus), 01=- (minus)"). Data for the "UTC Offset" item (IC-7300 0096,
+    /// MK2 0136, IC-705 0170). Offset range per the reference is 00:00 ~ 14:00.
+    public static byte[] EncodeUtcOffset(TimeSpan offset)
+    {
+        bool negative = offset < TimeSpan.Zero;
+        TimeSpan abs = negative ? offset.Negate() : offset;
+        int hours = abs.Hours;
+        int minutes = abs.Minutes;
+        if (hours > 14) { hours = 14; minutes = 0; } // reference caps at 14:00
+        return new[]
+        {
+            Bcd2(hours),
+            Bcd2(minutes),
+            negative ? (byte)0x01 : (byte)0x00,
+        };
+    }
+
+    /// Decode a 3-byte HHMM+sign UTC offset back to a TimeSpan (sign byte 0x01 = minus).
+    public static TimeSpan DecodeUtcOffset(ReadOnlySpan<byte> bcd)
+    {
+        if (bcd.Length < 3) return TimeSpan.Zero;
+        int hours   = ((bcd[0] >> 4) & 0x0F) * 10 + (bcd[0] & 0x0F);
+        int minutes = ((bcd[1] >> 4) & 0x0F) * 10 + (bcd[1] & 0x0F);
+        var ts = new TimeSpan(hours, minutes, 0);
+        return bcd[2] == 0x01 ? ts.Negate() : ts;
+    }
 }

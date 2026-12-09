@@ -2,11 +2,142 @@
  "model": "IC-7300",
  "civAddress": "0x94",
  "command": "1A 05",
- "source": "IC-7300 Full Manual sec.19 CI-V (command 1A 05 SET-menu table)",
- "note": "Machine-extracted from the CI-V reference table and spot-verified against the rendered pages (never-guess). Command bytes/type/range are grounded; category is grouped from each item's own setting name; a few names are the radio's own verbose wording. See setitems-extract/README.md.",
+ "source": "IC-7300 CI-V Reference (Full Manual sec.19, command 1A 05 SET-menu table)",
+ "note": "Command bytes/type/range grounded from the CI-V reference. Items are ORDERED into the IC-7300's on-screen SET-menu groups (group order mirrors the radio); item NAMES and a few category assignments are still the CI-V-reference command-table wording. A faithful name + missing-Tone-Control-item rebuild from the FM manual's SET-mode pages is a pending reviewed pass.",
  "activeCount": 104,
  "totalCount": 178,
  "items": [
+  {
+   "item": "0196",
+   "itemHi": "0x01",
+   "itemLo": "0x96",
+   "category": "Tone Control/TBW",
+   "subpath": null,
+   "name": "SSB-D TX bandwidth",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "p. 19-9",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 165
+  },
+  {
+   "item": "0159",
+   "itemHi": "0x01",
+   "itemLo": "0x59",
+   "category": "CW-KEY Set",
+   "subpath": null,
+   "name": "CW side tone gain limit",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 164
+  },
+  {
+   "item": "0160",
+   "itemHi": "0x01",
+   "itemLo": "0x60",
+   "category": "CW-KEY Set",
+   "subpath": null,
+   "name": "CW keyer repeat time",
+   "type": "enum",
+   "range": [
+    0,
+    60
+   ],
+   "options": {
+    "1": "1 sec. to 60=60 sec."
+   },
+   "dataRaw": "01 to 60",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 164
+  },
+  {
+   "item": "0161",
+   "itemHi": "0x01",
+   "itemLo": "0x61",
+   "category": "CW-KEY Set",
+   "subpath": null,
+   "name": "CW keyer dot/dash ratio",
+   "type": "enum",
+   "range": [
+    0,
+    45
+   ],
+   "options": {
+    "28": "1:1:2.8 to 45=1:1:4.5"
+   },
+   "dataRaw": "28 to 45",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 164
+  },
+  {
+   "item": "0163",
+   "itemHi": "0x01",
+   "itemLo": "0x63",
+   "category": "CW-KEY Set",
+   "subpath": null,
+   "name": "paddle polarity",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "Normal",
+    "1": "Reverse"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 164
+  },
+  {
+   "item": "0164",
+   "itemHi": "0x01",
+   "itemLo": "0x64",
+   "category": "CW-KEY Set",
+   "subpath": null,
+   "name": "keyer type",
+   "type": "enum",
+   "range": [
+    0,
+    2
+   ],
+   "options": {
+    "0": "Straight",
+    "1": "Bug",
+    "2": "Paddle"
+   },
+   "dataRaw": "00 to 02",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 164
+  },
+  {
+   "item": "0165",
+   "itemHi": "0x01",
+   "itemLo": "0x65",
+   "category": "CW-KEY Set",
+   "subpath": null,
+   "name": "mic. up/down keyer set",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 164
+  },
   {
    "item": "0026",
    "itemHi": "0x00",
@@ -518,6 +649,705 @@
    "civPage": 162
   },
   {
+   "item": "0057",
+   "itemHi": "0x00",
+   "itemLo": "0x57",
+   "category": "Function",
+   "subpath": null,
+   "name": "calibration marker",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 162
+  },
+  {
+   "item": "0077",
+   "itemHi": "0x00",
+   "itemLo": "0x77",
+   "category": "Function",
+   "subpath": null,
+   "name": "data transfer speed for RTTYdecode output",
+   "type": "enum",
+   "range": [
+    0,
+    3
+   ],
+   "options": {
+    "0": "4800 bps",
+    "1": "9600 bps",
+    "2": "19200 bps",
+    "3": "38400 bps"
+   },
+   "dataRaw": "00 to 03",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 163
+  },
+  {
+   "item": "0085",
+   "itemHi": "0x00",
+   "itemLo": "0x85",
+   "category": "Function",
+   "subpath": null,
+   "name": "memory name indication",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 163
+  },
+  {
+   "item": "0086",
+   "itemHi": "0x00",
+   "itemLo": "0x86",
+   "category": "Function",
+   "subpath": null,
+   "name": "manual notch width pop-upindication",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 163
+  },
+  {
+   "item": "0090",
+   "itemHi": "0x00",
+   "itemLo": "0x90",
+   "category": "Function",
+   "subpath": null,
+   "name": "opening message indication",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 163
+  },
+  {
+   "item": "0091",
+   "itemHi": "0x00",
+   "itemLo": "0x91",
+   "category": "Function",
+   "subpath": null,
+   "name": "opening message contents",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "p. 19-10",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 163
+  },
+  {
+   "item": "0092",
+   "itemHi": "0x00",
+   "itemLo": "0x92",
+   "category": "Function",
+   "subpath": null,
+   "name": "Power ON Check",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 163
+  },
+  {
+   "item": "0094",
+   "itemHi": "0x00",
+   "itemLo": "0x94",
+   "category": "Function",
+   "subpath": null,
+   "name": "date",
+   "type": "other",
+   "range": null,
+   "options": {
+    "1": "2000/01/01 to20 99 12 31=2099/12/31"
+   },
+   "dataRaw": "20 00 0101 to 2099 12 31",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 163
+  },
+  {
+   "item": "0156",
+   "itemHi": "0x01",
+   "itemLo": "0x56",
+   "category": "Function",
+   "subpath": null,
+   "name": "count up trigger channel",
+   "type": "enum",
+   "range": [
+    0,
+    8
+   ],
+   "options": {
+    "1": "M1",
+    "2": "M2",
+    "3": "M3",
+    "4": "M4",
+    "5": "M5",
+    "6": "M6",
+    "7": "M7",
+    "8": "M8"
+   },
+   "dataRaw": "01 to 08",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 164
+  },
+  {
+   "item": "0162",
+   "itemHi": "0x01",
+   "itemLo": "0x62",
+   "category": "Function",
+   "subpath": null,
+   "name": "rise time",
+   "type": "enum",
+   "range": [
+    0,
+    3
+   ],
+   "options": {
+    "0": "2 msec.",
+    "1": "4 msec.",
+    "2": "6 msec.",
+    "3": "8 msec."
+   },
+   "dataRaw": "00 to 03",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 164
+  },
+  {
+   "item": "0168",
+   "itemHi": "0x01",
+   "itemLo": "0x68",
+   "category": "Function",
+   "subpath": null,
+   "name": "RTTY decode USOS",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 164
+  },
+  {
+   "item": "0169",
+   "itemHi": "0x01",
+   "itemLo": "0x69",
+   "category": "Function",
+   "subpath": null,
+   "name": "RTTY decode new line code",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "CR",
+    "1": "CR+LF"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 164
+  },
+  {
+   "item": "0170",
+   "itemHi": "0x01",
+   "itemLo": "0x70",
+   "category": "Function",
+   "subpath": null,
+   "name": "RTTY TX USOS",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 164
+  },
+  {
+   "item": "0173",
+   "itemHi": "0x01",
+   "itemLo": "0x73",
+   "category": "Function",
+   "subpath": null,
+   "name": "RTTY log function",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 164
+  },
+  {
+   "item": "0174",
+   "itemHi": "0x01",
+   "itemLo": "0x74",
+   "category": "Function",
+   "subpath": null,
+   "name": "file saving format for theRTTY log",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "Text",
+    "1": "HTML"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 164
+  },
+  {
+   "item": "0175",
+   "itemHi": "0x01",
+   "itemLo": "0x75",
+   "category": "Function",
+   "subpath": null,
+   "name": "RTTY time stamp set",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 164
+  },
+  {
+   "item": "0177",
+   "itemHi": "0x01",
+   "itemLo": "0x77",
+   "category": "Function",
+   "subpath": null,
+   "name": "RTTY frequency stamp",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 164
+  },
+  {
+   "item": "0178",
+   "itemHi": "0x01",
+   "itemLo": "0x78",
+   "category": "Function",
+   "subpath": null,
+   "name": "scan speed",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "Low",
+    "1": "High"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 164
+  },
+  {
+   "item": "0179",
+   "itemHi": "0x01",
+   "itemLo": "0x79",
+   "category": "Function",
+   "subpath": null,
+   "name": "scan resume",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 164
+  },
+  {
+   "item": "0180",
+   "itemHi": "0x01",
+   "itemLo": "0x80",
+   "category": "Function",
+   "subpath": null,
+   "name": "auto monitor function",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 164
+  },
+  {
+   "item": "0181",
+   "itemHi": "0x01",
+   "itemLo": "0x81",
+   "category": "Function",
+   "subpath": null,
+   "name": "repeat interval to transmit recordedvoice audio",
+   "type": "other",
+   "range": null,
+   "options": {
+    "1": "1 sec. to 15=15 sec."
+   },
+   "dataRaw": "01/15",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 164
+  },
+  {
+   "item": "0182",
+   "itemHi": "0x01",
+   "itemLo": "0x82",
+   "category": "Function",
+   "subpath": null,
+   "name": "recording mode for QSO recorder",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "TX&RX",
+    "1": "RX Only"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 164
+  },
+  {
+   "item": "0183",
+   "itemHi": "0x01",
+   "itemLo": "0x83",
+   "category": "Function",
+   "subpath": null,
+   "name": "recording TX audio for QSOrecorder",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "Microphone audio",
+    "1": "TX monitor audio"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 164
+  },
+  {
+   "item": "0184",
+   "itemHi": "0x01",
+   "itemLo": "0x84",
+   "category": "Function",
+   "subpath": null,
+   "name": "squelch relation to recordingRX audio for QSO recorder",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "Always",
+    "1": "Squelch Auto"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 164
+  },
+  {
+   "item": "0185",
+   "itemHi": "0x01",
+   "itemLo": "0x85",
+   "category": "Function",
+   "subpath": null,
+   "name": "QSO record file split function",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 164
+  },
+  {
+   "item": "0186",
+   "itemHi": "0x01",
+   "itemLo": "0x86",
+   "category": "Function",
+   "subpath": null,
+   "name": "PTT Automatic Recording function",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 164
+  },
+  {
+   "item": "0187",
+   "itemHi": "0x01",
+   "itemLo": "0x87",
+   "category": "Function",
+   "subpath": null,
+   "name": "RX audio recording status for PTTAutomatic Recording function",
+   "type": "enum",
+   "range": [
+    0,
+    3
+   ],
+   "options": {
+    "0": "OFF",
+    "1": "Records the RX audio just before 5 sec.",
+    "2": "Records the RX audio just before 10 sec.",
+    "3": "Records the RX audio just before 15 sec."
+   },
+   "dataRaw": "00 to 03",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 164
+  },
+  {
+   "item": "0188",
+   "itemHi": "0x01",
+   "itemLo": "0x88",
+   "category": "Function",
+   "subpath": null,
+   "name": "QSO PLAY Skip time",
+   "type": "enum",
+   "range": [
+    0,
+    3
+   ],
+   "options": {
+    "0": "3 sec.",
+    "1": "5 sec.",
+    "2": "10 sec.",
+    "3": "30 sec."
+   },
+   "dataRaw": "00 to 03",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 164
+  },
+  {
+   "item": "0189",
+   "itemHi": "0x01",
+   "itemLo": "0x89",
+   "category": "Function",
+   "subpath": null,
+   "name": "NB depth",
+   "type": "enum",
+   "range": [
+    0,
+    9
+   ],
+   "options": {
+    "0": "1 to 09=10"
+   },
+   "dataRaw": "00 to 09",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 164
+  },
+  {
+   "item": "0191",
+   "itemHi": "0x01",
+   "itemLo": "0x91",
+   "category": "Function",
+   "subpath": null,
+   "name": "VOX delay",
+   "type": "enum",
+   "range": [
+    0,
+    20
+   ],
+   "options": {
+    "0": "0.0 sec. to 20=2.0 sec."
+   },
+   "dataRaw": "00 to 20",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 164
+  },
+  {
+   "item": "0192",
+   "itemHi": "0x01",
+   "itemLo": "0x92",
+   "category": "Function",
+   "subpath": null,
+   "name": "VOX voice delay",
+   "type": "enum",
+   "range": [
+    0,
+    3
+   ],
+   "options": {
+    "0": "OFF",
+    "1": "Short",
+    "2": "Mid.",
+    "3": "Long"
+   },
+   "dataRaw": "00 to 03",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 164
+  },
+  {
+   "item": "0193",
+   "itemHi": "0x01",
+   "itemLo": "0x93",
+   "category": "Function",
+   "subpath": null,
+   "name": "MF band attenuator",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 165
+  },
+  {
+   "item": "0198",
+   "itemHi": "0x01",
+   "itemLo": "0x98",
+   "category": "Function",
+   "subpath": null,
+   "name": "Front key customize[VOX/BK-IN]",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "p. 19-12",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 165
+  },
+  {
+   "item": "0199",
+   "itemHi": "0x01",
+   "itemLo": "0x99",
+   "category": "Function",
+   "subpath": null,
+   "name": "Front key customize[AUTOTUNE]",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "p. 19-12",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 165
+  },
+  {
+   "item": "0200",
+   "itemHi": "0x02",
+   "itemLo": "0x00",
+   "category": "Function",
+   "subpath": null,
+   "name": "Front key customize[▲]",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "p. 19-12",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 165
+  },
+  {
+   "item": "0201",
+   "itemHi": "0x02",
+   "itemLo": "0x01",
+   "category": "Function",
+   "subpath": null,
+   "name": "Front key customize[▼]",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "p. 19-12",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 165
+  },
+  {
+   "item": "0202",
+   "itemHi": "0x02",
+   "itemLo": "0x02",
+   "category": "Function",
+   "subpath": null,
+   "name": "MIC key customize[UP]",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "p. 19-12",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 165
+  },
+  {
+   "item": "0203",
+   "itemHi": "0x02",
+   "itemLo": "0x03",
+   "category": "Function",
+   "subpath": null,
+   "name": "MIC key customize[DOWN]",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "p. 19-12",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 165
+  },
+  {
    "item": "0053",
    "itemHi": "0x00",
    "itemLo": "0x53",
@@ -536,42 +1366,6 @@
    "civPage": 162
   },
   {
-   "item": "0054",
-   "itemHi": "0x00",
-   "itemLo": "0x54",
-   "category": "Display",
-   "subpath": null,
-   "name": "screen capture by the [POWER]switch",
-   "type": "toggle",
-   "range": null,
-   "options": {
-    "0": "OFF",
-    "1": "ON"
-   },
-   "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 162
-  },
-  {
-   "item": "0055",
-   "itemHi": "0x00",
-   "itemLo": "0x55",
-   "category": "Display",
-   "subpath": null,
-   "name": "screen capture image data savingformat",
-   "type": "toggle",
-   "range": null,
-   "options": {
-    "0": "PNG format",
-    "1": "BMP format"
-   },
-   "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 162
-  },
-  {
    "item": "0056",
    "itemHi": "0x00",
    "itemLo": "0x56",
@@ -583,24 +1377,6 @@
    "options": {
     "0": "Ten-key",
     "1": "Full Keyboard"
-   },
-   "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 162
-  },
-  {
-   "item": "0057",
-   "itemHi": "0x00",
-   "itemLo": "0x57",
-   "category": "Function",
-   "subpath": null,
-   "name": "calibration marker",
-   "type": "toggle",
-   "range": null,
-   "options": {
-    "0": "OFF",
-    "1": "ON"
    },
    "dataRaw": "00/01",
    "readOnly": false,
@@ -854,29 +1630,6 @@
    "civPage": 163
   },
   {
-   "item": "0077",
-   "itemHi": "0x00",
-   "itemLo": "0x77",
-   "category": "Function",
-   "subpath": null,
-   "name": "data transfer speed for RTTYdecode output",
-   "type": "enum",
-   "range": [
-    0,
-    3
-   ],
-   "options": {
-    "0": "4800 bps",
-    "1": "9600 bps",
-    "2": "19200 bps",
-    "3": "38400 bps"
-   },
-   "dataRaw": "00 to 03",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 163
-  },
-  {
    "item": "0078",
    "itemHi": "0x00",
    "itemLo": "0x78",
@@ -943,6 +1696,117 @@
    "civPage": 163
   },
   {
+   "item": "0101",
+   "itemHi": "0x01",
+   "itemLo": "0x01",
+   "category": "Connectors",
+   "subpath": null,
+   "name": "external monitor signal width",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "Narrow",
+    "1": "Wide"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 163
+  },
+  {
+   "item": "0194",
+   "itemHi": "0x01",
+   "itemLo": "0x94",
+   "category": "Connectors",
+   "subpath": null,
+   "name": "on-screen keyboard layout",
+   "type": "enum",
+   "range": [
+    0,
+    2
+   ],
+   "options": {
+    "0": "English",
+    "1": "German",
+    "2": "French"
+   },
+   "dataRaw": "00 to 02",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 165
+  },
+  {
+   "item": "0197",
+   "itemHi": "0x01",
+   "itemLo": "0x97",
+   "category": "Connectors",
+   "subpath": null,
+   "name": "Inhibit Timer at USB connection",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 165
+  },
+  {
+   "item": "0217",
+   "itemHi": "0x02",
+   "itemLo": "0x17",
+   "category": "Connectors",
+   "subpath": null,
+   "name": "PTT Port Function",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "PTT Input01=PTT Input + SEND Output"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 165
+  },
+  {
+   "item": "0054",
+   "itemHi": "0x00",
+   "itemLo": "0x54",
+   "category": "Display",
+   "subpath": null,
+   "name": "screen capture by the [POWER]switch",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 162
+  },
+  {
+   "item": "0055",
+   "itemHi": "0x00",
+   "itemLo": "0x55",
+   "category": "Display",
+   "subpath": null,
+   "name": "screen capture image data savingformat",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "PNG format",
+    "1": "BMP format"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 162
+  },
+  {
    "item": "0082",
    "itemHi": "0x00",
    "itemLo": "0x82",
@@ -985,42 +1849,6 @@
    "category": "Display",
    "subpath": null,
    "name": "peak hold set for meter",
-   "type": "toggle",
-   "range": null,
-   "options": {
-    "0": "OFF",
-    "1": "ON"
-   },
-   "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 163
-  },
-  {
-   "item": "0085",
-   "itemHi": "0x00",
-   "itemLo": "0x85",
-   "category": "Function",
-   "subpath": null,
-   "name": "memory name indication",
-   "type": "toggle",
-   "range": null,
-   "options": {
-    "0": "OFF",
-    "1": "ON"
-   },
-   "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 163
-  },
-  {
-   "item": "0086",
-   "itemHi": "0x00",
-   "itemLo": "0x86",
-   "category": "Function",
-   "subpath": null,
-   "name": "manual notch width pop-upindication",
    "type": "toggle",
    "range": null,
    "options": {
@@ -1092,57 +1920,6 @@
    "civPage": 163
   },
   {
-   "item": "0090",
-   "itemHi": "0x00",
-   "itemLo": "0x90",
-   "category": "Function",
-   "subpath": null,
-   "name": "opening message indication",
-   "type": "toggle",
-   "range": null,
-   "options": {
-    "0": "OFF",
-    "1": "ON"
-   },
-   "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 163
-  },
-  {
-   "item": "0091",
-   "itemHi": "0x00",
-   "itemLo": "0x91",
-   "category": "Function",
-   "subpath": null,
-   "name": "opening message contents",
-   "type": "deferred",
-   "range": null,
-   "options": null,
-   "dataRaw": "p. 19-10",
-   "readOnly": false,
-   "deferred": true,
-   "civPage": 163
-  },
-  {
-   "item": "0092",
-   "itemHi": "0x00",
-   "itemLo": "0x92",
-   "category": "Function",
-   "subpath": null,
-   "name": "Power ON Check",
-   "type": "toggle",
-   "range": null,
-   "options": {
-    "0": "OFF",
-    "1": "ON"
-   },
-   "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 163
-  },
-  {
    "item": "0093",
    "itemHi": "0x00",
    "itemLo": "0x93",
@@ -1158,38 +1935,6 @@
    "dataRaw": "00/01",
    "readOnly": false,
    "deferred": false,
-   "civPage": 163
-  },
-  {
-   "item": "0094",
-   "itemHi": "0x00",
-   "itemLo": "0x94",
-   "category": "Function",
-   "subpath": null,
-   "name": "date",
-   "type": "other",
-   "range": null,
-   "options": {
-    "1": "2000/01/01 to20 99 12 31=2099/12/31"
-   },
-   "dataRaw": "20 00 0101 to 2099 12 31",
-   "readOnly": false,
-   "deferred": true,
-   "civPage": 163
-  },
-  {
-   "item": "0096",
-   "itemHi": "0x00",
-   "itemLo": "0x96",
-   "category": "Time Set",
-   "subpath": null,
-   "name": "UTC offset time",
-   "type": "deferred",
-   "range": null,
-   "options": null,
-   "dataRaw": "p. 19-13",
-   "readOnly": false,
-   "deferred": true,
    "civPage": 163
   },
   {
@@ -1264,24 +2009,6 @@
    "range": null,
    "options": {
     "0": "Filter center"
-   },
-   "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 163
-  },
-  {
-   "item": "0101",
-   "itemHi": "0x01",
-   "itemLo": "0x01",
-   "category": "Connectors",
-   "subpath": null,
-   "name": "external monitor signal width",
-   "type": "toggle",
-   "range": null,
-   "options": {
-    "0": "Narrow",
-    "1": "Wide"
    },
    "dataRaw": "00/01",
    "readOnly": false,
@@ -2133,172 +2860,6 @@
    "civPage": 164
   },
   {
-   "item": "0156",
-   "itemHi": "0x01",
-   "itemLo": "0x56",
-   "category": "Function",
-   "subpath": null,
-   "name": "count up trigger channel",
-   "type": "enum",
-   "range": [
-    0,
-    8
-   ],
-   "options": {
-    "1": "M1",
-    "2": "M2",
-    "3": "M3",
-    "4": "M4",
-    "5": "M5",
-    "6": "M6",
-    "7": "M7",
-    "8": "M8"
-   },
-   "dataRaw": "01 to 08",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 164
-  },
-  {
-   "item": "0159",
-   "itemHi": "0x01",
-   "itemLo": "0x59",
-   "category": "CW-KEY Set",
-   "subpath": null,
-   "name": "CW side tone gain limit",
-   "type": "toggle",
-   "range": null,
-   "options": {
-    "0": "OFF",
-    "1": "ON"
-   },
-   "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 164
-  },
-  {
-   "item": "0160",
-   "itemHi": "0x01",
-   "itemLo": "0x60",
-   "category": "CW-KEY Set",
-   "subpath": null,
-   "name": "CW keyer repeat time",
-   "type": "enum",
-   "range": [
-    0,
-    60
-   ],
-   "options": {
-    "1": "1 sec. to 60=60 sec."
-   },
-   "dataRaw": "01 to 60",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 164
-  },
-  {
-   "item": "0161",
-   "itemHi": "0x01",
-   "itemLo": "0x61",
-   "category": "CW-KEY Set",
-   "subpath": null,
-   "name": "CW keyer dot/dash ratio",
-   "type": "enum",
-   "range": [
-    0,
-    45
-   ],
-   "options": {
-    "28": "1:1:2.8 to 45=1:1:4.5"
-   },
-   "dataRaw": "28 to 45",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 164
-  },
-  {
-   "item": "0162",
-   "itemHi": "0x01",
-   "itemLo": "0x62",
-   "category": "Function",
-   "subpath": null,
-   "name": "rise time",
-   "type": "enum",
-   "range": [
-    0,
-    3
-   ],
-   "options": {
-    "0": "2 msec.",
-    "1": "4 msec.",
-    "2": "6 msec.",
-    "3": "8 msec."
-   },
-   "dataRaw": "00 to 03",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 164
-  },
-  {
-   "item": "0163",
-   "itemHi": "0x01",
-   "itemLo": "0x63",
-   "category": "CW-KEY Set",
-   "subpath": null,
-   "name": "paddle polarity",
-   "type": "toggle",
-   "range": null,
-   "options": {
-    "0": "Normal",
-    "1": "Reverse"
-   },
-   "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 164
-  },
-  {
-   "item": "0164",
-   "itemHi": "0x01",
-   "itemLo": "0x64",
-   "category": "CW-KEY Set",
-   "subpath": null,
-   "name": "keyer type",
-   "type": "enum",
-   "range": [
-    0,
-    2
-   ],
-   "options": {
-    "0": "Straight",
-    "1": "Bug",
-    "2": "Paddle"
-   },
-   "dataRaw": "00 to 02",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 164
-  },
-  {
-   "item": "0165",
-   "itemHi": "0x01",
-   "itemLo": "0x65",
-   "category": "CW-KEY Set",
-   "subpath": null,
-   "name": "mic. up/down keyer set",
-   "type": "toggle",
-   "range": null,
-   "options": {
-    "0": "OFF",
-    "1": "ON"
-   },
-   "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 164
-  },
-  {
    "item": "0166",
    "itemHi": "0x01",
    "itemLo": "0x66",
@@ -2337,60 +2898,6 @@
    "civPage": 164
   },
   {
-   "item": "0168",
-   "itemHi": "0x01",
-   "itemLo": "0x68",
-   "category": "Function",
-   "subpath": null,
-   "name": "RTTY decode USOS",
-   "type": "toggle",
-   "range": null,
-   "options": {
-    "0": "OFF",
-    "1": "ON"
-   },
-   "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 164
-  },
-  {
-   "item": "0169",
-   "itemHi": "0x01",
-   "itemLo": "0x69",
-   "category": "Function",
-   "subpath": null,
-   "name": "RTTY decode new line code",
-   "type": "toggle",
-   "range": null,
-   "options": {
-    "0": "CR",
-    "1": "CR+LF"
-   },
-   "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 164
-  },
-  {
-   "item": "0170",
-   "itemHi": "0x01",
-   "itemLo": "0x70",
-   "category": "Function",
-   "subpath": null,
-   "name": "RTTY TX USOS",
-   "type": "toggle",
-   "range": null,
-   "options": {
-    "0": "OFF",
-    "1": "ON"
-   },
-   "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 164
-  },
-  {
    "item": "0171",
    "itemHi": "0x01",
    "itemLo": "0x71",
@@ -2419,529 +2926,6 @@
    "readOnly": false,
    "deferred": true,
    "civPage": 164
-  },
-  {
-   "item": "0173",
-   "itemHi": "0x01",
-   "itemLo": "0x73",
-   "category": "Function",
-   "subpath": null,
-   "name": "RTTY log function",
-   "type": "toggle",
-   "range": null,
-   "options": {
-    "0": "OFF",
-    "1": "ON"
-   },
-   "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 164
-  },
-  {
-   "item": "0174",
-   "itemHi": "0x01",
-   "itemLo": "0x74",
-   "category": "Function",
-   "subpath": null,
-   "name": "file saving format for theRTTY log",
-   "type": "toggle",
-   "range": null,
-   "options": {
-    "0": "Text",
-    "1": "HTML"
-   },
-   "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 164
-  },
-  {
-   "item": "0175",
-   "itemHi": "0x01",
-   "itemLo": "0x75",
-   "category": "Function",
-   "subpath": null,
-   "name": "RTTY time stamp set",
-   "type": "toggle",
-   "range": null,
-   "options": {
-    "0": "OFF",
-    "1": "ON"
-   },
-   "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 164
-  },
-  {
-   "item": "0176",
-   "itemHi": "0x01",
-   "itemLo": "0x76",
-   "category": "Time Set",
-   "subpath": null,
-   "name": "RTTY Decode Log Time Stamp",
-   "type": "toggle",
-   "range": null,
-   "options": {
-    "0": "Local",
-    "1": "UTC"
-   },
-   "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 164
-  },
-  {
-   "item": "0177",
-   "itemHi": "0x01",
-   "itemLo": "0x77",
-   "category": "Function",
-   "subpath": null,
-   "name": "RTTY frequency stamp",
-   "type": "toggle",
-   "range": null,
-   "options": {
-    "0": "OFF",
-    "1": "ON"
-   },
-   "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 164
-  },
-  {
-   "item": "0178",
-   "itemHi": "0x01",
-   "itemLo": "0x78",
-   "category": "Function",
-   "subpath": null,
-   "name": "scan speed",
-   "type": "toggle",
-   "range": null,
-   "options": {
-    "0": "Low",
-    "1": "High"
-   },
-   "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 164
-  },
-  {
-   "item": "0179",
-   "itemHi": "0x01",
-   "itemLo": "0x79",
-   "category": "Function",
-   "subpath": null,
-   "name": "scan resume",
-   "type": "toggle",
-   "range": null,
-   "options": {
-    "0": "OFF",
-    "1": "ON"
-   },
-   "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 164
-  },
-  {
-   "item": "0180",
-   "itemHi": "0x01",
-   "itemLo": "0x80",
-   "category": "Function",
-   "subpath": null,
-   "name": "auto monitor function",
-   "type": "toggle",
-   "range": null,
-   "options": {
-    "0": "OFF",
-    "1": "ON"
-   },
-   "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 164
-  },
-  {
-   "item": "0181",
-   "itemHi": "0x01",
-   "itemLo": "0x81",
-   "category": "Function",
-   "subpath": null,
-   "name": "repeat interval to transmit recordedvoice audio",
-   "type": "other",
-   "range": null,
-   "options": {
-    "1": "1 sec. to 15=15 sec."
-   },
-   "dataRaw": "01/15",
-   "readOnly": false,
-   "deferred": true,
-   "civPage": 164
-  },
-  {
-   "item": "0182",
-   "itemHi": "0x01",
-   "itemLo": "0x82",
-   "category": "Function",
-   "subpath": null,
-   "name": "recording mode for QSO recorder",
-   "type": "toggle",
-   "range": null,
-   "options": {
-    "0": "TX&RX",
-    "1": "RX Only"
-   },
-   "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 164
-  },
-  {
-   "item": "0183",
-   "itemHi": "0x01",
-   "itemLo": "0x83",
-   "category": "Function",
-   "subpath": null,
-   "name": "recording TX audio for QSOrecorder",
-   "type": "toggle",
-   "range": null,
-   "options": {
-    "0": "Microphone audio",
-    "1": "TX monitor audio"
-   },
-   "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 164
-  },
-  {
-   "item": "0184",
-   "itemHi": "0x01",
-   "itemLo": "0x84",
-   "category": "Function",
-   "subpath": null,
-   "name": "squelch relation to recordingRX audio for QSO recorder",
-   "type": "toggle",
-   "range": null,
-   "options": {
-    "0": "Always",
-    "1": "Squelch Auto"
-   },
-   "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 164
-  },
-  {
-   "item": "0185",
-   "itemHi": "0x01",
-   "itemLo": "0x85",
-   "category": "Function",
-   "subpath": null,
-   "name": "QSO record file split function",
-   "type": "toggle",
-   "range": null,
-   "options": {
-    "0": "OFF",
-    "1": "ON"
-   },
-   "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 164
-  },
-  {
-   "item": "0186",
-   "itemHi": "0x01",
-   "itemLo": "0x86",
-   "category": "Function",
-   "subpath": null,
-   "name": "PTT Automatic Recording function",
-   "type": "toggle",
-   "range": null,
-   "options": {
-    "0": "OFF",
-    "1": "ON"
-   },
-   "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 164
-  },
-  {
-   "item": "0187",
-   "itemHi": "0x01",
-   "itemLo": "0x87",
-   "category": "Function",
-   "subpath": null,
-   "name": "RX audio recording status for PTTAutomatic Recording function",
-   "type": "enum",
-   "range": [
-    0,
-    3
-   ],
-   "options": {
-    "0": "OFF",
-    "1": "Records the RX audio just before 5 sec.",
-    "2": "Records the RX audio just before 10 sec.",
-    "3": "Records the RX audio just before 15 sec."
-   },
-   "dataRaw": "00 to 03",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 164
-  },
-  {
-   "item": "0188",
-   "itemHi": "0x01",
-   "itemLo": "0x88",
-   "category": "Function",
-   "subpath": null,
-   "name": "QSO PLAY Skip time",
-   "type": "enum",
-   "range": [
-    0,
-    3
-   ],
-   "options": {
-    "0": "3 sec.",
-    "1": "5 sec.",
-    "2": "10 sec.",
-    "3": "30 sec."
-   },
-   "dataRaw": "00 to 03",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 164
-  },
-  {
-   "item": "0189",
-   "itemHi": "0x01",
-   "itemLo": "0x89",
-   "category": "Function",
-   "subpath": null,
-   "name": "NB depth",
-   "type": "enum",
-   "range": [
-    0,
-    9
-   ],
-   "options": {
-    "0": "1 to 09=10"
-   },
-   "dataRaw": "00 to 09",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 164
-  },
-  {
-   "item": "0191",
-   "itemHi": "0x01",
-   "itemLo": "0x91",
-   "category": "Function",
-   "subpath": null,
-   "name": "VOX delay",
-   "type": "enum",
-   "range": [
-    0,
-    20
-   ],
-   "options": {
-    "0": "0.0 sec. to 20=2.0 sec."
-   },
-   "dataRaw": "00 to 20",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 164
-  },
-  {
-   "item": "0192",
-   "itemHi": "0x01",
-   "itemLo": "0x92",
-   "category": "Function",
-   "subpath": null,
-   "name": "VOX voice delay",
-   "type": "enum",
-   "range": [
-    0,
-    3
-   ],
-   "options": {
-    "0": "OFF",
-    "1": "Short",
-    "2": "Mid.",
-    "3": "Long"
-   },
-   "dataRaw": "00 to 03",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 164
-  },
-  {
-   "item": "0193",
-   "itemHi": "0x01",
-   "itemLo": "0x93",
-   "category": "Function",
-   "subpath": null,
-   "name": "MF band attenuator",
-   "type": "toggle",
-   "range": null,
-   "options": {
-    "0": "OFF",
-    "1": "ON"
-   },
-   "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 165
-  },
-  {
-   "item": "0194",
-   "itemHi": "0x01",
-   "itemLo": "0x94",
-   "category": "Connectors",
-   "subpath": null,
-   "name": "on-screen keyboard layout",
-   "type": "enum",
-   "range": [
-    0,
-    2
-   ],
-   "options": {
-    "0": "English",
-    "1": "German",
-    "2": "French"
-   },
-   "dataRaw": "00 to 02",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 165
-  },
-  {
-   "item": "0196",
-   "itemHi": "0x01",
-   "itemLo": "0x96",
-   "category": "Tone Control/TBW",
-   "subpath": null,
-   "name": "SSB-D TX bandwidth",
-   "type": "deferred",
-   "range": null,
-   "options": null,
-   "dataRaw": "p. 19-9",
-   "readOnly": false,
-   "deferred": true,
-   "civPage": 165
-  },
-  {
-   "item": "0197",
-   "itemHi": "0x01",
-   "itemLo": "0x97",
-   "category": "Connectors",
-   "subpath": null,
-   "name": "Inhibit Timer at USB connection",
-   "type": "toggle",
-   "range": null,
-   "options": {
-    "0": "OFF",
-    "1": "ON"
-   },
-   "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 165
-  },
-  {
-   "item": "0198",
-   "itemHi": "0x01",
-   "itemLo": "0x98",
-   "category": "Function",
-   "subpath": null,
-   "name": "Front key customize[VOX/BK-IN]",
-   "type": "deferred",
-   "range": null,
-   "options": null,
-   "dataRaw": "p. 19-12",
-   "readOnly": false,
-   "deferred": true,
-   "civPage": 165
-  },
-  {
-   "item": "0199",
-   "itemHi": "0x01",
-   "itemLo": "0x99",
-   "category": "Function",
-   "subpath": null,
-   "name": "Front key customize[AUTOTUNE]",
-   "type": "deferred",
-   "range": null,
-   "options": null,
-   "dataRaw": "p. 19-12",
-   "readOnly": false,
-   "deferred": true,
-   "civPage": 165
-  },
-  {
-   "item": "0200",
-   "itemHi": "0x02",
-   "itemLo": "0x00",
-   "category": "Function",
-   "subpath": null,
-   "name": "Front key customize[▲]",
-   "type": "deferred",
-   "range": null,
-   "options": null,
-   "dataRaw": "p. 19-12",
-   "readOnly": false,
-   "deferred": true,
-   "civPage": 165
-  },
-  {
-   "item": "0201",
-   "itemHi": "0x02",
-   "itemLo": "0x01",
-   "category": "Function",
-   "subpath": null,
-   "name": "Front key customize[▼]",
-   "type": "deferred",
-   "range": null,
-   "options": null,
-   "dataRaw": "p. 19-12",
-   "readOnly": false,
-   "deferred": true,
-   "civPage": 165
-  },
-  {
-   "item": "0202",
-   "itemHi": "0x02",
-   "itemLo": "0x02",
-   "category": "Function",
-   "subpath": null,
-   "name": "MIC key customize[UP]",
-   "type": "deferred",
-   "range": null,
-   "options": null,
-   "dataRaw": "p. 19-12",
-   "readOnly": false,
-   "deferred": true,
-   "civPage": 165
-  },
-  {
-   "item": "0203",
-   "itemHi": "0x02",
-   "itemLo": "0x03",
-   "category": "Function",
-   "subpath": null,
-   "name": "MIC key customize[DOWN]",
-   "type": "deferred",
-   "range": null,
-   "options": null,
-   "dataRaw": "p. 19-12",
-   "readOnly": false,
-   "deferred": true,
-   "civPage": 165
   },
   {
    "item": "0204",
@@ -3139,21 +3123,37 @@
    "civPage": 165
   },
   {
-   "item": "0217",
-   "itemHi": "0x02",
-   "itemLo": "0x17",
-   "category": "Connectors",
+   "item": "0096",
+   "itemHi": "0x00",
+   "itemLo": "0x96",
+   "category": "Time Set",
    "subpath": null,
-   "name": "PTT Port Function",
+   "name": "UTC offset time",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "p. 19-13",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 163
+  },
+  {
+   "item": "0176",
+   "itemHi": "0x01",
+   "itemLo": "0x76",
+   "category": "Time Set",
+   "subpath": null,
+   "name": "RTTY Decode Log Time Stamp",
    "type": "toggle",
    "range": null,
    "options": {
-    "0": "PTT Input01=PTT Input + SEND Output"
+    "0": "Local",
+    "1": "UTC"
    },
    "dataRaw": "00/01",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 165
+   "deferred": false,
+   "civPage": 164
   }
  ]
 }

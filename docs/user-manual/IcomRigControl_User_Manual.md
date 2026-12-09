@@ -6809,7 +6809,7 @@ The next chapter covers the Radio Menu — your radio's own SET menu, mirrored o
 
 *Your radio's own SET menu, mirrored on the computer's big screen — read every setting live and change any of them with a click, instead of squinting at the radio's tiny display.*
 
-> **In a nutshell** — **Radio Menu** shows your radio's own built-in settings menu on the computer screen. Open **Tools & Setup > Radio Menu** and the window reads every setting live from the radio and lists it by group. Change one — flip a switch, pick a choice, drag a slider — and it is sent to the radio straight away, exactly as if you had changed it on the radio's own menu. It never transmits, so it is safe even with Receive-Only on.
+> **In a nutshell** — **Radio Menu** shows your radio's own built-in settings menu on the computer screen — styled black with white lettering, and laid out in the same groups and order as the rig's own display, so it feels familiar. Open it from the **☰ Radio Menu** button on the main window (or **Tools & Setup > Radio Menu**). Tap a group heading to open it, and the settings underneath read live from the radio. Change one — flip a switch, pick a choice, drag a slider — and it is sent to the radio straight away, exactly as if you had changed it on the radio's own menu. It never transmits, so it is safe even with Receive-Only on.
 
 
 ## What This Does
@@ -6823,7 +6823,7 @@ It talks to the radio over the same control connection the rest of IcomRigContro
 
 ## The Radio's Own Menu, on the Big Screen
 
-The point of this window is comfort and clarity. The radio's own menu is perfectly capable, but it is small, it is deep, and finding one setting can mean paging through several screens with a knob. On the computer you get the whole menu at once: big readable text, settings grouped under clear headings, and a scroll bar — so a setting that takes five button presses on the radio is right there in front of you.
+The point of this window is comfort and clarity. The radio's own menu is perfectly capable, but it is small, it is deep, and finding one setting can mean paging through several screens with a knob. On the computer you get the whole menu at once: big readable text on a black screen with white lettering, exactly like the rig's own display; the settings grouped under the same headings, in the same order, as the radio uses; and a scroll bar — so a setting that takes five button presses on the radio is a tap and a scroll away. We matched the radio's colors and ordering on purpose, so you never have to re-learn where things live.
 
 It is also the place that will keep growing. Rather than build a separate little window for every single radio setting, IcomRigControl mirrors them all here, in one data-driven screen. As more of the radio's menu is covered, it simply appears in this window — no new screens to learn.
 
@@ -6843,14 +6843,18 @@ This is why you may see different groups on different radios. The IC-705, for ex
 
 There are two ways to open it, and they do exactly the same thing. The quickest is the **☰ Radio Menu** button on the main window itself — it sits on the controls line just under the menu bar, highlighted in your accent color so it's easy to spot, because this is a screen you'll reach for often. The other way is through the menus: click **Tools & Setup**, then **Radio Menu**. Either way, a window titled **Radio Menu** opens with your radio's model name at the top. The moment it opens, it reads every setting's current value from the radio, so after a short pause the controls fill in with the values the radio is actually using right now.
 
-> _[Figure: The Radio Menu window: the radio model name and a short explanation at the top, a 'Re-read from radio' button and a status line, and below them the settings grouped under headings (Function, Display, Connectors, and so on), each setting a plain-named row with a switch, dropdown, or slider]_
+> _[Figure: The Radio Menu window: a black screen with white lettering, the radio model name and a short explanation at the top, a 'Re-read from radio' button and a status line, and below them a list of collapsed group headings (Tone Control/TBW, Function, Connectors, Display, and so on) each with a small arrow and a count; one group is tapped open to show its settings as plain-named rows with a switch, dropdown, or slider]_
 
 
 ## How the Screen Is Laid Out
 
-The settings are organized into the same groups the radio uses — headings such as **Function**, **Display**, **Connectors**, **Tone Control/TBW**, and more. Each heading is a shaded bar, and under it sits a row for every setting in that group. Each row shows the setting's name on the left (and, where it helps, a smaller line of context beneath the name) and the control you use to change it on the right.
+The screen is deliberately black with white lettering, the way the radio's own menu looks. The settings are organized into the same groups the radio uses, listed in the same order — headings such as **Tone Control/TBW**, **Function**, **Connectors**, **Display**, and more. Each heading is a bar you can tap.
 
-The list can be long — a radio's full menu has well over a hundred settings — so the window scrolls. Use the scroll bar or your mouse wheel to move down through the groups. A status line near the top tells you how many settings are shown and in how many groups.
+The groups start **closed**, so you first see just the list of group names — a tidy table of contents, exactly like scrolling the radio's top-level menu. A small arrow (▸) sits at the left of each heading, and the number on the right tells you how many settings that group holds. **Tap a heading to open it** (the arrow turns to ▾) and the settings drop down underneath; tap it again to close it. This is the same drill-in, drill-out feel as the radio: pick a group, see what's inside, back out, pick another.
+
+Inside a group, settings that the radio keeps in a sub-section — for example Tone Control/TBW's separate **RX** and **TX** halves — appear under a small grey sub-heading, just as they are nested on the rig. Each setting is a row: its name on the left, and the control you use to change it on the right.
+
+A radio's full menu has well over a hundred settings, so the window scrolls. Use the scroll bar or your mouse wheel to move through the groups. A status line near the top tells you how many settings are shown and in how many groups.
 
 
 ## The Kinds of Settings You'll See
@@ -6872,8 +6876,8 @@ You do not need to know which kind a setting is in advance — the right control
 Changing a setting here works exactly like changing it on the radio's own menu: the change takes effect immediately. There is no separate 'Save' or 'Apply all' button — the moment you flip a switch, pick from a list, or let go of a slider, that one setting is sent to the radio, and the radio acts on it at once. This is deliberate: it mirrors the real menu, where turning a knob changes the setting there and then, with no surprise batch of changes applied later.
 
 1. Make sure the radio is connected (the main window shows it as connected).
-2. Open **Tools & Setup > Radio Menu** and wait a moment for the values to fill in.
-3. Scroll to the group you want — for example **Function** or **Display**.
+2. Open the Radio Menu (the **☰ Radio Menu** button on the main window, or **Tools & Setup > Radio Menu**).
+3. Tap the group heading you want — for example **Function** or **Display** — to open it; the settings drop down and fill in with their current values.
 4. Change the setting: click an on/off button, open a dropdown and choose, or drag a slider.
 5. Look at the radio to confirm the change took — the radio's own display or behavior will reflect it straight away.
 
@@ -6903,7 +6907,9 @@ The Radio Menu shows the settings the radio lets the computer read and change ov
 
 ## Grounded in the Radio's Own Reference
 
-Nothing in this window is guesswork. Each setting's name, its type of control, and the exact command used to read and change it were taken directly from Icom's official CI-V reference for your radio model — the same documents the manufacturer publishes for programmers. The small print at the top of the window names the reference the list was built from, so you can always trace a setting back to its source.
+Nothing in this window is guesswork. The exact command used to read and change each setting comes straight from Icom's official CI-V reference for your radio model — the same documents the manufacturer publishes for programmers. For the IC-705 and IC-7300MK2, the setting names, their groups, their sub-sections, and their order were in addition read from each radio's own operating manual, so the menu matches the wording and layout you see on the rig's screen. The small print at the top of the window names the references the list was built from, so you can always trace a setting back to its source.
+
+> **A note on the IC-7300's labels.** — On the IC-705 and IC-7300MK2 the setting names and groups are taken from the radio's operating manual, so they read just like the rig. The IC-7300's list is correctly grouped and ordered, but some of its setting names are still the more technical wording from Icom's programmer reference rather than the exact words on the radio's screen. Tidying the IC-7300's labels (and adding its Tone Control settings) to match the rig word-for-word is a planned follow-up.
 
 
 ## This Never Transmits

@@ -6841,7 +6841,7 @@ This is why you may see different groups on different radios. The IC-705, for ex
 
 ## Opening the Window
 
-From the menu bar across the top of the main window, click **Tools & Setup**, then **Radio Menu**. A window titled **Radio Menu** opens with your radio's model name at the top. The moment it opens, it reads every setting's current value from the radio, so after a short pause the controls fill in with the values the radio is actually using right now.
+There are two ways to open it, and they do exactly the same thing. The quickest is the **☰ Radio Menu** button on the main window itself — it sits on the controls line just under the menu bar, highlighted in your accent color so it's easy to spot, because this is a screen you'll reach for often. The other way is through the menus: click **Tools & Setup**, then **Radio Menu**. Either way, a window titled **Radio Menu** opens with your radio's model name at the top. The moment it opens, it reads every setting's current value from the radio, so after a short pause the controls fill in with the values the radio is actually using right now.
 
 > _[Figure: The Radio Menu window: the radio model name and a short explanation at the top, a 'Re-read from radio' button and a status line, and below them the settings grouped under headings (Function, Display, Connectors, and so on), each setting a plain-named row with a switch, dropdown, or slider]_
 

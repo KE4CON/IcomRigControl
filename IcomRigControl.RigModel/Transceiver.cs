@@ -146,9 +146,14 @@ public class Transceiver : IAsyncDisposable
     public event EventHandler<bool>? PttChanged;
     public event EventHandler<int[]>? WaveformUpdated;
 
+    /// The radio model this Transceiver drives (set at construction). Lets the UI
+    /// label a per-radio panel and lets RadioManager tell the two radios apart.
+    public RadioModel Model { get; }
+
     public Transceiver(ICivTransport transport, RadioModel model)
     {
         _transport = transport;
+        Model = model;
         _radioAddress = model switch
         {
             RadioModel.IC7300MK2 => CivCommands.Addr7300Mk2,

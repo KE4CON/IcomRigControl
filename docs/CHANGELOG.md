@@ -8,6 +8,27 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-08
 
+### Two radios at once — the foundation (no visible change yet)
+
+Groundwork for running two radios side-by-side (for example the IC-7300 on HF and the
+IC-705 on 2 m/70 cm). This change adds the plumbing only — there is **no visible change**,
+and a single-radio station behaves exactly as before. The buttons and the second panel come
+in the follow-up.
+
+- A new behind-the-scenes **radio coordinator** can hold a primary radio and an optional
+  second radio, and tracks which one is **focused** (the one you hear and operate). The
+  safety rule it enforces: whenever a second radio is connected, the radio you are **not**
+  operating is always held **receive-only**, so nothing can key the wrong rig.
+- The master Receive-Only (TX-Inhibit) switch now runs through that coordinator. With one
+  radio it is exactly the single radio's guard as before; with two it will apply to the
+  focused radio and hold the other.
+- New (unused until the follow-up) settings for a second radio: an enable switch, its model,
+  and its connection (off by default).
+
+The side-by-side second panel, clicking a panel to switch which radio you hear and transmit
+on, and a Settings section to turn the second radio on all arrive in the next change, which
+is where the plain-language User Manual chapter will land.
+
 ### Macros & scripting — the Macros window (write and run them)
 
 The buttons for the macro engine: a **Macros & Scripts** window (top menu **TOOLS & SETUP >

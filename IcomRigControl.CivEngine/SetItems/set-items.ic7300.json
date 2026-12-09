@@ -2,18 +2,354 @@
  "model": "IC-7300",
  "civAddress": "0x94",
  "command": "1A 05",
- "source": "IC-7300 CI-V Reference (Full Manual sec.19, command 1A 05 SET-menu table)",
- "note": "Command bytes/type/range grounded from the CI-V reference. Items are ORDERED into the IC-7300's on-screen SET-menu groups (group order mirrors the radio); item NAMES and a few category assignments are still the CI-V-reference command-table wording. A faithful name + missing-Tone-Control-item rebuild from the FM manual's SET-mode pages is a pending reviewed pass.",
- "activeCount": 104,
- "totalCount": 178,
+ "source": "IC-7300 Full Manual sec.19 (command 1A 05 SET-menu table, read directly) + SET-mode pages",
+ "note": "Command bytes grounded from the Full Manual's sec.19 1A 05 table (read directly). Item NAMES, CATEGORY and SUB-PATH follow the IC-7300 SET-mode pages; the Tone Control/TBW group (items 0001-0020) and the beep/RF-SQL items (0021-0025) were restored from the sec.19 table. A few ACC/USB level items (0043/0060/0063-0065/0072/0081) are not yet listed pending a clean grounding pass.",
+ "activeCount": 121,
+ "totalCount": 203,
  "items": [
+  {
+   "item": "0001",
+   "itemHi": "0x00",
+   "itemLo": "0x01",
+   "category": "Tone Control/TBW",
+   "subpath": "RX",
+   "name": "SSB RX HPF/LPF",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "p. 19-9",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 19
+  },
+  {
+   "item": "0002",
+   "itemHi": "0x00",
+   "itemLo": "0x02",
+   "category": "Tone Control/TBW",
+   "subpath": "RX",
+   "name": "SSB RX Bass",
+   "type": "signed",
+   "range": [
+    -5,
+    5
+   ],
+   "options": null,
+   "dataRaw": "00 to 10",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 19
+  },
+  {
+   "item": "0003",
+   "itemHi": "0x00",
+   "itemLo": "0x03",
+   "category": "Tone Control/TBW",
+   "subpath": "RX",
+   "name": "SSB RX Treble",
+   "type": "signed",
+   "range": [
+    -5,
+    5
+   ],
+   "options": null,
+   "dataRaw": "00 to 10",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 19
+  },
+  {
+   "item": "0004",
+   "itemHi": "0x00",
+   "itemLo": "0x04",
+   "category": "Tone Control/TBW",
+   "subpath": "RX",
+   "name": "AM RX HPF/LPF",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "p. 19-9",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 19
+  },
+  {
+   "item": "0005",
+   "itemHi": "0x00",
+   "itemLo": "0x05",
+   "category": "Tone Control/TBW",
+   "subpath": "RX",
+   "name": "AM RX Bass",
+   "type": "signed",
+   "range": [
+    -5,
+    5
+   ],
+   "options": null,
+   "dataRaw": "00 to 10",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 19
+  },
+  {
+   "item": "0006",
+   "itemHi": "0x00",
+   "itemLo": "0x06",
+   "category": "Tone Control/TBW",
+   "subpath": "RX",
+   "name": "AM RX Treble",
+   "type": "signed",
+   "range": [
+    -5,
+    5
+   ],
+   "options": null,
+   "dataRaw": "00 to 10",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 19
+  },
+  {
+   "item": "0007",
+   "itemHi": "0x00",
+   "itemLo": "0x07",
+   "category": "Tone Control/TBW",
+   "subpath": "RX",
+   "name": "FM RX HPF/LPF",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "p. 19-9",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 19
+  },
+  {
+   "item": "0008",
+   "itemHi": "0x00",
+   "itemLo": "0x08",
+   "category": "Tone Control/TBW",
+   "subpath": "RX",
+   "name": "FM RX Bass",
+   "type": "signed",
+   "range": [
+    -5,
+    5
+   ],
+   "options": null,
+   "dataRaw": "00 to 10",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 19
+  },
+  {
+   "item": "0009",
+   "itemHi": "0x00",
+   "itemLo": "0x09",
+   "category": "Tone Control/TBW",
+   "subpath": "RX",
+   "name": "FM RX Treble",
+   "type": "signed",
+   "range": [
+    -5,
+    5
+   ],
+   "options": null,
+   "dataRaw": "00 to 10",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 19
+  },
+  {
+   "item": "0010",
+   "itemHi": "0x00",
+   "itemLo": "0x10",
+   "category": "Tone Control/TBW",
+   "subpath": "RX",
+   "name": "CW RX HPF/LPF",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "p. 19-9",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 19
+  },
+  {
+   "item": "0011",
+   "itemHi": "0x00",
+   "itemLo": "0x11",
+   "category": "Tone Control/TBW",
+   "subpath": "RX",
+   "name": "RTTY RX HPF/LPF",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "p. 19-9",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 19
+  },
+  {
+   "item": "0012",
+   "itemHi": "0x00",
+   "itemLo": "0x12",
+   "category": "Tone Control/TBW",
+   "subpath": "TX",
+   "name": "SSB TX Bass",
+   "type": "signed",
+   "range": [
+    -5,
+    5
+   ],
+   "options": null,
+   "dataRaw": "00 to 10",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 19
+  },
+  {
+   "item": "0013",
+   "itemHi": "0x00",
+   "itemLo": "0x13",
+   "category": "Tone Control/TBW",
+   "subpath": "TX",
+   "name": "SSB TX Treble",
+   "type": "signed",
+   "range": [
+    -5,
+    5
+   ],
+   "options": null,
+   "dataRaw": "00 to 10",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 19
+  },
+  {
+   "item": "0014",
+   "itemHi": "0x00",
+   "itemLo": "0x14",
+   "category": "Tone Control/TBW",
+   "subpath": "TX",
+   "name": "SSB TBW (WIDE)",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "p. 19-9",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 19
+  },
+  {
+   "item": "0015",
+   "itemHi": "0x00",
+   "itemLo": "0x15",
+   "category": "Tone Control/TBW",
+   "subpath": "TX",
+   "name": "SSB TBW (MID)",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "p. 19-9",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 19
+  },
+  {
+   "item": "0016",
+   "itemHi": "0x00",
+   "itemLo": "0x16",
+   "category": "Tone Control/TBW",
+   "subpath": "TX",
+   "name": "SSB TBW (NAR)",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "p. 19-9",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 19
+  },
+  {
+   "item": "0017",
+   "itemHi": "0x00",
+   "itemLo": "0x17",
+   "category": "Tone Control/TBW",
+   "subpath": "TX",
+   "name": "AM TX Bass",
+   "type": "signed",
+   "range": [
+    -5,
+    5
+   ],
+   "options": null,
+   "dataRaw": "00 to 10",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 19
+  },
+  {
+   "item": "0018",
+   "itemHi": "0x00",
+   "itemLo": "0x18",
+   "category": "Tone Control/TBW",
+   "subpath": "TX",
+   "name": "AM TX Treble",
+   "type": "signed",
+   "range": [
+    -5,
+    5
+   ],
+   "options": null,
+   "dataRaw": "00 to 10",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 19
+  },
+  {
+   "item": "0019",
+   "itemHi": "0x00",
+   "itemLo": "0x19",
+   "category": "Tone Control/TBW",
+   "subpath": "TX",
+   "name": "FM TX Bass",
+   "type": "signed",
+   "range": [
+    -5,
+    5
+   ],
+   "options": null,
+   "dataRaw": "00 to 10",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 19
+  },
+  {
+   "item": "0020",
+   "itemHi": "0x00",
+   "itemLo": "0x20",
+   "category": "Tone Control/TBW",
+   "subpath": "TX",
+   "name": "FM TX Treble",
+   "type": "signed",
+   "range": [
+    -5,
+    5
+   ],
+   "options": null,
+   "dataRaw": "00 to 10",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 19
+  },
   {
    "item": "0196",
    "itemHi": "0x01",
    "itemLo": "0x96",
    "category": "Tone Control/TBW",
-   "subpath": null,
-   "name": "SSB-D TX bandwidth",
+   "subpath": "TX",
+   "name": "SSB-D TBW",
    "type": "deferred",
    "range": null,
    "options": null,
@@ -139,12 +475,93 @@
    "civPage": 164
   },
   {
+   "item": "0021",
+   "itemHi": "0x00",
+   "itemLo": "0x21",
+   "category": "Function",
+   "subpath": null,
+   "name": "Beep Level",
+   "type": "level",
+   "range": null,
+   "options": null,
+   "dataRaw": "",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 19
+  },
+  {
+   "item": "0022",
+   "itemHi": "0x00",
+   "itemLo": "0x22",
+   "category": "Function",
+   "subpath": null,
+   "name": "Beep Level Limit",
+   "type": "toggle",
+   "range": null,
+   "options": null,
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 19
+  },
+  {
+   "item": "0023",
+   "itemHi": "0x00",
+   "itemLo": "0x23",
+   "category": "Function",
+   "subpath": null,
+   "name": "Beep (Confirmation)",
+   "type": "toggle",
+   "range": null,
+   "options": null,
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 19
+  },
+  {
+   "item": "0024",
+   "itemHi": "0x00",
+   "itemLo": "0x24",
+   "category": "Function",
+   "subpath": null,
+   "name": "Band Edge Beep",
+   "type": "enum",
+   "range": [
+    0,
+    2
+   ],
+   "options": null,
+   "dataRaw": "00",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 19
+  },
+  {
+   "item": "0025",
+   "itemHi": "0x00",
+   "itemLo": "0x25",
+   "category": "Function",
+   "subpath": null,
+   "name": "RF/SQL Control",
+   "type": "enum",
+   "range": [
+    0,
+    2
+   ],
+   "options": null,
+   "dataRaw": "00 to 02",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 19
+  },
+  {
    "item": "0026",
    "itemHi": "0x00",
    "itemLo": "0x26",
    "category": "Function",
    "subpath": null,
-   "name": "TX Delay",
+   "name": "TX Delay HF",
    "type": "enum",
    "range": [
     0,
@@ -169,7 +586,7 @@
    "itemLo": "0x27",
    "category": "Function",
    "subpath": null,
-   "name": "TX Delay",
+   "name": "TX Delay 50M",
    "type": "enum",
    "range": [
     0,
@@ -194,7 +611,7 @@
    "itemLo": "0x28",
    "category": "Function",
    "subpath": null,
-   "name": "TX Delay",
+   "name": "TX Delay 70M*",
    "type": "enum",
    "range": [
     0,
@@ -219,7 +636,7 @@
    "itemLo": "0x29",
    "category": "Function",
    "subpath": null,
-   "name": "Time-Out Timer",
+   "name": "Time-Out Timer (CI-V)",
    "type": "enum",
    "range": [
     0,
@@ -244,7 +661,7 @@
    "itemLo": "0x30",
    "category": "Function",
    "subpath": null,
-   "name": "quick split set",
+   "name": "Quick SPLIT",
    "type": "toggle",
    "range": null,
    "options": {
@@ -262,7 +679,7 @@
    "itemLo": "0x31",
    "category": "Function",
    "subpath": null,
-   "name": "FM split offset -9.999 to +9.999MHz for HF",
+   "name": "FM SPLIT Offset (HF)",
    "type": "deferred",
    "range": null,
    "options": null,
@@ -277,7 +694,7 @@
    "itemLo": "0x32",
    "category": "Function",
    "subpath": null,
-   "name": "FM split offset -9.999 to +9.999MHz for 50 MHz",
+   "name": "FM SPLIT Offset (50M)",
    "type": "deferred",
    "range": null,
    "options": null,
@@ -292,7 +709,7 @@
    "itemLo": "0x33",
    "category": "Function",
    "subpath": null,
-   "name": "split lock set",
+   "name": "SPLIT LOCK",
    "type": "toggle",
    "range": null,
    "options": {
@@ -310,7 +727,7 @@
    "itemLo": "0x34",
    "category": "Function",
    "subpath": null,
-   "name": "[TUNER] Switch set",
+   "name": "[TUNER] Switch",
    "type": "toggle",
    "range": null,
    "options": {
@@ -328,7 +745,7 @@
    "itemLo": "0x35",
    "category": "Function",
    "subpath": null,
-   "name": "PTT tune set",
+   "name": "PTT Start",
    "type": "toggle",
    "range": null,
    "options": {
@@ -346,7 +763,7 @@
    "itemLo": "0x36",
    "category": "Function",
    "subpath": null,
-   "name": "RTTY mark frequency",
+   "name": "RTTY Mark Frequency",
    "type": "enum",
    "range": [
     0,
@@ -368,7 +785,7 @@
    "itemLo": "0x37",
    "category": "Function",
    "subpath": null,
-   "name": "RTTY shift width",
+   "name": "RTTY Shift Width",
    "type": "enum",
    "range": [
     0,
@@ -390,7 +807,7 @@
    "itemLo": "0x38",
    "category": "Function",
    "subpath": null,
-   "name": "RTTY keying polarity",
+   "name": "RTTY Keying Polarity",
    "type": "toggle",
    "range": null,
    "options": {
@@ -408,7 +825,7 @@
    "itemLo": "0x39",
    "category": "Function",
    "subpath": null,
-   "name": "speech language",
+   "name": "SPEECH Language",
    "type": "toggle",
    "range": null,
    "options": {
@@ -426,7 +843,7 @@
    "itemLo": "0x40",
    "category": "Function",
    "subpath": null,
-   "name": "speech speed",
+   "name": "SPEECH Speed",
    "type": "toggle",
    "range": null,
    "options": {
@@ -444,7 +861,7 @@
    "itemLo": "0x41",
    "category": "Function",
    "subpath": null,
-   "name": "S-level speech",
+   "name": "S-Level SPEECH",
    "type": "toggle",
    "range": null,
    "options": {
@@ -462,7 +879,7 @@
    "itemLo": "0x42",
    "category": "Function",
    "subpath": null,
-   "name": "speech with a mode switchoperation",
+   "name": "MODE SPEECH",
    "type": "toggle",
    "range": null,
    "options": {
@@ -480,7 +897,7 @@
    "itemLo": "0x44",
    "category": "Function",
    "subpath": null,
-   "name": "[SPEECH/LOCK] key function",
+   "name": "[SPEECH/LOCK] Switch",
    "type": "toggle",
    "range": null,
    "options": {
@@ -498,7 +915,7 @@
    "itemLo": "0x45",
    "category": "Function",
    "subpath": null,
-   "name": "Lock function",
+   "name": "Lock Function",
    "type": "toggle",
    "range": null,
    "options": {
@@ -516,7 +933,7 @@
    "itemLo": "0x46",
    "category": "Function",
    "subpath": null,
-   "name": "memo pad numbers",
+   "name": "Memo Pad Quantity",
    "type": "toggle",
    "range": null,
    "options": {
@@ -534,7 +951,7 @@
    "itemLo": "0x47",
    "category": "Function",
    "subpath": null,
-   "name": "main dial auto TS",
+   "name": "MAIN DIAL Auto TS",
    "type": "enum",
    "range": [
     0,
@@ -556,7 +973,7 @@
    "itemLo": "0x48",
    "category": "Function",
    "subpath": null,
-   "name": "mic. up/down speed",
+   "name": "MIC Up/Down Speed",
    "type": "toggle",
    "range": null,
    "options": {
@@ -574,7 +991,7 @@
    "itemLo": "0x49",
    "category": "Function",
    "subpath": null,
-   "name": "quick RIT/∂TX clear function",
+   "name": "Quick RIT/∂TX Clear",
    "type": "toggle",
    "range": null,
    "options": {
@@ -592,7 +1009,7 @@
    "itemLo": "0x50",
    "category": "Function",
    "subpath": null,
-   "name": "SSB notch operation",
+   "name": "[NOTCH] Switch (SSB)",
    "type": "enum",
    "range": [
     0,
@@ -614,7 +1031,7 @@
    "itemLo": "0x51",
    "category": "Function",
    "subpath": null,
-   "name": "AM notch operation",
+   "name": "[NOTCH] Switch (AM)",
    "type": "enum",
    "range": [
     0,
@@ -636,12 +1053,84 @@
    "itemLo": "0x52",
    "category": "Function",
    "subpath": null,
-   "name": "SSB/CW synchronous tuningfunction",
+   "name": "SSB/CW Synchronous Tuning",
    "type": "toggle",
    "range": null,
    "options": {
     "0": "OFF",
     "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 162
+  },
+  {
+   "item": "0053",
+   "itemHi": "0x00",
+   "itemLo": "0x53",
+   "category": "Function",
+   "subpath": null,
+   "name": "CW Normal Side",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "LSB",
+    "1": "USB"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 162
+  },
+  {
+   "item": "0054",
+   "itemHi": "0x00",
+   "itemLo": "0x54",
+   "category": "Function",
+   "subpath": null,
+   "name": "Screen Capture [POWER] SW",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 162
+  },
+  {
+   "item": "0055",
+   "itemHi": "0x00",
+   "itemLo": "0x55",
+   "category": "Function",
+   "subpath": null,
+   "name": "Screen Capture File Type",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "PNG format",
+    "1": "BMP format"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 162
+  },
+  {
+   "item": "0056",
+   "itemHi": "0x00",
+   "itemLo": "0x56",
+   "category": "Function",
+   "subpath": null,
+   "name": "Keyboard Type",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "Ten-key",
+    "1": "Full Keyboard"
    },
    "dataRaw": "00/01",
    "readOnly": false,
@@ -654,7 +1143,7 @@
    "itemLo": "0x57",
    "category": "Function",
    "subpath": null,
-   "name": "calibration marker",
+   "name": "Calibration Marker",
    "type": "toggle",
    "range": null,
    "options": {
@@ -665,133 +1154,6 @@
    "readOnly": false,
    "deferred": false,
    "civPage": 162
-  },
-  {
-   "item": "0077",
-   "itemHi": "0x00",
-   "itemLo": "0x77",
-   "category": "Function",
-   "subpath": null,
-   "name": "data transfer speed for RTTYdecode output",
-   "type": "enum",
-   "range": [
-    0,
-    3
-   ],
-   "options": {
-    "0": "4800 bps",
-    "1": "9600 bps",
-    "2": "19200 bps",
-    "3": "38400 bps"
-   },
-   "dataRaw": "00 to 03",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 163
-  },
-  {
-   "item": "0085",
-   "itemHi": "0x00",
-   "itemLo": "0x85",
-   "category": "Function",
-   "subpath": null,
-   "name": "memory name indication",
-   "type": "toggle",
-   "range": null,
-   "options": {
-    "0": "OFF",
-    "1": "ON"
-   },
-   "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 163
-  },
-  {
-   "item": "0086",
-   "itemHi": "0x00",
-   "itemLo": "0x86",
-   "category": "Function",
-   "subpath": null,
-   "name": "manual notch width pop-upindication",
-   "type": "toggle",
-   "range": null,
-   "options": {
-    "0": "OFF",
-    "1": "ON"
-   },
-   "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 163
-  },
-  {
-   "item": "0090",
-   "itemHi": "0x00",
-   "itemLo": "0x90",
-   "category": "Function",
-   "subpath": null,
-   "name": "opening message indication",
-   "type": "toggle",
-   "range": null,
-   "options": {
-    "0": "OFF",
-    "1": "ON"
-   },
-   "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 163
-  },
-  {
-   "item": "0091",
-   "itemHi": "0x00",
-   "itemLo": "0x91",
-   "category": "Function",
-   "subpath": null,
-   "name": "opening message contents",
-   "type": "deferred",
-   "range": null,
-   "options": null,
-   "dataRaw": "p. 19-10",
-   "readOnly": false,
-   "deferred": true,
-   "civPage": 163
-  },
-  {
-   "item": "0092",
-   "itemHi": "0x00",
-   "itemLo": "0x92",
-   "category": "Function",
-   "subpath": null,
-   "name": "Power ON Check",
-   "type": "toggle",
-   "range": null,
-   "options": {
-    "0": "OFF",
-    "1": "ON"
-   },
-   "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 163
-  },
-  {
-   "item": "0094",
-   "itemHi": "0x00",
-   "itemLo": "0x94",
-   "category": "Function",
-   "subpath": null,
-   "name": "date",
-   "type": "other",
-   "range": null,
-   "options": {
-    "1": "2000/01/01 to20 99 12 31=2099/12/31"
-   },
-   "dataRaw": "20 00 0101 to 2099 12 31",
-   "readOnly": false,
-   "deferred": true,
-   "civPage": 163
   },
   {
    "item": "0156",
@@ -945,6 +1307,24 @@
    "options": {
     "0": "OFF",
     "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 164
+  },
+  {
+   "item": "0176",
+   "itemHi": "0x01",
+   "itemLo": "0x76",
+   "category": "Function",
+   "subpath": null,
+   "name": "RTTY Decode Log Time Stamp",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "Local",
+    "1": "UTC"
    },
    "dataRaw": "00/01",
    "readOnly": false,
@@ -1245,7 +1625,7 @@
    "itemLo": "0x93",
    "category": "Function",
    "subpath": null,
-   "name": "MF band attenuator",
+   "name": "MF Band ATT",
    "type": "toggle",
    "range": null,
    "options": {
@@ -1253,6 +1633,28 @@
     "1": "ON"
    },
    "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 165
+  },
+  {
+   "item": "0194",
+   "itemHi": "0x01",
+   "itemLo": "0x94",
+   "category": "Function",
+   "subpath": null,
+   "name": "Screen Full Keyboard Layout",
+   "type": "enum",
+   "range": [
+    0,
+    2
+   ],
+   "options": {
+    "0": "English",
+    "1": "German",
+    "2": "French"
+   },
+   "dataRaw": "00 to 02",
    "readOnly": false,
    "deferred": false,
    "civPage": 165
@@ -1348,48 +1750,12 @@
    "civPage": 165
   },
   {
-   "item": "0053",
-   "itemHi": "0x00",
-   "itemLo": "0x53",
-   "category": "Connectors",
-   "subpath": null,
-   "name": "CW normal side set",
-   "type": "toggle",
-   "range": null,
-   "options": {
-    "0": "LSB",
-    "1": "USB"
-   },
-   "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 162
-  },
-  {
-   "item": "0056",
-   "itemHi": "0x00",
-   "itemLo": "0x56",
-   "category": "Connectors",
-   "subpath": null,
-   "name": "keyboard type",
-   "type": "toggle",
-   "range": null,
-   "options": {
-    "0": "Ten-key",
-    "1": "Full Keyboard"
-   },
-   "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 162
-  },
-  {
    "item": "0059",
    "itemHi": "0x00",
    "itemLo": "0x59",
    "category": "Connectors",
    "subpath": null,
-   "name": "AF/IF signal output to ACC/USB",
+   "name": "ACC/USB Output Select",
    "type": "toggle",
    "range": null,
    "options": {
@@ -1407,7 +1773,7 @@
    "itemLo": "0x61",
    "category": "Connectors",
    "subpath": null,
-   "name": "squelch function for the AF signaloutput to ACC/USB",
+   "name": "ACC/USB AF SQL",
    "type": "toggle",
    "range": null,
    "options": {
@@ -1425,7 +1791,7 @@
    "itemLo": "0x62",
    "category": "Connectors",
    "subpath": null,
-   "name": "beep and speech output",
+   "name": "ACC/USB Beep/Speech Output",
    "type": "toggle",
    "range": null,
    "options": {
@@ -1443,7 +1809,7 @@
    "itemLo": "0x66",
    "category": "Connectors",
    "subpath": null,
-   "name": "MOD input connector duringDATA OFF",
+   "name": "DATA OFF MOD",
    "type": "enum",
    "range": [
     0,
@@ -1467,7 +1833,7 @@
    "itemLo": "0x67",
    "category": "Connectors",
    "subpath": null,
-   "name": "MOD input connector during DATA",
+   "name": "DATA MOD",
    "type": "enum",
    "range": [
     0,
@@ -1491,7 +1857,7 @@
    "itemLo": "0x68",
    "category": "Connectors",
    "subpath": null,
-   "name": "external keypad",
+   "name": "External Keypad VOICE",
    "type": "toggle",
    "range": null,
    "options": {
@@ -1509,7 +1875,7 @@
    "itemLo": "0x69",
    "category": "Connectors",
    "subpath": null,
-   "name": "external keypad",
+   "name": "External Keypad KEYER",
    "type": "toggle",
    "range": null,
    "options": {
@@ -1527,7 +1893,7 @@
    "itemLo": "0x70",
    "category": "Connectors",
    "subpath": null,
-   "name": "external keypad",
+   "name": "External Keypad RTTY",
    "type": "toggle",
    "range": null,
    "options": {
@@ -1545,7 +1911,7 @@
    "itemLo": "0x71",
    "category": "Connectors",
    "subpath": null,
-   "name": "CI-V transceive",
+   "name": "CI-V Transceive",
    "type": "toggle",
    "range": null,
    "options": {
@@ -1563,7 +1929,7 @@
    "itemLo": "0x73",
    "category": "Connectors",
    "subpath": null,
-   "name": "CI-V Output",
+   "name": "CI-V Output (for ANT)",
    "type": "toggle",
    "range": null,
    "options": {
@@ -1581,7 +1947,7 @@
    "itemLo": "0x74",
    "category": "Connectors",
    "subpath": null,
-   "name": "CI-V USB port",
+   "name": "CI-V USB Port",
    "type": "toggle",
    "range": null,
    "options": {
@@ -1599,7 +1965,7 @@
    "itemLo": "0x75",
    "category": "Connectors",
    "subpath": null,
-   "name": "echo back",
+   "name": "CI-V USB Echo Back",
    "type": "toggle",
    "range": null,
    "options": {
@@ -1617,7 +1983,7 @@
    "itemLo": "0x76",
    "category": "Connectors",
    "subpath": null,
-   "name": "USB",
+   "name": "USB Serial Function",
    "type": "toggle",
    "range": null,
    "options": {
@@ -1630,12 +1996,35 @@
    "civPage": 163
   },
   {
+   "item": "0077",
+   "itemHi": "0x00",
+   "itemLo": "0x77",
+   "category": "Connectors",
+   "subpath": null,
+   "name": "RTTY Decode Baud Rate",
+   "type": "enum",
+   "range": [
+    0,
+    3
+   ],
+   "options": {
+    "0": "4800 bps",
+    "1": "9600 bps",
+    "2": "19200 bps",
+    "3": "38400 bps"
+   },
+   "dataRaw": "00 to 03",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 163
+  },
+  {
    "item": "0078",
    "itemHi": "0x00",
    "itemLo": "0x78",
    "category": "Connectors",
    "subpath": null,
-   "name": "transmission control line",
+   "name": "USB SEND",
    "type": "enum",
    "range": [
     0,
@@ -1657,7 +2046,7 @@
    "itemLo": "0x79",
    "category": "Connectors",
    "subpath": null,
-   "name": "CW keying line",
+   "name": "USB Keying (CW)",
    "type": "enum",
    "range": [
     0,
@@ -1679,7 +2068,7 @@
    "itemLo": "0x80",
    "category": "Connectors",
    "subpath": null,
-   "name": "RTTY",
+   "name": "USB Keying (RTTY)",
    "type": "enum",
    "range": [
     0,
@@ -1714,34 +2103,12 @@
    "civPage": 163
   },
   {
-   "item": "0194",
-   "itemHi": "0x01",
-   "itemLo": "0x94",
-   "category": "Connectors",
-   "subpath": null,
-   "name": "on-screen keyboard layout",
-   "type": "enum",
-   "range": [
-    0,
-    2
-   ],
-   "options": {
-    "0": "English",
-    "1": "German",
-    "2": "French"
-   },
-   "dataRaw": "00 to 02",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 165
-  },
-  {
    "item": "0197",
    "itemHi": "0x01",
    "itemLo": "0x97",
    "category": "Connectors",
    "subpath": null,
-   "name": "Inhibit Timer at USB connection",
+   "name": "Inhibit Timer at USB Connection",
    "type": "toggle",
    "range": null,
    "options": {
@@ -1771,48 +2138,12 @@
    "civPage": 165
   },
   {
-   "item": "0054",
-   "itemHi": "0x00",
-   "itemLo": "0x54",
-   "category": "Display",
-   "subpath": null,
-   "name": "screen capture by the [POWER]switch",
-   "type": "toggle",
-   "range": null,
-   "options": {
-    "0": "OFF",
-    "1": "ON"
-   },
-   "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 162
-  },
-  {
-   "item": "0055",
-   "itemHi": "0x00",
-   "itemLo": "0x55",
-   "category": "Display",
-   "subpath": null,
-   "name": "screen capture image data savingformat",
-   "type": "toggle",
-   "range": null,
-   "options": {
-    "0": "PNG format",
-    "1": "BMP format"
-   },
-   "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 162
-  },
-  {
    "item": "0082",
    "itemHi": "0x00",
    "itemLo": "0x82",
    "category": "Display",
    "subpath": null,
-   "name": "screen image type",
+   "name": "Display Type",
    "type": "toggle",
    "range": null,
    "options": {
@@ -1830,7 +2161,7 @@
    "itemLo": "0x83",
    "category": "Display",
    "subpath": null,
-   "name": "frequency readout font",
+   "name": "Display Font",
    "type": "toggle",
    "range": null,
    "options": {
@@ -1848,7 +2179,43 @@
    "itemLo": "0x84",
    "category": "Display",
    "subpath": null,
-   "name": "peak hold set for meter",
+   "name": "Meter Peak Hold",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 163
+  },
+  {
+   "item": "0085",
+   "itemHi": "0x00",
+   "itemLo": "0x85",
+   "category": "Display",
+   "subpath": null,
+   "name": "Memory Name",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 163
+  },
+  {
+   "item": "0086",
+   "itemHi": "0x00",
+   "itemLo": "0x86",
+   "category": "Display",
+   "subpath": null,
+   "name": "MN-Q Popup (MN OFF→ON)",
    "type": "toggle",
    "range": null,
    "options": {
@@ -1866,7 +2233,7 @@
    "itemLo": "0x87",
    "category": "Display",
    "subpath": null,
-   "name": "PBT shifting value display",
+   "name": "BW Popup (PBT)",
    "type": "toggle",
    "range": null,
    "options": {
@@ -1884,7 +2251,7 @@
    "itemLo": "0x88",
    "category": "Display",
    "subpath": null,
-   "name": "IF filter width and shifting valuedisplay",
+   "name": "BW Popup (FIL)",
    "type": "toggle",
    "range": null,
    "options": {
@@ -1902,7 +2269,7 @@
    "itemLo": "0x89",
    "category": "Display",
    "subpath": null,
-   "name": "screen saver function",
+   "name": "Screen Saver",
    "type": "enum",
    "range": [
     0,
@@ -1915,6 +2282,57 @@
     "3": "60 minutes"
    },
    "dataRaw": "00 to 03",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 163
+  },
+  {
+   "item": "0090",
+   "itemHi": "0x00",
+   "itemLo": "0x90",
+   "category": "Display",
+   "subpath": null,
+   "name": "opening message indication",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 163
+  },
+  {
+   "item": "0091",
+   "itemHi": "0x00",
+   "itemLo": "0x91",
+   "category": "Display",
+   "subpath": null,
+   "name": "Opening Message",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "p. 19-10",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 163
+  },
+  {
+   "item": "0092",
+   "itemHi": "0x00",
+   "itemLo": "0x92",
+   "category": "Display",
+   "subpath": null,
+   "name": "Power ON Check",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
    "readOnly": false,
    "deferred": false,
    "civPage": 163
@@ -1951,27 +2369,6 @@
     "1": "ON"
    },
    "dataRaw": "00/01",
-   "readOnly": false,
-   "deferred": false,
-   "civPage": 163
-  },
-  {
-   "item": "0098",
-   "itemHi": "0x00",
-   "itemLo": "0x98",
-   "category": "Display",
-   "subpath": null,
-   "name": "scope max. hold",
-   "type": "enum",
-   "range": [
-    0,
-    2
-   ],
-   "options": {
-    "0": "OFF",
-    "1": "ON"
-   },
-   "dataRaw": "00 to 02",
    "readOnly": false,
    "deferred": false,
    "civPage": 163
@@ -3123,12 +3520,29 @@
    "civPage": 165
   },
   {
+   "item": "0094",
+   "itemHi": "0x00",
+   "itemLo": "0x94",
+   "category": "Time Set",
+   "subpath": null,
+   "name": "Date",
+   "type": "other",
+   "range": null,
+   "options": {
+    "1": "2000/01/01 to20 99 12 31=2099/12/31"
+   },
+   "dataRaw": "20 00 0101 to 2099 12 31",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 163
+  },
+  {
    "item": "0096",
    "itemHi": "0x00",
    "itemLo": "0x96",
    "category": "Time Set",
    "subpath": null,
-   "name": "UTC offset time",
+   "name": "UTC Offset",
    "type": "deferred",
    "range": null,
    "options": null,
@@ -3138,22 +3552,25 @@
    "civPage": 163
   },
   {
-   "item": "0176",
-   "itemHi": "0x01",
-   "itemLo": "0x76",
-   "category": "Time Set",
+   "item": "0098",
+   "itemHi": "0x00",
+   "itemLo": "0x98",
+   "category": "SD Card",
    "subpath": null,
-   "name": "RTTY Decode Log Time Stamp",
-   "type": "toggle",
-   "range": null,
+   "name": "Save Form",
+   "type": "enum",
+   "range": [
+    0,
+    2
+   ],
    "options": {
-    "0": "Local",
-    "1": "UTC"
+    "0": "OFF",
+    "1": "ON"
    },
-   "dataRaw": "00/01",
+   "dataRaw": "00 to 02",
    "readOnly": false,
    "deferred": false,
-   "civPage": 164
+   "civPage": 163
   }
  ]
 }

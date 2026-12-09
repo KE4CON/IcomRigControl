@@ -8,6 +8,13 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-09
 
+### Radio Menu — one-click button on the main window
+
+The **Radio Menu** is a screen you'll use often, so it now has its own **☰ Radio Menu**
+button right on the main window — on the controls line just under the menu bar, in your
+accent color — so you don't have to hunt for it in the drop-down menus. It's still in
+**Tools & Setup > Radio Menu** as well; the button is just a shortcut to the same window.
+
 ### Radio Menu — the window (change any radio setting from the computer)
 
 The screen that puts the engine to work: a new **Radio Menu** window (menu: **Tools &

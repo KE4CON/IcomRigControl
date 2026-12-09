@@ -171,8 +171,14 @@
             </Border>
           </Grid>
 
-          <!-- Secondary station controls, on their own line under the clock chip -->
-          <StackPanel Grid.Row="1" Spacing="4" HorizontalAlignment="Right" Margin="0,6,0,0">
+          <!-- Station controls line: a prominent quick-access Radio Menu button on the left
+               (also reachable from the TOOLS & SETUP menu); clock/voice helpers on the right. -->
+          <Grid Grid.Row="1" ColumnDefinitions="Auto,*" Margin="0,6,0,0">
+            <Button Grid.Column="0" Content="☰ Radio Menu" Command="{Binding OpenRadioMenuCommand}"
+                    Background="{DynamicResource ThemeAccent}" Foreground="{DynamicResource ThemeOnAccent}"
+                    Padding="12,5" FontWeight="Bold" VerticalAlignment="Center" HorizontalAlignment="Left"
+                    ToolTip.Tip="Open the radio's full SET menu — read and change any setting from here."/>
+            <StackPanel Grid.Column="1" Spacing="4" HorizontalAlignment="Right">
                 <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right">
                     <Button Classes="tool" Content="⟳" Command="{Binding Clock.CheckTimeCommand}" Padding="6,0"
                             ToolTip.Tip="Check the PC clock against internet time"/>
@@ -217,6 +223,7 @@
                     </ToggleButton>
                 </StackPanel>
             </StackPanel>
+          </Grid>
         </Grid>
 
         <!-- Row 2: the per-radio front panel (VFO head, waterfall hero, meters, and the

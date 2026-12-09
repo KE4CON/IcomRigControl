@@ -20,7 +20,7 @@
       "callout": {
         "kind": "tip",
         "label": "In a nutshell",
-        "text": "Open the **WSPR Transmit** window, set your radio to **Upper Sideband (USB)** on a WSPR dial frequency (14.0956 MHz on 20 meters is the usual starting point), type your **Callsign**, your 4-character **Grid (4)**, and your **Power**, then click **Transmit**. The app waits for the next even minute on the clock and beacons for about one minute and fifty-one seconds. To see who heard you, open a web browser and go to **wsprnet.org**. This chapter covers the transmit side only — receiving other stations' WSPR is a planned later addition."
+        "text": "Open the **WSPR Transmit** window, set your radio to **Upper Sideband (USB)** on a WSPR dial frequency (14.0956 MHz on 20 meters is the usual starting point), type your **Callsign**, your 4-character **Grid (4)**, and your **Power**, then click **Transmit**. The app waits for the next even minute on the clock and beacons for about one minute and fifty-one seconds. To see who heard you, open a web browser and go to **wsprnet.org**. This chapter covers the transmit side; decoding other stations' WSPR on your own screen is covered in the next chapter, WSPR Receive."
       }
     },
     {
@@ -278,7 +278,7 @@
     },
     {
       "bullets": [
-        "**Transmit only, for now.** This window sends WSPR; it does not yet decode other stations' WSPR off the air. To see who you reached, use wsprnet.org in a browser. Receiving WSPR in the app is a planned later addition.",
+        "**This is the transmit window.** It sends WSPR; to decode other stations' WSPR off the air on your own screen, use the WSPR Receive window (the next chapter). To see where your own beacon reached, use wsprnet.org in a browser.",
         "**Plain callsigns only.** Compound or slashed callsigns (portable, prefix) use WSPR's separate hashed message format, which this window does not build yet. Use your plain home callsign.",
         "**Your clock must be right.** WSPR depends on accurate time. If your computer's clock is more than about a second off, your beacon starts in the wrong place and decoders may miss it. Keep your PC clock synced to internet time (Windows does this automatically; the dashboard clock has a check button too).",
         "**Keep it clean and low.** WSPR is a weak-signal mode designed for tiny power. Overdriving it spreads the signal and spoils it for everyone on the frequency. Calibrate your drive and resist the urge to run high power.",

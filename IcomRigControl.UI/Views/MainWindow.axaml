@@ -112,6 +112,7 @@
                     <MenuItem Header="SSTV Transmit" Command="{Binding OpenSstvTransmitCommand}"/>
                     <MenuItem Header="SSTV Receive" Command="{Binding OpenSstvReceiveCommand}"/>
                     <MenuItem Header="WSPR Transmit" Command="{Binding OpenWsprTransmitCommand}"/>
+                    <MenuItem Header="WSPR Receive" Command="{Binding OpenWsprReceiveCommand}"/>
                     <MenuItem Header="Keyer" Command="{Binding OpenCwKeyerCommand}"/>
                     <MenuItem Header="Voice Keyer" Command="{Binding OpenVoiceKeyerCommand}"/>
                     <MenuItem Header="RX Audio EQ / Notch" Command="{Binding OpenRxAudioCommand}"/>

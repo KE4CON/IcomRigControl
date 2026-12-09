@@ -189,6 +189,75 @@ public class TransceiverScopeTests
     }
 
     [Fact]
+    public void FixedMode_SpanReadBackIsIgnored_EdgeWidthStands()
+    {
+        var transport = new FakeCivTransport();
+        var tx = new Transceiver(transport, RadioModel.IC7300);
+
+        // Enter Fixed mode via a 27 00 header with edges 14.000–14.100 MHz (100 kHz wide).
+        var header = new List<byte> { 0xFE, 0xFE, 0xE0, 0x94, 0x27, 0x00, 0x00, 0x01, 0x01, 0x01 };
+        header.AddRange(BcdCodec.EncodeFrequency(14_000_000));
+        header.AddRange(BcdCodec.EncodeFrequency(14_100_000));
+        header.Add(0x00);
+        header.Add(0xFD);
+        transport.SimulateIncoming(header.ToArray());
+
+        Assert.True(tx.IsScopeFixedMode);
+        Assert.Equal(100_000, tx.CurrentSpanHz);
+
+        // A 27 15 span read-back (±25 kHz -> 50 kHz) now arrives. In Fixed mode it is the
+        // stale Center-mode setting and MUST NOT overwrite the 100 kHz edge-to-edge width.
+        bool spanFired = false;
+        tx.SpanChanged += (_, _) => spanFired = true;
+        transport.SimulateIncoming(new byte[] { 0xFE, 0xFE, 0xE0, 0x94, 0x27, 0x15, 0x00, 0x00, 0x50, 0x02, 0x00, 0x00, 0xFD });
+
+        Assert.Equal(100_000, tx.CurrentSpanHz);   // unchanged
+        Assert.False(spanFired);                   // no bogus relabel
+    }
+
+    [Fact]
+    public void CenterMode_SpanReadBackStillUpdates_AfterTheGuard()
+    {
+        // The Fixed-mode guard must not break the ordinary Center-mode span read-back.
+        var transport = new FakeCivTransport();
+        var tx = new Transceiver(transport, RadioModel.IC7300);
+        transport.SimulateIncoming(CenterWaveformFrame(14_074_000, 25_000, 0x10));
+        Assert.False(tx.IsScopeFixedMode);
+
+        long? raised = null;
+        tx.SpanChanged += (_, full) => raised = full;
+        // ±100 kHz -> 200 kHz full, differs from the header's 50 kHz, so it updates + fires.
+        transport.SimulateIncoming(new byte[] { 0xFE, 0xFE, 0xE0, 0x94, 0x27, 0x15, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0xFD });
+
+        Assert.Equal(200_000, tx.CurrentSpanHz);
+        Assert.Equal(200_000, raised);
+    }
+
+    [Fact]
+    public void FixedModeEdges_MapStraightToTheAxisEdges()
+    {
+        // The axis uses ScopeCenterHz + CurrentSpanHz. In Fixed mode the normalised
+        // centre sits midway between the edges, so pixel 0 must land on the lower edge
+        // and the last pixel on the higher edge — the whole point of the Fixed axis.
+        var transport = new FakeCivTransport();
+        var tx = new Transceiver(transport, RadioModel.IC7300);
+
+        var header = new List<byte> { 0xFE, 0xFE, 0xE0, 0x94, 0x27, 0x00, 0x00, 0x01, 0x01, 0x01 };
+        header.AddRange(BcdCodec.EncodeFrequency(14_000_000));
+        header.AddRange(BcdCodec.EncodeFrequency(14_100_000));
+        header.Add(0x00);
+        header.Add(0xFD);
+        transport.SimulateIncoming(header.ToArray());
+
+        const int n = 475;
+        long low = WaterfallFrequencyMapper.PixelToFrequency(0, n, tx.ScopeCenterHz, tx.CurrentSpanHz);
+        long high = WaterfallFrequencyMapper.PixelToFrequency(n - 1, n, tx.ScopeCenterHz, tx.CurrentSpanHz);
+
+        Assert.Equal(14_000_000, low);
+        Assert.Equal(14_100_000, high);
+    }
+
+    [Fact]
     public async Task SetScopeModeAsync_SendsTwoByteModeFrame()
     {
         var transport = new FakeCivTransport();

@@ -8,6 +8,23 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-08
 
+### Fixed-mode scope axis — the frequency numbers stay correct in Fixed mode
+
+The spectrum scope has two ways of showing the band: **Center** mode (the picture is
+centered on your operating frequency and follows you as you tune) and **Fixed** mode (the
+picture covers a fixed stretch of band between a low and a high edge that don't move).
+Until now the frequency numbers across the top — and click-to-tune — were reliable only in
+Center mode; in Fixed mode they could drift to the wrong values because the program kept
+re-reading the Center-mode span setting, which has nothing to do with the fixed band's
+width. Now the program takes the fixed band's edges straight from the radio's own scope
+data and leaves them alone, so in Fixed mode the numbers sit exactly on the fixed low and
+high edges and stay put as you tune inside the window — only the signals (and your position
+in the band) move, not the labels. Click-to-tune lands on the right frequency in both modes.
+The **Span** box applies to Center mode; in Fixed mode it's grayed out and the current fixed
+width is shown beside it, so you always know how wide a slice you're seeing. (No-hardware
+demo mode now shows a genuinely static Fixed window too, so you can see the behavior without
+a radio connected.)
+
 ### Set Radio Clock — set your radio's date and time from the computer
 
 A new **Set Radio Clock** window (menu: **Tools & Setup > Set Radio Clock**) writes the

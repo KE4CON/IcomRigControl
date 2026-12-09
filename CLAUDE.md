@@ -1770,6 +1770,25 @@ shows its license per AP's install manual — see [[voacap-approach]]).
   UI: SetClockViewModel + SetClockWindow ("Set Radio Clock" in TOOLS & SETUP), auto-set-on-connect wired in
   MainWindowViewModel. AppSettings ClockAutoSetOnConnect/ClockSource/ClockNtpServer (load-then-modify). 14
   tests; suite 1549 green; 0-warning; no new NuGet. User Manual ch.8015 (scheduler forward-ref updated).
+- #2 FIXED-MODE SCOPE AXIS — IMPLEMENTED 2026-12-08 (PR TBD). Makes the scope's frequency axis +
+  click-to-tune correct in Fixed/Scroll-F mode, not just Center. The CivEngine already parsed
+  Fixed-mode edges (ScopeWaveform.ParseGeometry normalizes lower/higher → center+span) and the UI
+  already used ScopeCenterHz, so the axis was *mostly* wired — but a real bug remained: ScopeLoopAsync
+  polls the Center-mode span read-back (27 15) ~1/s, and ApplyFrame's 27 15 handler set CurrentSpanHz
+  unconditionally, so in Fixed mode the stale Center ± half-span CLOBBERED the correct edge-to-edge
+  width from the 27 00 header (axis flickered to the wrong width on hardware). FIX: Transceiver
+  .IsScopeFixedMode (Fixed|ScrollFixed); the 27 15 handler now ignores the reply in Fixed mode (the
+  27 00 edges are authoritative), and ScopeLoopAsync skips the 27 15 poll in Fixed mode (still polls
+  27 14 mode so a front-panel switch back to Center is detected). UI: span ComboBox disabled in Fixed
+  mode (RadioPanelViewModel.ScopeSpanEnabled) with the live fixed width shown beside it (ScopeSpanLabel,
+  IsVisible on ScopeFixedMode). Demo: DemoCivTransport now pins a STATIC 100 kHz Fixed window (snapped to
+  the operating freq when Fixed is entered) that does NOT follow tuning — so the no-hardware demo shows
+  the real Fixed behavior, and its width (100 kHz ≠ the 50 kHz Center half-span*2) would reveal any
+  regression of the no-clobber fix. 3 new tests (Fixed 27 15 ignored + width stands; Center 27 15 still
+  updates after the guard; Fixed edges map to the axis edges via WaterfallFrequencyMapper); suite 1552
+  green; 0-warning; no new NuGet. User Manual ch.2010 (span + mode blocks updated). NOTE: setting Fixed
+  EDGE frequencies from the app is still not offered (the radio's own Fixed-edge menu sets them; the app
+  reads + displays them) — a possible later control, not needed for the axis.
 
 ## Winlink Integration — "One Roof" (IN PROGRESS, started 2026-12-07; design PR #78)
 The "big section" after Wave 3: bring Winlink (radio email + ICS/Winlink forms) inside IcomRigControl

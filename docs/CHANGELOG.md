@@ -8,6 +8,20 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-08
 
+### Two radios at once — the shared radio panel (internal refactor, no visible change)
+
+The second step toward running two radios side-by-side. The main window's front panel —
+the frequency readout and tuning dial, the spectrum/waterfall, the meters, and the
+collapsible radio-control drawer — was pulled out into a single reusable **radio panel**
+so the very same panel can be shown once for each radio in the next change. The station
+chrome (the top menu, the clock, voice, and every tool window) stays put.
+
+This is purely an internal reorganization: with one radio the main window looks and works
+exactly as before. The side-by-side second panel, clicking a panel to pick which radio you
+hear and transmit on, and the Settings switch to turn the second radio on all arrive in the
+next change — which is where the plain-language User Manual chapter for two-radio operating
+will land.
+
 ### Two radios at once — the foundation (no visible change yet)
 
 Groundwork for running two radios side-by-side (for example the IC-7300 on HF and the

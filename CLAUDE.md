@@ -1721,6 +1721,32 @@ architectural change. See memory [[feature-expansion-2026-12]].
   (single-radio parity; two-radio non-focused-held; focus swaps the hold + raises event; user-inhibit
   applies to focused only + follows focus across a switch; unknown-radio ignored; same-radio re-applies
   hold without raising). 0-warning build; no new NuGet; cross-platform. [[feature-expansion-2026-12]]
+- W6 (c) Two-radio simultaneous — UI PART 2a: SHARED RADIO PANEL extracted 2026-12-08 (PR #120, internal
+  refactor, CHANGELOG only — NO manual chapter yet; the chapter lands in PART 2b with the actual second
+  panel). USER CHOSE "clean shared component" (vs a lighter duplicated panel) via AskUserQuestion. The
+  whole per-radio surface — VFO head (freq/dial/mode/freq-entry/PTT/power), the waterfall HERO + scope
+  controls + trace/markers, the meter strip, and the collapsible radio-control drawer (modes/bands/levels/
+  function toggles/stepped preamp-AGC-filter/FM tones) — moved out of MainWindowViewModel + MainWindow.axaml
+  into a REUSABLE RadioPanelViewModel + RadioPanelView(.axaml.cs), bound to ONE Transceiver. MainWindow now
+  hosts `<views:RadioPanelView DataContext="{Binding Panel}"/>` in the one `*` row under the shared banners
+  + menu/clock top bar; MainWindowViewModel keeps the station chrome (menu Open* commands, clock, voice,
+  TransmitInhibited master, activity-log/APRS/integrations, the feature windows) and exposes `Panel`.
+  NO VISIBLE CHANGE with one radio. The code-behind dial/waterfall/trace handlers + the WaveformUpdated feed
+  moved into RadioPanelView.axaml.cs (per panel); MainWindow.axaml.cs keeps only the F-key macro handler.
+  THE INTERLEAVING: a few station-level controls sit visually inside the panel's rows (the master TX-Inhibit
+  toggle in the VFO head; the activity-log/APRS/integrations block + the "Calibrate Drive (ALC)" button in
+  the drawer) — for now they bind up to the hosting window via `$parent[Window].((vm:MainWindowViewModel)
+  DataContext).X`; in PART 2b they move to a shared strip (a deliberate layout change) so the panel is fully
+  standalone and not duplicated across two panels. Transceiver.Model (added in #119) labels the panel + lets
+  RigServer/MQTT read the model without MainWindowViewModel's removed `_radioModel`. SWR-trip + alert-engine
+  status now writes to Panel.StatusMessage (the focused radio's status line). VERIFICATION: compiled bindings
+  (x:DataType on both views) mean the 0-error build validates every binding path incl. the $parent casts; the
+  app launches + runs stable in demo mode (no XAML parse crash). Computer-use can't grab the dotnet-run window
+  (same limit as the satellite window) so no screenshot — relied on the compiled-binding build + clean launch.
+  0-warning; full suite green; no new NuGet. NEXT: PART 2b — second panel beside the first, click-to-focus
+  (audio + mic/TX + the decode/keyer/web/Winlink windows follow focus — ONE swappable audio seam, hear the
+  focused radio), a Settings "Radio B" section to enable it, and the User Manual two-radio chapter. This
+  COMPLETES Wave 6 and the whole Feature Expansion when 2b lands. [[feature-expansion-2026-12]]
 
 ## Winlink Integration — "One Roof" (IN PROGRESS, started 2026-12-07; design PR #78)
 The "big section" after Wave 3: bring Winlink (radio email + ICS/Winlink forms) inside IcomRigControl

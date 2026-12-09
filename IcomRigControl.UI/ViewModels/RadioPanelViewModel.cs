@@ -1,0 +1,601 @@
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Threading.Tasks;
+using Avalonia.Threading;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using IcomRigControl.CivEngine;
+using IcomRigControl.RigModel;
+
+namespace IcomRigControl.UI.ViewModels;
+
+/// <summary>
+/// The view-model for ONE radio's front panel — the VFO head, the spectrum/waterfall
+/// hero, the meter strip, and the collapsible radio-control drawer (modes, bands,
+/// levels, function toggles, scope controls, tuning dial). It consumes a single
+/// <see cref="Transceiver"/> and holds all the live state and commands for that one
+/// radio.
+///
+/// This was extracted out of MainWindowViewModel (Wave 6c, two-radio support) so the
+/// same panel can be shown twice, once per radio, side-by-side. MainWindowViewModel
+/// keeps the station-wide chrome (menu, clock, voice, the feature-window Open* commands,
+/// the activity log / APRS / integrations) and hosts one (later two) of these panels.
+///
+/// Station-level events that belong on the focused radio's status line (the SWR-guard
+/// trip, the alert engine) write to this panel's <see cref="StatusMessage"/>.
+/// </summary>
+public partial class RadioPanelViewModel : ViewModelBase
+{
+    private readonly Transceiver _transceiver;
+    /// The radio this panel drives — exposed so the view's code-behind can subscribe to
+    /// WaveformUpdated and read frequency/span for click-to-tune and markers.
+    public Transceiver Transceiver => _transceiver;
+
+    // The selected radio and its tuning coverage — used to interpret a typed
+    // frequency (MHz / kHz / Hz) so trailing zeros can't make a bad frequency.
+    private readonly RadioModel _radioModel;
+    private readonly (long MinHz, long MaxHz) _coverage;
+
+    public RadioPanelViewModel(Transceiver transceiver, RadioModel model)
+    {
+        _transceiver = transceiver;
+        _radioModel = model;
+        _coverage = BandPlan.CoverageHz(model);
+        IsIc705 = model == RadioModel.IC705;
+        RadioModelName = BandPlan.DisplayName(model);
+        BandsHeader = $"Bands — {BandPlan.DisplayName(model)}";
+        foreach (var band in BandPlan.ForModel(model))
+            Bands.Add(band);
+
+        // These events fire on the serial/TCP read thread and the meter-poll thread —
+        // NOT the UI thread. Every handler writes bound properties (and frequency
+        // mutates AxisLabels), so each MUST be marshaled onto the UI thread via
+        // Dispatcher.UIThread.Post or Avalonia throws "Call from invalid thread" (and
+        // can leave the UI in the "invisible until interaction" corrupted state). See
+        // CLAUDE.md: "Events fired on the UI thread via Dispatcher.UIThread".
+        _transceiver.FrequencyChanged += (_, hz) =>
+            Dispatcher.UIThread.Post(() =>
+            {
+                FrequencyDisplay = FormatFrequency(hz);
+                UpdateAxisLabels();
+            });
+
+        _transceiver.ModeChanged += (_, mode) =>
+            Dispatcher.UIThread.Post(() => Mode = mode);
+
+        _transceiver.PttChanged += (_, active) =>
+            Dispatcher.UIThread.Post(() => PttActive = active);
+
+        _transceiver.MeterUpdated += (_, snapshot) =>
+            Dispatcher.UIThread.Post(() =>
+            {
+                SMeterDisplay = snapshot.SMeterS >= 9 ? $"S9+{(int)(snapshot.SMeterDbm + 73)}dB" : $"S{snapshot.SMeterS}";
+                RfPowerPercent = snapshot.RfPowerPercent;
+                SwrRatio = snapshot.SwrRatio;
+                AlcLevel = snapshot.AlcLevel;
+                SupplyVoltage = snapshot.SupplyVoltage;
+                CurrentDraw = snapshot.CurrentDraw;
+            });
+
+        // Front-panel control read-backs (and front-panel changes the radio reports)
+        // update the bound slider/toggle without echoing a set back.
+        _transceiver.LevelChanged += (_, e) =>
+            Dispatcher.UIThread.Post(() =>
+            {
+                if (_levelBySub.TryGetValue(e.Sub, out var lvl)) lvl.SetFromRaw(e.Raw);
+            });
+        _transceiver.FunctionChanged += (_, e) =>
+            Dispatcher.UIThread.Post(() =>
+            {
+                if (_toggleBySub.TryGetValue(e.Sub, out var tog)) tog.SetFromValue(e.Value != 0);
+                if (_steppedBySub.TryGetValue(e.Sub, out var step)) step.SetFromValue((byte)e.Value);
+            });
+        _transceiver.AttenuatorChanged += (_, on) =>
+            Dispatcher.UIThread.Post(() => _attenuatorToggle?.SetFromValue(on));
+        _transceiver.SplitChanged += (_, on) =>
+            Dispatcher.UIThread.Post(() => _splitToggle?.SetFromValue(on));
+
+        // The radio's scope span is polled while the scope runs; when it changes
+        // (including a change made on the radio's own front panel) redraw the frequency
+        // axis labels so they stay honest against the waterfall.
+        _transceiver.SpanChanged += (_, _) =>
+            Dispatcher.UIThread.Post(UpdateAxisLabels);
+        // Scope geometry (Center/Fixed mode, centre, edges) arrives live from the
+        // waveform header; relabel the axis in BOTH modes and keep the mode toggle and
+        // reference-level readout honest.
+        _transceiver.ScopeGeometryChanged += (_, _) =>
+            Dispatcher.UIThread.Post(() =>
+            {
+                UpdateAxisLabels();
+                ScopeSpanLabel = FormatSpan(_transceiver.CurrentSpanHz);
+                SyncScopeSpanSelection();
+            });
+        _transceiver.SpanChanged += (_, _) =>
+            Dispatcher.UIThread.Post(SyncScopeSpanSelection);
+        _transceiver.ScopeModeChanged += (_, mode) =>
+            Dispatcher.UIThread.Post(() =>
+                SetScopeModeFromRadio(mode is ScopeDisplayMode.Fixed or ScopeDisplayMode.ScrollFixed));
+        _transceiver.ScopeRefLevelChanged += (_, db) =>
+            Dispatcher.UIThread.Post(() => SetScopeRefLevelFromRadio(db));
+
+        BuildControls();
+
+        // Seed the span selector to the default 50 kHz full width (guarded so it
+        // doesn't send a command before the radio is connected).
+        _applyingScopeFromRadio = true;
+        SelectedScopeSpan = ScopeSpanOptions.FirstOrDefault(o => o.Hz == 50_000);
+        _applyingScopeFromRadio = false;
+    }
+
+    // ── Live state ────────────────────────────────────────────────────────────
+    [ObservableProperty]
+    private string _frequencyDisplay = "---.---.---";
+
+    [ObservableProperty]
+    private string _mode = "---";
+
+    [ObservableProperty]
+    private bool _pttActive;
+
+    [ObservableProperty]
+    private bool _isConnected;
+
+    [ObservableProperty]
+    private string _sMeterDisplay = "S0";
+
+    [ObservableProperty]
+    private double _rfPowerPercent;
+
+    [ObservableProperty]
+    private double _swrRatio = 1.0;
+
+    [ObservableProperty]
+    private double _alcLevel;
+
+    [ObservableProperty]
+    private double _supplyVoltage;
+
+    [ObservableProperty]
+    private double _currentDraw;
+
+    [ObservableProperty]
+    private string _statusMessage = "Not connected";
+
+    // Empty by default so the box shows its "14.074 (MHz)" placeholder hint (which
+    // disappears as you type) instead of a pre-filled value you'd have to delete.
+    [ObservableProperty]
+    private string _frequencyInput = "";
+
+    public List<string> AvailableModes { get; } = new() { "LSB", "USB", "AM", "CW", "FM" };
+
+    /// The amateur bands the selected radio covers (built once from the radio model —
+    /// the IC-705 adds 2 m / 70 cm). Each band button tunes to the center of that band.
+    public ObservableCollection<Band> Bands { get; } = new();
+
+    /// Header above the band buttons, naming the radio whose bands these are.
+    public string BandsHeader { get; }
+
+    /// The display name of the radio model this panel drives (e.g. "IC-705").
+    public string RadioModelName { get; }
+
+    /// True only for the IC-705 — gates the D-STAR / GPS panels (705-only features).
+    public bool IsIc705 { get; }
+
+    /// Waterfall frequency axis labels. Each entry has a formatted frequency string.
+    public ObservableCollection<WaterfallAxisLabelViewModel> AxisLabels { get; } = new();
+
+    // ── Front-panel radio controls (bound to the Transceiver control API) ──
+    public ObservableCollection<LevelControlViewModel> RxLevels { get; } = new();
+    public ObservableCollection<LevelControlViewModel> TxLevels { get; } = new();
+    public ObservableCollection<ToggleControlViewModel> FunctionToggles { get; } = new();
+    public ObservableCollection<SteppedControlViewModel> SteppedControls { get; } = new();
+    private readonly Dictionary<byte, LevelControlViewModel> _levelBySub = new();
+    private readonly Dictionary<byte, ToggleControlViewModel> _toggleBySub = new();
+    private readonly Dictionary<byte, SteppedControlViewModel> _steppedBySub = new();
+    private ToggleControlViewModel? _attenuatorToggle;
+    private ToggleControlViewModel? _splitToggle;
+
+    /// FM CTCSS tone-frequency pickers (repeater TX tone and RX tone squelch).
+    public ToneFrequencyViewModel? RepeaterToneVm { get; private set; }
+    public ToneFrequencyViewModel? ToneSquelchVm { get; private set; }
+
+    /// Whether the collapsible radio-controls drawer is shown. Collapsed by default so
+    /// the waterfall is the hero on open.
+    [ObservableProperty]
+    private bool _controlsExpanded;
+
+    /// Frequency step (Hz) the tuning dial and the step buttons use.
+    [ObservableProperty]
+    private long _tuningStepHz = 10;
+
+    // ── Scope controls: span, reference level, Center/Fixed mode ──────────────
+    // The axis centre: the live scope centre from the waveform header (correct in both
+    // Center and Fixed mode); falls back to the operating frequency before the first
+    // header arrives.
+    public long ScopeAxisCenterHz =>
+        _transceiver.ScopeCenterHz > 0 ? _transceiver.ScopeCenterHz : _transceiver.FrequencyHz;
+
+    // Set true while applying a value read back from the radio, so the property setters
+    // below don't echo it straight back as a new command.
+    private bool _applyingScopeFromRadio;
+
+    /// Center (false) vs Fixed (true) scope display mode. Setting it sends command 27 14.
+    [ObservableProperty]
+    private bool _scopeFixedMode;
+
+    partial void OnScopeFixedModeChanged(bool value)
+    {
+        OnPropertyChanged(nameof(ScopeModeLabel));
+        if (_applyingScopeFromRadio) return;
+        _ = _transceiver.SetScopeModeAsync(value ? ScopeDisplayMode.Fixed : ScopeDisplayMode.Center);
+    }
+
+    public string ScopeModeLabel => ScopeFixedMode ? "Fixed" : "Center";
+
+    /// Scope reference level in dB (-20.0 .. +20.0, 0.5 dB steps). Setting it sends 27 19.
+    [ObservableProperty]
+    private double _scopeRefLevelDb;
+
+    partial void OnScopeRefLevelDbChanged(double value)
+    {
+        if (_applyingScopeFromRadio) return;
+        _ = _transceiver.SetScopeRefLevelAsync(value);
+    }
+
+    /// The current full-width span, formatted for display (e.g. "50 kHz").
+    [ObservableProperty]
+    private string _scopeSpanLabel = "50 kHz";
+
+    /// Selectable full-width spans (twice the radio's ± half-span steps).
+    public IReadOnlyList<ScopeSpanOption> ScopeSpanOptions { get; } = new long[]
+    {
+        5_000, 10_000, 20_000, 50_000, 100_000, 200_000, 500_000, 1_000_000
+    }.Select(h => new ScopeSpanOption(h, FormatSpan(h))).ToList();
+
+    /// The span the user picked in the ComboBox; setting it sends command 27 15.
+    [ObservableProperty]
+    private ScopeSpanOption? _selectedScopeSpan;
+
+    partial void OnSelectedScopeSpanChanged(ScopeSpanOption? value)
+    {
+        if (value == null || _applyingScopeFromRadio || !IsConnected) return;
+        _ = SetScopeSpanAsync(value.Hz);
+    }
+
+    private async Task SetScopeSpanAsync(long full)
+    {
+        await _transceiver.SetScopeSpanAsync(full);
+        ScopeSpanLabel = FormatSpan(_transceiver.CurrentSpanHz);
+        UpdateAxisLabels();
+    }
+
+    /// Set the span ComboBox selection to match the radio's current span, without
+    /// re-sending a set command (guarded).
+    private void SyncScopeSpanSelection()
+    {
+        var match = ScopeSpanOptions.FirstOrDefault(o => o.Hz == _transceiver.CurrentSpanHz);
+        if (match == null || match == SelectedScopeSpan) return;
+        _applyingScopeFromRadio = true;
+        SelectedScopeSpan = match;
+        _applyingScopeFromRadio = false;
+    }
+
+    private void SetScopeModeFromRadio(bool fixedMode)
+    {
+        _applyingScopeFromRadio = true;
+        ScopeFixedMode = fixedMode;
+        _applyingScopeFromRadio = false;
+    }
+
+    private void SetScopeRefLevelFromRadio(double db)
+    {
+        _applyingScopeFromRadio = true;
+        ScopeRefLevelDb = db;
+        _applyingScopeFromRadio = false;
+    }
+
+    private static string FormatSpan(long fullWidthHz)
+    {
+        if (fullWidthHz >= 1_000_000)
+            return (fullWidthHz / 1_000_000.0).ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) + " MHz";
+        return (fullWidthHz / 1_000.0).ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) + " kHz";
+    }
+
+    /// Recomputes the waterfall's frequency axis labels from the current frequency and
+    /// span. Called whenever frequency changes, and once after the scope starts.
+    private void UpdateAxisLabels()
+    {
+        var labels = WaterfallFrequencyMapper.GenerateAxisLabels(
+            ScopeAxisCenterHz, _transceiver.CurrentSpanHz, labelCount: 5);
+
+        AxisLabels.Clear();
+        foreach (var label in labels)
+        {
+            AxisLabels.Add(new WaterfallAxisLabelViewModel(
+                WaterfallFrequencyMapper.FormatFrequencyLabel(label.FrequencyHz)));
+        }
+    }
+
+    private static string FormatFrequency(long hz)
+    {
+        // 14074000 -> "14.074.000"
+        var s = hz.ToString("D9");
+        return $"{s[0..3]}.{s[3..6]}.{s[6..9]}".TrimStart('0', '.');
+    }
+
+    /// Connects this panel's radio, then starts polling and the scope. Each radio
+    /// connects independently.
+    public async Task ConnectAsync()
+    {
+        try
+        {
+            await _transceiver.ConnectAsync();
+            IsConnected = _transceiver.IsConnected;
+            StatusMessage = IsConnected ? "Connected" : "Connection failed";
+
+            if (IsConnected)
+            {
+                await _transceiver.SetFrequencyAsync(14_074_000);
+                _transceiver.StartPolling(TimeSpan.FromMilliseconds(500));
+                await _transceiver.StartScopeAsync(TimeSpan.FromMilliseconds(300));
+                UpdateAxisLabels();
+                // Read the radio's current control state so the panel sliders/toggles
+                // show where the rig actually is, not their defaults.
+                await _transceiver.RefreshControlsAsync();
+            }
+        }
+        catch (Exception ex)
+        {
+            StatusMessage = $"Error: {ex.Message}";
+        }
+    }
+
+    /// Builds the front-panel control view-models (level sliders, function toggles,
+    /// stepped preamp/AGC, attenuator) and indexes them by CI-V sub-command so radio
+    /// read-backs can be routed to the right control.
+    private void BuildControls()
+    {
+        LevelControlViewModel Level(ObservableCollection<LevelControlViewModel> into,
+                                    byte sub, string label, double min, double max, string unit)
+        {
+            var vm = new LevelControlViewModel(_transceiver, sub, label, min, max, unit);
+            into.Add(vm);
+            _levelBySub[sub] = vm;
+            return vm;
+        }
+
+        Level(RxLevels, CivCommands.AfGain, "AF / volume", 0, 100, "%");
+        Level(RxLevels, CivCommands.RfGain, "RF gain", 0, 100, "%");
+        Level(RxLevels, CivCommands.SqlLevel, "Squelch", 0, 100, "%");
+        Level(RxLevels, CivCommands.NrLevel, "NR level", 0, 100, "%");
+        Level(RxLevels, CivCommands.NbLevel, "NB level", 0, 100, "%");
+        // Passband/notch position controls read 0=CCW..128=center..255=CW, so show them
+        // centered on 0 (−50 full-left … +50 full-right).
+        Level(RxLevels, CivCommands.PbtInner, "PBT 1", -50, 50, "");
+        Level(RxLevels, CivCommands.PbtOuter, "PBT 2", -50, 50, "");
+        Level(RxLevels, CivCommands.NotchPosition, "Notch pos", -50, 50, "");
+
+        Level(TxLevels, CivCommands.RfPower, "RF power", 0, 100, "%");
+        Level(TxLevels, CivCommands.MicGain, "Mic gain", 0, 100, "%");
+        Level(TxLevels, CivCommands.CompLevel, "Comp", 0, 10, "");
+        Level(TxLevels, CivCommands.MonitorLevel, "Monitor", 0, 100, "%");
+        Level(TxLevels, CivCommands.CwSpeed, "CW speed", 6, 48, "wpm");
+        Level(TxLevels, CivCommands.CwPitch, "CW pitch", 300, 900, "Hz");
+        // CW break-in delay maps raw 0..255 to 2.0..13.0 dot-lengths (IC-705 reference).
+        Level(TxLevels, CivCommands.BreakInDelay, "BK-IN delay", 2, 13, "");
+        Level(TxLevels, CivCommands.VoxGain, "VOX gain", 0, 100, "%");
+        Level(TxLevels, CivCommands.AntiVoxGain, "Anti-VOX", 0, 100, "%");
+        Level(TxLevels, CivCommands.BacklightLevel, "Backlight", 0, 100, "%");
+
+        void Toggle(string label, byte sub)
+        {
+            var vm = new ToggleControlViewModel(label, sub, on => _transceiver.SetFunctionAsync(sub, on));
+            FunctionToggles.Add(vm);
+            _toggleBySub[sub] = vm;
+        }
+
+        Toggle("NB", CivCommands.FuncNoiseBlanker);
+        Toggle("NR", CivCommands.FuncNoiseReduct);
+        Toggle("ANF", CivCommands.FuncAutoNotch);
+        Toggle("Notch", CivCommands.FuncManualNotch);
+        Toggle("COMP", CivCommands.FuncCompressor);
+        Toggle("MONI", CivCommands.FuncMonitor);
+        Toggle("VOX", CivCommands.FuncVox);
+        Toggle("TPF", CivCommands.FuncTwinPeak);
+        Toggle("Dial lock", CivCommands.FuncDialLock);
+        Toggle("Tone", CivCommands.FuncRepeaterTone);   // repeater (TX) CTCSS tone on/off
+        Toggle("TSQL", CivCommands.FuncToneSquelch);    // tone squelch (RX) on/off
+
+        // Attenuator is command 11, not a command-16 function, so it gets its own setter.
+        _attenuatorToggle = new ToggleControlViewModel("ATT 20dB", null,
+            on => _transceiver.SetAttenuatorAsync(on));
+        FunctionToggles.Add(_attenuatorToggle);
+
+        // Split is command 0F (not a command-16 function); own setter + optimistic state.
+        _splitToggle = new ToggleControlViewModel("Split", null,
+            on => _transceiver.SetSplitAsync(on));
+        FunctionToggles.Add(_splitToggle);
+
+        var preamp = new SteppedControlViewModel("Preamp", CivCommands.FuncPreamp,
+            new (byte, string)[]
+            {
+                (CivCommands.PreampOff, "OFF"),
+                (CivCommands.PreampAmp1, "AMP1"),
+                (CivCommands.PreampAmp2, "AMP2"),
+            },
+            v => _transceiver.SetFunctionAsync(CivCommands.FuncPreamp, v));
+        SteppedControls.Add(preamp);
+        _steppedBySub[CivCommands.FuncPreamp] = preamp;
+
+        var agc = new SteppedControlViewModel("AGC", CivCommands.FuncAgc,
+            new (byte, string)[]
+            {
+                (CivCommands.AgcFast, "FAST"),
+                (CivCommands.AgcMid, "MID"),
+                (CivCommands.AgcSlow, "SLOW"),
+            },
+            v => _transceiver.SetFunctionAsync(CivCommands.FuncAgc, v));
+        SteppedControls.Add(agc);
+        _steppedBySub[CivCommands.FuncAgc] = agc;
+
+        // IF filter select (FIL1/2/3). SetFilterAsync re-sends the current mode with the
+        // chosen filter byte (command 06 carries mode+filter together). Read-back comes
+        // via the mode reply, not a function read, so this is NOT in _steppedBySub.
+        var filter = new SteppedControlViewModel("Filter", 0xFF,
+            new (byte, string)[] { (1, "FIL1"), (2, "FIL2"), (3, "FIL3") },
+            v => _transceiver.SetFilterAsync(v));
+        SteppedControls.Add(filter);
+
+        // CW break-in (16 47): OFF / Semi / Full.
+        var breakIn = new SteppedControlViewModel("BK-IN", CivCommands.FuncBreakIn,
+            new (byte, string)[]
+            {
+                (CivCommands.BreakInOff, "OFF"),
+                (CivCommands.BreakInSemi, "SEMI"),
+                (CivCommands.BreakInFull, "FULL"),
+            },
+            v => _transceiver.SetFunctionAsync(CivCommands.FuncBreakIn, v));
+        SteppedControls.Add(breakIn);
+        _steppedBySub[CivCommands.FuncBreakIn] = breakIn;
+
+        // FM CTCSS tone frequencies (1B 00 repeater / 1B 01 tone squelch) — pickers.
+        RepeaterToneVm = new ToneFrequencyViewModel("Repeater tone",
+            hz => _transceiver.SetRepeaterToneFrequencyAsync(hz));
+        ToneSquelchVm = new ToneFrequencyViewModel("TSQL tone",
+            hz => _transceiver.SetToneSquelchFrequencyAsync(hz));
+    }
+
+    // ── Commands ────────────────────────────────────────────────────────────
+
+    /// Called by the waterfall control when the user clicks a point on it.
+    /// clickFraction is 0.0 (left edge) to 1.0 (right edge) of the rendered waterfall.
+    [RelayCommand]
+    private async Task TuneToWaterfallPosition(double clickFraction)
+    {
+        if (!IsConnected) return;
+
+        int pixelX = (int)(clickFraction * 474); // 475 data points, 0-474
+        long targetFreq = WaterfallFrequencyMapper.PixelToFrequency(
+            pixelX, dataPointCount: 475, ScopeAxisCenterHz, _transceiver.CurrentSpanHz);
+
+        await _transceiver.SetFrequencyAsync(targetFreq);
+    }
+
+    /// Nudge the frequency by a number of tuning steps (the tuning dial calls this with
+    /// +/- as it's dragged; the step size is TuningStepHz). Clamped to the radio's coverage.
+    [RelayCommand]
+    private async Task NudgeFrequency(int steps)
+    {
+        if (!IsConnected || steps == 0) return;
+        long target = Math.Clamp(_transceiver.FrequencyHz + steps * TuningStepHz,
+                                 _coverage.MinHz, _coverage.MaxHz);
+        await _transceiver.SetFrequencyAsync(target);
+    }
+
+    /// Set the tuning-dial step size (bound to the 10 Hz / 100 Hz / 1 kHz buttons).
+    [RelayCommand]
+    private void SetTuningStep(string hz)
+    {
+        if (long.TryParse(hz, out long v)) TuningStepHz = v;
+    }
+
+    /// Show/hide the collapsible radio-controls drawer (collapsing enlarges the waterfall).
+    [RelayCommand]
+    private void ToggleControlsExpanded() => ControlsExpanded = !ControlsExpanded;
+
+    [RelayCommand]
+    private async Task SetMode(string mode)
+    {
+        if (!IsConnected) return;
+        await _transceiver.SetModeAsync(mode);
+    }
+
+    [RelayCommand]
+    private async Task SetFrequency()
+    {
+        if (!IsConnected) return;
+
+        // Forgiving parse: "14.074" (MHz) is the easy way, but a full Hz number
+        // (14074000) or kHz (14074) also work — trailing zeros no longer matter.
+        long? hz = FrequencyEntry.ParseToHz(FrequencyInput, _coverage.MinHz, _coverage.MaxHz);
+        if (hz is long value)
+        {
+            await _transceiver.SetFrequencyAsync(value);
+            // Clear the box so it returns to the placeholder, ready for the next entry.
+            FrequencyInput = "";
+        }
+        else
+        {
+            StatusMessage = $"Couldn't read that frequency. Try MHz, e.g. 14.074 (this radio covers "
+                + $"{_coverage.MinHz / 1_000_000.0:0.###}–{_coverage.MaxHz / 1_000_000.0:0.#} MHz).";
+        }
+    }
+
+    /// Tune to the center of a band button the user clicked (radio-aware list).
+    [RelayCommand]
+    private async Task TuneToBand(Band? band)
+    {
+        if (!IsConnected || band is null) return;
+        await _transceiver.SetFrequencyAsync(band.CenterHz);
+    }
+
+    [RelayCommand]
+    private async Task TogglePtt()
+    {
+        if (!IsConnected) return;
+        await _transceiver.SetPttAsync(!PttActive);
+    }
+
+    /// One-touch FT8 setup: puts the radio in USB-D with a wide filter (what the radio's
+    /// own FT8 preset does, replicated over CI-V since the preset isn't CI-V-accessible).
+    /// WSJT-X still does the decoding. NB/NR/AGC are left for you to set manually.
+    [RelayCommand]
+    private async Task SetFt8Mode()
+    {
+        if (!IsConnected) return;
+        try
+        {
+            await _transceiver.SetFt8ModeAsync();
+            StatusMessage = "FT8 setup: USB-D + wide filter (set NB/NR/AGC off manually).";
+        }
+        catch (Exception ex)
+        {
+            StatusMessage = $"FT8 setup error: {ex.Message}";
+        }
+    }
+
+    /// Powers the radio ON via CI-V. Only works if the radio is in standby with its CI-V
+    /// still alive — it can't wake a fully shut-down or USB-disconnected radio.
+    [RelayCommand]
+    private async Task PowerOnRadio()
+    {
+        if (!IsConnected) return;
+        try
+        {
+            await _transceiver.PowerOnAsync();
+            StatusMessage = "Sent power-ON (only works if the radio is in CI-V standby).";
+        }
+        catch (Exception ex)
+        {
+            StatusMessage = $"Power-ON error: {ex.Message}";
+        }
+    }
+
+    /// Powers the radio OFF via CI-V.
+    [RelayCommand]
+    private async Task PowerOffRadio()
+    {
+        if (!IsConnected) return;
+        try
+        {
+            await _transceiver.PowerOffAsync();
+            StatusMessage = "Sent power-OFF to the radio.";
+        }
+        catch (Exception ex)
+        {
+            StatusMessage = $"Power-OFF error: {ex.Message}";
+        }
+    }
+}

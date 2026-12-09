@@ -190,7 +190,32 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
         _transmitInhibited = settings.TransmitInhibited;
         _radios.UserTransmitInhibited = settings.TransmitInhibited;
 
-        _ = Panel.ConnectAsync();
+        _ = ConnectAndMaybeSetClockAsync();
+    }
+
+    /// Connect the radio, then — if the operator enabled "set clock automatically when the
+    /// radio connects" (Set Radio Clock window) — push the clock from the chosen source. The
+    /// clock set never keys the radio, so it is safe here; failures are surfaced on the panel
+    /// status line and never block the connection.
+    private async Task ConnectAndMaybeSetClockAsync()
+    {
+        await Panel.ConnectAsync();
+
+        var settings = _settingsService.Load();
+        if (!settings.ClockAutoSetOnConnect || !_transceiver.IsConnected) return;
+
+        var source = settings.ClockSource switch
+        {
+            "Ntp" => ClockSource.Ntp,
+            "Gps" => ClockSource.Gps,
+            _ => ClockSource.Pc,
+        };
+        try
+        {
+            var result = await new RadioClockService(_transceiver).SetAsync(source, settings.ClockNtpServer);
+            Panel.StatusMessage = result.Message;
+        }
+        catch { /* never let an auto clock-set disturb startup */ }
     }
 
     /// Master receive-only switch. Applies the guard to the Transceiver (so no
@@ -1009,6 +1034,13 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     {
         var vm = new AutoDriveViewModel(_settingsService, _transceiver, _audioPlayer);
         new Views.AutoDriveWindow { DataContext = vm }.Show();
+    }
+
+    [RelayCommand]
+    private void OpenSetClock()
+    {
+        var vm = new SetClockViewModel(_transceiver, _settingsService);
+        new Views.SetClockWindow { DataContext = vm }.Show();
     }
 
     [RelayCommand]

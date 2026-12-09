@@ -6565,10 +6565,121 @@ The scheduler shines on a station you're not sitting at. Combined with remote po
 - **"A task didn't repeat the next day."** Tasks are saved and repeat daily; if one didn't fire, confirm the program (or the headless server) was actually running at that time — the scheduler only fires while IcomRigControl is running.
 - **"Can I schedule something every few minutes?"** Not here — tasks are once-per-day. For interval beaconing, use the Auto-Beacon interval in the APRS Beacon settings.
 
+The next chapter covers Set Radio Clock — setting your radio's date and time from the computer, the cure for a radio with a weak backup battery that forgets the clock.
+
+
+# 51. Set Radio Clock
+
+*Setting your radio's date and time from the computer — the cure for a radio that forgets the clock when a weak backup battery can no longer hold it.*
+
+> **In a nutshell** — **Set Radio Clock** writes the date and time into your radio from the computer, so the radio shows the right time. Open **Tools & Setup > Set Radio Clock**, pick where the time should come from — **this computer's clock**, **internet time**, or (on the IC-705) the radio's **GPS** — and click **Set clock now**. You can also tick **Set automatically when the radio connects** so it happens by itself every time. It does not transmit, so it is safe even with Receive-Only on.
+
+
+## What This Does
+
+Your radio keeps its own clock, shown on its display and stamped onto features like the voice recorder and the spectrum scope's time markers. **Set Radio Clock** sends the current date, the time of day, and your time-zone offset from the computer into the radio over the control cable, so the radio's clock matches reality in one click. There is nothing to type in by hand on the radio's own menus.
+
+It talks to the radio using the same control connection the rest of IcomRigControl uses — the **Icom Communications Interface (CI-V)** link over your USB cable. You do not need to know anything about that; you just pick a time source and press a button.
+
+
+## Why You'd Want It (the Dead-Battery Problem)
+
+Inside the IC-7300 (and its relatives) is a tiny coin-shaped backup battery whose only job is to remember the clock while the radio is switched off. These batteries are famous for going flat after a few years. When that happens, the radio forgets the date and time every single time you turn it off, and powers back up showing a default date and a wrong time.
+
+That is annoying on its own, and it also quietly spoils anything that records the time — logged timestamps read from the radio, time-stamped recordings, and so on. Replacing the battery is the permanent fix, but it means opening the radio. **Set Radio Clock** is the easy answer: leave the battery alone and just set the clock from the computer each time you start up — or let the program do it for you automatically (see below).
+
+> **You don't have to have a dead battery to use this.** — Even with a healthy battery, this is the quickest way to get the radio's clock exactly right — handy before time-sensitive operating like digital modes or a logged contest, especially if you set it from internet time or GPS.
+
+
+## Opening the Window
+
+From the menu bar at the top of the main window, click **Tools & Setup**, then **Set Radio Clock**. A window titled **Set Radio Clock** opens. It has a short explanation, a **Time from:** dropdown, a **Set clock now** button, a **Set automatically when the radio connects** toggle, and a status box along the bottom that tells you what happened.
+
+> _[Figure: The Set Radio Clock window: the 'Time from:' dropdown showing the time-source choices, the 'Set clock now' button, the 'Set automatically when the radio connects' toggle beside it, and the status box below]_
+
+
+## Choosing Where the Time Comes From
+
+The **Time from:** dropdown is how you pick the source of the correct time. Open it and choose one. Whatever you pick is remembered for next time.
+
+When you choose **Internet time (NTP)**, a second box, **Time server:**, appears so you can change which internet time server is used. The default, **pool.ntp.org**, is a free public service and works almost everywhere — leave it alone unless you have a reason to change it.
+
+
+## The Three Time Sources
+
+| Source | Where the time comes from | When to use it |
+| --- | --- | --- |
+| This computer's clock | Your PC's own date and time, exactly as Windows, macOS, or Linux reports it. | The everyday choice. As good as your computer's clock is. |
+| Internet time (NTP) | The exact time from an internet time server, using the Network Time Protocol (NTP). Corrects for a computer clock that has drifted. | When you want the time dead-on and you're online. |
+| IC-705 GPS | The time straight from the satellites, read from the IC-705's built-in GPS receiver. | In the field on the IC-705, especially with no internet. |
+
+> **Acronyms, in plain words.** — **Network Time Protocol (NTP)** is the standard way computers get the exact time from the internet. **Global Positioning System (GPS)** is the satellite system that also carries an extremely accurate clock — which is why the IC-705, with its built-in GPS, can tell your radio the time without any internet at all.
+
+> **The GPS option only shows on the IC-705.** — GPS time is read from the radio's own GPS receiver, which only the IC-705 has. On the IC-7300 and IC-7300MK2 the dropdown simply doesn't list it — those radios use the computer clock or internet time.
+
+
+## Setting the Clock Now
+
+1. Make sure the radio is connected (the main window shows it as connected).
+2. Open **Tools & Setup > Set Radio Clock**.
+3. In **Time from:**, choose your source — **This computer's clock**, **Internet time (NTP)**, or **IC-705 GPS**.
+4. If you chose internet time and want a different server, type it in the **Time server:** box; otherwise leave **pool.ntp.org**.
+5. Click **Set clock now**.
+6. Read the status box. On success it tells you the exact local time and offset it set and where that time came from — for example 'Radio clock set to 2026-12-08 13:05 (UTC-05:00) from this computer's clock.'
+
+Look at the radio's own display to confirm the time now reads correctly. That's it — the clock is set.
+
+
+## Setting It Automatically on Connect
+
+If your backup battery is dead, setting the clock by hand at every startup gets old fast. Turn on the **Set automatically when the radio connects** toggle and IcomRigControl will set the clock for you — from whichever source you last chose — every time it connects to the radio. Set it and forget it: the radio's clock is corrected the moment the program links up, with no clicks.
+
+> **The best 'dead battery' setup.** — Choose **Internet time (NTP)** (or **IC-705 GPS** in the field) as your source and switch on **Set automatically when the radio connects**. Now, no matter that the radio forgot the time overnight, it's put right to the exact second as soon as you start operating — automatically.
+
+
+## What Actually Gets Sent to the Radio
+
+Setting the clock sends the radio three small pieces of information:
+
+- **The date** — year, month, and day.
+- **The time** — the local time of day, on a 24-hour clock.
+- **The UTC offset** — how far your local time is ahead of or behind world time, so the radio's world-time readout is right too.
+
+All three are read from the source you picked and sent in one go. You don't enter any of them by hand.
+
+
+## The UTC Offset and Daylight Saving
+
+Ham radio runs on **Coordinated Universal Time (UTC)** — the single world time zone everyone shares, so stations in different countries agree on when a contact happened. Your radio stores both your local time and your offset from UTC, so it can show either. IcomRigControl works out the offset for you from your computer's time-zone setting, and it gets Daylight Saving Time right — if your clocks have 'sprung forward' or 'fallen back', the offset it sends reflects that automatically.
+
+> **Keep your computer's time zone correct.** — Because the offset is taken from your computer's time-zone setting, that setting needs to be right for your location. If the radio's UTC readout looks off by a whole number of hours after setting the clock, check your computer's time zone first.
+
+
+## This Never Transmits
+
+Setting the clock only writes numbers into the radio's settings — it never keys the transmitter. That means it works even when **Receive-Only** (the big red transmit-inhibit banner) is switched on. You can safely set the clock at any time without worrying about going on the air.
+
+
+## Which Radios
+
+This works on all three supported radios — the **IC-7300**, the **IC-7300MK2**, and the **IC-705** — because all three let the computer set their clock over the control link. The only difference you'll notice is that the **IC-705 GPS** source appears only when you're using an IC-705.
+
+> **Confirm on your own radio the first time.** — The exact commands for each model are taken from Icom's own control references, and the date and time are the well-proven part. The world-time (UTC offset) direction on the original IC-7300 is the one detail worth a quick check on real hardware: after setting the clock, glance at the radio's UTC readout and make sure it's ahead/behind correctly. If it's reversed, let us know — it's a one-line fix.
+
+
+## Troubleshooting
+
+- **"Nothing happened / it says the radio isn't connected."** The radio has to be connected first. Connect it on the main window, then set the clock.
+- **"Internet time failed."** The status box will say it couldn't reach the time server. Check your internet connection, or switch the source to **This computer's clock**, which needs no internet.
+- **"GPS says there's no fix yet."** On the IC-705, the GPS needs a clear view of the sky and a minute or two to lock on. Turn the radio's GPS on (see the GPS / D-PRS chapter), wait for a fix, then set the clock.
+- **"The date/time is right but world time (UTC) looks an hour off."** That's usually your computer's time zone or Daylight Saving setting. Fix the computer's time zone and set the clock again.
+- **"The radio still forgets the time when I turn it off."** That's the dead backup battery itself — setting the clock from the computer doesn't recharge or replace it. Either replace the coin battery, or just leave **Set automatically when the radio connects** switched on so the clock is corrected at every startup.
+- **"I don't see the IC-705 GPS choice."** That source only appears on the IC-705; the IC-7300 and MK2 don't have a GPS receiver to read.
+
 The next chapter covers Operating Profiles — one-click saved frequency-and-mode setups for the spots you visit most.
 
 
-# 51. Operating Profiles
+# 52. Operating Profiles
 
 *One-click saved setups that jump the radio to a favorite frequency and mode in an instant.*
 
@@ -6683,7 +6794,7 @@ Operating profiles are a deliberately simple tool, and it helps to know their ed
 The next chapter covers Macros & Scripts — saving a list of radio actions under a name and running the whole list with one click or a function key.
 
 
-# 52. Macros & Scripts (Make the Radio Do a List of Things for You)
+# 53. Macros & Scripts (Make the Radio Do a List of Things for You)
 
 *Save a list of radio actions under a name, then run the whole list with one click or a function key.*
 
@@ -6929,7 +7040,7 @@ When you click **Save** and a line is not right, the macro is not saved; instead
 The next chapter covers Alerts — rules that watch the radio's meters and warn you on-screen, by phone, or by voice the moment a value crosses a limit you set.
 
 
-# 53. Alerts (Meter Watch Rules)
+# 54. Alerts (Meter Watch Rules)
 
 *Rules that watch a radio meter and warn you — on screen, on your phone, or out loud — the moment a value crosses a limit you set.*
 
@@ -7063,7 +7174,7 @@ Near the bottom of the window is a box labeled **Alerts fired this session**. Ea
 The next chapter covers Backup and Restore — saving your settings and logs to a single file you can keep safe or move to another computer.
 
 
-# 54. Backup and Restore
+# 55. Backup and Restore
 
 *Save your settings, logs, reference files, decoded text, and recordings into one ZIP file, and bring them all back later.*
 
@@ -7177,7 +7288,7 @@ When Overwrite is off and the backup holds a file you already have, the status l
 The next chapter covers the Voice Keyer — recording spoken messages and sending them with one click — after which the reference chapters begin.
 
 
-# 55. The Voice Keyer
+# 56. The Voice Keyer
 
 *Record spoken messages once — your CQ call, a contest exchange, a quick 73 — and send any of them with a single click.*
 
@@ -7297,7 +7408,7 @@ Each message's recording is an ordinary **WAV** sound file saved on your own com
 The next chapter covers the FT8 Traffic monitor — a live view of what WSJT-X is hearing on the band.
 
 
-# 56. The FT8 Traffic Monitor
+# 57. The FT8 Traffic Monitor
 
 *See the live FT8 decodes from WSJT-X right inside IcomRigControl — who is calling CQ, their grid and country, the real frequency, and how strong they are.*
 
@@ -7409,7 +7520,7 @@ FT8 works differently from voice: in WSJT-X your radio's dial stays parked on a 
 The next chapter covers the Band Map — the DX spots laid out by frequency around your dial.
 
 
-# 57. The Band Map
+# 58. The Band Map
 
 *See the DX spots laid out by frequency around your dial — who is where on the band right now — and click any of them to jump straight there.*
 
@@ -7524,7 +7635,7 @@ A band map is only useful if it shows who is on the band **now**, so spots don't
 The next chapter covers ICS Forms — turning your contact log into the standard emergency-communications paperwork (ICS 309, ICS 214, and ICS 213).
 
 
-# 58. ICS Forms (Emergency-Communications Paperwork)
+# 59. ICS Forms (Emergency-Communications Paperwork)
 
 *Turn your contact log into the standard incident forms — the ICS 309 Communications Log and the ICS 214 Activity Log — and compose an ICS 213 General Message, then save each as a text file or spreadsheet to print or hand in.*
 
@@ -7671,7 +7782,7 @@ Two buttons on the right save whatever the Preview shows:
 The next chapter covers Net Control — running a directed net, taking check-ins, and turning the roster into these same ICS forms.
 
 
-# 59. Net Control
+# 60. Net Control
 
 *Run a directed net from one window — take check-ins, track who has priority traffic, call stations in turn, and hand the whole net over as a finished ICS form.*
 
@@ -7807,7 +7918,7 @@ Click **Start new net (clear roster)** to wipe the roster and restart the net's 
 The next chapter covers the Radiogram window — composing and logging formal National Traffic System messages.
 
 
-# 60. Radiogram (NTS)
+# 61. Radiogram (NTS)
 
 *Write, count, and keep formal National Traffic System messages — the standard radiogram — with the word count figured for you and the preamble laid out to the ARRL standard.*
 
@@ -7946,7 +8057,7 @@ Click **Save…** on any logged message to write it to a plain-text file whereve
 The next chapter covers Go-Kit Banks — named, portable sets of channels you carry into the field.
 
 
-# 61. Go-Kit Banks
+# 62. Go-Kit Banks
 
 *Keep a named set of channels ready for each place you operate — the county net, SKYWARN, Field Day — jump to any of them with one click, share the whole set as a file, and move frequencies to and from an ICS 217A radio-resource worksheet.*
 
@@ -8093,7 +8204,7 @@ To remove a single channel, click **Delete** on its row. To remove a whole bank,
 The next chapter begins the reference section, starting with the complete Settings reference.
 
 
-# 62. Settings Reference
+# 63. Settings Reference
 
 *Every setting in the Settings window, what it does, and what to enter — in one place.*
 
@@ -8267,7 +8378,7 @@ All settings are kept in a single file, **settings.json**, in **Documents → Ic
 The next chapter is a consolidated Troubleshooting & FAQ covering the whole program.
 
 
-# 63. Troubleshooting & FAQ
+# 64. Troubleshooting & FAQ
 
 *The whole program's common problems and questions, gathered in one place.*
 
@@ -8371,7 +8482,7 @@ Find the area your problem falls under and scan its entries — each is a sympto
 The next chapter is a glossary of the ham-radio and program terms used throughout this manual.
 
 
-# 64. Glossary
+# 65. Glossary
 
 *Plain-language definitions of the ham-radio and program terms used in this manual.*
 
@@ -8487,7 +8598,7 @@ The entries are grouped by subject so related terms sit together. Each definitio
 The next chapter covers keyboard and navigation — how to get around the program by keyboard and mouse.
 
 
-# 65. Keyboard & Navigation Reference
+# 66. Keyboard & Navigation Reference
 
 *How to get around the program — honestly, what the keyboard does and doesn't do.*
 
@@ -8580,7 +8691,7 @@ Because the program uses standard UI controls, it inherits your operating system
 The next chapter is the Macro Command Card — the whole macro language on one page for quick reference.
 
 
-# 66. Macro Command Card (Quick Reference)
+# 67. Macro Command Card (Quick Reference)
 
 *The whole macro language on one page, for when you are writing a macro and just need a reminder.*
 
@@ -8634,7 +8745,7 @@ LOG Ready
 The next chapter covers where the program keeps its files, and how to back them up.
 
 
-# 67. Files, Folders & Backups
+# 68. Files, Folders & Backups
 
 *Where the program keeps everything, and how to keep it safe.*
 
@@ -8730,7 +8841,7 @@ A complete backup is simple: copy the whole **Documents → IcomRigControl** fol
 The final chapter lists the open-source components the program is built on, and the credits.
 
 
-# 68. Licenses & Credits
+# 69. Licenses & Credits
 
 *The open-source components the program is built on, the services it uses, and the acknowledgments.*
 

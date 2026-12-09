@@ -281,6 +281,12 @@ public class AppSettings
     public bool IdTimerEnabled { get; set; } = false;
     public int IdTimerMinutes { get; set; } = 10;
 
+    // Set Radio Clock: push date/time/UTC-offset to the radio over CI-V (fixes a dead
+    // backup-battery radio that forgets the clock each power-off). Source = Pc / Ntp / Gps.
+    public bool ClockAutoSetOnConnect { get; set; } = false;
+    public string ClockSource { get; set; } = "Pc";
+    public string ClockNtpServer { get; set; } = "pool.ntp.org";
+
     // SWR protection: auto-unkey + TX-inhibit if SWR exceeds the threshold while transmitting.
     public bool SwrGuardEnabled { get; set; } = false;
     public double SwrGuardThreshold { get; set; } = 3.0;

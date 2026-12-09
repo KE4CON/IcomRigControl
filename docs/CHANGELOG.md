@@ -8,6 +8,23 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-08
 
+### Set Radio Clock — set your radio's date and time from the computer
+
+A new **Set Radio Clock** window (menu: **Tools & Setup > Set Radio Clock**) writes the
+date, time, and UTC offset into your radio over the control link, so the radio shows the
+right time in one click. This is the cure for a radio whose little coin-cell backup battery
+has gone weak or dead and forgets the clock every time it's switched off — a very common
+IC-7300 complaint.
+
+Pick where the time comes from: **this computer's clock**, **internet time (NTP)**, or — on
+the IC-705 — the radio's own **GPS**. Turn on **Set automatically when the radio connects**
+and the clock is corrected for you every time the program links up, hands-free. Setting the
+clock never transmits, so it works even with Receive-Only on. Works on all three radios
+(IC-7300 / IC-7300MK2 / IC-705); the control commands differ per model and were taken
+byte-for-byte from Icom's own CI-V references (the IC-705 and MK2 are confirmed from the
+official reference guides; the original IC-7300's date and time are long-proven, with the
+world-time-offset direction worth a quick confirmation on real hardware).
+
 ### Two radios at once — the shared radio panel (internal refactor, no visible change)
 
 The second step toward running two radios side-by-side. The main window's front panel —

@@ -1748,6 +1748,29 @@ architectural change. See memory [[feature-expansion-2026-12]].
   focused radio), a Settings "Radio B" section to enable it, and the User Manual two-radio chapter. This
   COMPLETES Wave 6 and the whole Feature Expansion when 2b lands. [[feature-expansion-2026-12]]
 
+## v1.0 Wrap-up Features (final 7, then HALT dev → manual images → hardware testing — [[v1-wrapup-plan]])
+User-approved 2026-12-08: build these 7, one PR each, continuously (same authorization as the waves),
+then STOP feature work and move to manual images + hardware testing (develop a test check sheet first —
+[[testing-checklist-request]]). Label printer DROPPED (HRD duplication). Order (Rule #1): Set Radio Clock
+→ Fixed-mode scope axis → WSPR receive → record-real-scope→demo → POTA/SOTA → QSL confirmations download
+→ VOACAP point-to-point (lift ActivationPlanner's shell-out design, installer AUTO-installs voacapl +
+shows its license per AP's install manual — see [[voacap-approach]]).
+- #1 SET RADIO CLOCK — IMPLEMENTED 2026-12-08 (PR TBD). Sets the radio's date/time/UTC-offset over CI-V
+  (Time-Set group 1A 05), fixing a dead backup-battery radio that forgets the clock each power-off. Time
+  source = PC clock / NTP (reuses NtpClient) / IC-705 GPS (LastMyPosition.TimestampUtc); optional auto-set-
+  on-connect. NEVER keys the radio (works under Receive-Only). MODEL-AWARE item numbers, GROUNDED byte-for-
+  byte (never-guess) and CONFIRMED from the official IC-705 CI-V Reference (date 0165/time 0166/NTP 0167/
+  UTC 0170) and IC-7300MK2 CI-V Reference (0132/0133/0134/0136); IC-7300 (0094/0095/0096) from long-used
+  community tooling (cniesen/loughkb + PE4BAS) — date/time well-proven, offset SIGN byte (00=+/01=−,
+  confirmed on 705+MK2) FLAGGED for real-7300 confirmation. Data formats identical across all three: date
+  4 BCD YYYYMMDD, time 2 BCD HHMM, UTC offset 2 BCD HHMM + sign. CivEngine: BcdCodec.EncodeDate/EncodeTime/
+  EncodeUtcOffset (+ decoders); CivFrameBuilder.SetTimeSetItem(hi,lo,data). RigModel: Transceiver ClockItems
+  per-model map + SetClockAsync(local,offset) + HasNtpSetting. Services: pure RadioClock.LocalFor(utc,zone)
+  (DST-correct) + RadioClockService (PC/NTP/GPS source picker, resilient — returns a result, never throws).
+  UI: SetClockViewModel + SetClockWindow ("Set Radio Clock" in TOOLS & SETUP), auto-set-on-connect wired in
+  MainWindowViewModel. AppSettings ClockAutoSetOnConnect/ClockSource/ClockNtpServer (load-then-modify). 14
+  tests; suite 1549 green; 0-warning; no new NuGet. User Manual ch.8015 (scheduler forward-ref updated).
+
 ## Winlink Integration — "One Roof" (IN PROGRESS, started 2026-12-07; design PR #78)
 The "big section" after Wave 3: bring Winlink (radio email + ICS/Winlink forms) inside IcomRigControl
 by bundling **Pat** (MIT, Go) as a helper process — "Pat is the engine, IcomRigControl is the cockpit."

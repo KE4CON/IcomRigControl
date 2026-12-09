@@ -1,0 +1,85 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:IcomRigControl.UI.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="560" d:DesignHeight="440"
+        x:Class="IcomRigControl.UI.Views.SetClockWindow"
+        x:DataType="vm:SetClockViewModel"
+        Title="Set Radio Clock"
+        Width="560" Height="440"
+        Background="#1a1a1a">
+
+    <Window.Styles>
+        <!-- Shared ToggleButton look: full three-selector set (CLAUDE.md ToggleButton rule). -->
+        <Style Selector="ToggleButton">
+            <Setter Property="Background" Value="#2a2a2a"/>
+            <Setter Property="Foreground" Value="#e0e0e0"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="CornerRadius" Value="4"/>
+        </Style>
+        <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#3a3a3a"/>
+            <Setter Property="TextBlock.Foreground" Value="White"/>
+        </Style>
+        <Style Selector="ToggleButton:checked /template/ ContentPresenter">
+            <Setter Property="Background" Value="#243b5a"/>
+            <Setter Property="TextBlock.Foreground" Value="White"/>
+        </Style>
+        <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#3a6ea5"/>
+            <Setter Property="TextBlock.Foreground" Value="White"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,*,Auto" Margin="16">
+
+        <TextBlock Grid.Row="0" Text="Set Radio Clock"
+                   Foreground="White" FontSize="18" FontWeight="Bold" Margin="0,0,0,6"/>
+
+        <TextBlock Grid.Row="1" TextWrapping="Wrap" Foreground="#b0b0b0" FontSize="12" Margin="0,0,0,12"
+                   Text="Sends the date, time, and UTC offset to your radio. Handy if the radio's little backup battery is weak or dead and it forgets the clock each time it is switched off. This does not transmit — it only sets the clock, so it works even with Receive-Only on."/>
+
+        <!-- Time source -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+            <TextBlock Text="Time from:" Foreground="Gray" VerticalAlignment="Center"/>
+            <ComboBox ItemsSource="{Binding Sources}" SelectedItem="{Binding SelectedSource}"
+                      MinWidth="220" Background="#2a2a2a" Foreground="White"/>
+        </StackPanel>
+
+        <!-- NTP server (only when NTP is chosen) -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10"
+                    IsVisible="{Binding IsNtpSelected}">
+            <TextBlock Text="Time server:" Foreground="Gray" VerticalAlignment="Center"/>
+            <TextBox Text="{Binding NtpServer}" MinWidth="220"
+                     Background="#2a2a2a" Foreground="White"
+                     PlaceholderText="pool.ntp.org"/>
+        </StackPanel>
+
+        <!-- Set now + auto-set -->
+        <StackPanel Grid.Row="4" Orientation="Horizontal" Spacing="12" Margin="0,2,0,12">
+            <Button Content="Set clock now" Command="{Binding SetClockNowCommand}"
+                    IsEnabled="{Binding !IsBusy}"
+                    Background="#243b5a" Foreground="White" Padding="16,8" FontWeight="Bold">
+                <Button.Styles>
+                    <Style Selector="Button:pointerover /template/ ContentPresenter">
+                        <Setter Property="Background" Value="#3a6ea5"/>
+                    </Style>
+                </Button.Styles>
+            </Button>
+            <ToggleButton Content="Set automatically when the radio connects"
+                          IsChecked="{Binding AutoSetOnConnect}"
+                          VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <!-- Status -->
+        <Border Grid.Row="5" Background="#0d0d0d" CornerRadius="6" Padding="10">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <TextBlock Text="{Binding Status}" Foreground="#e0e0e0" FontSize="14" TextWrapping="Wrap"/>
+            </ScrollViewer>
+        </Border>
+
+        <TextBlock Grid.Row="6" TextWrapping="Wrap" Foreground="#707070" FontSize="11" Margin="0,8,0,0"
+                   Text="The radio stores a local clock plus a UTC offset; both are set so the radio's UTC readout is correct too. On the IC-705 the GPS option takes the time straight from satellites once the radio has a fix."/>
+    </Grid>
+</Window>

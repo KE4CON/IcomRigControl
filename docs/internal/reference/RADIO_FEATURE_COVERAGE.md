@@ -1,0 +1,305 @@
+# Radio Feature-Coverage Matrix (the "Big-Screen Duplicate" audit)
+
+**Status:** v1 — 2026-12-09. Living document; update as gaps are closed.
+**Owner directive (North Star, 2026-12-08):** *"I want our software to be the big-screen
+duplicate of what we can see on the smaller radio screen."* Every feature a user can reach
+on the rig's own screen/menus should have a place in IcomRigControl — **per radio**, so a
+705-only feature we lack is a real gap for the 705 even if it is irrelevant to the 7300,
+and vice-versa.
+
+## How this was built (grounding — never guess)
+
+Every row is grounded in the **real Icom manufacturer manuals** (not our app's menus, not
+memory), which the owner provided:
+
+| Radio | Manuals used |
+| --- | --- |
+| IC-7300 | Full Manual (`IC-7300_ENG_FM_12b.pdf`) + CI-V table (§19 / rigreference copy) |
+| IC-7300MK2 | Basic (`..Basic_2c`) + Advanced (`..Advanced_0`) + CI-V (`..CI-V_0`) |
+| IC-705 | Basic (`..Basic_9`) + Advanced (`..Advanced_3`) + CI-V (`..CI-V_4b`) |
+
+The **feature universe** was enumerated from each radio's Set-mode tree (705 Basic §8,
+MK2 Basic §8, 7300 FM §12), the Panel Description / multi-function menus, and the Scope
+sections. The **"On CI-V?"** column is grounded in the CI-V reference command tables
+(705 CI-V ref pp.3-5, plus the `1A 05` Set-item tree pp.17-21, `21` RIT, `1C 01` tuner,
+`27` scope). The cross-model CI-V audit (see `CLAUDE.md` → CROSS-MODEL CI-V AUDIT and
+memory `cross-model-civ-audit`) already confirmed the shared command set is **byte-identical**
+across all three radios, so a CI-V-exposed feature is mirrorable on every radio that has it.
+The **"In app"** column is grounded in the real source (`RadioPanelViewModel.BuildControls()`,
+Transceiver, CivCommands), not CLAUDE.md prose.
+
+## The honest ceiling
+
+We can mirror **what CI-V exposes** + **what we can derive from the USB RX audio**. Features
+that are purely RF/analog or display-only and genuinely **not on CI-V** cannot be mirrored
+directly — chief example: the radio's own **audio scope / oscilloscope** (no CI-V command;
+to be rebuilt from the USB audio as wrap-up item #8). Such rows are labeled, never claimed
+as "covered."
+
+## Legend
+
+- **DONE** — mirrored in the app today (column says where).
+- **PARTIAL** — partly mirrored; a specific sub-capability is missing.
+- **GAP** — CI-V exposes it, the radio has it, we do **not** mirror it yet → a build item.
+- **LOCAL** — radio-local hardware/display/UX setting, **not on CI-V** and not meaningful for
+  a PC duplicate (e.g. LCD backlight auto-sensor, touch-screen calibration). Not a gap.
+- **AUDIO** — not on CI-V; only obtainable by processing the USB audio ourselves.
+- **OURS** — the radio's version isn't mirrored because the app already provides its **own**,
+  better version of the capability (e.g. our own remote server, our own recorder).
+- Radio columns: **7**=IC-7300, **M**=IC-7300MK2, **5**=IC-705. `Y`=has it, `—`=not present.
+
+---
+
+## A. Frequency, mode, VFO, band
+
+| Feature | 7 | M | 5 | On CI-V? | In app | Status |
+| --- | :-: | :-: | :-: | --- | --- | --- |
+| Set/read frequency | Y | Y | Y | 00/03/05 | VFO head + entry + click-to-tune | DONE |
+| Set/read mode | Y | Y | Y | 01/04/06/07 | mode buttons | DONE |
+| Tuning step | Y | Y | Y | 10 | step selector + dial | DONE |
+| VFO A/B select, A=B equalize, A/B exchange | Y | Y | Y | 07 (00/01/A0/B0/B1) | — | **GAP** |
+| Split on/off | Y | Y | Y | 0F | Split toggle | DONE |
+| Duplex DUP−/DUP+ (FM) | Y | Y | Y | 0F (sub) | — | **GAP** |
+| Quick split | Y | Y | Y | (local combo) | — | GAP (minor) |
+| RIT frequency + on/off | Y | Y | Y | **21 00 / 21 01** | — | **GAP** |
+| ΔTX (TX offset) + on/off | Y | Y | Y | **21 02** | — | **GAP** |
+| Band-aware band buttons | Y | Y | Y | 00 | band buttons (radio-aware) | DONE |
+| Band stacking register recall | Y | Y | Y | **1A 01** | — | **GAP** |
+| Memo pad (store/recall VFO) | Y | Y | Y | local | — | LOCAL |
+| 1/4 tuning / fine tune | Y | Y | Y | local toggle | — | GAP (minor) |
+
+## B. Receive controls
+
+| Feature | 7 | M | 5 | On CI-V? | In app | Status |
+| --- | :-: | :-: | :-: | --- | --- | --- |
+| AF / volume | Y | Y | Y | 14 01 | AF slider | DONE |
+| RF gain | Y | Y | Y | 14 02 | RF gain slider | DONE |
+| Squelch | Y | Y | Y | 14 03 | Squelch slider | DONE |
+| PBT 1 / PBT 2 (twin passband) | Y | Y | Y | 14 07 / 14 08 | PBT 1/2 sliders | DONE |
+| Preamp (OFF/AMP1/AMP2) | Y | Y | Y | 16 02 | stepped Preamp | DONE |
+| Attenuator (20 dB) | Y | Y | Y | 11 | ATT toggle | DONE |
+| AGC (FAST/MID/SLOW) | Y | Y | Y | 16 12 | stepped AGC | DONE |
+| Noise Blanker on/off + level | Y | Y | Y | 16 22 / 14 16 | NB toggle + NB level | DONE |
+| Noise Reduction on/off + level | Y | Y | Y | 16 40 / 14 06 | NR toggle + NR level | DONE |
+| Auto Notch (ANF) | Y | Y | Y | 16 41 | ANF toggle | DONE |
+| Manual Notch on/off + position | Y | Y | Y | 16 50 / 14 0D | Notch toggle + Notch pos | DONE |
+| Manual Notch **width** (WIDE/MID/NAR) | Y | Y | Y | **16 5D** | — | **GAP** |
+| Twin Peak Filter (TPF, RTTY) | Y | Y | Y | 16 58 | TPF toggle | DONE |
+| DSP IF filter **shape** (SHARP/SOFT) | Y | Y | Y | **16 5C** | — | **GAP** |
+| IF filter select (FIL1/2/3) | Y | Y | Y | 06 (mode+filter) | stepped Filter | DONE |
+| IF filter passband width / shift edit | Y | Y | Y | 1A 05 (per-mode) | — | **GAP** |
+| Tone squelch on/off | Y | Y | Y | 16 43 | TSQL toggle | DONE |
+| CTCSS tone-squelch frequency | Y | Y | Y | 1B 01 | TSQL tone picker | DONE |
+| **DTCS** (digital tone squelch) on + code | Y | Y | Y | **16 57 / 1B 02** | — | **GAP** |
+| Full tone-squelch **type** (TONE/TSQL/DTCS/combos) | Y | Y | Y | **16 5B** | — | **GAP** |
+
+## C. Transmit controls
+
+| Feature | 7 | M | 5 | On CI-V? | In app | Status |
+| --- | :-: | :-: | :-: | --- | --- | --- |
+| RF output power | Y | Y | Y | 14 0A | RF power slider | DONE |
+| Mic gain | Y | Y | Y | 14 0B | Mic gain slider | DONE |
+| Speech compressor on/off + level | Y | Y | Y | 16 46 / 14 0E | COMP toggle + Comp level | DONE |
+| Monitor on/off + level | Y | Y | Y | 16 47 / 14 15 | MONI toggle + Monitor level | DONE |
+| VOX on/off + gain | Y | Y | Y | 16 48 / 14 16 | VOX toggle + VOX gain | DONE |
+| Anti-VOX gain | Y | Y | Y | 14 17 | Anti-VOX slider | DONE |
+| VOX delay / voice delay | Y | Y | Y | 1A 05 | — | **GAP** |
+| Repeater (CTCSS) tone on/off + freq | Y | Y | Y | 16 42 / 1B 00 | Tone toggle + Repeater tone picker | DONE |
+| SSB TX **bandwidth** (WIDE/MID/NAR) | Y | Y | Y | **16 58-style / 1A 05 0017-0021** | — | **GAP** |
+| **Tone control** TX/RX bass & treble (TBW) | Y | Y | Y | **1A 05 00xx** | — | **GAP** |
+| SEND output level (per band) | Y | Y | Y | 1A 05 | — | GAP (minor) |
+| PTT (keyed) + TX-inhibit + SWR guard | Y | Y | Y | 1C 00 | PTT + master Receive-Only + SWR guard | DONE |
+| Power on/off (remote) | Y | Y | Y | 18 | Power On/Off buttons | DONE |
+
+## D. CW
+
+| Feature | 7 | M | 5 | On CI-V? | In app | Status |
+| --- | :-: | :-: | :-: | --- | --- | --- |
+| Keying speed | Y | Y | Y | 14 0C | CW speed slider | DONE |
+| CW pitch | Y | Y | Y | 14 09 | CW pitch slider | DONE |
+| Break-in OFF/Semi/Full | Y | Y | Y | 16 4F | stepped BK-IN | DONE |
+| Break-in delay | Y | Y | Y | 14 0F | BK-IN delay slider | DONE |
+| Keyer memory send (M1-M8 macros) | Y | Y | Y | 17 | Keyer window (up to 30 char) | DONE |
+| Keyer memory **edit**, contest serial, paddle/CW-KEY Set | Y | Y | Y | 1A 05 (CW-KEY Set) / local | — | **GAP** / LOCAL |
+| CW decode (read) + Zero Beat + CW Auto filter | Y | Y | Y | AUDIO (not on CI-V) | CW Decode window | DONE (ours) |
+
+## E. RTTY / data
+
+| Feature | 7 | M | 5 | On CI-V? | In app | Status |
+| --- | :-: | :-: | :-: | --- | --- | --- |
+| RTTY mark freq / shift / polarity | Y | Y | Y | 1A 05 | — (we decode in SW) | PARTIAL |
+| RTTY decode + TX + Auto (shift/baud) | Y | Y | Y | AUDIO | RTTY window | DONE (ours) |
+| RTTY memory (RT1-RT4) send | Y | Y | Y | local / 1A 05 | our own RTTY TX | OURS |
+| Data-mode MOD source (MIC/USB/WLAN) | Y | Y | Y | 1A 05 | — | GAP (minor) |
+
+## F. Spectrum scope / waterfall
+
+| Feature | 7 | M | 5 | On CI-V? | In app | Status |
+| --- | :-: | :-: | :-: | --- | --- | --- |
+| Waterfall + spectrum display | Y | Y | Y | 27 00 | Waterfall hero + freq axis + click-to-tune | DONE |
+| Scope on/off | Y | Y | Y | 27 10/11 | auto on connect | DONE |
+| Center vs Fixed mode (axis) | Y | Y | Y | 27 14 / 27 00 | Fixed-mode axis correct (just shipped) | DONE |
+| Span (read + sync) | Y | Y | Y | 27 15 | span synced live | DONE |
+| Span **set from app** | Y | Y | Y | 27 15 | — | **GAP** |
+| Reference level (read) | Y | Y | Y | 27 19 | — (read path exists) | PARTIAL |
+| Reference level **set from app** | Y | Y | Y | **27 19** | — | **GAP** |
+| Fixed-edge frequencies set from app | Y | Y | Y | **27 1E** | — (reads/displays) | **GAP** |
+| Waveform type / FFT averaging / waterfall speed | Y | Y | Y | 1A 05 (scope set) | — | **GAP** |
+| Scope-during-TX on/off | Y | Y | Y | 1A 05 0173 | — | GAP (minor) |
+| Markers / peak-hold | Y | Y | Y | local render | markers + click-to-tune | DONE (ours) |
+| Radio's own **audio** scope/oscilloscope | — | — | — | **not on CI-V** | — | AUDIO (wrap-up #8) |
+
+## G. Memory & scan
+
+| Feature | 7 | M | 5 | On CI-V? | In app | Status |
+| --- | :-: | :-: | :-: | --- | --- | --- |
+| Memory channels (read/write/edit, 1-99) | Y | Y | Y | 08 / 1A 00 | Memory bulk editor + ICS-205 import | DONE |
+| Memory tone + split write | Y | Y | Y | 1B/0F/25 | memory editor (pending HW confirm) | DONE |
+| Memory groups / names | Y | Y | Y | 08 (group) | partial in editor | PARTIAL |
+| Select-memory flag (SEL1-3) | Y | Y | Y | 08 B1/B2 | — | GAP (minor) |
+| **Scan** (programmed / memory / fine / select / mode) | Y | Y | Y | **0E / 0C / 0D** | — | **GAP** |
+| F-scan span | Y | Y | Y | **0E Ax** | — | **GAP** |
+| User band edges | Y | Y | Y | 1A 05 | — | **GAP** |
+
+## H. Antenna tuner
+
+| Feature | 7 | M | 5 | On CI-V? | In app | Status |
+| --- | :-: | :-: | :-: | --- | --- | --- |
+| Internal/external tuner on/off, start tune | Y | Y | Y | **1C 01** (00/01/02) | — | **GAP** |
+| Tuner select / auto-tune-on-band | Y | Y | Y | 1A 05 0365 | — | GAP (minor) |
+
+## I. Meters
+
+| Feature | 7 | M | 5 | On CI-V? | In app | Status |
+| --- | :-: | :-: | :-: | --- | --- | --- |
+| S-meter | Y | Y | Y | 15 02 | meter strip | DONE |
+| Po / SWR / ALC / COMP | Y | Y | Y | 15 11-14 | meter strip (scaling corrected) | DONE |
+| Supply V (Vd) / Current (Id) | Y | Y | Y | 15 15 / 15 16 | meter strip (model-aware scale) | DONE |
+| Meter peak hold | Y | Y | Y | local display | — | LOCAL |
+
+## J. Clock / time
+
+| Feature | 7 | M | 5 | On CI-V? | In app | Status |
+| --- | :-: | :-: | :-: | --- | --- | --- |
+| Set date / time / UTC offset | Y | Y | Y | 1A 05 (Time Set) | Set Radio Clock (just shipped, #1) | DONE |
+| NTP time sync (radio) | — | Y | Y | 1A 05 | — (we offer PC/NTP/GPS source) | OURS |
+
+## K. Voice recorder / voice TX memory / radio SD log
+
+| Feature | 7 | M | 5 | On CI-V? | In app | Status |
+| --- | :-: | :-: | :-: | --- | --- | --- |
+| Voice TX memory playback (T1-T8) | Y | Y | Y | 28 | Keyer window | DONE |
+| Voice recorder to radio SD | Y | Y | Y | local SD | — (we have Band DVR + per-QSO audio) | OURS |
+| QSO/RX log to radio SD | Y | Y | Y | local SD | — (we have our own QSO logger) | OURS |
+| Screen capture to SD | Y | Y | Y | local | — | LOCAL |
+
+## L. Display / UX (mostly radio-local)
+
+| Feature | 7 | M | 5 | On CI-V? | In app | Status |
+| --- | :-: | :-: | :-: | --- | --- | --- |
+| LCD backlight brightness | Y | Y | Y | 14 19 | Backlight slider | DONE |
+| Screen saver / screen-off / RX LED | Y | Y | Y | local | — | LOCAL |
+| Display type/units, filter-width popup, meter style | Y | Y | Y | some 1A 05 | — | LOCAL/GAP |
+| Display + system language, opening picture | Y | Y | Y | local | — | LOCAL |
+| Touch-screen calibration | — | Y | Y | local | — | LOCAL |
+| Speech synthesizer (announce freq/mode/S) | Y | Y | Y | 13 | — (we have our own TTS) | OURS |
+| Keyboard type / layout, screen capture switch | — | — | Y | local | — | LOCAL |
+
+## M. Connectors / interfacing
+
+| Feature | 7 | M | 5 | On CI-V? | In app | Status |
+| --- | :-: | :-: | :-: | --- | --- | --- |
+| USB/WLAN AF-IF output select + levels + AF-SQL | Y | Y | Y | 1A 05 | — | **GAP** |
+| MOD input source + levels (DATA ON/OFF) | Y | Y | Y | 1A 05 0121 | — | **GAP** |
+| SEND output (HF/50M/144M/430M low-level) | Y | Y | Y | 1A 05 | — | GAP (minor) |
+| CI-V address / baud / transceive / USB-echo | Y | Y | Y | 1A 05 | model picker (address) | PARTIAL |
+| External keypad assignments | Y | Y | Y | 1A 05 | — | LOCAL/GAP |
+
+## N. IC-705-only (DV, GPS, Bluetooth, WLAN, battery, bands)
+
+| Feature | 7 | M | 5 | On CI-V? | In app | Status |
+| --- | :-: | :-: | :-: | --- | --- | --- |
+| D-STAR DV: MY/UR/R1/R2 call, TX msg, RX call/msg, auto-RX | — | — | Y | 1F / 20 | D-STAR window | DONE |
+| DV Set (fast data, digital monitor, repeater set, BK, EMR, auto-detect) | — | — | Y | 1A 05 / local | — | **GAP** |
+| GPS/D-PRS receive (own fix + stations) | — | — | Y | 23 / 20 03 | GPS/D-PRS window | DONE |
+| D-PRS position TX setup (symbol/SSID/comment/mode) | — | — | Y | 1A 05 02xx / 23 | GPS/D-PRS window | DONE |
+| GPS memory / GPS alarm | — | — | Y | 1A 05 | — | **GAP** |
+| Repeater list / DR screen | — | — | Y | local | — | **GAP** |
+| Bluetooth (headset, pairing, custom keys) | — | — | Y | mostly local | — | LOCAL |
+| Internal battery telemetry / charge / pack select | — | — | Y | 1A 0B + 15 15 | IC-705 battery window | DONE |
+| Wi-Fi / WLAN config + radio's own remote | — | — | Y | 1A 05 / local | — (we have our own remote) | OURS |
+| 2 m / 70 cm + wide RX coverage, FM repeater/auto-repeater | — | — | Y | 00 / 0F | band buttons cover ranges | PARTIAL |
+| Weather alert (USA) | — | — | Y | local RX | — | LOCAL |
+| Power save | — | — | Y | local | — | LOCAL |
+
+## O. Networking / remote (MK2 + 705)
+
+| Feature | 7 | M | 5 | On CI-V? | In app | Status |
+| --- | :-: | :-: | :-: | --- | --- | --- |
+| Radio's own network remote (user/pw, radio name) | — | Y | Y | local + 1A 05 | — (we provide rigctld + web + remote-audio) | OURS |
+
+## P. Maintenance / system
+
+| Feature | 7 | M | 5 | On CI-V? | In app | Status |
+| --- | :-: | :-: | :-: | --- | --- | --- |
+| Partial reset / all reset | Y | Y | Y | local | — | LOCAL |
+| Clone (CS-xxx) to/from PC | Y | Y | Y | local/SD | — (our Backup/Restore for app data) | LOCAL |
+| Firmware version / MAC / voltage info | Y | Y | Y | 19 / 1A 05 | address verify; voltage via meter | PARTIAL |
+| Firmware update | Y | Y | Y | local/SD | — | LOCAL |
+
+---
+
+## Gap / Build backlog (the actionable output)
+
+CI-V exposes these and the radio has them, but we do **not** mirror them yet. Ranked roughly
+by operator value. Each must be grounded byte-for-byte against the CI-V reference before coding
+(never-guess), and gated by the TX-Inhibit + SWR guard where it keys.
+
+**High value (core operating):**
+1. **RIT + ΔTX** (21 00/01/02) — a standard operating control, currently absent.
+2. **Antenna tuner** on/off + start-tune (1C 01) — everyday HF control.
+3. **Scan** engine (0E / 0C / 0D): programmed, memory, fine, select-memory, mode-select, F-scan span.
+4. **Scope set-from-app**: reference level (27 19), span (27 15 set), fixed-edge freqs (27 1E) — we read/sync these; make them settable.
+5. **VFO/duplex controls**: VFO A/B select, A=B equalize, A/B exchange (07), DUP−/DUP+ (0F).
+6. **Full tone-squelch**: DTCS on + code (16 57 / 1B 02) and tone-squelch **type** (16 5B: TONE/TSQL/DTCS combos).
+
+**Medium value (refinement / fidelity):**
+7. **Manual-notch width** (16 5D) and **DSP IF filter shape** SHARP/SOFT (16 5C) — and,
+   per the owner (2026-12-09), build these as a **visual filter-shape display**, not just
+   dropdowns: the radio's own FILTER screen draws the passband graphically (width/shift and
+   the SHARP-vs-SOFT skirt), so IcomRigControl should draw the same passband/skirt picture
+   that updates live as width, shift (PBT 1/2), notch position+width, and shape change — a
+   true big-screen duplicate of the rig's filter graphic. Pairs with a PBT passband display.
+8. **SSB TX bandwidth** WIDE/MID/NAR + **Tone control** (bass/treble, TBW) via 1A 05 00xx.
+9. **Band stacking register** recall (1A 01); **user band edges** (1A 05).
+10. **Scope set-mode options**: waveform type, FFT averaging, waterfall speed, scope-during-TX (1A 05).
+11. **The `1A 05` Set-menu tree broadly** — this is the bulk of the radio's Set menu and the
+    heart of "big-screen duplicate." A generic Set-item panel driven by the grounded 1A 05
+    item table would mirror dozens of items at once (connectors, SPEECH, RTTY mark/shift/polarity,
+    VOX/voice delay, SEND output, data MOD source, CW-KEY Set, etc.). Design this as one
+    data-driven screen rather than N one-off controls.
+
+**IC-705-specific gaps:**
+12. **DV Set** group (fast data, digital monitor, repeater set, BK, EMR, auto-detect).
+13. **Repeater list / DR screen** and **GPS memory / GPS alarm**.
+
+## Explicitly NOT mirrorable (label honestly, do not claim)
+
+- Radio's own **audio scope / oscilloscope** — no CI-V command; rebuild from USB audio (wrap-up #8).
+- **LOCAL** rows above: LCD/screen-saver/RX-LED, language, opening picture, touch calibration,
+  screen capture, keyboard layout, Bluetooth, power save, weather alert, meter peak-hold,
+  reset/clone/firmware, memo pad, radio-SD recording/logging. These are radio-hardware or
+  display/UX settings with no CI-V hook (or no meaning for a PC duplicate). Where the app
+  already provides a **better** equivalent (its own remote, recorder, logger, TTS, backup),
+  the row is **OURS**, not a gap.
+
+## Per-radio summary
+
+- **IC-7300** (HF/6m, AC): shares the entire core CI-V set. Gaps = the shared gaps above
+  (RIT, tuner, scan, scope-set, DTCS, filter shape/notch width, tone control, band-stacking,
+  the 1A 05 tree). No DV/GPS/Bluetooth/WLAN/battery; no network remote.
+- **IC-7300MK2**: same as the 7300 **plus a wired Network remote** (we cover remote our own way).
+  Same shared gaps. Meter Vd/Id scaling differs (already handled, model-aware).
+- **IC-705**: the superset — all shared gaps **plus** the 705-only gaps (DV Set group, repeater
+  list / DR, GPS memory/alarm). DV, GPS/D-PRS, and battery are already DONE; Bluetooth/WLAN are
+  LOCAL/OURS.

@@ -1,0 +1,4078 @@
+{
+ "model": "IC-7300MK2",
+ "civAddress": "0xB6",
+ "command": "1A 05",
+ "source": "IC-7300MK2 CI-V Reference (command 1A 05 SET-menu table)",
+ "note": "Machine-extracted from the CI-V reference table and spot-verified against the rendered pages (never-guess). Command bytes/type/range are grounded; category is grouped from each item's own setting name; a few names are the radio's own verbose wording. See setitems-extract/README.md.",
+ "activeCount": 110,
+ "totalCount": 223,
+ "items": [
+  {
+   "item": "0009",
+   "itemHi": "0x00",
+   "itemLo": "0x09",
+   "category": "Tone Control/TBW",
+   "subpath": "RX > FM",
+   "name": "RX Tone",
+   "type": "signed",
+   "range": [
+    -5,
+    5
+   ],
+   "options": {
+    "0": "-5 ~ 10=+5"
+   },
+   "dataRaw": "00 ~ 10",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 7
+  },
+  {
+   "item": "0010",
+   "itemHi": "0x00",
+   "itemLo": "0x10",
+   "category": "Tone Control/TBW",
+   "subpath": "RX > CW",
+   "name": "RX HPF/LPF",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 20.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 7
+  },
+  {
+   "item": "0011",
+   "itemHi": "0x00",
+   "itemLo": "0x11",
+   "category": "Tone Control/TBW",
+   "subpath": "RX > RTTY",
+   "name": "RX HPF/LPF",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 20.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 7
+  },
+  {
+   "item": "0012",
+   "itemHi": "0x00",
+   "itemLo": "0x12",
+   "category": "Tone Control/TBW",
+   "subpath": "TX > SSB",
+   "name": "TX Tone",
+   "type": "signed",
+   "range": [
+    -5,
+    5
+   ],
+   "options": {
+    "0": "-5 ~ 10=+5"
+   },
+   "dataRaw": "00 ~ 10",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 7
+  },
+  {
+   "item": "0013",
+   "itemHi": "0x00",
+   "itemLo": "0x13",
+   "category": "Tone Control/TBW",
+   "subpath": "TX > SSB",
+   "name": "TX Tone",
+   "type": "signed",
+   "range": [
+    -5,
+    5
+   ],
+   "options": {
+    "0": "-5 ~ 10=+5"
+   },
+   "dataRaw": "00 ~ 10",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 7
+  },
+  {
+   "item": "0014",
+   "itemHi": "0x00",
+   "itemLo": "0x14",
+   "category": "Tone Control/TBW",
+   "subpath": "TX > SSB",
+   "name": "TBW",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 20.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 7
+  },
+  {
+   "item": "0015",
+   "itemHi": "0x00",
+   "itemLo": "0x15",
+   "category": "Tone Control/TBW",
+   "subpath": "TX > SSB",
+   "name": "TBW",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 20.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 7
+  },
+  {
+   "item": "0016",
+   "itemHi": "0x00",
+   "itemLo": "0x16",
+   "category": "Tone Control/TBW",
+   "subpath": "TX > SSB",
+   "name": "TBW",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 20.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 7
+  },
+  {
+   "item": "0017",
+   "itemHi": "0x00",
+   "itemLo": "0x17",
+   "category": "Tone Control/TBW",
+   "subpath": "TX > SSB-D",
+   "name": "TBW",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 20.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 7
+  },
+  {
+   "item": "0018",
+   "itemHi": "0x00",
+   "itemLo": "0x18",
+   "category": "Tone Control/TBW",
+   "subpath": "TX > AM",
+   "name": "TX Tone",
+   "type": "signed",
+   "range": [
+    -5,
+    5
+   ],
+   "options": {
+    "0": "-5 ~ 10=+5"
+   },
+   "dataRaw": "00 ~ 10",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 7
+  },
+  {
+   "item": "0019",
+   "itemHi": "0x00",
+   "itemLo": "0x19",
+   "category": "Tone Control/TBW",
+   "subpath": "TX > AM",
+   "name": "TX Tone",
+   "type": "signed",
+   "range": [
+    -5,
+    5
+   ],
+   "options": {
+    "0": "-5 ~ 10=+5"
+   },
+   "dataRaw": "00 ~ 10",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 7
+  },
+  {
+   "item": "0020",
+   "itemHi": "0x00",
+   "itemLo": "0x20",
+   "category": "Tone Control/TBW",
+   "subpath": "TX > FM",
+   "name": "TX Tone",
+   "type": "signed",
+   "range": [
+    -5,
+    5
+   ],
+   "options": {
+    "0": "-5 ~ 10=+5"
+   },
+   "dataRaw": "00 ~ 10",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 7
+  },
+  {
+   "item": "0021",
+   "itemHi": "0x00",
+   "itemLo": "0x21",
+   "category": "Tone Control/TBW",
+   "subpath": "TX > FM",
+   "name": "TX Tone",
+   "type": "signed",
+   "range": [
+    -5,
+    5
+   ],
+   "options": {
+    "0": "-5 ~ 10=+5"
+   },
+   "dataRaw": "00 ~ 10",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 7
+  },
+  {
+   "item": "0022",
+   "itemHi": "0x00",
+   "itemLo": "0x22",
+   "category": "Function",
+   "subpath": null,
+   "name": "Beep Level",
+   "type": "level",
+   "range": [
+    0,
+    255
+   ],
+   "options": {
+    "0": "Minimum ~ 02 55=Maximum"
+   },
+   "dataRaw": "00 00 ~ 02 55",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 7
+  },
+  {
+   "item": "0023",
+   "itemHi": "0x00",
+   "itemLo": "0x23",
+   "category": "Function",
+   "subpath": null,
+   "name": "Beep Level Limit",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 7
+  },
+  {
+   "item": "0024",
+   "itemHi": "0x00",
+   "itemLo": "0x24",
+   "category": "Function",
+   "subpath": null,
+   "name": "Beep",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 7
+  },
+  {
+   "item": "0025",
+   "itemHi": "0x00",
+   "itemLo": "0x25",
+   "category": "Function",
+   "subpath": null,
+   "name": "Band Edge Beep",
+   "type": "enum",
+   "range": [
+    0,
+    3
+   ],
+   "options": {
+    "0": "OFF01=ON",
+    "2": "ON",
+    "3": "ON"
+   },
+   "dataRaw": "00 ~ 03",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 7
+  },
+  {
+   "item": "0026",
+   "itemHi": "0x00",
+   "itemLo": "0x26",
+   "category": "Function",
+   "subpath": null,
+   "name": "RF/SQL Control",
+   "type": "enum",
+   "range": [
+    0,
+    2
+   ],
+   "options": {
+    "0": "Auto",
+    "1": "SQL",
+    "2": "RF+SQL"
+   },
+   "dataRaw": "00 ~ 02",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 7
+  },
+  {
+   "item": "0027",
+   "itemHi": "0x00",
+   "itemLo": "0x27",
+   "category": "Connectors",
+   "subpath": null,
+   "name": "Cancel CI-VRemote Set Levels",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "All Volume Levels",
+    "1": "Operated Volume Level"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 7
+  },
+  {
+   "item": "0028",
+   "itemHi": "0x00",
+   "itemLo": "0x28",
+   "category": "Function",
+   "subpath": null,
+   "name": "MF Band ATT",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 7
+  },
+  {
+   "item": "0029",
+   "itemHi": "0x00",
+   "itemLo": "0x29",
+   "category": "Function",
+   "subpath": "TX Delay > HF",
+   "name": "TX Delay",
+   "type": "enum",
+   "range": [
+    0,
+    5
+   ],
+   "options": {
+    "0": "OFF",
+    "1": "10 ms",
+    "2": "15 ms",
+    "3": "20 ms",
+    "4": "25 ms",
+    "5": "30 ms"
+   },
+   "dataRaw": "00 ~ 05",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 7
+  },
+  {
+   "item": "0030",
+   "itemHi": "0x00",
+   "itemLo": "0x30",
+   "category": "Function",
+   "subpath": "TX Delay > 50M",
+   "name": "TX Delay",
+   "type": "enum",
+   "range": [
+    0,
+    5
+   ],
+   "options": {
+    "0": "OFF",
+    "1": "10 ms",
+    "2": "15 ms",
+    "3": "20 ms",
+    "4": "25 ms",
+    "5": "30 ms"
+   },
+   "dataRaw": "00 ~ 05",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 7
+  },
+  {
+   "item": "0031",
+   "itemHi": "0x00",
+   "itemLo": "0x31",
+   "category": "Function",
+   "subpath": "TX Delay > 70M",
+   "name": "TX Delay",
+   "type": "enum",
+   "range": [
+    0,
+    5
+   ],
+   "options": {
+    "0": "OFF",
+    "1": "10 ms",
+    "2": "15 ms",
+    "3": "20 ms",
+    "4": "25 ms",
+    "5": "30 ms"
+   },
+   "dataRaw": "00 ~ 05",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 7
+  },
+  {
+   "item": "0032",
+   "itemHi": "0x00",
+   "itemLo": "0x32",
+   "category": "Connectors",
+   "subpath": null,
+   "name": "Time-Out Timer",
+   "type": "enum",
+   "range": [
+    0,
+    5
+   ],
+   "options": {
+    "0": "OFF",
+    "1": "3 min",
+    "2": "5 min",
+    "3": "10 min",
+    "4": "20 min",
+    "5": "30 min"
+   },
+   "dataRaw": "00 ~ 05",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 7
+  },
+  {
+   "item": "0033",
+   "itemHi": "0x00",
+   "itemLo": "0x33",
+   "category": "Function",
+   "subpath": "SPLIT",
+   "name": "Quick SPLIT",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 7
+  },
+  {
+   "item": "0034",
+   "itemHi": "0x00",
+   "itemLo": "0x34",
+   "category": "Function",
+   "subpath": "SPLIT",
+   "name": "FM SPLIT Offset",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 20.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 7
+  },
+  {
+   "item": "0035",
+   "itemHi": "0x00",
+   "itemLo": "0x35",
+   "category": "Function",
+   "subpath": "SPLIT",
+   "name": "FM SPLIT Offset",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 20.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 7
+  },
+  {
+   "item": "0036",
+   "itemHi": "0x00",
+   "itemLo": "0x36",
+   "category": "Function",
+   "subpath": "SPLIT",
+   "name": "SPLIT LOCK",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 7
+  },
+  {
+   "item": "0037",
+   "itemHi": "0x00",
+   "itemLo": "0x37",
+   "category": "Function",
+   "subpath": "Tuner",
+   "name": "[TUNER] Switch",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "Manual",
+    "1": "Auto"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 8
+  },
+  {
+   "item": "0038",
+   "itemHi": "0x00",
+   "itemLo": "0x38",
+   "category": "Function",
+   "subpath": "Tuner",
+   "name": "PTT Start",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 8
+  },
+  {
+   "item": "0039",
+   "itemHi": "0x00",
+   "itemLo": "0x39",
+   "category": "Function",
+   "subpath": null,
+   "name": "RTTY MarkFrequency",
+   "type": "enum",
+   "range": [
+    0,
+    2
+   ],
+   "options": {
+    "0": "1275 Hz",
+    "1": "1615 Hz",
+    "2": "2125 Hz"
+   },
+   "dataRaw": "00 ~ 02",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 8
+  },
+  {
+   "item": "0040",
+   "itemHi": "0x00",
+   "itemLo": "0x40",
+   "category": "Function",
+   "subpath": null,
+   "name": "RTTY Shift Width",
+   "type": "enum",
+   "range": [
+    0,
+    2
+   ],
+   "options": {
+    "0": "170 Hz",
+    "1": "200 Hz",
+    "2": "425 Hz"
+   },
+   "dataRaw": "00 ~ 02",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 8
+  },
+  {
+   "item": "0041",
+   "itemHi": "0x00",
+   "itemLo": "0x41",
+   "category": "Function",
+   "subpath": null,
+   "name": "RTTY KeyingPolarity",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "Normal",
+    "1": "Reverse"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 8
+  },
+  {
+   "item": "0042",
+   "itemHi": "0x00",
+   "itemLo": "0x42",
+   "category": "Function",
+   "subpath": "SPEECH",
+   "name": "SPEECHLanguage",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "English",
+    "1": "Japanese"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 8
+  },
+  {
+   "item": "0043",
+   "itemHi": "0x00",
+   "itemLo": "0x43",
+   "category": "Function",
+   "subpath": "SPEECH",
+   "name": "SPEECH Speed",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "1": "Fast"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 8
+  },
+  {
+   "item": "0044",
+   "itemHi": "0x00",
+   "itemLo": "0x44",
+   "category": "Function",
+   "subpath": "SPEECH",
+   "name": "S-Level SPEECH",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 8
+  },
+  {
+   "item": "0045",
+   "itemHi": "0x00",
+   "itemLo": "0x45",
+   "category": "Function",
+   "subpath": "SPEECH",
+   "name": "MODE SPEECH",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 8
+  },
+  {
+   "item": "0046",
+   "itemHi": "0x00",
+   "itemLo": "0x46",
+   "category": "Function",
+   "subpath": "SPEECH",
+   "name": "SPEECH Level",
+   "type": "level",
+   "range": [
+    0,
+    255
+   ],
+   "options": {
+    "0": "0% ~ 02 55=100%"
+   },
+   "dataRaw": "00 00 ~ 02 55",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 8
+  },
+  {
+   "item": "0047",
+   "itemHi": "0x00",
+   "itemLo": "0x47",
+   "category": "Function",
+   "subpath": null,
+   "name": "[SPEECH/LOCK]Switch",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "SPEECH/LOCK",
+    "1": "LOCK/SPEECH"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 8
+  },
+  {
+   "item": "0048",
+   "itemHi": "0x00",
+   "itemLo": "0x48",
+   "category": "Function",
+   "subpath": null,
+   "name": "Lock Function",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "MAIN DIAL",
+    "1": "PANEL"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 8
+  },
+  {
+   "item": "0049",
+   "itemHi": "0x00",
+   "itemLo": "0x49",
+   "category": "Function",
+   "subpath": null,
+   "name": "Memo PadQuantity",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "5 ch",
+    "1": "10 ch"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 8
+  },
+  {
+   "item": "0050",
+   "itemHi": "0x00",
+   "itemLo": "0x50",
+   "category": "Function",
+   "subpath": null,
+   "name": "MAIN DIAL AutoTS",
+   "type": "enum",
+   "range": [
+    0,
+    2
+   ],
+   "options": {
+    "0": "OFF",
+    "1": "Low",
+    "2": "High"
+   },
+   "dataRaw": "00 ~ 02",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 8
+  },
+  {
+   "item": "0051",
+   "itemHi": "0x00",
+   "itemLo": "0x51",
+   "category": "Function",
+   "subpath": null,
+   "name": "MIC Up/DownSpeed",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "Slow",
+    "1": "Fast"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 8
+  },
+  {
+   "item": "0052",
+   "itemHi": "0x00",
+   "itemLo": "0x52",
+   "category": "Function",
+   "subpath": null,
+   "name": "Quick RIT/∂TXClear",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 8
+  },
+  {
+   "item": "0053",
+   "itemHi": "0x00",
+   "itemLo": "0x53",
+   "category": "Function",
+   "subpath": null,
+   "name": "[NOTCH] Switch",
+   "type": "enum",
+   "range": [
+    0,
+    2
+   ],
+   "options": {
+    "0": "Auto",
+    "1": "Manual",
+    "2": "Auto/Manual"
+   },
+   "dataRaw": "00 ~ 02",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 8
+  },
+  {
+   "item": "0054",
+   "itemHi": "0x00",
+   "itemLo": "0x54",
+   "category": "Function",
+   "subpath": null,
+   "name": "[NOTCH] Switch",
+   "type": "enum",
+   "range": [
+    0,
+    2
+   ],
+   "options": {
+    "0": "Auto",
+    "1": "Manual",
+    "2": "Auto/Manual"
+   },
+   "dataRaw": "00 ~ 02",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 8
+  },
+  {
+   "item": "0055",
+   "itemHi": "0x00",
+   "itemLo": "0x55",
+   "category": "Function",
+   "subpath": null,
+   "name": "SSB/CWSynchronous Tuning",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 8
+  },
+  {
+   "item": "0056",
+   "itemHi": "0x00",
+   "itemLo": "0x56",
+   "category": "Connectors",
+   "subpath": null,
+   "name": "CW Normal Side",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "LSB",
+    "1": "USB"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 8
+  },
+  {
+   "item": "0057",
+   "itemHi": "0x00",
+   "itemLo": "0x57",
+   "category": "Function",
+   "subpath": "Front Key Customize",
+   "name": "[VOX/BK-IN]",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 21.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 8
+  },
+  {
+   "item": "0058",
+   "itemHi": "0x00",
+   "itemLo": "0x58",
+   "category": "Function",
+   "subpath": "Front Key Customize",
+   "name": "[AUTOTUNE]",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 23.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 8
+  },
+  {
+   "item": "0059",
+   "itemHi": "0x00",
+   "itemLo": "0x59",
+   "category": "Function",
+   "subpath": "Front Key Customize",
+   "name": "[]",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 21.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 8
+  },
+  {
+   "item": "0060",
+   "itemHi": "0x00",
+   "itemLo": "0x60",
+   "category": "Function",
+   "subpath": "Front Key Customize",
+   "name": "[]",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 21.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 8
+  },
+  {
+   "item": "0061",
+   "itemHi": "0x00",
+   "itemLo": "0x61",
+   "category": "Function",
+   "subpath": "MIC Key Customize",
+   "name": "[UP]",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 21.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 8
+  },
+  {
+   "item": "0062",
+   "itemHi": "0x00",
+   "itemLo": "0x62",
+   "category": "Function",
+   "subpath": "MIC Key Customize",
+   "name": "[DN]",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 21.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 8
+  },
+  {
+   "item": "0063",
+   "itemHi": "0x00",
+   "itemLo": "0x63",
+   "category": "Display",
+   "subpath": null,
+   "name": "Screen Capture[POWER] SW",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 8
+  },
+  {
+   "item": "0064",
+   "itemHi": "0x00",
+   "itemLo": "0x64",
+   "category": "Display",
+   "subpath": null,
+   "name": "Screen CaptureFile Type",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "PNG",
+    "1": "BMP"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 8
+  },
+  {
+   "item": "0065",
+   "itemHi": "0x00",
+   "itemLo": "0x65",
+   "category": "Connectors",
+   "subpath": null,
+   "name": "Keyboard Type",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "Ten-key",
+    "1": "Full Keyboard"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 8
+  },
+  {
+   "item": "0066",
+   "itemHi": "0x00",
+   "itemLo": "0x66",
+   "category": "Connectors",
+   "subpath": null,
+   "name": "Full KeyboardLayout",
+   "type": "enum",
+   "range": [
+    0,
+    2
+   ],
+   "options": {
+    "0": "English",
+    "1": "German",
+    "2": "French"
+   },
+   "dataRaw": "00 ~ 02",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 8
+  },
+  {
+   "item": "0067",
+   "itemHi": "0x00",
+   "itemLo": "0x67",
+   "category": "Function",
+   "subpath": null,
+   "name": "Calibration Marker",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 8
+  },
+  {
+   "item": "0068",
+   "itemHi": "0x00",
+   "itemLo": "0x68",
+   "category": "Function",
+   "subpath": null,
+   "name": "REF Adjust",
+   "type": "level",
+   "range": [
+    0,
+    255
+   ],
+   "options": {
+    "0": "0%",
+    "55": "100%"
+   },
+   "dataRaw": "00 00 ~ 02 55",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 8
+  },
+  {
+   "item": "0069",
+   "itemHi": "0x00",
+   "itemLo": "0x69",
+   "category": "Function",
+   "subpath": "USB AF/IF Output",
+   "name": "Output Select",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "AF",
+    "1": "IF"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 8
+  },
+  {
+   "item": "0070",
+   "itemHi": "0x00",
+   "itemLo": "0x70",
+   "category": "Connectors",
+   "subpath": "USB AF/IF Output",
+   "name": "AF Output Level",
+   "type": "level",
+   "range": [
+    0,
+    255
+   ],
+   "options": {
+    "0": "0% ~ 02 55=100%"
+   },
+   "dataRaw": "00 00 ~ 02 55",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 8
+  },
+  {
+   "item": "0071",
+   "itemHi": "0x00",
+   "itemLo": "0x71",
+   "category": "Function",
+   "subpath": "USB AF/IF Output",
+   "name": "AF SQL",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 8
+  },
+  {
+   "item": "0072",
+   "itemHi": "0x00",
+   "itemLo": "0x72",
+   "category": "Function",
+   "subpath": "USB AF/IF Output",
+   "name": "AF Beep/Speech...Output",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 8
+  },
+  {
+   "item": "0073",
+   "itemHi": "0x00",
+   "itemLo": "0x73",
+   "category": "Connectors",
+   "subpath": "USB AF/IF Output",
+   "name": "IF Output Level",
+   "type": "level",
+   "range": [
+    0,
+    255
+   ],
+   "options": {
+    "0": "0% ~ 02 55=100%"
+   },
+   "dataRaw": "00 00 ~ 02 55",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 8
+  },
+  {
+   "item": "0074",
+   "itemHi": "0x00",
+   "itemLo": "0x74",
+   "category": "Function",
+   "subpath": "ACC AF/IF Output",
+   "name": "Output Select",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "AF",
+    "1": "IF"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 9
+  },
+  {
+   "item": "0075",
+   "itemHi": "0x00",
+   "itemLo": "0x75",
+   "category": "Connectors",
+   "subpath": "ACC AF/IF Output",
+   "name": "AF Output Level",
+   "type": "level",
+   "range": [
+    0,
+    255
+   ],
+   "options": {
+    "0": "0% ~ 02 55=100%"
+   },
+   "dataRaw": "00 00 ~ 02 55",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 9
+  },
+  {
+   "item": "0076",
+   "itemHi": "0x00",
+   "itemLo": "0x76",
+   "category": "Function",
+   "subpath": "ACC AF/IF Output",
+   "name": "AF SQL",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 9
+  },
+  {
+   "item": "0077",
+   "itemHi": "0x00",
+   "itemLo": "0x77",
+   "category": "Function",
+   "subpath": "ACC AF/IF Output",
+   "name": "AF Beep/Speech...Output",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 9
+  },
+  {
+   "item": "0078",
+   "itemHi": "0x00",
+   "itemLo": "0x78",
+   "category": "Connectors",
+   "subpath": "ACC AF/IF Output",
+   "name": "IF Output Level",
+   "type": "level",
+   "range": [
+    0,
+    255
+   ],
+   "options": {
+    "0": "0% ~ 02 55=100%"
+   },
+   "dataRaw": "00 00 ~ 02 55",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 9
+  },
+  {
+   "item": "0079",
+   "itemHi": "0x00",
+   "itemLo": "0x79",
+   "category": "Function",
+   "subpath": "LAN AF/IF Output",
+   "name": "Output Select",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "AF",
+    "1": "IF"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 9
+  },
+  {
+   "item": "0080",
+   "itemHi": "0x00",
+   "itemLo": "0x80",
+   "category": "Function",
+   "subpath": "LAN AF/IF Output",
+   "name": "AF SQL",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 9
+  },
+  {
+   "item": "0081",
+   "itemHi": "0x00",
+   "itemLo": "0x81",
+   "category": "Connectors",
+   "subpath": "MOD Input",
+   "name": "USB MOD Level",
+   "type": "level",
+   "range": [
+    0,
+    255
+   ],
+   "options": {
+    "0": "0% ~ 02 55=100%"
+   },
+   "dataRaw": "00 00 ~ 02 55",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 9
+  },
+  {
+   "item": "0082",
+   "itemHi": "0x00",
+   "itemLo": "0x82",
+   "category": "Connectors",
+   "subpath": "MOD Input",
+   "name": "ACC MOD Level",
+   "type": "level",
+   "range": [
+    0,
+    255
+   ],
+   "options": {
+    "0": "0% ~ 02 55=100%"
+   },
+   "dataRaw": "00 00 ~ 02 55",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 9
+  },
+  {
+   "item": "0083",
+   "itemHi": "0x00",
+   "itemLo": "0x83",
+   "category": "Connectors",
+   "subpath": "MOD Input",
+   "name": "LAN MOD Level",
+   "type": "level",
+   "range": [
+    0,
+    255
+   ],
+   "options": {
+    "0": "0% ~ 02 55=100%"
+   },
+   "dataRaw": "00 00 ~ 02 55",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 9
+  },
+  {
+   "item": "0084",
+   "itemHi": "0x00",
+   "itemLo": "0x84",
+   "category": "Connectors",
+   "subpath": "MOD Input",
+   "name": "DATA OFF MOD",
+   "type": "enum",
+   "range": [
+    0,
+    5
+   ],
+   "options": {
+    "0": "MIC",
+    "1": "USB",
+    "2": "ACC",
+    "3": "MIC",
+    "4": "MIC",
+    "5": "LAN"
+   },
+   "dataRaw": "00 ~ 05",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 9
+  },
+  {
+   "item": "0085",
+   "itemHi": "0x00",
+   "itemLo": "0x85",
+   "category": "Connectors",
+   "subpath": "MOD Input",
+   "name": "DATA MOD",
+   "type": "enum",
+   "range": [
+    0,
+    5
+   ],
+   "options": {
+    "0": "MIC",
+    "1": "USB",
+    "2": "ACC",
+    "3": "MIC",
+    "4": "MIC",
+    "5": "LAN"
+   },
+   "dataRaw": "00 ~ 05",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 9
+  },
+  {
+   "item": "0086",
+   "itemHi": "0x00",
+   "itemLo": "0x86",
+   "category": "Function",
+   "subpath": "External Keypad",
+   "name": "VOICE",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 9
+  },
+  {
+   "item": "0087",
+   "itemHi": "0x00",
+   "itemLo": "0x87",
+   "category": "CW-KEY Set",
+   "subpath": "External Keypad",
+   "name": "KEYER",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 9
+  },
+  {
+   "item": "0088",
+   "itemHi": "0x00",
+   "itemLo": "0x88",
+   "category": "Function",
+   "subpath": "External Keypad",
+   "name": "RTTY",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 9
+  },
+  {
+   "item": "0089",
+   "itemHi": "0x00",
+   "itemLo": "0x89",
+   "category": "Connectors",
+   "subpath": "CI-V",
+   "name": "CI-V Transceive",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 9
+  },
+  {
+   "item": "0090",
+   "itemHi": "0x00",
+   "itemLo": "0x90",
+   "category": "Connectors",
+   "subpath": "CI-V",
+   "name": "USB/LAN→REMOTE TransceiveAddress",
+   "type": "other",
+   "range": null,
+   "options": {
+    "0": "00h ~ 02 23=DFh"
+   },
+   "dataRaw": "00 00 ~ 02 23",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 9
+  },
+  {
+   "item": "0091",
+   "itemHi": "0x00",
+   "itemLo": "0x91",
+   "category": "Connectors",
+   "subpath": "CI-V",
+   "name": "CI-V Output",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 9
+  },
+  {
+   "item": "0092",
+   "itemHi": "0x00",
+   "itemLo": "0x92",
+   "category": "Connectors",
+   "subpath": "CI-V",
+   "name": "CI-V USB",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 9
+  },
+  {
+   "item": "0093",
+   "itemHi": "0x00",
+   "itemLo": "0x93",
+   "category": "Connectors",
+   "subpath": "CI-V",
+   "name": "CI-V USB",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 9
+  },
+  {
+   "item": "0094",
+   "itemHi": "0x00",
+   "itemLo": "0x94",
+   "category": "Connectors",
+   "subpath": null,
+   "name": "USB",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "RTTY Decode",
+    "1": "CI-V"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 9
+  },
+  {
+   "item": "0095",
+   "itemHi": "0x00",
+   "itemLo": "0x95",
+   "category": "Function",
+   "subpath": null,
+   "name": "SEND RelayOutput",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 9
+  },
+  {
+   "item": "0096",
+   "itemHi": "0x00",
+   "itemLo": "0x96",
+   "category": "Connectors",
+   "subpath": "USB SEND/Keying",
+   "name": "the USB SEND",
+   "type": "enum",
+   "range": [
+    0,
+    4
+   ],
+   "options": {
+    "0": "OFF",
+    "1": "USB",
+    "2": "USB",
+    "3": "USB",
+    "4": "USB"
+   },
+   "dataRaw": "00 ~ 04",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 9
+  },
+  {
+   "item": "0097",
+   "itemHi": "0x00",
+   "itemLo": "0x97",
+   "category": "Connectors",
+   "subpath": "USB SEND/Keying",
+   "name": "USB Keying",
+   "type": "enum",
+   "range": [
+    0,
+    4
+   ],
+   "options": {
+    "0": "OFF",
+    "1": "USB",
+    "2": "USB",
+    "3": "USB",
+    "4": "USB"
+   },
+   "dataRaw": "00 ~ 04",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 9
+  },
+  {
+   "item": "0098",
+   "itemHi": "0x00",
+   "itemLo": "0x98",
+   "category": "Connectors",
+   "subpath": "USB SEND/Keying",
+   "name": "USB Keying",
+   "type": "enum",
+   "range": [
+    0,
+    4
+   ],
+   "options": {
+    "0": "OFF",
+    "1": "USB",
+    "2": "USB",
+    "3": "USB",
+    "4": "USB"
+   },
+   "dataRaw": "00 ~ 04",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 9
+  },
+  {
+   "item": "0099",
+   "itemHi": "0x00",
+   "itemLo": "0x99",
+   "category": "Connectors",
+   "subpath": null,
+   "name": "PTT Port Function",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "PTT Input",
+    "1": "PTT Input + SEND Output"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 10
+  },
+  {
+   "item": "0100",
+   "itemHi": "0x01",
+   "itemLo": "0x00",
+   "category": "Connectors",
+   "subpath": null,
+   "name": "DHCP",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 10
+  },
+  {
+   "item": "0101",
+   "itemHi": "0x01",
+   "itemLo": "0x01",
+   "category": "Connectors",
+   "subpath": null,
+   "name": "IP Address",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 21.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 10
+  },
+  {
+   "item": "0102",
+   "itemHi": "0x01",
+   "itemLo": "0x02",
+   "category": "Connectors",
+   "subpath": null,
+   "name": "s the IP address obtained byDHCP",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 21.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 10
+  },
+  {
+   "item": "0103",
+   "itemHi": "0x01",
+   "itemLo": "0x03",
+   "category": "Connectors",
+   "subpath": null,
+   "name": "Subnet Mask",
+   "type": "enum",
+   "range": [
+    0,
+    30
+   ],
+   "options": {
+    "1": "128.0.0.0",
+    "30": "255.255.255.252"
+   },
+   "dataRaw": "01 ~ 30",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 10
+  },
+  {
+   "item": "0104",
+   "itemHi": "0x01",
+   "itemLo": "0x04",
+   "category": "Connectors",
+   "subpath": null,
+   "name": "Default Gateway",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 21.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 10
+  },
+  {
+   "item": "0105",
+   "itemHi": "0x01",
+   "itemLo": "0x05",
+   "category": "Connectors",
+   "subpath": null,
+   "name": "Primary DNSServer",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 21.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 10
+  },
+  {
+   "item": "0106",
+   "itemHi": "0x01",
+   "itemLo": "0x06",
+   "category": "Connectors",
+   "subpath": null,
+   "name": "Secondary DNSServer",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 21.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 10
+  },
+  {
+   "item": "0107",
+   "itemHi": "0x01",
+   "itemLo": "0x07",
+   "category": "Connectors",
+   "subpath": null,
+   "name": "Network Name",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 18.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 10
+  },
+  {
+   "item": "0108",
+   "itemHi": "0x01",
+   "itemLo": "0x08",
+   "category": "Connectors",
+   "subpath": "Remote Settings",
+   "name": "Network Control",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 10
+  },
+  {
+   "item": "0109",
+   "itemHi": "0x01",
+   "itemLo": "0x09",
+   "category": "Function",
+   "subpath": "Remote Settings",
+   "name": "Power OFF",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "Only Shutdown",
+    "1": "Standby/Shutdown"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 10
+  },
+  {
+   "item": "0110",
+   "itemHi": "0x01",
+   "itemLo": "0x10",
+   "category": "Function",
+   "subpath": "Remote Settings",
+   "name": "Control Port",
+   "type": "other",
+   "range": null,
+   "options": {
+    "1": "1 ~ 06 55 35=65535"
+   },
+   "dataRaw": "00 00 01 ~06 55 35",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 10
+  },
+  {
+   "item": "0111",
+   "itemHi": "0x01",
+   "itemLo": "0x11",
+   "category": "Function",
+   "subpath": "Remote Settings",
+   "name": "Serial Port",
+   "type": "other",
+   "range": null,
+   "options": {
+    "1": "1 ~ 06 55 35=65535"
+   },
+   "dataRaw": "00 00 01 ~06 55 35",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 10
+  },
+  {
+   "item": "0112",
+   "itemHi": "0x01",
+   "itemLo": "0x12",
+   "category": "Function",
+   "subpath": "Remote Settings",
+   "name": "Audio Port",
+   "type": "other",
+   "range": null,
+   "options": {
+    "1": "1 ~ 06 55 35=65535"
+   },
+   "dataRaw": "00 00 01 ~06 55 35",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 10
+  },
+  {
+   "item": "0113",
+   "itemHi": "0x01",
+   "itemLo": "0x13",
+   "category": "Function",
+   "subpath": "Remote Settings",
+   "name": "Internet AccessLine",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "FTTH",
+    "1": "ADSL/CATV"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 10
+  },
+  {
+   "item": "0114",
+   "itemHi": "0x01",
+   "itemLo": "0x14",
+   "category": "Connectors",
+   "subpath": "Remote Settings",
+   "name": "the Network RadioName",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 18.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 10
+  },
+  {
+   "item": "0115",
+   "itemHi": "0x01",
+   "itemLo": "0x15",
+   "category": "Display",
+   "subpath": null,
+   "name": "LCD Backlight",
+   "type": "level",
+   "range": [
+    0,
+    255
+   ],
+   "options": {
+    "0": "0% ~ 02 55=100%"
+   },
+   "dataRaw": "00 00 ~ 02 55",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 10
+  },
+  {
+   "item": "0116",
+   "itemHi": "0x01",
+   "itemLo": "0x16",
+   "category": "Display",
+   "subpath": null,
+   "name": "Display Type",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "A",
+    "1": "B"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 10
+  },
+  {
+   "item": "0117",
+   "itemHi": "0x01",
+   "itemLo": "0x17",
+   "category": "Display",
+   "subpath": null,
+   "name": "Display Font",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "Square",
+    "1": "Round"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 10
+  },
+  {
+   "item": "0118",
+   "itemHi": "0x01",
+   "itemLo": "0x18",
+   "category": "Display",
+   "subpath": null,
+   "name": "Meter Peak Hold",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 10
+  },
+  {
+   "item": "0119",
+   "itemHi": "0x01",
+   "itemLo": "0x19",
+   "category": "Function",
+   "subpath": null,
+   "name": "Memory Name",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 10
+  },
+  {
+   "item": "0120",
+   "itemHi": "0x01",
+   "itemLo": "0x20",
+   "category": "Function",
+   "subpath": null,
+   "name": "MN-Q Popup",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 10
+  },
+  {
+   "item": "0121",
+   "itemHi": "0x01",
+   "itemLo": "0x21",
+   "category": "Function",
+   "subpath": null,
+   "name": "BW Popup",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 10
+  },
+  {
+   "item": "0122",
+   "itemHi": "0x01",
+   "itemLo": "0x22",
+   "category": "Function",
+   "subpath": null,
+   "name": "BW Popup",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 10
+  },
+  {
+   "item": "0123",
+   "itemHi": "0x01",
+   "itemLo": "0x23",
+   "category": "Display",
+   "subpath": null,
+   "name": "Screen Saver",
+   "type": "enum",
+   "range": [
+    0,
+    3
+   ],
+   "options": {
+    "0": "OFF",
+    "1": "15 minutes",
+    "2": "30 minutes",
+    "3": "60 minutes"
+   },
+   "dataRaw": "00 ~ 03",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 10
+  },
+  {
+   "item": "0124",
+   "itemHi": "0x01",
+   "itemLo": "0x24",
+   "category": "Connectors",
+   "subpath": "External Display",
+   "name": "External Display",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 11
+  },
+  {
+   "item": "0125",
+   "itemHi": "0x01",
+   "itemLo": "0x25",
+   "category": "Function",
+   "subpath": "External Display",
+   "name": "Resolution",
+   "type": "enum",
+   "range": [
+    0,
+    2
+   ],
+   "options": {
+    "0": "640x480",
+    "1": "1024x768",
+    "2": "1280x720"
+   },
+   "dataRaw": "00 ~ 02",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 11
+  },
+  {
+   "item": "0126",
+   "itemHi": "0x01",
+   "itemLo": "0x26",
+   "category": "Function",
+   "subpath": "External Display",
+   "name": "Audio Output",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 11
+  },
+  {
+   "item": "0127",
+   "itemHi": "0x01",
+   "itemLo": "0x27",
+   "category": "Function",
+   "subpath": null,
+   "name": "Opening Message",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 11
+  },
+  {
+   "item": "0128",
+   "itemHi": "0x01",
+   "itemLo": "0x28",
+   "category": "Function",
+   "subpath": null,
+   "name": "My Call",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 18.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 11
+  },
+  {
+   "item": "0129",
+   "itemHi": "0x01",
+   "itemLo": "0x29",
+   "category": "Function",
+   "subpath": null,
+   "name": "Power ON Check",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 11
+  },
+  {
+   "item": "0130",
+   "itemHi": "0x01",
+   "itemLo": "0x30",
+   "category": "Display",
+   "subpath": null,
+   "name": "Display Language",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "English",
+    "1": "Japanese"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 11
+  },
+  {
+   "item": "0131",
+   "itemHi": "0x01",
+   "itemLo": "0x31",
+   "category": "Function",
+   "subpath": null,
+   "name": "System Language",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "English",
+    "1": "Japanese"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 11
+  },
+  {
+   "item": "0132",
+   "itemHi": "0x01",
+   "itemLo": "0x32",
+   "category": "Function",
+   "subpath": "Date/Time",
+   "name": "Date",
+   "type": "other",
+   "range": null,
+   "options": {
+    "1": "2020/01/01 ~20 99 12 31=2099/12/31"
+   },
+   "dataRaw": "20 20 01 01 ~20 99 12 31",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 11
+  },
+  {
+   "item": "0133",
+   "itemHi": "0x01",
+   "itemLo": "0x33",
+   "category": "Function",
+   "subpath": "Date/Time",
+   "name": "Time",
+   "type": "other",
+   "range": null,
+   "options": {
+    "0": "00:00 ~ 23 59=23:59"
+   },
+   "dataRaw": "00 00 ~ 23 59",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 11
+  },
+  {
+   "item": "0134",
+   "itemHi": "0x01",
+   "itemLo": "0x34",
+   "category": "Time Set",
+   "subpath": "Date/Time",
+   "name": "NTP Function",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 11
+  },
+  {
+   "item": "0135",
+   "itemHi": "0x01",
+   "itemLo": "0x35",
+   "category": "Time Set",
+   "subpath": "Date/Time",
+   "name": "NTP ServerAddress",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 18.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 11
+  },
+  {
+   "item": "0136",
+   "itemHi": "0x01",
+   "itemLo": "0x36",
+   "category": "Time Set",
+   "subpath": null,
+   "name": "UTC Offset",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 22.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 11
+  },
+  {
+   "item": "0137",
+   "itemHi": "0x01",
+   "itemLo": "0x37",
+   "category": "Display",
+   "subpath": null,
+   "name": "Scope during Tx",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 11
+  },
+  {
+   "item": "0138",
+   "itemHi": "0x01",
+   "itemLo": "0x38",
+   "category": "Function",
+   "subpath": null,
+   "name": "the Max Hold",
+   "type": "enum",
+   "range": [
+    0,
+    2
+   ],
+   "options": {
+    "0": "OFF",
+    "1": "10s Hold",
+    "2": "ON"
+   },
+   "dataRaw": "00 ~ 02",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 11
+  },
+  {
+   "item": "0139",
+   "itemHi": "0x01",
+   "itemLo": "0x39",
+   "category": "Display",
+   "subpath": null,
+   "name": "CENTER TypeDisplay",
+   "type": "enum",
+   "range": [
+    0,
+    2
+   ],
+   "options": {
+    "0": "Filter Center",
+    "1": "Carrier Point center",
+    "2": "Carrier Point center"
+   },
+   "dataRaw": "00 ~ 02",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 11
+  },
+  {
+   "item": "0140",
+   "itemHi": "0x01",
+   "itemLo": "0x40",
+   "category": "Function",
+   "subpath": null,
+   "name": "Marker Position",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "Filter Center",
+    "1": "Carrier Point"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 11
+  },
+  {
+   "item": "0141",
+   "itemHi": "0x01",
+   "itemLo": "0x41",
+   "category": "Function",
+   "subpath": null,
+   "name": "VBW",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "Narrow",
+    "1": "Wide"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 11
+  },
+  {
+   "item": "0142",
+   "itemHi": "0x01",
+   "itemLo": "0x42",
+   "category": "Function",
+   "subpath": null,
+   "name": "Averaging",
+   "type": "enum",
+   "range": [
+    0,
+    3
+   ],
+   "options": {
+    "0": "OFF",
+    "1": "2",
+    "2": "3",
+    "3": "4"
+   },
+   "dataRaw": "00 ~ 03",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 11
+  },
+  {
+   "item": "0143",
+   "itemHi": "0x01",
+   "itemLo": "0x43",
+   "category": "Function",
+   "subpath": null,
+   "name": "Waveform Type",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "Fill",
+    "1": "Fill+Line"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 11
+  },
+  {
+   "item": "0144",
+   "itemHi": "0x01",
+   "itemLo": "0x44",
+   "category": "Display",
+   "subpath": null,
+   "name": "Waveform Color",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 22.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 11
+  },
+  {
+   "item": "0145",
+   "itemHi": "0x01",
+   "itemLo": "0x45",
+   "category": "Display",
+   "subpath": null,
+   "name": "Waveform Color",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 22.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 11
+  },
+  {
+   "item": "0146",
+   "itemHi": "0x01",
+   "itemLo": "0x46",
+   "category": "Display",
+   "subpath": null,
+   "name": "Waveform Color",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 22.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 11
+  },
+  {
+   "item": "0147",
+   "itemHi": "0x01",
+   "itemLo": "0x47",
+   "category": "Display",
+   "subpath": null,
+   "name": "Waterfall Display",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 11
+  },
+  {
+   "item": "0148",
+   "itemHi": "0x01",
+   "itemLo": "0x48",
+   "category": "Display",
+   "subpath": null,
+   "name": "Waterfall Speed",
+   "type": "enum",
+   "range": [
+    0,
+    2
+   ],
+   "options": {
+    "0": "Slow",
+    "1": "Mid",
+    "2": "Fast"
+   },
+   "dataRaw": "00 ~ 02",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 11
+  },
+  {
+   "item": "0149",
+   "itemHi": "0x01",
+   "itemLo": "0x49",
+   "category": "Display",
+   "subpath": null,
+   "name": "Waterfall Size",
+   "type": "enum",
+   "range": [
+    0,
+    2
+   ],
+   "options": {
+    "0": "Small",
+    "1": "Mid",
+    "2": "Large"
+   },
+   "dataRaw": "00 ~ 02",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 11
+  },
+  {
+   "item": "0150",
+   "itemHi": "0x01",
+   "itemLo": "0x50",
+   "category": "Display",
+   "subpath": null,
+   "name": "Waterfall PeakColor Level",
+   "type": "enum",
+   "range": [
+    0,
+    7
+   ],
+   "options": {
+    "0": "Grid 1 ~ 07=Grid 8"
+   },
+   "dataRaw": "00 ~ 07",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 11
+  },
+  {
+   "item": "0151",
+   "itemHi": "0x01",
+   "itemLo": "0x51",
+   "category": "Display",
+   "subpath": null,
+   "name": "Waterfall MarkerAuto-hide",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 11
+  },
+  {
+   "item": "0152",
+   "itemHi": "0x01",
+   "itemLo": "0x52",
+   "category": "Function",
+   "subpath": null,
+   "name": "No.1",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 22.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 11
+  },
+  {
+   "item": "0156",
+   "itemHi": "0x01",
+   "itemLo": "0x56",
+   "category": "Function",
+   "subpath": null,
+   "name": "No.1",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 22.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 11
+  },
+  {
+   "item": "0160",
+   "itemHi": "0x01",
+   "itemLo": "0x60",
+   "category": "Function",
+   "subpath": null,
+   "name": "No.1",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 22.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 11
+  },
+  {
+   "item": "0164",
+   "itemHi": "0x01",
+   "itemLo": "0x64",
+   "category": "Function",
+   "subpath": null,
+   "name": "No.1",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 22.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 12
+  },
+  {
+   "item": "0168",
+   "itemHi": "0x01",
+   "itemLo": "0x68",
+   "category": "Function",
+   "subpath": null,
+   "name": "No.1",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 22.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 12
+  },
+  {
+   "item": "0172",
+   "itemHi": "0x01",
+   "itemLo": "0x72",
+   "category": "Function",
+   "subpath": null,
+   "name": "No.1",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 22.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 12
+  },
+  {
+   "item": "0176",
+   "itemHi": "0x01",
+   "itemLo": "0x76",
+   "category": "Function",
+   "subpath": null,
+   "name": "No.1",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 22.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 12
+  },
+  {
+   "item": "0180",
+   "itemHi": "0x01",
+   "itemLo": "0x80",
+   "category": "Function",
+   "subpath": null,
+   "name": "No.1",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 22.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 12
+  },
+  {
+   "item": "0184",
+   "itemHi": "0x01",
+   "itemLo": "0x84",
+   "category": "Function",
+   "subpath": null,
+   "name": "No.1",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 22.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 12
+  },
+  {
+   "item": "0188",
+   "itemHi": "0x01",
+   "itemLo": "0x88",
+   "category": "Function",
+   "subpath": null,
+   "name": "No.1",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 22.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 12
+  },
+  {
+   "item": "0192",
+   "itemHi": "0x01",
+   "itemLo": "0x92",
+   "category": "Function",
+   "subpath": null,
+   "name": "No.1",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 22.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 12
+  },
+  {
+   "item": "0196",
+   "itemHi": "0x01",
+   "itemLo": "0x96",
+   "category": "Function",
+   "subpath": null,
+   "name": "No.1",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 22.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 12
+  },
+  {
+   "item": "0200",
+   "itemHi": "0x02",
+   "itemLo": "0x00",
+   "category": "Function",
+   "subpath": null,
+   "name": "No.1",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 22.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 12
+  },
+  {
+   "item": "0204",
+   "itemHi": "0x02",
+   "itemLo": "0x04",
+   "category": "Display",
+   "subpath": null,
+   "name": "FFT ScopeWaveform Type",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "Line",
+    "1": "Fill"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 12
+  },
+  {
+   "item": "0205",
+   "itemHi": "0x02",
+   "itemLo": "0x05",
+   "category": "Display",
+   "subpath": null,
+   "name": "FFT ScopeWaveform Color",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 22.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 12
+  },
+  {
+   "item": "0206",
+   "itemHi": "0x02",
+   "itemLo": "0x06",
+   "category": "Display",
+   "subpath": null,
+   "name": "FFT ScopeWaterfall Display",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 12
+  },
+  {
+   "item": "0207",
+   "itemHi": "0x02",
+   "itemLo": "0x07",
+   "category": "Display",
+   "subpath": null,
+   "name": "OscilloscopeWaveform Color",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 22.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 12
+  },
+  {
+   "item": "0208",
+   "itemHi": "0x02",
+   "itemLo": "0x08",
+   "category": "Function",
+   "subpath": null,
+   "name": "Number Style",
+   "type": "enum",
+   "range": [
+    0,
+    4
+   ],
+   "options": {
+    "0": "Normal",
+    "1": "190→ANO",
+    "2": "190→ANT",
+    "3": "90→NO",
+    "4": "90→NT"
+   },
+   "dataRaw": "00 ~ 04",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 12
+  },
+  {
+   "item": "0209",
+   "itemHi": "0x02",
+   "itemLo": "0x09",
+   "category": "Function",
+   "subpath": null,
+   "name": "Count Up Trigger",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 12
+  },
+  {
+   "item": "0210",
+   "itemHi": "0x02",
+   "itemLo": "0x10",
+   "category": "Function",
+   "subpath": null,
+   "name": "Count Up Trigger",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 12
+  },
+  {
+   "item": "0211",
+   "itemHi": "0x02",
+   "itemLo": "0x11",
+   "category": "Function",
+   "subpath": null,
+   "name": "Count Up Trigger",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 12
+  },
+  {
+   "item": "0212",
+   "itemHi": "0x02",
+   "itemLo": "0x12",
+   "category": "Function",
+   "subpath": null,
+   "name": "Count Up Trigger",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 12
+  },
+  {
+   "item": "0213",
+   "itemHi": "0x02",
+   "itemLo": "0x13",
+   "category": "Function",
+   "subpath": null,
+   "name": "Count Up Trigger",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 12
+  },
+  {
+   "item": "0214",
+   "itemHi": "0x02",
+   "itemLo": "0x14",
+   "category": "Function",
+   "subpath": null,
+   "name": "Count Up Trigger",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 12
+  },
+  {
+   "item": "0215",
+   "itemHi": "0x02",
+   "itemLo": "0x15",
+   "category": "Function",
+   "subpath": null,
+   "name": "Count Up Trigger",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 12
+  },
+  {
+   "item": "0216",
+   "itemHi": "0x02",
+   "itemLo": "0x16",
+   "category": "Function",
+   "subpath": null,
+   "name": "Count Up Trigger",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 12
+  },
+  {
+   "item": "0217",
+   "itemHi": "0x02",
+   "itemLo": "0x17",
+   "category": "Function",
+   "subpath": null,
+   "name": "Present Number",
+   "type": "other",
+   "range": null,
+   "options": {
+    "1": "1 ~ 99 99=9999"
+   },
+   "dataRaw": "00 01 ~ 99 99",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 12
+  },
+  {
+   "item": "0218",
+   "itemHi": "0x02",
+   "itemLo": "0x18",
+   "category": "CW-KEY Set",
+   "subpath": null,
+   "name": "Side Tone Level",
+   "type": "other",
+   "range": null,
+   "options": {
+    "0": "0% ~ 02 55=100%"
+   },
+   "dataRaw": "00 00 ~ 02 25",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0219",
+   "itemHi": "0x02",
+   "itemLo": "0x19",
+   "category": "CW-KEY Set",
+   "subpath": null,
+   "name": "Side Tone LevelLimit",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0220",
+   "itemHi": "0x02",
+   "itemLo": "0x20",
+   "category": "CW-KEY Set",
+   "subpath": null,
+   "name": "Keyer Repeat time",
+   "type": "enum",
+   "range": [
+    0,
+    60
+   ],
+   "options": {
+    "1": "1 sec. ~ 60=60 sec."
+   },
+   "dataRaw": "01 ~ 60",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0221",
+   "itemHi": "0x02",
+   "itemLo": "0x21",
+   "category": "CW-KEY Set",
+   "subpath": null,
+   "name": "Dot/Dash Ratio",
+   "type": "enum",
+   "range": [
+    0,
+    45
+   ],
+   "options": {
+    "28": "1:1:2.8 ~ 45=1:1:4.5; 0.1 steps"
+   },
+   "dataRaw": "28 ~ 45",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0222",
+   "itemHi": "0x02",
+   "itemLo": "0x22",
+   "category": "Function",
+   "subpath": null,
+   "name": "Rise Time",
+   "type": "enum",
+   "range": [
+    0,
+    3
+   ],
+   "options": {
+    "0": "2 ms",
+    "1": "4 ms",
+    "2": "6 ms",
+    "3": "8 ms"
+   },
+   "dataRaw": "00 ~ 03",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0223",
+   "itemHi": "0x02",
+   "itemLo": "0x23",
+   "category": "CW-KEY Set",
+   "subpath": null,
+   "name": "Paddle Polarity",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "Normal",
+    "1": "Reverse"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0224",
+   "itemHi": "0x02",
+   "itemLo": "0x24",
+   "category": "CW-KEY Set",
+   "subpath": null,
+   "name": "Key Type",
+   "type": "enum",
+   "range": [
+    0,
+    2
+   ],
+   "options": {
+    "0": "Straight",
+    "1": "Bug",
+    "2": "Paddle"
+   },
+   "dataRaw": "00 ~ 02",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0225",
+   "itemHi": "0x02",
+   "itemLo": "0x25",
+   "category": "CW-KEY Set",
+   "subpath": null,
+   "name": "MIC Up/DownKeyer",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0226",
+   "itemHi": "0x02",
+   "itemLo": "0x26",
+   "category": "Display",
+   "subpath": null,
+   "name": "Decode Display",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0227",
+   "itemHi": "0x02",
+   "itemLo": "0x27",
+   "category": "Function",
+   "subpath": null,
+   "name": "Japanese MorseDecode",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0228",
+   "itemHi": "0x02",
+   "itemLo": "0x28",
+   "category": "Display",
+   "subpath": null,
+   "name": "FFT ScopeAveraging",
+   "type": "enum",
+   "range": [
+    0,
+    3
+   ],
+   "options": {
+    "0": "OFF",
+    "1": "2",
+    "2": "3",
+    "3": "4"
+   },
+   "dataRaw": "00 ~ 03",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0229",
+   "itemHi": "0x02",
+   "itemLo": "0x29",
+   "category": "Display",
+   "subpath": null,
+   "name": "FFT ScopeWaveform Color",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 22.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0230",
+   "itemHi": "0x02",
+   "itemLo": "0x30",
+   "category": "Function",
+   "subpath": null,
+   "name": "Decode USOS",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0231",
+   "itemHi": "0x02",
+   "itemLo": "0x31",
+   "category": "Function",
+   "subpath": null,
+   "name": "Decode New LineCode",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "CR",
+    "1": "CR+LF"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0232",
+   "itemHi": "0x02",
+   "itemLo": "0x32",
+   "category": "Function",
+   "subpath": null,
+   "name": "TX USOS",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0233",
+   "itemHi": "0x02",
+   "itemLo": "0x33",
+   "category": "Display",
+   "subpath": null,
+   "name": "Font Color",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 22.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0234",
+   "itemHi": "0x02",
+   "itemLo": "0x34",
+   "category": "Display",
+   "subpath": null,
+   "name": "Font Color",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 22.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0235",
+   "itemHi": "0x02",
+   "itemLo": "0x35",
+   "category": "Function",
+   "subpath": null,
+   "name": "Count Up Trigger",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0236",
+   "itemHi": "0x02",
+   "itemLo": "0x36",
+   "category": "Function",
+   "subpath": null,
+   "name": "Count Up Trigger",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0237",
+   "itemHi": "0x02",
+   "itemLo": "0x37",
+   "category": "Function",
+   "subpath": null,
+   "name": "Count Up Trigger",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0238",
+   "itemHi": "0x02",
+   "itemLo": "0x38",
+   "category": "Function",
+   "subpath": null,
+   "name": "Count Up Trigger",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0239",
+   "itemHi": "0x02",
+   "itemLo": "0x39",
+   "category": "Function",
+   "subpath": null,
+   "name": "Count Up Trigger",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0240",
+   "itemHi": "0x02",
+   "itemLo": "0x40",
+   "category": "Function",
+   "subpath": null,
+   "name": "Count Up Trigger",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0241",
+   "itemHi": "0x02",
+   "itemLo": "0x41",
+   "category": "Function",
+   "subpath": null,
+   "name": "Count Up Trigger",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0242",
+   "itemHi": "0x02",
+   "itemLo": "0x42",
+   "category": "Function",
+   "subpath": null,
+   "name": "Count Up Trigger",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0243",
+   "itemHi": "0x02",
+   "itemLo": "0x43",
+   "category": "Function",
+   "subpath": null,
+   "name": "Present Number",
+   "type": "other",
+   "range": null,
+   "options": {
+    "1": "1 ~ 99 99=9999"
+   },
+   "dataRaw": "00 01 ~ 99 99",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0244",
+   "itemHi": "0x02",
+   "itemLo": "0x44",
+   "category": "Function",
+   "subpath": null,
+   "name": "Decode Log",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0245",
+   "itemHi": "0x02",
+   "itemLo": "0x45",
+   "category": "Function",
+   "subpath": null,
+   "name": "File Type",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "Text",
+    "1": "HTML"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0246",
+   "itemHi": "0x02",
+   "itemLo": "0x46",
+   "category": "Function",
+   "subpath": null,
+   "name": "Time Stamp",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0247",
+   "itemHi": "0x02",
+   "itemLo": "0x47",
+   "category": "Time Set",
+   "subpath": null,
+   "name": "Time Stamp",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "Local",
+    "1": "UTC"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0248",
+   "itemHi": "0x02",
+   "itemLo": "0x48",
+   "category": "Function",
+   "subpath": null,
+   "name": "Time Stamp",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0249",
+   "itemHi": "0x02",
+   "itemLo": "0x49",
+   "category": "Display",
+   "subpath": null,
+   "name": "FFT ScopeWaveform Color",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 22.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0250",
+   "itemHi": "0x02",
+   "itemLo": "0x50",
+   "category": "Display",
+   "subpath": null,
+   "name": "Signal LevelWaveform Color",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 22.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0251",
+   "itemHi": "0x02",
+   "itemLo": "0x51",
+   "category": "Display",
+   "subpath": null,
+   "name": "Font Color",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 22.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0252",
+   "itemHi": "0x02",
+   "itemLo": "0x52",
+   "category": "Display",
+   "subpath": null,
+   "name": "Font Color",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "See p. 22.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0253",
+   "itemHi": "0x02",
+   "itemLo": "0x53",
+   "category": "Function",
+   "subpath": null,
+   "name": "Sets or read the SCAN Speed",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "Slow",
+    "1": "Fast"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0254",
+   "itemHi": "0x02",
+   "itemLo": "0x54",
+   "category": "Function",
+   "subpath": null,
+   "name": "SCAN Resume",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0255",
+   "itemHi": "0x02",
+   "itemLo": "0x55",
+   "category": "Function",
+   "subpath": null,
+   "name": "TX LEVEL",
+   "type": "other",
+   "range": null,
+   "options": {
+    "0": "0% ~ 02 55=100%"
+   },
+   "dataRaw": "00 00 ~ 02 25",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 14
+  },
+  {
+   "item": "0256",
+   "itemHi": "0x02",
+   "itemLo": "0x56",
+   "category": "Function",
+   "subpath": null,
+   "name": "Auto Monitor",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 14
+  },
+  {
+   "item": "0257",
+   "itemHi": "0x02",
+   "itemLo": "0x57",
+   "category": "Function",
+   "subpath": null,
+   "name": "Repeat Time",
+   "type": "enum",
+   "range": [
+    0,
+    15
+   ],
+   "options": {
+    "1": "1 sec. ~ 15=15 sec."
+   },
+   "dataRaw": "01 ~ 15",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 14
+  },
+  {
+   "item": "0258",
+   "itemHi": "0x02",
+   "itemLo": "0x58",
+   "category": "Function",
+   "subpath": null,
+   "name": "TX REC Audio",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "Direct",
+    "1": "Monitor"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 14
+  },
+  {
+   "item": "0259",
+   "itemHi": "0x02",
+   "itemLo": "0x59",
+   "category": "Function",
+   "subpath": null,
+   "name": "RX REC Condition",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "Always",
+    "1": "Squelch Auto"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 14
+  },
+  {
+   "item": "0260",
+   "itemHi": "0x02",
+   "itemLo": "0x60",
+   "category": "Function",
+   "subpath": null,
+   "name": "File Split",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 14
+  },
+  {
+   "item": "0261",
+   "itemHi": "0x02",
+   "itemLo": "0x61",
+   "category": "Function",
+   "subpath": null,
+   "name": "PTT Auto REC",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 14
+  },
+  {
+   "item": "0262",
+   "itemHi": "0x02",
+   "itemLo": "0x62",
+   "category": "Function",
+   "subpath": null,
+   "name": "PRE-REC for PTTAuto REC",
+   "type": "enum",
+   "range": [
+    0,
+    3
+   ],
+   "options": {
+    "0": "OFF",
+    "1": "5 sec",
+    "2": "10 sec",
+    "3": "15 sec"
+   },
+   "dataRaw": "00 ~ 03",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 14
+  },
+  {
+   "item": "0263",
+   "itemHi": "0x02",
+   "itemLo": "0x63",
+   "category": "Function",
+   "subpath": null,
+   "name": "Skip Time",
+   "type": "enum",
+   "range": [
+    0,
+    3
+   ],
+   "options": {
+    "0": "3 sec",
+    "1": "5 sec",
+    "2": "10 sec",
+    "3": "30 sec"
+   },
+   "dataRaw": "00 ~ 03",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 14
+  },
+  {
+   "item": "0264",
+   "itemHi": "0x02",
+   "itemLo": "0x64",
+   "category": "Display",
+   "subpath": null,
+   "name": "CW[KEYER/DECODE] Key",
+   "type": "deferred",
+   "range": null,
+   "options": {
+    "0": "Select screen",
+    "1": "KEYER",
+    "2": "DECODE"
+   },
+   "dataRaw": "See p. 22.",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 14
+  },
+  {
+   "item": "0265",
+   "itemHi": "0x02",
+   "itemLo": "0x65",
+   "category": "Function",
+   "subpath": null,
+   "name": "DEPTH",
+   "type": "enum",
+   "range": [
+    0,
+    9
+   ],
+   "options": {
+    "0": "1 ~ 09=10"
+   },
+   "dataRaw": "00 ~ 09",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 14
+  },
+  {
+   "item": "0266",
+   "itemHi": "0x02",
+   "itemLo": "0x66",
+   "category": "Function",
+   "subpath": null,
+   "name": "WIDTH",
+   "type": "other",
+   "range": null,
+   "options": {
+    "0": "1 ~ 02 55=100"
+   },
+   "dataRaw": "00 00 ~ 02 25",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 14
+  },
+  {
+   "item": "0267",
+   "itemHi": "0x02",
+   "itemLo": "0x67",
+   "category": "Function",
+   "subpath": null,
+   "name": "Delay",
+   "type": "enum",
+   "range": [
+    0,
+    20
+   ],
+   "options": {
+    "0": "0.0 sec. ~ 20=2.0 sec. in0.1 sec. steps"
+   },
+   "dataRaw": "00 ~ 20",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 14
+  },
+  {
+   "item": "0268",
+   "itemHi": "0x02",
+   "itemLo": "0x68",
+   "category": "Function",
+   "subpath": null,
+   "name": "Voice delay",
+   "type": "enum",
+   "range": [
+    0,
+    3
+   ],
+   "options": {
+    "0": "OFF",
+    "1": "Short",
+    "2": "Mid",
+    "3": "Long"
+   },
+   "dataRaw": "00 ~ 03",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 14
+  },
+  {
+   "item": "0269",
+   "itemHi": "0x02",
+   "itemLo": "0x69",
+   "category": "Function",
+   "subpath": null,
+   "name": "TYPE",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "SHARP",
+    "1": "SOFT"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 14
+  },
+  {
+   "item": "0270",
+   "itemHi": "0x02",
+   "itemLo": "0x70",
+   "category": "Function",
+   "subpath": null,
+   "name": "AF LEVEL",
+   "type": "enum",
+   "range": [
+    0,
+    6
+   ],
+   "options": {
+    "0": "0 dB ~ 06=6 dB"
+   },
+   "dataRaw": "00 ~ 06",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 14
+  }
+ ]
+}

@@ -1813,11 +1813,23 @@ shows its license per AP's install manual — see [[voacap-approach]]).
   audio round-trips); suite green; 0-warning; no new NuGet. PERF NOTE: the sync search runs direct
   Goertzel at the native rate (heavy, runs once per 2-min window); decimating to ~375 Hz baseband (the
   wsprd approach) is the planned speed-up, DEFERRED until real off-air WSPR is confirmed so the decoder
-  core is validated before its DSP is optimized (same discipline as the HF-APRS DPLL). PART 2 (next PR):
-  WsprReceiveService + WSPR Receive window (even-minute-aligned capture → spot list with call/grid/
-  power/SNR/freq, aprs.fi + wsprnet links) + the exhaustive User Manual chapter. HONEST LIMITATION:
+  core is validated before its DSP is optimized (same discipline as the HF-APRS DPLL). HONEST LIMITATION:
   spec-correct + self-verified, but a real over-the-air WSPRnet-confirmed decode is the final check
   (hardware session); plain callsigns only (type-2/3 hashed/compound out of scope, matching the encoder).
+  WSPR RECEIVE — UI (PART 2) IMPLEMENTED 2026-12-08 (PR TBD). WsprReceiveService (Services, consumes only
+  IAudioCapture — receive-only, never touches the Transceiver): even-UTC-minute-aligned collector — waits
+  for the boundary (chunk-granularity, within the decoder's dt search), gathers one transmission + ~4 s
+  margin, then runs WsprReceiver.Decode OFF the capture thread (Interlocked single-decode guard) and raises
+  SpotDecoded; resilient, never throws to the capture thread; public DecodeWindow(float[]) is the testable
+  seam the live path calls. WsprReceiveViewModel + WsprReceiveWindow ("WSPR Receive" in the DECODE & KEYER
+  menu, next to WSPR Transmit): Start/Stop/Clear + Open-wsprnet.org + an Audio-tone(Hz) NumericUpDown
+  (reuses AppSettings.WsprBaseToneHz), a newest-first spot list (UTC/Call/Grid/Power/SNR/Freq via
+  ItemsControl+DataTemplate per the house tabular rule) with a per-row Map button (OpenStreetMap at the
+  grid via MaidenheadLocator.ToLatLon), and a status line. 1 new service test (DecodeWindow decodes a known
+  transmission + raises the spot); suite green; 0-warning; no new NuGet. User Manual new ch.4105 (full
+  depth, slotted after the WSPR Transmit ch.4100 by gap-numbering; the TX chapter's "receive is a planned
+  later addition" lines updated to point at it). Same even-minute-alignment refinement + real-hardware
+  decode remain for the on-air session. This COMPLETES wrap-up feature #3 (WSPR receive).
 
 ## Winlink Integration — "One Roof" (IN PROGRESS, started 2026-12-07; design PR #78)
 The "big section" after Wave 3: bring Winlink (radio email + ICS/Winlink forms) inside IcomRigControl

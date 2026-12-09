@@ -8,6 +8,20 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-08
 
+### WSPR receive — the window (see who you're hearing)
+
+The screen half of WSPR receive: a new **WSPR Receive** window (menu: **Decode & Keyer >
+WSPR Receive**) that puts the decoder engine to work. Set the radio to Upper Sideband on a
+WSPR dial frequency, click **Start**, and every even minute the app decodes whatever WSPR
+beacons it heard and lists them — callsign, grid, power, signal-to-noise, and audio
+frequency, newest first. Each station with a known grid has a **Map** button that opens
+OpenStreetMap at its location, and an **Open wsprnet.org** button jumps to the worldwide
+spot map in your browser. It listens only — nothing here ever keys the radio. Because WSPR
+works in two-minute cycles, the first stations can take a couple of minutes to appear; the
+status line tells you what it's doing the whole time. There's a full new User Manual chapter
+walking through every control, and the WSPR Transmit chapter now points to it (its old "WSPR
+receive is a planned later addition" notes are gone — it's here).
+
 ### WSPR receive — the decoder engine (listen for WSPR beacons)
 
 The program can already *transmit* WSPR (the weak-signal beacon mode that maps live

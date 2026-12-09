@@ -1,0 +1,246 @@
+{
+  "order": 4105,
+  "title": "WSPR Receive (See Who You're Hearing)",
+  "subtitle": "Listen on a WSPR frequency and let the app decode the tiny beacons other stations are sending — their callsign, grid, power, and how strong they reached you.",
+  "in_this_chapter": [
+    "What WSPR receive is",
+    "How it works (the two-minute rhythm)",
+    "Opening the window",
+    "The controls",
+    "The spot list, column by column",
+    "Mapping a station",
+    "Listening, step by step",
+    "WSPR dial frequencies (USB)",
+    "Seeing more on wsprnet.org",
+    "Honest limitations",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "In a nutshell",
+        "text": "Open the **WSPR Receive** window (menu: **DECODE & KEYER > WSPR Receive**), set your radio to **Upper Sideband (USB)** on a WSPR dial frequency (14.0956 MHz on 20 meters is the usual starting point), make sure your computer's clock is accurate, and click **Start**. Every even minute on the clock the app decodes whatever WSPR beacons it heard and adds them to a list — callsign, grid, power, signal strength, and audio frequency. Because WSPR works in two-minute cycles, the first stations can take up to two minutes to appear. This window only listens; it never transmits."
+      }
+    },
+    {
+      "h1": "What WSPR Receive Is"
+    },
+    {
+      "p": "**WSPR (Weak Signal Propagation Reporter, pronounced \"whisper\")** is a tiny beacon mode. Stations around the world send one short, fixed message — their callsign, their grid square, and the power they are using — and listeners decode those beacons and report where each one was heard. The companion chapter, WSPR Transmit, covers sending your own beacon. This chapter is the other half: using IcomRigControl to __decode__ the WSPR beacons other stations are sending, right on your own screen."
+    },
+    {
+      "p": "It works with no extra software and no external modem, straight off the radio's **Universal Serial Bus (USB)** sound card, exactly the way the other in-app digital modes do. Each station the app decodes becomes one row — called a __spot__ — in a list, so you can watch, live, which parts of the world are reaching you on the band you are tuned to."
+    },
+    {
+      "p": "This is a genuinely different thing from the WSPR Transmit window. Transmitting puts your beacon out and relies on the worldwide WSPRnet website to tell you where it landed. Receiving decodes other people's beacons locally — nothing leaves your computer, and you see the results immediately, even with no internet connection."
+    },
+    {
+      "h1": "How It Works (The Two-Minute Rhythm)"
+    },
+    {
+      "p": "WSPR runs on a strict clock. Every transmission starts one second into an **even-numbered minute** on the **Coordinated Universal Time (UTC)** clock and runs for about one minute and fifty-one seconds. Every station transmits and every receiver decodes lined up to that same boundary."
+    },
+    {
+      "p": "So the WSPR Receive window does not decode continuously. When you click **Start** it listens, waits for the next even minute, records one full transmission's worth of audio, and then — in the background, so it never interrupts the audio — works out every beacon hidden in that two-minute slot. Any it finds drop into the list. Then it waits for the next even minute and does it again."
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "The first spots take up to two minutes.",
+        "text": "Because the app only decodes on the even-minute boundary, nothing appears the instant you click **Start** — it has to wait for the next slot to begin, collect the whole slot, then decode it. Give it two to four minutes before deciding the band is quiet. The green status line at the bottom tells you exactly what it is doing (\"waiting for the next even UTC minute\", \"collecting\", \"decoding\")."
+      }
+    },
+    {
+      "p": "WSPR is buried deep in the noise on purpose — you often cannot hear it by ear at all — and it leans on heavy error-correction to dig the message out. That is why the decode takes a few seconds of computer work at the end of each slot, and why a signal far too weak to hear can still decode perfectly."
+    },
+    {
+      "h1": "Opening The Window"
+    },
+    {
+      "p": "On the main dashboard, open the **DECODE & KEYER** menu and click **WSPR Receive**. A window titled **WSPR Receive** opens. Across the top is a one-line reminder of what the window does. Below it is a row of buttons — **Start**, **Stop**, **Clear**, and **Open wsprnet.org** — followed by an **Audio tone (Hz)** box. Under that is the spot list with its column headings, and a gray status line runs along the bottom."
+    },
+    {
+      "p": "The window is non-modal, so the main dashboard — the meters, the waterfall, and the tuning controls — stays visible beside it. Tune the radio to the right WSPR frequency on the dashboard, then come back to this window and click **Start**."
+    },
+    {
+      "screenshot": "The WSPR Receive window: the Start, Stop, Clear, and Open wsprnet.org buttons and the Audio tone (Hz) box across the top; the spot list with its UTC, Call, Grid, Power, SNR, Freq, and Map columns; and the status line at the bottom."
+    },
+    {
+      "h1": "The Controls"
+    },
+    {
+      "p": "Every control in the window, and what it does:"
+    },
+    {
+      "table": {
+        "headers": [
+          "Control",
+          "What it does"
+        ],
+        "rows": [
+          [
+            "**Start**",
+            "Begins listening. The app captures the radio's receive audio and decodes once per even UTC minute. Grayed out while already receiving."
+          ],
+          [
+            "**Stop**",
+            "Stops listening. Grayed out until you have started. The spots already in the list stay on screen."
+          ],
+          [
+            "**Clear**",
+            "Empties the spot list. It does not stop receiving — new spots keep arriving if you are still listening."
+          ],
+          [
+            "**Open wsprnet.org**",
+            "Opens the worldwide WSPR spot map and database in your web browser — handy for comparing what you are hearing with the global picture."
+          ],
+          [
+            "**Audio tone (Hz)**",
+            "The audio pitch of the lowest WSPR tone inside USB. Leave this at **1500**, the standard value — the decoder searches about 110 Hz either side of it, which covers the whole 1400–1600 Hz window WSPR lives in. Set it before you click Start; it is locked while receiving. The box accepts 300 to 3000 in steps of 10."
+          ]
+        ],
+        "widths": [
+          2.0,
+          4.5
+        ]
+      }
+    },
+    {
+      "h1": "The Spot List, Column By Column"
+    },
+    {
+      "p": "Each station the app decodes is one row, newest at the top. The columns are:"
+    },
+    {
+      "table": {
+        "headers": [
+          "Column",
+          "What it means"
+        ],
+        "rows": [
+          [
+            "**UTC**",
+            "The time (hours:minutes, in **UTC**) the spot was decoded — the even-minute slot it came from."
+          ],
+          [
+            "**Call**",
+            "The transmitting station's callsign, in green. This is the plain callsign the beacon carried."
+          ],
+          [
+            "**Grid**",
+            "The station's 4-character **Maidenhead** grid square (for example FN42 or JO65) — enough to place them to within about 70 miles."
+          ],
+          [
+            "**Power**",
+            "The power the station reported transmitting, in **dBm (decibels relative to one milliwatt)**. WSPR is a low-power mode, so this is often a watt or less. It is the station's own honest declaration, not something the app measures."
+          ],
+          [
+            "**SNR**",
+            "The **Signal-to-Noise Ratio** — how far the signal stood above the background noise, in decibels (dB), as you received it. More negative means weaker; WSPR routinely decodes down to about −28 dB, well below what you can hear. This is an estimate (see Honest Limitations)."
+          ],
+          [
+            "**Freq**",
+            "The audio frequency, in hertz, where the app found the signal inside the USB passband. Normally near your Audio tone setting (around 1500 Hz)."
+          ],
+          [
+            "**Map**",
+            "A button, shown when the grid could be placed, that opens OpenStreetMap centered on that station's grid square (see below)."
+          ]
+        ],
+        "widths": [
+          1.5,
+          5.0
+        ]
+      }
+    },
+    {
+      "h1": "Mapping A Station"
+    },
+    {
+      "p": "Each spot whose grid the app recognizes has a **Map** button at the end of its row. Click it and your web browser opens **OpenStreetMap** centered on that station's grid square, so you can see at a glance where the signal came from. This window deliberately has no built-in map of its own — a single click to a real map in your browser is simpler and always up to date. The **Open wsprnet.org** button at the top is the other way to see locations: it opens the worldwide WSPR map and database, which plots every reception as a line between stations."
+    },
+    {
+      "h1": "Listening, Step By Step"
+    },
+    {
+      "steps": [
+        "**Set the radio to USB on a WSPR dial frequency.** WSPR has a standard dial frequency on each band (see the table below). For 20 meters, set the radio to **14.0956 MHz, USB**. These are the __dial__ frequencies — the actual tones sit about 1500 Hz above them, which is why the Audio tone box is set to 1500.",
+        "**Make sure your computer's clock is accurate.** WSPR depends on precise time (see Honest Limitations). Windows keeps the clock synced automatically; the dashboard clock also has a check button.",
+        "**Leave Audio tone at 1500 Hz** unless you have a specific reason to change it.",
+        "**Click Start.** The status line shows \"Listening — waiting for the next even UTC minute…\", then \"Collecting the HH:MM UTC window…\", then \"Decoding…\".",
+        "**Wait for the first decode.** At the end of the first full even-minute slot, any stations found drop into the list. If the band is open and busy you may see several at once; if it is quiet you may see none — that is normal.",
+        "**Leave it running.** New spots arrive every two minutes. Use **Clear** whenever you want a fresh list, or **Stop** when you are done.",
+        "**Click Map on any spot** to see where that station is, or **Open wsprnet.org** for the worldwide picture."
+      ]
+    },
+    {
+      "h1": "WSPR Dial Frequencies (USB)"
+    },
+    {
+      "p": "Set the radio to the **dial** frequency below, in USB. The WSPR activity sits in a 200 Hz window starting 1400 Hz above the dial. If you are not sure which band to try, 20 meters (14.0956 MHz) is active almost all day and is the usual place to start."
+    },
+    {
+      "table": {
+        "headers": [
+          "Band",
+          "Dial frequency (USB)"
+        ],
+        "rows": [
+          ["160 m", "1.836600 MHz"],
+          ["80 m", "3.568600 MHz"],
+          ["40 m", "7.038600 MHz"],
+          ["30 m", "10.138700 MHz"],
+          ["20 m", "14.095600 MHz"],
+          ["17 m", "18.104600 MHz"],
+          ["15 m", "21.094600 MHz"],
+          ["12 m", "24.924600 MHz"],
+          ["10 m", "28.124600 MHz"]
+        ],
+        "widths": [2.5, 4.0]
+      }
+    },
+    {
+      "h1": "Seeing More On wsprnet.org"
+    },
+    {
+      "p": "The spots in this window are what __your__ station heard. To compare with the rest of the world — who else heard the stations you are hearing, how far their beacons reached, and which bands are open where — click **Open wsprnet.org**. On the site, the **Map** view plots every recent reception as a line between the transmitter and the listener, and the **Database** view lets you look up any callsign. It is the best way to turn what you are seeing locally into the global propagation picture."
+    },
+    {
+      "h1": "Honest Limitations"
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "What this window can and cannot do.",
+        "text": "WSPR receive is grounded in the published WSPR specification and verified by decoding the app's own (independently checked) WSPR transmitter back perfectly, including through added noise. A real, sustained over-the-air session on your radio is the final confirmation, and is part of the on-air testing pass."
+      }
+    },
+    {
+      "bullets": [
+        "**Your clock must be right.** WSPR lines every station up to the even-minute boundary. If your computer's clock is more than about a second off, the app looks in the wrong place and decodes little or nothing. Keep the PC clock synced to internet time (Windows does this automatically; the dashboard clock has a check button).",
+        "**Plain callsigns only.** Compound or slashed callsigns (portable, prefix) use WSPR's separate hashed message format, which this window does not decode yet — those stations simply will not appear. Plain callsigns decode normally.",
+        "**One signal pass per slot.** The window decodes each two-minute slot; a very weak or garbled beacon may not come through, exactly as on any WSPR receiver. Nothing appearing in a slot usually just means nothing decodable was there.",
+        "**The SNR is an estimate.** The Signal-to-Noise figure is a good relative guide — bigger (less negative) is stronger — but it is not calibrated to the exact reference the WSPRnet network uses, so treat it as approximate rather than an exact match to what the website would report.",
+        "**It only listens.** Nothing in this window keys the radio. To send your own beacon, use the WSPR Transmit window.",
+        "**The decode takes a few seconds of computer work** at the end of each slot. On a slower computer (such as a Raspberry Pi) that is still well within the two-minute window, but it is the heaviest thing the app does."
+      ]
+    },
+    {
+      "h1": "Troubleshooting"
+    },
+    {
+      "bullets": [
+        "**\"Nothing appears after I click Start.\"** That is normal for the first couple of minutes — the app has to wait for the next even minute, collect the whole slot, then decode it. Watch the status line. Give it two to four minutes.",
+        "**\"I never get any spots at all.\"** Check your PC clock is accurate (the single most common cause); confirm the radio is in USB on the correct WSPR dial frequency for the band; make sure the receive audio from the radio is actually reaching the computer (the waterfall should show the band); and try 20 meters, which is active most of the day.",
+        "**\"The waterfall shows signals but nothing decodes.\"** Most likely the clock, or the audio tone is off — leave Audio tone at 1500 and make sure the dial frequency is exactly right (WSPR is only 200 Hz wide). A band full of SSB voices is not WSPR; find the WSPR dial frequency.",
+        "**\"A station I can see on wsprnet.org isn't in my list.\"** You will only decode stations whose signal actually reaches your antenna in that slot. The worldwide site shows everyone; your window shows only what you heard.",
+        "**\"The decode seems slow.\"** On a slower computer the end-of-slot decode can take several seconds. That is expected and still finishes well inside the two-minute cycle.",
+        "**\"I want to see a station's location.\"** Click the **Map** button on its row to open OpenStreetMap at its grid square, or use **Open wsprnet.org** for the full worldwide map."
+      ]
+    },
+    {
+      "p": "With receive added, IcomRigControl now does both halves of WSPR — beacon your own signal and watch the world's tiniest beacons arrive on your screen — the quietest conversation in all of radio, carried on a fraction of a watt."
+    }
+  ]
+}

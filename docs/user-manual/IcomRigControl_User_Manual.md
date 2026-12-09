@@ -3549,7 +3549,7 @@ The next chapter covers WSPR — a tiny beacon mode that reports how far your si
 
 *Send a tiny beacon and let listening stations all over the world report back where your signal landed and how strong it was.*
 
-> **In a nutshell** — Open the **WSPR Transmit** window, set your radio to **Upper Sideband (USB)** on a WSPR dial frequency (14.0956 MHz on 20 meters is the usual starting point), type your **Callsign**, your 4-character **Grid (4)**, and your **Power**, then click **Transmit**. The app waits for the next even minute on the clock and beacons for about one minute and fifty-one seconds. To see who heard you, open a web browser and go to **wsprnet.org**. This chapter covers the transmit side only — receiving other stations' WSPR is a planned later addition.
+> **In a nutshell** — Open the **WSPR Transmit** window, set your radio to **Upper Sideband (USB)** on a WSPR dial frequency (14.0956 MHz on 20 meters is the usual starting point), type your **Callsign**, your 4-character **Grid (4)**, and your **Power**, then click **Transmit**. The app waits for the next even minute on the clock and beacons for about one minute and fifty-one seconds. To see who heard you, open a web browser and go to **wsprnet.org**. This chapter covers the transmit side; decoding other stations' WSPR on your own screen is covered in the next chapter, WSPR Receive.
 
 
 ## What WSPR Is
@@ -3660,7 +3660,7 @@ WSPR reports go to a public website, not back into the app. To see who heard you
 
 > **What this window can and cannot do.** — This is the **transmit** side of WSPR. It is grounded in the published WSPR specification and verified against known reference values, but a real over-the-air decode by the WSPRnet network is the final confirmation.
 
-- **Transmit only, for now.** This window sends WSPR; it does not yet decode other stations' WSPR off the air. To see who you reached, use wsprnet.org in a browser. Receiving WSPR in the app is a planned later addition.
+- **This is the transmit window.** It sends WSPR; to decode other stations' WSPR off the air on your own screen, use the WSPR Receive window (the next chapter). To see where your own beacon reached, use wsprnet.org in a browser.
 - **Plain callsigns only.** Compound or slashed callsigns (portable, prefix) use WSPR's separate hashed message format, which this window does not build yet. Use your plain home callsign.
 - **Your clock must be right.** WSPR depends on accurate time. If your computer's clock is more than about a second off, your beacon starts in the wrong place and decoders may miss it. Keep your PC clock synced to internet time (Windows does this automatically; the dashboard clock has a check button too).
 - **Keep it clean and low.** WSPR is a weak-signal mode designed for tiny power. Overdriving it spreads the signal and spoils it for everyone on the frequency. Calibrate your drive and resist the urge to run high power.
@@ -3679,7 +3679,133 @@ WSPR reports go to a public website, not back into the app. To see who heard you
 WSPR rounds out the in-app digital modes with a mode built for the quietest signals of all — one you can leave running at a watt and watch reach the other side of the world.
 
 
-# 29. Saving & Printing Decoded Text
+# 29. WSPR Receive (See Who You're Hearing)
+
+*Listen on a WSPR frequency and let the app decode the tiny beacons other stations are sending — their callsign, grid, power, and how strong they reached you.*
+
+> **In a nutshell** — Open the **WSPR Receive** window (menu: **DECODE & KEYER > WSPR Receive**), set your radio to **Upper Sideband (USB)** on a WSPR dial frequency (14.0956 MHz on 20 meters is the usual starting point), make sure your computer's clock is accurate, and click **Start**. Every even minute on the clock the app decodes whatever WSPR beacons it heard and adds them to a list — callsign, grid, power, signal strength, and audio frequency. Because WSPR works in two-minute cycles, the first stations can take up to two minutes to appear. This window only listens; it never transmits.
+
+
+## What WSPR Receive Is
+
+**WSPR (Weak Signal Propagation Reporter, pronounced "whisper")** is a tiny beacon mode. Stations around the world send one short, fixed message — their callsign, their grid square, and the power they are using — and listeners decode those beacons and report where each one was heard. The companion chapter, WSPR Transmit, covers sending your own beacon. This chapter is the other half: using IcomRigControl to *decode* the WSPR beacons other stations are sending, right on your own screen.
+
+It works with no extra software and no external modem, straight off the radio's **Universal Serial Bus (USB)** sound card, exactly the way the other in-app digital modes do. Each station the app decodes becomes one row — called a *spot* — in a list, so you can watch, live, which parts of the world are reaching you on the band you are tuned to.
+
+This is a genuinely different thing from the WSPR Transmit window. Transmitting puts your beacon out and relies on the worldwide WSPRnet website to tell you where it landed. Receiving decodes other people's beacons locally — nothing leaves your computer, and you see the results immediately, even with no internet connection.
+
+
+## How It Works (The Two-Minute Rhythm)
+
+WSPR runs on a strict clock. Every transmission starts one second into an **even-numbered minute** on the **Coordinated Universal Time (UTC)** clock and runs for about one minute and fifty-one seconds. Every station transmits and every receiver decodes lined up to that same boundary.
+
+So the WSPR Receive window does not decode continuously. When you click **Start** it listens, waits for the next even minute, records one full transmission's worth of audio, and then — in the background, so it never interrupts the audio — works out every beacon hidden in that two-minute slot. Any it finds drop into the list. Then it waits for the next even minute and does it again.
+
+> **The first spots take up to two minutes.** — Because the app only decodes on the even-minute boundary, nothing appears the instant you click **Start** — it has to wait for the next slot to begin, collect the whole slot, then decode it. Give it two to four minutes before deciding the band is quiet. The green status line at the bottom tells you exactly what it is doing ("waiting for the next even UTC minute", "collecting", "decoding").
+
+WSPR is buried deep in the noise on purpose — you often cannot hear it by ear at all — and it leans on heavy error-correction to dig the message out. That is why the decode takes a few seconds of computer work at the end of each slot, and why a signal far too weak to hear can still decode perfectly.
+
+
+## Opening The Window
+
+On the main dashboard, open the **DECODE & KEYER** menu and click **WSPR Receive**. A window titled **WSPR Receive** opens. Across the top is a one-line reminder of what the window does. Below it is a row of buttons — **Start**, **Stop**, **Clear**, and **Open wsprnet.org** — followed by an **Audio tone (Hz)** box. Under that is the spot list with its column headings, and a gray status line runs along the bottom.
+
+The window is non-modal, so the main dashboard — the meters, the waterfall, and the tuning controls — stays visible beside it. Tune the radio to the right WSPR frequency on the dashboard, then come back to this window and click **Start**.
+
+> _[Figure: The WSPR Receive window: the Start, Stop, Clear, and Open wsprnet.org buttons and the Audio tone (Hz) box across the top; the spot list with its UTC, Call, Grid, Power, SNR, Freq, and Map columns; and the status line at the bottom.]_
+
+
+## The Controls
+
+Every control in the window, and what it does:
+
+| Control | What it does |
+| --- | --- |
+| **Start** | Begins listening. The app captures the radio's receive audio and decodes once per even UTC minute. Grayed out while already receiving. |
+| **Stop** | Stops listening. Grayed out until you have started. The spots already in the list stay on screen. |
+| **Clear** | Empties the spot list. It does not stop receiving — new spots keep arriving if you are still listening. |
+| **Open wsprnet.org** | Opens the worldwide WSPR spot map and database in your web browser — handy for comparing what you are hearing with the global picture. |
+| **Audio tone (Hz)** | The audio pitch of the lowest WSPR tone inside USB. Leave this at **1500**, the standard value — the decoder searches about 110 Hz either side of it, which covers the whole 1400–1600 Hz window WSPR lives in. Set it before you click Start; it is locked while receiving. The box accepts 300 to 3000 in steps of 10. |
+
+
+## The Spot List, Column By Column
+
+Each station the app decodes is one row, newest at the top. The columns are:
+
+| Column | What it means |
+| --- | --- |
+| **UTC** | The time (hours:minutes, in **UTC**) the spot was decoded — the even-minute slot it came from. |
+| **Call** | The transmitting station's callsign, in green. This is the plain callsign the beacon carried. |
+| **Grid** | The station's 4-character **Maidenhead** grid square (for example FN42 or JO65) — enough to place them to within about 70 miles. |
+| **Power** | The power the station reported transmitting, in **dBm (decibels relative to one milliwatt)**. WSPR is a low-power mode, so this is often a watt or less. It is the station's own honest declaration, not something the app measures. |
+| **SNR** | The **Signal-to-Noise Ratio** — how far the signal stood above the background noise, in decibels (dB), as you received it. More negative means weaker; WSPR routinely decodes down to about −28 dB, well below what you can hear. This is an estimate (see Honest Limitations). |
+| **Freq** | The audio frequency, in hertz, where the app found the signal inside the USB passband. Normally near your Audio tone setting (around 1500 Hz). |
+| **Map** | A button, shown when the grid could be placed, that opens OpenStreetMap centered on that station's grid square (see below). |
+
+
+## Mapping A Station
+
+Each spot whose grid the app recognizes has a **Map** button at the end of its row. Click it and your web browser opens **OpenStreetMap** centered on that station's grid square, so you can see at a glance where the signal came from. This window deliberately has no built-in map of its own — a single click to a real map in your browser is simpler and always up to date. The **Open wsprnet.org** button at the top is the other way to see locations: it opens the worldwide WSPR map and database, which plots every reception as a line between stations.
+
+
+## Listening, Step By Step
+
+1. **Set the radio to USB on a WSPR dial frequency.** WSPR has a standard dial frequency on each band (see the table below). For 20 meters, set the radio to **14.0956 MHz, USB**. These are the *dial* frequencies — the actual tones sit about 1500 Hz above them, which is why the Audio tone box is set to 1500.
+2. **Make sure your computer's clock is accurate.** WSPR depends on precise time (see Honest Limitations). Windows keeps the clock synced automatically; the dashboard clock also has a check button.
+3. **Leave Audio tone at 1500 Hz** unless you have a specific reason to change it.
+4. **Click Start.** The status line shows "Listening — waiting for the next even UTC minute…", then "Collecting the HH:MM UTC window…", then "Decoding…".
+5. **Wait for the first decode.** At the end of the first full even-minute slot, any stations found drop into the list. If the band is open and busy you may see several at once; if it is quiet you may see none — that is normal.
+6. **Leave it running.** New spots arrive every two minutes. Use **Clear** whenever you want a fresh list, or **Stop** when you are done.
+7. **Click Map on any spot** to see where that station is, or **Open wsprnet.org** for the worldwide picture.
+
+
+## WSPR Dial Frequencies (USB)
+
+Set the radio to the **dial** frequency below, in USB. The WSPR activity sits in a 200 Hz window starting 1400 Hz above the dial. If you are not sure which band to try, 20 meters (14.0956 MHz) is active almost all day and is the usual place to start.
+
+| Band | Dial frequency (USB) |
+| --- | --- |
+| 160 m | 1.836600 MHz |
+| 80 m | 3.568600 MHz |
+| 40 m | 7.038600 MHz |
+| 30 m | 10.138700 MHz |
+| 20 m | 14.095600 MHz |
+| 17 m | 18.104600 MHz |
+| 15 m | 21.094600 MHz |
+| 12 m | 24.924600 MHz |
+| 10 m | 28.124600 MHz |
+
+
+## Seeing More On wsprnet.org
+
+The spots in this window are what *your* station heard. To compare with the rest of the world — who else heard the stations you are hearing, how far their beacons reached, and which bands are open where — click **Open wsprnet.org**. On the site, the **Map** view plots every recent reception as a line between the transmitter and the listener, and the **Database** view lets you look up any callsign. It is the best way to turn what you are seeing locally into the global propagation picture.
+
+
+## Honest Limitations
+
+> **What this window can and cannot do.** — WSPR receive is grounded in the published WSPR specification and verified by decoding the app's own (independently checked) WSPR transmitter back perfectly, including through added noise. A real, sustained over-the-air session on your radio is the final confirmation, and is part of the on-air testing pass.
+
+- **Your clock must be right.** WSPR lines every station up to the even-minute boundary. If your computer's clock is more than about a second off, the app looks in the wrong place and decodes little or nothing. Keep the PC clock synced to internet time (Windows does this automatically; the dashboard clock has a check button).
+- **Plain callsigns only.** Compound or slashed callsigns (portable, prefix) use WSPR's separate hashed message format, which this window does not decode yet — those stations simply will not appear. Plain callsigns decode normally.
+- **One signal pass per slot.** The window decodes each two-minute slot; a very weak or garbled beacon may not come through, exactly as on any WSPR receiver. Nothing appearing in a slot usually just means nothing decodable was there.
+- **The SNR is an estimate.** The Signal-to-Noise figure is a good relative guide — bigger (less negative) is stronger — but it is not calibrated to the exact reference the WSPRnet network uses, so treat it as approximate rather than an exact match to what the website would report.
+- **It only listens.** Nothing in this window keys the radio. To send your own beacon, use the WSPR Transmit window.
+- **The decode takes a few seconds of computer work** at the end of each slot. On a slower computer (such as a Raspberry Pi) that is still well within the two-minute window, but it is the heaviest thing the app does.
+
+
+## Troubleshooting
+
+- **"Nothing appears after I click Start."** That is normal for the first couple of minutes — the app has to wait for the next even minute, collect the whole slot, then decode it. Watch the status line. Give it two to four minutes.
+- **"I never get any spots at all."** Check your PC clock is accurate (the single most common cause); confirm the radio is in USB on the correct WSPR dial frequency for the band; make sure the receive audio from the radio is actually reaching the computer (the waterfall should show the band); and try 20 meters, which is active most of the day.
+- **"The waterfall shows signals but nothing decodes."** Most likely the clock, or the audio tone is off — leave Audio tone at 1500 and make sure the dial frequency is exactly right (WSPR is only 200 Hz wide). A band full of SSB voices is not WSPR; find the WSPR dial frequency.
+- **"A station I can see on wsprnet.org isn't in my list."** You will only decode stations whose signal actually reaches your antenna in that slot. The worldwide site shows everyone; your window shows only what you heard.
+- **"The decode seems slow."** On a slower computer the end-of-slot decode can take several seconds. That is expected and still finishes well inside the two-minute cycle.
+- **"I want to see a station's location."** Click the **Map** button on its row to open OpenStreetMap at its grid square, or use **Open wsprnet.org** for the full worldwide map.
+
+With receive added, IcomRigControl now does both halves of WSPR — beacon your own signal and watch the world's tiniest beacons arrive on your screen — the quietest conversation in all of radio, carried on a fraction of a watt.
+
+
+# 30. Saving & Printing Decoded Text
 
 *Keeping a copy of the CW and RTTY you've decoded — and getting it onto paper.*
 
@@ -3801,7 +3927,7 @@ Because every Save makes a new, timestamped file, the Decoded folder gradually f
 That completes Part IV. The next part moves into chasing DX — the DX Cluster, spot alerts, propagation, grey-line timing, and push alerts.
 
 
-# 30. The DX Cluster
+# 31. The DX Cluster
 
 *A live feed of who's on the air where — with one-click tuning, 'new one!' highlighting, and spot posting.*
 
@@ -3925,7 +4051,7 @@ The spots table fills up over a session. **Clear** empties it to start fresh —
 The next chapter goes deeper into the 'new one!' detection — how IcomRigControl decides what's new, and the phone alerts it can send when one appears.
 
 
-# 31. Smart DX Spot Alerts & "New One!" Detection
+# 32. Smart DX Spot Alerts & "New One!" Detection
 
 *How IcomRigControl decides a spot is worth chasing — and tells you the moment one appears.*
 
@@ -4030,7 +4156,7 @@ One subtlety worth understanding: DXCC is counted per entity overall, but many o
 The next chapter covers the Propagation window — the solar and band-condition data that tells you which bands are likely open.
 
 
-# 32. Propagation & Band Conditions
+# 33. Propagation & Band Conditions
 
 *The solar numbers and band outlook that tell you which bands are likely open right now.*
 
@@ -4186,7 +4312,7 @@ Propagation data is most powerful alongside the other tools. Use it to **choose 
 The next chapter covers grey-line timing — using sunrise and sunset to catch the enhanced low-band DX window.
 
 
-# 33. Grey-Line DX Timing
+# 34. Grey-Line DX Timing
 
 *Catching the enhanced propagation window along the sunrise/sunset line.*
 
@@ -4285,7 +4411,7 @@ Click **Refresh** to recompute — for example after you set or change your loca
 The next chapter covers phone push alerts — getting a notification on your phone when something you care about happens, like a new one being spotted.
 
 
-# 34. Phone Push Alerts
+# 35. Phone Push Alerts
 
 *Getting a notification on your phone when a needed country is spotted — even when you're away from the radio.*
 
@@ -4391,7 +4517,7 @@ Because ntfy is just a topic, you can subscribe **more than one device** — you
 That completes the DX and propagation tools so far. The next chapter covers the NCDXF Beacon Monitor — following the international beacon network to see which bands are open.
 
 
-# 35. NCDXF Beacon Monitor (Propagation by Region)
+# 36. NCDXF Beacon Monitor (Propagation by Region)
 
 *Watch 18 worldwide beacon stations take turns on five bands, and let the program show you which parts of the world you can reach right now.*
 
@@ -4562,7 +4688,7 @@ The map window carries the same explanation in a panel at the bottom titled **Wh
 The next chapter covers Satellite Tracking and Doppler auto-tune — predicting amateur-satellite passes and following a bird through the sky.
 
 
-# 36. Satellite Tracking and Doppler Auto-Tune
+# 37. Satellite Tracking and Doppler Auto-Tune
 
 *Predict amateur-satellite passes over your location, see where a bird is in the sky, and let the program keep your receiver tuned through a pass by itself.*
 
@@ -4702,7 +4828,7 @@ The map's coastlines are drawn from public-domain world map data built into the 
 The next chapter opens the APRS, D-STAR & IC-705 section, starting with the HF APRS station — receiving and messaging APRS on the high-frequency bands.
 
 
-# 37. The HF APRS Station
+# 38. The HF APRS Station
 
 *Decoding HF APRS packets off the air, seeing who's beaconing, and exchanging short text messages — all from the radio's receive audio.*
 
@@ -4878,7 +5004,7 @@ Here is what APRS-Command gives you on 2 meters and 70 centimeters that IcomRigC
 The next chapter covers the APRS beacon — sending your own position out over HF, manually or automatically.
 
 
-# 38. The APRS Beacon
+# 39. The APRS Beacon
 
 *Sending your own position out over HF — once by hand, or automatically on a timer.*
 
@@ -5023,7 +5149,7 @@ If you just want to get on HF APRS cleanly the first time, here's a safe startin
 The next chapter covers D-STAR digital voice on the IC-705.
 
 
-# 39. D-STAR (DV) — IC-705 Only
+# 40. D-STAR (DV) — IC-705 Only
 
 *Setting your digital-voice call signs and message, switching to DV mode, and seeing who is calling you — on the IC-705.*
 
@@ -5146,7 +5272,7 @@ A dash (—) in a row means nothing has been received for that field yet. There 
 The next chapter covers GPS and D-PRS on the IC-705 — showing your own position, listing nearby stations' positions, and beaconing your location over D-STAR.
 
 
-# 40. GPS and D-PRS — IC-705 Only
+# 41. GPS and D-PRS — IC-705 Only
 
 *Reading your own GPS fix, seeing other stations' positions over D-STAR, and setting up a position beacon.*
 
@@ -5303,7 +5429,7 @@ The transmit section has four parts, top to bottom. **GPS source** tells the rad
 The next chapter covers the IC-705 battery and power monitor.
 
 
-# 41. IC-705 Battery and Power — IC-705 Only
+# 42. IC-705 Battery and Power — IC-705 Only
 
 *Seeing whether the radio is on external power or its battery pack, watching the live supply voltage, and getting a low-battery warning.*
 
@@ -5404,7 +5530,7 @@ So the window sticks to what the radio truly measures: the source and the voltag
 The next chapter opens the Remote & Networking section with the Rig Server — using this radio from WSJT-X, N1MM+, and other programs over the network.
 
 
-# 42. Rig Server (Use This Radio From WSJT-X, N1MM+, and Other Programs)
+# 43. Rig Server (Use This Radio From WSJT-X, N1MM+, and Other Programs)
 
 *Let other ham programs drive your radio over the network, through IcomRigControl, with nothing extra to install.*
 
@@ -5532,7 +5658,7 @@ Everything that normally protects your radio still works when another program is
 The next chapter covers the Companion Programs window, which can launch your other station programs and point WSJT-X at this rig server for you in one place.
 
 
-# 43. Companion Programs, Sharing One Radio & CAT Port Sharing
+# 44. Companion Programs, Sharing One Radio & CAT Port Sharing
 
 *Running IcomRigControl alongside WSJT-X, N1MM+, Ham Radio Deluxe, and your other station software — and the helpers that make them share one radio.*
 
@@ -5689,7 +5815,7 @@ One more honest point: because all the programs’ traffic and the radio’s rep
 The next chapter covers Winlink — sending and receiving email and forms over the radio, with IcomRigControl driving the Pat engine for you.
 
 
-# 44. Winlink (Radio Email and Forms)
+# 45. Winlink (Radio Email and Forms)
 
 *Send and receive email and ICS/Winlink forms over the radio, with IcomRigControl driving the Pat engine for you.*
 
@@ -5803,7 +5929,7 @@ Because the radio is driven through IcomRigControl's **Computer Aided Transceive
 The next chapter covers the Home Assistant (MQTT) feature — showing and controlling the radio from your smart-home setup.
 
 
-# 45. Home Assistant (Show and Control the Radio From Your Smart Home)
+# 46. Home Assistant (Show and Control the Radio From Your Smart Home)
 
 *Publish the radio's live status to Home Assistant over MQTT, and let Home Assistant change mode and key the transmitter — safely.*
 
@@ -5932,7 +6058,7 @@ This feature uses a fully managed MQTT library with no special system parts, so 
 The next chapter covers the Band DVR — recording and rewinding the radio so you can replay what you just heard.
 
 
-# 46. The Band DVR — Record & Rewind the Radio
+# 47. The Band DVR — Record & Rewind the Radio
 
 *"Who was that? — rewind." Instant replay, continuous recording, automatic per-QSO clips, and a waterfall rewind.*
 
@@ -6084,7 +6210,7 @@ The DVR captures the radio's receive audio through the same USB sound-card conne
 The next chapter covers remote audio — streaming the radio's live audio to and from another computer over the network.
 
 
-# 47. Remote Audio
+# 48. Remote Audio
 
 *Hearing the radio and talking through it over the network — full-duplex live audio between the radio's computer and yours.*
 
@@ -6200,7 +6326,7 @@ Network audio always has some delay (latency) — the time for sound to be captu
 The next chapter covers the phone/tablet web remote — operating the radio from any browser, with nothing to install on the phone.
 
 
-# 48. The Phone / Tablet Web Remote
+# 49. The Phone / Tablet Web Remote
 
 *Operate the radio from any phone or tablet browser — nothing to install, just open a web page.*
 
@@ -6313,7 +6439,7 @@ For an always-available web remote, run it from the headless server on the Raspb
 The next chapter covers operating over the network with the remote CI-V control link — the foundation the audio and web features build on.
 
 
-# 49. Operating Over the Network
+# 50. Operating Over the Network
 
 *Running a full IcomRigControl against a radio that lives on another computer — the remote CI-V control link.*
 
@@ -6448,7 +6574,7 @@ The intended deployment is a Raspberry Pi (a Pi 4 or 5, 2 GB minimum) sitting at
 The next chapter covers the station scheduler — having the radio carry out timed actions automatically, which pairs naturally with an unattended remote station.
 
 
-# 50. The Station Scheduler
+# 51. The Station Scheduler
 
 *Having the radio carry out timed actions automatically — for nets, skeds, and unattended operation.*
 
@@ -6568,7 +6694,7 @@ The scheduler shines on a station you're not sitting at. Combined with remote po
 The next chapter covers Set Radio Clock — setting your radio's date and time from the computer, the cure for a radio with a weak backup battery that forgets the clock.
 
 
-# 51. Set Radio Clock
+# 52. Set Radio Clock
 
 *Setting your radio's date and time from the computer — the cure for a radio that forgets the clock when a weak backup battery can no longer hold it.*
 
@@ -6679,7 +6805,7 @@ This works on all three supported radios — the **IC-7300**, the **IC-7300MK2**
 The next chapter covers Operating Profiles — one-click saved frequency-and-mode setups for the spots you visit most.
 
 
-# 52. Operating Profiles
+# 53. Operating Profiles
 
 *One-click saved setups that jump the radio to a favorite frequency and mode in an instant.*
 
@@ -6794,7 +6920,7 @@ Operating profiles are a deliberately simple tool, and it helps to know their ed
 The next chapter covers Macros & Scripts — saving a list of radio actions under a name and running the whole list with one click or a function key.
 
 
-# 53. Macros & Scripts (Make the Radio Do a List of Things for You)
+# 54. Macros & Scripts (Make the Radio Do a List of Things for You)
 
 *Save a list of radio actions under a name, then run the whole list with one click or a function key.*
 
@@ -7040,7 +7166,7 @@ When you click **Save** and a line is not right, the macro is not saved; instead
 The next chapter covers Alerts — rules that watch the radio's meters and warn you on-screen, by phone, or by voice the moment a value crosses a limit you set.
 
 
-# 54. Alerts (Meter Watch Rules)
+# 55. Alerts (Meter Watch Rules)
 
 *Rules that watch a radio meter and warn you — on screen, on your phone, or out loud — the moment a value crosses a limit you set.*
 
@@ -7174,7 +7300,7 @@ Near the bottom of the window is a box labeled **Alerts fired this session**. Ea
 The next chapter covers Backup and Restore — saving your settings and logs to a single file you can keep safe or move to another computer.
 
 
-# 55. Backup and Restore
+# 56. Backup and Restore
 
 *Save your settings, logs, reference files, decoded text, and recordings into one ZIP file, and bring them all back later.*
 
@@ -7288,7 +7414,7 @@ When Overwrite is off and the backup holds a file you already have, the status l
 The next chapter covers the Voice Keyer — recording spoken messages and sending them with one click — after which the reference chapters begin.
 
 
-# 56. The Voice Keyer
+# 57. The Voice Keyer
 
 *Record spoken messages once — your CQ call, a contest exchange, a quick 73 — and send any of them with a single click.*
 
@@ -7408,7 +7534,7 @@ Each message's recording is an ordinary **WAV** sound file saved on your own com
 The next chapter covers the FT8 Traffic monitor — a live view of what WSJT-X is hearing on the band.
 
 
-# 57. The FT8 Traffic Monitor
+# 58. The FT8 Traffic Monitor
 
 *See the live FT8 decodes from WSJT-X right inside IcomRigControl — who is calling CQ, their grid and country, the real frequency, and how strong they are.*
 
@@ -7520,7 +7646,7 @@ FT8 works differently from voice: in WSJT-X your radio's dial stays parked on a 
 The next chapter covers the Band Map — the DX spots laid out by frequency around your dial.
 
 
-# 58. The Band Map
+# 59. The Band Map
 
 *See the DX spots laid out by frequency around your dial — who is where on the band right now — and click any of them to jump straight there.*
 
@@ -7635,7 +7761,7 @@ A band map is only useful if it shows who is on the band **now**, so spots don't
 The next chapter covers ICS Forms — turning your contact log into the standard emergency-communications paperwork (ICS 309, ICS 214, and ICS 213).
 
 
-# 59. ICS Forms (Emergency-Communications Paperwork)
+# 60. ICS Forms (Emergency-Communications Paperwork)
 
 *Turn your contact log into the standard incident forms — the ICS 309 Communications Log and the ICS 214 Activity Log — and compose an ICS 213 General Message, then save each as a text file or spreadsheet to print or hand in.*
 
@@ -7782,7 +7908,7 @@ Two buttons on the right save whatever the Preview shows:
 The next chapter covers Net Control — running a directed net, taking check-ins, and turning the roster into these same ICS forms.
 
 
-# 60. Net Control
+# 61. Net Control
 
 *Run a directed net from one window — take check-ins, track who has priority traffic, call stations in turn, and hand the whole net over as a finished ICS form.*
 
@@ -7918,7 +8044,7 @@ Click **Start new net (clear roster)** to wipe the roster and restart the net's 
 The next chapter covers the Radiogram window — composing and logging formal National Traffic System messages.
 
 
-# 61. Radiogram (NTS)
+# 62. Radiogram (NTS)
 
 *Write, count, and keep formal National Traffic System messages — the standard radiogram — with the word count figured for you and the preamble laid out to the ARRL standard.*
 
@@ -8057,7 +8183,7 @@ Click **Save…** on any logged message to write it to a plain-text file whereve
 The next chapter covers Go-Kit Banks — named, portable sets of channels you carry into the field.
 
 
-# 62. Go-Kit Banks
+# 63. Go-Kit Banks
 
 *Keep a named set of channels ready for each place you operate — the county net, SKYWARN, Field Day — jump to any of them with one click, share the whole set as a file, and move frequencies to and from an ICS 217A radio-resource worksheet.*
 
@@ -8204,7 +8330,7 @@ To remove a single channel, click **Delete** on its row. To remove a whole bank,
 The next chapter begins the reference section, starting with the complete Settings reference.
 
 
-# 63. Settings Reference
+# 64. Settings Reference
 
 *Every setting in the Settings window, what it does, and what to enter — in one place.*
 
@@ -8378,7 +8504,7 @@ All settings are kept in a single file, **settings.json**, in **Documents → Ic
 The next chapter is a consolidated Troubleshooting & FAQ covering the whole program.
 
 
-# 64. Troubleshooting & FAQ
+# 65. Troubleshooting & FAQ
 
 *The whole program's common problems and questions, gathered in one place.*
 
@@ -8482,7 +8608,7 @@ Find the area your problem falls under and scan its entries — each is a sympto
 The next chapter is a glossary of the ham-radio and program terms used throughout this manual.
 
 
-# 65. Glossary
+# 66. Glossary
 
 *Plain-language definitions of the ham-radio and program terms used in this manual.*
 
@@ -8598,7 +8724,7 @@ The entries are grouped by subject so related terms sit together. Each definitio
 The next chapter covers keyboard and navigation — how to get around the program by keyboard and mouse.
 
 
-# 66. Keyboard & Navigation Reference
+# 67. Keyboard & Navigation Reference
 
 *How to get around the program — honestly, what the keyboard does and doesn't do.*
 
@@ -8691,7 +8817,7 @@ Because the program uses standard UI controls, it inherits your operating system
 The next chapter is the Macro Command Card — the whole macro language on one page for quick reference.
 
 
-# 67. Macro Command Card (Quick Reference)
+# 68. Macro Command Card (Quick Reference)
 
 *The whole macro language on one page, for when you are writing a macro and just need a reminder.*
 
@@ -8745,7 +8871,7 @@ LOG Ready
 The next chapter covers where the program keeps its files, and how to back them up.
 
 
-# 68. Files, Folders & Backups
+# 69. Files, Folders & Backups
 
 *Where the program keeps everything, and how to keep it safe.*
 
@@ -8841,7 +8967,7 @@ A complete backup is simple: copy the whole **Documents → IcomRigControl** fol
 The final chapter lists the open-source components the program is built on, and the credits.
 
 
-# 69. Licenses & Credits
+# 70. Licenses & Credits
 
 *The open-source components the program is built on, the services it uses, and the acknowledgments.*
 

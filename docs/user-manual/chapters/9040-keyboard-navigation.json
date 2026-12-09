@@ -85,6 +85,6 @@
 
     {"h1": "Accessibility Note"},
     {"p": "Because the program uses standard UI controls, it inherits your operating system's accessibility support: focus moves with Tab so the interface is navigable without a mouse, and controls are standard types that assistive technologies can recognize. If you rely on larger text or a screen reader, use your operating system's accessibility settings; the program's windows scroll and resize to accommodate larger system text."},
-    {"p": "The next chapter covers where the program keeps its files, and how to back them up."}
+    {"p": "The next chapter is the Macro Command Card — the whole macro language on one page for quick reference."}
   ]
 }

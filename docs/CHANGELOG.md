@@ -8,6 +8,29 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-08
 
+### Macros & scripting — the Macros window (write and run them)
+
+The buttons for the macro engine: a **Macros & Scripts** window (top menu **TOOLS & SETUP >
+Macros & Scripts**). Write a macro as a list of plain commands — one per line — give it a name,
+and run the whole list with one click, or assign it a **function key** (F1–F12) and fire it from
+the main window.
+
+- **The window:** your saved macros on the left; on the right a name box, an optional function-key
+  picker, a big editor, **Save / Run / Stop / Insert example / Delete**, a live run log that shows
+  each line as it happens, and a status line. **Insert example** drops in a complete working macro
+  (including a repeat loop) to start from.
+- **Save checks your work:** if a line is wrong, it is not saved — the log lists each problem with
+  its line number in plain English, so a saved macro always runs.
+- **Function keys:** pick F1–F12 for a macro and press that key on the dashboard to run it
+  (one at a time).
+- **Safe:** keying inside a macro still obeys **Receive-Only (TX Inhibit)** and the **SWR guard**,
+  and a macro always unkeys the radio when it finishes, stops, or errors. **Delete** asks you to
+  confirm first.
+
+Fully documented: a comprehensive **Macros & Scripts** User Manual chapter (plain-language — what a
+macro is, why/when to use one, a step-by-step first macro, a cookbook of ready-to-use examples, and
+a full command-by-command reference) plus a one-page **Macro Command Card** quick reference. PR #118.
+
 ### Macros & scripting — the engine (no buttons yet)
 
 Groundwork for a big feature: **macros and scripts** — named, saved sequences of radio actions you

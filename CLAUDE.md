@@ -1789,6 +1789,35 @@ shows its license per AP's install manual — see [[voacap-approach]]).
   green; 0-warning; no new NuGet. User Manual ch.2010 (span + mode blocks updated). NOTE: setting Fixed
   EDGE frequencies from the app is still not offered (the radio's own Fixed-edge menu sets them; the app
   reads + displays them) — a possible later control, not needed for the axis.
+- #3 WSPR RECEIVE — ENGINE (PART 1) IMPLEMENTED 2026-12-08 (PR TBD, CivEngine only — no UI, CHANGELOG
+  only; the WSPR Receive window + User Manual chapter are PART 2, the macro/two-radio engine/UI split
+  pattern). Decodes WSPR off the USB audio, the receive mirror of the already-shipped WSPR TRANSMIT
+  (WsprEncoder/WsprModulator/WsprProfile). At K=32 constraint length a Viterbi decoder is impossible
+  (2^31 states), so WSPR uses a FANO SEQUENTIAL DECODER. NEVER-GUESS GROUNDING: fano() ported VERBATIM
+  from Phil Karn KA9Q / Joe Taylor K1JT fano.c + fano.h (the GPL wsprd decoder as carried in
+  TLeconte/multi-wspr — the SAME source the encoder was grounded on; this project is GPLv3 so the port
+  is license-compatible) — node book-keeping, forward/back threshold search, the "both polys odd ⇒
+  branches are complementary pairs (1-branch = 3^lsym)" shortcut, the 31-bit zero-tail region (tail
+  nodes take only the 0-branch), and the Layland-Lushbaugh polys 0xF2D05351/0xE4613C47 (identical to
+  the encoder). Message unpack (WsprMessageUnpack) reverses the encoder's bit layout for N(28)/M(22)
+  then the base-arithmetic pack — grounded on wsprd unpackcall/unpackgrid AND re-derived from this
+  project's own verified pack formula (two independent ways). DSP (WsprReceiver): pr3 sync search over
+  time(dt)+audio-frequency(df) (coarse grid → fine refine), 4-FSK Goertzel soft demod (known sync bit
+  per symbol → 0-255 code-bit confidence), de-interleave (inverse of the encoder's bit-reversal perm),
+  Fano, unpack, then a RE-ENCODE confidence gate (WSPR has no CRC — reject if >half the channel symbols
+  disagree, so pure noise can't false-decode). The metric table is a standard soft LLR (a design
+  parameter, validated empirically, not a wire constant). VERIFICATION: round-trips our own
+  WSJT-X-verified encoder/modulator back to the exact message — clean (0 symbol errors) at 44.1k/48k,
+  with a frequency offset, with a time offset, through moderate added noise, and pure noise returns no
+  decode. 15 new tests (FEC-only ideal-soft decode isolating Fano+unpack, pure unpack vectors, and the
+  audio round-trips); suite green; 0-warning; no new NuGet. PERF NOTE: the sync search runs direct
+  Goertzel at the native rate (heavy, runs once per 2-min window); decimating to ~375 Hz baseband (the
+  wsprd approach) is the planned speed-up, DEFERRED until real off-air WSPR is confirmed so the decoder
+  core is validated before its DSP is optimized (same discipline as the HF-APRS DPLL). PART 2 (next PR):
+  WsprReceiveService + WSPR Receive window (even-minute-aligned capture → spot list with call/grid/
+  power/SNR/freq, aprs.fi + wsprnet links) + the exhaustive User Manual chapter. HONEST LIMITATION:
+  spec-correct + self-verified, but a real over-the-air WSPRnet-confirmed decode is the final check
+  (hardware session); plain callsigns only (type-2/3 hashed/compound out of scope, matching the encoder).
 
 ## Winlink Integration — "One Roof" (IN PROGRESS, started 2026-12-07; design PR #78)
 The "big section" after Wave 3: bring Winlink (radio email + ICS/Winlink forms) inside IcomRigControl

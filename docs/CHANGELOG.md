@@ -8,6 +8,23 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-08
 
+### WSPR receive — the decoder engine (listen for WSPR beacons)
+
+The program can already *transmit* WSPR (the weak-signal beacon mode that maps live
+propagation); this adds the engine that *decodes* WSPR off the radio's receive audio, so a
+later update can show you who's being heard and where. WSPR is deliberately buried in noise,
+so it leans on heavy error-correction: there is no quick checksum, the message is wrapped in
+a very long forward-error-correcting code that an ordinary decoder can't unwind, so the
+decoder has to search intelligently for the one message that fits. This change adds that
+search (the standard "Fano" sequential decoder), the step that finds the signal in time and
+frequency within the audio, the four-tone reader, and the step that turns the recovered bits
+back into a plain callsign + grid + power. It is the behind-the-scenes half only — there is
+no new window yet; the WSPR Receive window that puts it on screen comes next. Everything was
+checked by feeding the program's own (independently verified) WSPR transmitter back into the
+decoder and confirming it reads the message back perfectly, including through added noise,
+and that it does **not** invent a message out of pure static. Confirming it against a real
+off-air WSPR signal is part of the on-radio testing session.
+
 ### Fixed-mode scope axis — the frequency numbers stay correct in Fixed mode
 
 The spectrum scope has two ways of showing the band: **Center** mode (the picture is

@@ -19,6 +19,12 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     private readonly Transceiver _transceiver;
     public Transceiver TransceiverInstance => _transceiver;
 
+    // Two-radio coordinator (Wave 6c). With one radio it simply wraps the single
+    // Transceiver; a second radio + side-by-side panel are added in the follow-up.
+    // The master receive-only switch is routed through it so, once a second radio
+    // exists, the radio you are NOT operating is always held receive-only.
+    private readonly RadioManager _radios;
+
     private readonly ActivityLogger _logger;
     private readonly SettingsService _settingsService;
     private readonly string _dataFolder;
@@ -312,6 +318,11 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
             ? rm
             : RadioModel.IC7300;
         _transceiver = new Transceiver(transport, radioModel);
+        // The two-radio coordinator. For now it holds just the primary radio; the
+        // second radio and its side-by-side panel land in the follow-up. Routing the
+        // master receive-only switch through it means that, once a second radio is
+        // connected, the non-focused radio is always held receive-only.
+        _radios = new RadioManager(_transceiver);
 
         // Voice announcements (hands-free / accessibility): speaks freq/mode, status,
         // and alerts via the platform TTS. Configured from settings below; wired to the
@@ -439,7 +450,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
         // Apply the persisted receive-only state to the radio and the UI without
         // re-saving (set the backing field directly, not the property).
         _transmitInhibited = settings.TransmitInhibited;
-        _transceiver.TransmitInhibited = settings.TransmitInhibited;
+        _radios.UserTransmitInhibited = settings.TransmitInhibited;
 
         _ = ConnectAsync();
     }
@@ -448,7 +459,10 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     /// path can key the radio) and persists the choice.
     partial void OnTransmitInhibitedChanged(bool value)
     {
-        _transceiver.TransmitInhibited = value;
+        // Apply via the coordinator: with one radio this is just the radio's own
+        // guard; with two, the focused radio follows this choice and the other stays
+        // held receive-only.
+        _radios.UserTransmitInhibited = value;
 
         var settings = _settingsService.Load();
         settings.TransmitInhibited = value;

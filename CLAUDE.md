@@ -1699,6 +1699,28 @@ architectural change. See memory [[feature-expansion-2026-12]].
   (one-page quick ref); 8020 + 9040 forward-refs updated surgically (no JSON reflow). 0-warning build; engine
   tests from #117 cover the logic; no new NuGet. W6 (b) COMPLETE. NEXT: W6 (c) two-radio simultaneous
   (architectural, last). [[feature-expansion-2026-12]] [[macro-scripting-docs]]
+- W6 (c) Two-radio simultaneous — FOUNDATION PART 1 IMPLEMENTED 2026-12-08 (PR #119, engine only,
+  CHANGELOG + CLAUDE only — NO manual chapter yet; the chapter lands in PART 2 with the UI, like the
+  macro engine/UI split). USER DECISIONS (2026-12-08, via AskUserQuestion + follow-up): UI = TWO
+  side-by-side panels (both radios' VFO/waterfall/meters live at once); AUDIO = hear ONE AT A TIME
+  (the FOCUSED radio — click a panel to switch your ears), with the user noting they may later switch
+  to stereo-split (A left / B right) or mixed — so the audio routing is kept as ONE swappable seam.
+  The MODEL: both radios connected + displayed continuously; exactly one is FOCUSED (owns audio +
+  mic/transmit + the decode/keyer/web/Winlink windows); the NON-focused radio is ALWAYS held
+  receive-only so a stray macro/PTT/beacon can't key the wrong rig. Second radio OFF by default →
+  single-radio stations and ALL existing behavior unchanged. Rule #1 sequencing: PART 1 = the engine
+  seam (this PR, no visible change); PART 2 = the side-by-side panel + focus-on-click + audio-follows-
+  focus + a Settings "Radio B" section + the User Manual chapter. THIS PR: RadioManager (Services,
+  pure/testable — holds RadioA + optional RadioB, Focused/Unfocused, Focus()/FocusOther(),
+  FocusChanged, and UserTransmitInhibited which applies to the focused radio while forcing the
+  unfocused one receive-only via ApplyInhibit); Transceiver gained a public Model (so a panel can
+  label itself + the manager tells the radios apart); AppSettings SecondRadio* fields (Enabled=false/
+  Model=IC705/ConnectionMode/SerialPortName/RemoteHost/RemotePort/RemoteAuthToken, load-then-modify,
+  unused until PART 2); MainWindowViewModel now owns a RadioManager (B=null for now) and routes the
+  master Receive-Only switch through it (identical to today with one radio). 9 RadioManagerTests
+  (single-radio parity; two-radio non-focused-held; focus swaps the hold + raises event; user-inhibit
+  applies to focused only + follows focus across a switch; unknown-radio ignored; same-radio re-applies
+  hold without raising). 0-warning build; no new NuGet; cross-platform. [[feature-expansion-2026-12]]
 
 ## Winlink Integration — "One Roof" (IN PROGRESS, started 2026-12-07; design PR #78)
 The "big section" after Wave 3: bring Winlink (radio email + ICS/Winlink forms) inside IcomRigControl

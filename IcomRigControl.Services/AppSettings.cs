@@ -102,6 +102,20 @@ public class AppSettings
     public int RemotePort { get; set; } = 7300;
     public string RemoteAuthToken { get; set; } = "";
 
+    // ── Second radio (two-radio simultaneous, Wave 6c) ───────────────────
+    // Off by default, so single-radio stations and every existing behavior are
+    // completely unchanged. When enabled, a second Transceiver is connected and
+    // shown side-by-side; one radio is "focused" (owns the audio/mic/transmit
+    // and the decode/keyer/web windows) and the other is held receive-only.
+    // These mirror the primary-radio fields above.
+    public bool SecondRadioEnabled { get; set; } = false;
+    public string SecondRadioModel { get; set; } = "IC705";
+    public string SecondRadioConnectionMode { get; set; } = "Demo";
+    public string SecondRadioSerialPortName { get; set; } = "";
+    public string SecondRadioRemoteHost { get; set; } = "";
+    public int SecondRadioRemotePort { get; set; } = 7300;
+    public string SecondRadioRemoteAuthToken { get; set; } = "";
+
     // ── Web / phone-tablet remote (browser client) ───────────────────────
     // Serves a mobile web UI (tuning, meters, PTT, later scope + audio) that
     // any phone/tablet browser on the network can open. Token-gated; use over a

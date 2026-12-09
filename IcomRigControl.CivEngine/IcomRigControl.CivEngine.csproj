@@ -10,4 +10,11 @@
     <PackageReference Include="System.IO.Ports" Version="10.0.9" />
   </ItemGroup>
 
+  <!-- Per-radio SET-menu (1A 05) item catalogs, the single source of truth for the
+       Radio Menu screen. Embedded so the RadioMenuCatalog service loads the selected
+       radio's file at runtime. See SetItems/README.md. -->
+  <ItemGroup>
+    <EmbeddedResource Include="SetItems\*.json" />
+  </ItemGroup>
+
 </Project>

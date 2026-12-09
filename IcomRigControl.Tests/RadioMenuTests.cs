@@ -1,0 +1,158 @@
+using System.Linq;
+using IcomRigControl.CivEngine;
+using IcomRigControl.RigModel;
+using IcomRigControl.Services;
+using Xunit;
+
+namespace IcomRigControl.Tests;
+
+// Phase 1 engine for the data-driven Radio Menu: the generic 1A 05 SET-menu read/write
+// plumbing (Transceiver) and the per-radio catalog loader + value coercion (Services).
+public class RadioMenuTests
+{
+    // ── Write/read frames (Transceiver + CivFrameBuilder) ─────────────────────
+
+    [Fact]
+    public async Task SetSetItemAsync_SendsCorrect1A05Frame_CachesAndRaises()
+    {
+        var transport = new FakeCivTransport();
+        var tx = new Transceiver(transport, RadioModel.IC7300);
+        (byte Hi, byte Lo, byte[] Value)? raised = null;
+        tx.SetItemChanged += (_, e) => raised = e;
+
+        await tx.SetSetItemAsync(0x00, 0x29, new byte[] { 0x02 }); // IC-7300 Time-Out Timer = 2
+
+        // FE FE <radio 0x94> <controller E0> 1A 05 <hi> <lo> <value> FD
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x1A, 0x05, 0x00, 0x29, 0x02, 0xFD },
+                     transport.WrittenFrames.Last());
+        Assert.Equal(new byte[] { 0x02 }, tx.SetItems[(0x00, 0x29)]);
+        Assert.NotNull(raised);
+        Assert.Equal((0x00, 0x29), (raised!.Value.Hi, raised.Value.Lo));
+    }
+
+    [Theory]
+    // Same "Beep Level" setting lives at a DIFFERENT item number per radio — the per-model
+    // catalogs exist precisely for this, and the frame carries both the right address AND item.
+    [InlineData(RadioModel.IC705, 0xA4, 0x00, 0x29)]      // 705 Beep Level = 0029
+    [InlineData(RadioModel.IC7300MK2, 0xB6, 0x00, 0x22)]  // MK2 Beep Level = 0022
+    public async Task SetSetItem_UsesRadioAddressAndItemBytes(RadioModel model, byte addr, byte hi, byte lo)
+    {
+        var transport = new FakeCivTransport();
+        var tx = new Transceiver(transport, model);
+
+        await tx.SetSetItemAsync(hi, lo, new byte[] { 0x01 });
+
+        Assert.Equal(new byte[] { 0xFE, 0xFE, addr, 0xE0, 0x1A, 0x05, hi, lo, 0x01, 0xFD },
+                     transport.WrittenFrames.Last());
+    }
+
+    [Fact]
+    public async Task ReadSetItemAsync_SendsRequestFrame_NoValue()
+    {
+        var transport = new FakeCivTransport();
+        var tx = new Transceiver(transport, RadioModel.IC7300);
+
+        await tx.ReadSetItemAsync(0x00, 0x29);
+
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x1A, 0x05, 0x00, 0x29, 0xFD },
+                     transport.WrittenFrames.Last());
+    }
+
+    [Fact]
+    public void Incoming1A05Reply_UpdatesCache_AndRaisesSetItemChanged()
+    {
+        var transport = new FakeCivTransport();
+        var tx = new Transceiver(transport, RadioModel.IC7300);
+        (byte Hi, byte Lo, byte[] Value)? raised = null;
+        tx.SetItemChanged += (_, e) => raised = e;
+
+        // Radio → controller: FE FE E0 94 1A 05 00 29 03 FD
+        transport.SimulateIncoming(new byte[] { 0xFE, 0xFE, 0xE0, 0x94, 0x1A, 0x05, 0x00, 0x29, 0x03, 0xFD });
+
+        Assert.True(tx.SetItems.ContainsKey((0x00, 0x29)));
+        Assert.Equal(new byte[] { 0x03 }, tx.SetItems[(0x00, 0x29)]);
+        Assert.NotNull(raised);
+        Assert.Equal(new byte[] { 0x03 }, raised!.Value.Value);
+    }
+
+    // ── Catalog loading (per-radio, from the embedded JSON) ───────────────────
+
+    [Theory]
+    [InlineData(RadioModel.IC705)]
+    [InlineData(RadioModel.IC7300MK2)]
+    [InlineData(RadioModel.IC7300)]
+    public void Catalog_Loads_WithActiveItems(RadioModel model)
+    {
+        var cat = RadioMenuCatalog.Load(model);
+        Assert.NotEmpty(cat.Items);
+        Assert.True(cat.ActiveItems.Count() > 80, $"{model} should expose a full SET menu");
+        Assert.All(cat.ActiveItems, i => Assert.False(string.IsNullOrWhiteSpace(i.Name)));
+    }
+
+    [Fact]
+    public void Catalog_IsPerRadio_705HasDvSet_7300DoesNot()
+    {
+        var c705 = RadioMenuCatalog.Load(RadioModel.IC705);
+        var c7300 = RadioMenuCatalog.Load(RadioModel.IC7300);
+
+        Assert.Contains(c705.ByCategory, g => g.Key == "DV Set");   // 705 has D-STAR
+        Assert.DoesNotContain(c7300.ByCategory, g => g.Key == "DV Set");
+    }
+
+    [Fact]
+    public void Catalog_HasGroundedAnchorItem_BeepLevel()
+    {
+        // 705 Beep Level is item 0029, a 0-255 level — the spot-verified anchor.
+        var beep = RadioMenuCatalog.Load(RadioModel.IC705).Items.First(i => i.Item == "0029");
+        Assert.Equal((byte)0x00, beep.Hi);
+        Assert.Equal((byte)0x29, beep.Lo);
+        Assert.Equal("level", beep.Type);
+        Assert.Contains("Beep", beep.Name);
+    }
+
+    // ── Value ⇄ bytes coercion ────────────────────────────────────────────────
+
+    private static SetItemDef Def(string type, int[]? range = null) =>
+        new("0000", 0x00, 0x00, "Function", null, "x", type, range, null, "", false, false, 0);
+
+    [Fact]
+    public void Encode_Decode_Toggle()
+    {
+        var d = Def("toggle");
+        Assert.Equal(new byte[] { 0x01 }, RadioMenuCatalog.Encode(d, 1));
+        Assert.Equal(new byte[] { 0x00 }, RadioMenuCatalog.Encode(d, 0));
+        Assert.Equal(1, RadioMenuCatalog.Decode(d, new byte[] { 0x01 }));
+        Assert.Equal(0, RadioMenuCatalog.Decode(d, new byte[] { 0x00 }));
+    }
+
+    [Fact]
+    public void Encode_Decode_Enum()
+    {
+        var d = Def("enum", new[] { 0, 5 });
+        Assert.Equal(new byte[] { 0x03 }, RadioMenuCatalog.Encode(d, 3));
+        Assert.Equal(3, RadioMenuCatalog.Decode(d, new byte[] { 0x03 }));
+    }
+
+    [Fact]
+    public void Encode_Decode_Signed_MapsMinusFiveToPlusFive()
+    {
+        var d = Def("signed", new[] { -5, 5 });
+        Assert.Equal(new byte[] { 0x00 }, RadioMenuCatalog.Encode(d, -5)); // -5 ⇒ 00
+        Assert.Equal(new byte[] { 0x0A }, RadioMenuCatalog.Encode(d, 5));  // +5 ⇒ 10
+        Assert.Equal(-5, RadioMenuCatalog.Decode(d, new byte[] { 0x00 }));
+        Assert.Equal(5, RadioMenuCatalog.Decode(d, new byte[] { 0x0A }));
+        Assert.Equal(0, RadioMenuCatalog.Decode(d, new byte[] { 0x05 }));
+    }
+
+    [Fact]
+    public void Encode_Decode_Level_RoundTrips()
+    {
+        var d = Def("level", new[] { 0, 255 });
+        foreach (var v in new[] { 0, 40, 128, 255 })
+        {
+            var bytes = RadioMenuCatalog.Encode(d, v);
+            Assert.Equal(2, bytes.Length);                 // 2-byte BCD
+            Assert.Equal(v, RadioMenuCatalog.Decode(d, bytes));
+        }
+    }
+}

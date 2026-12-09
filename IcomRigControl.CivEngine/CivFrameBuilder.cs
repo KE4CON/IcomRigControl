@@ -415,7 +415,18 @@ public class CivFrameBuilder
     // so the model-aware Transceiver passes the item bytes in; the data-byte formats are
     // identical (see BcdCodec.EncodeDate/EncodeTime/EncodeUtcOffset). Grounded on the
     // IC-705 and IC-7300MK2 CI-V references.
-    public byte[] SetTimeSetItem(byte itemHi, byte itemLo, params byte[] data)
+    public byte[] SetTimeSetItem(byte itemHi, byte itemLo, params byte[] data) =>
+        SetMenuItem(itemHi, itemLo, data);
+
+    // ── Generic SET-menu item access (command 1A 05 &lt;item hi&gt; &lt;item lo&gt; [data]) ──
+    // The radio's whole SET menu is addressable as 1A 05 items; the item numbers differ
+    // per model (see the per-radio catalogs under CivEngine/SetItems). These two generic
+    // methods write and read ANY item by number — the data-driven Radio Menu screen builds
+    // on them, and the clock/GPS writers above are specific uses of the same frame.
+
+    /// Write a SET-menu item: 1A 05 &lt;item hi&gt; &lt;item lo&gt; &lt;data…&gt;. The data bytes are the
+    /// value in the item's own format (toggle 00/01, enum byte, level 2-byte BCD, etc.).
+    public byte[] SetMenuItem(byte itemHi, byte itemLo, params byte[] data)
     {
         var d = new byte[2 + data.Length];
         d[0] = itemHi;
@@ -423,4 +434,9 @@ public class CivFrameBuilder
         data.CopyTo(d, 2);
         return Build(CivCommands.MemorySetMenu, CivCommands.GpsSetSub, d);
     }
+
+    /// Read a SET-menu item: 1A 05 &lt;item hi&gt; &lt;item lo&gt; with no value. The radio replies
+    /// with 1A 05 &lt;item hi&gt; &lt;item lo&gt; &lt;value…&gt;.
+    public byte[] ReadMenuItem(byte itemHi, byte itemLo) =>
+        Build(CivCommands.MemorySetMenu, CivCommands.GpsSetSub, new[] { itemHi, itemLo });
 }

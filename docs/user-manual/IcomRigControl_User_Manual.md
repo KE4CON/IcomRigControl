@@ -6680,10 +6680,256 @@ Operating profiles are a deliberately simple tool, and it helps to know their ed
 - **"My starter presets did not appear."** **Add starter FT8 presets** skips any whose name you already have, so if "40m FT8" and the others are already in your list, nothing is added and the status line says so.
 - **"A profile I deleted is gone."** Delete is immediate and has no undo. Add it again with the form, or use **Save current radio setup** if you are tuned there right now.
 
+The next chapter covers Macros & Scripts — saving a list of radio actions under a name and running the whole list with one click or a function key.
+
+
+# 52. Macros & Scripts (Make the Radio Do a List of Things for You)
+
+*Save a list of radio actions under a name, then run the whole list with one click or a function key.*
+
+> **In a nutshell** — A **macro** is a saved list of things you want the radio to do, written one action per line — for example "go to 14.074, switch to USB, wait two seconds." You write it once, give it a name, and from then on the program does the whole list for you at one click of **Run**, or when you press a **function key** (F1–F12) you assigned to it. Open it from the top menu: **TOOLS & SETUP > Macros & Scripts**. Everything a macro can do is on this page, with ready-made examples you can copy.
+
+
+## What A Macro Is (In Plain Words)
+
+Think of a macro as a little to-do list you hand to the program. Each line is one instruction, written in plain, short words — set the frequency, set the mode, wait, send some Morse, and so on. The program reads your list from top to bottom and carries out each line in order, exactly as if you had clicked the buttons yourself, but in a fraction of a second and without missing a step.
+
+Nothing about a macro is hidden or clever. There is no programming to learn in the usual sense: you type one instruction per line, in the order you want them to happen, and that is the whole idea. If you can write a shopping list, you can write a macro. The rest of this chapter shows you every instruction you are allowed to use, what each one does, and gives you finished examples you can paste in and change to suit yourself.
+
+A **script** is just a longer or fancier macro — for instance one that repeats part of itself several times. In this program the two words mean the same thing, and they are written and run in the same window. Wherever this chapter says "macro," a longer "script" works exactly the same way.
+
+
+## Why And When You Would Use One
+
+A macro saves you from doing the same little dance on the radio over and over. Any time you catch yourself repeating a set of steps, that set of steps is a good candidate for a macro. Some everyday examples:
+
+- **Jump to a favorite spot.** One click puts you on your usual digital-mode frequency in the right mode, ready to go.
+- **Call CQ hands-free.** Have the radio send your CQ on CW several times with a pause between each, so you can listen instead of tapping a key.
+- **Run a net.** Switch to the net frequency and mode, and have the computer remind you out loud when it is time to call for check-ins.
+- **Check the bands.** Step through 40, 20, 15, and 10 meters with a short pause on each, to hear where the activity is.
+- **Start your session.** Power the radio on, set a comfortable frequency and mode, and you are operating — all from one button.
+
+None of these need a macro — you can always do each step by hand. A macro simply does the whole set for you, the same way every time, so you cannot forget a step or fumble it while you are busy with something else.
+
+
+## Opening The Macros Window
+
+On the main dashboard, open the **TOOLS & SETUP** menu at the top and click **Macros & Scripts**. A window titled **Macros & Scripts** opens. It is split into two halves:
+
+- **On the left** is the list of macros you have saved, and an **+ Add macro** button beneath it.
+- **On the right** is the editor for whichever macro is selected: a **Name** box, an optional function-**Key** picker, a large typing area for the macro's lines, a row of buttons (**Save**, **Run**, **Stop**, **Insert example**, **Delete**), a **run log** that shows what happened as a macro runs, and a status line at the very bottom.
+
+> _[Figure: The Macros & Scripts window: the saved-macro list and Add macro button on the left; on the right the Name box, the function-key picker, the script editor, the Save / Run / Stop / Insert example / Delete buttons, the run log, and the status line.]_
+
+
+## Your First Macro, Step By Step
+
+Let us make a macro that tunes to the 20-meter FT8 calling frequency and sets the mode, so you can get there in one click. Follow along exactly.
+
+1. Open **TOOLS & SETUP > Macros & Scripts**.
+2. Click **+ Add macro** on the left. A new macro called "New macro" appears in the list and is selected, and the editor on the right fills with a short starter example.
+3. In the **Name** box, select the text and type a name you will recognize, for example: Go to 20m FT8
+4. Click in the big typing area, remove the starter lines, and type these three lines exactly, one per line:
+5. FREQ 14.074
+6. MODE USB
+7. LOG On 20 m FT8
+8. Click **Save**. The status line at the bottom reads that it saved and that it looks good, with the number of steps.
+9. Click **Run**. Watch the run log: it shows each line as it happens, then a line saying it finished. The radio is now on 14.074 MHz in USB.
+10. That is a working macro. From now on, open this window, click the macro in the list, and click **Run** — or assign it a function key (shown later) and just press that key.
+
+> **What those three lines mean.** — `FREQ 14.074` sets the frequency to 14.074 MHz (the dot means megahertz). `MODE USB` sets Upper Sideband, which is what the digital modes use. `LOG On 20 m FT8` simply writes a note into the run log so you can see it ran — it does not touch the radio. You will meet every command in the reference further down.
+
+
+## The Rules Of Writing A Macro
+
+There are only a handful of rules, and they are all simple:
+
+- **One instruction per line.** Each line is a single command. Press Enter to start the next instruction on its own line.
+- **The order is top to bottom.** Lines run in the order you write them. If you want to change frequency before you send CW, put the FREQ line above the CW line.
+- **Capital letters do not matter for commands.** `mode usb`, `MODE USB`, and `Mode Usb` all work. (The text you send with CW or speak with SAY is kept exactly as you type it.)
+- **Blank lines are ignored,** so you can space things out to make a long macro easier to read.
+- **Notes to yourself start with # or //.** Anything after a `#` or `//` on a line is a note for you and is ignored when the macro runs. A whole line that starts with `#` is a comment.
+- **Every line is checked when you Save.** If you mistype a command or leave something out, Save will not save it — instead the run log lists each problem with its line number and plain-English explanation, so you can fix it and Save again. A saved macro is always a runnable macro.
+
+> **Use the example button.** — The **Insert example** button drops a complete, working example macro into the editor so you can see how a real one looks — including a REPEAT loop. Click it, read the lines, Save, and Run to watch it work, then change it to suit yourself.
+
+
+## A Cookbook Of Ready-To-Use Macros
+
+Here are complete macros you can copy straight into the editor and adjust. Each one is followed by a line-by-line explanation. Change the frequencies, text, and times to your own needs.
+
+
+### 1. Jump To 20-Meter FT8
+
+```
+FREQ 14.074
+MODE USB
+LOG Ready on 20 m FT8
+```
+
+Line 1 sets 14.074 MHz. Line 2 sets Upper Sideband (used by FT8 and most digital modes). Line 3 writes a note into the run log so you can see it finished. This is the one-click "take me there" macro.
+
+
+### 2. Call CQ On CW Three Times
+
+```
+FREQ 14.030
+MODE CW
+REPEAT 3
+  CW CQ CQ DE KE4CON KE4CON K
+  WAIT 3
+END
+LOG Finished calling CQ
+```
+
+Lines 1 and 2 put you on 14.030 MHz in CW. The `REPEAT 3` ... `END` block runs the two lines inside it three times: each time it sends your CQ on the radio's built-in keyer, then waits 3 seconds so you can hear if anyone comes back. After three rounds it writes a note and stops. Replace KE4CON with your own call sign. (The indentation of the inside lines is only to make it easy to read — it is optional.)
+
+
+### 3. Quick Band Check
+
+```
+MODE USB
+FREQ 7.074
+WAIT 4
+FREQ 14.074
+WAIT 4
+FREQ 21.074
+WAIT 4
+FREQ 28.074
+WAIT 4
+LOG Band check done
+```
+
+This steps you through the FT8 calling frequencies on 40, 20, 15, and 10 meters, pausing 4 seconds on each so you can glance at the waterfall and hear the activity. Change the frequencies or the wait time to taste.
+
+
+### 4. Net Reminder (Speaks Out Loud)
+
+```
+FREQ 3.820
+MODE LSB
+SAY Net frequency set. Time to call for check ins.
+LOG On the net frequency
+```
+
+Lines 1 and 2 put you on 3.820 MHz in Lower Sideband (the usual choice on 80 meters). The `SAY` line makes the computer speak the words aloud through your PC speakers, as a hands-free reminder. (SAY needs speech to be available on your computer — see the reference below.)
+
+
+### 5. Start Of Session
+
+```
+POWER ON
+WAIT 2
+FREQ 14.200
+MODE USB
+FILTER 2
+LOG Good morning, ready to operate
+```
+
+`POWER ON` wakes the radio (this only works if the radio is in its standby state — see the Remote Power note in the reference). The `WAIT 2` gives it a moment to come up. Then it sets a comfortable 20-meter voice frequency, Upper Sideband, and the middle IF filter, and writes a cheerful note. One button to go from cold to operating.
+
+
+## Every Command, Explained
+
+This is the complete list of everything a macro line can say. Each command is one word, usually followed by a value. Type one per line.
+
+| Command | What to type | What it does |
+| --- | --- | --- |
+| **FREQ** | FREQ 14.074  (or FREQ 14074000) | Sets the frequency. A number with a dot is read as megahertz (14.074 means 14.074 MHz). A plain number with no dot is read as hertz (14074000 is the same frequency). A grouped form with two dots also works (14.074.000). |
+| **MODE** | MODE USB | Sets the mode. Allowed modes: LSB, USB, AM, CW, RTTY, FM, CW-R, RTTY-R, DV. (DV is for the IC-705's digital voice.) |
+| **PTT** | PTT ON  /  PTT OFF | Keys (ON) or unkeys (OFF) the transmitter. Use this to transmit audio you are feeding in, or to hold the radio in transmit briefly. A macro always unkeys for you when it ends, so you can never leave the radio stuck transmitting (see Staying Safe). |
+| **CW** | CW CQ CQ DE KE4CON K | Sends the text that follows on the radio's own CW keyer, in Morse, at the radio's set speed. Up to 30 characters. This is cleaner than keying by audio because the radio generates the Morse itself. |
+| **WAIT** | WAIT 2   /  WAIT 500ms  /  WAIT 2.5s | Pauses before the next line. A plain number is seconds (WAIT 2 is two seconds). Add 'ms' for milliseconds (WAIT 500ms is half a second) or 's' to be explicit about seconds. The longest single wait is one hour. |
+| **FILTER** | FILTER 1  /  FILTER 2  /  FILTER 3 | Selects the radio's IF filter number 1, 2, or 3 (as set up in the radio's own menus — typically wide, medium, narrow). |
+| **SPLIT** | SPLIT ON  /  SPLIT OFF | Turns split operation on or off (transmit and receive on different VFOs). |
+| **POWER** | POWER ON  /  POWER OFF | Turns the radio on or off over the control cable. POWER ON only works if the radio is in its low-power standby state (see the Remote Power chapter); it cannot wake a radio that is fully switched off or unplugged. |
+| **SAY** | SAY Ready to operate | Speaks the words that follow out loud through the computer's speakers. Useful as a hands-free reminder. Needs text-to-speech on your computer (built in on Windows and macOS; on Linux/Raspberry Pi it needs 'espeak'). If speech is not available, the line is simply skipped. |
+| **LOG** | LOG Starting sweep | Writes the words that follow into the run log in this window. It does not touch the radio — it is just a note so you can see where the macro got to. |
+| **REPEAT ... END** | REPEAT 3  ...  END | Runs the lines between REPEAT and END a set number of times. REPEAT FOREVER runs them over and over until you click Stop. See the next section. |
+
+
+## Repeating A Block With REPEAT ... END
+
+To do the same group of lines more than once, put them between a `REPEAT` line and an `END` line. `REPEAT 3` runs the block three times; `REPEAT FOREVER` runs it over and over until you press **Stop**.
+
+```
+REPEAT 5
+  CW TEST DE KE4CON
+  WAIT 10
+END
+```
+
+That sends a short CW identification five times, ten seconds apart. The two lines inside the block are indented only to make the block easy to see — the spaces are not required.
+
+A REPEAT block can contain another REPEAT block inside it (this is called nesting), and each `REPEAT` must have its own matching `END`. If you forget an `END`, Save will tell you "REPEAT without a matching END" and point at the line; if you have an extra `END`, it will say "END without a matching REPEAT."
+
+> **REPEAT FOREVER keeps going until you Stop it.** — A `REPEAT FOREVER` block never ends on its own. It keeps running the block until you click the **Stop** button (or close the window). If the block has no `WAIT` in it, it will run as fast as the radio can accept commands — always put a sensible `WAIT` inside a FOREVER loop.
+
+
+## Running A Macro (Run, Stop, And The Log)
+
+With a macro selected and saved, click **Run**. As it runs, the **run log** shows each line as it happens, prefixed with an arrow, plus any `LOG` notes, and finally a line saying it finished, stopped, or hit an error. Click **Stop** at any time to halt it — a running macro stops promptly, and the radio is unkeyed for you.
+
+- **Run** is greyed out while a macro is already running, so you cannot start the same one twice on top of itself.
+- **Stop** ends the run as soon as the current line finishes (a long `WAIT` is cut short immediately).
+- If a line cannot be carried out (for example the radio is not connected), the run stops at that line and the log shows the error — the lines after it do not run.
+
+
+## Running A Macro With A Function Key
+
+You can tie a macro to a function key so you can fire it from the main window without opening the Macros window at all.
+
+1. In the Macros window, select the macro.
+2. Open the **Key** picker (next to the Name box) and choose a function key, F1 through F12.
+3. Click **Save**.
+4. Now, with the main dashboard window in front, pressing that function key runs the macro. The dashboard's status line shows it starting and finishing.
+
+> **One at a time, and no double-booking.** — Only one function-key macro runs at a time — pressing another function key while one is already running does nothing until it finishes. Give each macro a different key; if you assign the same key to two macros, the first one found is the one that runs. Leave the Key set to blank for macros you only want to run with the Run button.
+
+
+## Staying Safe While A Macro Runs
+
+A macro drives the radio through exactly the same safety checks as everything else in the program, so it can never do something you have told the program not to do.
+
+- **Receive-Only (TX Inhibit) is obeyed.** If the big red Receive-Only banner is on, any `PTT ON` or `CW` line in a macro is refused — the radio will not key. Turn Receive-Only off when you want a macro to be able to transmit.
+- **The SWR guard still protects the radio.** If the antenna match is bad and the SWR guard trips, transmit is cut off just as it would be for a manual transmission.
+- **A macro never leaves the radio keyed.** However a macro ends — finished, stopped, or an error — the program always unkeys the transmitter as the last thing it does. You cannot get a stuck transmit from a macro.
+
+> **Test new macros into a dummy load.** — A macro that transmits (uses PTT or CW) will put a real signal on the air. When you are trying out a new macro that transmits, do it into a dummy load first, or turn on Receive-Only so the keying is blocked while you watch the run log, until you are sure it does what you meant.
+
+
+## When Something Is Wrong (The Messages)
+
+When you click **Save** and a line is not right, the macro is not saved; instead the run log lists each problem with its line number. The messages are written in plain words. The common ones:
+
+| Message | What it means and how to fix it |
+| --- | --- |
+| Unknown command "..." | The first word of that line is not a command. Check the spelling against the command list above (for example FREQ, MODE, WAIT). |
+| FREQ needs a frequency ... | The FREQ line does not have a readable number. Use a form like 14.074 (MHz) or 14074000 (Hz). |
+| MODE must be one of ... | The mode is not one the radio understands. Use one from the allowed list (LSB, USB, AM, CW, RTTY, FM, CW-R, RTTY-R, DV). |
+| PTT must be ON or OFF | A PTT (or SPLIT, or POWER) line must say ON or OFF and nothing else. |
+| WAIT needs a time ... | The WAIT line does not have a readable time. Use 2, 2s, or 500ms (up to one hour). |
+| FILTER must be 1, 2, or 3 | A FILTER line must choose filter 1, 2, or 3. |
+| CW text is limited to 30 characters | The CW line is too long for the radio's keyer. Split it into two shorter CW lines. |
+| REPEAT without a matching END | You opened a REPEAT block but did not close it. Add an END line at the end of the block. |
+| END without a matching REPEAT | There is an END with no REPEAT above it. Remove the extra END, or add the REPEAT it belongs to. |
+| REPEAT needs a whole number ... or FOREVER | Write REPEAT followed by how many times (REPEAT 3) or the word FOREVER. |
+
+
+## Troubleshooting
+
+- **"Save will not save it."** A line has a problem — read the run log, which lists each one with its line number, fix them, and Save again.
+- **"Run does nothing / the radio does not move."** Make sure you are connected to the radio (the main window shows the frequency). A macro drives the real radio, so it needs the radio connected just like the buttons do.
+- **"A CW or PTT line did not transmit."** Transmit is being blocked on purpose: check whether **Receive-Only (TX Inhibit)** is on (the red banner) and turn it off if you want the macro to transmit.
+- **"A SAY line was silent."** Text-to-speech is not available on this computer. On Windows and macOS it is built in; on Linux or a Raspberry Pi, install 'espeak'. The macro skips the SAY line rather than stopping.
+- **"My REPEAT FOREVER will not stop."** Click the **Stop** button in the Macros window. If you started it with a function key from the main window, open the Macros window and click Stop there, or it stops when the program decides the run is cancelled.
+- **"The function key does nothing."** Make sure you chose a key in the **Key** picker and clicked **Save**, and that the main dashboard window (not another window) has the focus when you press the key.
+- **"The macro ran too fast to see."** Add `WAIT` lines, or `LOG` notes, so you can follow it in the run log. Computers are quick; a macro with no waits finishes almost instantly.
+
 The next chapter covers Alerts — rules that watch the radio's meters and warn you on-screen, by phone, or by voice the moment a value crosses a limit you set.
 
 
-# 52. Alerts (Meter Watch Rules)
+# 53. Alerts (Meter Watch Rules)
 
 *Rules that watch a radio meter and warn you — on screen, on your phone, or out loud — the moment a value crosses a limit you set.*
 
@@ -6817,7 +7063,7 @@ Near the bottom of the window is a box labeled **Alerts fired this session**. Ea
 The next chapter covers Backup and Restore — saving your settings and logs to a single file you can keep safe or move to another computer.
 
 
-# 53. Backup and Restore
+# 54. Backup and Restore
 
 *Save your settings, logs, reference files, decoded text, and recordings into one ZIP file, and bring them all back later.*
 
@@ -6931,7 +7177,7 @@ When Overwrite is off and the backup holds a file you already have, the status l
 The next chapter covers the Voice Keyer — recording spoken messages and sending them with one click — after which the reference chapters begin.
 
 
-# 54. The Voice Keyer
+# 55. The Voice Keyer
 
 *Record spoken messages once — your CQ call, a contest exchange, a quick 73 — and send any of them with a single click.*
 
@@ -7051,7 +7297,7 @@ Each message's recording is an ordinary **WAV** sound file saved on your own com
 The next chapter covers the FT8 Traffic monitor — a live view of what WSJT-X is hearing on the band.
 
 
-# 55. The FT8 Traffic Monitor
+# 56. The FT8 Traffic Monitor
 
 *See the live FT8 decodes from WSJT-X right inside IcomRigControl — who is calling CQ, their grid and country, the real frequency, and how strong they are.*
 
@@ -7163,7 +7409,7 @@ FT8 works differently from voice: in WSJT-X your radio's dial stays parked on a 
 The next chapter covers the Band Map — the DX spots laid out by frequency around your dial.
 
 
-# 56. The Band Map
+# 57. The Band Map
 
 *See the DX spots laid out by frequency around your dial — who is where on the band right now — and click any of them to jump straight there.*
 
@@ -7278,7 +7524,7 @@ A band map is only useful if it shows who is on the band **now**, so spots don't
 The next chapter covers ICS Forms — turning your contact log into the standard emergency-communications paperwork (ICS 309, ICS 214, and ICS 213).
 
 
-# 57. ICS Forms (Emergency-Communications Paperwork)
+# 58. ICS Forms (Emergency-Communications Paperwork)
 
 *Turn your contact log into the standard incident forms — the ICS 309 Communications Log and the ICS 214 Activity Log — and compose an ICS 213 General Message, then save each as a text file or spreadsheet to print or hand in.*
 
@@ -7425,7 +7671,7 @@ Two buttons on the right save whatever the Preview shows:
 The next chapter covers Net Control — running a directed net, taking check-ins, and turning the roster into these same ICS forms.
 
 
-# 58. Net Control
+# 59. Net Control
 
 *Run a directed net from one window — take check-ins, track who has priority traffic, call stations in turn, and hand the whole net over as a finished ICS form.*
 
@@ -7561,7 +7807,7 @@ Click **Start new net (clear roster)** to wipe the roster and restart the net's 
 The next chapter covers the Radiogram window — composing and logging formal National Traffic System messages.
 
 
-# 59. Radiogram (NTS)
+# 60. Radiogram (NTS)
 
 *Write, count, and keep formal National Traffic System messages — the standard radiogram — with the word count figured for you and the preamble laid out to the ARRL standard.*
 
@@ -7700,7 +7946,7 @@ Click **Save…** on any logged message to write it to a plain-text file whereve
 The next chapter covers Go-Kit Banks — named, portable sets of channels you carry into the field.
 
 
-# 60. Go-Kit Banks
+# 61. Go-Kit Banks
 
 *Keep a named set of channels ready for each place you operate — the county net, SKYWARN, Field Day — jump to any of them with one click, share the whole set as a file, and move frequencies to and from an ICS 217A radio-resource worksheet.*
 
@@ -7847,7 +8093,7 @@ To remove a single channel, click **Delete** on its row. To remove a whole bank,
 The next chapter begins the reference section, starting with the complete Settings reference.
 
 
-# 61. Settings Reference
+# 62. Settings Reference
 
 *Every setting in the Settings window, what it does, and what to enter — in one place.*
 
@@ -8021,7 +8267,7 @@ All settings are kept in a single file, **settings.json**, in **Documents → Ic
 The next chapter is a consolidated Troubleshooting & FAQ covering the whole program.
 
 
-# 62. Troubleshooting & FAQ
+# 63. Troubleshooting & FAQ
 
 *The whole program's common problems and questions, gathered in one place.*
 
@@ -8125,7 +8371,7 @@ Find the area your problem falls under and scan its entries — each is a sympto
 The next chapter is a glossary of the ham-radio and program terms used throughout this manual.
 
 
-# 63. Glossary
+# 64. Glossary
 
 *Plain-language definitions of the ham-radio and program terms used in this manual.*
 
@@ -8241,7 +8487,7 @@ The entries are grouped by subject so related terms sit together. Each definitio
 The next chapter covers keyboard and navigation — how to get around the program by keyboard and mouse.
 
 
-# 64. Keyboard & Navigation Reference
+# 65. Keyboard & Navigation Reference
 
 *How to get around the program — honestly, what the keyboard does and doesn't do.*
 
@@ -8331,10 +8577,64 @@ The web remote (phone/tablet) is touch-first by nature: you tap buttons, tap the
 
 Because the program uses standard UI controls, it inherits your operating system's accessibility support: focus moves with Tab so the interface is navigable without a mouse, and controls are standard types that assistive technologies can recognize. If you rely on larger text or a screen reader, use your operating system's accessibility settings; the program's windows scroll and resize to accommodate larger system text.
 
+The next chapter is the Macro Command Card — the whole macro language on one page for quick reference.
+
+
+# 66. Macro Command Card (Quick Reference)
+
+*The whole macro language on one page, for when you are writing a macro and just need a reminder.*
+
+> **In a nutshell** — This is the pocket version of the Macros & Scripts chapter: every command on one page. Write one command per line; capitals do not matter; lines starting with `#` or `//` are notes. Full explanations and ready-made examples are in the Macros & Scripts chapter.
+
+
+## The Commands At A Glance
+
+| Command | Example | What it does |
+| --- | --- | --- |
+| **FREQ** | FREQ 14.074 | Set frequency. Dot = MHz; plain number = Hz. |
+| **MODE** | MODE USB | Set mode: LSB, USB, AM, CW, RTTY, FM, CW-R, RTTY-R, DV. |
+| **PTT** | PTT ON / PTT OFF | Key / unkey the transmitter. |
+| **CW** | CW CQ DE KE4CON K | Send text on the radio's CW keyer (up to 30 characters). |
+| **WAIT** | WAIT 2 / WAIT 500ms | Pause. Plain number = seconds; add ms for milliseconds. |
+| **FILTER** | FILTER 2 | Pick IF filter 1, 2, or 3. |
+| **SPLIT** | SPLIT ON / SPLIT OFF | Split operation on or off. |
+| **POWER** | POWER ON / POWER OFF | Radio power (ON only works from standby). |
+| **SAY** | SAY Ready to go | Speak the words aloud on the PC. |
+| **LOG** | LOG Starting | Write a note in the run log (does not touch the radio). |
+
+
+## REPEAT In One Line
+
+Put lines between `REPEAT n` and `END` to run them n times; use `REPEAT FOREVER` to loop until you press Stop. REPEAT blocks can be nested, and each REPEAT needs its own END.
+
+```
+REPEAT 3
+  CW CQ DE KE4CON K
+  WAIT 3
+END
+```
+
+
+## A Tiny Example
+
+```
+# Go to 20 m FT8
+FREQ 14.074
+MODE USB
+LOG Ready
+```
+
+
+## The Three Things To Remember
+
+- **One command per line,** top to bottom.
+- **Save checks every line** — if it will not save, the run log says what to fix and on which line.
+- **Safety still applies** — Receive-Only and the SWR guard block keying, and a macro always unkeys when it ends.
+
 The next chapter covers where the program keeps its files, and how to back them up.
 
 
-# 65. Files, Folders & Backups
+# 67. Files, Folders & Backups
 
 *Where the program keeps everything, and how to keep it safe.*
 
@@ -8430,7 +8730,7 @@ A complete backup is simple: copy the whole **Documents → IcomRigControl** fol
 The final chapter lists the open-source components the program is built on, and the credits.
 
 
-# 66. Licenses & Credits
+# 68. Licenses & Credits
 
 *The open-source components the program is built on, the services it uses, and the acknowledgments.*
 

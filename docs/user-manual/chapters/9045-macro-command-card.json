@@ -1,0 +1,77 @@
+{
+  "order": 9045,
+  "title": "Macro Command Card (Quick Reference)",
+  "subtitle": "The whole macro language on one page, for when you are writing a macro and just need a reminder.",
+  "in_this_chapter": [
+    "The commands at a glance",
+    "REPEAT in one line",
+    "A tiny example",
+    "The three things to remember"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "In a nutshell",
+        "text": "This is the pocket version of the Macros & Scripts chapter: every command on one page. Write one command per line; capitals do not matter; lines starting with `#` or `//` are notes. Full explanations and ready-made examples are in the Macros & Scripts chapter."
+      }
+    },
+    {
+      "h1": "The Commands At A Glance"
+    },
+    {
+      "table": {
+        "headers": [
+          "Command",
+          "Example",
+          "What it does"
+        ],
+        "rows": [
+          ["**FREQ**", "FREQ 14.074", "Set frequency. Dot = MHz; plain number = Hz."],
+          ["**MODE**", "MODE USB", "Set mode: LSB, USB, AM, CW, RTTY, FM, CW-R, RTTY-R, DV."],
+          ["**PTT**", "PTT ON / PTT OFF", "Key / unkey the transmitter."],
+          ["**CW**", "CW CQ DE KE4CON K", "Send text on the radio's CW keyer (up to 30 characters)."],
+          ["**WAIT**", "WAIT 2 / WAIT 500ms", "Pause. Plain number = seconds; add ms for milliseconds."],
+          ["**FILTER**", "FILTER 2", "Pick IF filter 1, 2, or 3."],
+          ["**SPLIT**", "SPLIT ON / SPLIT OFF", "Split operation on or off."],
+          ["**POWER**", "POWER ON / POWER OFF", "Radio power (ON only works from standby)."],
+          ["**SAY**", "SAY Ready to go", "Speak the words aloud on the PC."],
+          ["**LOG**", "LOG Starting", "Write a note in the run log (does not touch the radio)."]
+        ],
+        "widths": [
+          1.2,
+          2.3,
+          3.3
+        ]
+      }
+    },
+    {
+      "h1": "REPEAT In One Line"
+    },
+    {
+      "p": "Put lines between `REPEAT n` and `END` to run them n times; use `REPEAT FOREVER` to loop until you press Stop. REPEAT blocks can be nested, and each REPEAT needs its own END."
+    },
+    {
+      "code": "REPEAT 3\n  CW CQ DE KE4CON K\n  WAIT 3\nEND"
+    },
+    {
+      "h1": "A Tiny Example"
+    },
+    {
+      "code": "# Go to 20 m FT8\nFREQ 14.074\nMODE USB\nLOG Ready"
+    },
+    {
+      "h1": "The Three Things To Remember"
+    },
+    {
+      "bullets": [
+        "**One command per line,** top to bottom.",
+        "**Save checks every line** — if it will not save, the run log says what to fix and on which line.",
+        "**Safety still applies** — Receive-Only and the SWR guard block keying, and a macro always unkeys when it ends."
+      ]
+    },
+    {
+      "p": "The next chapter covers where the program keeps its files, and how to back them up."
+    }
+  ]
+}

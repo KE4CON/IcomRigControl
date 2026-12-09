@@ -1192,6 +1192,62 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     }
 
     [RelayCommand]
+    private void OpenMacros()
+    {
+        var vm = new MacrosViewModel(_transceiver, _settingsService);
+        new Views.MacrosWindow { DataContext = vm }.Show();
+    }
+
+    private System.Threading.CancellationTokenSource? _macroCts;
+
+    /// <summary>
+    /// Quick-run the macro bound to a function key (F1–F12) from the main window.
+    /// No-ops when no macro has that key or one is already running. Keying inside the
+    /// macro still goes through the Transceiver, so TX-Inhibit + the SWR guard apply.
+    /// </summary>
+    public async Task RunMacroByFunctionKeyAsync(string functionKey)
+    {
+        if (_macroCts is not null) return; // one quick-run at a time
+        var macro = _settingsService.Load().Macros
+            .FirstOrDefault(m => string.Equals(m.FunctionKey, functionKey, System.StringComparison.OrdinalIgnoreCase));
+        if (macro is null) return;
+
+        var parsed = MacroScript.Parse(macro.Script);
+        if (!parsed.Ok)
+        {
+            StatusMessage = $"Macro \"{macro.Name}\" ({functionKey}) has errors — open Macros & Scripts to fix it.";
+            return;
+        }
+
+        _macroCts = new System.Threading.CancellationTokenSource();
+        StatusMessage = $"▶ Running macro \"{macro.Name}\" ({functionKey})…";
+        var actions = new TransceiverMacroActions(
+            _transceiver,
+            say: (text, ct) => Task.CompletedTask,
+            log: _ => { });
+        var runner = new MacroRunner(actions);
+        try
+        {
+            var result = await Task.Run(() => runner.RunAsync(parsed.Program!, _macroCts.Token));
+            StatusMessage = result switch
+            {
+                MacroRunResult.Completed => $"Macro \"{macro.Name}\" finished.",
+                MacroRunResult.Stopped => $"Macro \"{macro.Name}\" stopped.",
+                _ => $"Macro \"{macro.Name}\" ended with an error.",
+            };
+        }
+        catch (System.Exception ex)
+        {
+            StatusMessage = $"Macro \"{macro.Name}\" error: {ex.Message}";
+        }
+        finally
+        {
+            _macroCts.Dispose();
+            _macroCts = null;
+        }
+    }
+
+    [RelayCommand]
     private void OpenAlerts()
     {
         // The engine is created in ApplySettings; ensure it exists before opening.

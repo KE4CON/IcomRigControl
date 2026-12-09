@@ -205,6 +205,7 @@
                 <MenuItem Header="TOOLS &amp; SETUP">
                     <MenuItem Header="Band DVR" Command="{Binding OpenBandDvrCommand}"/>
                     <MenuItem Header="Profiles" Command="{Binding OpenOperatingProfilesCommand}"/>
+                    <MenuItem Header="Macros &amp; Scripts" Command="{Binding OpenMacrosCommand}"/>
                     <MenuItem Header="Go-Kit Banks" Command="{Binding OpenGoKitCommand}"/>
                     <MenuItem Header="Alerts" Command="{Binding OpenAlertsCommand}"/>
                     <MenuItem Header="Scheduler" Command="{Binding OpenSchedulerCommand}"/>

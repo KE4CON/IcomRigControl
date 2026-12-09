@@ -11,6 +11,17 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         DataContextChanged += OnDataContextChanged;
+        AddHandler(KeyDownEvent, OnMainKeyDown, Avalonia.Interactivity.RoutingStrategies.Tunnel);
+    }
+
+    /// <summary>F1–F12 quick-run the macro bound to that key (if any). Tunneled so a focused
+    /// control doesn't swallow it; harmless when no macro is bound to the key.</summary>
+    private void OnMainKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (DataContext is not MainWindowViewModel vm) return;
+        if (e.Key < Key.F1 || e.Key > Key.F12) return;
+        string key = e.Key.ToString(); // "F1".."F12"
+        _ = vm.RunMacroByFunctionKeyAsync(key);
     }
 
     // Window-fit-to-screen is now applied app-wide to every window via the

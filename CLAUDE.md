@@ -1684,6 +1684,21 @@ architectural change. See memory [[feature-expansion-2026-12]].
   the Pi). PART 2 (next PR): Macros window — list/edit/run/stop, live step highlight + run log, F-key
   binding — and the exhaustive plain-language User Manual chapter (discuss docs plan first).
   [[feature-expansion-2026-12]] [[macro-scripting-docs]]
+- W6 (b) Macro / scripting — UI PART 2 IMPLEMENTED 2026-12-08 (PR #118). MacrosViewModel + MacrosWindow
+  (TOOLS & SETUP → "Macros & Scripts"): saved-macro list + Add on the left; name box, F1–F12 Key picker,
+  monospace script editor, Save/Run/Stop/Insert-example/Delete, a live run log, and a status line on the
+  right. Save validates via MacroScript.Parse and refuses with per-line problems listed (saved = runnable).
+  Run executes via MacroRunner+TransceiverMacroActions on a background Task; Stop cancels; SAY→platform
+  speech (if available); LOG→run log. Delete uses the shared ConfirmDialog ([[confirm-before-destructive-delete]]).
+  F-key quick-run: MainWindow tunnels F1–F12 KeyDown → MainWindowViewModel.RunMacroByFunctionKeyAsync (one
+  at a time, status on the dashboard). Keying still gated by TX-Inhibit + the SWR guard; a macro always
+  unkeys at end. DOCS (plan agreed with the user first, per [[macro-scripting-docs]]: structure = tutorial +
+  cookbook + reference; delivery = comprehensive chapter + one-page card): User Manual ch.8025 "Macros &
+  Scripts" (~3400 words — what/why/when, step-by-step first macro, 5-recipe cookbook, full command reference,
+  REPEAT, function keys, safety, an error-message table, troubleshooting) + ch.9045 "Macro Command Card"
+  (one-page quick ref); 8020 + 9040 forward-refs updated surgically (no JSON reflow). 0-warning build; engine
+  tests from #117 cover the logic; no new NuGet. W6 (b) COMPLETE. NEXT: W6 (c) two-radio simultaneous
+  (architectural, last). [[feature-expansion-2026-12]] [[macro-scripting-docs]]
 
 ## Winlink Integration — "One Roof" (IN PROGRESS, started 2026-12-07; design PR #78)
 The "big section" after Wave 3: bring Winlink (radio email + ICS/Winlink forms) inside IcomRigControl

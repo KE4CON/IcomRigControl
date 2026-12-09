@@ -203,7 +203,7 @@
       "callout": {
         "kind": "note",
         "label": "A note on the IC-7300's labels.",
-        "text": "On the IC-705 and IC-7300MK2 the setting names and groups are taken from the radio's operating manual, so they read just like the rig. The IC-7300's list is correctly grouped and ordered, but some of its setting names are still the more technical wording from Icom's programmer reference rather than the exact words on the radio's screen. Tidying the IC-7300's labels (and adding its Tone Control settings) to match the rig word-for-word is a planned follow-up."
+        "text": "On all three radios the groups and the everyday settings now read just like the rig's own screen. The IC-7300's Tone Control / TBW group (its per-mode Bass and Treble controls) has been restored, and its common settings — the beep and RF/SQL controls, the ACC/USB and CI-V connector settings, the display settings, and so on — are named to match the radio. A handful of the deeper, less-common IC-7300 settings (some of the RTTY-decode, scan, and QSO-recorder options that do not appear on the rig's main settings screen) still show the more technical wording from Icom's programmer reference, and a few ACC/USB audio-level items are not listed yet; both are honest gaps, not guesses, and will be filled in as they are confirmed."
       }
     },
     {

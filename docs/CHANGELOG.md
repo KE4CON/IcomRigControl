@@ -8,6 +8,28 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-09
 
+### Radio Menu — IC-7300 labels and Tone Control rebuilt from its own manual
+
+Following up on the look-and-feel pass, the **IC-7300's** menu is now as faithful as the
+IC-705's and IC-7300MK2's:
+
+- **Tone Control / TBW is back.** The IC-7300's per-mode Bass and Treble controls (SSB /
+  AM / FM, receive and transmit) are now listed in their own group, as sliders that run
+  −5 to +5 just like the rig — they had been missing entirely.
+- **Everyday settings now read like the radio.** The beep and RF/SQL controls, the TX-delay,
+  split, RTTY, speech, notch and screen-capture settings, the ACC/USB and CI-V connector
+  settings, and the display settings were renamed to match the words on the radio's own
+  screen, and a few that were in the wrong group (the CW-normal-side, screen-capture,
+  date and opening-message settings) were moved to where the rig keeps them.
+- **Grounded, not guessed.** Every name and command byte was read directly from the
+  IC-7300 Full Manual's own control-command table (section 19) and its settings-menu pages —
+  no values were assumed. A handful of deep, less-common settings that aren't on the rig's
+  main settings screen, and a few ACC/USB audio-level items, are honestly left for a later
+  confirmed pass rather than guessed.
+
+Nothing about how it talks to the radio changed — the commands for the settings that were
+already there are untouched. 1,580 tests green.
+
 ### Radio Menu — made to look and feel like the radio's own menu
 
 The Radio Menu now mirrors the rig's own SET menu far more faithfully, so you don't have to

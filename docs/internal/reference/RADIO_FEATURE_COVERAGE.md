@@ -82,7 +82,7 @@ as "covered."
 | Noise Blanker on/off + level | Y | Y | Y | 16 22 / 14 16 | NB toggle + NB level | DONE |
 | Noise Reduction on/off + level | Y | Y | Y | 16 40 / 14 06 | NR toggle + NR level | DONE |
 | Auto Notch (ANF) | Y | Y | Y | 16 41 | ANF toggle | DONE |
-| Manual Notch on/off + position | Y | Y | Y | 16 50 / 14 0D | Notch toggle + Notch pos | DONE |
+| Manual Notch on/off + position | Y | Y | Y | 16 48 / 14 0D (grounded; on/off was mis-noted 16 50, which is Dial lock) | Notch toggle + Notch pos | DONE |
 | Manual Notch **width** (WIDE/MID/NAR) | Y | Y | Y | **16 57** (grounded; was mis-noted 5D) | stepped Notch width (drawer) | DONE |
 | Twin Peak Filter (TPF, RTTY) | Y | Y | Y | 16 58 | TPF toggle | DONE |
 | DSP IF filter **shape** (SHARP/SOFT) | Y | Y | Y | **16 56** (grounded; was mis-noted 5C) | stepped Filter shape (drawer) | DONE |
@@ -264,12 +264,13 @@ by operator value. Each must be grounded byte-for-byte against the CI-V referenc
 6. **Full tone-squelch**: DTCS on + code (16 57 / 1B 02) and tone-squelch **type** (16 5B: TONE/TSQL/DTCS combos).
 
 **Medium value (refinement / fidelity):**
-7. **Manual-notch width** (16 5D) and **DSP IF filter shape** SHARP/SOFT (16 5C) — and,
-   per the owner (2026-12-09), build these as a **visual filter-shape display**, not just
-   dropdowns: the radio's own FILTER screen draws the passband graphically (width/shift and
-   the SHARP-vs-SOFT skirt), so IcomRigControl should draw the same passband/skirt picture
-   that updates live as width, shift (PBT 1/2), notch position+width, and shape change — a
-   true big-screen duplicate of the rig's filter graphic. Pairs with a PBT passband display.
+7. **Manual-notch width** (16 57) and **DSP IF filter shape** SHARP/SOFT (16 56) — DONE
+   2026-12-09 (the dropdowns) AND the **visual filter-shape display** the owner asked for
+   is DONE 2026-12-09: a live PassbandControl in the RECEIVE panel draws the passband shape
+   (twin-PBT edges from 14 07/14 08, the manual notch at 14 0D with its 16 57 width, and the
+   SHARP-vs-SOFT skirt from 16 56), updating as the PBT/notch sliders move — a schematic of
+   the rig's own FILTER graphic (clearly a shape, not calibrated Hz). Only EDITING the IF
+   passband *width* from the app (per-mode 1A 05, row below) is still a GAP.
 8. **SSB TX bandwidth** WIDE/MID/NAR + **Tone control** (bass/treble, TBW) via 1A 05 00xx.
 9. **Band stacking register** recall (1A 01); **user band edges** (1A 05).
 10. **Scope set-mode options**: waveform type, FFT averaging, waterfall speed, scope-during-TX (1A 05).

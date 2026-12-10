@@ -3,9 +3,9 @@
  "civAddress": "0x94",
  "command": "1A 05",
  "source": "IC-7300 Full Manual sec.19 (command 1A 05 SET-menu table, read directly) + SET-mode pages",
- "note": "Command bytes grounded from the Full Manual's sec.19 1A 05 table (read directly). Item NAMES, CATEGORY and SUB-PATH follow the IC-7300 SET-mode pages; the Tone Control/TBW group (items 0001-0020) and the beep/RF-SQL items (0021-0025) were restored from the sec.19 table. A few ACC/USB level items (0043/0060/0063-0065/0072/0081) are not yet listed pending a clean grounding pass.",
- "activeCount": 121,
- "totalCount": 203,
+ "note": "Command bytes grounded from the Full Manual's sec.19 1A 05 table (read directly). Item NAMES, CATEGORY and SUB-PATH follow the IC-7300 SET-mode pages. A few deep CI-V-only items that are not on the SET-menu screen keep their reference names; the USB-to-REMOTE CI-V Address item is intentionally omitted (changing it from the app would break the link).",
+ "activeCount": 128,
+ "totalCount": 210,
  "items": [
   {
    "item": "0001",
@@ -482,9 +482,14 @@
    "subpath": null,
    "name": "Beep Level",
    "type": "level",
-   "range": null,
-   "options": null,
-   "dataRaw": "",
+   "range": [
+    0,
+    255
+   ],
+   "options": {
+    "0": "Minimum ~ 02 55=Maximum"
+   },
+   "dataRaw": "00 00 ~ 02 55",
    "readOnly": false,
    "deferred": false,
    "civPage": 19
@@ -498,7 +503,10 @@
    "name": "Beep Level Limit",
    "type": "toggle",
    "range": null,
-   "options": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
    "dataRaw": "00/01",
    "readOnly": false,
    "deferred": false,
@@ -513,7 +521,10 @@
    "name": "Beep (Confirmation)",
    "type": "toggle",
    "range": null,
-   "options": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
    "dataRaw": "00/01",
    "readOnly": false,
    "deferred": false,
@@ -531,8 +542,12 @@
     0,
     2
    ],
-   "options": null,
-   "dataRaw": "00",
+   "options": {
+    "0": "OFF",
+    "1": "ON",
+    "2": "ON (User)"
+   },
+   "dataRaw": "00 to 02",
    "readOnly": false,
    "deferred": false,
    "civPage": 19
@@ -549,7 +564,11 @@
     0,
     2
    ],
-   "options": null,
+   "options": {
+    "0": "Auto",
+    "1": "SQL",
+    "2": "RF+SQL"
+   },
    "dataRaw": "00 to 02",
    "readOnly": false,
    "deferred": false,
@@ -892,6 +911,26 @@
    "civPage": 162
   },
   {
+   "item": "0043",
+   "itemHi": "0x00",
+   "itemLo": "0x43",
+   "category": "Function",
+   "subpath": null,
+   "name": "SPEECH Level",
+   "type": "level",
+   "range": [
+    0,
+    255
+   ],
+   "options": {
+    "0": "0% ~ 02 55=100%"
+   },
+   "dataRaw": "00 00 ~ 02 55",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 161
+  },
+  {
    "item": "0044",
    "itemHi": "0x00",
    "itemLo": "0x44",
@@ -1154,6 +1193,27 @@
    "readOnly": false,
    "deferred": false,
    "civPage": 162
+  },
+  {
+   "item": "0058",
+   "itemHi": "0x00",
+   "itemLo": "0x58",
+   "category": "Function",
+   "subpath": null,
+   "name": "REF Adjust",
+   "type": "level",
+   "range": [
+    0,
+    255
+   ],
+   "options": {
+    "0": "0%",
+    "55": "100%"
+   },
+   "dataRaw": "00 00 ~ 02 55",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 161
   },
   {
    "item": "0156",
@@ -1768,6 +1828,26 @@
    "civPage": 162
   },
   {
+   "item": "0060",
+   "itemHi": "0x00",
+   "itemLo": "0x60",
+   "category": "Connectors",
+   "subpath": null,
+   "name": "ACC/USB AF Output Level",
+   "type": "level",
+   "range": [
+    0,
+    255
+   ],
+   "options": {
+    "0": "0% ~ 02 55=100%"
+   },
+   "dataRaw": "00 00 ~ 02 55",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 161
+  },
+  {
    "item": "0061",
    "itemHi": "0x00",
    "itemLo": "0x61",
@@ -1802,6 +1882,66 @@
    "readOnly": false,
    "deferred": false,
    "civPage": 163
+  },
+  {
+   "item": "0063",
+   "itemHi": "0x00",
+   "itemLo": "0x63",
+   "category": "Connectors",
+   "subpath": null,
+   "name": "ACC/USB IF Output Level",
+   "type": "level",
+   "range": [
+    0,
+    255
+   ],
+   "options": {
+    "0": "0% ~ 02 55=100%"
+   },
+   "dataRaw": "00 00 ~ 02 55",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 162
+  },
+  {
+   "item": "0064",
+   "itemHi": "0x00",
+   "itemLo": "0x64",
+   "category": "Connectors",
+   "subpath": null,
+   "name": "ACC MOD Level",
+   "type": "level",
+   "range": [
+    0,
+    255
+   ],
+   "options": {
+    "0": "0% ~ 02 55=100%"
+   },
+   "dataRaw": "00 00 ~ 02 55",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 162
+  },
+  {
+   "item": "0065",
+   "itemHi": "0x00",
+   "itemLo": "0x65",
+   "category": "Connectors",
+   "subpath": null,
+   "name": "USB MOD Level",
+   "type": "level",
+   "range": [
+    0,
+    255
+   ],
+   "options": {
+    "0": "0% ~ 02 55=100%"
+   },
+   "dataRaw": "00 00 ~ 02 55",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 162
   },
   {
    "item": "0066",
@@ -2136,6 +2276,26 @@
    "readOnly": false,
    "deferred": true,
    "civPage": 165
+  },
+  {
+   "item": "0081",
+   "itemHi": "0x00",
+   "itemLo": "0x81",
+   "category": "Display",
+   "subpath": null,
+   "name": "LCD Backlight",
+   "type": "level",
+   "range": [
+    0,
+    255
+   ],
+   "options": {
+    "0": "0% ~ 02 55=100%"
+   },
+   "dataRaw": "00 00 ~ 02 55",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 162
   },
   {
    "item": "0082",

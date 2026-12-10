@@ -8,6 +8,22 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-09
 
+### Radio Menu — IC-7300 ACC/USB and audio-level settings added
+
+Filling the honest gap left by the previous IC-7300 pass: the audio-level and a few related
+settings that had not yet been added are now in the menu, each read directly from the
+IC-7300 Full Manual's control-command table (no values assumed):
+
+- **ACC/USB AF Output Level**, **ACC/USB IF Output Level**, **ACC MOD Level** and
+  **USB MOD Level** (the connector audio levels) under Connectors.
+- **SPEECH Level** and **REF Adjust** (reference-frequency calibration) under Function.
+- **LCD Backlight** under Display.
+- The beep, band-edge-beep and RF/SQL settings added last pass now show their real
+  on/off and option labels (OFF/ON, Auto/SQL/RF+SQL, and so on) instead of bare numbers.
+
+One setting is deliberately left out — the USB-to-REMOTE CI-V address — because changing it
+from the computer would break the link the program uses to talk to the radio. 1,580 tests green.
+
 ### Radio Menu — IC-7300 labels and Tone Control rebuilt from its own manual
 
 Following up on the look-and-feel pass, the **IC-7300's** menu is now as faithful as the

@@ -8,6 +8,18 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-10
 
+### Radio Menu — receive HPF/LPF + transmit bandwidth edges (IC-7300)
+
+The Radio Menu gained a compound **"pair"** editor (two little dropdowns on one row) and
+un-deferred the IC-7300's Tone Control/TBW passband items: the per-mode **RX HPF/LPF**
+filters (SSB/AM/FM/CW/RTTY, `1A 05 00 01/04/07/10/11`) and the **SSB transmit bandwidth**
+edges (WIDE/MID/NAR + SSB-D, `1A 05 00 14/15/16 + 01 96`). Each is two BCD fields in one
+command — HPF + LPF, or higher-edge + lower-edge — grounded on the IC-7300 full manual
+§19 (p.19-9), read from the rendered diagrams (HPF `00`=Through/`01-20`=100-2000 Hz, LPF
+`05-24`=500-2400 Hz/`25`=Through; TBW higher `2500/2700/2800/2900`, lower `100/200/300/500`).
+Gap #4 of the finish-the-list push. (The MK2/705 passband items use different item numbers
+and need their own grounding pass — still deferred.) 1,627 tests green.
+
 ### DTCS — digital tone squelch code + polarity (command 16 4B + 1B 02)
 
 The FM-tones panel gained **DTCS** (digital tone squelch, a.k.a. DCS): a **DTCS** function

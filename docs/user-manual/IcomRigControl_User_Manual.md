@@ -6970,6 +6970,7 @@ Every setting is shown with the kind of control that fits it, so you always know
 | Choice list | A dropdown you open to pick one named option. | A setting with a short list of named choices — a display pattern, a meter style, a socket's function. |
 | Trim slider | A small slider that runs from −5 through 0 to +5, with the number shown beside it. | A fine adjustment around a center point — a reference level, a color tint, a timing nudge. |
 | Level slider | A slider from 0 to 100% with the percentage shown beside it. | A setting that runs over a range — a volume, a gain, a brightness, a speed. |
+| Two dropdowns (a pair) | Two little labeled dropdowns side by side on the one row — for example **HPF** and **LPF**, or **Higher edge** and **Lower edge**. | A setting that is really two numbers at once — the low and high edges of a receive filter (the **HPF/LPF** rows under Tone Control/TBW), or the two edges of a transmit bandwidth (the **TBW** rows). Pick a value in each dropdown; the radio is updated as soon as you change either one. |
 
 You do not need to know which kind a setting is in advance — the right control is simply there on each row. The percentage on a level slider is a friendly way to show the radio's own 0-to-maximum range, so 50% means 'halfway up', whatever the underlying units are.
 

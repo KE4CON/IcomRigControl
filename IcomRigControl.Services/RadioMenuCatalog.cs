@@ -15,15 +15,19 @@ public sealed record SetItemDef(
     string Category,      // SET-menu category (Function, Display, Connectors, …)
     string? Subpath,      // finer grouping / mode context, if any
     string Name,          // display name
-    string Type,          // toggle | enum | signed | level | deferred | other
+    string Type,          // toggle | enum | signed | level | pair | deferred | other
     int[]? Range,         // [min,max] for signed/enum/level; null otherwise
-    IReadOnlyDictionary<int, string>? Options, // code→label for enum/toggle
+    IReadOnlyDictionary<int, string>? Options, // code→label for enum/toggle (field A for pair)
     string DataRaw,       // the reference's raw Data column (provenance)
     bool ReadOnly,
     bool Deferred,        // catalogued but hidden from the v1 screen
-    int CivPage)
+    int CivPage,
+    // For "pair" items (two BCD fields in one command, e.g. RX HPF/LPF, TX passband edges):
+    IReadOnlyDictionary<int, string>? OptionsB = null, // code→label for the second field
+    string? LabelA = null,  // caption for field A (byte 0), e.g. "HPF"
+    string? LabelB = null)  // caption for field B (byte 1), e.g. "LPF"
 {
-    public bool Editable => !ReadOnly && !Deferred && Type is "toggle" or "enum" or "signed" or "level";
+    public bool Editable => !ReadOnly && !Deferred && Type is "toggle" or "enum" or "signed" or "level" or "pair";
     public int Min => Range is { Length: >= 1 } ? Range[0] : 0;
     public int Max => Range is { Length: >= 2 } ? Range[1] : 0;
 }
@@ -85,6 +89,14 @@ public sealed class RadioMenuCatalog
             if (e.TryGetProperty("range", out var rg) && rg.ValueKind == JsonValueKind.Array)
                 range = rg.EnumerateArray().Select(x => x.GetInt32()).ToArray();
 
+            Dictionary<int, string>? optionsB = null;
+            if (e.TryGetProperty("optionsB", out var optb) && optb.ValueKind == JsonValueKind.Object)
+            {
+                optionsB = new Dictionary<int, string>();
+                foreach (var p in optb.EnumerateObject())
+                    if (int.TryParse(p.Name, out var code)) optionsB[code] = p.Value.GetString() ?? "";
+            }
+
             items.Add(new SetItemDef(
                 Item: e.GetProperty("item").GetString() ?? "",
                 Hi: ParseByte(e, "itemHi"),
@@ -98,7 +110,10 @@ public sealed class RadioMenuCatalog
                 DataRaw: Str(e, "dataRaw") ?? "",
                 ReadOnly: Bool(e, "readOnly"),
                 Deferred: Bool(e, "deferred"),
-                CivPage: e.TryGetProperty("civPage", out var cp) && cp.ValueKind == JsonValueKind.Number ? cp.GetInt32() : 0));
+                CivPage: e.TryGetProperty("civPage", out var cp) && cp.ValueKind == JsonValueKind.Number ? cp.GetInt32() : 0,
+                OptionsB: optionsB,
+                LabelA: Str(e, "labelA"),
+                LabelB: Str(e, "labelB")));
         }
 
         return new RadioMenuCatalog(
@@ -148,4 +163,19 @@ public sealed class RadioMenuCatalog
             _        => null,
         };
     }
+
+    // ── "pair" items: two BCD fields in one command (RX HPF/LPF, TX passband edges) ──
+    // Each field is a 2-digit BCD byte: HPF/LPF carry 00-25 (BCD, so 20 ⇒ 0x20), the TBW
+    // edges carry 0-3 (BCD(0..3) == 0x00..0x03). Byte 0 = field A, byte 1 = field B,
+    // matching the reference's diagram byte order (HPF then LPF; higher edge then lower edge).
+
+    /// Encode a pair item's two field values to its 2 CI-V bytes.
+    public static byte[] EncodePair(int a, int b) => new[] { ToBcd(a), ToBcd(b) };
+
+    /// Decode a pair item's 2 CI-V bytes back to (field A, field B). Null if too short.
+    public static (int A, int B)? DecodePair(ReadOnlySpan<byte> bytes) =>
+        bytes.Length >= 2 ? (FromBcd(bytes[0]), FromBcd(bytes[1])) : null;
+
+    private static byte ToBcd(int n) { n = Math.Clamp(n, 0, 99); return (byte)(((n / 10) << 4) | (n % 10)); }
+    private static int FromBcd(byte b) => ((b >> 4) & 0x0F) * 10 + (b & 0x0F);
 }

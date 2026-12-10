@@ -265,6 +265,24 @@ Pressing **Tune** (either one) starts a tuning cycle: the radio emits a brief, l
 > **The buttons act on the radio itself.** — Like the VFO buttons, each tuner control sends its command straight to the radio the instant you click it, exactly as if you pressed the key on the front panel. The **Tuner** toggle lights up when the tuner is switched in. If you tune and the match is poor, your antenna may simply be too far off for the internal tuner's range — check the SWR reading in the meter strip.
 
 
+## Scanning the Band and Your Memories
+
+The **SCAN** row in the VFO head has two buttons, **Scan** and **Stop**, that mirror the radio's own scan keys. Scanning tells the radio to step through frequencies (or through your saved memory channels) on its own, looking for activity, so you don't have to turn the dial by hand hunting for a signal.
+
+**Scan** starts the right kind of scan for how the radio is set right now:
+
+| If the radio is in… | Scan does this |
+| --- | --- |
+| VFO mode (tuning a frequency) | A **programmed scan** — it sweeps across a frequency range and pauses when it hears a signal. |
+| Memory mode (on a saved channel) | A **memory scan** — it steps through your stored memory channels one after another. |
+
+**Stop** halts the scan wherever it is. You can also just start turning the dial or pick a different mode on the radio to break out of a scan.
+
+> **Scanning never transmits.** — Scanning only listens, so it is always allowed — it works even when Receive-Only (TX inhibit) is on, and it never keys the radio. If a scan does not start, make sure you are connected to the radio; and remember a programmed scan needs scan edges set on the radio, while a memory scan needs at least a couple of saved memory channels.
+
+> **More scan types live on the radio.** — The radio also offers finer scan types (fine scan, ∂F scan around your current frequency, select-memory and mode-select scans). This first version gives you the everyday Scan/Stop pair that works the same on all three radios; the specialized types can be started from the radio's own keys and are a planned future addition here.
+
+
 ## The Transmit and Power Row
 
 At the bottom of the VFO head is a row with a round indicator lamp and four controls that handle transmitting and power:

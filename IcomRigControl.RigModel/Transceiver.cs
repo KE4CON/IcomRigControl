@@ -725,6 +725,18 @@ public class Transceiver : IAsyncDisposable
     public Task ReadTunerAsync(CancellationToken ct = default) =>
         _transport.WriteAsync(_builder.ReadTuner(), ct);
 
+    // ── Scan (command 0E) ────────────────────────────────────────────────────
+    // Receive-only tuning across frequencies/memories; these never key the radio.
+
+    /// Start a scan (command 0E 01): a programmed scan in VFO mode, a memory scan in
+    /// Memory mode.
+    public Task StartScanAsync(CancellationToken ct = default) =>
+        _transport.WriteAsync(_builder.StartScan(), ct);
+
+    /// Stop the current scan (command 0E 00).
+    public Task StopScanAsync(CancellationToken ct = default) =>
+        _transport.WriteAsync(_builder.StopScan(), ct);
+
     /// Set the repeater (TX) CTCSS tone frequency in Hz, e.g. 88.5 (command 1B 00).
     /// FM repeater work; pair with the Tone function toggle (16 42) to use it.
     public Task SetRepeaterToneFrequencyAsync(double toneHz, CancellationToken ct = default) =>

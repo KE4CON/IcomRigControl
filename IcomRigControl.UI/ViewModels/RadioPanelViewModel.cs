@@ -651,6 +651,26 @@ public partial class RadioPanelViewModel : ViewModelBase
             : "Tuning blocked — Receive-Only (TX inhibit) is on.";
     }
 
+    // ── Scan (command 0E) ────────────────────────────────────────────────────
+
+    /// Start a scan (programmed in VFO mode, memory scan in Memory mode).
+    [RelayCommand]
+    private async Task StartScan()
+    {
+        if (!IsConnected) return;
+        await _transceiver.StartScanAsync();
+        StatusMessage = "Scanning… (press Stop to halt)";
+    }
+
+    /// Stop the current scan.
+    [RelayCommand]
+    private async Task StopScan()
+    {
+        if (!IsConnected) return;
+        await _transceiver.StopScanAsync();
+        StatusMessage = "Scan stopped.";
+    }
+
     [RelayCommand]
     private async Task SetMode(string mode)
     {

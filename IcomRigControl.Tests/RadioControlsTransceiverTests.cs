@@ -258,6 +258,19 @@ public class RadioControlsTransceiverTests
     }
 
     [Fact]
+    public async Task ScanCommands_SendCorrect0EFrames()
+    {
+        var transport = new FakeCivTransport();
+        var tx = new Transceiver(transport, RadioModel.IC7300);
+        await tx.ConnectAsync();
+
+        await tx.StartScanAsync();
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x0E, 0x01, 0xFD }, transport.WrittenFrames.Last());
+        await tx.StopScanAsync();
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x0E, 0x00, 0xFD }, transport.WrittenFrames.Last());
+    }
+
+    [Fact]
     public async Task TunerReply_1C01_UpdatesStateAndRaisesEvent()
     {
         var transport = new FakeCivTransport();

@@ -271,6 +271,16 @@
                                 ToolTip.Tip="Start a tuning cycle (emits brief RF to match the antenna)"/>
                     </StackPanel>
 
+                    <!-- Scan row (command 0E): start/stop a programmed or memory scan. Receive-only. -->
+                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,4,0,0">
+                        <TextBlock Text="SCAN" Foreground="{DynamicResource ThemeMuted}" FontSize="12"
+                                   FontWeight="Bold" VerticalAlignment="Center"/>
+                        <Button Classes="tool" Content="Scan" Command="{Binding StartScanCommand}" MinWidth="56"
+                                ToolTip.Tip="Start a scan — a programmed (band) scan in VFO mode, or a memory scan in Memory mode"/>
+                        <Button Classes="tool" Content="Stop" Command="{Binding StopScanCommand}" MinWidth="56"
+                                ToolTip.Tip="Stop the current scan"/>
+                    </StackPanel>
+
                     <!-- Transmit + power row -->
                     <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,6,0,0" VerticalAlignment="Center">
                         <Ellipse Width="16" Height="16" VerticalAlignment="Center">

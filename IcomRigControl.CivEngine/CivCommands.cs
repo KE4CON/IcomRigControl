@@ -56,6 +56,10 @@ public static class CivCommands
     public const byte TunerOff       = 0x00; // tuner off (through)
     public const byte TunerOn        = 0x01; // tuner on (in line)
     public const byte TunerTune      = 0x02; // start a tuning cycle
+    // Command 0E (scan) sub-commands. Stop/Start are byte-identical on all three radios;
+    // 01 is context-aware (programmed scan in VFO mode, memory scan in Memory mode).
+    public const byte ScanStop       = 0x00; // 0E 00: cancel/stop the current scan
+    public const byte ScanStart      = 0x01; // 0E 01: start a programmed/memory scan
     // Command 14 (level set/read) sub-commands. All carry a 2-byte BCD value
     // 0000-0255. Verified against the official IC-705 CI-V Reference Guide (the
     // level-settings command table), not assumed — see the grounded inventory.

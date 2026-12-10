@@ -81,6 +81,15 @@ public class CivFrameBuilder
     public byte[] ReadTuner() =>
         Build(CivCommands.PttTunerStatus, CivCommands.TunerStatusSub);
 
+    /// Start a scan (command 0E 01) — a programmed scan in VFO mode, a memory scan in
+    /// Memory mode. Receive-only; never keys.
+    public byte[] StartScan() =>
+        Build(CivCommands.ScanControl, CivCommands.ScanStart);
+
+    /// Stop the current scan (command 0E 00).
+    public byte[] StopScan() =>
+        Build(CivCommands.ScanControl, CivCommands.ScanStop);
+
     public byte[] ReadSMeter()  => Build(CivCommands.ReadMeter, CivCommands.MeterSMeter);
     public byte[] ReadPower()   => Build(CivCommands.ReadMeter, CivCommands.MeterPower);
     public byte[] ReadSwr()     => Build(CivCommands.ReadMeter, CivCommands.MeterSwr);

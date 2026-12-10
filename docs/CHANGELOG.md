@@ -8,6 +8,15 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-09
 
+### Scan — start/stop a band or memory scan from the panel
+
+The VFO head gained a **SCAN** row with **Scan** and **Stop** buttons, grounded on command
+`0E` (`01` = start, `00` = stop), byte-identical on the IC-7300, IC-7300MK2, and IC-705.
+**Scan** is context-aware like the radio's own key: a programmed (band) scan in VFO mode, a
+memory scan in Memory mode. Scanning only listens — it never transmits, so it works even in
+Receive-Only. The finer scan types (fine, ∂F, select-memory, mode-select) remain on the radio's
+own keys and are a planned follow-up. 1,599 tests green.
+
 ### SWR meter now warns you — amber at 2:1, flashing red at 3:1
 
 The SWR tile in the meter strip changes color on its own so a high reading catches your eye:

@@ -103,11 +103,11 @@ as "covered."
 | Monitor on/off + level | Y | Y | Y | 16 47 / 14 15 | MONI toggle + Monitor level | DONE |
 | VOX on/off + gain | Y | Y | Y | 16 48 / 14 16 | VOX toggle + VOX gain | DONE |
 | Anti-VOX gain | Y | Y | Y | 14 17 | Anti-VOX slider | DONE |
-| VOX delay / voice delay | Y | Y | Y | 1A 05 | — | **GAP** |
+| VOX delay / voice delay | Y | Y | Y | 1A 05 | Radio Menu → Function (VOX delay, VOX voice delay) | DONE |
 | Repeater (CTCSS) tone on/off + freq | Y | Y | Y | 16 42 / 1B 00 | Tone toggle + Repeater tone picker | DONE |
-| SSB TX **bandwidth** (WIDE/MID/NAR) | Y | Y | Y | **16 58-style / 1A 05 0017-0021** | — | **GAP** |
-| **Tone control** TX/RX bass & treble (TBW) | Y | Y | Y | **1A 05 00xx** | — | **GAP** |
-| SEND output level (per band) | Y | Y | Y | 1A 05 | — | GAP (minor) |
+| SSB TX **bandwidth** (WIDE/MID/NAR) | Y | Y | Y | **1A 05** Tone Control/TBW | Radio Menu → Tone Control/TBW (TBW WIDE/MID/NAR; active on 705, 7300 TBW items deferred pending) | PARTIAL (705 DONE) |
+| **Tone control** TX/RX bass & treble (TBW) | Y | Y | Y | **1A 05 00xx** | Radio Menu → Tone Control/TBW (per-mode RX/TX Bass & Treble) | DONE |
+| SEND output level (per band) | Y | Y | Y | 1A 05 | Radio Menu → Connectors (USB SEND, SEND Relay Output) | DONE |
 | PTT (keyed) + TX-inhibit + SWR guard | Y | Y | Y | 1C 00 | PTT + master Receive-Only + SWR guard | DONE |
 | Power on/off (remote) | Y | Y | Y | 18 | Power On/Off buttons | DONE |
 
@@ -120,17 +120,17 @@ as "covered."
 | Break-in OFF/Semi/Full | Y | Y | Y | 16 4F | stepped BK-IN | DONE |
 | Break-in delay | Y | Y | Y | 14 0F | BK-IN delay slider | DONE |
 | Keyer memory send (M1-M8 macros) | Y | Y | Y | 17 | Keyer window (up to 30 char) | DONE |
-| Keyer memory **edit**, contest serial, paddle/CW-KEY Set | Y | Y | Y | 1A 05 (CW-KEY Set) / local | — | **GAP** / LOCAL |
+| Keyer memory **edit**, contest serial, paddle/CW-KEY Set | Y | Y | Y | 1A 05 (CW-KEY Set) / local | Radio Menu → CW-KEY Set (paddle/keyer-repeat/CW-KEY options); keyer **text** memories edited via the Keyer window | PARTIAL (Set DONE) |
 | CW decode (read) + Zero Beat + CW Auto filter | Y | Y | Y | AUDIO (not on CI-V) | CW Decode window | DONE (ours) |
 
 ## E. RTTY / data
 
 | Feature | 7 | M | 5 | On CI-V? | In app | Status |
 | --- | :-: | :-: | :-: | --- | --- | --- |
-| RTTY mark freq / shift / polarity | Y | Y | Y | 1A 05 | — (we decode in SW) | PARTIAL |
+| RTTY mark freq / shift / polarity | Y | Y | Y | 1A 05 | Radio Menu → Function (RTTY Mark Frequency, Shift Width, Keying Polarity) + our own SW decode | DONE |
 | RTTY decode + TX + Auto (shift/baud) | Y | Y | Y | AUDIO | RTTY window | DONE (ours) |
 | RTTY memory (RT1-RT4) send | Y | Y | Y | local / 1A 05 | our own RTTY TX | OURS |
-| Data-mode MOD source (MIC/USB/WLAN) | Y | Y | Y | 1A 05 | — | GAP (minor) |
+| Data-mode MOD source (MIC/USB/WLAN) | Y | Y | Y | 1A 05 | Radio Menu → Connectors (DATA MOD, DATA OFF MOD) | DONE |
 
 ## F. Spectrum scope / waterfall
 
@@ -144,8 +144,8 @@ as "covered."
 | Reference level (read) | Y | Y | Y | 27 19 | read back + synced | DONE |
 | Reference level **set from app** | Y | Y | Y | **27 19** | Ref slider (−20..+20 dB, 0.5 dB) in the scope control strip | DONE |
 | Fixed-edge frequencies set from app | Y | Y | Y | **27 1E** | In Fixed mode, an Edges setter in the scope strip (slot 1-4 + lower/higher MHz → stores via 27 1E and activates via 27 16); the range code is derived per-model from the lower frequency (codes 01-13 shared, 705 adds 14-17 for VHF/UHF) | DONE |
-| Waveform type / FFT averaging / waterfall speed | Y | Y | Y | 1A 05 (scope set) | — | **GAP** |
-| Scope-during-TX on/off | Y | Y | Y | 1A 05 0173 | — | GAP (minor) |
+| Waveform type / FFT averaging / waterfall speed | Y | Y | Y | 1A 05 (scope set) | Radio Menu → Display (Waveform Type, Waterfall Speed/Size, FFT Averaging) | DONE |
+| Scope-during-TX on/off | Y | Y | Y | 1A 05 0173 | Radio Menu → Display (Scope during Tx) | DONE |
 | Markers / peak-hold | Y | Y | Y | local render | markers + click-to-tune | DONE (ours) |
 | Radio's own **audio** scope/oscilloscope | — | — | — | **not on CI-V** | — | AUDIO (wrap-up #8) |
 
@@ -209,10 +209,10 @@ as "covered."
 
 | Feature | 7 | M | 5 | On CI-V? | In app | Status |
 | --- | :-: | :-: | :-: | --- | --- | --- |
-| USB/WLAN AF-IF output select + levels + AF-SQL | Y | Y | Y | 1A 05 | — | **GAP** |
-| MOD input source + levels (DATA ON/OFF) | Y | Y | Y | 1A 05 0121 | — | **GAP** |
-| SEND output (HF/50M/144M/430M low-level) | Y | Y | Y | 1A 05 | — | GAP (minor) |
-| CI-V address / baud / transceive / USB-echo | Y | Y | Y | 1A 05 | model picker (address) | PARTIAL |
+| USB/WLAN AF-IF output select + levels + AF-SQL | Y | Y | Y | 1A 05 | Radio Menu → Connectors (AF/ACC/USB AF Output Level, AF SQL, MOD levels) | DONE |
+| MOD input source + levels (DATA ON/OFF) | Y | Y | Y | 1A 05 0121 | Radio Menu → Connectors (DATA MOD / DATA OFF MOD + USB/ACC/LAN MOD Level) | DONE |
+| SEND output (HF/50M/144M/430M low-level) | Y | Y | Y | 1A 05 | Radio Menu → Connectors (SEND Relay Output, USB SEND) | DONE |
+| CI-V address / baud / transceive / USB-echo | Y | Y | Y | 1A 05 | Radio Menu → Connectors (CI-V Transceive, CI-V USB Echo Back, USB-B function) + model picker (address) | PARTIAL (most DONE) |
 | External keypad assignments | Y | Y | Y | 1A 05 | — | LOCAL/GAP |
 
 ## N. IC-705-only (DV, GPS, Bluetooth, WLAN, battery, bands)
@@ -220,7 +220,7 @@ as "covered."
 | Feature | 7 | M | 5 | On CI-V? | In app | Status |
 | --- | :-: | :-: | :-: | --- | --- | --- |
 | D-STAR DV: MY/UR/R1/R2 call, TX msg, RX call/msg, auto-RX | — | — | Y | 1F / 20 | D-STAR window | DONE |
-| DV Set (fast data, digital monitor, repeater set, BK, EMR, auto-detect) | — | — | Y | 1A 05 / local | — | **GAP** |
+| DV Set (fast data, digital monitor, repeater set, BK, EMR, auto-detect) | — | — | Y | 1A 05 / local | Radio Menu → DV Set (Fast Data, Digital Monitor, Digital Repeater Set, BK, EMR, DV Auto Detect, …) — 705 | DONE |
 | GPS/D-PRS receive (own fix + stations) | — | — | Y | 23 / 20 03 | GPS/D-PRS window | DONE |
 | D-PRS position TX setup (symbol/SSID/comment/mode) | — | — | Y | 1A 05 02xx / 23 | GPS/D-PRS window | DONE |
 | GPS memory / GPS alarm | — | — | Y | 1A 05 | — | **GAP** |
@@ -248,6 +248,34 @@ as "covered."
 | Firmware update | Y | Y | Y | local/SD | — | LOCAL |
 
 ---
+
+## Reconciliation audit — 2026-12-09
+
+The operating-control gap list (RIT/ΔTX, VFO A/B, tuner, scan, RX filter shape/notch width,
+scope set-from-app, band-stacking, Fixed-mode edges, the passband graphic) is **done**, and the
+**Radio Menu** (the data-driven `1A 05` Set-menu mirror — 161 items on the IC-705, 210 on the
+IC-7300, 223 on the MK2) landed in PRs #127–#131. A full pass over this matrix against the three
+`set-items.*.json` catalogs reclassified the stale rows: **gap/partial rows fell from 28 to 16**,
+because the Radio Menu quietly closed most of the `1A 05` items the matrix still listed as GAP —
+Tone control (bass/treble), VOX delay, SSB TX bandwidth/TBW, SEND output, RTTY mark/shift/polarity,
+data MOD source + MOD/AF levels, waveform type / FFT averaging / waterfall speed, scope-during-TX,
+CI-V transceive/echo, the CW-KEY Set group, and (705) the whole DV Set group.
+
+**What genuinely remains** (ground each byte-for-byte before coding; gate anything that keys):
+
+- *CI-V-settable, worth building:* **Duplex −/+ (FM offset)** `0F` (small); **F-scan span** `0E`
+  (scan refinement); **DTCS + full tone-squelch type** `16 5D` / `1B 02` (FM follow-up);
+  **IF passband width / shift edit** (per-mode) `1A 05`.
+- *Mostly covered — polish only:* **SSB TBW** (active on 705; the 7300 TBW items are catalogued
+  but `deferred` — un-defer to finish); **CI-V baud** (transceive/echo already in the menu);
+  **memory groups/names + SEL flags** (memory-editor work); **Auto-Repeater / wide-RX labeling**
+  (705); **firmware/MAC version read** `19`.
+- *Local-only / low value (no clean CI-V path):* quick split, 1/4-tuning / fine-tune, the 705
+  **GPS-memory** and **DR/repeater-list** editors (on-radio lists), keyer **text**-memory edit
+  (already done via the Keyer window). Label honestly; do not claim as CI-V mirrors.
+
+Note: the catalog's `deferred` Display "scope edge N frequencies" items overlap the Fixed-mode
+scope-edge setter already shipped via `27 1E` (#140), so they are redundant, not a gap.
 
 ## Gap / Build backlog (the actionable output)
 

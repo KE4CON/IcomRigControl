@@ -53,6 +53,7 @@ public class DemoCivTransport : ICivTransport
     // SET-menu (1A 05) item values the demo radio "remembers": a write stores the value,
     // a bare read echoes it back, so the Radio Menu screen is demoable without hardware.
     private readonly Dictionary<(byte Hi, byte Lo), byte[]> _demoSetItems = new();
+    private readonly Dictionary<byte, byte[]> _demoRit = new(); // command 21 sub -> stored value
 
     public bool IsOpen { get; private set; }
     public event EventHandler<byte[]>? DataReceived;
@@ -152,6 +153,31 @@ public class DemoCivTransport : ICivTransport
                         reply[4] = CivCommands.MemorySetMenu; reply[5] = CivCommands.GpsSetSub;
                         reply[6] = hi; reply[7] = lo;
                         val.CopyTo(reply, 8);
+                        reply[^1] = 0xFD;
+                        SimulateReply(reply);
+                    }
+                }
+                break;
+
+            // RIT / delta-TX (command 21 <sub> [value]): store a write, echo a read.
+            case CivCommands.RitDeltaTx when subCommand.HasValue:
+                {
+                    byte sub = subCommand.Value;
+                    if (data.Length > 7)                        // write: value between sub and FD
+                    {
+                        _demoRit[sub] = data[6..^1];
+                    }
+                    else                                        // read: echo stored (or default)
+                    {
+                        var val = _demoRit.TryGetValue(sub, out var v)
+                            ? v
+                            : (sub == CivCommands.RitFrequencySub
+                                ? new byte[] { 0x00, 0x00, 0x00 }
+                                : new byte[] { 0x00 });
+                        var reply = new byte[6 + val.Length + 1];
+                        reply[0] = 0xFE; reply[1] = 0xFE; reply[2] = 0xE0; reply[3] = 0x94;
+                        reply[4] = CivCommands.RitDeltaTx; reply[5] = sub;
+                        val.CopyTo(reply, 6);
                         reply[^1] = 0xFD;
                         SimulateReply(reply);
                     }

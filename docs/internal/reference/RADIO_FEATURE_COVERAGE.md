@@ -61,8 +61,8 @@ as "covered."
 | Split on/off | Y | Y | Y | 0F | Split toggle | DONE |
 | Duplex DUP−/DUP+ (FM) | Y | Y | Y | 0F (sub) | — | **GAP** |
 | Quick split | Y | Y | Y | (local combo) | — | GAP (minor) |
-| RIT frequency + on/off | Y | Y | Y | **21 00 / 21 01** | — | **GAP** |
-| ΔTX (TX offset) + on/off | Y | Y | Y | **21 02** | — | **GAP** |
+| RIT frequency + on/off | Y | Y | Y | 21 00 / 21 01 | RIT bar in the VFO head (offset ± / Clear + RIT toggle) | DONE |
+| ΔTX (TX offset) + on/off | Y | Y | Y | 21 02 | ΔTX toggle in the VFO head RIT bar (shared offset) | DONE |
 | Band-aware band buttons | Y | Y | Y | 00 | band buttons (radio-aware) | DONE |
 | Band stacking register recall | Y | Y | Y | **1A 01** | — | **GAP** |
 | Memo pad (store/recall VFO) | Y | Y | Y | local | — | LOCAL |

@@ -139,6 +139,82 @@ public class RadioControlsTransceiverTests
     }
 
     [Fact]
+    public async Task SetRitOffsetAsync_Sends2100_WithBcdAndSign_CachesAndRaises()
+    {
+        var transport = new FakeCivTransport();
+        var tx = new Transceiver(transport, RadioModel.IC7300);
+        await tx.ConnectAsync();
+
+        int? raised = null;
+        tx.RitOffsetChanged += (_, hz) => raised = hz;
+
+        await tx.SetRitOffsetAsync(1230);
+        // FE FE 94 E0 21 00 30 12 00 FD  (+1230 Hz)
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x21, 0x00, 0x30, 0x12, 0x00, 0xFD },
+                     transport.WrittenFrames.Last());
+        Assert.Equal(1230, tx.RitOffsetHz);
+        Assert.Equal(1230, raised);
+
+        await tx.SetRitOffsetAsync(-50);
+        // FE FE 94 E0 21 00 50 00 01 FD  (-50 Hz)
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x21, 0x00, 0x50, 0x00, 0x01, 0xFD },
+                     transport.WrittenFrames.Last());
+        Assert.Equal(-50, tx.RitOffsetHz);
+    }
+
+    [Fact]
+    public async Task SetRitAsync_And_SetDeltaTxAsync_SendCorrectSubcommands()
+    {
+        var transport = new FakeCivTransport();
+        var tx = new Transceiver(transport, RadioModel.IC7300);
+        await tx.ConnectAsync();
+
+        bool? rit = null, dtx = null;
+        tx.RitChanged += (_, on) => rit = on;
+        tx.DeltaTxChanged += (_, on) => dtx = on;
+
+        await tx.SetRitAsync(true);
+        // FE FE 94 E0 21 01 01 FD
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x21, 0x01, 0x01, 0xFD },
+                     transport.WrittenFrames.Last());
+        Assert.True(tx.RitOn);
+        Assert.Equal(true, rit);
+
+        await tx.SetDeltaTxAsync(true);
+        // FE FE 94 E0 21 02 01 FD
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x21, 0x02, 0x01, 0xFD },
+                     transport.WrittenFrames.Last());
+        Assert.True(tx.DeltaTxOn);
+        Assert.Equal(true, dtx);
+    }
+
+    [Fact]
+    public async Task RitRepliesFromRadio_UpdateStateAndRaiseEvents()
+    {
+        var transport = new FakeCivTransport();
+        var tx = new Transceiver(transport, RadioModel.IC7300);
+        await tx.ConnectAsync();
+
+        int? offset = null; bool? rit = null, dtx = null;
+        tx.RitOffsetChanged += (_, hz) => offset = hz;
+        tx.RitChanged += (_, on) => rit = on;
+        tx.DeltaTxChanged += (_, on) => dtx = on;
+
+        // Radio replies: offset -50 Hz (50 00 01), RIT on (01), delta-TX on (01).
+        transport.SimulateIncoming(new byte[] { 0xFE, 0xFE, 0xE0, 0x94, 0x21, 0x00, 0x50, 0x00, 0x01, 0xFD });
+        transport.SimulateIncoming(new byte[] { 0xFE, 0xFE, 0xE0, 0x94, 0x21, 0x01, 0x01, 0xFD });
+        transport.SimulateIncoming(new byte[] { 0xFE, 0xFE, 0xE0, 0x94, 0x21, 0x02, 0x01, 0xFD });
+        await Task.Delay(50);
+
+        Assert.Equal(-50, tx.RitOffsetHz);
+        Assert.Equal(-50, offset);
+        Assert.True(tx.RitOn);
+        Assert.Equal(true, rit);
+        Assert.True(tx.DeltaTxOn);
+        Assert.Equal(true, dtx);
+    }
+
+    [Fact]
     public async Task SetRepeaterToneFrequencyAsync_Sends1B00_WithCtcssBcd()
     {
         var transport = new FakeCivTransport();

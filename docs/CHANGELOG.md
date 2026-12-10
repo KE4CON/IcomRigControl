@@ -8,6 +8,22 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-09
 
+### RIT and ΔTX — fine-tune receive or transmit without moving the dial
+
+The VFO head now has a small **RIT / ΔTX** bar, mirroring a control every supported radio
+(IC-7300, IC-7300MK2, IC-705) has built in:
+
+- **RIT** (Receiver Incremental Tuning) shifts only what you hear by a small amount, leaving
+  the dial and your transmit frequency put — the classic fix for a station tuned slightly off.
+- **ΔTX** shifts only your transmit frequency instead.
+- A single offset number (in hertz) serves both; **+ / −** nudge it 10 Hz at a time and
+  **Clear** zeros it. A button fills with the accent color when it is on.
+
+Grounded byte-for-byte on the IC-705 / IC-7300MK2 / IC-7300 CI-V references (command 21:
+`21 00` offset frequency as 2-byte BCD + sign, `21 01` RIT on/off, `21 02` ΔTX on/off). The
+panel reads the radio's current RIT state on connect, and the offset is capped at ±9.99 kHz
+(it is a fine correction — tune the dial for anything larger). 1,595 tests green.
+
 ### Radio Menu — IC-7300 ACC/USB and audio-level settings added
 
 Filling the honest gap left by the previous IC-7300 pass: the audio-level and a few related

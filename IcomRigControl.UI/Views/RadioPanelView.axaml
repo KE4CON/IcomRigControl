@@ -145,6 +145,56 @@
                         <TextBlock Text="{Binding Mode}" FontSize="18" Foreground="{DynamicResource ThemeAccentText}" VerticalAlignment="Center"/>
                         <TextBlock Text="{Binding StatusMessage}" Foreground="{DynamicResource ThemeMuted}" FontSize="12" VerticalAlignment="Center"/>
                     </StackPanel>
+
+                    <!-- RIT / delta-TX (command 21): small offset of RX (RIT) or TX (ΔTX)
+                         without moving the main dial. One shared offset serves both. -->
+                    <Border Background="{DynamicResource ThemeCard}" CornerRadius="4"
+                            Padding="6,3" Margin="0,4,0,0" HorizontalAlignment="Left"
+                            ToolTip.Tip="RIT shifts the receive frequency a little without moving the dial; ΔTX shifts the transmit frequency. They share one offset.">
+                        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                            <ToggleButton Content="RIT" MinWidth="44"
+                                          IsChecked="{Binding RitEnabled, Mode=OneWay}"
+                                          Command="{Binding ToggleRitCommand}"
+                                          Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeButtonText}">
+                                <ToggleButton.Styles>
+                                    <Style Selector="ToggleButton:checked /template/ ContentPresenter">
+                                        <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/><Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
+                                    </Style>
+                                    <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
+                                        <Setter Property="Background" Value="{DynamicResource ThemeButtonBorder}"/><Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeText}"/>
+                                    </Style>
+                                    <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
+                                        <Setter Property="Background" Value="{DynamicResource ThemeAccentText}"/><Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
+                                    </Style>
+                                </ToggleButton.Styles>
+                            </ToggleButton>
+                            <Button Content="−" Command="{Binding NudgeRitCommand}" CommandParameter="-10" Width="30"
+                                    ToolTip.Tip="Shift the offset down 10 Hz"/>
+                            <TextBlock Text="{Binding RitOffsetText}" MinWidth="70" TextAlignment="Center"
+                                       VerticalAlignment="Center" FontFamily="Courier New"
+                                       Foreground="{DynamicResource ThemeText}"/>
+                            <Button Content="+" Command="{Binding NudgeRitCommand}" CommandParameter="10" Width="30"
+                                    ToolTip.Tip="Shift the offset up 10 Hz"/>
+                            <Button Content="Clear" Command="{Binding ClearRitCommand}"
+                                    ToolTip.Tip="Zero the offset"/>
+                            <ToggleButton Content="ΔTX" MinWidth="44"
+                                          IsChecked="{Binding DeltaTxEnabled, Mode=OneWay}"
+                                          Command="{Binding ToggleDeltaTxCommand}"
+                                          Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeButtonText}">
+                                <ToggleButton.Styles>
+                                    <Style Selector="ToggleButton:checked /template/ ContentPresenter">
+                                        <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/><Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
+                                    </Style>
+                                    <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
+                                        <Setter Property="Background" Value="{DynamicResource ThemeButtonBorder}"/><Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeText}"/>
+                                    </Style>
+                                    <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
+                                        <Setter Property="Background" Value="{DynamicResource ThemeAccentText}"/><Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
+                                    </Style>
+                                </ToggleButton.Styles>
+                            </ToggleButton>
+                        </StackPanel>
+                    </Border>
                     <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
                         <TextBox Text="{Binding FrequencyInput}" Width="150"
                                  PlaceholderText="14.074 (MHz)" FontFamily="Courier New"

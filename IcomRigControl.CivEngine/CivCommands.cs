@@ -37,6 +37,10 @@ public static class CivCommands
     public const byte ToneFrequency  = 0x1B;
     public const byte PttTunerStatus = 0x1C;
     public const byte RitDeltaTx     = 0x21;
+    // Command 21 sub-commands (RIT / delta-TX; identical on 7300, 7300MK2, 705)
+    public const byte RitFrequencySub = 0x00; // 21 00: RIT offset frequency (2-byte BCD + sign)
+    public const byte RitOnOffSub     = 0x01; // 21 01: RIT on/off (00/01)
+    public const byte DeltaTxOnOffSub = 0x02; // 21 02: delta-TX on/off (00/01)
     public const byte UnselVfoFreq   = 0x25;
     public const byte UnselVfoMode   = 0x26;
     public const byte ScopeControl   = 0x27;

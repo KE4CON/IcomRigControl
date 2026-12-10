@@ -97,6 +97,15 @@ public partial class RadioPanelViewModel : ViewModelBase
         _transceiver.SplitChanged += (_, on) =>
             Dispatcher.UIThread.Post(() => _splitToggle?.SetFromValue(on));
 
+        // RIT / delta-TX (command 21): mirror the radio's state. _suppressRit stops a
+        // read-back from re-sending the value we just set.
+        _transceiver.RitChanged += (_, on) =>
+            Dispatcher.UIThread.Post(() => RitEnabled = on);
+        _transceiver.DeltaTxChanged += (_, on) =>
+            Dispatcher.UIThread.Post(() => DeltaTxEnabled = on);
+        _transceiver.RitOffsetChanged += (_, hz) =>
+            Dispatcher.UIThread.Post(() => { _ritHz = hz; RitOffsetText = FormatRitOffset(hz); });
+
         // The radio's scope span is polled while the scope runs; when it changes
         // (including a change made on the radio's own front panel) redraw the frequency
         // axis labels so they stay honest against the waterfall.
@@ -162,6 +171,22 @@ public partial class RadioPanelViewModel : ViewModelBase
 
     [ObservableProperty]
     private string _statusMessage = "Not connected";
+
+    // RIT / delta-TX (command 21). The on/off toggles are bound OneWay (their Command
+    // drives the real state); the offset text mirrors the shared offset register.
+    [ObservableProperty]
+    private bool _ritEnabled;
+
+    [ObservableProperty]
+    private bool _deltaTxEnabled;
+
+    [ObservableProperty]
+    private string _ritOffsetText = "0 Hz";
+
+    private int _ritHz;
+
+    private static string FormatRitOffset(int hz) =>
+        hz == 0 ? "0 Hz" : (hz > 0 ? $"+{hz} Hz" : $"{hz} Hz");
 
     // Empty by default so the box shows its "14.074 (MHz)" placeholder hint (which
     // disappears as you type) instead of a pre-filled value you'd have to delete.
@@ -511,6 +536,39 @@ public partial class RadioPanelViewModel : ViewModelBase
     /// Show/hide the collapsible radio-controls drawer (collapsing enlarges the waterfall).
     [RelayCommand]
     private void ToggleControlsExpanded() => ControlsExpanded = !ControlsExpanded;
+
+    /// Toggle RIT (receiver incremental tuning) on/off (command 21 01).
+    [RelayCommand]
+    private async Task ToggleRit()
+    {
+        if (!IsConnected) return;
+        await _transceiver.SetRitAsync(!RitEnabled);
+    }
+
+    /// Toggle delta-TX (transmit frequency offset) on/off (command 21 02).
+    [RelayCommand]
+    private async Task ToggleDeltaTx()
+    {
+        if (!IsConnected) return;
+        await _transceiver.SetDeltaTxAsync(!DeltaTxEnabled);
+    }
+
+    /// Nudge the shared RIT / delta-TX offset by the given number of Hz (the +/- buttons
+    /// pass +10 / -10). Clamped to ±9999 Hz.
+    [RelayCommand]
+    private async Task NudgeRit(string hz)
+    {
+        if (!IsConnected || !int.TryParse(hz, out int delta)) return;
+        await _transceiver.SetRitOffsetAsync(Math.Clamp(_ritHz + delta, -9999, 9999));
+    }
+
+    /// Zero the RIT / delta-TX offset (command 21 00 = 0).
+    [RelayCommand]
+    private async Task ClearRit()
+    {
+        if (!IsConnected) return;
+        await _transceiver.SetRitOffsetAsync(0);
+    }
 
     [RelayCommand]
     private async Task SetMode(string mode)

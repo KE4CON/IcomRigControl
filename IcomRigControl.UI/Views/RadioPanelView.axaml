@@ -403,18 +403,24 @@
                     <!-- Trace display toggles (right); label (left) -->
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="4">
                         <ToggleButton Content="Peak Hold" FontSize="10" Padding="6,2"
-                                      IsChecked="{Binding #Trace.PeakHoldEnabled, Mode=TwoWay}"
+                                      IsChecked="{Binding #Scope.PeakHoldEnabled, Mode=TwoWay}"
                                       ToolTip.Tip="Hold the highest level each frequency reaches (slow decay) — catches brief signals."/>
                         <Button Content="Reset" FontSize="10" Padding="6,2" Click="ResetPeak_Click"
                                 ToolTip.Tip="Clear the peak-hold line."/>
                         <ToggleButton Content="Persist" FontSize="10" Padding="6,2"
-                                      IsChecked="{Binding #Trace.PersistenceEnabled, Mode=TwoWay}"
+                                      IsChecked="{Binding #Scope.PersistenceEnabled, Mode=TwoWay}"
                                       ToolTip.Tip="Phosphor ghost of the last few sweeps, so a signal lingers briefly."/>
                         <ToggleButton Content="Markers" FontSize="10" Padding="6,2"
-                                      IsChecked="{Binding #Trace.MarkerModeEnabled, Mode=TwoWay}"
+                                      IsChecked="{Binding #Scope.MarkerModeEnabled, Mode=TwoWay}"
                                       ToolTip.Tip="Click the trace to drop a frequency marker (instead of tuning)."/>
                         <Button Content="Clear" FontSize="10" Padding="6,2" Click="ClearMarkers_Click"
                                 ToolTip.Tip="Remove all markers."/>
+                        <TextBlock Text="BG" Foreground="{DynamicResource ThemeMuted}" FontSize="10"
+                                   VerticalAlignment="Center" Margin="4,0,0,0"/>
+                        <ColorPicker Color="{Binding ScopeBackgroundColor, Mode=TwoWay}" Width="44" Height="22"
+                                     ToolTip.Tip="Background color of the scope trace area (the band above the waterfall). Click to pick a color; your choice is saved."/>
+                        <Button Content="⟲" FontSize="10" Padding="6,2" Command="{Binding ResetScopeBackgroundCommand}"
+                                ToolTip.Tip="Reset the scope background to the default near-black."/>
                     </StackPanel>
                     <TextBlock Text="Spectrum Scope (click to tune)" Foreground="{DynamicResource ThemeMuted}"
                                FontSize="11" VerticalAlignment="Center"/>
@@ -483,17 +489,13 @@
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
-                <!-- Trace (fixed band) above the waterfall (fills the rest). A DockPanel so
-                     the two never overlap even when the scope area is short: the trace takes
-                     its height off the top and the waterfall gets exactly what remains. -->
-                <DockPanel Grid.Row="3">
-                    <views:SpectrumTraceControl DockPanel.Dock="Top" x:Name="Trace" Height="78"
-                                                HorizontalAlignment="Stretch" ClipToBounds="True"/>
-                    <views:WaterfallControl x:Name="Waterfall" MinHeight="90"
+                <!-- ONE combined scope control: the instantaneous trace, a divider, and the
+                     waterfall, all drawn together in a single coordinate system so the trace
+                     floor and the waterfall can never butt at a seam or clip each other. -->
+                <views:SpectrumScopeControl Grid.Row="3" x:Name="Scope"
                                             HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
                                             ClipToBounds="True"
-                                            PointerPressed="Waterfall_PointerPressed"/>
-                </DockPanel>
+                                            TraceBackground="{Binding ScopeBackgroundColor}"/>
             </Grid>
         </Border>
 

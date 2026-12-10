@@ -103,7 +103,9 @@
         ["**Reset**", "Clears the yellow Peak-Hold line and starts it fresh from the live trace. Use it after you've changed bands or when old peaks are cluttering the picture."],
         ["**Persist** (Persistence)", "Draws faint green 'ghosts' of the last several moments of the trace behind the live line, fading from dim to bright. This is like a slow camera exposure: a steady signal builds a solid glow, while a brief pop shows as one faint ghost. It makes it easy to tell a constant signal from a fleeting one."],
         ["**Markers**", "Turns on marker mode. While it's on, click anywhere on the trace to drop a labeled pink vertical line at that spot; the label shows the frequency you clicked. Use markers to flag a net frequency, a DX station's spot, or where you expect something to appear, so you can keep an eye on it. While Markers is on, clicking the trace places a marker instead of tuning — turn it off to go back to normal."],
-        ["**Clear**", "Removes all the pink markers you've placed."]
+        ["**Clear**", "Removes all the pink markers you've placed."],
+        ["**BG** (color swatch)", "The small colored swatch marked **BG** opens a color picker for the scope's **background** — the band behind the spectrum trace, just above the waterfall. Click it, choose any color you like, and the trace redraws on that background right away. Your choice is remembered the next time you open the program. This is purely a look-and-feel choice: it doesn't change the radio, the signals, or the waterfall — only the backdrop color behind the green trace."],
+        ["**⟲** (reset background)", "Sets the scope background back to the default near-black. Use it if you want to undo a color you picked."]
       ]
     }},
     {"callout": {"kind": "tip", "label": "Peak Hold catches the ones that got away.", "text": "On a busy band, signals flash on and off faster than your eye can follow. Turn on **Peak Hold** and let it run for a few seconds — the yellow line fills in a 'skyline' of every frequency that had activity, even the quick ones, so you can see at a glance where the action is and click straight to it on the waterfall below."}},

@@ -24,48 +24,38 @@ public partial class RadioPanelView : UserControl
         {
             vm.Transceiver.WaveformUpdated += (_, waveform) =>
             {
-                Dispatcher.UIThread.Post(() =>
-                {
-                    Waterfall.PushSweep(waveform);
-                    Trace.PushSweep(waveform);
-                });
+                // One sweep feeds the single combined scope control (trace + waterfall).
+                Dispatcher.UIThread.Post(() => Scope.PushSweep(waveform));
             };
-            Trace.MarkerPlaced += OnTraceMarkerPlaced;
+            Scope.MarkerPlaced += OnScopeMarkerPlaced;
+            Scope.FrequencyClicked += OnScopeFrequencyClicked;
         }
     }
 
-    /// The user clicked the spectrum trace in marker mode: turn the 0..1 position into a
-    /// frequency (via the same center/span mapping the axis labels and click-to-tune use)
-    /// and drop a labeled marker.
-    private void OnTraceMarkerPlaced(object? sender, double fraction)
+    /// The user clicked the scope in marker mode: turn the 0..1 position into a frequency
+    /// (via the same center/span mapping the axis labels and click-to-tune use) and drop a
+    /// labeled marker.
+    private void OnScopeMarkerPlaced(object? sender, double fraction)
     {
         if (DataContext is not RadioPanelViewModel vm) return;
         long center = vm.Transceiver.FrequencyHz;
         long span = vm.Transceiver.CurrentSpanHz;
         int pixelX = (int)(fraction * 474);
         long freq = CivEngine.WaterfallFrequencyMapper.PixelToFrequency(pixelX, 475, center, span);
-        Trace.AddMarker(fraction, CivEngine.WaterfallFrequencyMapper.FormatFrequencyLabel(freq));
+        Scope.AddMarker(fraction, CivEngine.WaterfallFrequencyMapper.FormatFrequencyLabel(freq));
     }
 
-    private void ResetPeak_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) => Trace.ResetPeakHold();
-    private void ClearMarkers_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) => Trace.ClearMarkers();
-
-    /// Handles a click on the waterfall: computes the click position as a 0.0-1.0
-    /// fraction of the control's width and asks the ViewModel to tune the radio there.
-    private void Waterfall_PointerPressed(object? sender, PointerPressedEventArgs e)
+    /// The user clicked the scope with marker mode OFF: tune the radio to that 0..1 position.
+    private void OnScopeFrequencyClicked(object? sender, double fraction)
     {
         if (DataContext is not RadioPanelViewModel vm) return;
-        if (sender is not Control control) return;
-
-        var point = e.GetPosition(control);
-        double fraction = control.Bounds.Width > 0 ? point.X / control.Bounds.Width : 0.5;
         fraction = System.Math.Clamp(fraction, 0.0, 1.0);
-
         if (vm.TuneToWaterfallPositionCommand.CanExecute(fraction))
-        {
             vm.TuneToWaterfallPositionCommand.Execute(fraction);
-        }
     }
+
+    private void ResetPeak_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) => Scope.ResetPeakHold();
+    private void ClearMarkers_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e) => Scope.ClearMarkers();
 
     // --- Tuning dial ---------------------------------------------------------
     // The round knob is a rotary encoder: dragging it clockwise tunes up,

@@ -8,6 +8,22 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-10
 
+### Spectrum scope — pick your own background color, and one combined control
+
+The spectrum scope got two improvements. First, you can now **choose the background color** of
+the trace area (the band behind the green spectrum line, above the waterfall): a small colored
+**BG** swatch sits in the scope's button row — click it, pick any color, and the trace redraws on
+it instantly; a **⟲** button resets it to the default near-black. Your choice is saved between
+sessions. It's a look-and-feel setting only — it never touches the radio or the signals.
+
+Second, under the hood, the trace and the waterfall were merged into **one drawing control**
+instead of two stacked ones. Before, they were separate pieces that met at a seam, and the
+waterfall's top edge could clip the bottom of the spectrum trace (you'd see the noise-floor line
+get cut off, or a thin band of leftover background between the floor and the waterfall). Now the
+trace, a single divider line, and the waterfall are all drawn together in one coordinate system,
+so the floor always meets the waterfall cleanly and the two can never drift apart or overlap. No
+change to how you use it — it just looks right at every window size.
+
 ### Main window — VFO head layout, split two-frequency display, and a spectrum-scope fix
 
 The front-panel **VFO head** was rearranged into two columns — the big frequency readout

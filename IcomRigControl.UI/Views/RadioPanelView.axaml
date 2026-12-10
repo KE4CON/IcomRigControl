@@ -279,6 +279,17 @@
                                 ToolTip.Tip="Start a scan — a programmed (band) scan in VFO mode, or a memory scan in Memory mode"/>
                         <Button Classes="tool" Content="Stop" Command="{Binding StopScanCommand}" MinWidth="56"
                                 ToolTip.Tip="Stop the current scan"/>
+                        <TextBlock Text="∂F" Foreground="{DynamicResource ThemeMuted}" FontSize="12" VerticalAlignment="Center" Margin="8,0,0,0"
+                                   ToolTip.Tip="∂F scan: sweeps a fixed span centered on your current frequency"/>
+                        <ComboBox ItemsSource="{Binding ScanSpanOptions}" SelectedItem="{Binding SelectedScanSpan, Mode=TwoWay}"
+                                  FontSize="11" MinWidth="78" VerticalAlignment="Center"
+                                  ToolTip.Tip="How far either side of your frequency the ∂F scan sweeps">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate><TextBlock Text="{Binding Label}" FontSize="11"/></DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <Button Classes="tool" Content="∂F Scan" Command="{Binding StartDeltaFScanCommand}" MinWidth="64"
+                                ToolTip.Tip="Start a ∂F scan over the selected span, centered on your current frequency"/>
                     </StackPanel>
 
                     <!-- Duplex row (command 0F 10/11/12): FM repeater direction. -->

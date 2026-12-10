@@ -757,6 +757,14 @@ public class Transceiver : IAsyncDisposable
     public Task StopScanAsync(CancellationToken ct = default) =>
         _transport.WriteAsync(_builder.StopScan(), ct);
 
+    /// Select the ∂F scan span then start a ∂F scan (command 0E Ax then 0E 03): sweeps
+    /// ±span around the current operating frequency. Receive-only; never keys.
+    public async Task StartDeltaFScanAsync(int spanIndex, CancellationToken ct = default)
+    {
+        await _transport.WriteAsync(_builder.SetDeltaFScanSpan(spanIndex), ct);
+        await _transport.WriteAsync(_builder.StartDeltaFScan(), ct);
+    }
+
     // ── Band-stacking registers (command 1A 01) ──────────────────────────────
 
     /// Raised when a band-stacking register's contents arrive (after ReadBandStackingAsync).

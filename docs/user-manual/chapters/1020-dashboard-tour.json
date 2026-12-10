@@ -161,9 +161,11 @@
 
     {"p": "**Stop** halts the scan wherever it is. You can also just start turning the dial or pick a different mode on the radio to break out of a scan."},
 
+    {"p": "Next to Stop is a **∂F scan** (said \"delta-F scan\") control: a span box and a **∂F Scan** button. A ∂F scan is different from a programmed scan — instead of sweeping a fixed band range, it sweeps a window **centered on wherever you are tuned right now**, a set distance either side. Pick how wide that window is from the span box — **±5 kHz, ±10 kHz, ±20 kHz, ±50 kHz, ±100 kHz, ±500 kHz, or ±1 MHz** — then click **∂F Scan**. It is the quick way to sweep just the slice of band around your current frequency (for example ±10 kHz to see who else is near a net) without setting up scan edges on the radio. **Stop** halts it like any other scan."},
+
     {"callout": {"kind": "note", "label": "Scanning never transmits.", "text": "Scanning only listens, so it is always allowed — it works even when Receive-Only (TX inhibit) is on, and it never keys the radio. If a scan does not start, make sure you are connected to the radio; and remember a programmed scan needs scan edges set on the radio, while a memory scan needs at least a couple of saved memory channels."}},
 
-    {"callout": {"kind": "note", "label": "More scan types live on the radio.", "text": "The radio also offers finer scan types (fine scan, ∂F scan around your current frequency, select-memory and mode-select scans). This first version gives you the everyday Scan/Stop pair that works the same on all three radios; the specialized types can be started from the radio's own keys and are a planned future addition here."}},
+    {"callout": {"kind": "note", "label": "More scan types live on the radio.", "text": "You now have the everyday **Scan/Stop** pair and the **∂F scan** here, all working the same on all three radios. The radio also offers a few finer types (fine scan, select-memory and mode-select scans) that you can start from its own keys; those are a planned future addition here."}},
 
     {"h1": "Duplex: Working FM Repeaters (Simplex / DUP− / DUP+)"},
 

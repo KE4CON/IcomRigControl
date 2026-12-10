@@ -56,6 +56,7 @@ public partial class RadioPanelViewModel : ViewModelBase
             BandStackOptions.Add(o);
         SelectedBandStack = BandStackOptions.FirstOrDefault(o => o.Code == 0x05) // default 20m
                             ?? BandStackOptions.FirstOrDefault();
+        SelectedScanSpan = ScanSpanOptions[1];   // default ±10 kHz
 
         // These events fire on the serial/TCP read thread and the meter-poll thread —
         // NOT the UI thread. Every handler writes bound properties (and frequency
@@ -824,6 +825,31 @@ public partial class RadioPanelViewModel : ViewModelBase
         if (!IsConnected) return;
         await _transceiver.StopScanAsync();
         StatusMessage = "Scan stopped.";
+    }
+
+    /// One selectable ∂F scan span (command 0E Ax): the span index 1..7 and its label.
+    public sealed record ScanSpanOption(int Index, string Label);
+
+    /// The ∂F scan spans the radio offers (±5 kHz … ±1 MHz).
+    public IReadOnlyList<ScanSpanOption> ScanSpanOptions { get; } = new[]
+    {
+        new ScanSpanOption(1, "±5 kHz"), new ScanSpanOption(2, "±10 kHz"),
+        new ScanSpanOption(3, "±20 kHz"), new ScanSpanOption(4, "±50 kHz"),
+        new ScanSpanOption(5, "±100 kHz"), new ScanSpanOption(6, "±500 kHz"),
+        new ScanSpanOption(7, "±1 MHz"),
+    };
+
+    [ObservableProperty]
+    private ScanSpanOption? _selectedScanSpan;
+
+    /// Start a ∂F scan: sweep ± the selected span around the current frequency.
+    [RelayCommand]
+    private async Task StartDeltaFScan()
+    {
+        if (!IsConnected) return;
+        int idx = SelectedScanSpan?.Index ?? 2;   // default ±10 kHz
+        await _transceiver.StartDeltaFScanAsync(idx);
+        StatusMessage = $"∂F scanning {SelectedScanSpan?.Label ?? "±10 kHz"}… (press Stop to halt)";
     }
 
     // ── Band-stacking recall (command 1A 01) ─────────────────────────────────

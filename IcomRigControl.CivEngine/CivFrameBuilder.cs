@@ -90,6 +90,18 @@ public class CivFrameBuilder
     public byte[] StopScan() =>
         Build(CivCommands.ScanControl, CivCommands.ScanStop);
 
+    /// Start a ∂F scan (command 0E 03): sweeps ±(current span) around the operating frequency.
+    public byte[] StartDeltaFScan() =>
+        Build(CivCommands.ScanControl, CivCommands.ScanDeltaF);
+
+    /// Select the ∂F scan span (command 0E Ax, x = 1..7): 1 ±5 kHz … 7 ±1 MHz.
+    public byte[] SetDeltaFScanSpan(int x)
+    {
+        if (x < 1) x = 1;
+        if (x > 7) x = 7;
+        return Build(CivCommands.ScanControl, (byte)(CivCommands.ScanDeltaFSpanBase + x));
+    }
+
     /// Read a band-stacking register (command 1A 01 &lt;band&gt; &lt;register&gt;). The radio
     /// replies with the stored contents (frequency 5-byte BCD at offset 2, mode at offset 7,
     /// per the CI-V reference "Memory content" fields 6-52). Band/register codes are

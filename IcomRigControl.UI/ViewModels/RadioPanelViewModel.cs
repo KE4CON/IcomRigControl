@@ -756,6 +756,35 @@ public partial class RadioPanelViewModel : ViewModelBase
         await _transceiver.SwapVfosAsync();
     }
 
+    // ── Duplex / FM repeater direction (command 0F 10/11/12) ─────────────────
+
+    /// Set simplex (no repeater offset).
+    [RelayCommand]
+    private async Task SetSimplex()
+    {
+        if (!IsConnected) return;
+        await _transceiver.SetDuplexAsync(DuplexMode.Simplex);
+        StatusMessage = "Duplex: Simplex";
+    }
+
+    /// Set DUP− (transmit below the receive frequency).
+    [RelayCommand]
+    private async Task SetDuplexMinus()
+    {
+        if (!IsConnected) return;
+        await _transceiver.SetDuplexAsync(DuplexMode.Minus);
+        StatusMessage = "Duplex: DUP−";
+    }
+
+    /// Set DUP+ (transmit above the receive frequency).
+    [RelayCommand]
+    private async Task SetDuplexPlus()
+    {
+        if (!IsConnected) return;
+        await _transceiver.SetDuplexAsync(DuplexMode.Plus);
+        StatusMessage = "Duplex: DUP+";
+    }
+
     // ── Antenna tuner (command 1C 01) ────────────────────────────────────────
 
     /// Switch the internal antenna tuner in or out of line (does not transmit).

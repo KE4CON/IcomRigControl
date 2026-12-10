@@ -257,6 +257,21 @@ public class RadioControlsTransceiverTests
         Assert.Equal(before, transport.WrittenFrames.Count);
     }
 
+    [Theory]
+    [InlineData(DuplexMode.Simplex, 0x10)]
+    [InlineData(DuplexMode.Minus, 0x11)]
+    [InlineData(DuplexMode.Plus, 0x12)]
+    public async Task SetDuplexAsync_SendsCommand0FWithGroundedCode(DuplexMode mode, byte expectedSub)
+    {
+        var transport = new FakeCivTransport();
+        var tx = new Transceiver(transport, RadioModel.IC705);
+        await tx.ConnectAsync();
+
+        await tx.SetDuplexAsync(mode);
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0xA4, 0xE0, 0x0F, expectedSub, 0xFD },
+            transport.WrittenFrames.Last());
+    }
+
     [Fact]
     public async Task BandStacking_ReadSends1A01_AndReplyParsesFreqAndMode()
     {

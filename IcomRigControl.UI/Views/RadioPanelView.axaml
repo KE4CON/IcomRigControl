@@ -281,6 +281,19 @@
                                 ToolTip.Tip="Stop the current scan"/>
                     </StackPanel>
 
+                    <!-- Duplex row (command 0F 10/11/12): FM repeater direction. -->
+                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,4,0,0">
+                        <TextBlock Text="DUP" Foreground="{DynamicResource ThemeMuted}" FontSize="12"
+                                   FontWeight="Bold" VerticalAlignment="Center"
+                                   ToolTip.Tip="FM repeater offset direction — set the transmit offset for repeater work"/>
+                        <Button Classes="tool" Content="Simplex" Command="{Binding SetSimplexCommand}" MinWidth="64"
+                                ToolTip.Tip="Simplex — transmit and receive on the same frequency (no offset)"/>
+                        <Button Classes="tool" Content="DUP−" Command="{Binding SetDuplexMinusCommand}" MinWidth="56"
+                                ToolTip.Tip="DUP− — transmit below the receive frequency (negative repeater offset)"/>
+                        <Button Classes="tool" Content="DUP+" Command="{Binding SetDuplexPlusCommand}" MinWidth="56"
+                                ToolTip.Tip="DUP+ — transmit above the receive frequency (positive repeater offset)"/>
+                    </StackPanel>
+
                     <!-- Transmit + power row -->
                     <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,6,0,0" VerticalAlignment="Center">
                         <Ellipse Width="16" Height="16" VerticalAlignment="Center">

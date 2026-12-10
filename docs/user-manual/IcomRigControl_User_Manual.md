@@ -283,6 +283,21 @@ The **SCAN** row in the VFO head has two buttons, **Scan** and **Stop**, that mi
 > **More scan types live on the radio.** — The radio also offers finer scan types (fine scan, ∂F scan around your current frequency, select-memory and mode-select scans). This first version gives you the everyday Scan/Stop pair that works the same on all three radios; the specialized types can be started from the radio's own keys and are a planned future addition here.
 
 
+## Duplex: Working FM Repeaters (Simplex / DUP− / DUP+)
+
+The **DUP** row in the VFO head sets the **duplex** direction — which way your transmit frequency is offset from your receive frequency. This is what you use to work an **FM repeater**, a station (usually on a hilltop) that listens on one frequency and re-transmits on another a fixed distance away, so a repeater contact means you *receive* on one frequency and *transmit* on another. **Duplex** just means transmit and receive are on different frequencies; **simplex** means they are the same.
+
+| Button | What it does |
+| --- | --- |
+| Simplex | Transmit and receive on the same frequency — normal direct operating, no offset. Use this for ordinary contacts and to turn repeater offset back off. |
+| DUP− | Duplex minus — transmit **below** your receive frequency (a negative offset). The common choice on the 2-meter band. |
+| DUP+ | Duplex plus — transmit **above** your receive frequency (a positive offset). The common choice on the 70-centimeter band. |
+
+Click the direction you need and the radio switches to it immediately. The **amount** of the offset (for example 600 kHz on 2 meters, 5 MHz on 70 centimeters) is set on the radio itself, per band, and the radio applies it automatically — these buttons pick the direction; the radio supplies the distance. Repeater work is mostly an **IC-705** activity (it covers the 2-meter and 70-centimeter FM bands); the IC-7300 and IC-7300MK2 are HF/6-meter radios where you will nearly always want **Simplex**.
+
+> **Choosing a direction does not transmit.** — Setting Simplex, DUP−, or DUP+ only tells the radio how to offset when you *do* transmit — pressing these never keys the radio, so they work even when Receive-Only is on. To hear and work a repeater you will usually also set a transmit sub-audible tone (CTCSS); the tone controls live in the Radio Controls drawer's FM-tones panel.
+
+
 ## The Transmit and Power Row
 
 At the bottom of the VFO head is a row with a round indicator lamp and four controls that handle transmitting and power:

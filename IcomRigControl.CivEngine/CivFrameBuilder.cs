@@ -230,6 +230,10 @@ public class CivFrameBuilder
     public byte[] SetSplit(bool on) =>
         Build(CivCommands.SplitControl, on ? CivCommands.SplitOn : CivCommands.SplitOff);
 
+    /// Set the duplex (FM repeater) direction (command 0F): simplex (10), DUP- (11) or
+    /// DUP+ (12). The offset amount itself is a separate setting; this picks the direction.
+    public byte[] SetDuplex(byte code) => Build(CivCommands.SplitControl, code);
+
     // ── RIT / delta-TX (command 21; identical on 7300, 7300MK2, 705) ─────────
 
     /// Set the RIT / delta-TX offset frequency in Hz (command 21 00 + 3-byte

@@ -91,9 +91,14 @@ public static class CivCommands
     public const byte MeterVd        = 0x15;
     public const byte MeterId        = 0x16;
 
-    // Command 0F (split) data bytes
+    // Command 0F (split / duplex) data bytes. Grounded on the IC-705 CI-V reference p.3
+    // (identical on the 7300/MK2 per the cross-model audit): 00 split off, 01 split on,
+    // 10 simplex, 11 DUP-, 12 DUP+.
     public const byte SplitOff         = 0x00;
     public const byte SplitOn          = 0x01;
+    public const byte DuplexSimplex    = 0x10;
+    public const byte DuplexMinus      = 0x11;
+    public const byte DuplexPlus       = 0x12;
     // Command 16 (set/read function) sub-commands. Verified against the official
     // IC-705 CI-V Reference Guide (the function-settings command table).
     public const byte FuncPreamp       = 0x02; // 00=OFF,01=P.AMP1,02=P.AMP2 (VHF: 00/01)

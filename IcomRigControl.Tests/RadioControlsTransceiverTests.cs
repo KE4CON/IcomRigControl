@@ -258,6 +258,23 @@ public class RadioControlsTransceiverTests
     }
 
     [Theory]
+    [InlineData(1, 0xA1)]
+    [InlineData(2, 0xA2)]
+    [InlineData(7, 0xA7)]
+    public async Task StartDeltaFScanAsync_SetsSpanThenStarts(int spanIndex, byte expectedSpanSub)
+    {
+        var transport = new FakeCivTransport();
+        var tx = new Transceiver(transport, RadioModel.IC7300);
+        await tx.ConnectAsync();
+
+        await tx.StartDeltaFScanAsync(spanIndex);
+        var frames = transport.WrittenFrames;
+        // Second-to-last = span (0E Ax); last = start ∂F scan (0E 03).
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x0E, expectedSpanSub, 0xFD }, frames[^2]);
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x0E, 0x03, 0xFD }, frames[^1]);
+    }
+
+    [Theory]
     [InlineData(DuplexMode.Simplex, 0x10)]
     [InlineData(DuplexMode.Minus, 0x11)]
     [InlineData(DuplexMode.Plus, 0x12)]

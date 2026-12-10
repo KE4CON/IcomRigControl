@@ -8,6 +8,14 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-09
 
+### ∂F scan — sweep a span centered on your current frequency (command 0E 03 + Ax)
+
+The SCAN row gained a **∂F scan** control: a span picker (±5 kHz, ±10, ±20, ±50, ±100, ±500 kHz,
+±1 MHz) and a **∂F Scan** button that sweeps that window centered on the current frequency —
+no scan edges needed. Grounded on command `0E`: `03` starts a ∂F scan, `A1`–`A7` select the
+span (IC-705 ref p.3 + IC-7300 §19 p.160, byte-identical). Receive-only; never keys. Gap #2
+of the finish-the-list push. 1,617 tests green.
+
 ### Duplex — FM repeater direction (Simplex / DUP− / DUP+, command 0F)
 
 A **DUP** row in the VFO head sets the FM duplex direction: Simplex, DUP− (transmit below RX)

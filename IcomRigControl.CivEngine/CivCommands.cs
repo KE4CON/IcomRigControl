@@ -61,6 +61,10 @@ public static class CivCommands
     // 01 is context-aware (programmed scan in VFO mode, memory scan in Memory mode).
     public const byte ScanStop       = 0x00; // 0E 00: cancel/stop the current scan
     public const byte ScanStart      = 0x01; // 0E 01: start a programmed/memory scan
+    public const byte ScanDeltaF     = 0x03; // 0E 03: start a ∂F scan (sweeps ±span around the current freq)
+    // 0E Ax (x=1..7): select the ∂F scan span. Grounded on the IC-705/IC-7300 CI-V refs
+    // (identical): A1 ±5 kHz, A2 ±10 kHz, A3 ±20 kHz, A4 ±50 kHz, A5 ±100 kHz, A6 ±500 kHz, A7 ±1 MHz.
+    public const byte ScanDeltaFSpanBase = 0xA0;
     // Command 14 (level set/read) sub-commands. All carry a 2-byte BCD value
     // 0000-0255. Verified against the official IC-705 CI-V Reference Guide (the
     // level-settings command table), not assumed — see the grounded inventory.

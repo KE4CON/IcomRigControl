@@ -165,6 +165,22 @@ public class RadioControlsTransceiverTests
     }
 
     [Fact]
+    public async Task SetUnselectedVfoFrequencyAsync_WritesSetThenReadBackOf2501()
+    {
+        var transport = new FakeCivTransport();
+        var tx = new Transceiver(transport, RadioModel.IC7300);
+        await tx.ConnectAsync();
+        var b = new CivFrameBuilder(0x94, 0xE0);
+
+        await tx.SetUnselectedVfoFrequencyAsync(14_079_000);
+
+        // Writes the 25 01 SET frame with the transmit frequency, then reads it back (25 01).
+        // Asserted against the builder's own output rather than hand-computed BCD bytes.
+        Assert.Equal(b.SetUnselectedVfoFrequency(14_079_000), transport.WrittenFrames[^2]);
+        Assert.Equal(b.ReadUnselectedVfoFrequency(), transport.WrittenFrames.Last());
+    }
+
+    [Fact]
     public async Task SetRitOffsetAsync_Sends2100_WithBcdAndSign_CachesAndRaises()
     {
         var transport = new FakeCivTransport();

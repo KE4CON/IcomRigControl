@@ -203,7 +203,35 @@ Below the menu bar is the **VFO head** — the panel that shows where the radio 
 - **The frequency readout** — your frequency in large digits, in the theme's accent color. This is the headline number.
 - **The mode** — the current mode (such as USB, LSB, CW, or FM) shown just below the frequency, with a **Split** toggle and the latest status message beside it in gray.
 
-**Split operation and the two-frequency display.** Most of the time you transmit and receive on the same frequency, and only the one big number is shown. When you work **split** — receiving on one frequency and transmitting on another, the usual way to answer a rare station who is listening up the band — click the **Split** button next to the mode. The button lights up, and a second, smaller frequency appears directly under the big one with a red **TX** tag beside it: that is your **transmit** frequency (the radio's unselected VFO), while the large number stays your **receive** frequency. This mirrors the way a commercial transceiver shows both frequencies at once, so you can always see where you are listening and where you will transmit. Click **Split** again to turn it off; the transmit line disappears and you are back to single-frequency operation. (The same split on/off switch also lives in the Radio Controls drawer's function toggles.)
+
+## Working Split: Transmit on One Frequency, Receive on Another
+
+> **Quick version** — Tune your **receive** frequency the normal way (the big number). Click **Split**. Type your **transmit** frequency in the small **TX (MHz)** box that appears, and click **Set TX**. That's it — you now listen on the big number and transmit on the red **TX** number. Click **Split** again to turn it off.
+
+**What split is, and when you need it.** Normally you transmit and receive on the same frequency. Working **split** means transmitting on a *different* frequency than you receive on. The classic case is a rare **DX** (long-distance) station that is swamped with callers: to spread the pile-up out, that station transmits on one frequency but *listens* a few kilohertz away, and asks everyone to call there — you will hear them say something like "up 5" or "listening 5 to 10 up." To work them you need to *hear* them on their transmit frequency but *call* them on their listening frequency. That is split operation, and this is how you set it up.
+
+**The two-frequency display.** When split is off, only the one big frequency is shown — that is where you both receive and transmit. When you turn split on, a second, smaller frequency appears directly under the big one with a red **TX** tag: the big number stays your **receive** frequency, and the red **TX** number is your **transmit** frequency. This mirrors the way a commercial transceiver shows both at once, so you can always see where you are listening and where you will transmit.
+
+
+### Setting up split, step by step
+
+Here is the whole procedure. As an example, suppose the DX station is transmitting on 14.074 MHz and listening 5 kHz up, on 14.079 MHz:
+
+| Step | What to do | What you will see |
+| --- | --- | --- |
+| 1 | Tune your **receive** frequency to the station you want to hear: type it in the frequency box (for example `14.074`) and click **Set Freq**, or use the dial. This is the big number. | The big frequency reads 14.074.000, and you hear the station. |
+| 2 | Click the **Split** button, just to the right of the mode. | The **Split** button lights up, and under the big number a red **TX** frequency appears next to a small **TX (MHz)** box and a **Set TX** button. |
+| 3 | Type your **transmit** frequency — where the station is listening (for example `14.079`) — into the **TX (MHz)** box, and click **Set TX**. | The red **TX** number changes to 14.079.000. You now receive on 14.074 and transmit on 14.079. |
+| 4 | Call the station the normal way. When you key up, the radio transmits on the red **TX** frequency while you keep hearing the station on the big one. | The radio transmits on the TX frequency; the display keeps showing both. |
+| 5 | When you are finished, click **Split** again to turn it off. | The red TX line disappears and you are back to one frequency for both receive and transmit. |
+
+> **You no longer have to switch VFOs.** — On the radio itself, setting a split frequency means juggling its two **VFO**s (**Variable Frequency Oscillators** — the radio's two separate tuning memories, A and B): you put the receive frequency on one, the transmit frequency on the other, and switch between them. In IcomRigControl you do not have to do any of that — just type the transmit frequency in the **TX (MHz)** box and click **Set TX**, and the program sets the radio's other VFO for you behind the scenes. (The **A**, **B**, **A=B**, and **A⇄B** buttons are still there if you prefer to do it the radio's own way.)
+
+> **Reading "up" and "down".** — When a station says "up 5," it transmits where you first hear it and listens 5 kHz **higher**, so your transmit frequency is the receive frequency **plus** 5 kHz (here 14.074 + 0.005 = 14.079 MHz). "Down 5" means 5 kHz **lower**. Always go by what the station actually asks for, and watch the waterfall below — you can often *see* where the callers are piling up and set your TX frequency right on top of them.
+
+**Turning split off, and the other switch.** Click **Split** again at any time to leave split and go back to single-frequency operation. The same split on/off switch also lives in the Radio Controls drawer's **function toggles**, so you can reach it from there as well; both show the same state.
+
+> **If the transmit frequency doesn't look right.** — If the red **TX** number does not match what you typed, make sure you clicked **Set TX** after typing — just typing in the box does not send it. Enter the frequency in megahertz with a decimal point (for example `14.079`), the same way as the main frequency box. If you turn split off and back on, the radio keeps whatever transmit frequency it last had, so you can flip split in and out without re-entering it.
 
 
 ## RIT and ΔTX: Nudging Your Frequency Without Moving the Dial

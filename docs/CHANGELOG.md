@@ -8,6 +8,17 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-10
 
+### Split — type the transmit frequency directly (no VFO hopping)
+
+Working split is now point-and-type. Before, to set your transmit frequency you had to hop
+between the radio's two VFOs the way you would on the radio itself, which was not obvious from
+the screen. Now, when you turn **Split** on, a small **TX (MHz)** box and a **Set TX** button
+appear next to the red **TX** readout: type your transmit frequency (for example `14.079`),
+click **Set TX**, and that's it — IcomRigControl sets the radio's other VFO for you behind the
+scenes (CI-V command 25 01). The VFO **A / B / A=B / A⇄B** buttons are still there if you prefer
+the radio's own way. The User Manual's dashboard chapter now walks through setting up and running
+split step by step.
+
 ### Spectrum scope — pick your own background color, and one combined control
 
 The spectrum scope got two improvements. First, you can now **choose the background color** of

@@ -215,6 +215,23 @@ public class RadioControlsTransceiverTests
     }
 
     [Fact]
+    public async Task VfoCommands_SendCorrectCommand07Frames()
+    {
+        var transport = new FakeCivTransport();
+        var tx = new Transceiver(transport, RadioModel.IC7300);
+        await tx.ConnectAsync();
+
+        await tx.SelectVfoAAsync();
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x07, 0x00, 0xFD }, transport.WrittenFrames.Last());
+        await tx.SelectVfoBAsync();
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x07, 0x01, 0xFD }, transport.WrittenFrames.Last());
+        await tx.EqualizeVfosAsync();
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x07, 0xA0, 0xFD }, transport.WrittenFrames.Last());
+        await tx.SwapVfosAsync();
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x07, 0xB0, 0xFD }, transport.WrittenFrames.Last());
+    }
+
+    [Fact]
     public async Task SetRepeaterToneFrequencyAsync_Sends1B00_WithCtcssBcd()
     {
         var transport = new FakeCivTransport();

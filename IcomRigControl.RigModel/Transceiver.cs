@@ -673,6 +673,26 @@ public class Transceiver : IAsyncDisposable
         await _transport.WriteAsync(_builder.ReadDeltaTx(), ct);
     }
 
+    // ── VFO A/B (command 07) ─────────────────────────────────────────────────
+    // Write-only actions: the radio has no plain "which VFO is active" read, so
+    // these are fire-and-forget (like PowerOn), mirroring the rig's VFO keys.
+
+    /// Switch to VFO mode and select VFO A (command 07 00).
+    public Task SelectVfoAAsync(CancellationToken ct = default) =>
+        _transport.WriteAsync(_builder.SelectVfoA(), ct);
+
+    /// Switch to VFO mode and select VFO B (command 07 01).
+    public Task SelectVfoBAsync(CancellationToken ct = default) =>
+        _transport.WriteAsync(_builder.SelectVfoB(), ct);
+
+    /// Equalize the VFOs: copy the selected VFO to the other (A=B; command 07 A0).
+    public Task EqualizeVfosAsync(CancellationToken ct = default) =>
+        _transport.WriteAsync(_builder.CopyVfoAToB(), ct);
+
+    /// Exchange VFO A and VFO B (command 07 B0).
+    public Task SwapVfosAsync(CancellationToken ct = default) =>
+        _transport.WriteAsync(_builder.SwapVfo(), ct);
+
     /// Set the repeater (TX) CTCSS tone frequency in Hz, e.g. 88.5 (command 1B 00).
     /// FM repeater work; pair with the Tone function toggle (16 42) to use it.
     public Task SetRepeaterToneFrequencyAsync(double toneHz, CancellationToken ct = default) =>

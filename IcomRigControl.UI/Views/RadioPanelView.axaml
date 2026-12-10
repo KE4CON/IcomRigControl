@@ -202,6 +202,20 @@
                         <Button Classes="tool" Content="Set Freq" Command="{Binding SetFrequencyCommand}" Width="80"/>
                     </StackPanel>
 
+                    <!-- VFO A/B row (command 07): select a VFO, equalize (A=B), or exchange (A/B). -->
+                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,4,0,0">
+                        <TextBlock Text="VFO" Foreground="{DynamicResource ThemeMuted}" FontSize="12"
+                                   FontWeight="Bold" VerticalAlignment="Center"/>
+                        <Button Classes="tool" Content="A" Command="{Binding SelectVfoACommand}" MinWidth="40"
+                                ToolTip.Tip="Switch to VFO A"/>
+                        <Button Classes="tool" Content="B" Command="{Binding SelectVfoBCommand}" MinWidth="40"
+                                ToolTip.Tip="Switch to VFO B"/>
+                        <Button Classes="tool" Content="A=B" Command="{Binding EqualizeVfosCommand}" MinWidth="48"
+                                ToolTip.Tip="Equalize: copy the active VFO onto the other one"/>
+                        <Button Classes="tool" Content="A⇄B" Command="{Binding SwapVfosCommand}" MinWidth="48"
+                                ToolTip.Tip="Exchange VFO A and VFO B"/>
+                    </StackPanel>
+
                     <!-- Transmit + power row -->
                     <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,6,0,0" VerticalAlignment="Center">
                         <Ellipse Width="16" Height="16" VerticalAlignment="Center">

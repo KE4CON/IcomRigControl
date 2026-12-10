@@ -57,7 +57,7 @@ as "covered."
 | Set/read frequency | Y | Y | Y | 00/03/05 | VFO head + entry + click-to-tune | DONE |
 | Set/read mode | Y | Y | Y | 01/04/06/07 | mode buttons | DONE |
 | Tuning step | Y | Y | Y | 10 | step selector + dial | DONE |
-| VFO A/B select, A=B equalize, A/B exchange | Y | Y | Y | 07 (00/01/A0/B0/B1) | — | **GAP** |
+| VFO A/B select, A=B equalize, A/B exchange | Y | Y | Y | 07 (00/01/A0/B0) | VFO row in the VFO head (A / B / A=B / A⇄B) | DONE |
 | Split on/off | Y | Y | Y | 0F | Split toggle | DONE |
 | Duplex DUP−/DUP+ (FM) | Y | Y | Y | 0F (sub) | — | **GAP** |
 | Quick split | Y | Y | Y | (local combo) | — | GAP (minor) |

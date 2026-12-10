@@ -232,6 +232,20 @@ On the right of the VFO head is a round **tuning dial** labeled **TUNE**, and be
 > **You can type a frequency several ways.** — A number **with a decimal point** is read as megahertz, so `14.074`, `14.0740`, and `14.074000` all mean the same thing — trailing zeros no longer matter. A plain whole number also works (it is tried as hertz, then kilohertz, then megahertz), so `14074000` and `14074` both land on 14.074 MHz. If what you type can't fall inside the selected radio's range, the program says so instead of tuning somewhere wrong. You can also just click the waterfall to tune, which is often easiest (see the scope chapter).
 
 
+## Switching VFOs: A, B, A=B, and A⇄B
+
+Under the frequency-entry box is a small row labeled **VFO** with four buttons: **A**, **B**, **A=B**, and **A⇄B**. Every supported radio keeps two separate tuning memories, called **VFO A** and **VFO B** (**VFO** stands for Variable Frequency Oscillator — radio shorthand for a tuning knob). Having two lets you park one frequency on A and another on B and jump between them. These buttons do exactly what the matching keys on the radio do.
+
+| Button | What it does |
+| --- | --- |
+| A | Switch to VFO A (and into VFO mode if you were on a memory channel). |
+| B | Switch to VFO B. |
+| A=B | Equalize: copy the VFO you are on right now onto the other one, so both hold the same frequency and mode. Handy just before you start working split. |
+| A⇄B | Exchange: swap A and B, so whatever was on A is now on B and the reverse. |
+
+> **The buttons act on the radio, not a copy.** — Each button sends the command straight to the radio the instant you click it, exactly as if you pressed the key on the front panel. There is no separate on-screen indicator of which VFO is currently active — the radio's own display shows that — so use the big frequency readout above to confirm where you landed after switching.
+
+
 ## The Transmit and Power Row
 
 At the bottom of the VFO head is a row with a round indicator lamp and four controls that handle transmitting and power:

@@ -8,6 +8,20 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-09
 
+### VFO A/B — switch, equalize, and exchange the two VFOs
+
+The VFO head gained a small **VFO** row with four buttons — **A**, **B**, **A=B**, and
+**A⇄B** — mirroring the matching keys on every supported radio (IC-7300, IC-7300MK2, IC-705):
+
+- **A** / **B** switch to VFO A or VFO B.
+- **A=B** copies the VFO you are on onto the other one (handy before working split).
+- **A⇄B** swaps the two VFOs.
+
+Grounded on command `07` (`07 00` = VFO A, `07 01` = VFO B, `07 A0` = equalize, `07 B0` =
+exchange), confirmed identical across the three radios. Each button sends the command straight
+to the radio, exactly like pressing the front-panel key; the big frequency readout shows where
+you landed. 1,596 tests green.
+
 ### RIT and ΔTX — fine-tune receive or transmit without moving the dial
 
 The VFO head now has a small **RIT / ΔTX** bar, mirroring a control every supported radio

@@ -570,6 +570,38 @@ public partial class RadioPanelViewModel : ViewModelBase
         await _transceiver.SetRitOffsetAsync(0);
     }
 
+    // ── VFO A/B (command 07): select, equalize, exchange ─────────────────────
+
+    [RelayCommand]
+    private async Task SelectVfoA()
+    {
+        if (!IsConnected) return;
+        await _transceiver.SelectVfoAAsync();
+    }
+
+    [RelayCommand]
+    private async Task SelectVfoB()
+    {
+        if (!IsConnected) return;
+        await _transceiver.SelectVfoBAsync();
+    }
+
+    /// A=B: copy the active VFO to the other one.
+    [RelayCommand]
+    private async Task EqualizeVfos()
+    {
+        if (!IsConnected) return;
+        await _transceiver.EqualizeVfosAsync();
+    }
+
+    /// A/B: exchange the two VFOs.
+    [RelayCommand]
+    private async Task SwapVfos()
+    {
+        if (!IsConnected) return;
+        await _transceiver.SwapVfosAsync();
+    }
+
     [RelayCommand]
     private async Task SetMode(string mode)
     {

@@ -77,26 +77,43 @@
         <ScrollViewer Grid.Row="2">
             <StackPanel>
                 <!-- Header row -->
-                <Grid ColumnDefinitions="45,130,130,70,90,*" Background="#2a2a2a" Margin="0,0,0,2">
-                    <TextBlock Grid.Column="0" Text="Ch" Foreground="White" FontWeight="Bold" Padding="8,6"/>
-                    <TextBlock Grid.Column="1" Text="RX Freq (Hz)" Foreground="White" FontWeight="Bold" Padding="8,6"/>
-                    <TextBlock Grid.Column="2" Text="TX Freq (Hz)" Foreground="White" FontWeight="Bold" Padding="8,6"/>
-                    <TextBlock Grid.Column="3" Text="Mode" Foreground="White" FontWeight="Bold" Padding="8,6"/>
-                    <TextBlock Grid.Column="4" Text="Tone" Foreground="White" FontWeight="Bold" Padding="8,6"/>
-                    <TextBlock Grid.Column="5" Text="Name" Foreground="White" FontWeight="Bold" Padding="8,6"/>
+                <Grid ColumnDefinitions="40,105,105,80,80,80,*,34" Background="#2a2a2a" Margin="0,0,0,2">
+                    <TextBlock Grid.Column="0" Text="Ch" Foreground="White" FontWeight="Bold" Padding="6,6"/>
+                    <TextBlock Grid.Column="1" Text="RX (MHz)" Foreground="White" FontWeight="Bold" Padding="6,6"/>
+                    <TextBlock Grid.Column="2" Text="TX (MHz)" Foreground="White" FontWeight="Bold" Padding="6,6"
+                               ToolTip.Tip="Transmit frequency for a split/repeater channel. Leave blank for simplex (transmit = receive)."/>
+                    <TextBlock Grid.Column="3" Text="Mode" Foreground="White" FontWeight="Bold" Padding="6,6"/>
+                    <TextBlock Grid.Column="4" Text="RX Tone" Foreground="White" FontWeight="Bold" Padding="6,6"
+                               ToolTip.Tip="CTCSS tone squelch on receive (FM). Usually None."/>
+                    <TextBlock Grid.Column="5" Text="TX Tone" Foreground="White" FontWeight="Bold" Padding="6,6"
+                               ToolTip.Tip="CTCSS (PL) tone sent on transmit to open an FM repeater."/>
+                    <TextBlock Grid.Column="6" Text="Name" Foreground="White" FontWeight="Bold" Padding="6,6"/>
+                    <TextBlock Grid.Column="7" Text="" Foreground="White" FontWeight="Bold" Padding="2,6"/>
                 </Grid>
 
-                <!-- Data rows -->
+                <!-- Data rows (editable) -->
                 <ItemsControl ItemsSource="{Binding Channels}">
                     <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <Grid ColumnDefinitions="45,130,130,70,90,*" Background="#0d0d0d" Margin="0,0,0,1">
-                                <TextBlock Grid.Column="0" Text="{Binding ChannelNumber}" Foreground="#00ff88" Padding="8,6"/>
-                                <TextBlock Grid.Column="1" Text="{Binding FrequencyHz}" Foreground="#00ff88" Padding="8,6"/>
-                                <TextBlock Grid.Column="2" Text="{Binding TxFrequencyDisplay}" Foreground="#f5b041" Padding="8,6"/>
-                                <TextBlock Grid.Column="3" Text="{Binding Mode}" Foreground="#88ccff" Padding="8,6"/>
-                                <TextBlock Grid.Column="4" Text="{Binding ToneDisplay}" Foreground="#f5b041" Padding="8,6"/>
-                                <TextBlock Grid.Column="5" Text="{Binding Name}" Foreground="White" Padding="8,6"/>
+                        <DataTemplate x:DataType="vm:MemoryChannelEditViewModel">
+                            <Grid ColumnDefinitions="40,105,105,80,80,80,*,34" Background="#0d0d0d" Margin="0,0,0,1">
+                                <TextBox Grid.Column="0" Text="{Binding ChannelNumber}" Margin="2" Padding="4,2" FontSize="12"/>
+                                <TextBox Grid.Column="1" Text="{Binding RxFrequencyInput}" PlaceholderText="MHz"
+                                         Margin="2" Padding="4,2" FontSize="12"/>
+                                <TextBox Grid.Column="2" Text="{Binding TxFrequencyInput}" PlaceholderText="simplex"
+                                         Margin="2" Padding="4,2" FontSize="12"/>
+                                <ComboBox Grid.Column="3" ItemsSource="{Binding ModeOptions}" SelectedItem="{Binding Mode}"
+                                          Margin="2" FontSize="12" HorizontalAlignment="Stretch"/>
+                                <ComboBox Grid.Column="4" ItemsSource="{Binding ToneList}" SelectedItem="{Binding RxTone}"
+                                          Margin="2" FontSize="12" HorizontalAlignment="Stretch"/>
+                                <ComboBox Grid.Column="5" ItemsSource="{Binding ToneList}" SelectedItem="{Binding TxTone}"
+                                          Margin="2" FontSize="12" HorizontalAlignment="Stretch"/>
+                                <TextBox Grid.Column="6" Text="{Binding Name}" PlaceholderText="name"
+                                         Margin="2" Padding="4,2" FontSize="12"/>
+                                <Button Grid.Column="7" Content="✕" Margin="2" Padding="4,2" FontSize="12"
+                                        Foreground="#ff8080" Background="Transparent"
+                                        ToolTip.Tip="Remove this row from the list (does not change the radio)."
+                                        Command="{Binding $parent[ItemsControl].((vm:MemoryEditorViewModel)DataContext).RemoveChannelCommand}"
+                                        CommandParameter="{Binding}"/>
                             </Grid>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>

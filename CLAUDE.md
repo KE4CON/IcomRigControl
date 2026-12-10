@@ -546,6 +546,13 @@ RS-BA1 section was wrong (an earlier un-grounded assumption). Making span + ref-
 program* (not just synced/read) is a pending user decision, NOT yet built. Fixed mode (edge freqs via the
 27 00 stream / 27 1E) is still not handled — the axis assumes Center mode; a Fixed-mode axis is a separate
 follow-up. User Manual ch.2010 block updated. Suite 1419 green.
+UPDATE 2026-12-09: both follow-ups above are now DONE. (1) Fixed-mode scope AXIS was built in the v1.0
+wrap-up (#122, "Fixed-mode scope axis") — the axis + click-to-tune are correct in Center AND Fixed mode
+(setting the Fixed EDGE frequencies from the app, 27 1E, remains the one open scope item). (2) Span (27 15)
+AND reference level (27 19) ARE settable from the app — the Transceiver SetScopeSpanAsync/SetScopeRefLevelAsync
++ a scope control strip above the waterfall (Mode / Span box / Ref slider, with live read-back) were already
+built as part of the scope + control-parity work. So "pending user decision, NOT yet built" is obsolete; the
+only scope set-from-app item still open is the Fixed-mode EDGE frequencies (27 1E).
 CROSS-MODEL CI-V AUDIT (2026-12-08) — the user asked, during the scope-span work, for an exhaustive
 check that the IC-7300, IC-7300MK2 and IC-705 really share the one CI-V command table the code uses
 (the code switches only the CI-V address: 7300=0x94, MK2=0xB6, 705=0xA4). Verified byte-by-byte against

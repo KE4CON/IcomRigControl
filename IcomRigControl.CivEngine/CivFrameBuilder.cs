@@ -284,6 +284,11 @@ public class CivFrameBuilder
     public byte[] SetUnselectedVfoFrequency(long frequencyHz) =>
         Build(CivCommands.UnselVfoFreq, CivCommands.VfoUnselected, BcdCodec.EncodeFrequency(frequencyHz));
 
+    /// Read the UNSELECTED VFO's frequency (command 25 01, no data) — the split
+    /// transmit frequency. The reply is 25 01 + 5-byte BCD.
+    public byte[] ReadUnselectedVfoFrequency() =>
+        Build(CivCommands.UnselVfoFreq, CivCommands.VfoUnselected);
+
     // ── Levels (command 14) and functions (command 16) ──────────────────────
     // Generic get/set over the verified command-14 level table and command-16
     // function table (see CivCommands). Transceiver wraps these with named

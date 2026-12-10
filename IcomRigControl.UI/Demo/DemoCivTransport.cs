@@ -11,6 +11,7 @@ public class DemoCivTransport : ICivTransport
 {
     private readonly Random _rng = new();
     private long _frequencyHz = 14_074_000;
+    private long _unselVfoHz = 14_079_000; // split transmit (unselected) VFO — 5 kHz up by default
     private byte _modeCode = 0x01; // USB
     private int _selectedMemoryChannel = 0;
     private bool _scopeOn = false;
@@ -135,6 +136,22 @@ public class DemoCivTransport : ICivTransport
 
             case CivCommands.ReadMode:
                 SimulateReply(BuildModeReply());
+                break;
+
+            // Unselected (split transmit) VFO frequency (command 25 01): a write stores it,
+            // a bare read echoes it back as 25 01 + 5-byte BCD.
+            case CivCommands.UnselVfoFreq when subCommand == CivCommands.VfoUnselected:
+                if (data.Length >= 12)
+                {
+                    _unselVfoHz = BcdCodec.DecodeFrequency(data[6..11]);
+                }
+                else
+                {
+                    var frame = new List<byte> { 0xFE, 0xFE, 0xE0, 0x94, CivCommands.UnselVfoFreq, CivCommands.VfoUnselected };
+                    frame.AddRange(BcdCodec.EncodeFrequency(_unselVfoHz));
+                    frame.Add(0xFD);
+                    SimulateReply(frame.ToArray());
+                }
                 break;
 
             // SET-menu item (1A 05 <hi> <lo> [value]): a frame with a value stores it; a

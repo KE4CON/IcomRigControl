@@ -45,13 +45,21 @@ public sealed class SpectrumTraceControl : Control
     private readonly Queue<int[]> _recent = new();
     private readonly List<SpectrumMarker> _markers = new();
 
+    // A gentle gamma (<1) applied to the level→height mapping. The receiver noise floor
+    // occupies only a narrow band of low levels, so a linear map squashes its texture into
+    // an almost-flat line; this expands the low end so the floor reads as a lively, bumpy
+    // line while the tall signal peaks stay tall.
+    private const double DisplayGamma = 0.65;
+
     private static readonly IBrush Background = new SolidColorBrush(Color.FromRgb(0x05, 0x0d, 0x08));
-    private static readonly IBrush TraceFill = new SolidColorBrush(Color.FromArgb(0x55, 0x00, 0xcc, 0x66));
-    private static readonly IPen TracePen = new Pen(new SolidColorBrush(Color.FromRgb(0x33, 0xff, 0x99)), 1.2);
+    private static readonly IBrush TraceFill = new SolidColorBrush(Color.FromArgb(0x66, 0x00, 0xdd, 0x6e));
+    private static readonly IPen TracePen = new Pen(new SolidColorBrush(Color.FromRgb(0x5a, 0xff, 0xb0)), 2.0);
     private static readonly IPen PeakPen = new Pen(new SolidColorBrush(Color.FromRgb(0xff, 0xdd, 0x55)), 1);
     private static readonly IPen MarkerPen = new Pen(new SolidColorBrush(Color.FromRgb(0xff, 0x66, 0xcc)), 1);
     private static readonly IBrush MarkerLabel = new SolidColorBrush(Color.FromRgb(0xff, 0x99, 0xdd));
     private static readonly IBrush GhostBase = new SolidColorBrush(Color.FromRgb(0x2a, 0x8a, 0x55));
+    // The delineating line between the spectrum trace (above) and the waterfall (below).
+    private static readonly IPen SeparatorPen = new Pen(new SolidColorBrush(Color.FromRgb(0x6f, 0xc8, 0x97)), 1.5);
 
     static SpectrumTraceControl()
     {
@@ -121,6 +129,10 @@ public sealed class SpectrumTraceControl : Control
             }
         }
 
+        // Delineating line along the bottom edge — the visible separation between the
+        // spectrum trace (above) and the waterfall (below).
+        ctx.DrawLine(SeparatorPen, new Point(0, h - 0.5), new Point(w, h - 0.5));
+
         // Current trace (filled + line).
         DrawTrace(ctx, _levels, w, h, TraceFill, TracePen);
 
@@ -150,17 +162,29 @@ public sealed class SpectrumTraceControl : Control
         int n = levels.Length;
         if (n < 2) return;
 
+        // Map the levels into a band that leaves a clear margin at the bottom, so the
+        // noise-floor baseline (level ~0) sits well up from the control's bottom edge and
+        // is plainly visible as a continuous line across the width — not tucked against the
+        // waterfall where it disappears. The data range 0..255 maps to [topPad, baseline].
+        // Keep the baseline just above the bottom edge so the filled floor meets the
+        // divider line (and the waterfall below it) with no black gap between them — the
+        // noise floor itself still sits well up from the bottom because of the gamma lift.
+        double bottomPad = Math.Max(2, h * 0.03);    // tiny gap to the divider, not a band
+        double topPad = Math.Max(3, h * 0.05);       // keep the tallest peaks off the top edge
+        double baseline = h - bottomPad;
+        double span = baseline - topPad;
+
         var geo = new StreamGeometry();
         using (StreamGeometryContext g = geo.Open())
         {
-            double Y(int lvl) => h - Math.Clamp(lvl / 255.0, 0, 1) * h;
+            double Y(int lvl) => baseline - Math.Pow(Math.Clamp(lvl / 255.0, 0, 1), DisplayGamma) * span;
             double X(int i) => (double)i / (n - 1) * w;
 
             if (fill is not null)
             {
-                g.BeginFigure(new Point(0, h), isFilled: true);
+                g.BeginFigure(new Point(0, baseline), isFilled: true);
                 for (int i = 0; i < n; i++) g.LineTo(new Point(X(i), Y(levels[i])));
-                g.LineTo(new Point(w, h));
+                g.LineTo(new Point(w, baseline));
                 g.EndFigure(true);
                 ctx.DrawGeometry(fill, null, geo);
             }
@@ -171,7 +195,7 @@ public sealed class SpectrumTraceControl : Control
         var line = new StreamGeometry();
         using (StreamGeometryContext g = line.Open())
         {
-            double Y(int lvl) => h - Math.Clamp(lvl / 255.0, 0, 1) * h;
+            double Y(int lvl) => baseline - Math.Pow(Math.Clamp(lvl / 255.0, 0, 1), DisplayGamma) * span;
             double X(int i) => (double)i / (n - 1) * w;
             g.BeginFigure(new Point(X(0), Y(levels[0])), isFilled: false);
             for (int i = 1; i < n; i++) g.LineTo(new Point(X(i), Y(levels[i])));

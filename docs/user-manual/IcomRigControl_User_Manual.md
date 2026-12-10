@@ -7107,7 +7107,7 @@ The **Add a profile** form has five fields. Here is what each one means:
 | --- | --- |
 | **Name** | A label you choose, shown in bold in the list. Leave it blank and IcomRigControl names the profile for you from its mode and frequency — for example "USB 14.074.000". If a name is already taken, the program adds " (2)", " (3)", and so on, so names never clash. |
 | **Frequency** | The dial frequency. The box sits next to a **MHz** label, so type it in megahertz with a dot — for example **14.074** for 14.074 MHz. The full grouped form **14.074.000** works too. See "Typing a Frequency" below for the exact rules. |
-| **Mode** | The radio mode to switch to, chosen from the drop-down: LSB, USB, CW, CW-R, RTTY, RTTY-R, AM, FM, or DV (D-STAR, IC-705 only). For digital modes that ride on a sideband — FT8, PSK31, RTTY on audio — pick **USB**. |
+| **Mode** | The radio mode to switch to, chosen from the drop-down. On the IC-705 the choices are LSB, USB, CW, CW-R, RTTY, RTTY-R, AM, FM, and DV (D-STAR); on the HF-only IC-7300 and IC-7300MK2 the list stops at FM, because those radios do not do D-STAR. For digital modes that ride on a sideband — FT8, PSK31, RTTY on audio — pick **USB**. |
 | **Filter** | Which receive filter width to select, from the drop-down: **0** means "leave the filter alone" (the usual choice), while **1**, **2**, or **3** switch the radio to FIL1, FIL2, or FIL3 — whatever widths you set up in the radio's own menus. |
 | **Note** | Optional free text, shown after the frequency in the list — a reminder like "FT8 dial frequency" or "club net". |
 
@@ -7169,7 +7169,7 @@ These are the conventional FT8 calling frequencies used worldwide, and they each
 Operating profiles are a deliberately simple tool, and it helps to know their edges:
 
 - A profile stores a frequency, a mode, and an optional filter — **not** every radio setting. It does not change power, passband edges, tones, or menu items. It is a fast way to get to a spot, not a full station snapshot.
-- The **Mode** drop-down lists only the modes the radio actually understands: LSB, USB, CW, CW-R, RTTY, RTTY-R, AM, FM, and DV. Picking from the list (rather than typing a mode) guarantees the radio will accept it; DV applies only to the IC-705.
+- The **Mode** drop-down lists only the modes the selected radio actually understands, so picking from the list (rather than typing a mode) guarantees the radio will accept it. On the IC-705 the list is LSB, USB, CW, CW-R, RTTY, RTTY-R, AM, FM, and DV (D-STAR); on the HF-only IC-7300 and IC-7300MK2 it stops at FM, because those radios do not do D-STAR.
 - **Save current radio setup** needs the radio connected and tuned. If the program has not read a frequency yet, the status line tells you to connect first, and nothing is saved.
 - There is no undo on **Delete**. The change is immediate, so delete carefully — though re-adding a profile takes only a few seconds.
 

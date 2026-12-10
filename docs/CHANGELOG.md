@@ -8,6 +8,16 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-10
 
+### Per-radio mode pickers — DV (D-STAR) only on the IC-705
+
+Continuing the "show only what the selected radio can do" cleanup: the **mode** drop-downs in
+the **Operating Profiles** and **Go-Kit Banks** windows now offer **DV (D-STAR)** only when an
+**IC-705** is selected. The IC-7300 and IC-7300MK2 are HF-only and don't do D-STAR, so their mode
+lists stop at FM — you can no longer accidentally save a profile in a mode the radio can't use.
+(Tones stay on all three radios: the 7300/MK2 do FM repeater tones on 10 m and 6 m, confirmed in
+their CI-V references.) This matches the Memory Channel Editor, whose mode picker is gated the
+same way.
+
 ### Memory Channel Editor — the grid is now fully hand-editable
 
 The Memory Channel Editor used to show every channel as read-only text: you could read channels

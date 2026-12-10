@@ -165,7 +165,7 @@ as "covered."
 
 | Feature | 7 | M | 5 | On CI-V? | In app | Status |
 | --- | :-: | :-: | :-: | --- | --- | --- |
-| Internal/external tuner on/off, start tune | Y | Y | Y | **1C 01** (00/01/02) | — | **GAP** |
+| Internal/external tuner on/off, start tune | Y | Y | Y | **1C 01** (00/01/02) | ATU row (Tuner toggle + Tune) in the VFO head + a prominent Tune button on the controls line | DONE |
 | Tuner select / auto-tune-on-band | Y | Y | Y | 1A 05 0365 | — | GAP (minor) |
 
 ## I. Meters

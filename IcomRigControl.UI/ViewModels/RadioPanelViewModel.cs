@@ -105,6 +105,8 @@ public partial class RadioPanelViewModel : ViewModelBase
             Dispatcher.UIThread.Post(() => DeltaTxEnabled = on);
         _transceiver.RitOffsetChanged += (_, hz) =>
             Dispatcher.UIThread.Post(() => { _ritHz = hz; RitOffsetText = FormatRitOffset(hz); });
+        _transceiver.TunerChanged += (_, on) =>
+            Dispatcher.UIThread.Post(() => TunerOn = on);
 
         // The radio's scope span is polled while the scope runs; when it changes
         // (including a change made on the radio's own front panel) redraw the frequency
@@ -182,6 +184,11 @@ public partial class RadioPanelViewModel : ViewModelBase
 
     [ObservableProperty]
     private string _ritOffsetText = "0 Hz";
+
+    // Antenna tuner (command 1C 01). The toggle is bound OneWay (its Command drives
+    // the real state); Tune is a momentary action.
+    [ObservableProperty]
+    private bool _tunerOn;
 
     private int _ritHz;
 
@@ -600,6 +607,27 @@ public partial class RadioPanelViewModel : ViewModelBase
     {
         if (!IsConnected) return;
         await _transceiver.SwapVfosAsync();
+    }
+
+    // ── Antenna tuner (command 1C 01) ────────────────────────────────────────
+
+    /// Switch the internal antenna tuner in or out of line (does not transmit).
+    [RelayCommand]
+    private async Task ToggleTuner()
+    {
+        if (!IsConnected) return;
+        await _transceiver.SetTunerAsync(!TunerOn);
+    }
+
+    /// Start a tuning cycle (emits brief RF). Blocked by Receive-Only.
+    [RelayCommand]
+    private async Task StartTuning()
+    {
+        if (!IsConnected) return;
+        var ok = await _transceiver.StartTuningAsync();
+        StatusMessage = ok
+            ? "Antenna tuner: tuning…"
+            : "Tuning blocked — Receive-Only (TX inhibit) is on.";
     }
 
     [RelayCommand]

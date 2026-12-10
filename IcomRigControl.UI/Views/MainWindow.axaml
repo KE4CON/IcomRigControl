@@ -174,10 +174,18 @@
           <!-- Station controls line: a prominent quick-access Radio Menu button on the left
                (also reachable from the TOOLS & SETUP menu); clock/voice helpers on the right. -->
           <Grid Grid.Row="1" ColumnDefinitions="Auto,*" Margin="0,6,0,0">
-            <Button Grid.Column="0" Content="☰ Radio Menu" Command="{Binding OpenRadioMenuCommand}"
-                    Background="{DynamicResource ThemeAccent}" Foreground="{DynamicResource ThemeOnAccent}"
-                    Padding="12,5" FontWeight="Bold" VerticalAlignment="Center" HorizontalAlignment="Left"
-                    ToolTip.Tip="Open the radio's full SET menu — read and change any setting from here."/>
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8"
+                        VerticalAlignment="Center" HorizontalAlignment="Left">
+                <Button Content="☰ Radio Menu" Command="{Binding OpenRadioMenuCommand}"
+                        Background="{DynamicResource ThemeAccent}" Foreground="{DynamicResource ThemeOnAccent}"
+                        Padding="12,5" FontWeight="Bold" VerticalAlignment="Center"
+                        ToolTip.Tip="Open the radio's full SET menu — read and change any setting from here."/>
+                <!-- Prominent, frequently-used Tune button (also in the VFO head's ATU row). -->
+                <Button Content="📡 Tune" Command="{Binding Panel.StartTuningCommand}"
+                        Background="{DynamicResource ThemeAccent}" Foreground="{DynamicResource ThemeOnAccent}"
+                        Padding="12,5" FontWeight="Bold" VerticalAlignment="Center"
+                        ToolTip.Tip="Start an antenna-tuning cycle (emits brief RF to match the antenna). Blocked when Receive-Only is on."/>
+            </StackPanel>
             <StackPanel Grid.Column="1" Spacing="4" HorizontalAlignment="Right">
                 <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right">
                     <Button Classes="tool" Content="⟳" Command="{Binding Clock.CheckTimeCommand}" Padding="6,0"

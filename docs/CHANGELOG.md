@@ -8,6 +8,21 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-09
 
+### Antenna tuner (ATU) — on/off and one-touch Tune, on the main display
+
+The radio's built-in automatic antenna tuner is now controllable from the app, grounded on
+command `1C 01` (`00` = off, `01` = on, `02` = start a tuning cycle), confirmed identical on
+the IC-7300, IC-7300MK2, and IC-705:
+
+- The VFO head gained an **ATU** row with a **Tuner** on/off toggle and a **Tune** button.
+- A prominent **📡 Tune** button also sits on the top controls line, next to **☰ Radio
+  Menu**, because tuning is a frequently-used action that should always be one click away.
+
+Switching the tuner in/out does not transmit. **Tune** starts a tuning cycle, which emits a
+brief burst of RF — so it is gated by **Receive-Only (TX inhibit)**: when Receive-Only is on,
+**Tune** does nothing and the status line says so. The tuner's on/off state reads back from
+the radio and lights the toggle. 1,598 tests green.
+
 ### VFO A/B — switch, equalize, and exchange the two VFOs
 
 The VFO head gained a small **VFO** row with four buttons — **A**, **B**, **A=B**, and

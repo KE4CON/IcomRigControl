@@ -54,6 +54,7 @@ public class DemoCivTransport : ICivTransport
     // a bare read echoes it back, so the Radio Menu screen is demoable without hardware.
     private readonly Dictionary<(byte Hi, byte Lo), byte[]> _demoSetItems = new();
     private readonly Dictionary<byte, byte[]> _demoRit = new(); // command 21 sub -> stored value
+    private bool _demoTunerOn; // command 1C 01 antenna-tuner state
 
     public bool IsOpen { get; private set; }
     public event EventHandler<byte[]>? DataReceived;
@@ -156,6 +157,20 @@ public class DemoCivTransport : ICivTransport
                         reply[^1] = 0xFD;
                         SimulateReply(reply);
                     }
+                }
+                break;
+
+            // Antenna tuner (command 1C 01 [value]): store a write (02 Tune -> on), echo a read.
+            case CivCommands.PttTunerStatus when subCommand == CivCommands.TunerStatusSub:
+                if (data.Length > 7)                            // write: value present
+                {
+                    byte v = data[6];
+                    _demoTunerOn = v != CivCommands.TunerOff;    // 00=off, 01=on, 02=tune->on
+                }
+                else                                            // read: echo
+                {
+                    SimulateReply(new byte[] { 0xFE, 0xFE, 0xE0, 0x94, CivCommands.PttTunerStatus,
+                        CivCommands.TunerStatusSub, (byte)(_demoTunerOn ? CivCommands.TunerOn : CivCommands.TunerOff), 0xFD });
                 }
                 break;
 

@@ -66,6 +66,21 @@ public class CivFrameBuilder
     public byte[] ReadPtt() =>
         Build(CivCommands.PttTunerStatus, CivCommands.PttRx);
 
+    /// Turn the internal antenna tuner on or off (command 1C 01 + 00/01).
+    public byte[] SetTuner(bool on) =>
+        Build(CivCommands.PttTunerStatus, CivCommands.TunerStatusSub,
+              new[] { on ? CivCommands.TunerOn : CivCommands.TunerOff });
+
+    /// Start a tuning cycle (command 1C 01 02). The tuner switches itself on and
+    /// matches, then reports its new state; brief RF is emitted while it tunes.
+    public byte[] StartTuning() =>
+        Build(CivCommands.PttTunerStatus, CivCommands.TunerStatusSub,
+              new[] { CivCommands.TunerTune });
+
+    /// Request the antenna-tuner status (command 1C 01, no data).
+    public byte[] ReadTuner() =>
+        Build(CivCommands.PttTunerStatus, CivCommands.TunerStatusSub);
+
     public byte[] ReadSMeter()  => Build(CivCommands.ReadMeter, CivCommands.MeterSMeter);
     public byte[] ReadPower()   => Build(CivCommands.ReadMeter, CivCommands.MeterPower);
     public byte[] ReadSwr()     => Build(CivCommands.ReadMeter, CivCommands.MeterSwr);

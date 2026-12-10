@@ -85,6 +85,9 @@ public class Transceiver : IAsyncDisposable
     /// Whether split (transmit on a different VFO) is on. Set optimistically when
     /// SetSplitAsync is called (the IC-7300/705 have no plain split-read we poll).
     public bool SplitOn { get; private set; }
+    /// The UNSELECTED VFO's frequency in Hz — the transmit frequency when split is on
+    /// (command 25 01). Read on split-on and polled while split is on.
+    public long UnselectedVfoFrequencyHz { get; private set; }
 
     /// The RIT / delta-TX offset frequency in Hz (±9999), shared by both. Updated
     /// from the radio (command 21 00 reply) and optimistically when set.
@@ -117,6 +120,8 @@ public class Transceiver : IAsyncDisposable
     public event EventHandler<bool>? AttenuatorChanged;
     /// Raised when the split on/off state changes.
     public event EventHandler<bool>? SplitChanged;
+    /// Raised when the unselected (split transmit) VFO frequency is read (command 25 01).
+    public event EventHandler<long>? UnselectedVfoFrequencyChanged;
 
     public bool IsScopeRunning { get; private set; }
 
@@ -647,7 +652,14 @@ public class Transceiver : IAsyncDisposable
         await _transport.WriteAsync(_builder.SetSplit(on), ct);
         SplitOn = on;
         SplitChanged?.Invoke(this, on);
+        // When split turns on, read the transmit (unselected) VFO frequency right away so
+        // the split readout appears without waiting for the next poll; the poll keeps it live.
+        if (on) await _transport.WriteAsync(_builder.ReadUnselectedVfoFrequency(), ct);
     }
+
+    /// Read the UNSELECTED VFO's frequency (command 25 01) — the split transmit frequency.
+    public Task ReadUnselectedVfoFrequencyAsync(CancellationToken ct = default) =>
+        _transport.WriteAsync(_builder.ReadUnselectedVfoFrequency(), ct);
 
     /// Set the FM duplex (repeater) direction: simplex, DUP- or DUP+ (command 0F 10/11/12).
     /// Fire-and-forget (no plain duplex-read is polled); the radio applies the offset amount
@@ -937,6 +949,9 @@ public class Transceiver : IAsyncDisposable
         await _transport.WriteAsync(_builder.ReadAlc(), ct);
         await _transport.WriteAsync(_builder.ReadVoltage(), ct);
         await _transport.WriteAsync(_builder.ReadCurrent(), ct);
+        // While split is on, keep the transmit (unselected) VFO frequency live for the
+        // split readout. Costs one extra frame per poll only during split operation.
+        if (SplitOn) await _transport.WriteAsync(_builder.ReadUnselectedVfoFrequency(), ct);
 
         var snapshot = new MeterSnapshot(
             DateTimeOffset.UtcNow,
@@ -1110,9 +1125,24 @@ public class Transceiver : IAsyncDisposable
         }
     }
 
+    // Serializes access to the stateful frame parser. A transport may raise
+    // DataReceived from more than one thread at once (the demo transport delivers
+    // each reply on its own Task.Run; a future transport could too). The parser
+    // keeps a running byte buffer across calls, so concurrent Feed() calls would
+    // corrupt it — losing frames (the large ~500-byte scope waveform frames first,
+    // since they are most likely to be split across an interleaved call), which
+    // showed up as the spectrum scope freezing after a few seconds while the small
+    // meter frames still got through. Collect frames under the lock, then apply
+    // them outside it so event handlers never run while the lock is held.
+    private readonly object _parserLock = new();
+
     private void OnDataReceived(object? sender, byte[] data)
     {
-        var frames = _parser.Feed(data);
+        List<CivFrame> frames;
+        lock (_parserLock)
+        {
+            frames = _parser.Feed(data);
+        }
         foreach (var frame in frames)
         {
             ApplyFrame(frame);
@@ -1144,6 +1174,14 @@ public class Transceiver : IAsyncDisposable
                     FrequencyChanged?.Invoke(this, FrequencyHz);
                     _pendingFreqResponse?.TrySetResult(FrequencyHz);
                 }
+                break;
+
+            // Unselected (split transmit) VFO frequency reply: 25 01 <freq×5>. 0x25 is not
+            // in the parser's sub-command set, so the sub byte is Data[0] and freq is Data[1..6].
+            case CivCommands.UnselVfoFreq
+                 when frame.Data.Length >= 6 && frame.Data[0] == CivCommands.VfoUnselected:
+                UnselectedVfoFrequencyHz = BcdCodec.DecodeFrequency(frame.Data.AsSpan(1, 5));
+                UnselectedVfoFrequencyChanged?.Invoke(this, UnselectedVfoFrequencyHz);
                 break;
 
             case CivCommands.ReadMode:

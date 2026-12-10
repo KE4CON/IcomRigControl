@@ -124,18 +124,44 @@ public class RadioControlsTransceiverTests
         tx.SplitChanged += (_, on) => raised = on;
 
         await tx.SetSplitAsync(true);
-        // FE FE 94 E0 0F 01 FD
+        // Split on sends 0F 01 and then reads the transmit VFO frequency (25 01).
         Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x0F, 0x01, 0xFD },
+                     transport.WrittenFrames[^2]);
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x25, 0x01, 0xFD },
                      transport.WrittenFrames.Last());
         Assert.True(tx.SplitOn);
         Assert.Equal(true, raised);
 
         await tx.SetSplitAsync(false);
-        // FE FE 94 E0 0F 00 FD
+        // FE FE 94 E0 0F 00 FD  (no TX-freq read when split turns off)
         Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x0F, 0x00, 0xFD },
                      transport.WrittenFrames.Last());
         Assert.False(tx.SplitOn);
         Assert.Equal(false, raised);
+    }
+
+    [Fact]
+    public void UnselectedVfoFrequencyReply_UpdatesStateAndRaisesEvent()
+    {
+        var transport = new FakeCivTransport();
+        var tx = new Transceiver(transport, RadioModel.IC7300);
+        long? raised = null;
+        tx.UnselectedVfoFrequencyChanged += (_, hz) => raised = hz;
+
+        // Radio → controller: 25 01 <14.100.000 MHz, 5-byte LE BCD> = 00 00 10 14 00.
+        transport.SimulateIncoming(new byte[]
+            { 0xFE, 0xFE, 0xE0, 0x94, 0x25, 0x01, 0x00, 0x00, 0x10, 0x14, 0x00, 0xFD });
+
+        Assert.Equal(14_100_000, tx.UnselectedVfoFrequencyHz);
+        Assert.Equal(14_100_000, raised);
+    }
+
+    [Fact]
+    public void ReadUnselectedVfoFrequency_BuildsCommand2501()
+    {
+        var b = new CivFrameBuilder(0x94, 0xE0);
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x25, 0x01, 0xFD },
+                     b.ReadUnselectedVfoFrequency());
     }
 
     [Fact]

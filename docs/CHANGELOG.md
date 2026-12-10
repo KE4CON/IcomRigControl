@@ -8,7 +8,33 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-10
 
-### Radio Menu — receive HPF/LPF + transmit bandwidth edges (IC-7300)
+### Main window — VFO head layout, split two-frequency display, and a spectrum-scope fix
+
+The front-panel **VFO head** was rearranged into two columns — the big frequency readout
+and the tuning dial on the left, the control rows (RIT/ΔTX, frequency entry, VFO A/B, ATU,
+scan, duplex, transmit/power) filling the width on the right — so the head stays short and
+the waterfall keeps its height. A new **Split** toggle sits next to the mode: when split is
+on, a smaller **transmit** frequency appears under the main readout with a red **TX** tag
+(the radio's unselected VFO, read live over CI-V command 25 01), the way a commercial rig
+shows both frequencies at once. The tuning dial was trimmed slightly and the head's padding
+tightened to give the spectrum scope a little more height.
+
+Two real bugs in the spectrum scope were fixed along the way:
+
+- **The scope froze after a few seconds.** The frame parser keeps a running byte buffer
+  across reads and was being fed from more than one thread at once (the demo radio, and in
+  principle any transport that delivers on multiple threads), which corrupted the buffer and
+  dropped the large scope-waveform frames first — so the waterfall stalled while the small
+  meter readings kept updating. Frame reception is now serialized with a lock, so the scope
+  runs continuously.
+- **The spectrum trace had no visible noise floor and ran into the waterfall.** The trace
+  and the waterfall could overlap when the window was short, hiding the floor line and the
+  divider; they are now laid out so they can never overlap. The trace itself was polished:
+  a brighter, thicker floor line with real noise texture (a gentle display curve lifts the
+  low end so the floor "breathes" instead of looking flat), tall signal peaks, and a clear
+  green divider line where the trace meets the waterfall.
+
+
 
 The Radio Menu gained a compound **"pair"** editor (two little dropdowns on one row) and
 un-deferred the IC-7300's Tone Control/TBW passband items: the per-mode **RX HPF/LPF**

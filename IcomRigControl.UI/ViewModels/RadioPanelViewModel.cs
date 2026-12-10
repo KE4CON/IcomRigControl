@@ -110,7 +110,14 @@ public partial class RadioPanelViewModel : ViewModelBase
         _transceiver.AttenuatorChanged += (_, on) =>
             Dispatcher.UIThread.Post(() => _attenuatorToggle?.SetFromValue(on));
         _transceiver.SplitChanged += (_, on) =>
-            Dispatcher.UIThread.Post(() => _splitToggle?.SetFromValue(on));
+            Dispatcher.UIThread.Post(() =>
+            {
+                _splitToggle?.SetFromValue(on);
+                SplitActive = on;          // drives the Split button in the VFO head
+                ShowSplitFrequency = on;   // show the transmit (split) readout only when split is on
+            });
+        _transceiver.UnselectedVfoFrequencyChanged += (_, hz) =>
+            Dispatcher.UIThread.Post(() => SplitFrequencyDisplay = FormatFrequency(hz));
 
         // RIT / delta-TX (command 21): mirror the radio's state. _suppressRit stops a
         // read-back from re-sending the value we just set.
@@ -160,6 +167,23 @@ public partial class RadioPanelViewModel : ViewModelBase
     // ── Live state ────────────────────────────────────────────────────────────
     [ObservableProperty]
     private string _frequencyDisplay = "---.---.---";
+
+    /// The split transmit (unselected VFO) frequency, shown smaller under the main
+    /// readout. Only visible while split is on (ShowSplitFrequency).
+    [ObservableProperty]
+    private string _splitFrequencyDisplay = "---.---.---";
+
+    [ObservableProperty]
+    private bool _showSplitFrequency;
+
+    /// Split on/off, for the Split button in the VFO head (mirrors the drawer's Split
+    /// toggle; both drive Transceiver.SetSplitAsync and reflect SplitChanged).
+    [ObservableProperty]
+    private bool _splitActive;
+
+    /// Toggle split transmit on/off from the VFO head's Split button.
+    [RelayCommand]
+    private Task ToggleSplit() => _transceiver.SetSplitAsync(!SplitActive);
 
     [ObservableProperty]
     private string _mode = "---";

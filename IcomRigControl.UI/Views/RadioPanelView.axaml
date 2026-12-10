@@ -107,17 +107,74 @@
 
         <!-- Row 0: VFO head — big frequency, current mode, the tuning dial, direct
              frequency entry, and the transmit/power controls. -->
-        <Border Grid.Row="0" Classes="panel" Padding="14" Margin="0,0,0,8">
-            <!-- DockPanel, not Grid "*,Auto": in this Avalonia build a non-star
-                 column placed AFTER a star column is starved and never composites
-                 (the dial vanished). Docking the dial to the right and letting the
-                 frequency stack fill the remainder avoids that star-measurement
-                 edge case entirely. -->
-            <DockPanel LastChildFill="True">
-                <!-- Tuning dial (docked right) -->
-                <StackPanel DockPanel.Dock="Right" Spacing="6" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="20,0,10,0">
-                    <TextBlock Text="TUNE" Foreground="{DynamicResource ThemeMuted}" FontSize="10" FontWeight="Bold" HorizontalAlignment="Center"/>
-                    <Border x:Name="TuningDial" Width="96" Height="96" CornerRadius="48"
+        <Border Grid.Row="0" Classes="panel" Padding="14,10" Margin="0,0,0,6">
+            <!-- Two columns: frequency + tuning dial on the LEFT (the dial sits
+                 directly under the readout), the control rows filling the width on the
+                 RIGHT. This keeps the head wide-and-short so the waterfall below keeps
+                 its height. The left column is Auto and sits BEFORE the star column, so
+                 the Avalonia star-measurement edge case that once hid the dial (a non-star
+                 column AFTER a star column being starved) does not apply here.
+                 FUTURE: if the control count grows, split the right side into TWO control
+                 columns — "Auto,*,*" (freq/dial, controls A, controls B) — so the head goes
+                 3-wide instead of taller. Keep any new column a star AFTER the first Auto. -->
+            <Grid ColumnDefinitions="Auto,*">
+
+                <!-- LEFT: model badge, big frequency, mode, then the tuning dial beneath -->
+                <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="4" Margin="0,0,22,0">
+                    <!-- Radio model in use (from Settings). Tells the operator at a
+                         glance they're running the program for the correct radio. -->
+                    <Border Background="{DynamicResource ThemeAccent}" CornerRadius="4"
+                            Padding="10,3" HorizontalAlignment="Left" Margin="0,0,0,2">
+                        <TextBlock Text="{Binding RadioModelName}"
+                                   Foreground="{DynamicResource ThemeOnAccent}"
+                                   FontSize="15" FontWeight="Bold"
+                                   ToolTip.Tip="The radio model this program is set up for. Change it in Settings (takes effect on restart)."/>
+                    </Border>
+                    <TextBlock Text="{Binding FrequencyDisplay}"
+                               FontSize="52" FontWeight="Bold"
+                               Foreground="{DynamicResource ThemeFreq}"
+                               FontFamily="{DynamicResource ThemeFreqFont}"/>
+                    <!-- Split transmit (unselected VFO) frequency — shown smaller under the
+                         main readout, only while split is on, the way a commercial rig shows
+                         its sub-VFO. Updated live from command 25 01 (see Transceiver). -->
+                    <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding ShowSplitFrequency}"
+                                ToolTip.Tip="Split is on — you transmit on this frequency (the unselected VFO) and receive on the large one above.">
+                        <Border Background="{DynamicResource ThemeDanger}" CornerRadius="3" Padding="6,1" VerticalAlignment="Center">
+                            <TextBlock Text="TX" Foreground="White" FontSize="12" FontWeight="Bold"/>
+                        </Border>
+                        <TextBlock Text="{Binding SplitFrequencyDisplay}"
+                                   FontSize="28" FontWeight="Bold"
+                                   Foreground="{DynamicResource ThemeAccentText}"
+                                   FontFamily="{DynamicResource ThemeFreqFont}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <TextBlock Text="{Binding Mode}" FontSize="18" Foreground="{DynamicResource ThemeAccentText}" VerticalAlignment="Center"/>
+                        <!-- Split on/off, right by the frequency. IsChecked is OneWay (the
+                             command drives the state; SplitChanged mirrors it) per the
+                             ToggleButton rule. Also available in the drawer's FUNCTIONS. -->
+                        <ToggleButton Content="Split" MinWidth="56" VerticalAlignment="Center"
+                                      IsChecked="{Binding SplitActive, Mode=OneWay}"
+                                      Command="{Binding ToggleSplitCommand}"
+                                      Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeButtonText}"
+                                      ToolTip.Tip="Split: transmit on a different VFO than you receive on. When on, the transmit frequency shows under the main readout.">
+                            <ToggleButton.Styles>
+                                <Style Selector="ToggleButton:checked /template/ ContentPresenter">
+                                    <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/><Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
+                                </Style>
+                                <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
+                                    <Setter Property="Background" Value="{DynamicResource ThemeButtonBorder}"/><Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeText}"/>
+                                </Style>
+                                <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
+                                    <Setter Property="Background" Value="{DynamicResource ThemeAccentText}"/><Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
+                                </Style>
+                            </ToggleButton.Styles>
+                        </ToggleButton>
+                        <TextBlock Text="{Binding StatusMessage}" Foreground="{DynamicResource ThemeMuted}" FontSize="12" VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- Tuning dial — directly under the frequency readout -->
+                    <TextBlock Text="TUNE" Foreground="{DynamicResource ThemeMuted}" FontSize="10" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                    <Border x:Name="TuningDial" Width="78" Height="78" CornerRadius="39" HorizontalAlignment="Center"
                             Background="{DynamicResource ThemeButton}"
                             BorderBrush="{DynamicResource ThemeButtonBorder}" BorderThickness="2"
                             PointerPressed="Dial_PointerPressed" PointerMoved="Dial_PointerMoved" PointerReleased="Dial_PointerReleased"
@@ -155,25 +212,8 @@
                     </StackPanel>
                 </StackPanel>
 
-                <!-- Frequency / mode / entry / transmit (fills remaining width) -->
-                <StackPanel VerticalAlignment="Center" Spacing="6">
-                    <!-- Radio model in use (from Settings). Tells the operator at a
-                         glance they're running the program for the correct radio. -->
-                    <Border Background="{DynamicResource ThemeAccent}" CornerRadius="4"
-                            Padding="10,3" HorizontalAlignment="Left" Margin="0,0,0,2">
-                        <TextBlock Text="{Binding RadioModelName}"
-                                   Foreground="{DynamicResource ThemeOnAccent}"
-                                   FontSize="15" FontWeight="Bold"
-                                   ToolTip.Tip="The radio model this program is set up for. Change it in Settings (takes effect on restart)."/>
-                    </Border>
-                    <TextBlock Text="{Binding FrequencyDisplay}"
-                               FontSize="52" FontWeight="Bold"
-                               Foreground="{DynamicResource ThemeFreq}"
-                               FontFamily="{DynamicResource ThemeFreqFont}"/>
-                    <StackPanel Orientation="Horizontal" Spacing="12">
-                        <TextBlock Text="{Binding Mode}" FontSize="18" Foreground="{DynamicResource ThemeAccentText}" VerticalAlignment="Center"/>
-                        <TextBlock Text="{Binding StatusMessage}" Foreground="{DynamicResource ThemeMuted}" FontSize="12" VerticalAlignment="Center"/>
-                    </StackPanel>
+                <!-- RIGHT: the control rows, filling the horizontal space beside the readout -->
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="6">
 
                     <!-- RIT / delta-TX (command 21): small offset of RX (RIT) or TX (ΔTX)
                          without moving the main dial. One shared offset serves both. -->
@@ -353,12 +393,12 @@
                         </ToggleButton>
                     </StackPanel>
                 </StackPanel>
-            </DockPanel>
+            </Grid>
         </Border>
 
         <!-- Row 1: the HERO — spectrum scope / waterfall, fills all spare height -->
         <Border Grid.Row="1" Classes="panel" Padding="8" ClipToBounds="True">
-            <Grid RowDefinitions="Auto,Auto,Auto,Auto,*">
+            <Grid RowDefinitions="Auto,Auto,Auto,*">
                 <DockPanel Grid.Row="0" Margin="0,0,0,2">
                     <!-- Trace display toggles (right); label (left) -->
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="4">
@@ -443,12 +483,17 @@
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
-                <views:SpectrumTraceControl Grid.Row="3" x:Name="Trace" Height="90"
-                                            HorizontalAlignment="Stretch" ClipToBounds="True"/>
-                <views:WaterfallControl Grid.Row="4" x:Name="Waterfall" MinHeight="120"
-                                        HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
-                                        ClipToBounds="True"
-                                        PointerPressed="Waterfall_PointerPressed"/>
+                <!-- Trace (fixed band) above the waterfall (fills the rest). A DockPanel so
+                     the two never overlap even when the scope area is short: the trace takes
+                     its height off the top and the waterfall gets exactly what remains. -->
+                <DockPanel Grid.Row="3">
+                    <views:SpectrumTraceControl DockPanel.Dock="Top" x:Name="Trace" Height="78"
+                                                HorizontalAlignment="Stretch" ClipToBounds="True"/>
+                    <views:WaterfallControl x:Name="Waterfall" MinHeight="90"
+                                            HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                                            ClipToBounds="True"
+                                            PointerPressed="Waterfall_PointerPressed"/>
+                </DockPanel>
             </Grid>
         </Border>
 

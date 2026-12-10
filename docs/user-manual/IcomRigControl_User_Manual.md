@@ -201,7 +201,9 @@ Below the menu bar is the **VFO head** — the panel that shows where the radio 
 
 - **The radio-model badge** — a small accent-colored tag naming the radio the program is set up for, such as **IC-705** or **IC-7300**. It is there so you can see at a glance that you are running the program for the correct radio. You choose the model in Settings; changing it takes effect on restart.
 - **The frequency readout** — your frequency in large digits, in the theme's accent color. This is the headline number.
-- **The mode** — the current mode (such as USB, LSB, CW, or FM) shown just below the frequency, with the latest status message beside it in gray.
+- **The mode** — the current mode (such as USB, LSB, CW, or FM) shown just below the frequency, with a **Split** toggle and the latest status message beside it in gray.
+
+**Split operation and the two-frequency display.** Most of the time you transmit and receive on the same frequency, and only the one big number is shown. When you work **split** — receiving on one frequency and transmitting on another, the usual way to answer a rare station who is listening up the band — click the **Split** button next to the mode. The button lights up, and a second, smaller frequency appears directly under the big one with a red **TX** tag beside it: that is your **transmit** frequency (the radio's unselected VFO), while the large number stays your **receive** frequency. This mirrors the way a commercial transceiver shows both frequencies at once, so you can always see where you are listening and where you will transmit. Click **Split** again to turn it off; the transmit line disappears and you are back to single-frequency operation. (The same split on/off switch also lives in the Radio Controls drawer's function toggles.)
 
 
 ## RIT and ΔTX: Nudging Your Frequency Without Moving the Dial

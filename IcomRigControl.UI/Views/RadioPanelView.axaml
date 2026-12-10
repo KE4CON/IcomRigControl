@@ -573,6 +573,13 @@
                     <Border Grid.Column="0" Classes="panel" Padding="10" Margin="0,0,4,0">
                         <StackPanel Spacing="4">
                             <TextBlock Text="RECEIVE" Foreground="{DynamicResource ThemeMuted}" FontSize="10" FontWeight="Bold" Margin="0,0,0,2"/>
+                            <!-- Live passband graphic: the shape of the RX filter as PBT / notch /
+                                 shape set it (a schematic, not calibrated Hz). Driven by the live
+                                 control values; updates as you drag the PBT and notch sliders below. -->
+                            <Border BorderBrush="{DynamicResource ThemeButtonBorder}" BorderThickness="1" CornerRadius="3" Margin="0,0,0,2">
+                                <views:PassbandControl Model="{Binding Passband}" Height="46"
+                                                       ToolTip.Tip="A picture of your receive filter — the twin PBT edges, the notch, and the SHARP/SOFT skirt. It shows the shape of the passband, not exact frequencies."/>
+                            </Border>
                             <ItemsControl ItemsSource="{Binding RxLevels}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate x:DataType="vm:LevelControlViewModel">

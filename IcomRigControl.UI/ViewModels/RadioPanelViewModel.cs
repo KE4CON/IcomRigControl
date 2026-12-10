@@ -71,7 +71,7 @@ public partial class RadioPanelViewModel : ViewModelBase
             });
 
         _transceiver.ModeChanged += (_, mode) =>
-            Dispatcher.UIThread.Post(() => Mode = mode);
+            Dispatcher.UIThread.Post(() => { Mode = mode; UpdatePassband(); });
 
         _transceiver.PttChanged += (_, active) =>
             Dispatcher.UIThread.Post(() => PttActive = active);
@@ -93,12 +93,18 @@ public partial class RadioPanelViewModel : ViewModelBase
             Dispatcher.UIThread.Post(() =>
             {
                 if (_levelBySub.TryGetValue(e.Sub, out var lvl)) lvl.SetFromRaw(e.Raw);
+                // PBT 1 / PBT 2 / notch position feed the live passband graphic.
+                if (e.Sub is CivCommands.PbtInner or CivCommands.PbtOuter or CivCommands.NotchPosition)
+                    UpdatePassband();
             });
         _transceiver.FunctionChanged += (_, e) =>
             Dispatcher.UIThread.Post(() =>
             {
                 if (_toggleBySub.TryGetValue(e.Sub, out var tog)) tog.SetFromValue(e.Value != 0);
                 if (_steppedBySub.TryGetValue(e.Sub, out var step)) step.SetFromValue((byte)e.Value);
+                // Manual-notch on/off, filter shape, notch width all change the passband shape.
+                if (e.Sub is CivCommands.FuncManualNotch or CivCommands.FuncFilterShape or CivCommands.FuncManualNotchWidth)
+                    UpdatePassband();
             });
         _transceiver.AttenuatorChanged += (_, on) =>
             Dispatcher.UIThread.Post(() => _attenuatorToggle?.SetFromValue(on));
@@ -363,6 +369,42 @@ public partial class RadioPanelViewModel : ViewModelBase
             return true;
         }
         return false;
+    }
+
+    // ── Live passband graphic (a schematic of the RX filter, like the radio's FILTER screen) ──
+
+    /// The current receive-passband shape, rebuilt whenever PBT 1/2, the notch, the filter
+    /// shape, the notch width, or the mode changes. Drives the embedded PassbandControl.
+    [ObservableProperty]
+    private Views.PassbandModel? _passband;
+
+    // Map a raw 0..255 twin-PBT / notch level to -1..+1 (128 = center), as the radio reports it.
+    private static double Bipolar(int raw) => Math.Clamp((raw - 128) / 127.0, -1, 1);
+
+    // A nominal schematic passband width (fraction of the display) per mode — NOT a real Hz
+    // bandwidth; it just gives the drawing a sensible base shape to tune from.
+    private double NominalWidth(string mode) => mode switch
+    {
+        "CW" or "CW-R" => 0.22,
+        "RTTY" or "RTTY-R" => 0.30,
+        "LSB" or "USB" => 0.55,
+        "AM" => 0.90,
+        "FM" => 1.00,
+        "DV" => 0.50,
+        _ => 0.55,
+    };
+
+    private void UpdatePassband()
+    {
+        var levels = _transceiver.Levels;
+        var funcs = _transceiver.Functions;
+        double pbt1 = levels.TryGetValue(CivCommands.PbtInner, out var p1) ? Bipolar(p1) : 0;
+        double pbt2 = levels.TryGetValue(CivCommands.PbtOuter, out var p2) ? Bipolar(p2) : 0;
+        double notch = levels.TryGetValue(CivCommands.NotchPosition, out var np) ? Bipolar(np) : 0;
+        bool notchOn = funcs.TryGetValue(CivCommands.FuncManualNotch, out var nf) && nf != 0;
+        bool soft = funcs.TryGetValue(CivCommands.FuncFilterShape, out var fs) && fs != 0;   // 1 = SOFT
+        int notchWidth = funcs.TryGetValue(CivCommands.FuncManualNotchWidth, out var nw) ? nw : 0; // 0=WIDE
+        Passband = new Views.PassbandModel(pbt1, pbt2, notch, notchOn, notchWidth, soft, NominalWidth(Mode));
     }
 
     /// The current full-width span, formatted for display (e.g. "50 kHz").

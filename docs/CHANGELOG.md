@@ -8,6 +8,17 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-09
 
+### Passband graphic — a live picture of the receive filter (like the radio's FILTER screen)
+
+The RECEIVE panel now draws a small live **passband graphic** at the top: the receive
+filter's shape as a green trapezoid with a dashed center marker. It is driven entirely by
+live radio values — the twin-PBT edges (14 07 / 14 08), the manual notch at its position
+(14 0D) with its width (16 57), and the SHARP/SOFT DSP filter skirt (16 56) — and redraws
+the instant any of them change (here or on the radio). It is a schematic of the shape, not
+a calibrated hertz scale, and says so. A grounding check while building it corrected a
+coverage-matrix doc error: manual notch on/off is command **16 48** (16 50 is Dial lock);
+the code already used 16 48. Pure UI — suite stays 1,611 green.
+
 ### Fixed-mode scope edges — set the band edges from the program (command 27 1E)
 
 In Fixed mode the scope strip now shows an **Edges** group (slot 1–4 + lower/higher MHz +

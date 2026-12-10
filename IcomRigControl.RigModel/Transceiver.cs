@@ -3,6 +3,12 @@ using IcomRigControl.CivEngine;
 namespace IcomRigControl.RigModel;
 
 /// <summary>
+/// The stored contents of one band-stacking register (command 1A 01): the frequency
+/// and mode last used on that band in that register slot.
+/// </summary>
+public readonly record struct BandStackingRegister(byte Band, byte Register, long FrequencyHz, string Mode);
+
+/// <summary>
 /// High-level radio model. Owns the transport and CI-V engine pieces,
 /// exposes clean async methods and events. This is the only class that
 /// Services and UI should ever talk to directly.
@@ -737,6 +743,16 @@ public class Transceiver : IAsyncDisposable
     public Task StopScanAsync(CancellationToken ct = default) =>
         _transport.WriteAsync(_builder.StopScan(), ct);
 
+    // ── Band-stacking registers (command 1A 01) ──────────────────────────────
+
+    /// Raised when a band-stacking register's contents arrive (after ReadBandStackingAsync).
+    public event EventHandler<BandStackingRegister>? BandStackingReceived;
+
+    /// Request a band-stacking register's stored frequency/mode (command 1A 01 &lt;band&gt;
+    /// &lt;register&gt;). The reply is parsed in ApplyFrame and delivered via BandStackingReceived.
+    public Task ReadBandStackingAsync(byte band, byte register, CancellationToken ct = default) =>
+        _transport.WriteAsync(_builder.ReadBandStacking(band, register), ct);
+
     /// Set the repeater (TX) CTCSS tone frequency in Hz, e.g. 88.5 (command 1B 00).
     /// FM repeater work; pair with the Tone function toggle (16 42) to use it.
     public Task SetRepeaterToneFrequencyAsync(double toneHz, CancellationToken ct = default) =>
@@ -1127,6 +1143,19 @@ public class Transceiver : IAsyncDisposable
                         ? PowerSource.Battery
                         : PowerSource.External;
                     PowerSourceChanged?.Invoke(this, PowerSource);
+                }
+                break;
+
+            // Band-stacking register contents: 1A 01 <band> <register> <freq×5> <mode> …
+            // (fields 6-52 of "Memory content" — freq at offset 2, mode at offset 7).
+            case CivCommands.MemorySetMenu when frame.SubCommand == CivCommands.BandStackingSub
+                                                && frame.Data.Length >= 8:
+                {
+                    var band = frame.Data[0];
+                    var register = frame.Data[1];
+                    var freq = BcdCodec.DecodeFrequency(frame.Data.AsSpan(2, 5));
+                    var mode = ModeCodeToString(frame.Data[7]);
+                    BandStackingReceived?.Invoke(this, new BandStackingRegister(band, register, freq, mode));
                 }
                 break;
 

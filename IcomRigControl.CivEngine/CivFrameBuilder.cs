@@ -90,6 +90,13 @@ public class CivFrameBuilder
     public byte[] StopScan() =>
         Build(CivCommands.ScanControl, CivCommands.ScanStop);
 
+    /// Read a band-stacking register (command 1A 01 &lt;band&gt; &lt;register&gt;). The radio
+    /// replies with the stored contents (frequency 5-byte BCD at offset 2, mode at offset 7,
+    /// per the CI-V reference "Memory content" fields 6-52). Band/register codes are
+    /// model-specific — see CivCommands and the caller.
+    public byte[] ReadBandStacking(byte band, byte register) =>
+        Build(CivCommands.MemorySetMenu, CivCommands.BandStackingSub, new[] { band, register });
+
     public byte[] ReadSMeter()  => Build(CivCommands.ReadMeter, CivCommands.MeterSMeter);
     public byte[] ReadPower()   => Build(CivCommands.ReadMeter, CivCommands.MeterPower);
     public byte[] ReadSwr()     => Build(CivCommands.ReadMeter, CivCommands.MeterSwr);

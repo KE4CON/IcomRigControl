@@ -160,6 +160,21 @@ public class DemoCivTransport : ICivTransport
                 }
                 break;
 
+            // Band-stacking register read (1A 01 <band> <reg>): reply with a believable
+            // stored freq+mode so Recall is demoable without hardware.
+            case CivCommands.MemorySetMenu when subCommand == CivCommands.BandStackingSub && data.Length >= 9:
+                {
+                    byte band = data[6], reg = data[7];
+                    long demoHz = DemoBandStackFreq(band) + (reg - 1) * 3_000L;
+                    var f = BcdCodec.EncodeFrequency(demoHz);
+                    SimulateReply(new byte[]
+                    {
+                        0xFE, 0xFE, 0xE0, 0x94, CivCommands.MemorySetMenu, CivCommands.BandStackingSub,
+                        band, reg, f[0], f[1], f[2], f[3], f[4], 0x01 /*USB*/, 0x01 /*FIL1*/, 0xFD,
+                    });
+                }
+                break;
+
             // Antenna tuner (command 1C 01 [value]): store a write (02 Tune -> on), echo a read.
             case CivCommands.PttTunerStatus when subCommand == CivCommands.TunerStatusSub:
                 if (data.Length > 7)                            // write: value present
@@ -420,6 +435,15 @@ public class DemoCivTransport : ICivTransport
             DataReceived?.Invoke(this, frame);
         });
     }
+
+    // A representative stored frequency per band-stacking band code, for the demo echo.
+    private static long DemoBandStackFreq(byte band) => band switch
+    {
+        0x01 => 1_840_000, 0x02 => 3_573_000, 0x03 => 7_074_000, 0x04 => 10_136_000,
+        0x05 => 14_074_000, 0x06 => 18_100_000, 0x07 => 21_074_000, 0x08 => 24_915_000,
+        0x09 => 28_074_000, 0x0A => 50_313_000, 0x0D => 144_200_000, 0x0E => 432_100_000,
+        _ => 14_074_000, // GENE / unknown
+    };
 
     public ValueTask DisposeAsync()
     {

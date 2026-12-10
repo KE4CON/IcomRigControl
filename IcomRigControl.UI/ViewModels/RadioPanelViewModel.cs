@@ -162,6 +162,27 @@ public partial class RadioPanelViewModel : ViewModelBase
     [ObservableProperty]
     private double _swrRatio = 1.0;
 
+    // SWR visual alert: amber at/above WARN, pulsing red at/above DANGER. These are
+    // the standard HF thresholds — ~2:1 is "start paying attention", ~3:1 is where
+    // many rigs fold back power / you risk the finals. The separate SWR guard (which
+    // auto-unkeys and trips Receive-Only) is the hard protection; this is the eye-catch.
+    private const double SwrWarnThreshold = 2.0;
+    private const double SwrDangerThreshold = 3.0;
+
+    /// True when SWR is in the caution band (amber tile).
+    [ObservableProperty]
+    private bool _swrWarn;
+
+    /// True when SWR is dangerously high (pulsing red tile).
+    [ObservableProperty]
+    private bool _swrDanger;
+
+    partial void OnSwrRatioChanged(double value)
+    {
+        SwrDanger = value >= SwrDangerThreshold;
+        SwrWarn = value >= SwrWarnThreshold && value < SwrDangerThreshold;
+    }
+
     [ObservableProperty]
     private double _alcLevel;
 

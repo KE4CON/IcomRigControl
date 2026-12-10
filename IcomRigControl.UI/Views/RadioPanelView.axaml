@@ -69,6 +69,35 @@
             <Setter Property="Foreground" Value="{DynamicResource ThemeText}"/>
             <Setter Property="FontSize" Value="11"/>
         </Style>
+
+        <!-- SWR meter tile: normally transparent; amber caution >=2:1; pulsing red >=3:1.
+             This is the at-a-glance warning; the SWR guard is the hard auto-protection. -->
+        <Style Selector="Border.swrTile">
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Padding" Value="4,1"/>
+            <Setter Property="Margin" Value="-4,-1"/>
+        </Style>
+        <Style Selector="Border.swrTile.swrWarn">
+            <Setter Property="Background" Value="#FFB300"/>
+        </Style>
+        <Style Selector="Border.swrTile.swrWarn TextBlock.swrValue">
+            <Setter Property="Foreground" Value="#1A1A1A"/>
+        </Style>
+        <Style Selector="Border.swrTile.swrDanger">
+            <Setter Property="Background" Value="#D32F2F"/>
+            <Style.Animations>
+                <Animation Duration="0:0:0.6" IterationCount="INFINITE" PlaybackDirection="Alternate">
+                    <KeyFrame Cue="0%"><Setter Property="Opacity" Value="1.0"/></KeyFrame>
+                    <KeyFrame Cue="100%"><Setter Property="Opacity" Value="0.3"/></KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+        <Style Selector="Border.swrTile.swrDanger TextBlock.swrValue">
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="Border.swrTile.swrDanger TextBlock.swrLabel">
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
     </UserControl.Styles>
 
     <!-- One radio's front panel: VFO head, the waterfall hero (the one * row), the
@@ -383,10 +412,14 @@
                     <TextBlock Text="POWER" Foreground="{DynamicResource ThemeMuted}" FontSize="10"/>
                     <TextBlock Text="{Binding RfPowerPercent, StringFormat='{}{0:F0}%'}" Foreground="{DynamicResource ThemeAccentText}" FontSize="17" FontWeight="Bold"/>
                 </StackPanel>
-                <StackPanel Spacing="1">
-                    <TextBlock Text="SWR" Foreground="{DynamicResource ThemeMuted}" FontSize="10"/>
-                    <TextBlock Text="{Binding SwrRatio, StringFormat='{}{0:F1}:1'}" Foreground="{DynamicResource ThemeAccentText}" FontSize="17" FontWeight="Bold"/>
-                </StackPanel>
+                <Border Classes="swrTile"
+                        Classes.swrWarn="{Binding SwrWarn}" Classes.swrDanger="{Binding SwrDanger}"
+                        ToolTip.Tip="Standing Wave Ratio. Amber at 2:1 (check your antenna); flashing red at 3:1 or higher (stop transmitting — you risk the radio's finals). The SWR guard, if enabled in Settings, also auto-unkeys at its threshold.">
+                    <StackPanel Spacing="1">
+                        <TextBlock Classes="swrLabel" Text="SWR" Foreground="{DynamicResource ThemeMuted}" FontSize="10"/>
+                        <TextBlock Classes="swrValue" Text="{Binding SwrRatio, StringFormat='{}{0:F1}:1'}" Foreground="{DynamicResource ThemeAccentText}" FontSize="17" FontWeight="Bold"/>
+                    </StackPanel>
+                </Border>
                 <StackPanel Spacing="1">
                     <TextBlock Text="ALC" Foreground="{DynamicResource ThemeMuted}" FontSize="10"/>
                     <TextBlock Text="{Binding AlcLevel, StringFormat='{}{0:F0}%'}" Foreground="{DynamicResource ThemeAccentText}" FontSize="17" FontWeight="Bold"/>

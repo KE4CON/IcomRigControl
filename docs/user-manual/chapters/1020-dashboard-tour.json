@@ -184,6 +184,10 @@
       ]
     }},
 
+    {"callout": {"kind": "warning", "label": "The SWR meter warns you — amber, then flashing red.", "text": "The SWR tile changes color on its own so a high reading catches your eye even if you aren't staring at it. At about 2:1 it turns solid amber (a caution — check your antenna). At about 3:1 or higher it turns red and pulses (flashes) — stop transmitting: that much reflected power can damage the radio's output transistors (the \"finals\"). At a healthy SWR the tile is its normal color. This visual warning is separate from, and in addition to, the SWR guard described next."}},
+
+    {"p": "The flashing SWR tile is a warning, not a brake — it does not stop you transmitting. For automatic protection, turn on the **SWR guard** in Settings (see the Settings chapter): when enabled, the moment SWR crosses its threshold while you are transmitting, the radio is un-keyed automatically and **Receive-Only** switches on, throwing the big red TX-inhibit banner across the top of the window. You then fix the antenna and switch Receive-Only back off. The amber/red tile is the early eye-catch; the guard is the hard stop."},
+
     {"h1": "The Radio Controls Drawer"},
     {"p": "At the very bottom is a wide toggle bar that spells out what it does. While the drawer is closed it reads **▸  Show Radio Controls  ·  modes · bands · levels · functions   —   click to expand**; once open it reads **▾  Hide Radio Controls  ·  modes · bands · levels · functions**. Click it to open or close the **Radio Controls drawer** — the panel that holds the radio's knobs and switches. It has an accent-colored outline so it's clear it is a control you click, not just a label. It starts collapsed so the waterfall fills the window; open it when you want to change a setting, then collapse it again. If the drawer is taller than its space, it scrolls on its own, so it never swallows the whole window."},
     {"p": "Inside the drawer, from top to bottom:"},

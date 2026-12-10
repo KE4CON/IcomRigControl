@@ -90,8 +90,8 @@ as "covered."
 | IF filter passband width / shift edit | Y | Y | Y | 1A 05 (per-mode) | — | **GAP** |
 | Tone squelch on/off | Y | Y | Y | 16 43 | TSQL toggle | DONE |
 | CTCSS tone-squelch frequency | Y | Y | Y | 1B 01 | TSQL tone picker | DONE |
-| **DTCS** (digital tone squelch) on + code | Y | Y | Y | **16 5D (type=DTCS) / 1B 02 (code)** | — | **GAP** (FM-focused follow-up) |
-| Full tone-squelch **type** (OFF/TONE/TSQL/DTCS/combos) | Y | Y | Y | **16 5D** (grounded; was mis-noted 5B) | — | **GAP** (FM-focused follow-up) |
+| **DTCS** (digital tone squelch) on + code | Y | Y | Y | **16 4B** (on/off, grounded; was mis-noted 16 5D) **/ 1B 02** (code+polarity) | DTCS toggle + code picker + TX/RX polarity in the FM-tones panel | DONE |
+| Full tone-squelch **type** (OFF/TONE/TSQL/DTCS) | Y | Y | Y | 16 42 Tone / 16 43 TSQL / 16 4B DTCS (there is no single "type" function — the three are independent on/off functions, grounded 705 CI-V p.4) | Tone / TSQL / DTCS function toggles | DONE |
 
 ## C. Transmit controls
 

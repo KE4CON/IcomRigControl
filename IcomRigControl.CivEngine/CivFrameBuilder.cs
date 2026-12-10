@@ -227,6 +227,11 @@ public class CivFrameBuilder
     public byte[] SetToneSquelchFrequency(double toneHz) =>
         Build(CivCommands.ToneFrequency, CivCommands.ToneSquelch, BcdCodec.EncodeCtcssTone(toneHz));
 
+    /// Set the DTCS (digital tone squelch) code and polarity (command 1B 02 + 3-byte
+    /// field — see BcdCodec.EncodeDtcs). Code is 3 octal digits (each 0..7).
+    public byte[] SetDtcsCode(string code, bool txReverse, bool rxReverse) =>
+        Build(CivCommands.ToneFrequency, CivCommands.ToneDtcs, BcdCodec.EncodeDtcs(code, txReverse, rxReverse));
+
     /// Turn the repeater tone (TONE) function on or off (command 16 42 + 00/01).
     public byte[] SetRepeaterTone(bool on) =>
         Build(CivCommands.SetReadFunction, CivCommands.FuncRepeaterTone,

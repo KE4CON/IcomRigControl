@@ -497,6 +497,25 @@
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
+
+                        <!-- Band-stacking recall (1A 01): jump a band to its last-used freq+mode. -->
+                        <TextBlock Text="Band stacking (recall last-used)" Foreground="{DynamicResource ThemeMuted}"
+                                   FontSize="10" FontWeight="Bold" Margin="0,6,0,0"/>
+                        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                            <ComboBox ItemsSource="{Binding BandStackOptions}" SelectedItem="{Binding SelectedBandStack, Mode=TwoWay}"
+                                      FontSize="11" MinWidth="78" VerticalAlignment="Center"
+                                      ToolTip.Tip="Which band's stacking registers to recall from">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate><TextBlock Text="{Binding Label}" FontSize="11"/></DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <TextBlock Text="Reg" Foreground="{DynamicResource ThemeMuted}" FontSize="10" VerticalAlignment="Center"/>
+                            <ComboBox ItemsSource="{Binding BandStackRegisters}" SelectedItem="{Binding SelectedBandStackRegister, Mode=TwoWay}"
+                                      FontSize="11" MinWidth="52" VerticalAlignment="Center"
+                                      ToolTip.Tip="Register slot: 1 = most recent, 3 = oldest"/>
+                            <Button Classes="tool" Content="Recall" Command="{Binding RecallBandStackCommand}" MinWidth="64"
+                                    ToolTip.Tip="Read that band/register's stored frequency and mode from the radio and tune to it"/>
+                        </StackPanel>
                     </StackPanel>
                 </Border>
 

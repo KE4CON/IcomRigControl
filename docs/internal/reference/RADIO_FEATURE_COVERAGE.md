@@ -64,7 +64,7 @@ as "covered."
 | RIT frequency + on/off | Y | Y | Y | 21 00 / 21 01 | RIT bar in the VFO head (offset ± / Clear + RIT toggle) | DONE |
 | ΔTX (TX offset) + on/off | Y | Y | Y | 21 02 | ΔTX toggle in the VFO head RIT bar (shared offset) | DONE |
 | Band-aware band buttons | Y | Y | Y | 00 | band buttons (radio-aware) | DONE |
-| Band stacking register recall | Y | Y | Y | **1A 01** | — | **GAP** |
+| Band stacking register recall | Y | Y | Y | **1A 01** | Band-stacking row in the drawer (band + register 1/2/3 + Recall → tunes to the stored freq/mode); band codes are model-specific (GENE=11 on 7300/MK2, 15 on 705; 705 adds 2m/70cm) | DONE |
 | Memo pad (store/recall VFO) | Y | Y | Y | local | — | LOCAL |
 | 1/4 tuning / fine tune | Y | Y | Y | local toggle | — | GAP (minor) |
 

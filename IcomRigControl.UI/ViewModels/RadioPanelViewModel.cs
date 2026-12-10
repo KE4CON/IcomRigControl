@@ -49,6 +49,14 @@ public partial class RadioPanelViewModel : ViewModelBase
         foreach (var band in BandPlan.ForModel(model))
             Bands.Add(band);
 
+        // Band-stacking register bands. Codes are model-specific (grounded): the HF+6m
+        // codes 01-10 are shared, but GENE is 11 on the 7300/MK2 and 15 on the 705, which
+        // also adds 2m (13) and 70cm (14). Register codes 01/02/03 are shared.
+        foreach (var o in BuildBandStackOptions(IsIc705))
+            BandStackOptions.Add(o);
+        SelectedBandStack = BandStackOptions.FirstOrDefault(o => o.Code == 0x05) // default 20m
+                            ?? BandStackOptions.FirstOrDefault();
+
         // These events fire on the serial/TCP read thread and the meter-poll thread —
         // NOT the UI thread. Every handler writes bound properties (and frequency
         // mutates AxisLabels), so each MUST be marshaled onto the UI thread via
@@ -107,6 +115,8 @@ public partial class RadioPanelViewModel : ViewModelBase
             Dispatcher.UIThread.Post(() => { _ritHz = hz; RitOffsetText = FormatRitOffset(hz); });
         _transceiver.TunerChanged += (_, on) =>
             Dispatcher.UIThread.Post(() => TunerOn = on);
+        _transceiver.BandStackingReceived += (_, r) =>
+            Dispatcher.UIThread.Post(() => _ = ApplyBandStacking(r));
 
         // The radio's scope span is polled while the scope runs; when it changes
         // (including a change made on the radio's own front panel) redraw the frequency
@@ -692,6 +702,64 @@ public partial class RadioPanelViewModel : ViewModelBase
         if (!IsConnected) return;
         await _transceiver.StopScanAsync();
         StatusMessage = "Scan stopped.";
+    }
+
+    // ── Band-stacking recall (command 1A 01) ─────────────────────────────────
+
+    /// A selectable band for band-stacking recall (its CI-V band code + display label).
+    public sealed record BandStackOption(byte Code, string Label);
+
+    /// Bands available for band-stacking recall on the connected radio.
+    public ObservableCollection<BandStackOption> BandStackOptions { get; } = new();
+
+    /// The three band-stacking register slots (1 = most recent … 3 = oldest).
+    public IReadOnlyList<int> BandStackRegisters { get; } = new[] { 1, 2, 3 };
+
+    [ObservableProperty]
+    private BandStackOption? _selectedBandStack;
+
+    [ObservableProperty]
+    private int _selectedBandStackRegister = 1;
+
+    /// Recall a band-stacking register: read its stored frequency+mode, then tune to it.
+    [RelayCommand]
+    private async Task RecallBandStack()
+    {
+        if (!IsConnected || SelectedBandStack is null) return;
+        var reg = (byte)Math.Clamp(SelectedBandStackRegister, 1, 3);
+        StatusMessage = $"Recalling {SelectedBandStack.Label} register {reg}…";
+        await _transceiver.ReadBandStackingAsync(SelectedBandStack.Code, reg);
+    }
+
+    /// Apply a band-stacking register that arrived from the radio: tune to its freq+mode.
+    private async Task ApplyBandStacking(BandStackingRegister r)
+    {
+        await _transceiver.SetFrequencyAsync(r.FrequencyHz);
+        if (!string.IsNullOrEmpty(r.Mode))
+            await _transceiver.SetModeAsync(r.Mode);
+        StatusMessage = $"Recalled register {r.Register}: {r.FrequencyHz / 1_000_000.0:0.000000} MHz {r.Mode}";
+    }
+
+    private static IReadOnlyList<BandStackOption> BuildBandStackOptions(bool is705)
+    {
+        // HF + 6 m codes 01-10 are identical across all three radios.
+        var list = new List<BandStackOption>
+        {
+            new(0x01, "160 m"), new(0x02, "80 m"), new(0x03, "40 m"), new(0x04, "30 m"),
+            new(0x05, "20 m"), new(0x06, "17 m"), new(0x07, "15 m"), new(0x08, "12 m"),
+            new(0x09, "10 m"), new(0x0A, "6 m"),
+        };
+        if (is705)
+        {
+            list.Add(new(0x0D, "2 m"));     // 705: 144 MHz
+            list.Add(new(0x0E, "70 cm"));   // 705: 430 MHz
+            list.Add(new(0x0F, "GENE"));    // 705: general coverage
+        }
+        else
+        {
+            list.Add(new(0x0B, "GENE"));    // 7300 / MK2: general coverage
+        }
+        return list;
     }
 
     [RelayCommand]

@@ -8,6 +8,15 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-09
 
+### Band stacking — one-click recall of the last-used frequency/mode on a band
+
+The Radio Controls drawer gained a **band-stacking recall** row (band + register 1/2/3 +
+**Recall**), grounded on command `1A 01`. The radio keeps the last three frequency+mode
+combinations you used on each band in numbered "registers"; pick a band and a slot and
+click **Recall** to read that register and tune straight to it. Band codes are model-
+specific (grounded: GENE is code 11 on the IC-7300/MK2 and 15 on the IC-705, which also
+adds 2 m and 70 cm); registers 1/2/3 are shared. 1,601 tests green.
+
 ### RX refinements — DSP filter shape (SHARP/SOFT) and manual notch width (WIDE/MID/NAR)
 
 Two more receive-quality controls joined the Radio Controls drawer as stepped buttons:

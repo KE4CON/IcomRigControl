@@ -169,6 +169,7 @@ public static class CivCommands
     // ── D-PRS transmit: GPS Set menu items (command 1A 05 <2-byte item>) ──────────
     // All item numbers and value codes grounded on the IC-705 CI-V Reference GPS Set
     // table (pp. 18-21), never guessed.
+    public const byte BandStackingSub  = 0x01; // 1A 01: band-stacking register contents
     public const byte GpsSetSub        = 0x05; // 1A 05: the GPS Set menu group
     // 1A 0B: read the type of power supply the radio is running on, based on the current
     // voltage (00 = External power supply, 01 = Battery pack). Grounded on the IC-705 CI-V

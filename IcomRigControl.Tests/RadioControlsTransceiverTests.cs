@@ -258,6 +258,35 @@ public class RadioControlsTransceiverTests
     }
 
     [Fact]
+    public async Task BandStacking_ReadSends1A01_AndReplyParsesFreqAndMode()
+    {
+        var transport = new FakeCivTransport();
+        var tx = new Transceiver(transport, RadioModel.IC7300);
+        await tx.ConnectAsync();
+
+        // Read request: 1A 01 <band=20m 0x05> <reg=3>.
+        await tx.ReadBandStackingAsync(0x05, 0x03);
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x1A, 0x01, 0x05, 0x03, 0xFD }, transport.WrittenFrames.Last());
+
+        BandStackingRegister? got = null;
+        tx.BandStackingReceived += (_, r) => got = r;
+
+        // Reply: 1A 01 05 03 <14.074000 MHz freq, 5 BCD LE> <mode 01=USB> <filter 01>.
+        // 14_074_000 Hz -> EncodeFrequency = 00 40 07 14 00.
+        transport.SimulateIncoming(new byte[]
+        {
+            0xFE, 0xFE, 0xE0, 0x94, 0x1A, 0x01, 0x05, 0x03,
+            0x00, 0x40, 0x07, 0x14, 0x00, 0x01, 0x01, 0xFD,
+        });
+
+        Assert.NotNull(got);
+        Assert.Equal(0x05, got!.Value.Band);
+        Assert.Equal(0x03, got.Value.Register);
+        Assert.Equal(14_074_000, got.Value.FrequencyHz);
+        Assert.Equal("USB", got.Value.Mode);
+    }
+
+    [Fact]
     public async Task RxRefinements_FilterShapeAndNotchWidth_Send16Frames()
     {
         var transport = new FakeCivTransport();

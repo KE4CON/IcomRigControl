@@ -258,6 +258,33 @@ public class RadioControlsTransceiverTests
     }
 
     [Theory]
+    // code, txRev, rxRev -> expected 3-byte 1B 02 field (grounded on 705 CI-V p.22).
+    [InlineData("023", false, false, 0x00, 0x00, 0x23)]
+    [InlineData("754", true, false, 0x10, 0x07, 0x54)]
+    [InlineData("131", false, true, 0x01, 0x01, 0x31)]
+    [InlineData("662", true, true, 0x11, 0x06, 0x62)]
+    public void EncodeDtcs_MatchesGroundedLayout(string code, bool tx, bool rx, byte b0, byte b1, byte b2)
+    {
+        Assert.Equal(new byte[] { b0, b1, b2 }, BcdCodec.EncodeDtcs(code, tx, rx));
+        var (c, dtx, drx) = BcdCodec.DecodeDtcs(new byte[] { b0, b1, b2 });   // round-trip
+        Assert.Equal(code, c);
+        Assert.Equal(tx, dtx);
+        Assert.Equal(rx, drx);
+    }
+
+    [Fact]
+    public async Task SetDtcsCodeAsync_SendsCommand1B02()
+    {
+        var transport = new FakeCivTransport();
+        var tx = new Transceiver(transport, RadioModel.IC705);
+        await tx.ConnectAsync();
+
+        await tx.SetDtcsCodeAsync("754", txReverse: true, rxReverse: false);
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0xA4, 0xE0, 0x1B, 0x02, 0x10, 0x07, 0x54, 0xFD },
+            transport.WrittenFrames.Last());
+    }
+
+    [Theory]
     [InlineData(1, 0xA1)]
     [InlineData(2, 0xA2)]
     [InlineData(7, 0xA7)]

@@ -117,6 +117,7 @@ public static class CivCommands
     public const byte FuncVox          = 0x46; // VOX on/off
     public const byte FuncBreakIn      = 0x47; // 00=OFF,01=Semi,02=Full
     public const byte FuncManualNotch  = 0x48; // manual notch on/off
+    public const byte FuncDtcs         = 0x4B; // DTCS (digital tone squelch) on/off (grounded 705 CI-V p.4)
     public const byte FuncTwinPeak     = 0x4F; // RTTY twin-peak filter on/off
     public const byte FuncDialLock     = 0x50; // dial lock on/off
     // RX-refinement enums (same subs on IC-7300/MK2/705 — grounded, not assumed).
@@ -146,6 +147,7 @@ public static class CivCommands
     // Command 1B (tone frequency) sub-commands
     public const byte ToneRepeater     = 0x00; // repeater (TX) tone frequency
     public const byte ToneSquelch      = 0x01; // tone squelch (RX) frequency
+    public const byte ToneDtcs         = 0x02; // DTCS code + polarity (1B 02)
     // Command 25 (selected/unselected VFO frequency) sub-commands
     public const byte VfoSelected      = 0x00;
     public const byte VfoUnselected    = 0x01; // the transmit VFO when split is on

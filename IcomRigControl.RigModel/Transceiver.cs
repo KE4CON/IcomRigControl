@@ -802,6 +802,11 @@ public class Transceiver : IAsyncDisposable
     public Task SetToneSquelchFrequencyAsync(double toneHz, CancellationToken ct = default) =>
         _transport.WriteAsync(_builder.SetToneSquelchFrequency(toneHz), ct);
 
+    /// Set the DTCS (digital tone squelch) code and TX/RX polarity (command 1B 02). Pair
+    /// with the DTCS function toggle (16 4B) to use it. Code is 3 octal digits (each 0..7).
+    public Task SetDtcsCodeAsync(string code, bool txReverse, bool rxReverse, CancellationToken ct = default) =>
+        _transport.WriteAsync(_builder.SetDtcsCode(code, txReverse, rxReverse), ct);
+
     /// Read the common control set (the levels and functions the panel shows) so the
     /// UI can populate on connect and reflect the radio's real state. Reads are spaced
     /// slightly so the CI-V bus isn't flooded; replies arrive asynchronously and fill
@@ -823,7 +828,7 @@ public class Transceiver : IAsyncDisposable
             CivCommands.FuncNoiseReduct, CivCommands.FuncAutoNotch, CivCommands.FuncCompressor,
             CivCommands.FuncMonitor, CivCommands.FuncVox, CivCommands.FuncBreakIn,
             CivCommands.FuncManualNotch, CivCommands.FuncTwinPeak, CivCommands.FuncDialLock,
-            CivCommands.FuncRepeaterTone, CivCommands.FuncToneSquelch,
+            CivCommands.FuncRepeaterTone, CivCommands.FuncToneSquelch, CivCommands.FuncDtcs,
             CivCommands.FuncFilterShape, CivCommands.FuncManualNotchWidth,
         };
 

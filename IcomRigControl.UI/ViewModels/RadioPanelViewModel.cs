@@ -408,6 +408,44 @@ public partial class RadioPanelViewModel : ViewModelBase
         Passband = new Views.PassbandModel(pbt1, pbt2, notch, notchOn, notchWidth, soft, NominalWidth(Mode));
     }
 
+    // ── DTCS (digital tone squelch) code + polarity (command 1B 02) ──────────
+
+    /// The standard DTCS/DCS codes (3-digit octal), as used by every radio and logging
+    /// program. The radio accepts any 3 octal digits; this is the conventional usable set.
+    public IReadOnlyList<string> DtcsCodes { get; } = new[]
+    {
+        "023","025","026","031","032","036","043","047","051","053","054","065","071","072",
+        "073","074","114","115","116","122","125","131","132","134","143","145","152","155",
+        "156","162","165","172","174","205","212","223","225","226","243","244","245","246",
+        "251","252","255","261","263","265","266","271","274","306","311","315","325","331",
+        "332","343","346","351","356","364","365","371","411","412","413","423","431","432",
+        "445","446","452","454","455","462","464","465","466","503","506","516","523","526",
+        "532","546","565","606","612","624","627","631","632","654","662","664","703","712",
+        "723","731","732","734","743","754",
+    };
+
+    [ObservableProperty]
+    private string _selectedDtcsCode = "023";
+
+    /// Transmit DTCS polarity reversed (false = Normal).
+    [ObservableProperty]
+    private bool _dtcsTxReverse;
+
+    /// Receive DTCS polarity reversed (false = Normal).
+    [ObservableProperty]
+    private bool _dtcsRxReverse;
+
+    /// Send the selected DTCS code and polarity to the radio (command 1B 02). Turn on the
+    /// DTCS function toggle to actually use it.
+    [RelayCommand]
+    private async Task ApplyDtcs()
+    {
+        if (!IsConnected || string.IsNullOrWhiteSpace(SelectedDtcsCode)) return;
+        await _transceiver.SetDtcsCodeAsync(SelectedDtcsCode, DtcsTxReverse, DtcsRxReverse);
+        StatusMessage = $"DTCS {SelectedDtcsCode} " +
+            $"(TX {(DtcsTxReverse ? "Rev" : "Norm")}, RX {(DtcsRxReverse ? "Rev" : "Norm")})";
+    }
+
     /// The current full-width span, formatted for display (e.g. "50 kHz").
     [ObservableProperty]
     private string _scopeSpanLabel = "50 kHz";
@@ -571,6 +609,7 @@ public partial class RadioPanelViewModel : ViewModelBase
         Toggle("Dial lock", CivCommands.FuncDialLock);
         Toggle("Tone", CivCommands.FuncRepeaterTone);   // repeater (TX) CTCSS tone on/off
         Toggle("TSQL", CivCommands.FuncToneSquelch);    // tone squelch (RX) on/off
+        Toggle("DTCS", CivCommands.FuncDtcs);            // digital tone squelch on/off (16 4B)
 
         // Attenuator is command 11, not a command-16 function, so it gets its own setter.
         _attenuatorToggle = new ToggleControlViewModel("ATT 20dB", null,

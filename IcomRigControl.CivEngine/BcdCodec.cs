@@ -108,6 +108,40 @@ public static class BcdCodec
         };
     }
 
+    /// Encode a DTCS (digital tone squelch) code and polarity as the 3-byte field for
+    /// command 1B 02. Byte layout grounded VISUALLY on the IC-705 CI-V reference p.22
+    /// "DTCS code and polarity setting" diagram (three circled bytes), NOT assumed:
+    ///   byte0 = (TX polarity &lt;&lt; 4) | RX polarity   (0 = Normal, 1 = Reverse)
+    ///   byte1 = 0 (fixed, high nibble) | first octal digit
+    ///   byte2 = (second octal digit &lt;&lt; 4) | third octal digit
+    /// The code is a 3-digit octal number, each digit 0..7 (e.g. "023" -&gt; 00 00 23,
+    /// "754" with TX reverse -&gt; 10 07 54).
+    public static byte[] EncodeDtcs(string code, bool txReverse, bool rxReverse)
+    {
+        code = (code ?? "").Trim();
+        if (code.Length != 3) throw new ArgumentException("DTCS code must be 3 octal digits.", nameof(code));
+        int d1 = code[0] - '0', d2 = code[1] - '0', d3 = code[2] - '0';
+        if ((uint)d1 > 7 || (uint)d2 > 7 || (uint)d3 > 7)
+            throw new ArgumentException("DTCS code digits must each be 0..7.", nameof(code));
+        return new byte[]
+        {
+            (byte)(((txReverse ? 1 : 0) << 4) | (rxReverse ? 1 : 0)),
+            (byte)d1,
+            (byte)((d2 << 4) | d3),
+        };
+    }
+
+    /// Decode a 3-byte DTCS field (command 1B 02) back to (code, txReverse, rxReverse).
+    public static (string Code, bool TxReverse, bool RxReverse) DecodeDtcs(ReadOnlySpan<byte> data)
+    {
+        bool tx = ((data[0] >> 4) & 0x0F) != 0;
+        bool rx = (data[0] & 0x0F) != 0;
+        int d1 = data[1] & 0x0F;
+        int d2 = (data[2] >> 4) & 0x0F;
+        int d3 = data[2] & 0x0F;
+        return ($"{d1}{d2}{d3}", tx, rx);
+    }
+
     /// Decode a 3-byte Icom CTCSS tone BCD (command 1B 00 / 1B 01) back to Hz.
     public static double DecodeCtcssTone(ReadOnlySpan<byte> bcd)
     {

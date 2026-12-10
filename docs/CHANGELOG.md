@@ -6,6 +6,18 @@ in, so it can always be traced back in the git history.
 
 ---
 
+## 2026-12-10
+
+### DTCS — digital tone squelch code + polarity (command 16 4B + 1B 02)
+
+The FM-tones panel gained **DTCS** (digital tone squelch, a.k.a. DCS): a **DTCS** function
+toggle (on/off), a code picker (the standard DTCS/DCS codes), and **TX Rev** / **RX Rev**
+polarity buttons with a **Set** button that sends the code to the radio. Grounded on the
+IC-705 CI-V reference: DTCS on/off = `16 4B` (p.4), code+polarity = `1B 02` (p.22, read
+nibble-by-nibble from the rendered diagram — byte① = TX/RX polarity nibbles, byte② = 0 +
+first octal digit, byte③ = second+third digits). Fixes two stale matrix notes that had it
+as `16 5D`. Gap #3 of the finish-the-list push. 1,622 tests green.
+
 ## 2026-12-09
 
 ### ∂F scan — sweep a span centered on your current frequency (command 0E 03 + Ax)

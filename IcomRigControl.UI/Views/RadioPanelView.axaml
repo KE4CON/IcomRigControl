@@ -663,6 +663,18 @@
                                     </ComboBox.ItemTemplate>
                                 </ComboBox>
                             </StackPanel>
+                            <!-- DTCS (digital tone squelch) code + polarity (command 1B 02). -->
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <TextBlock Text="DTCS" Foreground="{DynamicResource ThemeText}" FontSize="12" VerticalAlignment="Center" MinWidth="34"/>
+                                <ComboBox ItemsSource="{Binding DtcsCodes}" SelectedItem="{Binding SelectedDtcsCode, Mode=TwoWay}" MinWidth="78"
+                                          ToolTip.Tip="DTCS (digital) squelch code. Turn on the 'DTCS' function toggle above to use it."/>
+                                <ToggleButton Classes="func" Content="TX Rev" IsChecked="{Binding DtcsTxReverse, Mode=TwoWay}"
+                                              ToolTip.Tip="Reverse the transmit DTCS polarity (default is Normal)"/>
+                                <ToggleButton Classes="func" Content="RX Rev" IsChecked="{Binding DtcsRxReverse, Mode=TwoWay}"
+                                              ToolTip.Tip="Reverse the receive DTCS polarity (default is Normal)"/>
+                                <Button Classes="tool" Content="Set" Command="{Binding ApplyDtcsCommand}" MinWidth="48"
+                                        ToolTip.Tip="Send this DTCS code and polarity to the radio"/>
+                            </StackPanel>
                         </StackPanel>
                     </StackPanel>
                 </Border>

@@ -216,6 +216,32 @@
                                 ToolTip.Tip="Exchange VFO A and VFO B"/>
                     </StackPanel>
 
+                    <!-- Antenna tuner row (command 1C 01): on/off toggle + momentary Tune.
+                         A prominent Tune button also sits on the main-window controls line. -->
+                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,4,0,0">
+                        <TextBlock Text="ATU" Foreground="{DynamicResource ThemeMuted}" FontSize="12"
+                                   FontWeight="Bold" VerticalAlignment="Center"
+                                   ToolTip.Tip="Antenna Tuning Unit — the radio's internal automatic antenna tuner"/>
+                        <ToggleButton Content="Tuner" IsChecked="{Binding TunerOn, Mode=OneWay}"
+                                      Command="{Binding ToggleTunerCommand}" MinWidth="64"
+                                      Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeButtonText}"
+                                      ToolTip.Tip="Switch the internal tuner in or out of line (does not transmit)">
+                            <ToggleButton.Styles>
+                                <Style Selector="ToggleButton:checked /template/ ContentPresenter">
+                                    <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/><Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
+                                </Style>
+                                <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
+                                    <Setter Property="Background" Value="{DynamicResource ThemeButtonBorder}"/><Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeText}"/>
+                                </Style>
+                                <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
+                                    <Setter Property="Background" Value="{DynamicResource ThemeAccentText}"/><Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
+                                </Style>
+                            </ToggleButton.Styles>
+                        </ToggleButton>
+                        <Button Classes="tool" Content="Tune" Command="{Binding StartTuningCommand}" MinWidth="56"
+                                ToolTip.Tip="Start a tuning cycle (emits brief RF to match the antenna)"/>
+                    </StackPanel>
+
                     <!-- Transmit + power row -->
                     <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,6,0,0" VerticalAlignment="Center">
                         <Ellipse Width="16" Height="16" VerticalAlignment="Center">

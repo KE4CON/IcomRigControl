@@ -51,6 +51,11 @@ public static class CivCommands
     public const byte VfoSwap        = 0xB0;
     public const byte PttRx          = 0x00;
     public const byte PttTx          = 0x01;
+    // Command 1C 01: internal antenna-tuner status (identical on 7300, 7300MK2, 705).
+    public const byte TunerStatusSub = 0x01; // 1C 01: antenna-tuner status
+    public const byte TunerOff       = 0x00; // tuner off (through)
+    public const byte TunerOn        = 0x01; // tuner on (in line)
+    public const byte TunerTune      = 0x02; // start a tuning cycle
     // Command 14 (level set/read) sub-commands. All carry a 2-byte BCD value
     // 0000-0255. Verified against the official IC-705 CI-V Reference Guide (the
     // level-settings command table), not assumed — see the grounded inventory.

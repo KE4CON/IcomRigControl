@@ -246,6 +246,25 @@ Under the frequency-entry box is a small row labeled **VFO** with four buttons: 
 > **The buttons act on the radio, not a copy.** — Each button sends the command straight to the radio the instant you click it, exactly as if you pressed the key on the front panel. There is no separate on-screen indicator of which VFO is currently active — the radio's own display shows that — so use the big frequency readout above to confirm where you landed after switching.
 
 
+## The Antenna Tuner (ATU)
+
+Your radio has a built-in **Antenna Tuning Unit (ATU)** — the automatic antenna tuner that trims a slightly-mismatched antenna so the radio sees a comfortable load. IcomRigControl mirrors the two ATU controls the radio's own front panel has, and puts them where they are easiest to reach. **ATU** stands for Antenna Tuning Unit — the radio's internal automatic tuner.
+
+There are two places to reach the tuner, because tuning is something you do often:
+
+| Where | Control | What it does |
+| --- | --- | --- |
+| VFO head, **ATU** row | **Tuner** (on/off) | Switches the internal tuner into or out of the signal path. Leaving it on keeps your last match in line; turning it off puts the antenna straight through. This does not transmit. |
+| VFO head, **ATU** row | **Tune** | Starts a tuning cycle right where the full ATU controls live. |
+| Top controls line (next to **☰ Radio Menu**) | **📡 Tune** | The same tuning cycle, as a big, always-visible button on the main display — because it is used so often you should never have to hunt for it. |
+
+Pressing **Tune** (either one) starts a tuning cycle: the radio emits a brief, low burst of radio frequency (RF) energy and adjusts its internal matching network to find the best match, then stops on its own. The tuner switches itself on as part of this. You will usually hear a short series of relay clicks from the radio while it works.
+
+> **Tuning transmits — and Receive-Only blocks it.** — Because a tuning cycle emits RF, it is treated like any other transmit action: if **Receive-Only (TX inhibit)** is on, pressing **Tune** does nothing and the status line tells you so ("Tuning blocked — Receive-Only (TX inhibit) is on"). Turn Receive-Only off first if you genuinely want to tune. Always tune into your real antenna or a dummy load, never into an open or shorted connector.
+
+> **The buttons act on the radio itself.** — Like the VFO buttons, each tuner control sends its command straight to the radio the instant you click it, exactly as if you pressed the key on the front panel. The **Tuner** toggle lights up when the tuner is switched in. If you tune and the match is poor, your antenna may simply be too far off for the internal tuner's range — check the SWR reading in the meter strip.
+
+
 ## The Transmit and Power Row
 
 At the bottom of the VFO head is a row with a round indicator lamp and four controls that handle transmitting and power:

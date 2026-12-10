@@ -85,6 +85,11 @@ public class Transceiver : IAsyncDisposable
     /// Whether delta-TX (transmit frequency offset) is on (command 21 02).
     public bool DeltaTxOn { get; private set; }
 
+    /// Whether the internal antenna tuner is switched into line (command 1C 01).
+    public bool TunerOn { get; private set; }
+    /// Raised when the antenna-tuner on/off state changes.
+    public event EventHandler<bool>? TunerChanged;
+
     /// Raised when the RIT / delta-TX offset frequency changes (Hz, signed).
     public event EventHandler<int>? RitOffsetChanged;
     /// Raised when the RIT on/off state changes.
@@ -693,6 +698,33 @@ public class Transceiver : IAsyncDisposable
     public Task SwapVfosAsync(CancellationToken ct = default) =>
         _transport.WriteAsync(_builder.SwapVfo(), ct);
 
+    // ── Antenna tuner (command 1C 01) ────────────────────────────────────────
+
+    /// Switch the internal antenna tuner into or out of line (command 1C 01 00/01).
+    /// This does not transmit, so it is allowed even in Receive-Only.
+    public async Task SetTunerAsync(bool on, CancellationToken ct = default)
+    {
+        await _transport.WriteAsync(_builder.SetTuner(on), ct);
+        TunerOn = on;
+        TunerChanged?.Invoke(this, on);
+    }
+
+    /// Start a tuning cycle (command 1C 01 02). The radio emits brief RF to match,
+    /// so this is gated by the Receive-Only guard: it returns false and does nothing
+    /// when TransmitInhibited is set. On success the tuner is switched on.
+    public async Task<bool> StartTuningAsync(CancellationToken ct = default)
+    {
+        if (TransmitInhibited) return false; // tuning keys the radio
+        await _transport.WriteAsync(_builder.StartTuning(), ct);
+        TunerOn = true;
+        TunerChanged?.Invoke(this, true);
+        return true;
+    }
+
+    /// Request the antenna-tuner status; the reply updates TunerOn via ApplyFrame.
+    public Task ReadTunerAsync(CancellationToken ct = default) =>
+        _transport.WriteAsync(_builder.ReadTuner(), ct);
+
     /// Set the repeater (TX) CTCSS tone frequency in Hz, e.g. 88.5 (command 1B 00).
     /// FM repeater work; pair with the Tone function toggle (16 42) to use it.
     public Task SetRepeaterToneFrequencyAsync(double toneHz, CancellationToken ct = default) =>
@@ -734,6 +766,8 @@ public class Transceiver : IAsyncDisposable
             await ReadAttenuatorAsync(ct);
             await Task.Delay(20, ct);
             await RefreshRitAsync(ct);
+            await Task.Delay(20, ct);
+            await ReadTunerAsync(ct);
         }
         catch (OperationCanceledException) { throw; }
         catch { /* never crash the caller on a transient control-read error */ }
@@ -1102,6 +1136,13 @@ public class Transceiver : IAsyncDisposable
                     PttActive = frame.Data[0] == CivCommands.PttTx;
                     PttChanged?.Invoke(this, PttActive);
                 }
+                break;
+
+            // Antenna-tuner status reply (command 1C 01 <00/01/02>): 00 = off,
+            // non-zero (on, or mid-tune) = in line.
+            case CivCommands.PttTunerStatus when frame.SubCommand == CivCommands.TunerStatusSub && frame.Data.Length > 0:
+                TunerOn = frame.Data[0] != CivCommands.TunerOff;
+                TunerChanged?.Invoke(this, TunerOn);
                 break;
 
             case CivCommands.ScopeControl when frame.SubCommand == 0x00:

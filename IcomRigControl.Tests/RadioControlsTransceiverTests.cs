@@ -232,6 +232,53 @@ public class RadioControlsTransceiverTests
     }
 
     [Fact]
+    public async Task TunerCommands_SendCorrect1C01Frames_AndGuardTx()
+    {
+        var transport = new FakeCivTransport();
+        var tx = new Transceiver(transport, RadioModel.IC7300);
+        await tx.ConnectAsync();
+
+        await tx.SetTunerAsync(true);
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x1C, 0x01, 0x01, 0xFD }, transport.WrittenFrames.Last());
+        Assert.True(tx.TunerOn);
+        await tx.SetTunerAsync(false);
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x1C, 0x01, 0x00, 0xFD }, transport.WrittenFrames.Last());
+        Assert.False(tx.TunerOn);
+
+        var tuned = await tx.StartTuningAsync();
+        Assert.True(tuned);
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x1C, 0x01, 0x02, 0xFD }, transport.WrittenFrames.Last());
+        Assert.True(tx.TunerOn);
+
+        // Receive-Only blocks a tuning cycle (it emits RF) but never writes a frame.
+        int before = transport.WrittenFrames.Count;
+        tx.TransmitInhibited = true;
+        Assert.False(await tx.StartTuningAsync());
+        Assert.Equal(before, transport.WrittenFrames.Count);
+    }
+
+    [Fact]
+    public async Task TunerReply_1C01_UpdatesStateAndRaisesEvent()
+    {
+        var transport = new FakeCivTransport();
+        var tx = new Transceiver(transport, RadioModel.IC7300);
+        await tx.ConnectAsync();
+
+        bool? raised = null;
+        tx.TunerChanged += (_, on) => raised = on;
+
+        // Radio reports tuner ON (1C 01 01).
+        transport.SimulateIncoming(new byte[] { 0xFE, 0xFE, 0xE0, 0x94, 0x1C, 0x01, 0x01, 0xFD });
+        Assert.True(tx.TunerOn);
+        Assert.Equal(true, raised);
+
+        // Radio reports tuner OFF (1C 01 00).
+        transport.SimulateIncoming(new byte[] { 0xFE, 0xFE, 0xE0, 0x94, 0x1C, 0x01, 0x00, 0xFD });
+        Assert.False(tx.TunerOn);
+        Assert.Equal(false, raised);
+    }
+
+    [Fact]
     public async Task SetRepeaterToneFrequencyAsync_Sends1B00_WithCtcssBcd()
     {
         var transport = new FakeCivTransport();

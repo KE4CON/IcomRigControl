@@ -8,6 +8,21 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-10
 
+### Memory Channel Editor — the grid is now fully hand-editable
+
+The Memory Channel Editor used to show every channel as read-only text: you could read channels
+from the radio or import an ICS-205 plan, but you couldn't actually type a channel in — and the
+"Add Channel" button produced a blank row with no way to fill it. (A wiring audit flagged this as
+the same class of bug as the split transmit frequency being shown with no entry box.) Now every
+cell is an editable control: **RX (MHz)** and **TX (MHz)** are text boxes (type frequencies in
+megahertz, like `146.520`, the same forgiving way as the dashboard box; leave TX blank for
+simplex), **Mode** / **RX Tone** / **TX Tone** are drop-downs, **Name** is a text box, and a **✕**
+button removes a row from the list. **Write All Channels** now parses every row first: blank rows
+are skipped, and if a frequency can't be read it tells you which row to fix instead of writing a
+half-set. The write sends RX frequency, mode, repeater/squelch tones and the split TX frequency
+(the channel name stays an on-screen label). The User Manual's Memory Channels chapter was
+corrected to match (it had described editing in hertz that the read-only grid never actually did).
+
 ### Split — type the transmit frequency directly (no VFO hopping)
 
 Working split is now point-and-type. Before, to set your transmit frequency you had to hop

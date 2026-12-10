@@ -19,11 +19,11 @@
     "Troubleshooting"
   ],
   "blocks": [
-    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Open the **Memory Channel Editor**, click **Read All Channels** to pull your radio's stored channels onto the computer, edit the **Frequency (Hz)**, **Mode**, and **Name** right in the table (and **Add Channel** for new ones), then click **Write All Channels** to send them back to the radio. Reading first is also a handy way to back up what's in your radio before you change anything. For emergency communications, you can also **Import an ICS-205** radio communications plan (CSV or fillable PDF) straight into the channel list — see 'Importing an ICS-205 plan' below."}},
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Open the **Memory Channel Editor**, click **Read All Channels** to pull your radio's stored channels onto the computer, edit each channel's **RX (MHz)**, **Mode** and **Name** right in the table — plus **TX (MHz)** and tones for repeater/split channels — (and **Add Channel** for new ones), then click **Write All Channels** to send them back to the radio. Reading first is also a handy way to back up what's in your radio before you change anything. For emergency communications, you can also **Import an ICS-205** radio communications plan (CSV or fillable PDF) straight into the channel list — see 'Importing an ICS-205 plan' below."}},
 
     {"h1": "What Memory Channels Are"},
     {"p": "Your radio can store a list of **memory channels** — preset frequencies, each with a mode and a short name — so you can recall a favorite repeater, net frequency, or calling frequency without dialing it in. On the radio's own front panel, editing these one at a time is slow and fiddly. The Memory Channel Editor lets you work with the whole list at once, on a big screen, with a proper keyboard."},
-    {"p": "Each channel holds three things you'll edit here: a **frequency**, a **mode**, and a **name** (a label like 'W1AW' or '2m Call'). The editor shows them in a table, one row per channel."},
+    {"p": "Each channel holds a **receive frequency**, a **mode**, and a **name** (a label like 'W1AW' or '2m Call'), plus — for repeater or split channels — a separate **transmit frequency** and **CTCSS tones**. The editor shows them in a table, one row per channel, and every cell is editable."},
 
     {"h1": "Why Edit Them on the Computer"},
     {"bullets": [
@@ -60,15 +60,17 @@
       "headers": ["Column", "What it is", "How to set it"],
       "widths": [1.2, 2.3, 3.0],
       "rows": [
-        ["Ch", "The channel number.", "Identifies the memory slot; read from the radio."],
-        ["RX Freq (Hz)", "The channel's receive frequency, in hertz.", "Type the full number of hertz — e.g. `146520000` for 146.520 MHz."],
-        ["TX Freq (Hz)", "The transmit frequency, if different (a split or repeater pair). Blank for simplex.", "Filled in by an ICS-205 import; shown in amber. See the note below about writing it to the radio."],
-        ["Mode", "The mode stored for that channel.", "Set it to the mode you want for that frequency (USB, FM, CW, and so on)."],
-        ["Tone", "The CTCSS sub-audible tone, if any (e.g. 156.7). Blank for none.", "Filled in by an ICS-205 import; shown in amber."],
-        ["Name", "A short label for the channel.", "A name that helps you recognize it — '2m Call', 'W1AW', 'TAC 2'."]
+        ["Ch", "The channel number (memory slot 1–99).", "Type the slot number. It is filled in for you when you Read All Channels or Add Channel."],
+        ["RX (MHz)", "The channel's receive frequency.", "Type it in megahertz — e.g. `146.520` — the same forgiving way as the dashboard frequency box."],
+        ["TX (MHz)", "The transmit frequency for a split or repeater channel. Blank means simplex (you transmit on the receive frequency).", "Type it in megahertz, or leave it blank. An ICS-205 import fills it in for repeater channels."],
+        ["Mode", "The mode stored for that channel.", "Pick it from the drop-down: LSB, USB, AM, CW, CW-R, RTTY, RTTY-R, FM, or DV."],
+        ["RX Tone", "CTCSS tone squelch on receive (FM repeaters). Usually None.", "Pick a tone from the drop-down, or leave it on None."],
+        ["TX Tone", "The CTCSS (PL) tone sent on transmit to open an FM repeater. None for simplex or HF.", "Pick a tone from the drop-down, or leave it on None."],
+        ["Name", "A short label for the channel.", "Type a name — '2m Call', 'W1AW', 'TAC 2'. (The name is a label on the computer; it is not sent to the radio.)"],
+        ["✕", "Removes the row.", "Click the ✕ to drop a row from the list. This only changes the on-screen list — it does not erase anything on the radio."]
       ]
     }},
-    {"callout": {"kind": "note", "label": "Frequency is in hertz here too.", "text": "Like the dashboard's frequency box, the Frequency (Hz) column takes the plain number of hertz — no dots or commas. 146.520 MHz is `146520000`; 14.074 MHz is `14074000`. This keeps the value exact."}},
+    {"callout": {"kind": "note", "label": "Frequencies are in megahertz here.", "text": "Type frequencies the easy way — in megahertz, like `146.520` or `14.074` — exactly as in the dashboard frequency box. (A full hertz number like `146520000` also works, but megahertz is simpler.) Leave the **TX (MHz)** box blank for a simplex channel; the transmit frequency then equals the receive frequency."}},
     {"p": "The count at the very bottom shows how many channels are loaded — for example '**40 channels loaded**' — so you can see the list filled in after a read."},
 
     {"h1": "Reading Your Radio's Channels"},
@@ -82,17 +84,17 @@
     {"h1": "Editing a Channel"},
     {"p": "Once the table is filled, edit any channel right in place:"},
     {"steps": [
-      "Click the cell you want to change — **Frequency (Hz)**, **Mode**, or **Name**.",
-      "Type the new value (remember frequency is in hertz).",
+      "Edit the cell in place: type into the **RX (MHz)**, **TX (MHz)** or **Name** box, or pick from the **Mode**, **RX Tone** or **TX Tone** drop-down.",
+      "Frequencies are in megahertz, for example `146.520`. Leave **TX (MHz)** blank for a simplex channel.",
       "Move to the next cell or channel and repeat. Your edits stay in the table until you write them back — the radio isn't changed yet."
     ]},
     {"callout": {"kind": "important", "label": "Editing the table doesn't change the radio — yet.", "text": "Changes you make in the table live only on the computer until you click **Write All Channels**. That means you can edit freely, review the whole list, and only commit when you're happy. It also means closing the window without writing discards your edits (but not the radio's actual memories, which are untouched until a write)."}},
 
     {"h1": "Adding a Channel"},
     {"steps": [
-      "Click **Add Channel**. A new empty row appears in the table.",
-      "Fill in its **Frequency (Hz)**, **Mode**, and **Name**.",
-      "Add as many as you like, then write them all back together."
+      "Click **Add Channel**. A new blank row appears with the next channel number.",
+      "Fill in its **RX (MHz)** and **Mode** at least (add a **Name**, and **TX (MHz)** plus tones for a repeater). Frequencies are in megahertz.",
+      "Add as many as you like, then click **Write All Channels** to send them together. Blank rows are skipped, and if a frequency can't be read the editor tells you which row to fix instead of writing a half-set."
     ]},
 
     {"h1": "Importing an ICS-205 Plan (EMCOMM)"},

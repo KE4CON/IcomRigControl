@@ -10,10 +10,12 @@ namespace IcomRigControl.RigModel;
 /// frequency and sub-audible tones. They are held in the app-side plan and
 /// shown in the editor; see <see cref="HasSplit"/> and the Ics205Importer.
 ///
-/// NOTE: the app's current CI-V memory WRITE (Transceiver.WriteMemoryChannelAsync)
-/// applies RX frequency + mode only. Writing split/tone to the physical radio
-/// is a documented future step (it needs real-hardware verification), so these
-/// optional fields are stored and displayed but not yet pushed to the radio.
+/// NOTE: the CI-V memory WRITE (Transceiver.WriteMemoryChannelAsync) sends RX
+/// frequency + mode, and — for channels that carry them — the repeater (PL) TX
+/// tone, the RX tone squelch, and the split/TX frequency. It does NOT send the
+/// channel NAME (that needs the 1A 00 bulk-memory write); the Name is an app-side
+/// label here. Whether these select-then-live-edits persist into the selected
+/// memory on the physical radio is still pending real-hardware confirmation.
 /// </summary>
 public record MemoryChannel(
     int ChannelNumber,

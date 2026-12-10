@@ -8,6 +8,16 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-09
 
+### SWR meter now warns you — amber at 2:1, flashing red at 3:1
+
+The SWR tile in the meter strip changes color on its own so a high reading catches your eye:
+solid **amber** at about 2:1 (caution — check the antenna), and **red + pulsing** at about
+3:1 or higher (stop transmitting — that much reflected power can harm the radio's finals). At a
+healthy SWR the tile looks normal. This is an at-a-glance *warning* only; it does not stop
+transmit. The optional **SWR guard** (Settings) remains the hard protection — it auto-unkeys and
+trips Receive-Only (the big red banner) at its threshold. Thresholds are the standard HF values
+(2:1 caution / 3:1 danger).
+
 ### Antenna tuner (ATU) — on/off and one-touch Tune, on the main display
 
 The radio's built-in automatic antenna tuner is now controllable from the app, grounded on

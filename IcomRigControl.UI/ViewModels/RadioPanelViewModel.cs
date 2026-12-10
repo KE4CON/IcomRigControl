@@ -314,6 +314,57 @@ public partial class RadioPanelViewModel : ViewModelBase
         _ = _transceiver.SetScopeRefLevelAsync(value);
     }
 
+    // ── Fixed-mode scope edges (command 27 1E), shown only in Fixed mode ──────
+
+    /// The four Fixed-mode edge slots (1-4) the radio stores per band range.
+    public IReadOnlyList<int> FixedEdgeNumbers { get; } = new[] { 1, 2, 3, 4 };
+
+    /// Which edge slot to program/activate.
+    [ObservableProperty]
+    private int _fixedEdgeNumber = 1;
+
+    /// Lower edge frequency to set, in MHz (free text, e.g. "14.000").
+    [ObservableProperty]
+    private string _fixedEdgeLowMhz = "";
+
+    /// Higher edge frequency to set, in MHz (e.g. "14.350").
+    [ObservableProperty]
+    private string _fixedEdgeHighMhz = "";
+
+    /// Store the typed lower/higher edges into the chosen Fixed-mode edge slot and make it
+    /// active (command 27 1E + 27 16). Only meaningful in Fixed mode.
+    [RelayCommand]
+    private async Task SetScopeEdges()
+    {
+        if (!IsConnected) return;
+        if (!TryParseMhz(FixedEdgeLowMhz, out long lowHz) || !TryParseMhz(FixedEdgeHighMhz, out long highHz))
+        {
+            StatusMessage = "Enter both edges in MHz, e.g. 14.000 and 14.350.";
+            return;
+        }
+        if (highHz <= lowHz)
+        {
+            StatusMessage = "The higher edge must be above the lower edge.";
+            return;
+        }
+        var ok = await _transceiver.SetScopeFixedEdgesAsync((byte)FixedEdgeNumber, lowHz, highHz);
+        StatusMessage = ok
+            ? $"Fixed edge {FixedEdgeNumber} set: {lowHz / 1_000_000.0:0.000}–{highHz / 1_000_000.0:0.000} MHz"
+            : "That frequency is outside the scope's ranges for this radio.";
+    }
+
+    private static bool TryParseMhz(string text, out long hz)
+    {
+        hz = 0;
+        if (double.TryParse(text?.Trim(), System.Globalization.NumberStyles.Float,
+                System.Globalization.CultureInfo.InvariantCulture, out double mhz) && mhz > 0)
+        {
+            hz = (long)Math.Round(mhz * 1_000_000.0);
+            return true;
+        }
+        return false;
+    }
+
     /// The current full-width span, formatted for display (e.g. "50 kHz").
     [ObservableProperty]
     private string _scopeSpanLabel = "50 kHz";

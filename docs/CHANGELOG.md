@@ -8,6 +8,17 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-09
 
+### Fixed-mode scope edges — set the band edges from the program (command 27 1E)
+
+In Fixed mode the scope strip now shows an **Edges** group (slot 1–4 + lower/higher MHz +
+**Set**) that stores the window's band edges into one of the radio's four fixed-edge slots
+and shows it, grounded on command `27 1E` + `27 16`. The range code is derived per-model
+from the lower frequency (codes 01–13 are identical on all three radios, 0.03–74.80 MHz;
+the IC-705 adds 14–17 for VHF/UHF), and an out-of-range frequency is refused rather than
+guessed. Also corrected the fixed-edge-slot count from 3 to the grounded **4** (01–04).
+This completes scope "set from the app" (reference level + span were already settable).
+1,611 tests green.
+
 ### Band stacking — one-click recall of the last-used frequency/mode on a band
 
 The Radio Controls drawer gained a **band-stacking recall** row (band + register 1/2/3 +

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using IcomRigControl.CivEngine;
 using IcomRigControl.RigModel;
@@ -9,6 +10,54 @@ namespace IcomRigControl.Tests;
 
 public class TransceiverScopeTests
 {
+    [Theory]
+    [InlineData(7_100_000, false, 0x04)]   // 40m -> range 04 (6-8 MHz)
+    [InlineData(14_100_000, false, 0x06)]  // 20m -> range 06 (11-15 MHz)
+    [InlineData(28_500_000, false, 0x0A)]  // 10m -> range 10 (26-30 MHz)
+    [InlineData(50_200_000, false, 0x0C)]  // 6m  -> range 12 (45-60 MHz)
+    [InlineData(80_000_000, false, 0x00)]  // above 74.8 MHz on the 7300/MK2 -> none
+    [InlineData(145_000_000, true, 0x10)]  // 2m on the 705 -> range 16 (137-200 MHz)
+    [InlineData(435_000_000, true, 0x11)]  // 70cm on the 705 -> range 17 (400-470 MHz)
+    [InlineData(300_000_000, true, 0x00)]  // 705 200-400 MHz gap -> none
+    public void ScopeEdgeRangeCode_MatchesGroundedTable(long hz, bool is705, byte expected)
+        => Assert.Equal(expected, CivFrameBuilder.ScopeEdgeRangeCode(hz, is705));
+
+    [Fact]
+    public void SetScopeFixedEdges_BuildsRangeEdgeAndTwoFrequencies()
+    {
+        var b = new CivFrameBuilder(CivCommands.Addr7300, CivCommands.AddrController);
+        // range 06, edge 1, lower 14.000 MHz, higher 14.350 MHz.
+        var f = b.SetScopeFixedEdges(0x06, 0x01, 14_000_000, 14_350_000);
+        Assert.Equal(new byte[]
+        {
+            0xFE, 0xFE, 0x94, 0xE0, 0x27, 0x1E, 0x06, 0x01,
+            0x00, 0x00, 0x00, 0x14, 0x00,   // 14.000 MHz
+            0x00, 0x00, 0x35, 0x14, 0x00,   // 14.350 MHz
+            0xFD,
+        }, f);
+    }
+
+    [Fact]
+    public async Task SetScopeFixedEdgesAsync_Sends271EThen2716_AndRejectsOutOfRange()
+    {
+        var transport = new FakeCivTransport();
+        var tx = new Transceiver(transport, RadioModel.IC7300);
+        await tx.ConnectAsync();
+
+        var ok = await tx.SetScopeFixedEdgesAsync(2, 14_000_000, 14_350_000);
+        Assert.True(ok);
+        // 27 1E (store) then 27 16 (activate edge 2).
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x27, 0x16, 0x00, 0x02, 0xFD },
+            transport.WrittenFrames.Last());
+        Assert.Contains(transport.WrittenFrames, fr =>
+            fr.Length > 6 && fr[4] == 0x27 && fr[5] == 0x1E && fr[6] == 0x06 && fr[7] == 0x02);
+
+        // Out of range for a 7300 (above 74.8 MHz) -> false, no further frames.
+        int before = transport.WrittenFrames.Count;
+        Assert.False(await tx.SetScopeFixedEdgesAsync(1, 100_000_000, 101_000_000));
+        Assert.Equal(before, transport.WrittenFrames.Count);
+    }
+
     [Fact]
     public async Task StartScopeAsync_SendsOnAndWaveformOutputCommands()
     {

@@ -8,6 +8,15 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-09
 
+### Duplex — FM repeater direction (Simplex / DUP− / DUP+, command 0F)
+
+A **DUP** row in the VFO head sets the FM duplex direction: Simplex, DUP− (transmit below RX)
+or DUP+ (transmit above RX), for working repeaters. Grounded on command `0F` sub `10`/`11`/`12`
+(IC-705 CI-V reference p.3; the cross-model audit already certified `0F` byte-identical on the
+7300/MK2). The offset *amount* is the radio's own per-band setting; these buttons pick the
+direction and never key the radio (work under Receive-Only). First gap closed in the
+finish-the-list push toward v1.0. 1,614 tests green.
+
 ### Passband graphic — a live picture of the receive filter (like the radio's FILTER screen)
 
 The RECEIVE panel now draws a small live **passband graphic** at the top: the receive

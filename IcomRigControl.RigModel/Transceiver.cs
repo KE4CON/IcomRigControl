@@ -8,6 +8,9 @@ namespace IcomRigControl.RigModel;
 /// </summary>
 public readonly record struct BandStackingRegister(byte Band, byte Register, long FrequencyHz, string Mode);
 
+/// <summary>FM duplex (repeater) direction (command 0F 10/11/12).</summary>
+public enum DuplexMode { Simplex, Minus, Plus }
+
 /// <summary>
 /// High-level radio model. Owns the transport and CI-V engine pieces,
 /// exposes clean async methods and events. This is the only class that
@@ -645,6 +648,17 @@ public class Transceiver : IAsyncDisposable
         SplitOn = on;
         SplitChanged?.Invoke(this, on);
     }
+
+    /// Set the FM duplex (repeater) direction: simplex, DUP- or DUP+ (command 0F 10/11/12).
+    /// Fire-and-forget (no plain duplex-read is polled); the radio applies the offset amount
+    /// from its own per-band repeater-offset setting. Never keys the radio.
+    public Task SetDuplexAsync(DuplexMode mode, CancellationToken ct = default) =>
+        _transport.WriteAsync(_builder.SetDuplex(mode switch
+        {
+            DuplexMode.Minus => CivCommands.DuplexMinus,
+            DuplexMode.Plus => CivCommands.DuplexPlus,
+            _ => CivCommands.DuplexSimplex,
+        }), ct);
 
     // ── RIT / delta-TX (command 21) ──────────────────────────────────────────
 

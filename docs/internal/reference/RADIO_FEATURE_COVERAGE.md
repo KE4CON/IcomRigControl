@@ -59,7 +59,7 @@ as "covered."
 | Tuning step | Y | Y | Y | 10 | step selector + dial | DONE |
 | VFO A/B select, A=B equalize, A/B exchange | Y | Y | Y | 07 (00/01/A0/B0) | VFO row in the VFO head (A / B / A=B / A⇄B) | DONE |
 | Split on/off | Y | Y | Y | 0F | Split toggle | DONE |
-| Duplex DUP−/DUP+ (FM) | Y | Y | Y | 0F (sub) | — | **GAP** |
+| Duplex DUP−/DUP+ (FM) | Y | Y | Y | 0F 10/11/12 | DUP row in the VFO head (Simplex / DUP− / DUP+) | DONE |
 | Quick split | Y | Y | Y | (local combo) | — | GAP (minor) |
 | RIT frequency + on/off | Y | Y | Y | 21 00 / 21 01 | RIT bar in the VFO head (offset ± / Clear + RIT toggle) | DONE |
 | ΔTX (TX offset) + on/off | Y | Y | Y | 21 02 | ΔTX toggle in the VFO head RIT bar (shared offset) | DONE |

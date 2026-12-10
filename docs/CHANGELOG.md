@@ -8,6 +8,19 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-09
 
+### RX refinements — DSP filter shape (SHARP/SOFT) and manual notch width (WIDE/MID/NAR)
+
+Two more receive-quality controls joined the Radio Controls drawer as stepped buttons:
+
+- **Filter shape** — the DSP IF filter type, SHARP or SOFT (command `16 56`).
+- **Notch width** — how tight the manual notch cuts: WIDE, MID, or NAR (command `16 57`).
+
+Both subs are byte-identical on the IC-7300, IC-7300MK2, and IC-705 (grounded from each
+CI-V reference — which corrected the earlier mis-noted sub numbers 5C/5D). They read back
+from the radio on connect and reuse the existing function engine. The remaining RX items —
+the full tone-squelch **type** selector (`16 5D`) and **DTCS** code (`1B 02`) — are FM/DV-
+focused and remain a planned follow-up. 1,600 tests green.
+
 ### Scan — start/stop a band or memory scan from the panel
 
 The VFO head gained a **SCAN** row with **Scan** and **Stop** buttons, grounded on command

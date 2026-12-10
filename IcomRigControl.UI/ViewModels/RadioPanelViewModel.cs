@@ -520,6 +520,29 @@ public partial class RadioPanelViewModel : ViewModelBase
         SteppedControls.Add(breakIn);
         _steppedBySub[CivCommands.FuncBreakIn] = breakIn;
 
+        // DSP IF filter shape (16 56): SHARP / SOFT — RX-quality refinement.
+        var filterShape = new SteppedControlViewModel("Filter shape", CivCommands.FuncFilterShape,
+            new (byte, string)[]
+            {
+                (CivCommands.FilterShapeSharp, "SHARP"),
+                (CivCommands.FilterShapeSoft, "SOFT"),
+            },
+            v => _transceiver.SetFunctionAsync(CivCommands.FuncFilterShape, v));
+        SteppedControls.Add(filterShape);
+        _steppedBySub[CivCommands.FuncFilterShape] = filterShape;
+
+        // Manual notch width (16 57): WIDE / MID / NAR — how tight the manual notch is.
+        var notchWidth = new SteppedControlViewModel("Notch width", CivCommands.FuncManualNotchWidth,
+            new (byte, string)[]
+            {
+                (CivCommands.NotchWidthWide, "WIDE"),
+                (CivCommands.NotchWidthMid, "MID"),
+                (CivCommands.NotchWidthNarrow, "NAR"),
+            },
+            v => _transceiver.SetFunctionAsync(CivCommands.FuncManualNotchWidth, v));
+        SteppedControls.Add(notchWidth);
+        _steppedBySub[CivCommands.FuncManualNotchWidth] = notchWidth;
+
         // FM CTCSS tone frequencies (1B 00 repeater / 1B 01 tone squelch) — pickers.
         RepeaterToneVm = new ToneFrequencyViewModel("Repeater tone",
             hz => _transceiver.SetRepeaterToneFrequencyAsync(hz));

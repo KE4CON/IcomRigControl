@@ -258,6 +258,28 @@ public class RadioControlsTransceiverTests
     }
 
     [Fact]
+    public async Task RxRefinements_FilterShapeAndNotchWidth_Send16Frames()
+    {
+        var transport = new FakeCivTransport();
+        var tx = new Transceiver(transport, RadioModel.IC7300);
+        await tx.ConnectAsync();
+
+        // Filter shape (16 56): SHARP=00, SOFT=01.
+        await tx.SetFunctionAsync(CivCommands.FuncFilterShape, CivCommands.FilterShapeSoft);
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x16, 0x56, 0x01, 0xFD }, transport.WrittenFrames.Last());
+
+        // Manual notch width (16 57): WIDE=00, MID=01, NAR=02.
+        await tx.SetFunctionAsync(CivCommands.FuncManualNotchWidth, CivCommands.NotchWidthNarrow);
+        Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x16, 0x57, 0x02, 0xFD }, transport.WrittenFrames.Last());
+
+        // Read-back frame (16 57 reply) updates state via FunctionChanged.
+        (byte Sub, int Value)? fired = null;
+        tx.FunctionChanged += (_, e) => { if (e.Sub == CivCommands.FuncManualNotchWidth) fired = e; };
+        transport.SimulateIncoming(new byte[] { 0xFE, 0xFE, 0xE0, 0x94, 0x16, 0x57, 0x01, 0xFD });
+        Assert.Equal((CivCommands.FuncManualNotchWidth, 1), fired);
+    }
+
+    [Fact]
     public async Task ScanCommands_SendCorrect0EFrames()
     {
         var transport = new FakeCivTransport();

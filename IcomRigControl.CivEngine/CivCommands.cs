@@ -109,6 +109,14 @@ public static class CivCommands
     public const byte FuncManualNotch  = 0x48; // manual notch on/off
     public const byte FuncTwinPeak     = 0x4F; // RTTY twin-peak filter on/off
     public const byte FuncDialLock     = 0x50; // dial lock on/off
+    // RX-refinement enums (same subs on IC-7300/MK2/705 — grounded, not assumed).
+    public const byte FuncFilterShape       = 0x56; // DSP IF filter type: 00=SHARP, 01=SOFT
+    public const byte FilterShapeSharp      = 0x00;
+    public const byte FilterShapeSoft       = 0x01;
+    public const byte FuncManualNotchWidth  = 0x57; // Manual Notch width: 00=WIDE, 01=MID, 02=NAR
+    public const byte NotchWidthWide        = 0x00;
+    public const byte NotchWidthMid         = 0x01;
+    public const byte NotchWidthNarrow      = 0x02;
 
     // Preamp (16 02) values
     public const byte PreampOff        = 0x00;

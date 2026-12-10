@@ -129,7 +129,8 @@
                     <MenuItem Header="Propagation" Command="{Binding OpenPropagationCommand}"/>
                     <MenuItem Header="Grey Line" Command="{Binding OpenGreyLineCommand}"/>
                     <MenuItem Header="Beacons" Command="{Binding OpenNcdxfBeaconsCommand}"/>
-                    <MenuItem Header="Satellites" Command="{Binding OpenSatelliteCommand}"/>
+                    <MenuItem Header="Satellites" Command="{Binding OpenSatelliteCommand}"
+                              IsVisible="{Binding IsIc705}"/>
                 </MenuItem>
 
                 <MenuItem Header="REMOTE">

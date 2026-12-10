@@ -4829,6 +4829,8 @@ The next chapter covers Satellite Tracking and Doppler auto-tune — predicting 
 
 *Predict amateur-satellite passes over your location, see where a bird is in the sky, and let the program keep your receiver tuned through a pass by itself.*
 
+> **IC-705 only** — The **Satellites** item appears only when your selected radio is the **IC-705**. Amateur satellites work on the 2-meter and 70-centimeter bands, which the HF-only IC-7300 and IC-7300MK2 cannot tune — so the window is hidden on those radios, the same way D-STAR and GPS are. Pick your radio in **Settings**.
+
 > **In a nutshell** — Click **Satellites** on the main dashboard (the **DX & PROPAGATION** menu). Pick an amateur satellite from the list, click **Update elements** once (it needs internet) to download the latest orbit data, and the window shows a round sky map, a list of the satellite's next passes over your location, and the exact frequencies to listen on — already corrected for Doppler. Turn on **Doppler auto-tune** and the program keeps your receiver tuned through the whole pass by itself. It only tunes for listening — it never transmits for you. A **World map** button draws the satellite's path over the Earth.
 
 

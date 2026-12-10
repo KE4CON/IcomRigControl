@@ -31,8 +31,12 @@ public partial class GoKitViewModel : ViewModelBase
     public ObservableCollection<string> ImportReport { get; } = new();
     [ObservableProperty] private bool _hasImportReport;
 
-    public IReadOnlyList<string> Modes { get; } =
-        new[] { "LSB", "USB", "CW", "CW-R", "RTTY", "RTTY-R", "AM", "FM", "DV" };
+    // DV (D-STAR) is IC-705-only; the HF-only 7300/MK2 don't offer it (capability-accurate UI).
+    private static readonly string[] ModesWithDv =
+        { "LSB", "USB", "CW", "CW-R", "RTTY", "RTTY-R", "AM", "FM", "DV" };
+    private static readonly string[] ModesNoDv =
+        { "LSB", "USB", "CW", "CW-R", "RTTY", "RTTY-R", "AM", "FM" };
+    public IReadOnlyList<string> Modes => _tx.Model == RadioModel.IC705 ? ModesWithDv : ModesNoDv;
 
     [ObservableProperty] private GoKitBank? _selectedBank;
     [ObservableProperty] private string _selectedBankNotes = "";

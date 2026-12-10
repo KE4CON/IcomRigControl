@@ -23,8 +23,12 @@ public partial class OperatingProfilesViewModel : ViewModelBase
     public ObservableCollection<OperatingProfile> Profiles { get; } = new();
 
     /// Radio modes the Transceiver understands (see StringToModeCode).
-    public IReadOnlyList<string> Modes { get; } =
-        new[] { "LSB", "USB", "CW", "CW-R", "RTTY", "RTTY-R", "AM", "FM", "DV" };
+    // DV (D-STAR) is IC-705-only; the HF-only 7300/MK2 don't offer it (capability-accurate UI).
+    private static readonly string[] ModesWithDv =
+        { "LSB", "USB", "CW", "CW-R", "RTTY", "RTTY-R", "AM", "FM", "DV" };
+    private static readonly string[] ModesNoDv =
+        { "LSB", "USB", "CW", "CW-R", "RTTY", "RTTY-R", "AM", "FM" };
+    public IReadOnlyList<string> Modes => _tx.Model == RadioModel.IC705 ? ModesWithDv : ModesNoDv;
 
     /// Filter choice for the add form: 0 = leave filter unchanged, else FIL1/2/3.
     public IReadOnlyList<int> Filters { get; } = new[] { 0, 1, 2, 3 };

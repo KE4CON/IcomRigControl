@@ -166,7 +166,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
         // The per-radio front panel owns all the VFO/waterfall/meter/control state and
         // its own Transceiver event wiring. A second panel is added beside it when a
         // second radio is enabled (Wave 6c).
-        Panel = new RadioPanelViewModel(_transceiver, radioModel);
+        Panel = new RadioPanelViewModel(_transceiver, radioModel, _settingsService);
 
         _logger = new ActivityLogger(_transceiver, System.IO.Path.Combine(docsFolder, "Logs"));
         _qsoLogger = new QsoLogger(_transceiver, System.IO.Path.Combine(docsFolder, "Logs"));

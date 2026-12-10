@@ -39,6 +39,13 @@ public class AppSettings
     // background — panels, text, and accents stay the style's values.
     public string CustomLightBackground { get; set; } = "";
 
+    // Optional custom background color for the spectrum-scope TRACE area — the band
+    // just above the waterfall where the green noise-floor/peaks are drawn. Chosen from
+    // the color picker in the scope control strip. Stored as a "#RRGGBB" hex string;
+    // empty means the default near-black scope backing. Independent of the theme and of
+    // CustomLightBackground (which colors the page, not the scope).
+    public string ScopeTraceBackground { get; set; } = "";
+
     // ── My Station (location / contest identity) ─────────────────────────
     // The operator's own location, used to pre-fill contest exchanges (sent
     // state/section) and for location-derived features. KE4CON's callsign is a

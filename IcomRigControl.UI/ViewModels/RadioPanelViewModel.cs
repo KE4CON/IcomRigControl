@@ -3,11 +3,14 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
+using Avalonia.Media;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using IcomRigControl.CivEngine;
 using IcomRigControl.RigModel;
+using IcomRigControl.Services;
+using IcomRigControl.UI.Views;
 
 namespace IcomRigControl.UI.ViewModels;
 
@@ -38,12 +41,25 @@ public partial class RadioPanelViewModel : ViewModelBase
     private readonly RadioModel _radioModel;
     private readonly (long MinHz, long MaxHz) _coverage;
 
-    public RadioPanelViewModel(Transceiver transceiver, RadioModel model)
+    // Optional, for persisting the operator's scope background-color choice (load-then-
+    // modify, the house pattern). Null in tests / when no settings store is provided.
+    private readonly SettingsService? _settings;
+
+    public RadioPanelViewModel(Transceiver transceiver, RadioModel model, SettingsService? settings = null)
     {
         _transceiver = transceiver;
         _radioModel = model;
+        _settings = settings;
         _coverage = BandPlan.CoverageHz(model);
         IsIc705 = model == RadioModel.IC705;
+
+        // Restore the operator's saved scope background color (empty = the default).
+        if (settings is not null &&
+            !string.IsNullOrWhiteSpace(settings.Load().ScopeTraceBackground) &&
+            Color.TryParse(settings.Load().ScopeTraceBackground, out var saved))
+        {
+            _scopeBackgroundColor = saved;
+        }
         RadioModelName = BandPlan.DisplayName(model);
         BandsHeader = $"Bands — {BandPlan.DisplayName(model)}";
         foreach (var band in BandPlan.ForModel(model))
@@ -344,6 +360,29 @@ public partial class RadioPanelViewModel : ViewModelBase
         if (_applyingScopeFromRadio) return;
         _ = _transceiver.SetScopeRefLevelAsync(value);
     }
+
+    // ── Scope background color (operator preference, persisted) ───────────────
+
+    /// The background color of the spectrum-trace area (the band above the waterfall).
+    /// Bound two-way to the scope color picker AND to SpectrumScopeControl.TraceBackground,
+    /// so the operator can tint the scope backing to taste. Default = the near-black backing.
+    [ObservableProperty]
+    private Color _scopeBackgroundColor = SpectrumScopeControl.DefaultBackground;
+
+    partial void OnScopeBackgroundColorChanged(Color value)
+    {
+        if (_settings is null) return;
+        // Load-then-modify (house pattern) so we never clobber other windows' settings.
+        var s = _settings.Load();
+        s.ScopeTraceBackground = value == SpectrumScopeControl.DefaultBackground
+            ? ""   // empty = "use the default"
+            : $"#{value.R:X2}{value.G:X2}{value.B:X2}";
+        _settings.Save(s);
+    }
+
+    /// Restore the scope background to the default near-black backing.
+    [RelayCommand]
+    private void ResetScopeBackground() => ScopeBackgroundColor = SpectrumScopeControl.DefaultBackground;
 
     // ── Fixed-mode scope edges (command 27 1E), shown only in Fixed mode ──────
 

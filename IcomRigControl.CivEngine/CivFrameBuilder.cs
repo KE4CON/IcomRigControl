@@ -371,12 +371,60 @@ public class CivFrameBuilder
     public byte[] SetFixedEdgeNumber(int edgeNumber)
     {
         if (edgeNumber < 1) edgeNumber = 1;
-        if (edgeNumber > 3) edgeNumber = 3;
+        if (edgeNumber > 4) edgeNumber = 4;   // all three radios have 4 edge sets (01~04)
         return Build(CivCommands.ScopeControl, 0x16, new byte[] { 0x00, (byte)edgeNumber });
     }
 
     /// Read the current Fixed-mode edge-pair number (command 27h 16h, no data).
     public byte[] ReadFixedEdgeNumber() => Build(CivCommands.ScopeControl, 0x16);
+
+    // Scope Fixed-edge frequency ranges (command 27 1E, field 1). Grounded on the CI-V
+    // references p.28 (705) / the 7300 & 7300MK2 tables: codes 01-13 (0.03-74.80 MHz) are
+    // identical on all three radios; the 705 adds 14-17 for VHF/UHF. Each entry is the
+    // range's upper bound in Hz; a frequency belongs to the first range whose upper bound
+    // it is at or below. (There is an intentional 200-400 MHz gap on the 705.)
+    private static readonly (long UpperHz, byte Code)[] ScopeEdgeRangesHf =
+    {
+        (1_600_000, 0x01), (2_000_000, 0x02), (6_000_000, 0x03), (8_000_000, 0x04),
+        (11_000_000, 0x05), (15_000_000, 0x06), (20_000_000, 0x07), (22_000_000, 0x08),
+        (26_000_000, 0x09), (30_000_000, 0x0A), (45_000_000, 0x0B), (60_000_000, 0x0C),
+        (74_800_000, 0x0D),
+    };
+    /// Map an operating frequency to its Scope Fixed-edge range code (command 27 1E,
+    /// field 1), per model. Returns 0 if the frequency falls outside every range (e.g.
+    /// the 705's 200-400 MHz gap, or above 74.8 MHz on the 7300/MK2).
+    public static byte ScopeEdgeRangeCode(long hz, bool is705)
+    {
+        foreach (var (upper, code) in ScopeEdgeRangesHf)
+            if (hz <= upper) return code;               // codes 01-13, up to 74.80 MHz
+        if (is705)
+        {
+            if (hz <= 108_000_000) return 0x0E;         // 74.80-108.00
+            if (hz <= 137_000_000) return 0x0F;         // 108.00-137.00
+            if (hz <= 200_000_000) return 0x10;         // 137.00-200.00
+            if (hz >= 400_000_000 && hz <= 470_000_000) return 0x11; // 400.00-470.00
+        }
+        return 0;                                        // outside every range
+    }
+
+    /// Set the frequencies of one Scope Fixed-edge pair (command 27 1E):
+    /// &lt;range&gt; &lt;edge 01-04&gt; &lt;lower edge freq 5-byte BCD&gt; &lt;higher edge freq 5-byte BCD&gt;.
+    /// Frequencies below 1 kHz are ignored by the radio. Grounded on the CI-V reference p.28.
+    public byte[] SetScopeFixedEdges(byte range, byte edge, long lowerHz, long higherHz)
+    {
+        var lo = BcdCodec.EncodeFrequency(lowerHz);
+        var hi = BcdCodec.EncodeFrequency(higherHz);
+        var data = new byte[2 + lo.Length + hi.Length];
+        data[0] = range;
+        data[1] = edge;
+        lo.CopyTo(data, 2);
+        hi.CopyTo(data, 2 + lo.Length);
+        return Build(CivCommands.ScopeControl, CivCommands.ScopeFixedEdgesSub, data);
+    }
+
+    /// Read one Scope Fixed-edge pair (command 27 1E &lt;range&gt; &lt;edge&gt;, no frequencies).
+    public byte[] ReadScopeFixedEdges(byte range, byte edge) =>
+        Build(CivCommands.ScopeControl, CivCommands.ScopeFixedEdgesSub, new[] { range, edge });
 
     /// Request the current waveform data sweep (command 27h 00h).
     /// The radio replies with a multi-byte payload containing up to 475

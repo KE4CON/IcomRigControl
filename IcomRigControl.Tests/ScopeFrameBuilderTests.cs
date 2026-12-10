@@ -148,10 +148,11 @@ public class ScopeFrameBuilderTests
     }
 
     [Fact]
-    public void SetFixedEdgeNumber_ClampsToOneThroughThree()
+    public void SetFixedEdgeNumber_ClampsToOneThroughFour()
     {
+        // All three radios store FOUR fixed-edge sets (01~04), per the CI-V references.
         var builder = new CivFrameBuilder(CivCommands.Addr7300);
         Assert.Equal(0x01, builder.SetFixedEdgeNumber(0)[7]);
-        Assert.Equal(0x03, builder.SetFixedEdgeNumber(9)[7]);
+        Assert.Equal(0x04, builder.SetFixedEdgeNumber(9)[7]);
     }
 }

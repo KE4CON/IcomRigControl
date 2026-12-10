@@ -143,7 +143,7 @@ as "covered."
 | Span **set from app** | Y | Y | Y | 27 15 | Span box in the scope control strip (snaps to the nearest supported width) | DONE |
 | Reference level (read) | Y | Y | Y | 27 19 | read back + synced | DONE |
 | Reference level **set from app** | Y | Y | Y | **27 19** | Ref slider (−20..+20 dB, 0.5 dB) in the scope control strip | DONE |
-| Fixed-edge frequencies set from app | Y | Y | Y | **27 1E** | — (reads/displays) | **GAP** |
+| Fixed-edge frequencies set from app | Y | Y | Y | **27 1E** | In Fixed mode, an Edges setter in the scope strip (slot 1-4 + lower/higher MHz → stores via 27 1E and activates via 27 16); the range code is derived per-model from the lower frequency (codes 01-13 shared, 705 adds 14-17 for VHF/UHF) | DONE |
 | Waveform type / FFT averaging / waterfall speed | Y | Y | Y | 1A 05 (scope set) | — | **GAP** |
 | Scope-during-TX on/off | Y | Y | Y | 1A 05 0173 | — | GAP (minor) |
 | Markers / peak-hold | Y | Y | Y | local render | markers + click-to-tune | DONE (ours) |
@@ -259,7 +259,7 @@ by operator value. Each must be grounded byte-for-byte against the CI-V referenc
 1. **RIT + ΔTX** (21 00/01/02) — a standard operating control, currently absent.
 2. **Antenna tuner** on/off + start-tune (1C 01) — everyday HF control.
 3. **Scan** engine (0E / 0C / 0D): programmed, memory, fine, select-memory, mode-select, F-scan span.
-4. **Scope set-from-app**: reference level (27 19) and span (27 15 set) are now SETTABLE from the scope control strip (DONE 2026-12-09, confirmed already implemented alongside the scope read/sync + control-parity work). Still open: setting the **fixed-edge frequencies** (27 1E) from the app (today the Fixed-mode axis reads/displays the radio's edges; it does not set them).
+4. **Scope set-from-app**: reference level (27 19), span (27 15 set), and the **fixed-edge frequencies** (27 1E) are all now SETTABLE from the scope control strip (ref level + span DONE 2026-12-09; the Fixed-mode edge setter DONE 2026-12-09 — slot 1-4 + lower/higher MHz, grounded per-model range codes). Scope set-from-app is now complete.
 5. **VFO/duplex controls**: VFO A/B select, A=B equalize, A/B exchange (07), DUP−/DUP+ (0F).
 6. **Full tone-squelch**: DTCS on + code (16 57 / 1B 02) and tone-squelch **type** (16 5B: TONE/TSQL/DTCS combos).
 

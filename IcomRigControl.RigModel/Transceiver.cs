@@ -753,6 +753,23 @@ public class Transceiver : IAsyncDisposable
     public Task ReadBandStackingAsync(byte band, byte register, CancellationToken ct = default) =>
         _transport.WriteAsync(_builder.ReadBandStacking(band, register), ct);
 
+    // ── Scope Fixed-mode edges (command 27 1E) ───────────────────────────────
+
+    /// Set one Fixed-mode scope edge pair (lower/higher), then make that edge the active
+    /// one (command 27 1E to store, 27 16 to select). The range code is derived from the
+    /// lower edge frequency for this radio model. Scope config only — never keys.
+    /// Returns false if the lower frequency is outside every scope range for this radio.
+    public async Task<bool> SetScopeFixedEdgesAsync(byte edge, long lowerHz, long higherHz, CancellationToken ct = default)
+    {
+        if (edge < 1) edge = 1;
+        if (edge > 4) edge = 4;
+        byte range = CivFrameBuilder.ScopeEdgeRangeCode(lowerHz, Model == RadioModel.IC705);
+        if (range == 0) return false;
+        await _transport.WriteAsync(_builder.SetScopeFixedEdges(range, edge, lowerHz, higherHz), ct);
+        await _transport.WriteAsync(_builder.SetFixedEdgeNumber(edge), ct);
+        return true;
+    }
+
     /// Set the repeater (TX) CTCSS tone frequency in Hz, e.g. 88.5 (command 1B 00).
     /// FM repeater work; pair with the Tone function toggle (16 42) to use it.
     public Task SetRepeaterToneFrequencyAsync(double toneHz, CancellationToken ct = default) =>

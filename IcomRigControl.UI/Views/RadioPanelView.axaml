@@ -388,6 +388,23 @@
                         <TextBlock Text="{Binding ScopeRefLevelDb, StringFormat='{}{0:+0.0;-0.0;0.0} dB'}"
                                    Foreground="{DynamicResource ThemeAccentText}" FontSize="10" VerticalAlignment="Center" MinWidth="46"/>
                     </StackPanel>
+                    <!-- Fixed-mode edge setter (27 1E): choose a slot + lower/higher MHz. Only in Fixed mode. -->
+                    <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center" Margin="14,0,0,0"
+                                IsVisible="{Binding ScopeFixedMode}">
+                        <TextBlock Text="Edges" Foreground="{DynamicResource ThemeMuted}" FontSize="10" VerticalAlignment="Center"/>
+                        <ComboBox ItemsSource="{Binding FixedEdgeNumbers}" SelectedItem="{Binding FixedEdgeNumber, Mode=TwoWay}"
+                                  FontSize="10" MinWidth="44" VerticalAlignment="Center"
+                                  ToolTip.Tip="Which of the radio's four fixed-edge slots to set (and then show)"/>
+                        <TextBox Text="{Binding FixedEdgeLowMhz, Mode=TwoWay}" Width="72" FontSize="10" VerticalAlignment="Center"
+                                 FontFamily="Courier New" PlaceholderText="low MHz"
+                                 ToolTip.Tip="Lower edge frequency in MHz, e.g. 14.000"/>
+                        <TextBlock Text="–" Foreground="{DynamicResource ThemeMuted}" FontSize="10" VerticalAlignment="Center"/>
+                        <TextBox Text="{Binding FixedEdgeHighMhz, Mode=TwoWay}" Width="72" FontSize="10" VerticalAlignment="Center"
+                                 FontFamily="Courier New" PlaceholderText="high MHz"
+                                 ToolTip.Tip="Higher edge frequency in MHz, e.g. 14.350"/>
+                        <Button Classes="tool" Content="Set" Command="{Binding SetScopeEdgesCommand}" FontSize="10" Padding="8,2"
+                                ToolTip.Tip="Store these edges into the chosen slot and show it (Fixed mode)"/>
+                    </StackPanel>
                 </WrapPanel>
 
                 <ItemsControl Grid.Row="2" ItemsSource="{Binding AxisLabels}" HorizontalAlignment="Stretch">

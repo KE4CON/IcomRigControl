@@ -688,6 +688,15 @@ The **Mode** button switches the scope between its two ways of deciding which fr
 
 When you switch modes the frequency numbers along the top re-label themselves to match, so click-to-tune stays accurate either way. In Center mode they run low-to-high around your operating frequency; in Fixed mode they run from the fixed low edge to the fixed high edge, and they stay put as you tune inside the window — only the signals (and your position within the band) move, not the numbers. The Span box is grayed out in Fixed mode and shows the fixed band's total width (for example **100 kHz**) so you always know how wide a slice you're looking at.
 
+
+### Setting the Fixed-mode edges from the program
+
+In Fixed mode an extra little group of controls appears in the scope strip, labeled **Edges**. It lets you tell the radio exactly which low and high frequencies the fixed window should span — the same thing the radio's own 'Fixed Edges' menu does, but from your keyboard. The radio keeps **four** edge 'slots' per band so you can store four favorite windows (for example one on the FT8 frequency, one on a net's calling area) and switch between them. The Edges group has three parts:
+
+You don't pick a 'band' — IcomRigControl works out which band segment your low edge falls in and sends the right code automatically. If you type a frequency the scope can't show on your radio (for example above 74.8 MHz on an IC-7300 or IC-7300MK2, which are HF/6 m only — the IC-705 also covers the 2 m and 70 cm segments), the program tells you it's out of range and sends nothing, rather than guessing.
+
+> **Fixed-edge frequencies are byte-correct, pending a real-radio check.** — The edge-setting command is built straight from Icom's published command list and verified against the reference, but — like the other less-common controls — it hasn't yet been confirmed against a real radio over the air. If a set edge doesn't take, set the edges once on the radio's own Fixed Edges menu as a fallback.
+
 > **The controls stay in step with the radio.** — If you change the span, reference level, or Center/Fixed mode on the radio's own front panel instead of in the program, IcomRigControl notices within about a second and updates the Span box, the Ref slider, and the Mode button to match — so the program and the radio never disagree. (These controls are built straight from Icom's published command list; the less-common ones are confirmed correct on paper and awaiting a final check against a real radio, the same honesty note that applies to the other radio controls.)
 
 

@@ -44,6 +44,7 @@ public static class CivCommands
     public const byte UnselVfoFreq   = 0x25;
     public const byte UnselVfoMode   = 0x26;
     public const byte ScopeControl   = 0x27;
+    public const byte ScopeFixedEdgesSub = 0x1E; // 27 1E: Scope Fixed-edge frequency settings
     public const byte VoiceTxMemory  = 0x28;
     public const byte VfoA           = 0x00;
     public const byte VfoB           = 0x01;

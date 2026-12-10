@@ -661,6 +661,16 @@ public class Transceiver : IAsyncDisposable
     public Task ReadUnselectedVfoFrequencyAsync(CancellationToken ct = default) =>
         _transport.WriteAsync(_builder.ReadUnselectedVfoFrequency(), ct);
 
+    /// Set the UNSELECTED VFO's frequency (command 25 01) — the split TRANSMIT frequency —
+    /// directly, so the operator can type a transmit frequency without hopping VFOs. After
+    /// writing, read it back so the split readout reflects what the radio actually stored.
+    /// Never keys the radio (this only sets a frequency; split must be enabled separately).
+    public async Task SetUnselectedVfoFrequencyAsync(long hz, CancellationToken ct = default)
+    {
+        await _transport.WriteAsync(_builder.SetUnselectedVfoFrequency(hz), ct);
+        await _transport.WriteAsync(_builder.ReadUnselectedVfoFrequency(), ct);
+    }
+
     /// Set the FM duplex (repeater) direction: simplex, DUP- or DUP+ (command 0F 10/11/12).
     /// Fire-and-forget (no plain duplex-read is polled); the radio applies the offset amount
     /// from its own per-band repeater-offset setting. Never keys the radio.

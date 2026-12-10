@@ -201,6 +201,32 @@ public partial class RadioPanelViewModel : ViewModelBase
     [RelayCommand]
     private Task ToggleSplit() => _transceiver.SetSplitAsync(!SplitActive);
 
+    /// What the operator typed into the split TRANSMIT-frequency box, to set the transmit
+    /// (unselected VFO) frequency directly without hopping VFOs.
+    [ObservableProperty]
+    private string _splitTxInput = "";
+
+    /// Set the split TRANSMIT frequency (the unselected VFO) from the typed box, so the
+    /// operator can enter a transmit frequency directly. Parsed the same forgiving way as the
+    /// main frequency box (MHz like 14.079, or full Hz/kHz). Writes command 25 01 and reads it
+    /// back; never keys the radio. (Split itself is turned on with the Split button.)
+    [RelayCommand]
+    private async Task SetSplitTxFrequency()
+    {
+        if (!IsConnected) return;
+        long? hz = FrequencyEntry.ParseToHz(SplitTxInput, _coverage.MinHz, _coverage.MaxHz);
+        if (hz is long value)
+        {
+            await _transceiver.SetUnselectedVfoFrequencyAsync(value);
+            SplitTxInput = "";   // clear the box, ready for the next entry
+        }
+        else
+        {
+            StatusMessage = $"Couldn't read that transmit frequency. Try MHz, e.g. 14.079 (this radio covers "
+                + $"{_coverage.MinHz / 1_000_000.0:0.###}–{_coverage.MaxHz / 1_000_000.0:0.#} MHz).";
+        }
+    }
+
     [ObservableProperty]
     private string _mode = "---";
 

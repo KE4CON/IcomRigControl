@@ -146,6 +146,12 @@
                                    FontSize="28" FontWeight="Bold"
                                    Foreground="{DynamicResource ThemeAccentText}"
                                    FontFamily="{DynamicResource ThemeFreqFont}" VerticalAlignment="Center"/>
+                        <!-- Type the transmit (split) frequency directly — no VFO hopping. -->
+                        <TextBox Text="{Binding SplitTxInput}" PlaceholderText="TX (MHz)" Width="120"
+                                 VerticalAlignment="Center"
+                                 ToolTip.Tip="Type your transmit frequency here (for example 14.079) and press Set TX. This sets the split transmit frequency directly — you don't need to switch VFOs."/>
+                        <Button Content="Set TX" Command="{Binding SetSplitTxFrequencyCommand}" VerticalAlignment="Center"
+                                ToolTip.Tip="Set the transmit (split) frequency to what you typed in the box."/>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Spacing="12">
                         <TextBlock Text="{Binding Mode}" FontSize="18" Foreground="{DynamicResource ThemeAccentText}" VerticalAlignment="Center"/>

@@ -117,4 +117,29 @@ public class BcdCodecTests
         // (00 00 10 00 F0) reads as -100 kHz.
         Assert.Equal(-100_000, BcdCodec.DecodeScopeEdgeFrequency(new byte[] { 0x00, 0x00, 0x10, 0x00, 0xF0 }));
     }
+
+    // RIT / delta-TX offset (command 21 00): 2 little-endian BCD bytes (Hz magnitude)
+    // + sign byte (00=+, 01=-). Vectors grounded on the IC-705/7300MK2/7300 references.
+    [Theory]
+    [InlineData(1230, new byte[] { 0x30, 0x12, 0x00 })]  // +1.23 kHz
+    [InlineData(-50, new byte[] { 0x50, 0x00, 0x01 })]   // -50 Hz
+    [InlineData(9999, new byte[] { 0x99, 0x99, 0x00 })]  // max +
+    [InlineData(0, new byte[] { 0x00, 0x00, 0x00 })]     // zero
+    [InlineData(-9999, new byte[] { 0x99, 0x99, 0x01 })] // max -
+    public void EncodeRitOffset_MatchesGroundedVectors(int hz, byte[] expected)
+        => Assert.Equal(expected, BcdCodec.EncodeRitOffset(hz));
+
+    [Theory]
+    [InlineData(1230)]
+    [InlineData(-50)]
+    [InlineData(9999)]
+    [InlineData(-9999)]
+    [InlineData(0)]
+    [InlineData(10)]
+    public void RitOffset_RoundTrips(int hz)
+        => Assert.Equal(hz, BcdCodec.DecodeRitOffset(BcdCodec.EncodeRitOffset(hz)));
+
+    [Fact]
+    public void EncodeRitOffset_ClampsBeyondRange()
+        => Assert.Equal(new byte[] { 0x99, 0x99, 0x00 }, BcdCodec.EncodeRitOffset(15000));
 }

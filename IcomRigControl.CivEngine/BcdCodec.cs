@@ -29,6 +29,32 @@ public static class BcdCodec
         return freq;
     }
 
+    /// Encode a RIT / delta-TX offset frequency (command 21 00) as the Icom
+    /// 3-byte field: two little-endian BCD bytes holding the magnitude in Hz
+    /// (1 Hz, 10 Hz, 100 Hz, 1 kHz digits — the low two bytes of the standard
+    /// frequency BCD), then a sign byte (00 = +, 01 = -). The offset is clamped
+    /// to ±9999 Hz. Grounded on the IC-705/7300MK2/7300 CI-V references
+    /// ("RIT frequency settings", command 21 00). Examples: +1230 Hz -> 30 12 00;
+    /// -50 Hz -> 50 00 01; +9999 Hz -> 99 99 00.
+    public static byte[] EncodeRitOffset(int offsetHz)
+    {
+        int clamped = Math.Clamp(offsetHz, -9999, 9999);
+        int magnitude = Math.Abs(clamped);
+        var freq = EncodeFrequency(magnitude); // 5-byte BCD; low two bytes are 0-9999 Hz
+        return new[] { freq[0], freq[1], (byte)(clamped < 0 ? 0x01 : 0x00) };
+    }
+
+    /// Decode a RIT / delta-TX offset frequency (command 21 00 reply) back to a
+    /// signed value in Hz. Needs at least 3 bytes (2 BCD magnitude + sign).
+    public static int DecodeRitOffset(ReadOnlySpan<byte> bcd)
+    {
+        int magnitude = (bcd[0] & 0x0F)
+                      + ((bcd[0] >> 4) & 0x0F) * 10
+                      + (bcd[1] & 0x0F) * 100
+                      + ((bcd[1] >> 4) & 0x0F) * 1000;
+        return bcd.Length >= 3 && bcd[2] == 0x01 ? -magnitude : magnitude;
+    }
+
     /// Encode a 0-255 level value as the Icom 2-byte BCD used by command 14
     /// (level set/read): byte0 = the hundreds digit (0, 1 or 2), byte1 = the
     /// remaining two digits as BCD. Examples: 0 -&gt; 00 00; 40 -&gt; 00 40;

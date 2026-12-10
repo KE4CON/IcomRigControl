@@ -102,6 +102,18 @@
       "**The mode** — the current mode (such as USB, LSB, CW, or FM) shown just below the frequency, with the latest status message beside it in gray."
     ]},
 
+    {"h1": "RIT and ΔTX: Nudging Your Frequency Without Moving the Dial"},
+
+    {"p": "Just below the mode line in the VFO head is a small bar with two buttons marked **RIT** and **ΔTX**, a minus button, a number, a plus button, and a **Clear** button. These are a pair of fine-tuning controls that every supported radio (the IC-7300, IC-7300MK2, and IC-705) has built in, now mirrored on the computer."},
+
+    {"p": "**RIT** stands for **Receiver Incremental Tuning**. Turning it on shifts only what you *hear* up or down by a small amount, while the dial and your transmit frequency stay exactly where they are. It is the classic fix for a station who is tuned slightly off from you: nudge the receive frequency a few tens of hertz until their voice or tone sounds right, without walking away from your own spot. **ΔTX** (said \"delta-T-X\") does the same thing to your *transmit* frequency instead, leaving your receive frequency alone."},
+
+    {"p": "Both share **one** offset number, shown in the middle of the bar in hertz (for example `+120 Hz` or `-50 Hz`). Click the **+** or **−** button to move the offset ten hertz at a time; click **Clear** to set it straight back to zero. Then turn on **RIT** to apply that offset to receive, or **ΔTX** to apply it to transmit. A button is filled in the accent color when it is on."},
+
+    {"callout": {"kind": "tip", "label": "Which one do I want?", "text": "Nine times out of ten the answer is **RIT** — the other operator is slightly off, and you want to re-tune your ears to them without changing where you transmit. Reach for **ΔTX** only when *you* need to move your transmit frequency a little while still listening where you are (for example, to nudge off someone sitting right on your transmit frequency). You can have either on by itself; the one offset number serves whichever is switched on."}},
+
+    {"callout": {"kind": "note", "label": "The offset range is small on purpose.", "text": "RIT and ΔTX are for *fine* corrections — the offset tops out a little under ten kilohertz either way. For anything bigger, tune the dial or type a new frequency. The offset you set stays put when you switch RIT or ΔTX off and on again, so you can flip the correction in and out to compare."}},
+
     {"h1": "The Tuning Dial and Frequency Entry"},
     {"p": "On the right of the VFO head is a round **tuning dial** labeled **TUNE**, and beneath the frequency is a box for typing a frequency directly. Use whichever is handier."},
     {"table": {

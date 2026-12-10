@@ -199,6 +199,34 @@ public class CivFrameBuilder
     public byte[] SetSplit(bool on) =>
         Build(CivCommands.SplitControl, on ? CivCommands.SplitOn : CivCommands.SplitOff);
 
+    // ── RIT / delta-TX (command 21; identical on 7300, 7300MK2, 705) ─────────
+
+    /// Set the RIT / delta-TX offset frequency in Hz (command 21 00 + 3-byte
+    /// field). The same offset register serves both RIT (RX) and delta-TX (TX);
+    /// which one it affects depends on the 21 01 / 21 02 on/off flags.
+    public byte[] SetRitFrequency(int offsetHz) =>
+        Build(CivCommands.RitDeltaTx, CivCommands.RitFrequencySub, BcdCodec.EncodeRitOffset(offsetHz));
+
+    /// Request the current RIT / delta-TX offset frequency (command 21 00, no data).
+    public byte[] ReadRitFrequency() =>
+        Build(CivCommands.RitDeltaTx, CivCommands.RitFrequencySub);
+
+    /// Turn RIT (receiver incremental tuning) on or off (command 21 01 + 00/01).
+    public byte[] SetRit(bool on) =>
+        Build(CivCommands.RitDeltaTx, CivCommands.RitOnOffSub, new[] { (byte)(on ? 0x01 : 0x00) });
+
+    /// Request the current RIT on/off state (command 21 01, no data).
+    public byte[] ReadRit() =>
+        Build(CivCommands.RitDeltaTx, CivCommands.RitOnOffSub);
+
+    /// Turn delta-TX (transmit frequency offset) on or off (command 21 02 + 00/01).
+    public byte[] SetDeltaTx(bool on) =>
+        Build(CivCommands.RitDeltaTx, CivCommands.DeltaTxOnOffSub, new[] { (byte)(on ? 0x01 : 0x00) });
+
+    /// Request the current delta-TX on/off state (command 21 02, no data).
+    public byte[] ReadDeltaTx() =>
+        Build(CivCommands.RitDeltaTx, CivCommands.DeltaTxOnOffSub);
+
     /// Set the UNSELECTED VFO's frequency (command 25 01 + 5-byte BCD) — the
     /// transmit frequency when split is on.
     public byte[] SetUnselectedVfoFrequency(long frequencyHz) =>

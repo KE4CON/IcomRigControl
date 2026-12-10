@@ -77,6 +77,21 @@ public class Transceiver : IAsyncDisposable
     /// SetSplitAsync is called (the IC-7300/705 have no plain split-read we poll).
     public bool SplitOn { get; private set; }
 
+    /// The RIT / delta-TX offset frequency in Hz (±9999), shared by both. Updated
+    /// from the radio (command 21 00 reply) and optimistically when set.
+    public int RitOffsetHz { get; private set; }
+    /// Whether RIT (receiver incremental tuning) is on (command 21 01).
+    public bool RitOn { get; private set; }
+    /// Whether delta-TX (transmit frequency offset) is on (command 21 02).
+    public bool DeltaTxOn { get; private set; }
+
+    /// Raised when the RIT / delta-TX offset frequency changes (Hz, signed).
+    public event EventHandler<int>? RitOffsetChanged;
+    /// Raised when the RIT on/off state changes.
+    public event EventHandler<bool>? RitChanged;
+    /// Raised when the delta-TX on/off state changes.
+    public event EventHandler<bool>? DeltaTxChanged;
+
     /// Raised when a SET-menu item value changes (set or read back): (item hi, item lo,
     /// raw value bytes in the item's own format).
     public event EventHandler<(byte Hi, byte Lo, byte[] Value)>? SetItemChanged;
@@ -620,6 +635,44 @@ public class Transceiver : IAsyncDisposable
         SplitChanged?.Invoke(this, on);
     }
 
+    // ── RIT / delta-TX (command 21) ──────────────────────────────────────────
+
+    /// Set the RIT / delta-TX offset frequency in Hz (±9999; command 21 00). The
+    /// one offset serves both RIT and delta-TX. State is updated optimistically and
+    /// also confirmed by the radio's reply through ApplyFrame.
+    public async Task SetRitOffsetAsync(int offsetHz, CancellationToken ct = default)
+    {
+        int clamped = Math.Clamp(offsetHz, -9999, 9999);
+        await _transport.WriteAsync(_builder.SetRitFrequency(clamped), ct);
+        RitOffsetHz = clamped;
+        RitOffsetChanged?.Invoke(this, clamped);
+    }
+
+    /// Turn RIT (receiver incremental tuning) on or off (command 21 01).
+    public async Task SetRitAsync(bool on, CancellationToken ct = default)
+    {
+        await _transport.WriteAsync(_builder.SetRit(on), ct);
+        RitOn = on;
+        RitChanged?.Invoke(this, on);
+    }
+
+    /// Turn delta-TX (transmit frequency offset) on or off (command 21 02).
+    public async Task SetDeltaTxAsync(bool on, CancellationToken ct = default)
+    {
+        await _transport.WriteAsync(_builder.SetDeltaTx(on), ct);
+        DeltaTxOn = on;
+        DeltaTxChanged?.Invoke(this, on);
+    }
+
+    /// Request the current RIT offset, RIT on/off and delta-TX on/off; the replies
+    /// update the state and raise the change events through ApplyFrame.
+    public async Task RefreshRitAsync(CancellationToken ct = default)
+    {
+        await _transport.WriteAsync(_builder.ReadRitFrequency(), ct);
+        await _transport.WriteAsync(_builder.ReadRit(), ct);
+        await _transport.WriteAsync(_builder.ReadDeltaTx(), ct);
+    }
+
     /// Set the repeater (TX) CTCSS tone frequency in Hz, e.g. 88.5 (command 1B 00).
     /// FM repeater work; pair with the Tone function toggle (16 42) to use it.
     public Task SetRepeaterToneFrequencyAsync(double toneHz, CancellationToken ct = default) =>
@@ -659,6 +712,8 @@ public class Transceiver : IAsyncDisposable
             foreach (var s in levelSubs) { await ReadLevelAsync(s, ct); await Task.Delay(20, ct); }
             foreach (var s in funcSubs) { await ReadFunctionAsync(s, ct); await Task.Delay(20, ct); }
             await ReadAttenuatorAsync(ct);
+            await Task.Delay(20, ct);
+            await RefreshRitAsync(ct);
         }
         catch (OperationCanceledException) { throw; }
         catch { /* never crash the caller on a transient control-read error */ }
@@ -1175,6 +1230,24 @@ public class Transceiver : IAsyncDisposable
             case CivCommands.Attenuator when frame.Data.Length >= 1:
                 AttenuatorOn = frame.Data[0] != CivCommands.AttOff;
                 AttenuatorChanged?.Invoke(this, AttenuatorOn);
+                break;
+
+            // RIT / delta-TX offset frequency reply (command 21 00 <2-byte BCD> <sign>).
+            case CivCommands.RitDeltaTx when frame.SubCommand == CivCommands.RitFrequencySub && frame.Data.Length >= 3:
+                RitOffsetHz = BcdCodec.DecodeRitOffset(frame.Data);
+                RitOffsetChanged?.Invoke(this, RitOffsetHz);
+                break;
+
+            // RIT on/off reply (command 21 01 <00/01>).
+            case CivCommands.RitDeltaTx when frame.SubCommand == CivCommands.RitOnOffSub && frame.Data.Length >= 1:
+                RitOn = frame.Data[0] != 0x00;
+                RitChanged?.Invoke(this, RitOn);
+                break;
+
+            // Delta-TX on/off reply (command 21 02 <00/01>).
+            case CivCommands.RitDeltaTx when frame.SubCommand == CivCommands.DeltaTxOnOffSub && frame.Data.Length >= 1:
+                DeltaTxOn = frame.Data[0] != 0x00;
+                DeltaTxChanged?.Invoke(this, DeltaTxOn);
                 break;
         }
     }

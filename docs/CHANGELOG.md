@@ -8,6 +8,23 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-10
 
+### Per-radio UI — Band Map bands and Satellites follow the selected radio
+
+Finishing the per-radio sweep across the whole app. Two more places now match what the selected
+radio can actually do:
+
+- **Band Map** — the band drop-down (used when *Follow radio* is off) listed **2 m** and **70 cm**,
+  which the HF-only IC-7300/IC-7300MK2 can't use. Those two bands now appear only on the **IC-705**,
+  the same as the main-panel band buttons.
+- **Satellites** — amateur satellites operate on 2 m/70 cm, so the **Satellites** window is now shown
+  only when the **IC-705** is selected (like D-STAR and GPS). On the HF-only radios it's hidden, since
+  they can't tune the birds.
+
+A full audit of every window and menu confirmed nothing else is mis-gated: the spectrum scope, meters,
+levels, FM repeater tones, split, and all the audio decode/transmit modes stay available on all three
+radios (they're shared), and only genuinely 705-only features (VHF/UHF, D-STAR, GPS, battery) are hidden
+on the 7300/MK2.
+
 ### Per-radio mode pickers — DV (D-STAR) only on the IC-705
 
 Continuing the "show only what the selected radio can do" cleanup: the **mode** drop-downs in

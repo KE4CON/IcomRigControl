@@ -34,9 +34,9 @@ public partial class BandmapViewModel : ViewModelBase, IAsyncDisposable
     /// The spots currently shown, frequency-ordered, for the selected band.
     public ObservableCollection<BandmapRow> Rows { get; } = new();
 
-    /// The bands the user can pick when not following the radio.
-    public List<string> Bands { get; } = new()
-    { "160M", "80M", "60M", "40M", "30M", "20M", "17M", "15M", "12M", "10M", "6M", "2M", "70CM" };
+    /// The bands the user can pick when not following the radio. 2 m/70 cm appear only on the
+    /// IC-705 — the HF-only 7300/MK2 can't use them (capability-accurate, like the panel bands).
+    public List<string> Bands { get; }
 
     [ObservableProperty] private string _host;
     [ObservableProperty] private int _port;
@@ -57,6 +57,11 @@ public partial class BandmapViewModel : ViewModelBase, IAsyncDisposable
         _transceiver = transceiver;
         _settingsService = settingsService;
         _qsoLogger = qsoLogger;
+
+        var hfBands = new[] { "160M", "80M", "60M", "40M", "30M", "20M", "17M", "15M", "12M", "10M", "6M" };
+        Bands = _transceiver.Model == RadioModel.IC705
+            ? new List<string>(hfBands) { "2M", "70CM" }
+            : new List<string>(hfBands);
 
         var s = _settingsService.Load();
         _host = s.DxClusterHost;

@@ -132,6 +132,11 @@
             "Level slider",
             "A slider from 0 to 100% with the percentage shown beside it.",
             "A setting that runs over a range — a volume, a gain, a brightness, a speed."
+          ],
+          [
+            "Two dropdowns (a pair)",
+            "Two little labeled dropdowns side by side on the one row — for example **HPF** and **LPF**, or **Higher edge** and **Lower edge**.",
+            "A setting that is really two numbers at once — the low and high edges of a receive filter (the **HPF/LPF** rows under Tone Control/TBW), or the two edges of a transmit bandwidth (the **TBW** rows). Pick a value in each dropdown; the radio is updated as soon as you change either one."
           ]
         ]
       }

@@ -155,4 +155,35 @@ public class RadioMenuTests
             Assert.Equal(v, RadioMenuCatalog.Decode(d, bytes));
         }
     }
+
+    // ── "pair" items (RX HPF/LPF, TX passband edges) — two BCD fields ─────────
+    [Theory]
+    // field A, field B -> 2 BCD bytes (grounded: HPF/LPF 7300 manual p.19-9, values are BCD).
+    [InlineData(0, 25, 0x00, 0x25)]    // HPF Through / LPF Through
+    [InlineData(20, 24, 0x20, 0x24)]   // HPF 2000 Hz (BCD 20) / LPF 2400 Hz (BCD 24)
+    [InlineData(1, 5, 0x01, 0x05)]     // HPF 100 Hz / LPF 500 Hz
+    [InlineData(3, 0, 0x03, 0x00)]     // TBW higher-edge idx 3 / lower-edge idx 0
+    public void EncodePair_IsBcdPerField_RoundTrips(int a, int b, byte b0, byte b1)
+    {
+        Assert.Equal(new byte[] { b0, b1 }, RadioMenuCatalog.EncodePair(a, b));
+        var d = RadioMenuCatalog.DecodePair(new byte[] { b0, b1 });
+        Assert.NotNull(d);
+        Assert.Equal((a, b), d!.Value);
+    }
+
+    [Fact]
+    public void Catalog_7300_HasActiveHpfLpfPair_WithOptions()
+    {
+        // SSB RX HPF/LPF = item 0001 on the IC-7300; now an active "pair" item.
+        var it = RadioMenuCatalog.Load(RadioModel.IC7300).Items.First(i => i.Item == "0001");
+        Assert.Equal("pair", it.Type);
+        Assert.False(it.Deferred);
+        Assert.True(it.Editable);
+        Assert.Equal("HPF", it.LabelA);
+        Assert.Equal("LPF", it.LabelB);
+        Assert.NotNull(it.Options);
+        Assert.NotNull(it.OptionsB);
+        Assert.Equal("Through", it.Options![0]);        // HPF 00 = Through
+        Assert.Equal("Through", it.OptionsB![25]);      // LPF 25 = Through
+    }
 }

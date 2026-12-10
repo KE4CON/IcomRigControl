@@ -41,6 +41,9 @@ public abstract class SetItemViewModel : ObservableObject
     /// the catalog encodes it to the item's own bytes. Does not key the radio.
     protected Task WriteAsync(int value) =>
         Tx.SetSetItemAsync(Def.Hi, Def.Lo, RadioMenuCatalog.Encode(Def, value));
+
+    /// Write raw value bytes (used by the compound "pair" editor). Does not key the radio.
+    protected Task WriteBytesAsync(byte[] bytes) => Tx.SetSetItemAsync(Def.Hi, Def.Lo, bytes);
 }
 
 /// On/off item (type "toggle") → a ToggleButton.
@@ -97,6 +100,54 @@ public partial class EnumItemViewModel : SetItemViewModel
         if (d is null) return;
         Suppress = true;
         Selected = Options.FirstOrDefault(o => o.Code == d) ?? Options.FirstOrDefault();
+        Suppress = false;
+    }
+}
+
+/// Compound item (type "pair") → two ComboBoxes writing one 2-byte command, e.g. a receive
+/// HPF/LPF pair or a transmit passband's lower/higher edge. Each field is a BCD byte.
+public partial class PairItemViewModel : SetItemViewModel
+{
+    public string LabelA { get; }
+    public string LabelB { get; }
+    public IReadOnlyList<EnumOption> OptionsA { get; }
+    public IReadOnlyList<EnumOption> OptionsB { get; }
+    [ObservableProperty] private EnumOption? _selectedA;
+    [ObservableProperty] private EnumOption? _selectedB;
+
+    public PairItemViewModel(Transceiver tx, SetItemDef def) : base(tx, def)
+    {
+        LabelA = string.IsNullOrWhiteSpace(def.LabelA) ? "A" : def.LabelA!;
+        LabelB = string.IsNullOrWhiteSpace(def.LabelB) ? "B" : def.LabelB!;
+        OptionsA = Build(def.Options);
+        OptionsB = Build(def.OptionsB);
+    }
+
+    private static IReadOnlyList<EnumOption> Build(IReadOnlyDictionary<int, string>? opts)
+    {
+        var list = new List<EnumOption>();
+        if (opts is { Count: > 0 })
+            foreach (var kv in opts.OrderBy(k => k.Key))
+                list.Add(new EnumOption(kv.Key, string.IsNullOrWhiteSpace(kv.Value) ? kv.Key.ToString() : kv.Value));
+        return list;
+    }
+
+    partial void OnSelectedAChanged(EnumOption? value) => WritePair();
+    partial void OnSelectedBChanged(EnumOption? value) => WritePair();
+
+    private void WritePair()
+    {
+        if (Suppress || SelectedA is null || SelectedB is null) return;
+        _ = WriteBytesAsync(RadioMenuCatalog.EncodePair(SelectedA.Code, SelectedB.Code));
+    }
+
+    public override void ApplyBytes(byte[] bytes)
+    {
+        var d = RadioMenuCatalog.DecodePair(bytes);
+        if (d is null) return;
+        Suppress = true;
+        SelectedA = OptionsA.FirstOrDefault(o => o.Code == d.Value.A) ?? SelectedA;
+        SelectedB = OptionsB.FirstOrDefault(o => o.Code == d.Value.B) ?? SelectedB;
         Suppress = false;
     }
 }
@@ -211,6 +262,7 @@ public partial class RadioMenuViewModel : ObservableObject, IDisposable
                     "enum"   => new EnumItemViewModel(tx, def),
                     "signed" => new SignedItemViewModel(tx, def),
                     "level"  => new LevelItemViewModel(tx, def),
+                    "pair"   => new PairItemViewModel(tx, def),
                     _        => null,
                 };
                 if (vm is null) continue;

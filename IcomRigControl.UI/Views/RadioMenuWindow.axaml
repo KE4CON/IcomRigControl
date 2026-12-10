@@ -102,6 +102,17 @@
             </Grid>
         </DataTemplate>
 
+        <!-- Pair (two BCD fields in one command: RX HPF/LPF, TX passband edges) → two pickers -->
+        <DataTemplate DataType="vm:PairItemViewModel">
+            <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto" Margin="0,5">
+                <TextBlock Grid.Column="0" Text="{Binding Name}" Foreground="White" VerticalAlignment="Center"/>
+                <TextBlock Grid.Column="1" Text="{Binding LabelA}" Foreground="#AAAAAA" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                <ComboBox Grid.Column="2" MinWidth="110" ItemsSource="{Binding OptionsA}" SelectedItem="{Binding SelectedA}"/>
+                <TextBlock Grid.Column="3" Text="{Binding LabelB}" Foreground="#AAAAAA" VerticalAlignment="Center" Margin="12,0,5,0"/>
+                <ComboBox Grid.Column="4" MinWidth="110" ItemsSource="{Binding OptionsB}" SelectedItem="{Binding SelectedB}"/>
+            </Grid>
+        </DataTemplate>
+
         <!-- Sub-section: an optional sub-header (RX / TX / …) over its items -->
         <DataTemplate DataType="vm:RadioMenuSubsection">
             <StackPanel Margin="0,2,0,6">

@@ -87,7 +87,7 @@ as "covered."
 | Twin Peak Filter (TPF, RTTY) | Y | Y | Y | 16 58 | TPF toggle | DONE |
 | DSP IF filter **shape** (SHARP/SOFT) | Y | Y | Y | **16 56** (grounded; was mis-noted 5C) | stepped Filter shape (drawer) | DONE |
 | IF filter select (FIL1/2/3) | Y | Y | Y | 06 (mode+filter) | stepped Filter | DONE |
-| IF filter passband width / shift edit | Y | Y | Y | 1A 05 (per-mode) | — | **GAP** |
+| RX **HPF/LPF** passband edit (per-mode) | Y | Y | Y | **1A 05 00 01/04/07/10/11** (HPF+LPF BCD pair, grounded 7300 FM p.19-9) | Radio Menu → Tone Control/TBW (SSB/AM/FM/CW/RTTY, active on 7300; MK2/705 pending their own grounding) | DONE (7300) |
 | Tone squelch on/off | Y | Y | Y | 16 43 | TSQL toggle | DONE |
 | CTCSS tone-squelch frequency | Y | Y | Y | 1B 01 | TSQL tone picker | DONE |
 | **DTCS** (digital tone squelch) on + code | Y | Y | Y | **16 4B** (on/off, grounded; was mis-noted 16 5D) **/ 1B 02** (code+polarity) | DTCS toggle + code picker + TX/RX polarity in the FM-tones panel | DONE |
@@ -105,7 +105,7 @@ as "covered."
 | Anti-VOX gain | Y | Y | Y | 14 17 | Anti-VOX slider | DONE |
 | VOX delay / voice delay | Y | Y | Y | 1A 05 | Radio Menu → Function (VOX delay, VOX voice delay) | DONE |
 | Repeater (CTCSS) tone on/off + freq | Y | Y | Y | 16 42 / 1B 00 | Tone toggle + Repeater tone picker | DONE |
-| SSB TX **bandwidth** (WIDE/MID/NAR) | Y | Y | Y | **1A 05** Tone Control/TBW | Radio Menu → Tone Control/TBW (TBW WIDE/MID/NAR; active on 705, 7300 TBW items deferred pending) | PARTIAL (705 DONE) |
+| SSB TX **bandwidth** (WIDE/MID/NAR) | Y | Y | Y | **1A 05 00 14/15/16 + 01 96** (higher+lower edge pair, grounded 7300 FM p.19-9) | Radio Menu → Tone Control/TBW (TBW WIDE/MID/NAR + SSB-D, active on 7300; 705 Bass/Treble active, MK2/705 TBW-edge pending grounding) | DONE (7300) |
 | **Tone control** TX/RX bass & treble (TBW) | Y | Y | Y | **1A 05 00xx** | Radio Menu → Tone Control/TBW (per-mode RX/TX Bass & Treble) | DONE |
 | SEND output level (per band) | Y | Y | Y | 1A 05 | Radio Menu → Connectors (USB SEND, SEND Relay Output) | DONE |
 | PTT (keyed) + TX-inhibit + SWR guard | Y | Y | Y | 1C 00 | PTT + master Receive-Only + SWR guard | DONE |

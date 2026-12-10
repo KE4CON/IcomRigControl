@@ -157,7 +157,7 @@ as "covered."
 | Memory tone + split write | Y | Y | Y | 1B/0F/25 | memory editor (pending HW confirm) | DONE |
 | Memory groups / names | Y | Y | Y | 08 (group) | partial in editor | PARTIAL |
 | Select-memory flag (SEL1-3) | Y | Y | Y | 08 B1/B2 | — | GAP (minor) |
-| **Scan** (programmed / memory / fine / select / mode) | Y | Y | Y | **0E / 0C / 0D** | — | **GAP** |
+| **Scan** (programmed / memory / fine / select / mode) | Y | Y | Y | **0E / 0C / 0D** | SCAN row (Scan=0E 01 start, Stop=0E 00) in the VFO head — universal start/stop | DONE (core); ∂F/fine/select/mode types = follow-up |
 | F-scan span | Y | Y | Y | **0E Ax** | — | **GAP** |
 | User band edges | Y | Y | Y | 1A 05 | — | **GAP** |
 

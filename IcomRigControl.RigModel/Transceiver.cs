@@ -769,6 +769,7 @@ public class Transceiver : IAsyncDisposable
             CivCommands.FuncMonitor, CivCommands.FuncVox, CivCommands.FuncBreakIn,
             CivCommands.FuncManualNotch, CivCommands.FuncTwinPeak, CivCommands.FuncDialLock,
             CivCommands.FuncRepeaterTone, CivCommands.FuncToneSquelch,
+            CivCommands.FuncFilterShape, CivCommands.FuncManualNotchWidth,
         };
 
         try

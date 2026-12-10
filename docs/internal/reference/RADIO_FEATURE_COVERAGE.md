@@ -83,15 +83,15 @@ as "covered."
 | Noise Reduction on/off + level | Y | Y | Y | 16 40 / 14 06 | NR toggle + NR level | DONE |
 | Auto Notch (ANF) | Y | Y | Y | 16 41 | ANF toggle | DONE |
 | Manual Notch on/off + position | Y | Y | Y | 16 50 / 14 0D | Notch toggle + Notch pos | DONE |
-| Manual Notch **width** (WIDE/MID/NAR) | Y | Y | Y | **16 5D** | — | **GAP** |
+| Manual Notch **width** (WIDE/MID/NAR) | Y | Y | Y | **16 57** (grounded; was mis-noted 5D) | stepped Notch width (drawer) | DONE |
 | Twin Peak Filter (TPF, RTTY) | Y | Y | Y | 16 58 | TPF toggle | DONE |
-| DSP IF filter **shape** (SHARP/SOFT) | Y | Y | Y | **16 5C** | — | **GAP** |
+| DSP IF filter **shape** (SHARP/SOFT) | Y | Y | Y | **16 56** (grounded; was mis-noted 5C) | stepped Filter shape (drawer) | DONE |
 | IF filter select (FIL1/2/3) | Y | Y | Y | 06 (mode+filter) | stepped Filter | DONE |
 | IF filter passband width / shift edit | Y | Y | Y | 1A 05 (per-mode) | — | **GAP** |
 | Tone squelch on/off | Y | Y | Y | 16 43 | TSQL toggle | DONE |
 | CTCSS tone-squelch frequency | Y | Y | Y | 1B 01 | TSQL tone picker | DONE |
-| **DTCS** (digital tone squelch) on + code | Y | Y | Y | **16 57 / 1B 02** | — | **GAP** |
-| Full tone-squelch **type** (TONE/TSQL/DTCS/combos) | Y | Y | Y | **16 5B** | — | **GAP** |
+| **DTCS** (digital tone squelch) on + code | Y | Y | Y | **16 5D (type=DTCS) / 1B 02 (code)** | — | **GAP** (FM-focused follow-up) |
+| Full tone-squelch **type** (OFF/TONE/TSQL/DTCS/combos) | Y | Y | Y | **16 5D** (grounded; was mis-noted 5B) | — | **GAP** (FM-focused follow-up) |
 
 ## C. Transmit controls
 

@@ -45,10 +45,25 @@ public partial class App : Application
 
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
+            var mainVm = new MainWindowViewModel();
             desktop.MainWindow = new MainWindow
             {
-                DataContext = new MainWindowViewModel(),
+                DataContext = mainVm,
             };
+
+            // Dev-only screenshot harness: `--capture-shots <outdir>` renders app
+            // windows to PNGs in demo mode, then exits. Not shipped behavior.
+            var cmd = System.Environment.GetCommandLineArgs();
+            int ci = System.Array.IndexOf(cmd, "--capture-shots");
+            if (ci >= 0 && ci + 1 < cmd.Length)
+            {
+                var outDir = cmd[ci + 1];
+                Avalonia.Threading.Dispatcher.UIThread.Post(async () =>
+                {
+                    await System.Threading.Tasks.Task.Delay(1500); // let the main window show + settle
+                    await Capture.ShotCapture.RunAsync(desktop, mainVm, outDir);
+                }, Avalonia.Threading.DispatcherPriority.Background);
+            }
         }
 
         base.OnFrameworkInitializationCompleted();

@@ -8,7 +8,29 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-10
 
-### Radio Menu — third-party cross-reference (Hamlib) + corrected the IC-705 speech-language labels
+### Meters — re-verified every scale against the CI-V references + Hamlib; fixed the high-SWR curve
+
+Re-grounded the meter decoder (`MeterDecoder.cs`) the same rigorous way as the Radio Menu
+catalogs: read each meter's breakpoints straight off the rendered IC-7300, IC-7300MK2 and
+IC-705 CI-V reference pages (image = ground truth), then cross-checked against Hamlib's
+independent, real-radio-measured calibration tables.
+
+- **Confirmed correct (no change):** the S-meter (0=S0 / 120=S9 / 241=S9+60 dB), Po
+  (143=50% / 213=100%), ALC (120=Maximum), supply-voltage Vd (IC-705 0/75=5 V/241=16 V;
+  IC-7300 family 0/13=10 V/241=16 V), and drain-current Id (IC-705 121=2 A/241=4 A;
+  IC-7300 family 97=10 A/146=15 A/241=25 A) all match the references exactly, on all three
+  radios. The earlier model-aware Vd/Id split and the non-linear Po/ALC fixes hold up.
+- **Fixed — SWR above 3.0.** All three CI-V references publish the SWR curve only up to
+  `raw 120 = SWR 3.0` and stop. The code had invented two points beyond that (`raw 170 =
+  5.0`, `raw 240 = 10.0`), so at a genuine 6:1 SWR it displayed ~10:1. The one independent
+  source that grounds the high end — Hamlib's measured IC-7300/IC-705 cal table — puts
+  `raw 240 = SWR 6.0`. The curve is now `0=1.0, 48=1.5, 80=2.0, 120=3.0` (grounded on the
+  Icom references) plus `240=6.0` (grounded on Hamlib), clamped at 6.0; the fabricated
+  points are removed. The low 1.0–3.0 range — the part that matters, since the radio's own
+  tuner refuses to tune above 3:1 — is unchanged, so the SWR-protection guard is unaffected.
+
+This retires the long-standing "meter scaling pending / shares the IC-7300 decoder" caveat on
+paper for every meter; only the final on-air confirmation on each real radio remains.
 
 A fourth independent verification pass on the Set-menu catalogs: cross-referencing against
 **Hamlib's** Icom source (`rigs/icom/ic7300.c`, `icom.c`) — command tables written by different

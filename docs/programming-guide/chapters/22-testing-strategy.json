@@ -1,5 +1,5 @@
 {
-  "order": 16,
+  "order": 22,
   "title": "Testing Strategy",
   "subtitle": "How a hardware control program is tested without hardware — fakes at the seams, round-trip proofs for every signal chain, exact-byte assertions, and the hard-learned rule about timing in tests that cross real sockets.",
   "in_this_chapter": [

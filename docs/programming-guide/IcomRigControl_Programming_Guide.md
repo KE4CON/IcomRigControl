@@ -19,11 +19,11 @@
 
 ## What This Program Is
 
-IcomRigControl is a desktop application for amateur-radio operators that controls three Icom transceivers — the **IC-7300**, the **IC-7300MK2**, and the **IC-705** — over a serial control link, and layers a full operating ecosystem on top: a spectrum waterfall, a QSO (contact) log, digital-mode decoding (CW and RTTY), HF APRS, remote operation over a network, and a browser-based phone/tablet client. It runs on Windows, macOS, Linux, and the Raspberry Pi from one code base.
+IcomRigControl is a desktop application for amateur-radio operators that controls three Icom transceivers — the **IC-7300**, the **IC-7300MK2**, and the **IC-705** — over a serial control link, and layers a full operating ecosystem on top: a spectrum waterfall, a QSO (contact) log, a wide family of digital modes (CW, RTTY, the PSK family, MT63, Feld-Hell, SSTV, and WSPR), HF APRS, satellite tracking with Doppler correction, Winlink radio email, remote operation over a network, a browser-based phone/tablet client, a data-driven mirror of the radio's own SET menu, and bridges that let other ham software and home automation use the radio. It runs on Windows, macOS, Linux, and the Raspberry Pi from one code base.
 
 > **Jargon, in plain words** — **CI-V** (Computer Interface V) is Icom's decades-old serial control protocol — short binary messages that tell the radio to change frequency, read a meter, key the transmitter, and so on. **QSO** is ham shorthand for a two-way contact with another station. **Transceiver** means a radio that both transmits and receives; in this book, capital-T **Transceiver** also names the C# class that models one.
 
-The program is written in **C# on .NET 10**, with an **Avalonia 12** user interface. It is a real, shipping application with a large automated test suite (527 tests at the time this guide was written). This book is not a tour of the screens — that is the User Manual's job. This book explains the code: what each part does, why it was built the way it was, and how it actually works, quoting the real source.
+The program is written in **C# on .NET 10**, with an **Avalonia 12** user interface. It is a real, shipping application with a large automated test suite (over 1,600 tests at the time this guide was written). This book is not a tour of the screens — that is the User Manual's job. This book explains the code: what each part does, why it was built the way it was, and how it actually works, quoting the real source.
 
 
 ## The Backup-of-Record Principle
@@ -86,14 +86,14 @@ A maintainer should know what the pieces are and why each was chosen:
 | C# / .NET 10 | The language and runtime (an LTS — long-term-support — release). | One managed code base targets Windows, macOS, Linux, and ARM64 (the Pi). Stays on .NET 10 until the next LTS; see the version-decision note in CLAUDE.md. |
 | Avalonia 12 | A cross-platform .NET UI framework. | Renders the same XAML UI on every desktop platform, including the Raspberry Pi. The project stays on 12.x; known rendering quirks have documented workarounds (the UI chapter covers them). |
 | CommunityToolkit.Mvvm | An MVVM helper library. | Source-generates the boilerplate for observable properties and commands, keeping view-models small. |
-| xUnit | The test framework. | Runs the 500-plus-test suite. Platform-specific pieces are skipped on the wrong OS rather than failed (the testing chapter explains). |
+| xUnit | The test framework. | Runs the 1,600-plus-test suite. Platform-specific pieces are skipped on the wrong OS rather than failed (the testing chapter explains). |
 
 Two dependencies are worth flagging now because they were chosen for cross-platform reach specifically: **Concentus**, a pure-managed Opus audio codec (no native library, so it runs on the Pi), used by remote audio; and **PdfPig**, a pure-managed PDF reader used to import ICS-205 plans. Both appear in their feature chapters. The rule for adding any package is to list it in `CLAUDE.md` first — the project keeps a single authoritative NuGet list there.
 
 
 ## How to Read This Book
 
-The chapters are ordered from the bottom of the stack upward, so each builds on the last. Chapters 2–4 are the CivEngine foundation (framing, BCD, the transport seam). Chapter 5 is the Transceiver, the heart of the RigModel layer. Chapters 6–7 cover the packet-audio and digital-mode DSP. Chapters 8–11 are the network, audio, remote-audio, and web-remote subsystems. Chapters 12–14 are the Services that make it an operating ecosystem — logging, integrations, and transmit safety. Chapter 15 is the UI layer, 16 is the testing strategy, and 17 covers build, packaging, and code signing.
+The first fifteen chapters are ordered from the bottom of the stack upward, so each builds on the last. Chapters 2–4 are the CivEngine foundation (framing, BCD, the transport seam). Chapter 5 is the Transceiver, the heart of the RigModel layer. Chapters 6–7 cover the packet-audio and digital-mode DSP. Chapters 8–11 are the network, audio, remote-audio, and web-remote subsystems. Chapters 12–14 are the Services that make it an operating ecosystem — logging, integrations, and transmit safety. Chapter 15 is the UI layer. Chapters 16–21 then cover the larger subsystems added as the program grew, each building on those foundations: the Radio Menu's data-driven CI-V catalog (16), the rest of the sound-card digital modes (17), satellite tracking and Doppler (18), the Winlink helper-process integration (19), serving other software as a rig server and home-automation bridge (20), and station automation — scheduler, alerts, and macros (21). Chapter 22 is the testing strategy, and 23 covers build, packaging, and code signing.
 
 Every chapter follows the same shape. It opens with a *What this is* and an *In one sentence* box, then works through its subject answering three questions in turn — **what** it does, **why** it was built this way, and **how** it works — grounding every claim in the real source with exact excerpts. Terms are defined inline in *Jargon, in plain words* boxes the first time they appear in a chapter. Each chapter closes with *Why it matters* design takeaways and a single *Maintainer's rule* — the one thing a future maintainer must not break.
 
@@ -1921,12 +1921,860 @@ InvalidateVisual();
 
 That double call, at the end of `PushSweep`, is the encoded form of a CLAUDE.md coding standard: 'Custom-drawn UI controls sometimes need an explicit InvalidateVisual() call on the specific child element, not just the parent UserControl.' On its own the second line looks redundant; it is not — without the `WaterfallImage.InvalidateVisual()` the freshly written bitmap pixels did not always appear. It is the most concrete possible example of this chapter's theme: a one-line workaround that is meaningless without the story behind it, which is why the story is written down beside it.
 
-> **Design takeaways** — The UI is a thin Layer 4 that touches only Services and RigModel, built with CommunityToolkit.Mvvm to keep view-models short. Every background radio event is marshaled to the UI thread or Avalonia throws. And a set of real Avalonia 12 rendering-bug workarounds — ToggleButton over CheckBox, ItemsControl over DataGrid, the full three-selector style set, dedicated per-toggle converters, double `InvalidateVisual` — are coding standards precisely because they fix silent, look-at-it-to-find-it defects.
 
-> **Maintainer's rule** — Keep the UI above CivEngine — a view-model that builds a CI-V frame has broken the layering. Marshal every radio-event handler onto the UI thread. And treat the Avalonia workarounds as rules, not suggestions: no `CheckBox`, no `DataGrid`, the complete three-selector style on every toggle, a dedicated converter per toggle, and both `InvalidateVisual` calls on custom-drawn controls. Each exists because something rendered silently wrong — verify UI changes by running the real app, not just by compiling.
+## Two Radios, Side by Side: the RadioPanel
+
+Supporting two radios at once forced the single most structural change in the UI layer, and it is a clean illustration of why a per-radio surface belongs in its own component. Originally the whole per-radio surface — the VFO head, the waterfall hero, the scope controls, the meter strip, and the collapsible control drawer — lived directly inside `MainWindowViewModel` and `MainWindow.axaml`. You cannot show that twice. So it was extracted into a reusable `RadioPanelViewModel` + `RadioPanelView`, each bound to exactly one `Transceiver`. The main window now hosts the panel as a component and keeps only the station-level chrome for itself:
+
+```
+<views:RadioPanelView DataContext="{Binding Panel}"/>
+```
+
+`MainWindowViewModel` kept the things that belong to the station rather than to a radio — the menu and its `Open*` commands, the clock, voice, the master receive-only switch, the feature windows — and now exposes a `Panel` that is the per-radio view-model. With one radio there is no visible change at all; with a second radio enabled, a second `RadioPanelView` simply sits beside the first, each driving its own `Transceiver`. The lesson is the ordinary one about components: a surface woven through a window can't be reused, but a self-contained panel bound to one object can be shown as many times as there are objects.
+
+> **Jargon, in plain words** — A **component** here is a self-contained view + view-model pair (`RadioPanelView` / `RadioPanelViewModel`) that can be dropped into a window more than once, each instance bound to its own data. **Station chrome** is the stuff that belongs to the whole station, not to one radio — the menu, clock, and master switches — which stays on `MainWindowViewModel`.
 
 
-# 16. Testing Strategy
+## The RadioManager and Focus
+
+With two radios both receiving and drawing live, something has to arbitrate who owns the one pair of ears, the microphone, and the shared decode/keyer/web/Winlink windows. That is `RadioManager` (a pure Service in Layer 3). It holds the primary `RadioA` and an optional `RadioB`, tracks which one is `Focused`, and exposes `Focus(radio)` / `FocusOther()` and a `FocusChanged` event; the audio, mic, and shared windows follow the focused radio through a single swappable routing seam — deliberately one seam, so it can later become a stereo A-left/B-right split without touching everything else. A second radio is off by default, so a single-radio station behaves exactly as it always did.
+
+The important part is a safety rule, and `RadioManager` enforces it mechanically rather than trusting every keying path to remember it: the non-focused radio is *always* held receive-only. `ApplyInhibit` is the whole guarantee — the focused radio follows the operator's own master receive-only choice, and the other radio is forced inhibited no matter what:
+
+```
+private void ApplyInhibit()
+{
+    Focused.TransmitInhibited = _userTransmitInhibited;
+    if (Unfocused is { } other)
+        other.TransmitInhibited = true;
+}
+```
+
+So a stray macro, a push-to-talk, or a scheduled beacon can never key the radio you are not actively operating — the one you can't hear. `RadioManager` only reads and sets each `Transceiver`'s `TransmitInhibited` flag and tracks which radio is focused; it never keys anything itself. That keeps it pure and unit-testable with demo-backed transceivers and no hardware, and it is the same transmit-safety discipline as Chapter 14, applied to the new question two radios raise: not just 'may this radio transmit,' but 'is this even the radio the operator is listening to.'
+
+> **Design takeaways** — The UI is a thin Layer 4 that touches only Services and RigModel, built with CommunityToolkit.Mvvm to keep view-models short. Every background radio event is marshaled to the UI thread or Avalonia throws. A set of real Avalonia 12 rendering-bug workarounds — ToggleButton over CheckBox, ItemsControl over DataGrid, the full three-selector style set, dedicated per-toggle converters, double `InvalidateVisual` — are coding standards precisely because they fix silent, look-at-it-to-find-it defects. And the per-radio surface is a reusable `RadioPanel` component so two radios can show at once, with `RadioManager` arbitrating focus and holding the non-focused radio receive-only.
+
+> **Maintainer's rule** — Keep the UI above CivEngine — a view-model that builds a CI-V frame has broken the layering. Marshal every radio-event handler onto the UI thread. And treat the Avalonia workarounds as rules, not suggestions: no `CheckBox`, no `DataGrid`, the complete three-selector style on every toggle, a dedicated converter per toggle, and both `InvalidateVisual` calls on custom-drawn controls. Each exists because something rendered silently wrong — verify UI changes by running the real app, not just by compiling. And keep the per-radio surface in `RadioPanel`, not back in `MainWindowViewModel`: the moment it re-entangles with the window, two radios can't be shown — and never weaken `RadioManager.ApplyInhibit`, which is what keeps the radio you can't hear from transmitting.
+
+
+# 16. The Radio Menu & the Set-Item Catalog
+
+*Mirroring the radio's own SET menu — all about 200 to 270 items depending on the model of it — as a data-driven catalog, so one generic read/write frame pair drives every item and the facts themselves come from the radio's manual, not from code.*
+
+> **What this is / What it's for** — The radio has a large on-screen SET menu — the same list of preferences you scroll through on its front panel (screen brightness, SSB filter widths, CW pitch, beeps, connector settings, and on). IcomRigControl mirrors that whole menu on the big screen. This chapter explains how it does so as a DATA-DRIVEN system: a per-radio JSON catalog lists every set item, a single generic command reads or writes any of them, and the catalog data itself is produced by a grounded two-tool extraction pipeline rather than hand-typed.
+
+> **In one sentence** — Every SET-menu preference is one row in a per-model JSON catalog (the single source of truth); a generic `1A 05` read/write frame pair moves the raw bytes; `RadioMenuCatalog` coerces a value to and from those bytes by the row's declared type; and adding or fixing an item is a JSON edit, not a code change.
+
+
+## What the SET Menu Is
+
+Beyond frequency, mode, and the knobs covered elsewhere, an Icom transceiver carries a long list of configuration preferences in its SET menu — things you would otherwise set by scrolling the radio's own touchscreen. IcomRigControl surfaces that list in a Radio Menu screen so you can change it from the computer. The scale is the first thing to understand: the IC-705 catalog alone declares an `activeCount` of 177 items out of a `totalCount` of 236. Hand-writing C# for each of a few hundred preferences, times three radios, would be both enormous and fragile. So the app does not. It treats the menu as data.
+
+> **Jargon, in plain words** — The **SET menu** is the radio's own settings/preferences list. A **set item** is one preference in it (for example 'SSB RX HPF/LPF' or 'Beep Level'). **CI-V** is the radio's serial control protocol. **Data-driven** means the behavior is described by a data file the program reads, rather than written out as code — change the file, change the behavior, no recompile.
+
+
+## One Command, Every Item
+
+The whole SET menu is addressable through a single CI-V command group: `1A 05`. To read a preference you send `1A 05 <item hi> <item lo>` with no value, and the radio replies `1A 05 <item hi> <item lo> <value…>`. To write one you send the same frame with the value bytes appended. Every item is just a different two-byte item number carrying a value in its own little format. This uniformity is the entire reason the data-driven approach is possible — there is one wire shape to implement, not hundreds.
+
+`CivCommands` names the pieces so the magic numbers appear once: `MemorySetMenu` is `0x1A` and the sub-command for this whole group is `0x05` (named `GpsSetSub` for historical reasons — the GPS-Set writers were the first users of the `1A 05` frame, and the generic SET-item access was later built on the very same sub-command).
+
+
+## The Catalog Is the Source of Truth
+
+Each radio has one embedded JSON catalog — `set-items.ic705.json`, `set-items.ic7300mk2.json`, `set-items.ic7300.json` — and it is the single source of truth for that radio's menu. `RadioMenuCatalog.Load(model)` picks the file, reads it out of the CivEngine assembly as an embedded resource, and turns each entry into a `SetItemDef` record:
+
+```
+private static string FileFor(RadioModel model) => model switch
+{
+    RadioModel.IC705      => "set-items.ic705.json",
+    RadioModel.IC7300MK2  => "set-items.ic7300mk2.json",
+    _                     => "set-items.ic7300.json",
+};
+```
+
+The design intent is stated right in the class comment: 'The Transceiver stays type-agnostic (it moves raw bytes); this service is the one place that knows an item's type, so adding an item is a JSON edit, not code.' That single sentence is the architecture of this whole subsystem.
+
+
+## The Per-Item Schema
+
+Each catalog entry is a small object. Reading the first item of the IC-705 file shows the shape, and `SetItemDef` captures it field-for-field. The fields that matter to the program:
+
+| Field | What it means |
+| --- | --- |
+| item / itemHi / itemLo | The printed 4-hex item number (e.g. "0001") and its two command bytes |
+| category / subpath | The SET-menu grouping (Function, Display, Connectors…) and a finer context like "RX" |
+| name | The display name shown to the operator |
+| type | How to interpret the value: toggle | enum | signed | level | pair | (deferred/other) |
+| range / options | [min,max] for signed/enum/level; a code→label map for enum/toggle choices |
+| optionsB / labelA / labelB | The second field's choices and the two captions for a "pair" item |
+| dataRaw | The reference PDF's raw Data column, kept as provenance |
+| readOnly / deferred / civPage | Whether it can be written, whether it's hidden from the v1 screen, and the source page |
+
+> **Jargon, in plain words** — **deferred** means the item is catalogued (so the data is complete and grounded) but hidden from the first-version screen — the data exists even when the UI chooses not to show it yet. **provenance** is a breadcrumb back to where a fact came from: `dataRaw` and `civPage` let a maintainer trace any item straight back to the exact column and page of the radio's CI-V reference.
+
+
+## Typed Items and Value Coercion
+
+A set item's value is not always a plain number. The radio expects a toggle as `00`/`01`, a choice as a single code byte, a signed trim as an offset, a level as two BCD bytes, and a 'pair' as two BCD fields in one command. `RadioMenuCatalog` is the one place that knows how to turn the screen's plain value into the right bytes, and the reply bytes back, keyed off the item's `Type`:
+
+```
+public static byte[] Encode(SetItemDef def, int value) => def.Type switch
+{
+    "toggle" => new[] { (byte)(value != 0 ? 1 : 0) },
+    "enum"   => new[] { (byte)Math.Clamp(value, 0, 255) },
+    "signed" => new[] { (byte)Math.Clamp(value + 5, 0, 10) }, // -5..+5 => 00..10
+    "level"  => BcdCodec.EncodeLevel(Math.Clamp(value, 0, 255)),
+    _        => throw new InvalidOperationException($"Item {def.Item} ({def.Type}) is not writable."),
+};
+```
+
+`Decode` is the exact inverse and is deliberately defensive — it returns `null` when the reply bytes don't fit the item's type, rather than guessing. The 'pair' type gets its own `EncodePair`/`DecodePair` using plain 2-digit BCD, because a pair carries two fields (byte 0 = field A, byte 1 = field B) in one command, such as a receive filter's HPF and LPF edges. A `SetItemDef.Editable` helper gates which types the UI will even try to write: it is true only when the item is not read-only, not deferred, and one of `toggle`, `enum`, `signed`, `level`, or `pair`.
+
+> **Jargon, in plain words** — **Coercion** here just means converting the operator's simple value (an on/off, a choice number, a percentage) into the exact bytes the radio wants, and back. **BCD** (binary-coded decimal) stores each decimal digit in its own nibble, so the decimal 20 is the byte `0x20` — the format Icom uses for levels and the pair fields. **enum** is a fixed list of named choices; **signed** is a small ±value trim.
+
+
+## The Generic Frame Pair
+
+The actual bytes are assembled by two tiny, generic methods in `CivFrameBuilder`. They know nothing about any particular item — they just lay an item number and an optional value into the `1A 05` envelope:
+
+```
+public byte[] SetMenuItem(byte itemHi, byte itemLo, params byte[] data)
+{
+    var d = new byte[2 + data.Length];
+    d[0] = itemHi;
+    d[1] = itemLo;
+    data.CopyTo(d, 2);
+    return Build(CivCommands.MemorySetMenu, CivCommands.GpsSetSub, d);
+}
+
+public byte[] ReadMenuItem(byte itemHi, byte itemLo) =>
+    Build(CivCommands.MemorySetMenu, CivCommands.GpsSetSub, new[] { itemHi, itemLo });
+```
+
+Everything else is a special case of these two. The clock writer `SetTimeSetItem(itemHi, itemLo, data)` simply forwards to `SetMenuItem`, and the GPS/D-PRS writers (`BuildGpsSet`) are the same frame with a fixed high byte of `0x02`. One envelope, reused everywhere — which means the SET-menu logic benefits from the same framing and checksum code the rest of the engine already trusts.
+
+
+## Reading Back and Caching
+
+On the `RigModel` side, `Transceiver` stays type-agnostic: it holds the raw value bytes of every set item in a dictionary keyed by the (item hi, item lo) number, and exposes a read-only view plus a `SetItemChanged` event.
+
+```
+// Raw value bytes of SET-menu items (command 1A 05), keyed by the (item hi,
+// item lo) number. Type-agnostic here — the RadioMenuCatalog (Services) coerces
+// value<->bytes by the item's catalog type.
+private readonly Dictionary<(byte Hi, byte Lo), byte[]> _setItems = new();
+```
+
+`SetSetItemAsync(hi, lo, value)` writes the frame, caches the value, and raises `SetItemChanged`; `ReadSetItemAsync(hi, lo)` just asks, and the reply flows through the normal parse path. In `ApplyFrame`, a `1A 05` read-back or echo (`SubCommand == GpsSetSub`, at least three data bytes) is caught generically, the value is cached under its (hi, lo), and the same event fires — so a change made on the radio's front panel updates the screen exactly like one made from the computer. The write method's comment underlines a safety fact worth keeping: 'None of the SET items key the radio.' Changing a preference can never put the transmitter on the air.
+
+
+## Turning Items Into Editors
+
+Layer 4 closes the loop. `RadioMenuViewModel` walks the catalog and builds one editor view-model per item, chosen by the same `Type` string the catalog uses:
+
+```
+SetItemViewModel? vm = def.Type switch
+{
+    "toggle" => new ToggleItemViewModel(tx, def),
+    "enum"   => new EnumItemViewModel(tx, def),
+    "signed" => new SignedItemViewModel(tx, def),
+    "level"  => new LevelItemViewModel(tx, def),
+    "pair"   => new PairItemViewModel(tx, def),
+    ...
+};
+```
+
+A toggle becomes a `ToggleButton`, an enum a `ComboBox` of its code→label options, a signed item a small slider with a ±readout, a level a 0–100% slider, and a pair two combo boxes writing one two-byte command. Each editor calls `RadioMenuCatalog.Encode`/`Decode` for its item, so the typing rules live in exactly one place and the UI never hand-rolls byte math. Add a well-typed row to the JSON and the right control appears with no new UI code.
+
+
+## Why Per-Model Catalogs
+
+There are three catalog files rather than one because the three radios number their items differently, even where the item means the same thing. The clock is the clearest example — the same 'set the date' preference lives at different item numbers on each radio:
+
+```
+// The clock item numbers differ per radio (IC-7300 00 94/95/96,
+// IC-7300MK2 01 32/33/36, IC-705 01 65/66/70) so the model-aware
+// Transceiver passes the item bytes in; the data-byte formats are identical.
+```
+
+This is why the catalog, not the code, is the source of truth: the shared behavior (the `1A 05` frame, the value formats) is coded once, while the per-model facts (which item number, which choices, which range) are pure data. Loading the right file for the model is the only model-specific decision the code makes.
+
+
+## Grounding the Data With Two Tools
+
+The catalog is only as trustworthy as its data, and the data starts life as tables inside Icom's CI-V reference PDFs — exactly the kind of multi-column, sectioned source that extraction tools silently corrupt. The project learned this the hard way: an earlier single-tool pass shipped the IC-705 'Tone Control' block with 18 items missing and 10 mislabeled, and it looked perfectly self-consistent. So the regeneration pipeline (documented under `docs/internal/reference/setitems-extract/`) extracts with two deliberately different tools and refuses to write a catalog unless they agree:
+
+| Stage | Tool | What it does (different blind spots) |
+| --- | --- | --- |
+| Tool A | pdfplumber (pdfminer) | Reads ruled-grid cells, cropped one column at a time |
+| Tool B | PyMuPDF / fitz (MuPDF) | Clusters words by x/y geometry — ignores ruled lines |
+| Cross-check | crosscheck.py | Fails on ANY code-level disagreement; the rendered page breaks a tie |
+| Validate | validate_catalog.py | Asserts contiguity (a gap = a dropped row), count, no dupes, per-type fields, name-in-raw |
+
+Because the two extractors use a different library and a different underlying method, an error that fools one is caught by the other, and the structural invariants fail loudly on the whole class of extraction bug. A further by-hand check diffs the three radios' types against each other — items that share one CI-V command set must type the same — which is how two subtle clock/NTP mis-types were caught (a Time item typed as `level` instead of `time`, an NTP address typed as `date` instead of `text`) that round-trip tests and the structural validator alone could not see.
+
+> **Jargon, in plain words** — **Contiguity** means the item numbers run with no gaps — so a missing row shows up as a hole and fails the check, instead of quietly vanishing. **Invariant** is a rule the result must always satisfy (no duplicates, the count matches the manual's own total). **Blind spot** is a mistake a tool cannot catch about itself; using two tools whose blind spots differ is how you catch what either one alone would miss.
+
+
+## What the Generic Path Does Not Cover
+
+The pipeline itself needs the PDFs, so it does not run in CI — but the same structural invariants do run on every pull request, via `RadioMenuCatalogValidationTests` against the committed JSON, so a dropped, duplicated, or mis-typed item fails the build. That is the standing guard. One honesty note for maintainers: the catalog also carries a few items typed `time`, `date`, or `text` (the radio clock, the NTP server address). Those are NOT handled by the generic `Encode`/`Decode` or the editor switch above — `Encode` throws for any type outside the five editable kinds. The clock is driven instead by the dedicated `SetTimeSetItem` path (its own feature and chapter), reusing the very same `1A 05` frame. The catalog grounds those items' numbers and formats; the generic Radio Menu screen simply leaves their editing to the purpose-built screen.
+
+> **Why it matters** — A few hundred preferences across three radios is precisely the kind of surface where hand-written code rots — a wrong item number or a mislabeled choice sends a correct-looking CI-V frame to the wrong radio setting, and nobody notices until hardware disagrees. Making the menu data-driven collapses hundreds of would-be code paths into one generic frame plus one typing table, and grounding the data with two independent tools plus loud invariants turns 'the table looks right' into 'two different extractors agree and the structure checks out.'
+
+> **Design takeaways** — One command (`1A 05`) addresses the whole SET menu, so one generic read/write frame pair drives every item. The per-model JSON catalog is the single source of truth; `RadioMenuCatalog` is the one place that knows an item's type; the Transceiver stays type-agnostic; and the UI builds its editors straight off the type. Adding or fixing a preference is a grounded JSON edit, not a code change — and the grounding discipline (two tools must agree, invariants must hold) is part of the data, not an afterthought.
+
+> **Maintainer's rule** — Never hand-type a catalog row from memory or hand-edit the committed JSON to 'fix' an item. Re-run the two-tool extraction pipeline against the real CI-V reference PDFs; if the two extractors disagree or the validator fails, it will refuse to write — fix the source of the disagreement, don't override it. Keep the Transceiver type-agnostic and keep all value⇄bytes coercion in `RadioMenuCatalog`, so the one place that knows an item's type stays the one place. And remember item numbers differ per radio: a change proven on the IC-705 is not proven on the IC-7300 or MK2 until its own catalog is re-grounded.
+
+
+# 17. More Digital Modes: PSK, MT63, Feld-Hell, SSTV, WSPR
+
+*The rest of the sound-card modes — all built on Chapter 7's split of a DSP front end from a pure back end, with every interop-critical constant copied verbatim from a reference modem rather than guessed.*
+
+> **What this is / What it's for** — Chapter 7 covered CW and RTTY. This chapter covers the rest of the digital modes IcomRigControl generates and decodes from the USB sound card: PSK31/63/125 and QPSK31, MT63, Feld-Hell, SSTV, and WSPR. It explains how they all reuse Chapter 7's two-stage shape and its modulator-mirror round-trip tests, why every byte of their wire format is copied verbatim from a known-good reference implementation, and the extra machinery the harder modes need to lock onto a real off-air signal.
+
+> **In one sentence** — Each mode is still a DSP front end feeding a pure back end, but these modes add forward error correction, differential and four-phase keying, and real blind acquisition — and in every one of them the constants that have to match the rest of the ham world are lifted straight from fldigi or WSJT-X, never reconstructed from memory.
+
+
+## Where This Builds on CW & RTTY
+
+The previous chapter established the pattern: the radio does not hand you a decode over CI-V, so every mode decodes the receive audio itself; and each mode splits into a stateful DSP front end and a pure, audio-free back end so the hard logic can be tested without a sound card. That idea carries straight into this chapter. The twist is that these modes are harder, so each one adds something: a variable-length alphabet (PSK), forward error correction (MT63, QPSK, WSPR), or a two-dimensional raster (Feld-Hell, SSTV). The Goertzel tone measurement from Chapter 6 is still the shared workhorse underneath all of them.
+
+The same testing discipline carries over too. Every mode here ships a modulator whose real job, like the CW and RTTY modulators, is to make the decoder provable offline: modulate a known message, decode it back, assert a match at several sample rates. The modulators are listed in the project as existing 'purely so a test can modulate known text, decode it back, and assert a match.' That round-trip is the backbone of this chapter's confidence.
+
+
+## Never Guess a Wire Constant
+
+There is one discipline these modes lean on even harder than CW and RTTY did, and it is worth stating on its own because it shows up in every file below. A mode only interoperates if its wire format matches the rest of the world bit-for-bit. A Varicode table, a Walsh sign convention, an interleave pattern, a convolutional polynomial, an SSTV timing — if any of these is subtly wrong, the mode round-trips cleanly against its own modulator and still fails to decode a single real signal from another program. So these values are never reconstructed from a textbook or from memory; they are transcribed verbatim from a reference modem's own source and the file says exactly which one.
+
+> **Jargon, in plain words** — **Wire constant** here means any value that two different programs must agree on to talk — a code table, a tone spacing, a bit ordering. **Verbatim** means copied character-for-character from the reference source, not retyped from a description of it. **fldigi** and **WSJT-X** are the de-facto open-source reference programs for these modes; their source is the ground truth.
+
+The reference sources used, named in the files: PSK's Varicode and QPSK convolutional table come from the G3PLX/psk31lx data and the ARRL PSK31 specification; MT63's Walsh transform, symbol shape, and interleave patterns from Pawel Jalocha SP9VRC's code as carried in fldigi; Feld-Hell's font and timing from fldigi's Feld7x7-14.cxx and feld.cxx; SSTV's timing and color from JL Barber N7CXI's Dayton 2000 spec; WSPR's encoder, sync vector, and Fano decoder from the WSJT-X / KA9Q source. Each is wherever possible cross-checked a second, independent way before it is trusted.
+
+
+## PSK31: The Varicode Alphabet
+
+PSK31 sends text in Varicode, a variable-length alphabet designed so the most common letters get the shortest codes (space is '1', 'e' is '11', 't' is '101'). The clever part is a rule that makes framing free: every code starts and ends with '1' and never contains two consecutive zeros, so a bare '00' can only ever occur between characters. The receiver re-synchronizes on every '00' because that pattern cannot appear inside a character. `PskVaricode` holds the table and the comment makes the no-guessing rule explicit:
+
+```
+// the table below is the G3PLX PSK31 alphabet taken verbatim from the
+// psk31lx package's psk31.cod data file and cross-checked character-for-
+// character against the Wikipedia "Varicode" article for ASCII 0-127 — the
+// two agreed on every entry. ... Do NOT "tidy" these bit strings.
+```
+
+Decoding is a `BitDecoder` with one-bit lookahead: it feeds bits in and, when it sees the '0' of a possible delimiter followed by another '0', it ends the current character and looks it up. A noise guard clears the buffer if a 'character' ever exceeds the longest legal code, so a burst of static cannot run away. The on-air modulation is differential BPSK: the idle line is a stream of zeros, each '0' bit flips the carrier 180 degrees and each '1' holds it, and a raised-cosine pulse glides the amplitude through zero at every reversal — which is what makes PSK31 only ~31 Hz wide.
+
+
+## QPSK: Error Correction on Four Phases
+
+QPSK31 runs at the same 31.25 baud and the same Varicode, but instead of a two-state 0/180 reversal it applies one of four phase shifts per symbol, chosen by a rate-1/2, constraint-length-5 convolutional code. That redundancy lets a Viterbi decoder correct errors, so QPSK31 copies better in noise — at the cost of being sideband-sensitive (it cannot be read 'upside down' the way BPSK can). `PskConvolutionalCode` holds the ARRL spec's phase table verbatim, including a pointed warning about the spec itself:
+
+```
+// NOTE: the spec's own worked example prints "90" in two places where this
+// table says -90 (a dropped minus sign in the example, not the table); the
+// table is authoritative — do NOT "correct" it to match that example.
+```
+
+> **Jargon, in plain words** — A **convolutional code** turns each input bit into output symbols that also depend on the few bits before it, spreading information so errors can be reconstructed. A **Viterbi decoder** finds the most likely original sequence by tracking the best path to each encoder state. **Soft-decision** means the decoder is fed a confidence (an angle, a correlation) rather than a hard 0/1, which decodes better.
+
+`QpskViterbi` is a 16-state soft-decision Viterbi that reads the differential phase vector per symbol and emits a bit delayed by a fixed traceback depth. One subtle bug is recorded directly in its comment and is exactly the kind of off-by-one that silently corrupts every message: the traceback must descend one more edge than the lag, or it drops the first bit and shifts the whole stream.
+
+```
+// Descend _depth+1 edges so the final read lands on edge (_t - _depth) — the
+// bit we are emitting this step. Reading only _depth edges would return edge
+// (_t - _depth + 1), dropping the very first bit and shifting the whole stream.
+```
+
+The decoder also needed a DSP change the project flags as 'do NOT revert.' BPSK uses a full-symbol boxcar matched filter, but QPSK's plus/minus-90-degree steps make the pulse-shaped carrier glide across a symbol, so a full-symbol average smears every symbol to the halfway angle (measured, not assumed). QPSK instead samples a short centered boxcar at the pulse's stationary center. The automatic frequency control differs too: BPSK squares the differential to remove its two data phases, QPSK raises it to the fourth power to remove all four — which halves the pull-in range, so the operator must tune closer.
+
+
+## MT63: Spreading With the Walsh Transform
+
+MT63 is the rugged EMCOMM text mode: 64 differential-BPSK tones spread across the bandwidth, with each character smeared over all 64 carriers by an inverse Walsh-Hadamard transform and then time-interleaved over 32 or 64 symbols. The point is that a burst of interference or a few lost carriers only nicks each character instead of destroying it. The Walsh transform and its specific, non-obvious sign convention are copied verbatim from Jalocha's fldigi code, with a warning not to replace it with the symmetric textbook butterfly:
+
+```
+// Note the specific, non-obvious sign convention — the forward transform
+// computes (bit2 - bit1) in its second output, the inverse (bit1 - bit2) —
+// which MUST be kept exactly ... Do NOT "tidy" these into the textbook
+// symmetric butterfly.
+```
+
+`Mt63Data` also carries the 512-point Nyquist symbol shape, the two interleave patterns ({4,5,6,7} repeated for short, {1..63,0} for long), and the raw symbol-timing constants (`SymbolLen = 512`, `SymbolSepar = 200`, `DataCarriers = 64`), each annotated with its source file in symbol.dat. `Mt63Encoder` and `Mt63Decoder` are faithful ports of Jalocha's block interleaver and Walsh decoder. The modulator is a direct physical synthesis of 64 staggered (offset-QAM) DBPSK tones rather than fldigi's FFT comb, but it is documented to 'produce the same on-air signal.'
+
+
+## Two Receivers Per Mode: Known-Timing vs. Blind
+
+Here is the structural idea that separates these modes from CW and RTTY, and it is worth understanding before reading MT63, SSTV, or WSPR. Each of those modes ships two things that sound like the same job but are not. A known-timing demodulator assumes the signal is already perfectly aligned (sync at sample 0, shared clock, nominal frequency) and simply walks the modulator's timeline in reverse. A separate blind-acquisition receiver takes a real off-air recording that starts at an arbitrary time, on a clock you do not share, a few Hz off tune, and has to recover timing and frequency from the audio itself before any decode can run.
+
+| Mode | Known-timing demod (round-trip half) | Blind-acquisition receiver (off-air) |
+| --- | --- | --- |
+| MT63 | Mt63Demodulator — shared clock | Mt63Receiver — timing + offset search |
+| SSTV | SstvDemodulator — sync at sample 0 | SstvReceiver + SstvVisDecoder |
+| WSPR | (modulator mirror in tests) | WsprReceiver — dt/df sync search |
+
+The known-timing demodulator is deliberately the decode half of the round-trip test — it proves the transmit timing and mapping are correct with nothing to acquire — and it is 'the core a real receiver will wrap.' The acquisition layer is the genuinely new engineering, and it is where the subtle bugs live. `Mt63Demodulator`'s comment states the division plainly: it 'does NOT do carrier/symbol-timing acquisition — that (the full off-air receiver, with a frequency scan and timing recovery) is a separate later phase.'
+
+
+## The MT63 Stream-Absolute-Phase Bug
+
+`Mt63Receiver` acquires in three steps: find signal onset by block RMS (so leading silence cannot drag the estimate), find the symbol grid by a matched-filter energy search whose in-bin energy peaks at alignment, and find the carrier offset by squaring the differentials to remove the data phase. A coherence gate then rejects noise: with the frequency corrected the differential is near-real, so the ratio of real energy to total energy is about 1 for a real MT63 signal and about 0.5 for silence, and anything below 0.6 is refused.
+
+> **The bug worth remembering** — A live capture trims its buffer between symbols. The matched correlation's oscillator phase must therefore be referenced to stream-absolute time, not the buffer index — because the differential-BPSK detection only cancels a CONSTANT per-carrier phase, a buffer-relative phase picks up a spurious rotation across every trim boundary and garbles the symbols straddling it. The fix is an `_absBase` (total samples trimmed) folded into the oscillator's starting phase. Feld-Hell is immune to this exact hazard because it measures a Goertzel MAGNITUDE, which has no differential to corrupt — a useful contrast that tells you when the trap applies.
+
+The comment at the correlation routine records the lesson so a future maintainer does not reintroduce it: 'Reference the carrier phase to stream-absolute time (buffer index + absOffset), so trimming the buffer between symbols does not rotate the differential.' Once locked, the receiver is a plain streaming decoder that reuses the exact differential-BPSK maths of the transmit round-trip and feeds soft carrier values to the untouched `Mt63Decoder`. It honestly documents that it locks once and holds — no steady-state clock or AFC re-tracking yet.
+
+
+## Feld-Hell: A Picture, Not a Decoder
+
+Feld-Hell is the odd one out, and understanding why is instructive. It is a fuzzy facsimile mode: each character is painted as a 14-row dot raster, scanned one column at a time, on-off-keying a single tone. There is no character encoder and no error correction — a human reads the letters off a scrolling raster. So 'receive' is not a blind acquisition problem at all. `FeldHellReceiver` just measures the tone energy in each 1/245-second pixel slot with a single-bin Goertzel, AGC-normalizes it to an intensity, and streams pixels out for the UI to stack into a 14-row-tall scrolling display.
+
+What is interop-critical is therefore only the timing and geometry, not the glyph shapes. `FeldHellProfile` grounds those on fldigi: 17.5 columns per second, 14 rows per column, so 245 pixels per second (the Feld-Hell '245 baud'), with ~4 ms raised-cosine pixel edges. The font in `FeldHellFont` is fldigi's Feld7x7-14.cxx table transcribed verbatim and 'mechanically diffed against source,' but the comment is careful that the shapes are a sender's choice, not a wire constant: the receiver draws whatever pixels arrive. The AGC is a decaying peak over a slow floor, so a long run of 'on' or 'off' pixels cannot permanently re-bias the threshold.
+
+
+## SSTV: VIS Auto-Detect and Per-Line Snapping
+
+SSTV sends a still image as tones, and the receiver must first learn which mode it is. `SstvVisDecoder` finds the VIS (Vertical Interval Signaling) header the sender prepends — a sustained 1900 Hz leader, then a 7-bit code read at fixed offsets, even-parity checked — and returns both the mode and the sample where the first scan line starts, so the mode is auto-detected rather than told. Its timing and the 1500 Hz black / 2300 Hz white color mapping in `SstvColor` are grounded verbatim on N7CXI's Dayton 2000 spec, including the exact per-byte constant:
+
+```
+/// 800 Hz span / 255 steps = 3.1372549 Hz per color byte (the spec's constant).
+public const double HzPerByte = 3.1372549;
+```
+
+`SstvReceiver` then decodes with per-line sync snapping: each scan line is re-aligned to its own 1200 Hz sync pulse, whose position is read generically from that mode's own element timeline (`SstvMode.Line`) rather than hard-coded, so Martin and Robot line-leading sync and Scottie mid-line sync are all handled the same way. It decodes incrementally — returning how many lines the audio so far covered — so a live display can paint the image as it scrolls in. The honest limitation is stated in the file: within-line 'slant' from a sample-rate mismatch is not corrected yet, because per-line snapping re-zeros at each sync but a clock mismatch still shears a line.
+
+
+## WSPR: Why Viterbi Is Impossible
+
+WSPR is a weak-signal beacon: it sends a fixed message (callsign + 4-character grid + power in dBm) as 162 four-FSK symbols over ~110.6 seconds, aligned to an even UTC minute, so monitors worldwide can map live propagation. `WsprEncoder` builds the symbols through a constraint-length-32, rate-1/2 convolutional code with the Layland-Lushbaugh polynomials, a bit-reversal interleave, and the fixed 162-bit pr3 sync vector — all copied from the WSJT-X source and verified independently against published packed values (9H1SIX → 67152074) and a full end-to-end vector, not merely self-consistent.
+
+> **Jargon, in plain words** — **Constraint length (K)** is how many past bits each output depends on; the encoder has 2^(K-1) states. A **Viterbi decoder** must track every state, so its cost explodes with K. A **Fano sequential decoder** instead walks the code tree depth-first, tightening and relaxing a running threshold, so it normally visits only a handful of paths — the only tractable option at very large K.
+
+That large K is the whole reason WSPR's receive side looks different. `WsprFanoDecoder`'s comment makes the constraint concrete: 'At K=32 the encoder has 2^31 states, so a Viterbi decoder is impossible; WSPR (like every K=32 FEC) uses the Fano sequential decoder.' It is ported faithfully from KA9Q/K1JT's fano.c, which is license-compatible because this project is GPLv3. `WsprReceiver` ties it together: a sync search over time and frequency, a four-FSK soft demod, de-interleave (guaranteed to invert the encoder's permutation because it is built from the same bit-reversal walk), Fano-decode, then a re-encode confidence gate — because WSPR carries no CRC, the decoder re-encodes its own answer and counts symbol disagreements so pure noise cannot produce a false spot.
+
+> **Why it matters** — These modes are where 'seems to copy' is most dangerous. A decoder that round-trips its own modulator perfectly can still be wrong on the air if one wire constant was retyped instead of copied, or if a blind-acquisition receiver mishandles a buffer trim. The project's answer is two-layered: copy every interop constant verbatim and name the source, and separate the known-timing core (proven by round-trip) from the acquisition layer (where the real-world bugs are), so each half can be reasoned about and tested on its own.
+
+> **Design takeaways** — Everything in this chapter reuses Chapter 7: a Goertzel DSP front end, a pure back end, and a modulator mirror for offline round-trip proof. On top of that, the harder modes add forward error correction (Walsh spreading, convolutional codes + Viterbi, Fano for K=32), and each ships a known-timing demodulator plus a separate blind-acquisition receiver. The recurring failure mode is a mis-copied wire constant or a phase/timing reference that breaks when a live buffer is trimmed — both guarded by grounding and by validation against independent reference vectors.
+
+> **Maintainer's rule** — Never retype a wire constant — a Varicode entry, a Walsh sign, an interleave pattern, a polynomial, an SSTV timing — from memory or a textbook; copy it from the named reference source and cross-check it a second way, because a wrong value round-trips against your own modulator and still fails on the air. Keep the known-timing demodulator as the round-trip's provable core and put acquisition in the separate receiver. And when a blind receiver trims its live buffer, reference every phase to stream-absolute time (the MT63 `_absBase` lesson) or a differential detector will silently garble the symbols at each trim boundary.
+
+
+# 18. Satellite Tracking & Doppler
+
+*Predicting amateur-satellite passes and auto-correcting Doppler from first principles — a hand-ported, sub-meter-verified orbital propagator feeding pure look-angle geometry, with the honest edges (deep space, stale elements, receive-only tuning) drawn in.*
+
+> **What this is / What it's for** — IcomRigControl predicts when amateur satellites pass over the operator, where to point in the sky, and — while a pass is in progress — how to retune the radio continuously so Doppler shift does not drag the signal out of the passband. This chapter explains the orbital math behind that: a two-line-element parser, a hand-ported SGP4 propagator, observer look-angle geometry, a pass finder, a curated satellite catalog, and the Doppler auto-tune that ties them together. Everything lives in IcomRigControl.Services/Satellites/ and is pure computation — no timer, no UI, no radio — so all of it is unit-testable.
+
+> **In one sentence** — A TLE (two-line element set) feeds a near-earth SGP4 propagator that is verified against the official reference vectors to sub-meter accuracy; the resulting position is turned into az/el/range and range-rate, and range-rate becomes the Doppler correction that retunes the receiver — which is all it ever does, because Doppler auto-tune is receive-only by design.
+
+
+## Why We Ported SGP4 Instead of Taking a Dependency
+
+Orbital prediction is a solved problem: the SGP4 model and its reference code are decades old and freely published. The maintainer's choice here was not whether to invent new math but whether to take a ready-made orbital NuGet package or port the reference algorithm into the project by hand. The project took the port. The whole satellite subsystem adds no new NuGet dependency — a deliberate goal recorded in the project notes — so it runs unchanged on every target including the Raspberry Pi, with no third-party library to track, pin, or have abandoned underneath it.
+
+The cost of that choice is that the orbital math is now ours to get right, which is exactly why the verification discipline below is not optional. The source comment on the propagator states the provenance plainly: it is 'Ported faithfully from the Vallado / python-sgp4 reference implementation (sgp4init + sgp4 + _initl), WGS72 gravity constants.'
+
+> **Jargon, in plain words** — A **TLE** (two-line element set) is the standard text format NORAD and Celestrak publish an orbit in — two 69-character lines of numbers. **SGP4** (Simplified General Perturbations 4) is the matching math model that turns a TLE plus a time into a position and velocity. **LEO** is low-earth orbit. **Doppler shift** is the frequency change caused by the satellite moving toward or away from you — the same effect that raises and lowers a passing siren's pitch.
+
+
+## The TLE Parser and the Near-Earth Gate
+
+`Tle` is a pure parser (no I/O, no guessing). `Tle.Parse` reads the two element lines by their rigid fixed-column positions — satellite number, epoch, inclination, eccentricity, and the rest — converting angles to radians and mean motion to radians per minute, the units SGP4 wants. Two corners of the format need care and get it: the two-digit epoch year is windowed (`epochYear2 < 57 ? 2000 + ... : 1900 + ...`), and the implied-decimal exponent fields (the B* drag term) go through a dedicated `ParseExp` that reconstructs values like ' 28098-4' into 0.28098×10⁻⁴. The epoch is also converted to a Julian date using Vallado's `Jday` so later time math is a simple subtraction.
+
+The parser also computes the orbital period and exposes the gate the rest of the system leans on:
+
+```
+public double PeriodMinutes => MeanMotionRevPerDay > 0 ? 1440.0 / MeanMotionRevPerDay : double.PositiveInfinity;
+
+/// True for a deep-space orbit (period >= 225 minutes)...
+public bool IsDeepSpace => PeriodMinutes >= 225.0;
+```
+
+The 225-minute line is the standard SGP4/SDP4 boundary: below it an orbit is 'near-earth' and the plain SGP4 path is valid; at or above it the orbit needs the deep-space companion model. The parser does not reject a deep-space TLE itself — it only flags it — so the file can still be read and listed; the refusal happens one layer up, where it belongs.
+
+
+## The Propagator and Its Sub-Meter Verification
+
+`Sgp4Propagator` is the near-earth SGP4 itself. Its constructor runs the reference `_initl` and `sgp4init` steps once — de-Kozai-ing the mean motion, deriving the semi-major axis, and precomputing the secular and drag constants (`_cc1`, `_cc4`, `_d2`…`_d4`, the `t*cof` terms, and so on) — using the WGS72 gravity constants (`Mu = 398600.8`, `RadiusEarthKm = 6378.135`, `J2`, `J3`, `J4`). `Propagate(tsinceMinutes)` then does the per-time work: secular update, Kepler's equation solved by the reference's Newton iteration, long- and short-period periodics, and finally a TEME position and velocity in km and km/s.
+
+> **Jargon, in plain words** — **TEME** (True Equator, Mean Equinox) is the inertial coordinate frame SGP4 outputs — an x/y/z frame centered on the earth that does not rotate with it. **WGS72** is the earth-shape/gravity model SGP4 was built against; using it (not the newer WGS84) keeps the port numerically identical to the reference. **De-Kozai** is a small correction to the published mean motion that SGP4 requires before use. **Kepler's equation** relates where a body is on its ellipse to time; it has no closed-form solution, so it is solved by iteration.
+
+This is the never-guess rule applied to orbital mechanics. A port that merely looks right is worthless; the test suite proves it against ground truth. From the class comment: 'Verified against the official SGP4-VER test vectors (sats 00005, 06251, 28057) in the test suite, matching the reference position to sub-meter and velocity to mm/s.' Those three satellites are the standard verification cases (a high-eccentricity orbit, a moderate-drag orbit, and a sun-synchronous LEO), and SGP4-VER is the reference implementation's own published expected output. Matching it to under a meter is the difference between 'we think the math is right' and 'the math reproduces the reference exactly.'
+
+
+## Why Deep Space Is Rejected, Not Guessed
+
+The deep-space companion model (SDP4) is a large, separate algorithm, and this project does not implement it. The crucial decision is what to do when a deep-space TLE arrives: the propagator refuses rather than running near-earth SGP4 on an orbit it was never valid for. The constructor is blunt about it:
+
+```
+if (tle.IsDeepSpace)
+    throw new NotSupportedException(
+        $"'{tle.Name}' is a deep-space orbit (period {tle.PeriodMinutes:F0} min >= 225). " +
+        "This propagator implements near-earth SGP4 only.");
+```
+
+Running the near-earth path on a deep-space orbit would not crash — it would return plausible-looking but wrong numbers, which is the worst possible failure for a tool whose job is to point a radio at the right patch of sky. A loud `NotSupportedException` is the honest alternative. The practical cost is nearly zero: essentially every workable amateur satellite is LEO, and the deliberately excluded cases (such as the geostationary QO-100) are out of an IC-705's reach anyway.
+
+
+## Observer Math: Look Angles and Doppler
+
+`SatelliteObserver` is pure geometry that turns a TEME state into what the operator actually needs. `Observe` places the ground observer in the same inertial frame (on the WGS72 oblate earth, including a velocity term from earth rotation), forms the range vector from observer to satellite, and resolves it into topocentric south-east-zenith components to read off azimuth, elevation, and slant range. The transform follows T.S. Kelso's 'Computing Satellite Look Angles' (Celestrak). It also computes range-rate — the speed along the line of sight — which is the one number Doppler needs:
+
+```
+double rangeRate = (rx * rvx + ry * rvy + rz * rvz) / range;
+```
+
+Positive range-rate means the satellite is receding, which lowers the received frequency. The Doppler helpers turn that into tuning: `DownlinkTuneHz` gives what to set the receiver to (the satellite's transmitter is fixed; Doppler just moves where you hear it), `UplinkTuneHz` gives what to transmit so the satellite receives on its fixed input, and `DopplerShiftHz` reports the raw shift. `SubPoint` additionally converts the ECI position back to a geodetic lat/lon beneath the satellite (plus height) for a ground-track map, and `FootprintRadiusDeg` gives the visibility-circle radius.
+
+> **Jargon, in plain words** — **Azimuth** is compass bearing (0° = north, clockwise); **elevation** is angle above the horizon (above 0° means the satellite is up and workable). **Slant range** is the straight-line distance to the satellite. **Range-rate** is how fast that distance is changing — the component of velocity along the line of sight — and it alone sets the Doppler shift. **Sub-satellite point** is the spot on the ground directly beneath the satellite.
+
+
+## Finding Passes: Scan Then Refine
+
+`PassPredictor.FindPasses` answers 'when is it next overhead, and how high does it get?' It uses the classic two-phase approach: a cheap coarse scan to bracket an event, then an accurate refine inside the bracket. It steps the propagator forward (30 s by default, which 'reliably catches LEO passes'), watches elevation cross zero upward to detect acquisition of signal (AOS), walks forward to find the setting crossing (LOS), and refines each horizon crossing by bisection and the elevation peak by a golden-section search.
+
+One design detail is worth preserving: the predictor only emits a fully-bounded pass. If a satellite is still above the horizon when the search window ends, the code stops rather than reporting a truncated pass with a fabricated LOS time:
+
+```
+// Only report a fully-bounded pass. If the satellite is still above the
+// horizon at the window end, the pass is incomplete...
+if (!foundLos)
+    break;
+```
+
+Refusing to report a half-known pass is the same honesty discipline as the deep-space rejection, at the pass level: better to tell the caller to widen the window than to hand back a LOS time that is really just 'the window ran out.'
+
+
+## The Curated Catalog and the AO-7/AO-73 Bug
+
+`SatelliteCatalog.All` is a hand-maintained list of currently-active amateur satellites an IC-705 can actually work — FM voice (SO-50, AO-91, the ISS FM repeater, …), inverting linear transponders (RS-44, FO-29, AO-7, AO-73, …), and the ISS APRS digipeater — each with its uplink/downlink frequencies, modes, and access tone. The class comment records that the frequencies are 'GROUNDED on AMSAT's live frequency pages … NOT guessed (never-guess rule).' The orbital math works for any satellite given a TLE; the catalog is just the set worth presenting for operating.
+
+Each entry carries `MatchTokens` — substrings used to pair the catalog entry with a Celestrak TLE by its name line. That pairing is where a real bug lived, and the fix is instructive. Celestrak names AO-7 'OSCAR 7 (AO-7)'. A naive token of 'AO-7' is a substring of 'AO-73', so AO-7's tokens would shadow AO-73 and mis-assign its orbit. A test caught it; the comment documents the fix in place:
+
+```
+// Celestrak names it "OSCAR 7 (AO-7)"; match on "OSCAR 7" / "(AO-7)" so the bare
+// token "AO-7" cannot shadow "AO-73" (a substring collision caught in testing).
+new AmateurSatellite("AO-7 (Mode B)", "AMSAT-OSCAR 7", new[] { "OSCAR 7", "(AO-7)" },
+```
+
+> **Why it matters** — A substring match is seductively simple and silently wrong: 'AO-7' matching 'AO-73' produces no error, just a satellite tracked against the wrong orbit — pointing the radio at empty sky. The only reason it was caught is a test that asserted each catalog entry resolves to its own distinct TLE. Matching real-world identifiers (callsigns, catalog names, prefixes) is a recurring trap where 'contains' quietly over-matches; the defense is a test that pins the exact pairing, not a careful reading.
+
+
+## TLE Fetch and the Import Fallback
+
+`TleStore` holds the element sets and keeps them loadable even with no internet. It mirrors the project's `CtyService` posture exactly: Import (a file already on disk) is the always-works path, and Download is best-effort with a clear manual-import fallback. `DownloadLatestAsync` fetches Celestrak's amateur group, guards against getting an HTML error page instead of elements, caches it, and on any failure returns a message telling the operator to download the file by hand and Import it — it never throws out of its public methods. `Apply` parses both the three-line (name + two lines) and bare two-line forms, skipping malformed entries into a warnings list rather than failing the whole file.
+
+> **Maintainer's rule** — TLEs go stale. The source comment warns that 'a tracker fed a month-old TLE will point at the wrong patch of sky,' and `TleStore` exposes `CacheAgeUtc` precisely so the UI can nag for a refresh. Never treat a cached TLE as permanently valid, and never silence a download failure into a stale-cache success — surface the age and the failure so the operator knows the prediction may be pointing at yesterday's orbit.
+
+
+## Receive-Only Doppler Auto-Tune
+
+`SatelliteTracker` ties a catalog entry, its current TLE, and the observer into one object and produces a `SatelliteTrackSample` per tick — look angle plus the Doppler-corrected downlink and uplink frequencies — computed in one place 'so the UI stays dumb.' Its constructor builds the propagator, which means a deep-space TLE's `NotSupportedException` surfaces here too. The downlink and uplink corrections move in opposite directions, which is exactly why full-duplex satellite work corrects each independently.
+
+The single most important safety property is stated in the project notes and honored in the code: Doppler auto-tune is receive-only by design. It tunes the downlink and sets the mode through a pass; it never keys the transmitter. The uplink-corrected frequency is computed and shown as a readout for the operator to use manually, so the whole feature can only ever change the receiver — the radio's transmit-inhibit and SWR-guard logic is never even in question here. An azimuth/elevation rotator auto-tracker is a documented future follow-on built on this same orbital core, deliberately parked until real rotator hardware is available to test against.
+
+> **Design takeaways** — The orbital stack is deliberately dependency-free and verified to ground truth: a hand-ported SGP4 checked against the official SGP4-VER vectors to sub-meter accuracy. It refuses what it cannot do correctly — deep-space orbits throw, truncated passes are not reported, stale TLEs are flagged — rather than returning confident wrong answers. Everything above the propagator is pure geometry, so pass prediction, look angles, and Doppler are all unit-testable without hardware. And the one place the radio is touched, Doppler auto-tune, is receive-only, keeping the whole feature safe by construction.
+
+> **Maintainer's rule** — Never ship a change to the propagator, observer, or catalog pairing without the proof. Re-run the SGP4-VER vector test after any touch to the orbital math — sub-meter agreement is the bar, not self-consistency — and keep the per-entry TLE-pairing test, which is the only thing that caught 'AO-7' shadowing 'AO-73.' If deep space is ever wanted, implement SDP4 properly; do not relax the 225-minute gate to let near-earth SGP4 pretend. And keep auto-tune receive-only: tune the downlink, show the uplink, never key.
+
+
+# 19. Winlink: the Pat Helper-Process Pattern
+
+*Bringing radio email inside the app without reimplementing the Winlink protocol — by bundling a third-party engine (Pat) as a separate helper process and talking to it over its own HTTP API, so IcomRigControl is the cockpit and Pat is the engine.*
+
+> **What this is / What it's for** — Winlink is radio email — a worldwide system for passing messages and ICS/Winlink forms over the air when the internet is down, the classic EMCOMM (emergency communications) use case. This chapter explains how IcomRigControl offers it without writing a single byte of the Winlink protocol: it bundles the open-source Pat client as a separate helper program, supervises that process, and drives it through Pat's own local web API. The design phrase is 'Pat is the engine, IcomRigControl is the cockpit.'
+
+> **In one sentence** — We launch `pat http`, talk to it over HTTP/JSON, point its config at our already-built Rig Server for CAT so TX-Inhibit and the SWR guard still gate keying, and keep every moving part — the config writer, the transport policy, the status parser — pure and resilient, so a down or absent Pat returns null instead of throwing.
+
+
+## Why Not Reimplement Winlink
+
+Winlink is a large, mature, standards-tracking system: multiple on-air protocols (Pactor, VARA, ARDOP), a message store, form templates downloaded at runtime, and a global network of gateway stations. Reimplementing any serious fraction of that would be a multi-year project, and worse, an unverifiable one — the opposite of this project's honesty discipline. So IcomRigControl does not. It uses Pat (`la5nta/pat`, MIT-licensed, written in Go), pinned at v1.1.0, as the engine. Pat already speaks the Winlink protocols, already downloads the official Standard Templates, and already exposes a clean local HTTP API and JSON config. Our job is integration, not reinvention.
+
+> **Jargon, in plain words** — **Winlink** = email over ham radio. **Pat** = a free, open-source Winlink client program. **CAT** (Computer Aided Transceiver control) = telling the radio to change frequency / key up over a data link. **Pactor / VARA** = two ways of turning data into on-air sound; Pactor uses a dedicated hardware modem, VARA uses the PC sound card. **Helper process** = a second program we start and manage, running beside our own.
+
+
+## The Engine/Cockpit Split
+
+Pat runs as a genuinely separate operating-system process — not a library we link, not code we call in-process. That boundary is deliberate and does three things at once. It keeps a different-language codebase (Go) at arm's length; it keeps Pat's MIT license and our GPLv3 license cleanly separated (a separate process is not linking); and it means Pat's crashes, hangs, and version quirks cannot take our UI down with them. The two halves of our side live in `WinlinkService` (process supervision plus the HTTP client) and the pure `PatConfigWriter` and `WinlinkTransports` (config and policy, no I/O). `WinlinkService` is explicit about its layer:
+
+```
+// This is a Layer-3 Service: it consumes only the
+// Pat process and (indirectly, through Pat's own hamlib config) IcomRigControl's Rig
+// Server. It touches NO radio layer directly, so Winlink transmit still goes through CAT
+// -> the Rig Server -> the TX-Inhibit + SWR guard.
+```
+
+
+## Supervising the Pat Process
+
+`WinlinkService.StartPat` launches `pat --config <configPath> http` — Pat's web-server mode, which reads its listen address from the config's `http_addr`. The launch is quiet (`UseShellExecute = false`, `CreateNoWindow = true`), idempotent (if a Pat we already own is alive, it returns true without starting a second one), and — like every supervision method here — it never throws:
+
+```
+if (string.IsNullOrWhiteSpace(patExePath) || !System.IO.File.Exists(patExePath)) return false;
+lock (_procLock)
+{
+    if (_pat is { HasExited: false }) return true;
+    ...
+    psi.ArgumentList.Add("http");
+    _pat = Process.Start(psi);
+    return _pat is not null;
+}
+```
+
+`StopPat` kills the whole process tree (`Kill(entireProcessTree: true)`), waits briefly, and always disposes and clears the handle in a `finally` — best-effort teardown that is safe to call when nothing is running. `Dispose()` simply calls `StopPat()`, so letting the service go away cannot orphan a Pat process. Arguments are added through `ArgumentList` (which quotes each one correctly) rather than a hand-built command string — no quoting bugs, no injection surface from a path with spaces.
+
+> **Jargon, in plain words** — **Supervise** here means: start it, know whether it's alive (`IsPatRunning` checks `HasExited`), and stop it cleanly. **Process tree** = Pat plus any child programs it spawned (e.g. a modem bridge); killing the tree avoids leaving orphans. **Idempotent** = calling it twice does no harm.
+
+
+## The Resilient HTTP Client
+
+Once Pat is up, we talk to it over HTTP on localhost. `GetStatusAsync` GETs `/api/status` and parses the body; crucially, it swallows every failure and returns null — a Pat that is down, not yet listening, or returning garbage is simply 'no status', never an exception climbing into the UI:
+
+```
+try
+{
+    string json = await _http.GetStringAsync(_baseUrl + "/api/status", ct).ConfigureAwait(false);
+    return ParseStatus(json);
+}
+catch
+{
+    return null; // Pat down / not yet listening / bad body
+}
+```
+
+`IsApiReachableAsync` is just 'did status come back non-null', which is how the UI waits for `pat http` to finish starting. The `HttpClient` is injected through the constructor so the client can be tested against a stub listener. And the parsing is factored out into a static, pure `ParseStatus` so it needs no network to test: it reads Pat v1.1.0's documented `Status` fields (`connected`, `dialing`, `remote_addr`, `active_listeners`, `http_clients`, `config_hash`), treats a missing field as its zero value, and returns null on malformed JSON. Every field name is grounded on Pat's own `api/types/types.go`, not guessed.
+
+
+## PatConfigWriter: Never-Guess on Someone Else's Config
+
+To make Pat use IcomRigControl, we write Pat's `config.json`. This is the never-guess rule (this project's #1 discipline) applied to a *different project's* file format: every key name and value `PatConfigWriter` writes is grounded on Pat v1.1.0's own source — `cfg/config.go`, `cfg/pactor_engine.go`, `cfg/locator.go`, `internal/directories/directories.go` — never assumed. Because Pat's config is plain JSON (unlike WSJT-X's opaque binary QSettings blobs), the writer is a clean parse → merge → re-serialize that preserves every key it does not own:
+
+```
+var parsed = JsonNode.Parse(existingJson) as JsonObject
+             ?? throw new JsonException("Pat config root is not a JSON object.");
+root = parsed;
+// --- Identity ---
+root["mycall"] = input.MyCall ?? "";
+```
+
+Only three things are set: identity (`mycall`, and `locator` only when it is a valid 6-character grid — Pat v1.1.0 requires a well-formed locator, so the writer leaves a blank or short one alone rather than fabricate one), the `hamlib_rigs` entry pointed at our Rig Server, and the one selected transport's modem block. Existing nested values we do not own are read back and preserved — a hand-tuned `pactor` `custom_init_script`, for instance, survives via `GetExistingString`. VARA's `bandwidth` field carries `omitempty` in Pat, so we write it only when it is a real non-zero value.
+
+`Configure` is the safe write wrapper, and it mirrors `WsjtxConfigurator`'s discipline exactly. If the existing file is present but not valid JSON, it refuses — returning `Result.InvalidJson` rather than overwrite a file Pat may have hand-tuned. Otherwise it backs the file up with a timestamped name, writes to a temp file, and copies it over atomically. It returns a `(Result, BackupPath, Message)` tuple and never throws:
+
+```
+try { _ = JsonNode.Parse(existing); }
+catch (JsonException)
+{
+    return (Result.InvalidJson, null,
+        $"Pat's config at {configPath} is not valid JSON. Not touching it -- " +
+        "fix or remove it (or let Pat regenerate it), then try again.");
+}
+```
+
+> **Why it matters** — Editing another program's config is where an integration quietly corrupts a user's hand-tuned setup. Two rules prevent that: ground every field name in that program's own source (so you never invent a key Pat will ignore or choke on), and never clobber — load-then-modify, preserve unknown keys, refuse non-JSON, back up, write atomically. The result is a 'Point Pat at IcomRigControl' button that is safe to press on an existing, customized Pat install.
+
+
+## CAT Through the Rig Server
+
+The most important integration detail is how Pat controls the radio's frequency and PTT (push-to-talk, i.e. keying the transmitter). It does *not* get its own serial link to the rig. Instead, `PatConfigWriter` writes a `hamlib_rigs` entry whose `network` is `tcp` and whose `address` is IcomRigControl's already-built Rig Server (the rigctld server, default `localhost:4532`), and each modem block's `rig` field references that entry:
+
+```
+rigs[rigName] = new JsonObject
+{
+    ["network"] = "tcp",
+    ["address"] = string.IsNullOrWhiteSpace(input.RigctldAddress) ? "localhost:4532" : input.RigctldAddress,
+    ["VFO"] = "",
+};
+```
+
+Because Pat keys the radio *through* our Rig Server rather than around it, the safety interlocks we already built stay in force: TX-Inhibit (the master receive-only switch) and the SWR guard still gate every transmission, even one Pat initiates. For VARA specifically, `PatConfigInput.VaraPttControl` defaults to true precisely so that hamlib (our Rig Server) keys PTT; the comment warns that setting it false hands PTT to VOX or a modem-owned line and bypasses the guard, which the UI must flag.
+
+
+## Transport Policy, Pure and Testable
+
+Which on-air path to use is an operator choice, and the design mandates manual selection — never a silent auto-switch, because in an emergency the operator must always know which path is live. `WinlinkTransports` holds that policy as pure, unit-tested logic with no I/O. `PreferenceOrder` is Pactor (cross-platform, primary) → VARA HF → VARA FM (Windows-only fallbacks) → Telnet (last resort, always works). `Available(isWindows)` filters the VARA options out entirely off Windows, so the UI never even offers a path that cannot run:
+
+```
+foreach (var t in PreferenceOrder)
+    if (isWindows || !IsWindowsOnly(t))
+        list.Add(t);
+```
+
+`Next` computes the 'try next fallback' target by stepping down the platform-filtered list and wrapping — and an unknown or now-unavailable current (VARA selected, then the config moved to Linux) restarts at the top. `CheckReadiness` turns observed real-world facts into a green/red answer with a plain-language reason: the UI supplies the facts (`ScsSerialPortPresent`, `VaraRunning`, `InternetReachable`) through `TransportPrerequisites`, and the policy over them stays pure. The split is the testability win — the UI probes the messy real world, the decision logic is data-in, answer-out.
+
+> **Jargon, in plain words** — **Transport** = the way the message physically gets on the air (or over the net). **Pactor** needs an external SCS hardware modem. **VARA** is software that uses the PC sound card, and it only ships for Windows. **Telnet** skips radio entirely and reaches a Winlink gateway over the internet — the fallback when radio can't.
+
+
+## The VARA Sound-Card Handover
+
+VARA owns the PC sound card while it runs, and only one program can hold that device. IcomRigControl has many audio features of its own (RX decode, Band DVR, remote audio, SSTV…), so when a VARA session goes live, the app must stand those down and give the card up — then take it back when VARA is done. The rule is a single pure function:
+
+```
+public static bool ShouldReleaseSoundCard(WinlinkTransport transport, bool patConnected)
+    => UsesSoundCard(transport) && patConnected;
+```
+
+Only the VARA transports use the sound card; Pactor uses the SCS modem's own cabling and Telnet uses no audio, so neither ever triggers a release. `WinlinkService` drives the handover as a small state machine: `NotifyStatus` feeds it the latest Pat status from a poll loop, and `ReevaluateSoundCard` raises the `SoundCardInUseChanged` event — but only on a real transition, so the UI gets exactly one 'release now' and one 'resume now', not a flood. A null status (Pat unreachable) is treated as not-connected, which releases the card back to us — failing safe toward our own audio working again.
+
+
+## Licensing and Bundling Honestly
+
+Pat ships inside IcomRigControl's installers (a `scripts/fetch-pat.sh` step pins and SHA-256-verifies the v1.1.0 release asset per platform), so the user does not download it separately. `PatConfigWriter.BundledPatPath` returns that bundled binary's location (`<app folder>/pat/pat`, `pat.exe` on Windows) when present, else null so the operator can point at their own copy. `DefaultConfigPath` targets Pat v1.1.0's real XDG config location per OS (`%LOCALAPPDATA%\pat` on Windows, `~/.config/pat` on Linux honoring `XDG_CONFIG_HOME`, `~/Library/Application Support/pat` on macOS) and returns null rather than throw if it cannot resolve. Bundling Pat's binary carries its MIT license text alongside it and credits Pat in the manual — MIT requires shipping the license, and running Pat as a separate process keeps our GPLv3 and Pat's MIT cleanly uncoupled. The one honest gap: Pat publishes no native Apple-Silicon binary, so the Mac fallback documents `brew install la5nta/tap/pat`.
+
+> **Design takeaways** — Don't reimplement a mature external protocol — wrap a trustworthy engine as a separate process and talk to its documented local API. Keep your side in three honest pieces: resilient process supervision + HTTP (never throws, null = down), a grounded load-then-modify config writer (every field verified against the engine's own source, non-JSON refused, atomic + backed up), and pure transport/sound-card policy (no I/O, fully testable). Route the engine's radio control through your existing Rig Server so your safety interlocks still apply.
+
+> **Maintainer's rule** — Treat Pat's config as foreign ground you must not damage. Before changing any key `PatConfigWriter` emits, read it in the matching Pat version's source (`cfg/config.go` et al.) and confirm the name and type — do not assume across Pat versions. Keep `Configure` clobber-proof (refuse non-JSON, back up, write atomically) and keep every HTTP/process call non-throwing. And never let Pat key the radio around the Rig Server: the hamlib rig entry pointing at rigctld is what keeps TX-Inhibit and the SWR guard in force, so that wiring is load-bearing safety, not convenience.
+
+
+# 20. Being Other Software's Radio: the Rig Server, Companion Launcher & Home Assistant
+
+*Three ways IcomRigControl serves other programs — a Hamlib rig server for WSJT-X and N1MM, a launcher that configures them, and a Home Assistant bridge — all grounded in someone else's contract and all keeping transmit safety by consuming only the Transceiver.*
+
+> **What this is / What it's for** — This chapter covers the places where IcomRigControl is not the end user of the radio but a server to other software: a Hamlib-compatible rig server so programs like WSJT-X and N1MM+ use it as their radio, a launcher that detects and points those programs at it, and a Home Assistant bridge that exposes the radio to home automation over MQTT. All three are outward-facing integrations, and all three share the project's two deepest disciplines — ground every foreign contract in its real source, and route every keying path through the Transceiver so transmit safety is never bypassed.
+
+> **In one sentence** — The rig server speaks the real Hamlib NET rigctl protocol (grounded in Hamlib's own source), the companion launcher probes the real filesystem instead of asserting a guessed path and edits WSJT-X's config surgically, and the MQTT bridge follows Home Assistant's published discovery format — and because each consumes only the `Transceiver`, an external program keying the radio still hits `TransmitInhibited` and the SWR guard.
+
+
+## The One Rule: Consume Only the Transceiver
+
+Every integration in this chapter sits in Layer 3 (Services) and consumes only the `Transceiver` from Layer 2, exactly like the logging and remote services before it. That single architectural fact is what makes it safe to let outside software drive the radio. A rig-control command from WSJT-X, or a 'Transmit ON' from a Home Assistant automation, does not get a private back door to the serial port — it calls the same `Transceiver` methods the app's own UI calls, so the receive-only master switch (`TransmitInhibited`, Chapter 14) and the SWR guard still stand between any request and an actual keyed transmitter. The outside world can ask the radio to transmit; it cannot make it transmit when the operator has said no.
+
+
+## The Rig Server: Speaking Hamlib NET rigctl
+
+`RigctldServer` is a TCP server that speaks the Hamlib NET rigctl protocol — the same line protocol a real `rigctld` daemon speaks. Point WSJT-X, N1MM+, JTDX, fldigi, or Log4OM at this host and port, choosing 'Hamlib NET rigctl' as the radio, and they drive IcomRigControl's `Transceiver` for frequency, mode, and PTT over TCP. Its own summary states the purpose precisely: it 'lets other ham software … use IcomRigControl as their radio … the single owner/arbiter of the CI-V port, so the app keeps its scope/decoders/logging while other programs drive frequency/mode/PTT over TCP.'
+
+> **Jargon, in plain words** — **Hamlib** is the standard library most ham software uses to talk to radios. **rigctld** is its network daemon — software connects to it over TCP and sends short text commands (`F` to set frequency, `M` to set mode, `T` to key PTT). **NET rigctl** is that client mode. By speaking the same protocol, IcomRigControl looks to other programs exactly like a radio behind rigctld.
+
+
+## Grounding a Protocol in Its Real Source
+
+A network protocol is a contract, and guessing a contract is the never-guess rule's classic trap: a protocol you half-remember compiles fine and fails on the wire. So the protocol constants are not invented — they are read from Hamlib's own source, and `RigctldProtocol`'s comment cites exactly where each came from:
+
+```
+/// Every value here is grounded in the real Hamlib source, not guessed:
+///   • RIGCTLD_PROT_VER = 1 and the dump_state field order come from
+///     tests/rigctl_parse.c (the dump_state() handler).
+///   • The RIG_MODE_* bit values (64-bit), RIG_VFO_*, and RIG_PTT_*
+///     come from include/hamlib/rig.h.
+```
+
+`RigctldProtocol` is a pure, testable class: the mode-token mapping between Hamlib's names and our `Transceiver` mode strings, the error codes (`RprtOk = 0`, `RprtEinval = -1`, `RprtEnimpl = -4`), the default port 4532, and the `dump_state` capability block a client reads on connect. That `dump_state` is built from the app's own `BandPlan`, so the frequency coverage and ham-band transmit segments it advertises are the real limits of the two radios this app supports, not a generic backend's. Splitting the pure protocol out from the socket-handling `RigctldServer` is the same shape as the rest of the codebase — the logic a test can nail down lives apart from the I/O.
+
+
+## Single Owner of the CI-V Port
+
+The rig server solves a real coexistence problem. A radio has one CI-V control port, and two programs both opening it directly will collide. The usual workaround is a serial-port splitter (com0com and friends). The rig server offers a cleaner path: IcomRigControl becomes the single owner of the CI-V port, and every other program talks to *it* over TCP instead of fighting for the serial line. The app keeps running its scope, decoders, and logging while WSJT-X sets the frequency through the server — no splitter needed for the programs that can speak rigctl.
+
+Because rigctl has no authentication of its own, the server binds to `127.0.0.1` (localhost only) by default, and `AllowLan` is the explicit opt-in that binds all interfaces for another computer on the network — a trusted-network choice the operator makes, not a default. `GetLanHosts` reports the addresses to type into the other program, and `ClientCount` shows how many are connected.
+
+> **Why it matters** — Interoperability is where guessing hurts most, because the thing you are integrating with is the ground truth and you do not control it. A rig-control protocol, a config-file format, and a home-automation discovery schema are all contracts owned by someone else — read them from the owner's source or docs, and the integration works the first time on real software. Infer them from memory and you get the special failure of integration bugs: everything looks right on your side and nothing works on theirs.
+
+
+## The Companion Launcher: Probe, Never Guess a Path
+
+`CompanionLauncher` detects and launches the programs that can use IcomRigControl as their radio — the `CompanionApp` set includes WSJT-X, N1MM+, HRD, fldigi, Pat, JS8Call, GridTracker, JTAlert, and the author's own APRS-Command and ActivationPlanner. Detection is deliberately humble, and its summary says why: it probes common install locations 'otherwise relies on a user-supplied path … so we never assert a guessed path as fact — we check the real filesystem, and the user corrects a miss.' The core is a pure function that takes the candidates and an existence check, so it is unit-testable with no real disk:
+
+```
+public static string? FindExecutable(
+    string? userOverride, IReadOnlyList<string> candidates, Func<string,bool> existsFn)
+```
+
+A user-supplied Browse override always wins; otherwise the first candidate that actually exists on disk is used; otherwise nothing is claimed. This is the never-guess rule for file paths — the same discipline the docs standards apply to never citing a path without confirming it exists. `IsRunning` checks the process list, and `Launch` starts the chosen executable. The launcher never pretends a program is installed where it is not; it checks, and when it cannot find one, it asks.
+
+
+## Configuring WSJT-X Without Corrupting It
+
+For WSJT-X, the launcher goes one step further and can point it at the rig server automatically — which means editing WSJT-X's own `.ini` file, and that is handled with real care because a config file is another program's contract. The settings that can be written safely are plain strings (`Rig` and the CAT network address), so those are set; but WSJT-X stores `PTTMethod` and `SplitMode` as Qt `@Variant(...)` binary blobs whose bytes differ across Qt and WSJT-X versions. Hand-writing one of those blobs risks corrupting the file, so the configurator deliberately does not touch them — the operator sets 'PTT Method = CAT' once in the GUI, where it persists. The field types were verified against WSJT-X's own `Configuration.cpp`, not assumed; the editor refuses to run while WSJT-X is open (it rewrites its settings on exit), backs the file up first, writes atomically, and preserves every other line byte-for-byte. Where it cannot safely configure, it guides instead.
+
+> **Jargon, in plain words** — An **INI file** is a simple `key=value` config file. A Qt **`@Variant`** value is a typed value Qt serializes as an opaque binary blob inside that text file — safe to read past, dangerous to hand-write. Editing **atomically** means writing a temp file and swapping it into place, so a crash mid-write never leaves a half-written config.
+
+
+## Home Assistant Over MQTT
+
+The third integration points the other way: it publishes the radio *to* home automation. `HomeAssistantMqttBridge` connects to an MQTT broker, announces the radio as a Home Assistant device, publishes live state, and accepts commands back. The entities it exposes are read-only sensors for frequency, signal, SWR, power, and supply voltage, plus two writable controls — a mode `select` and a `Transmit` switch. It publishes on the `Transceiver`'s change events and, like every network service in the book, is resilient: broker I/O never throws back into the radio's event dispatch.
+
+> **Jargon, in plain words** — **MQTT** is a lightweight publish/subscribe messaging protocol common in home automation — devices publish values to named 'topics' and subscribe to command topics. **Home Assistant** is a popular open-source home-automation hub. **MQTT Discovery** is Home Assistant's convention: publish a specially-formatted config message to a known topic and the device appears automatically, no manual setup.
+
+
+## Discovery, Grounded on Home Assistant's Own Docs
+
+The topic layout and the discovery config payload are built by `HomeAssistantDiscovery`, a pure, no-I/O class — and, keeping with this chapter's theme, every key and format is grounded in Home Assistant's published MQTT Discovery documentation rather than guessed. The discovery topic follows the documented `<discovery_prefix>/<component>/<object_id>/config` shape (default prefix `homeassistant`), and the payload uses Home Assistant's own key names. The topic helpers read straight from the code:
+
+```
+public static string StateTopic(string topicRoot, string key) => $"{topicRoot}/{key}/state";
+public static string CommandTopic(string topicRoot, string key) => $"{topicRoot}/{key}/set";
+public static string AvailabilityTopic(string topicRoot) => $"{topicRoot}/status";
+```
+
+The availability topic plus a Last-Will-and-Testament message is what lets Home Assistant show the radio as unavailable the moment the app or broker connection drops, rather than displaying a stale last value forever. The MQTT client library (MQTTnet) and its exact API were themselves pinned by reading the real assembly before use — the never-guess rule applied even to a NuGet package's method names.
+
+
+## Keying Is Still Gated
+
+The `Transmit` switch is where the chapter's two themes meet. Home Assistant can send a 'Transmit ON' command, and the bridge calls the `Transceiver`'s keying method to honor it — which means `TransmitInhibited` and the SWR guard apply exactly as they would to a button press in the app. When the radio is in receive-only mode, the request is refused and the switch republishes its OFF state so Home Assistant's UI snaps back to reality rather than showing a transmit that never happened. The same is true of the rig server's PTT command: an external `T 1` to key the radio is refused when transmit is inhibited, returning the Hamlib error code rather than keying. No outward-facing integration gets to bypass the one guard that protects the radio and the operator's license.
+
+> **Design takeaways** — Three outward-facing integrations, one architecture: each is a Layer-3 service that consumes only the `Transceiver`, so transmit safety is inherited, not re-implemented. The rig server makes the app the single owner of the CI-V port and speaks a protocol grounded in Hamlib's own source; the companion launcher probes the real filesystem instead of asserting a guessed path and edits WSJT-X's config surgically without touching its binary blobs; the Home Assistant bridge follows the published MQTT Discovery format. Every foreign contract came from its owner's source or docs, never from memory.
+
+> **Maintainer's rule** — Keep every outward integration on top of the `Transceiver` — the instant one opens the serial port or keys the radio directly, it has escaped `TransmitInhibited` and the SWR guard, and an external program or a home automation can key the radio against the operator's wishes. And keep grounding foreign contracts in their real source: the rigctl constants from Hamlib, the WSJT-X fields from `Configuration.cpp` (never hand-write an `@Variant` blob), the MQTT keys from Home Assistant's docs, and a program's path from the real filesystem — never from a plausible guess.
+
+
+# 21. Station Automation: Scheduler, Alerts & Macros
+
+*Three engines that let the station act on its own — timed tasks, meter-triggered alerts, and a little macro language — all built on one pattern: a pure, unit-tested decision core wrapped in a thin service that wires it to timers, events, and the radio.*
+
+> **What this is / What it's for** — Three features let the station do things without you standing over it: the Scheduler runs a task at a set UTC time each day (start a net, beacon, record, power on/off); the Alerts engine watches the radio's meters and notifies you when one crosses a threshold; and Macros let you save a short script of radio actions and fire it with a button or a function key. This chapter is about the design pattern all three share, because that pattern is the real lesson.
+
+> **In one sentence** — Each engine is a pure, audio-free, radio-free decision function that a unit test can drive directly — IsDue(), ShouldFire(), MacroScript.Parse() — wrapped in a thin service that connects it to a timer, an event, or the radio, so the hard thinking is testable and the wiring stays dumb.
+
+
+## The Pattern: Pure Core, Thin Wiring
+
+Automation code is dangerous to get wrong: a scheduler that double-fires, an alert that storms every meter tick, a macro that leaves the radio transmitting. The project's answer is the same shape every time. Pull the decision — 'should this fire now?', 'is this script valid?' — into a pure function with no timers, no I/O, and no radio. Then write a thin service that owns the timer or the event subscription and calls that pure function. The pure part gets exhaustive unit tests; the thin part has almost nothing left to get wrong.
+
+> **Jargon, in plain words** — A **pure function** takes its inputs as plain arguments and returns a result with no side effects — no clock reads buried inside, no network, no hardware. That is exactly what makes it testable: you hand it a situation and assert the answer. **Edge-triggered** means something fires on the moment a condition becomes true, not continuously while it stays true. A **sink** is just a destination for an output — here, 'show on screen', 'push to phone', 'speak aloud'.
+
+
+## Scheduler: Once a Day via a Pure IsDue()
+
+`Scheduler` fires `ScheduledTask`s — a positional record of an id, a UTC `"HH:mm"` time, an action name, a parameter, and an enabled flag. The service owns a `System.Threading.Timer` that ticks every 20 seconds, several times within any given minute. The whole problem of 'fire exactly once at the right minute, and no more' is isolated into one static, pure method:
+
+```
+public static bool IsDue(ScheduledTask task, DateTime nowUtc, DateTime lastFired)
+{
+    if (!task.Enabled) return false;
+    if (!TimeOnly.TryParse(task.TimeUtc, out var t)) return false;
+
+    bool sameMinute = nowUtc.Hour == t.Hour && nowUtc.Minute == t.Minute;
+    bool firedThisMinute = lastFired != default &&
+                           lastFired.Date == nowUtc.Date &&
+                           lastFired.Hour == nowUtc.Hour &&
+                           lastFired.Minute == nowUtc.Minute;
+    return sameMinute && !firedThisMinute;
+}
+```
+
+The timer's `Check` method is the thin wiring: under a lock it walks the tasks, asks `IsDue` for each (passing the last-fired time it remembers in a `Dictionary<string, DateTime>`), records the ones that fire, and raises `TaskDue` outside the lock. **Why 20 seconds, not 60?** A once-a-minute timer could drift past the target minute and miss it entirely; sampling several times inside the minute guarantees a hit, and the fired-this-minute check stops the extra ticks from firing the task again. **Why does dispatch live elsewhere?** The class comment is explicit: 'Action dispatch lives in the UI (which owns the services).' The Scheduler decides *that* a task is due; the UI thread decides *what* a 'Beacon' or 'RecordStart' action actually does, because that is where the services it needs are wired up.
+
+> **Jargon, in plain words** — A **positional record** is a C# one-line immutable data type — `record ScheduledTask(string Id, string TimeUtc, ...)`. The project reuses this shape for everything it persists to settings (ScheduledTask, OperatingProfile, AlertRule, Macro), so they all serialize to JSON the same way.
+
+
+## Alerts: Edge-Triggered Rules Over the Meters
+
+An `AlertRule` watches one meter — SWR, signal in dBm or S-units, power %, ALC, supply voltage, or current draw (the `AlertMetric` enum) — and compares it to a threshold with an `AlertOp` of `AtOrAbove` or `AtOrBelow`. When the value crosses, it fires up to three notifications. The rule itself is a positional record with an `Enabled` flag, the three notify flags (`NotifyOnScreen`, `Push`, `Speak`), a `CooldownSeconds`, and an optional `Message`. Like the Scheduler, every piece of decision logic is pure and static in an `AlertRules` helper class, and the stateful part is a separate `AlertRuleEvaluator`.
+
+The central rule — and the whole reason this is not just 'value past threshold' — is edge-triggering with a cooldown, one pure line:
+
+```
+public static bool ShouldFire(bool matchingNow, bool wasMatching,
+    double secondsSinceLastFire, int cooldownSeconds) =>
+    matchingNow && !wasMatching &&
+    (cooldownSeconds <= 0 || secondsSinceLastFire >= cooldownSeconds);
+```
+
+Read it plainly: fire only when the value is in the alerting range now (`matchingNow`) **and was not** last time (`!wasMatching`) — the rising edge — **and** enough time has passed since the last fire. Without the `!wasMatching` edge test, an SWR sitting at 3:1 would fire on every single meter update, dozens of times a second. The edge means it fires once when SWR first goes high. The value must drop back out of range to **re-arm** the rule, and the cooldown is a floor on how often even repeated edges can re-fire, so a value chattering right at the threshold cannot storm you with alerts.
+
+
+## Where the Edge State Lives
+
+`AlertRuleEvaluator` is the stateful owner of those two facts per rule: was it matching last time, and when did it last fire. It keeps them in parallel arrays indexed alongside the rule list, and its `Evaluate(snapshot, now)` method is called once per meter snapshot:
+
+```
+bool matching = AlertRules.Matches(r.Op, value, r.Threshold);
+double since = _lastFired[i] == default
+    ? double.PositiveInfinity
+    : (now - _lastFired[i]).TotalSeconds;
+
+if (AlertRules.ShouldFire(matching, _wasMatching[i], since, r.CooldownSeconds))
+{
+    _lastFired[i] = now;
+    fired.Add(new Alert(r.Name, AlertRules.ComposeText(r, value), now,
+                        r.NotifyOnScreen, r.Push, r.Speak));
+}
+_wasMatching[i] = matching;
+```
+
+The evaluator is still pure in the sense that matters: no radio, no sinks, no clock of its own — `now` is passed in. That is what lets a test feed it a sequence of snapshots and assert exactly which alerts fire. One subtle, deliberate touch: a disabled rule sets `_wasMatching = false`, so it **re-arms** and can edge-trigger cleanly the next time it is enabled, rather than being stuck 'already matching'. A blank `Message` makes `ComposeText` build a plain-language line like 'SWR at or above 2 — now 3.1'.
+
+
+## Sinks That Never Break the Meter Loop
+
+`AlertRulesEngine` is the thin wiring for alerts. Its constructor subscribes to `Transceiver.MeterUpdated`; `OnMeter` hands each snapshot to the evaluator and dispatches whatever fires. The engine is explicitly READ-ONLY — its class comment says it 'only reads meters and notifies; it never keys, tunes, or changes the radio' (that is the separate SWR guard's job). The three sinks are an `Alerted` event (for the on-screen banner and history), a `PushSink` (phone push via ntfy), and a `SpeakSink` (spoken announcement). The crucial design property is that **a sink failure can never break the meter polling loop**:
+
+```
+private void Dispatch(Alert alert)
+{
+    try { Alerted?.Invoke(alert); } catch { /* a UI handler must never break the meter loop */ }
+
+    if (alert.Push && PushSink is not null)
+        _ = SafePushAsync(alert);
+
+    if (alert.Speak && SpeakSink is not null)
+    {
+        try { SpeakSink.Invoke(alert); } catch { /* voice is best-effort */ }
+    }
+}
+```
+
+Every sink call is wrapped so an exception is swallowed rather than propagated back up the `MeterUpdated` event into the radio's polling. The push sink goes further: `SafePushAsync` awaits the network call inside its own try/catch so a dropped connection to ntfy.sh cannot throw into the loop either. This mirrors a rule stated throughout the project: network-calling services must never throw back into the Transceiver's event dispatch. There is also a public `Raise(Alert)` so other features can route their own notifications through the same three-sink fan-out instead of re-implementing it.
+
+
+## Macros: a Small, Safe Language
+
+The Macros feature lets the operator save a short script and run it. Rather than embed a scripting runtime (which would be a large dependency and a sandboxing problem), the project ships a tiny in-house line-based language: one command per line, `#` and `//` comments, and `REPEAT <n> … END` (plus `REPEAT FOREVER … END`) blocks that may nest. The verbs are the `MacroVerb` enum: `FREQ`, `MODE`, `PTT`, `CW`, `WAIT`, `FILTER`, `SPLIT`, `POWER`, `SAY`, and `LOG`. `MacroScript` is a pure static parser — no radio, no I/O — so it is fully unit-testable.
+
+The defining safety idea is that **every argument is validated at parse time**, so a saved macro is known-good before it ever runs. `Parse` returns a `MacroParseResult` carrying either a validated `MacroProgram` or a list of `MacroParseError`s, each with the 1-based line number. `FREQ` must parse to hertz (via the unambiguous `OperatingProfiles.ParseFrequencyHz`); `MODE` must be one of `AcceptedModes` (which the comment notes mirrors `Transceiver.StringToModeCode`); `CW` is bounded to `MaxCwLength` = 30 characters (the radio's keyer limit); `WAIT` accepts `2`, `2.5s`, or `500ms` up to one hour; `FILTER` must be 1, 2, or 3. The errors are plain English a non-programmer can act on:
+
+```
+case "FILTER":
+    if (arg.Trim() is not ("1" or "2" or "3"))
+    { error = $"FILTER must be 1, 2, or 3. Got \"{arg}\"."; return false; }
+    node = new ActionNode(lineNo, MacroVerb.Filter, arg.Trim(), rawLine);
+    return true;
+```
+
+Block structure is validated too: a `Stack` of open frames catches an `END` without a matching `REPEAT` and, at end of input, any `REPEAT` still open without its `END`. Because parse-time validation is exhaustive, the runner can treat a parsed argument as canonical and re-parse it with the non-`Try` helpers (`ParseFrequencyHz`, `ParseWaitMs`) that are allowed to assume validity.
+
+> **Jargon, in plain words** — **Parse-time validation** means the program is checked for correctness when you save it, not when it runs. The win is that a mistake surfaces at the desk ('Line 3: MODE must be one of LSB, USB, …'), never as a half-executed macro that already retuned the radio before hitting a bad line.
+
+
+## Running a Macro: an Injected Sink
+
+`MacroRunner` executes a parsed `MacroProgram` — but it does not know anything about a radio. It runs against an injected `IMacroActions` interface (frequency, mode, PTT, CW, filter, split, power, say, log), every method taking a `CancellationToken`. That injection is what makes the runner fully unit-testable: a test passes a fake sink and asserts the exact sequence of calls a script produces, with no hardware. The real sink is `TransceiverMacroActions`, which maps each action onto the live `Transceiver`.
+
+`RunAsync` walks the node tree, raising `StepStarting` as each action begins (so the UI can highlight the running line) and honoring the `CancellationToken` before every step and every loop iteration — that token is how the Stop button works, surfacing as an `OperationCanceledException` that `RunAsync` turns into a `Stopped` result. `REPEAT FOREVER` is simply a `while (true)` that checks the token each pass.
+
+
+## Always Unkey in a Finally
+
+A macro can key the transmitter, so the one thing that must never happen is a macro ending — normally, by Stop, or by an error — with the radio left transmitting. The runner guarantees it with a `finally`:
+
+```
+finally
+{
+    // Safety net: never leave the radio keyed, however the run ended.
+    try { await _actions.PttAsync(false, CancellationToken.None).ConfigureAwait(false); }
+    catch { /* best-effort */ }
+}
+```
+
+`CancellationToken.None` is deliberate: the unkey must run even when the run was cancelled, so it does not pass the (already-cancelled) token that would skip it. This is the macro mirror of the transmit discipline every other feature follows — key-first-on, unkey-always-off, in a finally that fires on every exit path.
+
+
+## Why Keying Routes Through the Transceiver
+
+`TransceiverMacroActions` is a thin adapter: `PttAsync` calls `_tx.SetPttAsync`, `CwAsync` calls `_tx.SendCwMessageAsync`, `PowerAsync` calls `PowerOnAsync`/`PowerOffAsync`, and so on. Nothing in the macro layer talks CI-V directly. That is the whole point: because every keying action goes through the `Transceiver`'s own methods, the station-wide safety that lives there applies automatically. Its class comment states it: keying 'goes through the Transceiver's own methods, which refuse to key when TransmitInhibited is set and are cut by the SWR guard — so a macro is held to the same transmit safety as every other feature.' `SAY` and `LOG` route to optional UI callbacks and simply no-op when not supplied.
+
+> **Why it matters** — Automation that acts on its own is exactly where a bug does unattended damage — a scheduler that fires twice, an alert that storms, a macro that transmits forever. Isolating the decision into a pure function (IsDue, ShouldFire, Parse) turns each of those risks into something a unit test pins down precisely, and keeps the timer/event/radio wiring so thin there is little left to break. The edge+cooldown rule and the always-unkey finally are small lines carrying most of the safety.
+
+> **Design takeaways** — One pattern, three engines: pure core + thin wiring. The Scheduler decides due-ness in a static IsDue and lets the UI dispatch the action. The Alerts engine keeps all logic in AlertRules/AlertRuleEvaluator and makes every sink failure non-fatal to the meter loop. The Macro language validates completely at parse time, runs against an injected sink for testability, cancels cleanly, and always unkeys — and because keying flows through the Transceiver, TX-Inhibit and the SWR guard still govern every macro.
+
+> **Maintainer's rule** — Keep the decision in the pure core and keep the core free of clocks, radios, and I/O — pass the time and the snapshot in as arguments. When you add a verb, metric, or action type, validate it at parse/rule time, not at run time, and route anything that can key through the Transceiver so the transmit guards still apply. Never remove the unkey-in-finally, and never let a sink or network call throw back into the meter or scheduler loop.
+
+
+# 22. Testing Strategy
 
 *How a hardware control program is tested without hardware — fakes at the seams, round-trip proofs for every signal chain, exact-byte assertions, and the hard-learned rule about timing in tests that cross real sockets.*
 
@@ -2006,7 +2854,7 @@ The suite is large and it is honest about its limits, and those limits recur as 
 > **Maintainer's rule** — Add a feature, add its seam: a hardware/network edge goes behind an interface so it can be faked. Prove a new signal path with a round-trip against its own inverse, and pin any must-be-exact value byte-for-byte. Never time a multi-task/real-socket test with a single tight delay — wait on the real completion with a generous ceiling and a message naming the chain. And never read a green suite as proof a platform-specific or on-screen behavior works; run the app to confirm that.
 
 
-# 17. Build, Packaging & Signing
+# 23. Build, Packaging & Signing
 
 *One codebase to four platforms, installers built on each runner's own tools, and code signing that is optional, credential-gated, and inherited from a central account — so the same pipeline produces a signed release or an honest unsigned one with no change.*
 

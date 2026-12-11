@@ -1,0 +1,242 @@
+{
+  "order": 17,
+  "title": "More Digital Modes: PSK, MT63, Feld-Hell, SSTV, WSPR",
+  "subtitle": "The rest of the sound-card modes — all built on Chapter 7's split of a DSP front end from a pure back end, with every interop-critical constant copied verbatim from a reference modem rather than guessed.",
+  "in_this_chapter": [
+    "Where this builds on CW & RTTY",
+    "Never guess a wire constant",
+    "PSK31 Varicode and the 00 delimiter",
+    "QPSK: a convolutional code plus Viterbi",
+    "MT63 spreading with the Walsh transform",
+    "Known-timing demod vs. blind-acquisition receiver",
+    "The MT63 stream-absolute-phase bug",
+    "Feld-Hell: a picture, not a decoder",
+    "SSTV VIS auto-detect",
+    "WSPR and why Viterbi is impossible"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "note",
+        "label": "What this is / What it's for",
+        "text": "Chapter 7 covered CW and RTTY. This chapter covers the rest of the digital modes IcomRigControl generates and decodes from the USB sound card: PSK31/63/125 and QPSK31, MT63, Feld-Hell, SSTV, and WSPR. It explains how they all reuse Chapter 7's two-stage shape and its modulator-mirror round-trip tests, why every byte of their wire format is copied verbatim from a known-good reference implementation, and the extra machinery the harder modes need to lock onto a real off-air signal."
+      }
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "In one sentence",
+        "text": "Each mode is still a DSP front end feeding a pure back end, but these modes add forward error correction, differential and four-phase keying, and real blind acquisition — and in every one of them the constants that have to match the rest of the ham world are lifted straight from fldigi or WSJT-X, never reconstructed from memory."
+      }
+    },
+    {
+      "h1": "Where This Builds on CW & RTTY"
+    },
+    {
+      "p": "The previous chapter established the pattern: the radio does not hand you a decode over CI-V, so every mode decodes the receive audio itself; and each mode splits into a stateful DSP front end and a pure, audio-free back end so the hard logic can be tested without a sound card. That idea carries straight into this chapter. The twist is that these modes are harder, so each one adds something: a variable-length alphabet (PSK), forward error correction (MT63, QPSK, WSPR), or a two-dimensional raster (Feld-Hell, SSTV). The Goertzel tone measurement from Chapter 6 is still the shared workhorse underneath all of them."
+    },
+    {
+      "p": "The same testing discipline carries over too. Every mode here ships a modulator whose real job, like the CW and RTTY modulators, is to make the decoder provable offline: modulate a known message, decode it back, assert a match at several sample rates. The modulators are listed in the project as existing 'purely so a test can modulate known text, decode it back, and assert a match.' That round-trip is the backbone of this chapter's confidence."
+    },
+    {
+      "h1": "Never Guess a Wire Constant"
+    },
+    {
+      "p": "There is one discipline these modes lean on even harder than CW and RTTY did, and it is worth stating on its own because it shows up in every file below. A mode only interoperates if its wire format matches the rest of the world bit-for-bit. A Varicode table, a Walsh sign convention, an interleave pattern, a convolutional polynomial, an SSTV timing — if any of these is subtly wrong, the mode round-trips cleanly against its own modulator and still fails to decode a single real signal from another program. So these values are never reconstructed from a textbook or from memory; they are transcribed verbatim from a reference modem's own source and the file says exactly which one."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "Jargon, in plain words",
+        "text": "**Wire constant** here means any value that two different programs must agree on to talk — a code table, a tone spacing, a bit ordering. **Verbatim** means copied character-for-character from the reference source, not retyped from a description of it. **fldigi** and **WSJT-X** are the de-facto open-source reference programs for these modes; their source is the ground truth."
+      }
+    },
+    {
+      "p": "The reference sources used, named in the files: PSK's Varicode and QPSK convolutional table come from the G3PLX/psk31lx data and the ARRL PSK31 specification; MT63's Walsh transform, symbol shape, and interleave patterns from Pawel Jalocha SP9VRC's code as carried in fldigi; Feld-Hell's font and timing from fldigi's Feld7x7-14.cxx and feld.cxx; SSTV's timing and color from JL Barber N7CXI's Dayton 2000 spec; WSPR's encoder, sync vector, and Fano decoder from the WSJT-X / KA9Q source. Each is wherever possible cross-checked a second, independent way before it is trusted."
+    },
+    {
+      "h1": "PSK31: The Varicode Alphabet"
+    },
+    {
+      "p": "PSK31 sends text in Varicode, a variable-length alphabet designed so the most common letters get the shortest codes (space is '1', 'e' is '11', 't' is '101'). The clever part is a rule that makes framing free: every code starts and ends with '1' and never contains two consecutive zeros, so a bare '00' can only ever occur between characters. The receiver re-synchronizes on every '00' because that pattern cannot appear inside a character. `PskVaricode` holds the table and the comment makes the no-guessing rule explicit:"
+    },
+    {
+      "code": [
+        "// the table below is the G3PLX PSK31 alphabet taken verbatim from the",
+        "// psk31lx package's psk31.cod data file and cross-checked character-for-",
+        "// character against the Wikipedia \"Varicode\" article for ASCII 0-127 — the",
+        "// two agreed on every entry. ... Do NOT \"tidy\" these bit strings."
+      ]
+    },
+    {
+      "p": "Decoding is a `BitDecoder` with one-bit lookahead: it feeds bits in and, when it sees the '0' of a possible delimiter followed by another '0', it ends the current character and looks it up. A noise guard clears the buffer if a 'character' ever exceeds the longest legal code, so a burst of static cannot run away. The on-air modulation is differential BPSK: the idle line is a stream of zeros, each '0' bit flips the carrier 180 degrees and each '1' holds it, and a raised-cosine pulse glides the amplitude through zero at every reversal — which is what makes PSK31 only ~31 Hz wide."
+    },
+    {
+      "h1": "QPSK: Error Correction on Four Phases"
+    },
+    {
+      "p": "QPSK31 runs at the same 31.25 baud and the same Varicode, but instead of a two-state 0/180 reversal it applies one of four phase shifts per symbol, chosen by a rate-1/2, constraint-length-5 convolutional code. That redundancy lets a Viterbi decoder correct errors, so QPSK31 copies better in noise — at the cost of being sideband-sensitive (it cannot be read 'upside down' the way BPSK can). `PskConvolutionalCode` holds the ARRL spec's phase table verbatim, including a pointed warning about the spec itself:"
+    },
+    {
+      "code": [
+        "// NOTE: the spec's own worked example prints \"90\" in two places where this",
+        "// table says -90 (a dropped minus sign in the example, not the table); the",
+        "// table is authoritative — do NOT \"correct\" it to match that example."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "Jargon, in plain words",
+        "text": "A **convolutional code** turns each input bit into output symbols that also depend on the few bits before it, spreading information so errors can be reconstructed. A **Viterbi decoder** finds the most likely original sequence by tracking the best path to each encoder state. **Soft-decision** means the decoder is fed a confidence (an angle, a correlation) rather than a hard 0/1, which decodes better."
+      }
+    },
+    {
+      "p": "`QpskViterbi` is a 16-state soft-decision Viterbi that reads the differential phase vector per symbol and emits a bit delayed by a fixed traceback depth. One subtle bug is recorded directly in its comment and is exactly the kind of off-by-one that silently corrupts every message: the traceback must descend one more edge than the lag, or it drops the first bit and shifts the whole stream."
+    },
+    {
+      "code": [
+        "// Descend _depth+1 edges so the final read lands on edge (_t - _depth) — the",
+        "// bit we are emitting this step. Reading only _depth edges would return edge",
+        "// (_t - _depth + 1), dropping the very first bit and shifting the whole stream."
+      ]
+    },
+    {
+      "p": "The decoder also needed a DSP change the project flags as 'do NOT revert.' BPSK uses a full-symbol boxcar matched filter, but QPSK's plus/minus-90-degree steps make the pulse-shaped carrier glide across a symbol, so a full-symbol average smears every symbol to the halfway angle (measured, not assumed). QPSK instead samples a short centered boxcar at the pulse's stationary center. The automatic frequency control differs too: BPSK squares the differential to remove its two data phases, QPSK raises it to the fourth power to remove all four — which halves the pull-in range, so the operator must tune closer."
+    },
+    {
+      "h1": "MT63: Spreading With the Walsh Transform"
+    },
+    {
+      "p": "MT63 is the rugged EMCOMM text mode: 64 differential-BPSK tones spread across the bandwidth, with each character smeared over all 64 carriers by an inverse Walsh-Hadamard transform and then time-interleaved over 32 or 64 symbols. The point is that a burst of interference or a few lost carriers only nicks each character instead of destroying it. The Walsh transform and its specific, non-obvious sign convention are copied verbatim from Jalocha's fldigi code, with a warning not to replace it with the symmetric textbook butterfly:"
+    },
+    {
+      "code": [
+        "// Note the specific, non-obvious sign convention — the forward transform",
+        "// computes (bit2 - bit1) in its second output, the inverse (bit1 - bit2) —",
+        "// which MUST be kept exactly ... Do NOT \"tidy\" these into the textbook",
+        "// symmetric butterfly."
+      ]
+    },
+    {
+      "p": "`Mt63Data` also carries the 512-point Nyquist symbol shape, the two interleave patterns ({4,5,6,7} repeated for short, {1..63,0} for long), and the raw symbol-timing constants (`SymbolLen = 512`, `SymbolSepar = 200`, `DataCarriers = 64`), each annotated with its source file in symbol.dat. `Mt63Encoder` and `Mt63Decoder` are faithful ports of Jalocha's block interleaver and Walsh decoder. The modulator is a direct physical synthesis of 64 staggered (offset-QAM) DBPSK tones rather than fldigi's FFT comb, but it is documented to 'produce the same on-air signal.'"
+    },
+    {
+      "h1": "Two Receivers Per Mode: Known-Timing vs. Blind"
+    },
+    {
+      "p": "Here is the structural idea that separates these modes from CW and RTTY, and it is worth understanding before reading MT63, SSTV, or WSPR. Each of those modes ships two things that sound like the same job but are not. A known-timing demodulator assumes the signal is already perfectly aligned (sync at sample 0, shared clock, nominal frequency) and simply walks the modulator's timeline in reverse. A separate blind-acquisition receiver takes a real off-air recording that starts at an arbitrary time, on a clock you do not share, a few Hz off tune, and has to recover timing and frequency from the audio itself before any decode can run."
+    },
+    {
+      "table": {
+        "headers": [
+          "Mode",
+          "Known-timing demod (round-trip half)",
+          "Blind-acquisition receiver (off-air)"
+        ],
+        "widths": [
+          1.1,
+          2.9,
+          2.5
+        ],
+        "rows": [
+          [
+            "MT63",
+            "Mt63Demodulator — shared clock",
+            "Mt63Receiver — timing + offset search"
+          ],
+          [
+            "SSTV",
+            "SstvDemodulator — sync at sample 0",
+            "SstvReceiver + SstvVisDecoder"
+          ],
+          [
+            "WSPR",
+            "(modulator mirror in tests)",
+            "WsprReceiver — dt/df sync search"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "The known-timing demodulator is deliberately the decode half of the round-trip test — it proves the transmit timing and mapping are correct with nothing to acquire — and it is 'the core a real receiver will wrap.' The acquisition layer is the genuinely new engineering, and it is where the subtle bugs live. `Mt63Demodulator`'s comment states the division plainly: it 'does NOT do carrier/symbol-timing acquisition — that (the full off-air receiver, with a frequency scan and timing recovery) is a separate later phase.'"
+    },
+    {
+      "h1": "The MT63 Stream-Absolute-Phase Bug"
+    },
+    {
+      "p": "`Mt63Receiver` acquires in three steps: find signal onset by block RMS (so leading silence cannot drag the estimate), find the symbol grid by a matched-filter energy search whose in-bin energy peaks at alignment, and find the carrier offset by squaring the differentials to remove the data phase. A coherence gate then rejects noise: with the frequency corrected the differential is near-real, so the ratio of real energy to total energy is about 1 for a real MT63 signal and about 0.5 for silence, and anything below 0.6 is refused."
+    },
+    {
+      "callout": {
+        "kind": "warning",
+        "label": "The bug worth remembering",
+        "text": "A live capture trims its buffer between symbols. The matched correlation's oscillator phase must therefore be referenced to stream-absolute time, not the buffer index — because the differential-BPSK detection only cancels a CONSTANT per-carrier phase, a buffer-relative phase picks up a spurious rotation across every trim boundary and garbles the symbols straddling it. The fix is an `_absBase` (total samples trimmed) folded into the oscillator's starting phase. Feld-Hell is immune to this exact hazard because it measures a Goertzel MAGNITUDE, which has no differential to corrupt — a useful contrast that tells you when the trap applies."
+      }
+    },
+    {
+      "p": "The comment at the correlation routine records the lesson so a future maintainer does not reintroduce it: 'Reference the carrier phase to stream-absolute time (buffer index + absOffset), so trimming the buffer between symbols does not rotate the differential.' Once locked, the receiver is a plain streaming decoder that reuses the exact differential-BPSK maths of the transmit round-trip and feeds soft carrier values to the untouched `Mt63Decoder`. It honestly documents that it locks once and holds — no steady-state clock or AFC re-tracking yet."
+    },
+    {
+      "h1": "Feld-Hell: A Picture, Not a Decoder"
+    },
+    {
+      "p": "Feld-Hell is the odd one out, and understanding why is instructive. It is a fuzzy facsimile mode: each character is painted as a 14-row dot raster, scanned one column at a time, on-off-keying a single tone. There is no character encoder and no error correction — a human reads the letters off a scrolling raster. So 'receive' is not a blind acquisition problem at all. `FeldHellReceiver` just measures the tone energy in each 1/245-second pixel slot with a single-bin Goertzel, AGC-normalizes it to an intensity, and streams pixels out for the UI to stack into a 14-row-tall scrolling display."
+    },
+    {
+      "p": "What is interop-critical is therefore only the timing and geometry, not the glyph shapes. `FeldHellProfile` grounds those on fldigi: 17.5 columns per second, 14 rows per column, so 245 pixels per second (the Feld-Hell '245 baud'), with ~4 ms raised-cosine pixel edges. The font in `FeldHellFont` is fldigi's Feld7x7-14.cxx table transcribed verbatim and 'mechanically diffed against source,' but the comment is careful that the shapes are a sender's choice, not a wire constant: the receiver draws whatever pixels arrive. The AGC is a decaying peak over a slow floor, so a long run of 'on' or 'off' pixels cannot permanently re-bias the threshold."
+    },
+    {
+      "h1": "SSTV: VIS Auto-Detect and Per-Line Snapping"
+    },
+    {
+      "p": "SSTV sends a still image as tones, and the receiver must first learn which mode it is. `SstvVisDecoder` finds the VIS (Vertical Interval Signaling) header the sender prepends — a sustained 1900 Hz leader, then a 7-bit code read at fixed offsets, even-parity checked — and returns both the mode and the sample where the first scan line starts, so the mode is auto-detected rather than told. Its timing and the 1500 Hz black / 2300 Hz white color mapping in `SstvColor` are grounded verbatim on N7CXI's Dayton 2000 spec, including the exact per-byte constant:"
+    },
+    {
+      "code": [
+        "/// 800 Hz span / 255 steps = 3.1372549 Hz per color byte (the spec's constant).",
+        "public const double HzPerByte = 3.1372549;"
+      ]
+    },
+    {
+      "p": "`SstvReceiver` then decodes with per-line sync snapping: each scan line is re-aligned to its own 1200 Hz sync pulse, whose position is read generically from that mode's own element timeline (`SstvMode.Line`) rather than hard-coded, so Martin and Robot line-leading sync and Scottie mid-line sync are all handled the same way. It decodes incrementally — returning how many lines the audio so far covered — so a live display can paint the image as it scrolls in. The honest limitation is stated in the file: within-line 'slant' from a sample-rate mismatch is not corrected yet, because per-line snapping re-zeros at each sync but a clock mismatch still shears a line."
+    },
+    {
+      "h1": "WSPR: Why Viterbi Is Impossible"
+    },
+    {
+      "p": "WSPR is a weak-signal beacon: it sends a fixed message (callsign + 4-character grid + power in dBm) as 162 four-FSK symbols over ~110.6 seconds, aligned to an even UTC minute, so monitors worldwide can map live propagation. `WsprEncoder` builds the symbols through a constraint-length-32, rate-1/2 convolutional code with the Layland-Lushbaugh polynomials, a bit-reversal interleave, and the fixed 162-bit pr3 sync vector — all copied from the WSJT-X source and verified independently against published packed values (9H1SIX → 67152074) and a full end-to-end vector, not merely self-consistent."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "Jargon, in plain words",
+        "text": "**Constraint length (K)** is how many past bits each output depends on; the encoder has 2^(K-1) states. A **Viterbi decoder** must track every state, so its cost explodes with K. A **Fano sequential decoder** instead walks the code tree depth-first, tightening and relaxing a running threshold, so it normally visits only a handful of paths — the only tractable option at very large K."
+      }
+    },
+    {
+      "p": "That large K is the whole reason WSPR's receive side looks different. `WsprFanoDecoder`'s comment makes the constraint concrete: 'At K=32 the encoder has 2^31 states, so a Viterbi decoder is impossible; WSPR (like every K=32 FEC) uses the Fano sequential decoder.' It is ported faithfully from KA9Q/K1JT's fano.c, which is license-compatible because this project is GPLv3. `WsprReceiver` ties it together: a sync search over time and frequency, a four-FSK soft demod, de-interleave (guaranteed to invert the encoder's permutation because it is built from the same bit-reversal walk), Fano-decode, then a re-encode confidence gate — because WSPR carries no CRC, the decoder re-encodes its own answer and counts symbol disagreements so pure noise cannot produce a false spot."
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "Why it matters",
+        "text": "These modes are where 'seems to copy' is most dangerous. A decoder that round-trips its own modulator perfectly can still be wrong on the air if one wire constant was retyped instead of copied, or if a blind-acquisition receiver mishandles a buffer trim. The project's answer is two-layered: copy every interop constant verbatim and name the source, and separate the known-timing core (proven by round-trip) from the acquisition layer (where the real-world bugs are), so each half can be reasoned about and tested on its own."
+      }
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "Design takeaways",
+        "text": "Everything in this chapter reuses Chapter 7: a Goertzel DSP front end, a pure back end, and a modulator mirror for offline round-trip proof. On top of that, the harder modes add forward error correction (Walsh spreading, convolutional codes + Viterbi, Fano for K=32), and each ships a known-timing demodulator plus a separate blind-acquisition receiver. The recurring failure mode is a mis-copied wire constant or a phase/timing reference that breaks when a live buffer is trimmed — both guarded by grounding and by validation against independent reference vectors."
+      }
+    },
+    {
+      "callout": {
+        "kind": "warning",
+        "label": "Maintainer's rule",
+        "text": "Never retype a wire constant — a Varicode entry, a Walsh sign, an interleave pattern, a polynomial, an SSTV timing — from memory or a textbook; copy it from the named reference source and cross-check it a second way, because a wrong value round-trips against your own modulator and still fails on the air. Keep the known-timing demodulator as the round-trip's provable core and put acquisition in the separate receiver. And when a blind receiver trims its live buffer, reference every phase to stream-absolute time (the MT63 `_absBase` lesson) or a differential detector will silently garble the symbols at each trim boundary."
+      }
+    }
+  ]
+}

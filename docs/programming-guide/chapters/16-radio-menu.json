@@ -1,0 +1,320 @@
+{
+  "order": 16,
+  "title": "The Radio Menu & the Set-Item Catalog",
+  "subtitle": "Mirroring the radio's own SET menu — all about 200 to 270 items depending on the model of it — as a data-driven catalog, so one generic read/write frame pair drives every item and the facts themselves come from the radio's manual, not from code.",
+  "in_this_chapter": [
+    "What the SET menu is",
+    "One command, every item",
+    "The catalog is the source of truth",
+    "The per-item schema",
+    "Typed items and value coercion",
+    "The generic frame pair",
+    "Reading back and caching",
+    "Turning items into editors",
+    "Why per-model catalogs",
+    "Grounding the data with two tools",
+    "What the generic path does not cover"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "note",
+        "label": "What this is / What it's for",
+        "text": "The radio has a large on-screen SET menu — the same list of preferences you scroll through on its front panel (screen brightness, SSB filter widths, CW pitch, beeps, connector settings, and on). IcomRigControl mirrors that whole menu on the big screen. This chapter explains how it does so as a DATA-DRIVEN system: a per-radio JSON catalog lists every set item, a single generic command reads or writes any of them, and the catalog data itself is produced by a grounded two-tool extraction pipeline rather than hand-typed."
+      }
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "In one sentence",
+        "text": "Every SET-menu preference is one row in a per-model JSON catalog (the single source of truth); a generic `1A 05` read/write frame pair moves the raw bytes; `RadioMenuCatalog` coerces a value to and from those bytes by the row's declared type; and adding or fixing an item is a JSON edit, not a code change."
+      }
+    },
+    {
+      "h1": "What the SET Menu Is"
+    },
+    {
+      "p": "Beyond frequency, mode, and the knobs covered elsewhere, an Icom transceiver carries a long list of configuration preferences in its SET menu — things you would otherwise set by scrolling the radio's own touchscreen. IcomRigControl surfaces that list in a Radio Menu screen so you can change it from the computer. The scale is the first thing to understand: the IC-705 catalog alone declares an `activeCount` of 177 items out of a `totalCount` of 236. Hand-writing C# for each of a few hundred preferences, times three radios, would be both enormous and fragile. So the app does not. It treats the menu as data."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "Jargon, in plain words",
+        "text": "The **SET menu** is the radio's own settings/preferences list. A **set item** is one preference in it (for example 'SSB RX HPF/LPF' or 'Beep Level'). **CI-V** is the radio's serial control protocol. **Data-driven** means the behavior is described by a data file the program reads, rather than written out as code — change the file, change the behavior, no recompile."
+      }
+    },
+    {
+      "h1": "One Command, Every Item"
+    },
+    {
+      "p": "The whole SET menu is addressable through a single CI-V command group: `1A 05`. To read a preference you send `1A 05 <item hi> <item lo>` with no value, and the radio replies `1A 05 <item hi> <item lo> <value…>`. To write one you send the same frame with the value bytes appended. Every item is just a different two-byte item number carrying a value in its own little format. This uniformity is the entire reason the data-driven approach is possible — there is one wire shape to implement, not hundreds."
+    },
+    {
+      "p": "`CivCommands` names the pieces so the magic numbers appear once: `MemorySetMenu` is `0x1A` and the sub-command for this whole group is `0x05` (named `GpsSetSub` for historical reasons — the GPS-Set writers were the first users of the `1A 05` frame, and the generic SET-item access was later built on the very same sub-command)."
+    },
+    {
+      "h1": "The Catalog Is the Source of Truth"
+    },
+    {
+      "p": "Each radio has one embedded JSON catalog — `set-items.ic705.json`, `set-items.ic7300mk2.json`, `set-items.ic7300.json` — and it is the single source of truth for that radio's menu. `RadioMenuCatalog.Load(model)` picks the file, reads it out of the CivEngine assembly as an embedded resource, and turns each entry into a `SetItemDef` record:"
+    },
+    {
+      "code": [
+        "private static string FileFor(RadioModel model) => model switch",
+        "{",
+        "    RadioModel.IC705      => \"set-items.ic705.json\",",
+        "    RadioModel.IC7300MK2  => \"set-items.ic7300mk2.json\",",
+        "    _                     => \"set-items.ic7300.json\",",
+        "};"
+      ]
+    },
+    {
+      "p": "The design intent is stated right in the class comment: 'The Transceiver stays type-agnostic (it moves raw bytes); this service is the one place that knows an item's type, so adding an item is a JSON edit, not code.' That single sentence is the architecture of this whole subsystem."
+    },
+    {
+      "h1": "The Per-Item Schema"
+    },
+    {
+      "p": "Each catalog entry is a small object. Reading the first item of the IC-705 file shows the shape, and `SetItemDef` captures it field-for-field. The fields that matter to the program:"
+    },
+    {
+      "table": {
+        "headers": [
+          "Field",
+          "What it means"
+        ],
+        "widths": [
+          1.5,
+          5.0
+        ],
+        "rows": [
+          [
+            "item / itemHi / itemLo",
+            "The printed 4-hex item number (e.g. \"0001\") and its two command bytes"
+          ],
+          [
+            "category / subpath",
+            "The SET-menu grouping (Function, Display, Connectors…) and a finer context like \"RX\""
+          ],
+          [
+            "name",
+            "The display name shown to the operator"
+          ],
+          [
+            "type",
+            "How to interpret the value: toggle | enum | signed | level | pair | (deferred/other)"
+          ],
+          [
+            "range / options",
+            "[min,max] for signed/enum/level; a code→label map for enum/toggle choices"
+          ],
+          [
+            "optionsB / labelA / labelB",
+            "The second field's choices and the two captions for a \"pair\" item"
+          ],
+          [
+            "dataRaw",
+            "The reference PDF's raw Data column, kept as provenance"
+          ],
+          [
+            "readOnly / deferred / civPage",
+            "Whether it can be written, whether it's hidden from the v1 screen, and the source page"
+          ]
+        ]
+      }
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "Jargon, in plain words",
+        "text": "**deferred** means the item is catalogued (so the data is complete and grounded) but hidden from the first-version screen — the data exists even when the UI chooses not to show it yet. **provenance** is a breadcrumb back to where a fact came from: `dataRaw` and `civPage` let a maintainer trace any item straight back to the exact column and page of the radio's CI-V reference."
+      }
+    },
+    {
+      "h1": "Typed Items and Value Coercion"
+    },
+    {
+      "p": "A set item's value is not always a plain number. The radio expects a toggle as `00`/`01`, a choice as a single code byte, a signed trim as an offset, a level as two BCD bytes, and a 'pair' as two BCD fields in one command. `RadioMenuCatalog` is the one place that knows how to turn the screen's plain value into the right bytes, and the reply bytes back, keyed off the item's `Type`:"
+    },
+    {
+      "code": [
+        "public static byte[] Encode(SetItemDef def, int value) => def.Type switch",
+        "{",
+        "    \"toggle\" => new[] { (byte)(value != 0 ? 1 : 0) },",
+        "    \"enum\"   => new[] { (byte)Math.Clamp(value, 0, 255) },",
+        "    \"signed\" => new[] { (byte)Math.Clamp(value + 5, 0, 10) }, // -5..+5 => 00..10",
+        "    \"level\"  => BcdCodec.EncodeLevel(Math.Clamp(value, 0, 255)),",
+        "    _        => throw new InvalidOperationException($\"Item {def.Item} ({def.Type}) is not writable.\"),",
+        "};"
+      ]
+    },
+    {
+      "p": "`Decode` is the exact inverse and is deliberately defensive — it returns `null` when the reply bytes don't fit the item's type, rather than guessing. The 'pair' type gets its own `EncodePair`/`DecodePair` using plain 2-digit BCD, because a pair carries two fields (byte 0 = field A, byte 1 = field B) in one command, such as a receive filter's HPF and LPF edges. A `SetItemDef.Editable` helper gates which types the UI will even try to write: it is true only when the item is not read-only, not deferred, and one of `toggle`, `enum`, `signed`, `level`, or `pair`."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "Jargon, in plain words",
+        "text": "**Coercion** here just means converting the operator's simple value (an on/off, a choice number, a percentage) into the exact bytes the radio wants, and back. **BCD** (binary-coded decimal) stores each decimal digit in its own nibble, so the decimal 20 is the byte `0x20` — the format Icom uses for levels and the pair fields. **enum** is a fixed list of named choices; **signed** is a small ±value trim."
+      }
+    },
+    {
+      "h1": "The Generic Frame Pair"
+    },
+    {
+      "p": "The actual bytes are assembled by two tiny, generic methods in `CivFrameBuilder`. They know nothing about any particular item — they just lay an item number and an optional value into the `1A 05` envelope:"
+    },
+    {
+      "code": [
+        "public byte[] SetMenuItem(byte itemHi, byte itemLo, params byte[] data)",
+        "{",
+        "    var d = new byte[2 + data.Length];",
+        "    d[0] = itemHi;",
+        "    d[1] = itemLo;",
+        "    data.CopyTo(d, 2);",
+        "    return Build(CivCommands.MemorySetMenu, CivCommands.GpsSetSub, d);",
+        "}",
+        "",
+        "public byte[] ReadMenuItem(byte itemHi, byte itemLo) =>",
+        "    Build(CivCommands.MemorySetMenu, CivCommands.GpsSetSub, new[] { itemHi, itemLo });"
+      ]
+    },
+    {
+      "p": "Everything else is a special case of these two. The clock writer `SetTimeSetItem(itemHi, itemLo, data)` simply forwards to `SetMenuItem`, and the GPS/D-PRS writers (`BuildGpsSet`) are the same frame with a fixed high byte of `0x02`. One envelope, reused everywhere — which means the SET-menu logic benefits from the same framing and checksum code the rest of the engine already trusts."
+    },
+    {
+      "h1": "Reading Back and Caching"
+    },
+    {
+      "p": "On the `RigModel` side, `Transceiver` stays type-agnostic: it holds the raw value bytes of every set item in a dictionary keyed by the (item hi, item lo) number, and exposes a read-only view plus a `SetItemChanged` event."
+    },
+    {
+      "code": [
+        "// Raw value bytes of SET-menu items (command 1A 05), keyed by the (item hi,",
+        "// item lo) number. Type-agnostic here — the RadioMenuCatalog (Services) coerces",
+        "// value<->bytes by the item's catalog type.",
+        "private readonly Dictionary<(byte Hi, byte Lo), byte[]> _setItems = new();"
+      ]
+    },
+    {
+      "p": "`SetSetItemAsync(hi, lo, value)` writes the frame, caches the value, and raises `SetItemChanged`; `ReadSetItemAsync(hi, lo)` just asks, and the reply flows through the normal parse path. In `ApplyFrame`, a `1A 05` read-back or echo (`SubCommand == GpsSetSub`, at least three data bytes) is caught generically, the value is cached under its (hi, lo), and the same event fires — so a change made on the radio's front panel updates the screen exactly like one made from the computer. The write method's comment underlines a safety fact worth keeping: 'None of the SET items key the radio.' Changing a preference can never put the transmitter on the air."
+    },
+    {
+      "h1": "Turning Items Into Editors"
+    },
+    {
+      "p": "Layer 4 closes the loop. `RadioMenuViewModel` walks the catalog and builds one editor view-model per item, chosen by the same `Type` string the catalog uses:"
+    },
+    {
+      "code": [
+        "SetItemViewModel? vm = def.Type switch",
+        "{",
+        "    \"toggle\" => new ToggleItemViewModel(tx, def),",
+        "    \"enum\"   => new EnumItemViewModel(tx, def),",
+        "    \"signed\" => new SignedItemViewModel(tx, def),",
+        "    \"level\"  => new LevelItemViewModel(tx, def),",
+        "    \"pair\"   => new PairItemViewModel(tx, def),",
+        "    ...",
+        "};"
+      ]
+    },
+    {
+      "p": "A toggle becomes a `ToggleButton`, an enum a `ComboBox` of its code→label options, a signed item a small slider with a ±readout, a level a 0–100% slider, and a pair two combo boxes writing one two-byte command. Each editor calls `RadioMenuCatalog.Encode`/`Decode` for its item, so the typing rules live in exactly one place and the UI never hand-rolls byte math. Add a well-typed row to the JSON and the right control appears with no new UI code."
+    },
+    {
+      "h1": "Why Per-Model Catalogs"
+    },
+    {
+      "p": "There are three catalog files rather than one because the three radios number their items differently, even where the item means the same thing. The clock is the clearest example — the same 'set the date' preference lives at different item numbers on each radio:"
+    },
+    {
+      "code": [
+        "// The clock item numbers differ per radio (IC-7300 00 94/95/96,",
+        "// IC-7300MK2 01 32/33/36, IC-705 01 65/66/70) so the model-aware",
+        "// Transceiver passes the item bytes in; the data-byte formats are identical."
+      ]
+    },
+    {
+      "p": "This is why the catalog, not the code, is the source of truth: the shared behavior (the `1A 05` frame, the value formats) is coded once, while the per-model facts (which item number, which choices, which range) are pure data. Loading the right file for the model is the only model-specific decision the code makes."
+    },
+    {
+      "h1": "Grounding the Data With Two Tools"
+    },
+    {
+      "p": "The catalog is only as trustworthy as its data, and the data starts life as tables inside Icom's CI-V reference PDFs — exactly the kind of multi-column, sectioned source that extraction tools silently corrupt. The project learned this the hard way: an earlier single-tool pass shipped the IC-705 'Tone Control' block with 18 items missing and 10 mislabeled, and it looked perfectly self-consistent. So the regeneration pipeline (documented under `docs/internal/reference/setitems-extract/`) extracts with two deliberately different tools and refuses to write a catalog unless they agree:"
+    },
+    {
+      "table": {
+        "headers": [
+          "Stage",
+          "Tool",
+          "What it does (different blind spots)"
+        ],
+        "widths": [
+          1.2,
+          1.9,
+          3.4
+        ],
+        "rows": [
+          [
+            "Tool A",
+            "pdfplumber (pdfminer)",
+            "Reads ruled-grid cells, cropped one column at a time"
+          ],
+          [
+            "Tool B",
+            "PyMuPDF / fitz (MuPDF)",
+            "Clusters words by x/y geometry — ignores ruled lines"
+          ],
+          [
+            "Cross-check",
+            "crosscheck.py",
+            "Fails on ANY code-level disagreement; the rendered page breaks a tie"
+          ],
+          [
+            "Validate",
+            "validate_catalog.py",
+            "Asserts contiguity (a gap = a dropped row), count, no dupes, per-type fields, name-in-raw"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Because the two extractors use a different library and a different underlying method, an error that fools one is caught by the other, and the structural invariants fail loudly on the whole class of extraction bug. A further by-hand check diffs the three radios' types against each other — items that share one CI-V command set must type the same — which is how two subtle clock/NTP mis-types were caught (a Time item typed as `level` instead of `time`, an NTP address typed as `date` instead of `text`) that round-trip tests and the structural validator alone could not see."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "Jargon, in plain words",
+        "text": "**Contiguity** means the item numbers run with no gaps — so a missing row shows up as a hole and fails the check, instead of quietly vanishing. **Invariant** is a rule the result must always satisfy (no duplicates, the count matches the manual's own total). **Blind spot** is a mistake a tool cannot catch about itself; using two tools whose blind spots differ is how you catch what either one alone would miss."
+      }
+    },
+    {
+      "h1": "What the Generic Path Does Not Cover"
+    },
+    {
+      "p": "The pipeline itself needs the PDFs, so it does not run in CI — but the same structural invariants do run on every pull request, via `RadioMenuCatalogValidationTests` against the committed JSON, so a dropped, duplicated, or mis-typed item fails the build. That is the standing guard. One honesty note for maintainers: the catalog also carries a few items typed `time`, `date`, or `text` (the radio clock, the NTP server address). Those are NOT handled by the generic `Encode`/`Decode` or the editor switch above — `Encode` throws for any type outside the five editable kinds. The clock is driven instead by the dedicated `SetTimeSetItem` path (its own feature and chapter), reusing the very same `1A 05` frame. The catalog grounds those items' numbers and formats; the generic Radio Menu screen simply leaves their editing to the purpose-built screen."
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "Why it matters",
+        "text": "A few hundred preferences across three radios is precisely the kind of surface where hand-written code rots — a wrong item number or a mislabeled choice sends a correct-looking CI-V frame to the wrong radio setting, and nobody notices until hardware disagrees. Making the menu data-driven collapses hundreds of would-be code paths into one generic frame plus one typing table, and grounding the data with two independent tools plus loud invariants turns 'the table looks right' into 'two different extractors agree and the structure checks out.'"
+      }
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "Design takeaways",
+        "text": "One command (`1A 05`) addresses the whole SET menu, so one generic read/write frame pair drives every item. The per-model JSON catalog is the single source of truth; `RadioMenuCatalog` is the one place that knows an item's type; the Transceiver stays type-agnostic; and the UI builds its editors straight off the type. Adding or fixing a preference is a grounded JSON edit, not a code change — and the grounding discipline (two tools must agree, invariants must hold) is part of the data, not an afterthought."
+      }
+    },
+    {
+      "callout": {
+        "kind": "warning",
+        "label": "Maintainer's rule",
+        "text": "Never hand-type a catalog row from memory or hand-edit the committed JSON to 'fix' an item. Re-run the two-tool extraction pipeline against the real CI-V reference PDFs; if the two extractors disagree or the validator fails, it will refuse to write — fix the source of the disagreement, don't override it. Keep the Transceiver type-agnostic and keep all value⇄bytes coercion in `RadioMenuCatalog`, so the one place that knows an item's type stays the one place. And remember item numbers differ per radio: a change proven on the IC-705 is not proven on the IC-7300 or MK2 until its own catalog is re-grounded."
+      }
+    }
+  ]
+}

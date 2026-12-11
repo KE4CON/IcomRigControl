@@ -1,0 +1,162 @@
+{
+  "order": 20,
+  "title": "Being Other Software's Radio: the Rig Server, Companion Launcher & Home Assistant",
+  "subtitle": "Three ways IcomRigControl serves other programs — a Hamlib rig server for WSJT-X and N1MM, a launcher that configures them, and a Home Assistant bridge — all grounded in someone else's contract and all keeping transmit safety by consuming only the Transceiver.",
+  "in_this_chapter": [
+    "The one rule: consume only the Transceiver",
+    "The Rig Server: speaking Hamlib NET rigctl",
+    "Grounding a protocol in its real source",
+    "Single owner of the CI-V port",
+    "The Companion Launcher: probe, never guess a path",
+    "Configuring WSJT-X without corrupting it",
+    "Home Assistant over MQTT",
+    "Discovery, grounded on Home Assistant's own docs",
+    "Keying is still gated"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "note",
+        "label": "What this is / What it's for",
+        "text": "This chapter covers the places where IcomRigControl is not the end user of the radio but a server to other software: a Hamlib-compatible rig server so programs like WSJT-X and N1MM+ use it as their radio, a launcher that detects and points those programs at it, and a Home Assistant bridge that exposes the radio to home automation over MQTT. All three are outward-facing integrations, and all three share the project's two deepest disciplines — ground every foreign contract in its real source, and route every keying path through the Transceiver so transmit safety is never bypassed."
+      }
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "In one sentence",
+        "text": "The rig server speaks the real Hamlib NET rigctl protocol (grounded in Hamlib's own source), the companion launcher probes the real filesystem instead of asserting a guessed path and edits WSJT-X's config surgically, and the MQTT bridge follows Home Assistant's published discovery format — and because each consumes only the `Transceiver`, an external program keying the radio still hits `TransmitInhibited` and the SWR guard."
+      }
+    },
+    {
+      "h1": "The One Rule: Consume Only the Transceiver"
+    },
+    {
+      "p": "Every integration in this chapter sits in Layer 3 (Services) and consumes only the `Transceiver` from Layer 2, exactly like the logging and remote services before it. That single architectural fact is what makes it safe to let outside software drive the radio. A rig-control command from WSJT-X, or a 'Transmit ON' from a Home Assistant automation, does not get a private back door to the serial port — it calls the same `Transceiver` methods the app's own UI calls, so the receive-only master switch (`TransmitInhibited`, Chapter 14) and the SWR guard still stand between any request and an actual keyed transmitter. The outside world can ask the radio to transmit; it cannot make it transmit when the operator has said no."
+    },
+    {
+      "h1": "The Rig Server: Speaking Hamlib NET rigctl"
+    },
+    {
+      "p": "`RigctldServer` is a TCP server that speaks the Hamlib NET rigctl protocol — the same line protocol a real `rigctld` daemon speaks. Point WSJT-X, N1MM+, JTDX, fldigi, or Log4OM at this host and port, choosing 'Hamlib NET rigctl' as the radio, and they drive IcomRigControl's `Transceiver` for frequency, mode, and PTT over TCP. Its own summary states the purpose precisely: it 'lets other ham software … use IcomRigControl as their radio … the single owner/arbiter of the CI-V port, so the app keeps its scope/decoders/logging while other programs drive frequency/mode/PTT over TCP.'"
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "Jargon, in plain words",
+        "text": "**Hamlib** is the standard library most ham software uses to talk to radios. **rigctld** is its network daemon — software connects to it over TCP and sends short text commands (`F` to set frequency, `M` to set mode, `T` to key PTT). **NET rigctl** is that client mode. By speaking the same protocol, IcomRigControl looks to other programs exactly like a radio behind rigctld."
+      }
+    },
+    {
+      "h1": "Grounding a Protocol in Its Real Source"
+    },
+    {
+      "p": "A network protocol is a contract, and guessing a contract is the never-guess rule's classic trap: a protocol you half-remember compiles fine and fails on the wire. So the protocol constants are not invented — they are read from Hamlib's own source, and `RigctldProtocol`'s comment cites exactly where each came from:"
+    },
+    {
+      "code": [
+        "/// Every value here is grounded in the real Hamlib source, not guessed:",
+        "///   • RIGCTLD_PROT_VER = 1 and the dump_state field order come from",
+        "///     tests/rigctl_parse.c (the dump_state() handler).",
+        "///   • The RIG_MODE_* bit values (64-bit), RIG_VFO_*, and RIG_PTT_*",
+        "///     come from include/hamlib/rig.h."
+      ]
+    },
+    {
+      "p": "`RigctldProtocol` is a pure, testable class: the mode-token mapping between Hamlib's names and our `Transceiver` mode strings, the error codes (`RprtOk = 0`, `RprtEinval = -1`, `RprtEnimpl = -4`), the default port 4532, and the `dump_state` capability block a client reads on connect. That `dump_state` is built from the app's own `BandPlan`, so the frequency coverage and ham-band transmit segments it advertises are the real limits of the two radios this app supports, not a generic backend's. Splitting the pure protocol out from the socket-handling `RigctldServer` is the same shape as the rest of the codebase — the logic a test can nail down lives apart from the I/O."
+    },
+    {
+      "h1": "Single Owner of the CI-V Port"
+    },
+    {
+      "p": "The rig server solves a real coexistence problem. A radio has one CI-V control port, and two programs both opening it directly will collide. The usual workaround is a serial-port splitter (com0com and friends). The rig server offers a cleaner path: IcomRigControl becomes the single owner of the CI-V port, and every other program talks to *it* over TCP instead of fighting for the serial line. The app keeps running its scope, decoders, and logging while WSJT-X sets the frequency through the server — no splitter needed for the programs that can speak rigctl."
+    },
+    {
+      "p": "Because rigctl has no authentication of its own, the server binds to `127.0.0.1` (localhost only) by default, and `AllowLan` is the explicit opt-in that binds all interfaces for another computer on the network — a trusted-network choice the operator makes, not a default. `GetLanHosts` reports the addresses to type into the other program, and `ClientCount` shows how many are connected."
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "Why it matters",
+        "text": "Interoperability is where guessing hurts most, because the thing you are integrating with is the ground truth and you do not control it. A rig-control protocol, a config-file format, and a home-automation discovery schema are all contracts owned by someone else — read them from the owner's source or docs, and the integration works the first time on real software. Infer them from memory and you get the special failure of integration bugs: everything looks right on your side and nothing works on theirs."
+      }
+    },
+    {
+      "h1": "The Companion Launcher: Probe, Never Guess a Path"
+    },
+    {
+      "p": "`CompanionLauncher` detects and launches the programs that can use IcomRigControl as their radio — the `CompanionApp` set includes WSJT-X, N1MM+, HRD, fldigi, Pat, JS8Call, GridTracker, JTAlert, and the author's own APRS-Command and ActivationPlanner. Detection is deliberately humble, and its summary says why: it probes common install locations 'otherwise relies on a user-supplied path … so we never assert a guessed path as fact — we check the real filesystem, and the user corrects a miss.' The core is a pure function that takes the candidates and an existence check, so it is unit-testable with no real disk:"
+    },
+    {
+      "code": [
+        "public static string? FindExecutable(",
+        "    string? userOverride, IReadOnlyList<string> candidates, Func<string,bool> existsFn)"
+      ]
+    },
+    {
+      "p": "A user-supplied Browse override always wins; otherwise the first candidate that actually exists on disk is used; otherwise nothing is claimed. This is the never-guess rule for file paths — the same discipline the docs standards apply to never citing a path without confirming it exists. `IsRunning` checks the process list, and `Launch` starts the chosen executable. The launcher never pretends a program is installed where it is not; it checks, and when it cannot find one, it asks."
+    },
+    {
+      "h1": "Configuring WSJT-X Without Corrupting It"
+    },
+    {
+      "p": "For WSJT-X, the launcher goes one step further and can point it at the rig server automatically — which means editing WSJT-X's own `.ini` file, and that is handled with real care because a config file is another program's contract. The settings that can be written safely are plain strings (`Rig` and the CAT network address), so those are set; but WSJT-X stores `PTTMethod` and `SplitMode` as Qt `@Variant(...)` binary blobs whose bytes differ across Qt and WSJT-X versions. Hand-writing one of those blobs risks corrupting the file, so the configurator deliberately does not touch them — the operator sets 'PTT Method = CAT' once in the GUI, where it persists. The field types were verified against WSJT-X's own `Configuration.cpp`, not assumed; the editor refuses to run while WSJT-X is open (it rewrites its settings on exit), backs the file up first, writes atomically, and preserves every other line byte-for-byte. Where it cannot safely configure, it guides instead."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "Jargon, in plain words",
+        "text": "An **INI file** is a simple `key=value` config file. A Qt **`@Variant`** value is a typed value Qt serializes as an opaque binary blob inside that text file — safe to read past, dangerous to hand-write. Editing **atomically** means writing a temp file and swapping it into place, so a crash mid-write never leaves a half-written config."
+      }
+    },
+    {
+      "h1": "Home Assistant Over MQTT"
+    },
+    {
+      "p": "The third integration points the other way: it publishes the radio *to* home automation. `HomeAssistantMqttBridge` connects to an MQTT broker, announces the radio as a Home Assistant device, publishes live state, and accepts commands back. The entities it exposes are read-only sensors for frequency, signal, SWR, power, and supply voltage, plus two writable controls — a mode `select` and a `Transmit` switch. It publishes on the `Transceiver`'s change events and, like every network service in the book, is resilient: broker I/O never throws back into the radio's event dispatch."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "Jargon, in plain words",
+        "text": "**MQTT** is a lightweight publish/subscribe messaging protocol common in home automation — devices publish values to named 'topics' and subscribe to command topics. **Home Assistant** is a popular open-source home-automation hub. **MQTT Discovery** is Home Assistant's convention: publish a specially-formatted config message to a known topic and the device appears automatically, no manual setup."
+      }
+    },
+    {
+      "h1": "Discovery, Grounded on Home Assistant's Own Docs"
+    },
+    {
+      "p": "The topic layout and the discovery config payload are built by `HomeAssistantDiscovery`, a pure, no-I/O class — and, keeping with this chapter's theme, every key and format is grounded in Home Assistant's published MQTT Discovery documentation rather than guessed. The discovery topic follows the documented `<discovery_prefix>/<component>/<object_id>/config` shape (default prefix `homeassistant`), and the payload uses Home Assistant's own key names. The topic helpers read straight from the code:"
+    },
+    {
+      "code": [
+        "public static string StateTopic(string topicRoot, string key) => $\"{topicRoot}/{key}/state\";",
+        "public static string CommandTopic(string topicRoot, string key) => $\"{topicRoot}/{key}/set\";",
+        "public static string AvailabilityTopic(string topicRoot) => $\"{topicRoot}/status\";"
+      ]
+    },
+    {
+      "p": "The availability topic plus a Last-Will-and-Testament message is what lets Home Assistant show the radio as unavailable the moment the app or broker connection drops, rather than displaying a stale last value forever. The MQTT client library (MQTTnet) and its exact API were themselves pinned by reading the real assembly before use — the never-guess rule applied even to a NuGet package's method names."
+    },
+    {
+      "h1": "Keying Is Still Gated"
+    },
+    {
+      "p": "The `Transmit` switch is where the chapter's two themes meet. Home Assistant can send a 'Transmit ON' command, and the bridge calls the `Transceiver`'s keying method to honor it — which means `TransmitInhibited` and the SWR guard apply exactly as they would to a button press in the app. When the radio is in receive-only mode, the request is refused and the switch republishes its OFF state so Home Assistant's UI snaps back to reality rather than showing a transmit that never happened. The same is true of the rig server's PTT command: an external `T 1` to key the radio is refused when transmit is inhibited, returning the Hamlib error code rather than keying. No outward-facing integration gets to bypass the one guard that protects the radio and the operator's license."
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "Design takeaways",
+        "text": "Three outward-facing integrations, one architecture: each is a Layer-3 service that consumes only the `Transceiver`, so transmit safety is inherited, not re-implemented. The rig server makes the app the single owner of the CI-V port and speaks a protocol grounded in Hamlib's own source; the companion launcher probes the real filesystem instead of asserting a guessed path and edits WSJT-X's config surgically without touching its binary blobs; the Home Assistant bridge follows the published MQTT Discovery format. Every foreign contract came from its owner's source or docs, never from memory."
+      }
+    },
+    {
+      "callout": {
+        "kind": "warning",
+        "label": "Maintainer's rule",
+        "text": "Keep every outward integration on top of the `Transceiver` — the instant one opens the serial port or keys the radio directly, it has escaped `TransmitInhibited` and the SWR guard, and an external program or a home automation can key the radio against the operator's wishes. And keep grounding foreign contracts in their real source: the rigctl constants from Hamlib, the WSJT-X fields from `Configuration.cpp` (never hand-write an `@Variant` blob), the MQTT keys from Home Assistant's docs, and a program's path from the real filesystem — never from a plausible guess."
+      }
+    }
+  ]
+}

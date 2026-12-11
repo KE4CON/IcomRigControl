@@ -1,0 +1,49 @@
+# Tool A: pdfplumber (ruled-grid cell extraction), column-cropped, 1A-05 scoped.
+# Reads ALL table blocks per column (extract_tables, plural).
+import sys, re, json, pdfplumber
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+pdf, model, out = sys.argv[1], sys.argv[2], sys.argv[3]
+P0, P1 = int(sys.argv[4]), int(sys.argv[5])
+FMT = sys.argv[6] if len(sys.argv) > 6 else "code4"
+def norm(s):
+    s = (s or "").replace("\n", " ")
+    for ch in "\u2212\u2013\u2014\uFFFD": s = s.replace(ch, "-")
+    return re.sub(r"\s+", " ", "".join(c for c in s if c >= " " or c == "\t")).strip()
+CODE4 = re.compile(r"^0[0-3]\d\d$"); BYTE = re.compile(r"^\d\d$")
+MODES = {"SSB","AM","FM","CW","RTTY","DV","WFM","SSB-D","PSK"}
+DATA_RE = re.compile(r"See p\.|p\.\s*\d|~|\bto\b|^\d\d/\d\d$|0000")
+def is_header(cells, joined):
+    return (">" in joined and "Send" not in joined and "Sets" not in joined
+            and not any(CODE4.fullmatch(c) for c in cells))
+rows = []
+with pdfplumber.open(pdf) as doc:
+    for pno in range(P0, P1 + 1):
+        page = doc.pages[pno - 1]; w = page.width
+        for bbox in [(0, 0, w/2 + 4, page.height), (w/2 - 4, 0, w, page.height)]:
+            cat = ""; modectx = None
+            for tbl in page.crop(bbox).extract_tables():
+                for r in tbl:
+                    cells = [norm(c) for c in r]; ne = [c for c in cells if c]
+                    joined = " | ".join(cells)
+                    if is_header(cells, joined):
+                        hm = re.search(r"SET >\s*(.+)", joined)
+                        cat = norm(hm.group(1)) if hm else (cat or " ".join(ne)); modectx = None; continue
+                    if len(ne) == 1 and ne[0] in MODES:   # lone mode sub-header (MK2 byte format)
+                        modectx = ne[0]; continue
+                    code = None
+                    if FMT == "code4":
+                        code = next((c for c in cells if CODE4.fullmatch(c)), None)
+                    else:
+                        bys = [c for c in cells if BYTE.fullmatch(c)]
+                        if len(bys) >= 2: code = bys[0] + bys[1]
+                    if not code or not cat: continue
+                    desc = cells[-1] if cells and cells[-1] else (ne[-1] if ne else "")
+                    data = next((c for c in cells if DATA_RE.search(c)), "")
+                    rows.append({"code": code, "cat": cat, "mode": modectx, "data": data, "desc": desc, "page": pno})
+seen = {}
+for r in rows: seen.setdefault(r["code"], r)
+uniq = sorted(seen.values(), key=lambda x: int(x["code"]))
+json.dump(uniq, open(out, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+codes = [int(r["code"]) for r in uniq]
+gaps = [c for c in range(codes[0], codes[-1]+1) if c not in codes] if codes else []
+print(f"{model} [pdfplumber]: {len(uniq)} items, {codes[0]:04d}..{codes[-1]:04d}, {len(gaps)} gaps {['%04d'%g for g in gaps[:8]]}")

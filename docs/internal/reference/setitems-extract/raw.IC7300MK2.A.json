@@ -1,0 +1,2138 @@
+[
+ {
+  "code": "0001",
+  "cat": "Tone Control/TBW > RX | | |",
+  "mode": "SSB",
+  "data": "",
+  "desc": "Sets or reads the RX HPF/LPF settings-",
+  "page": 7
+ },
+ {
+  "code": "0002",
+  "cat": "Tone Control/TBW > RX | | |",
+  "mode": "SSB",
+  "data": "00 ~ 10",
+  "desc": "Sets or reads the RX Tone (Bass) level- (00=-5 ~ 10=+5)",
+  "page": 7
+ },
+ {
+  "code": "0003",
+  "cat": "Tone Control/TBW > RX | | |",
+  "mode": "SSB",
+  "data": "00 ~ 10",
+  "desc": "Sets or reads the RX Tone (Treble) level- (00=-5 ~ 10=+5)",
+  "page": 7
+ },
+ {
+  "code": "0004",
+  "cat": "Tone Control/TBW > RX | | |",
+  "mode": "AM",
+  "data": "",
+  "desc": "Sets or reads the RX HPF/LPF settings-",
+  "page": 7
+ },
+ {
+  "code": "0005",
+  "cat": "Tone Control/TBW > RX | | |",
+  "mode": "AM",
+  "data": "00 ~ 10",
+  "desc": "Sets or reads the RX Tone (Bass) level- (00=-5 ~ 10=+5)",
+  "page": 7
+ },
+ {
+  "code": "0006",
+  "cat": "Tone Control/TBW > RX | | |",
+  "mode": "AM",
+  "data": "00 ~ 10",
+  "desc": "Sets or reads the RX Tone (Treble) level- (00=-5 ~ 10=+5)",
+  "page": 7
+ },
+ {
+  "code": "0007",
+  "cat": "Tone Control/TBW > RX | | |",
+  "mode": "FM",
+  "data": "",
+  "desc": "Sets or reads the RX HPF/LPF settings-",
+  "page": 7
+ },
+ {
+  "code": "0008",
+  "cat": "Tone Control/TBW > RX | | |",
+  "mode": "FM",
+  "data": "00 ~ 10",
+  "desc": "Sets or reads the RX Tone (Bass) level- (00=-5 ~ 10=+5)",
+  "page": 7
+ },
+ {
+  "code": "0009",
+  "cat": "Tone Control/TBW > RX | | |",
+  "mode": "FM",
+  "data": "00 ~ 10",
+  "desc": "Sets or reads the RX Tone (Treble) level- (00=-5 ~ 10=+5)",
+  "page": 7
+ },
+ {
+  "code": "0010",
+  "cat": "Tone Control/TBW > RX | | |",
+  "mode": "CW",
+  "data": "",
+  "desc": "Sets or reads the RX HPF/LPF settings-",
+  "page": 7
+ },
+ {
+  "code": "0011",
+  "cat": "Tone Control/TBW > RX | | |",
+  "mode": "RTTY",
+  "data": "",
+  "desc": "Sets or reads the RX HPF/LPF settings-",
+  "page": 7
+ },
+ {
+  "code": "0012",
+  "cat": "Tone Control/TBW > TX | | |",
+  "mode": "SSB",
+  "data": "00 ~ 10",
+  "desc": "Sets or reads the TX Tone (Bass) level- (00=-5 ~ 10=+5)",
+  "page": 7
+ },
+ {
+  "code": "0013",
+  "cat": "Tone Control/TBW > TX | | |",
+  "mode": "SSB",
+  "data": "00 ~ 10",
+  "desc": "Sets or reads the TX Tone (Treble) level- (00=-5 ~ 10=+5)",
+  "page": 7
+ },
+ {
+  "code": "0014",
+  "cat": "Tone Control/TBW > TX | | |",
+  "mode": "SSB",
+  "data": "",
+  "desc": "Sets or reads the TBW (WIDE) setting-",
+  "page": 7
+ },
+ {
+  "code": "0015",
+  "cat": "Tone Control/TBW > TX | | |",
+  "mode": "SSB",
+  "data": "",
+  "desc": "Sets or reads the TBW (MID) setting-",
+  "page": 7
+ },
+ {
+  "code": "0016",
+  "cat": "Tone Control/TBW > TX | | |",
+  "mode": "SSB",
+  "data": "",
+  "desc": "Sets or reads the TBW (NAR) setting-",
+  "page": 7
+ },
+ {
+  "code": "0017",
+  "cat": "Tone Control/TBW > TX | | |",
+  "mode": "SSB-D",
+  "data": "",
+  "desc": "Sets or reads the TBW setting-",
+  "page": 7
+ },
+ {
+  "code": "0018",
+  "cat": "Tone Control/TBW > TX | | |",
+  "mode": "AM",
+  "data": "00 ~ 10",
+  "desc": "Sets or reads the TX Tone (Bass) level- (00=-5 ~ 10=+5)",
+  "page": 7
+ },
+ {
+  "code": "0019",
+  "cat": "Tone Control/TBW > TX | | |",
+  "mode": "AM",
+  "data": "00 ~ 10",
+  "desc": "Sets or reads the TX Tone (Treble) level- (00=-5 ~ 10=+5)",
+  "page": 7
+ },
+ {
+  "code": "0020",
+  "cat": "Tone Control/TBW > TX | | |",
+  "mode": "FM",
+  "data": "00 ~ 10",
+  "desc": "Sets or reads the TX Tone (Bass) level- (00=-5 ~ 10=+5)",
+  "page": 7
+ },
+ {
+  "code": "0021",
+  "cat": "Tone Control/TBW > TX | | |",
+  "mode": "FM",
+  "data": "00 ~ 10",
+  "desc": "Sets or reads the TX Tone (Treble) level- (00=-5 ~ 10=+5)",
+  "page": 7
+ },
+ {
+  "code": "0022",
+  "cat": "Function | | |",
+  "mode": null,
+  "data": "00 00 ~ 02 55",
+  "desc": "Sets or reads the Beep Level- (00 00=Minimum ~ 02 55=Maximum)",
+  "page": 7
+ },
+ {
+  "code": "0023",
+  "cat": "Function | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Beep Level Limit setting- (00=OFF, 01=ON)",
+  "page": 7
+ },
+ {
+  "code": "0024",
+  "cat": "Function | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Beep (Confirmation) setting. (00=OFF, 01=ON)",
+  "page": 7
+ },
+ {
+  "code": "0025",
+  "cat": "Function | | |",
+  "mode": null,
+  "data": "00 ~ 03",
+  "desc": "Sets or reads the Band Edge Beep setting- ( 00=OFF 01=ON (Default) 02=ON (User) 03=ON (User) & TX Limit)",
+  "page": 7
+ },
+ {
+  "code": "0026",
+  "cat": "Function | | |",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Sets or reads the RF/SQL Control setting- (00=Auto, 01=SQL, 02=RF+SQL)",
+  "page": 7
+ },
+ {
+  "code": "0027",
+  "cat": "Function | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Cancel CI-V Remote Set Levels setting- ( 00=All Volume Levels, 01=Operated Volume Level)",
+  "page": 7
+ },
+ {
+  "code": "0028",
+  "cat": "Function | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the MF Band ATT setting- (00=OFF, 01=ON)",
+  "page": 7
+ },
+ {
+  "code": "0029",
+  "cat": "Function > TX Delay | | |",
+  "mode": null,
+  "data": "00 ~ 05",
+  "desc": "Sets or reads the TX Delay setting- ( 00=OFF, 01=10 ms, 02=15 ms, 03=20 ms, 04=25 ms, 05=30 ms)",
+  "page": 7
+ },
+ {
+  "code": "0030",
+  "cat": "Function > TX Delay | | |",
+  "mode": null,
+  "data": "00 ~ 05",
+  "desc": "Sets or reads the TX Delay setting- ( 00=OFF, 01=10 ms, 02=15 ms, 03=20 ms, 04=25 ms, 05=30 ms)",
+  "page": 7
+ },
+ {
+  "code": "0031",
+  "cat": "Function > TX Delay | | |",
+  "mode": null,
+  "data": "00 ~ 05",
+  "desc": "Sets or reads the TX Delay setting- (00=OFF, 01=10 ms, 02=15 ms, 03=20 ms, 04=25 ms, 05=30 ms)",
+  "page": 7
+ },
+ {
+  "code": "0032",
+  "cat": "Function | | |",
+  "mode": null,
+  "data": "00 ~ 05",
+  "desc": "Sets or reads the Time-Out Timer (CI-V) setting- ( 00=OFF, 01=3 min, 02=5 min, 03=10 min, 04=20 min, 05=30 min) L Valid only for transmission initiated by a CI-V command or by pushing TRANSMIT on the transceiver-",
+  "page": 7
+ },
+ {
+  "code": "0033",
+  "cat": "Function > SPLIT | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Quick SPLIT setting- (00=OFF, 01=ON)",
+  "page": 7
+ },
+ {
+  "code": "0034",
+  "cat": "Function > SPLIT | | |",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the FM SPLIT Offset (HF) setting-",
+  "page": 7
+ },
+ {
+  "code": "0035",
+  "cat": "Function > SPLIT | | |",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the FM SPLIT Offset (50M) setting-",
+  "page": 7
+ },
+ {
+  "code": "0036",
+  "cat": "Function > SPLIT | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the SPLIT LOCK setting- (00=OFF, 01=ON)",
+  "page": 7
+ },
+ {
+  "code": "0037",
+  "cat": "Function > Tuner | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the [TUNER] Switch setting- (00=Manual, 01=Auto)",
+  "page": 8
+ },
+ {
+  "code": "0038",
+  "cat": "Function > Tuner | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the PTT Start setting- (00=OFF, 01=ON)",
+  "page": 8
+ },
+ {
+  "code": "0039",
+  "cat": "Function | | |",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Sets or reads the RTTY Mark Frequency setting- ( 00=1275 Hz, 01=1615 Hz, 02=2125 Hz)",
+  "page": 8
+ },
+ {
+  "code": "0040",
+  "cat": "Function | | |",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Sets or reads the RTTY Shift Width setting- (00=170 Hz, 01=200 Hz, 02=425 Hz)",
+  "page": 8
+ },
+ {
+  "code": "0041",
+  "cat": "Function | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the RTTY Keying Polarity setting- (00=Normal, 01=Reverse)",
+  "page": 8
+ },
+ {
+  "code": "0042",
+  "cat": "Function > SPEECH | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the SPEECH Language setting- (00=English, 01=Japanese)",
+  "page": 8
+ },
+ {
+  "code": "0043",
+  "cat": "Function > SPEECH | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the SPEECH Speed setting- (0=Slow, 01=Fast)",
+  "page": 8
+ },
+ {
+  "code": "0044",
+  "cat": "Function > SPEECH | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the S-Level SPEECH setting- ( 00=OFF, 01=ON)",
+  "page": 8
+ },
+ {
+  "code": "0045",
+  "cat": "Function > SPEECH | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the MODE SPEECH setting- (00=OFF, 01=ON)",
+  "page": 8
+ },
+ {
+  "code": "0046",
+  "cat": "Function > SPEECH | | |",
+  "mode": null,
+  "data": "00 00 ~ 02 55",
+  "desc": "Sets or reads the SPEECH Level setting- (00 00=0% ~ 02 55=100%)",
+  "page": 8
+ },
+ {
+  "code": "0047",
+  "cat": "Function | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the [SPEECH/LOCK] Switch setting. ( 00=SPEECH/LOCK, 01=LOCK/SPEECH)",
+  "page": 8
+ },
+ {
+  "code": "0048",
+  "cat": "Function | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Lock Function setting- ( 00=MAIN DIAL, 01=PANEL) L When PANEL is selected, keys and dials are also locked except for AF RF/SQL, AF RF/SQL, POWER, and SPEECH-",
+  "page": 8
+ },
+ {
+  "code": "0049",
+  "cat": "Function | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Memo Pad Quantity setting- (00=5 ch, 01=10 ch)",
+  "page": 8
+ },
+ {
+  "code": "0050",
+  "cat": "Function | | |",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Sets or reads the MAIN DIAL Auto TS setting- (00=OFF, 01=Low, 02=High)",
+  "page": 8
+ },
+ {
+  "code": "0051",
+  "cat": "Function | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the MIC Up/Down Speed setting- (00=Slow, 01=Fast)",
+  "page": 8
+ },
+ {
+  "code": "0052",
+  "cat": "Function | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Quick RIT/∂TX Clear setting- ( 00=OFF, 01=ON)",
+  "page": 8
+ },
+ {
+  "code": "0053",
+  "cat": "Function | | |",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Sets or reads the [NOTCH] Switch (SSB) setting- ( 00=Auto, 01=Manual, 02=Auto/Manual)",
+  "page": 8
+ },
+ {
+  "code": "0057",
+  "cat": "Function > Front Key Customize | | |",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the [VOX/BK-IN] setting-",
+  "page": 8
+ },
+ {
+  "code": "0058",
+  "cat": "Function > Front Key Customize | | |",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the [AUTOTUNE] setting-",
+  "page": 8
+ },
+ {
+  "code": "0059",
+  "cat": "Function > Front Key Customize | | |",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the [] setting-",
+  "page": 8
+ },
+ {
+  "code": "0060",
+  "cat": "Function > Front Key Customize | | |",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the [] setting-",
+  "page": 8
+ },
+ {
+  "code": "0061",
+  "cat": "Function > MIC Key Customize | | |",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the [UP] setting-",
+  "page": 8
+ },
+ {
+  "code": "0062",
+  "cat": "Function > MIC Key Customize | | |",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the [DN] setting-",
+  "page": 8
+ },
+ {
+  "code": "0063",
+  "cat": "Function | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Screen Capture [POWER] SW setting- (00=OFF, 01=ON)",
+  "page": 8
+ },
+ {
+  "code": "0064",
+  "cat": "Function | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Screen Capture File Type setting- (00=PNG, 01=BMP)",
+  "page": 8
+ },
+ {
+  "code": "0065",
+  "cat": "Function | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Keyboard Type setting- (00=Ten-key, 01=Full Keyboard)",
+  "page": 8
+ },
+ {
+  "code": "0066",
+  "cat": "Function | | |",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Sets or reads the Full Keyboard Layout setting- (00=English, 01=German, 02=French)",
+  "page": 8
+ },
+ {
+  "code": "0067",
+  "cat": "Function | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Calibration Marker setting- (00=OFF, 01=ON)",
+  "page": 8
+ },
+ {
+  "code": "0068",
+  "cat": "Function | | |",
+  "mode": null,
+  "data": "00 00 ~ 02 55",
+  "desc": "Sets or reads the REF Adjust setting. (00 00=0%, 02 55=100%)",
+  "page": 8
+ },
+ {
+  "code": "0069",
+  "cat": "Connectors > USB AF/IF Output | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Output Select setting- (00=AF, 01=IF)",
+  "page": 8
+ },
+ {
+  "code": "0070",
+  "cat": "Connectors > USB AF/IF Output | | |",
+  "mode": null,
+  "data": "00 00 ~ 02 55",
+  "desc": "Sets or reads the AF Output Level setting- (00 00=0% ~ 02 55=100%)",
+  "page": 8
+ },
+ {
+  "code": "0071",
+  "cat": "Connectors > USB AF/IF Output | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the AF SQL setting- (00=OFF (Open), 01=ON)",
+  "page": 8
+ },
+ {
+  "code": "0072",
+  "cat": "Connectors > USB AF/IF Output | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the AF Beep/Speech--- Output setting- (00=OFF, 01=ON)",
+  "page": 8
+ },
+ {
+  "code": "0073",
+  "cat": "Connectors > USB AF/IF Output | | |",
+  "mode": null,
+  "data": "00 00 ~ 02 55",
+  "desc": "Sets or reads the IF Output Level setting- (00 00=0% ~ 02 55=100%)",
+  "page": 8
+ },
+ {
+  "code": "0074",
+  "cat": "Connectors > ACC AF/IF Output | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Output Select setting- (00=AF, 01=IF)",
+  "page": 9
+ },
+ {
+  "code": "0075",
+  "cat": "Connectors > ACC AF/IF Output | | |",
+  "mode": null,
+  "data": "00 00 ~ 02 55",
+  "desc": "Sets or reads the AF Output Level setting- (00 00=0% ~ 02 55=100%)",
+  "page": 9
+ },
+ {
+  "code": "0076",
+  "cat": "Connectors > ACC AF/IF Output | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the AF SQL setting- (00=OFF (Open), 01=ON)",
+  "page": 9
+ },
+ {
+  "code": "0077",
+  "cat": "Connectors > ACC AF/IF Output | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the AF Beep/Speech--- Output setting- (00=OFF, 01=ON)",
+  "page": 9
+ },
+ {
+  "code": "0078",
+  "cat": "Connectors > ACC AF/IF Output | | |",
+  "mode": null,
+  "data": "00 00 ~ 02 55",
+  "desc": "Sets or reads the IF Output Level setting- (00 00=0% ~ 02 55=100%)",
+  "page": 9
+ },
+ {
+  "code": "0079",
+  "cat": "Connectors > LAN AF/IF Output | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Output Select setting- (00=AF, 01=IF)",
+  "page": 9
+ },
+ {
+  "code": "0080",
+  "cat": "Connectors > LAN AF/IF Output | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the AF SQL setting- (00=OFF (Open), 01=ON)",
+  "page": 9
+ },
+ {
+  "code": "0081",
+  "cat": "Connectors > MOD Input | | |",
+  "mode": null,
+  "data": "00 00 ~ 02 55",
+  "desc": "Sets or reads the USB MOD Level setting- (00 00=0% ~ 02 55=100%)",
+  "page": 9
+ },
+ {
+  "code": "0082",
+  "cat": "Connectors > MOD Input | | |",
+  "mode": null,
+  "data": "00 00 ~ 02 55",
+  "desc": "Sets or reads the ACC MOD Level setting- (00 00=0% ~ 02 55=100%)",
+  "page": 9
+ },
+ {
+  "code": "0083",
+  "cat": "Connectors > MOD Input | | |",
+  "mode": null,
+  "data": "00 00 ~ 02 55",
+  "desc": "Sets or reads the LAN MOD Level setting- (00 00=0% ~ 02 55=100%)",
+  "page": 9
+ },
+ {
+  "code": "0084",
+  "cat": "Connectors > MOD Input | | |",
+  "mode": null,
+  "data": "00 ~ 05",
+  "desc": "Sets or reads the DATA OFF MOD setting- ( 00=MIC, 01=USB, 02=ACC, 03=MIC, USB, 04=MIC, ACC 05=LAN)",
+  "page": 9
+ },
+ {
+  "code": "0085",
+  "cat": "Connectors > MOD Input | | |",
+  "mode": null,
+  "data": "00 ~ 05",
+  "desc": "Sets or reads the DATA MOD setting- ( 00=MIC, 01=USB, 02=ACC, 03=MIC, USB, 04=MIC, ACC 05=LAN)",
+  "page": 9
+ },
+ {
+  "code": "0086",
+  "cat": "Connectors > External Keypad | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the VOICE setting- (00=OFF, 01=ON)",
+  "page": 9
+ },
+ {
+  "code": "0087",
+  "cat": "Connectors > External Keypad | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the KEYER setting- (00=OFF, 01=ON)",
+  "page": 9
+ },
+ {
+  "code": "0088",
+  "cat": "Connectors > External Keypad | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the RTTY setting- (00=OFF, 01=ON)",
+  "page": 9
+ },
+ {
+  "code": "0089",
+  "cat": "Connectors > CI-V | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the CI-V Transceive setting- (00=OFF, 01=ON)",
+  "page": 9
+ },
+ {
+  "code": "0090",
+  "cat": "Connectors > CI-V | | |",
+  "mode": null,
+  "data": "00 00 ~ 02 23",
+  "desc": "Sets or reads the USB/LAN→REMOTE Transceive Address setting- (00 00=00h ~ 02 23=DFh)",
+  "page": 9
+ },
+ {
+  "code": "0091",
+  "cat": "Connectors > CI-V | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the CI-V Output (for ANT) setting- (00=OFF, 01=ON)",
+  "page": 9
+ },
+ {
+  "code": "0092",
+  "cat": "Connectors > CI-V | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the CI-V USB (A) Echo Back setting- (00=OFF, 01=ON)",
+  "page": 9
+ },
+ {
+  "code": "0093",
+  "cat": "Connectors > CI-V | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the CI-V USB (B) Echo Back setting- (00=OFF, 01=ON)",
+  "page": 9
+ },
+ {
+  "code": "0094",
+  "cat": "Connectors | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the USB (B) Function setting- (00=RTTY Decode, 01=CI-V)",
+  "page": 9
+ },
+ {
+  "code": "0095",
+  "cat": "Connectors | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the SEND Relay Output setting- (00=OFF, 01=ON)",
+  "page": 9
+ },
+ {
+  "code": "0096",
+  "cat": "Connectors > USB SEND/Keying | | |",
+  "mode": null,
+  "data": "00 ~ 04",
+  "desc": "Sets or reads the the USB SEND setting- ( 00=OFF, 01=USB (A) DTR, 02=USB (A) RTS, 03=USB (B) DTR 04=USB (B) RTS) L USB (A) and USB (B) are the 2 virtual COM ports on the [USB] port on the rear panel- L You cannot select the same terminal used for USB Keying (CW) or USB Keying (RTTY) setting-",
+  "page": 9
+ },
+ {
+  "code": "0097",
+  "cat": "Connectors > USB SEND/Keying | | |",
+  "mode": null,
+  "data": "00 ~ 04",
+  "desc": "Sets or reads the USB Keying (CW) setting- ( 00=OFF, 01=USB (A) DTR, 02=USB (A) RTS, 03=USB (B) DTR 04=USB (B) RTS) L USB (A) and USB (B) are the 2 virtual COM ports on the [USB] port on the rear panel- L You cannot select the same terminal used for the USB SEND setting-",
+  "page": 9
+ },
+ {
+  "code": "0098",
+  "cat": "Connectors > USB SEND/Keying | | |",
+  "mode": null,
+  "data": "00 ~ 04",
+  "desc": "Sets or reads the USB Keying (RTTY) setting- ( 00=OFF, 01=USB (A) DTR, 02=USB (A) RTS, 03=USB (B) DTR 04=USB (B) RTS) L USB (A) and USB (B) are the 2 virtual COM ports on the [USB] port on the rear panel- L You cannot select the same terminal used for the USB SEND setting-",
+  "page": 9
+ },
+ {
+  "code": "0099",
+  "cat": "Connector | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the PTT Port Function setting- ( 00=PTT Input, 01=PTT Input + SEND Output)",
+  "page": 10
+ },
+ {
+  "code": "0100",
+  "cat": "Network | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the DHCP (valid after restart) setting- (00=OFF, 01=ON)",
+  "page": 10
+ },
+ {
+  "code": "0101",
+  "cat": "Network | | |",
+  "mode": null,
+  "data": "Sets or reads the IP Address (valid after restart) setting- L Valid when DHCP is set to OFF (1A 05 01 00 00)- L You cannot set the same address as “Default Gateway.”",
+  "desc": "Sets or reads the IP Address (valid after restart) setting- L Valid when DHCP is set to OFF (1A 05 01 00 00)- L You cannot set the same address as “Default Gateway.”",
+  "page": 10
+ },
+ {
+  "code": "0102",
+  "cat": "Network | | |",
+  "mode": null,
+  "data": "Reads the IP address obtained by DHCP (valid after restart)- L When DHCP is set to OFF (1A 05 01 00 00), the manually set IP address will be returned.",
+  "desc": "Reads the IP address obtained by DHCP (valid after restart)- L When DHCP is set to OFF (1A 05 01 00 00), the manually set IP address will be returned.",
+  "page": 10
+ },
+ {
+  "code": "0103",
+  "cat": "Network | | |",
+  "mode": null,
+  "data": "01 ~ 30",
+  "desc": "Sets or reads the Subnet Mask (valid after restart) setting- ( 01=128-0-0-0 (1 bit) ~ 30=255-255-255-252 (30 bit)) L Valid when DHCP is set to OFF (1A 05 01 00 00)-",
+  "page": 10
+ },
+ {
+  "code": "0104",
+  "cat": "Network | | |",
+  "mode": null,
+  "data": "Sets or reads the Default Gateway (valid after restart) setting- L Valid when DHCP is set to OFF (1A 05 01 00 00)- L You cannot set the same address as “IP Address-”",
+  "desc": "Sets or reads the Default Gateway (valid after restart) setting- L Valid when DHCP is set to OFF (1A 05 01 00 00)- L You cannot set the same address as “IP Address-”",
+  "page": 10
+ },
+ {
+  "code": "0105",
+  "cat": "Network | | |",
+  "mode": null,
+  "data": "Sets or reads the Primary DNS Server (valid after restart) setting- L Valid when DHCP is set to OFF (1A 05 01 00 00)-",
+  "desc": "Sets or reads the Primary DNS Server (valid after restart) setting- L Valid when DHCP is set to OFF (1A 05 01 00 00)-",
+  "page": 10
+ },
+ {
+  "code": "0106",
+  "cat": "Network | | |",
+  "mode": null,
+  "data": "Sets or reads the Secondary DNS Server (valid after restart) setting- L Valid when DHCP is set to OFF (1A 05 01 00 00)-",
+  "desc": "Sets or reads the Secondary DNS Server (valid after restart) setting- L Valid when DHCP is set to OFF (1A 05 01 00 00)-",
+  "page": 10
+ },
+ {
+  "code": "0107",
+  "cat": "Network | | |",
+  "mode": null,
+  "data": "Sets or reads the Network Name setting- (Up to 15 characters)",
+  "desc": "Sets or reads the Network Name setting- (Up to 15 characters)",
+  "page": 10
+ },
+ {
+  "code": "0108",
+  "cat": "Network > Remote Settings | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Network Control (valid after restart) setting- (00=OFF, 01=ON)",
+  "page": 10
+ },
+ {
+  "code": "0109",
+  "cat": "Network > Remote Settings | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Power OFF Setting (for Remote Control) setting- ( 00=Only Shutdown, 01=Standby/Shutdown)",
+  "page": 10
+ },
+ {
+  "code": "0110",
+  "cat": "Network > Remote Settings | | |",
+  "mode": null,
+  "data": "00 00 01 ~ 06 55 35",
+  "desc": "Sets or reads the Control Port (UDP) (valid after restart) setting- (00 00 01=1 ~ 06 55 35=65535)",
+  "page": 10
+ },
+ {
+  "code": "0111",
+  "cat": "Network > Remote Settings | | |",
+  "mode": null,
+  "data": "00 00 01 ~ 06 55 35",
+  "desc": "Sets or reads the Serial Port (UDP) (valid after restart) setting- (00 00 01=1 ~ 06 55 35=65535)",
+  "page": 10
+ },
+ {
+  "code": "0112",
+  "cat": "Network > Remote Settings | | |",
+  "mode": null,
+  "data": "00 00 01 ~ 06 55 35",
+  "desc": "Sets or reads the Audio Port (UDP) (valid after restart) setting- (00 00 01=1 ~ 06 55 35=65535)",
+  "page": 10
+ },
+ {
+  "code": "0113",
+  "cat": "Network > Remote Settings | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Internet Access Line (valid after restart) setting- ( 00=FTTH (Fiber To The Home), 01=ADSL/CATV)",
+  "page": 10
+ },
+ {
+  "code": "0114",
+  "cat": "Network > Remote Settings | | |",
+  "mode": null,
+  "data": "Sets or reads the the Network Radio Name setting- (Up to 16 characters)",
+  "desc": "Sets or reads the the Network Radio Name setting- (Up to 16 characters)",
+  "page": 10
+ },
+ {
+  "code": "0115",
+  "cat": "Display | | |",
+  "mode": null,
+  "data": "00 00 ~ 02 55",
+  "desc": "Sets or reads the LCD Backlight setting- (00 00=0% ~ 02 55=100%)",
+  "page": 10
+ },
+ {
+  "code": "0116",
+  "cat": "Display | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Display Type setting- ( 00=A (Black backgound), 01=B (Blue background))",
+  "page": 10
+ },
+ {
+  "code": "0117",
+  "cat": "Display | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Display Font setting- (00=Square, 01=Round)",
+  "page": 10
+ },
+ {
+  "code": "0118",
+  "cat": "Display | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Meter Peak Hold setting- (00=OFF, 01=ON)",
+  "page": 10
+ },
+ {
+  "code": "0119",
+  "cat": "Display | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Memory Name setting- (00=OFF, 01=ON)",
+  "page": 10
+ },
+ {
+  "code": "0120",
+  "cat": "Display | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the MN-Q Popup (MN OFF→ON) setting- (00=OFF, 01=ON)",
+  "page": 10
+ },
+ {
+  "code": "0121",
+  "cat": "Display | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the BW Popup (PBT) setting- (00=OFF, 01=ON)",
+  "page": 10
+ },
+ {
+  "code": "0122",
+  "cat": "Display | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the BW Popup (FIL) setting- (00=OFF, 01=ON)",
+  "page": 10
+ },
+ {
+  "code": "0123",
+  "cat": "Display | | |",
+  "mode": null,
+  "data": "00 ~ 03",
+  "desc": "Sets or reads the Screen Saver setting- ( 00=OFF, 01=15 minutes, 02=30 minutes, 03=60 minutes)",
+  "page": 10
+ },
+ {
+  "code": "0124",
+  "cat": "Display > External Display | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the External Display setting- (00=OFF, 01=ON)",
+  "page": 11
+ },
+ {
+  "code": "0125",
+  "cat": "Display > External Display | | |",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Sets or reads the Resolution setting- ( 00=640x480, 01=1024x768, 02=1280x720)",
+  "page": 11
+ },
+ {
+  "code": "0126",
+  "cat": "Display > External Display | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Audio Output setting- (00=OFF, 01=ON)",
+  "page": 11
+ },
+ {
+  "code": "0127",
+  "cat": "Display | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Opening Message setting- (00=OFF, 01=ON)",
+  "page": 11
+ },
+ {
+  "code": "0128",
+  "cat": "Display | | |",
+  "mode": null,
+  "data": "Sets or reads the My Call setting- (Up to 10 characters)",
+  "desc": "Sets or reads the My Call setting- (Up to 10 characters)",
+  "page": 11
+ },
+ {
+  "code": "0129",
+  "cat": "Display | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Power ON Check setting- (00=OFF, 01=ON)",
+  "page": 11
+ },
+ {
+  "code": "0130",
+  "cat": "Display | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Display Language setting- (00=English, 01=Japanese)",
+  "page": 11
+ },
+ {
+  "code": "0131",
+  "cat": "Display | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the System Language setting- (00=English, 01=Japanese)",
+  "page": 11
+ },
+ {
+  "code": "0132",
+  "cat": "Time Set > Date/Time | | |",
+  "mode": null,
+  "data": "20 20 01 01 ~ 20 99 12 31",
+  "desc": "Sets or reads the Date setting- ( 20 20 01 01=2020/01/01 ~ 20 99 12 31=2099/12/31)",
+  "page": 11
+ },
+ {
+  "code": "0133",
+  "cat": "Time Set > Date/Time | | |",
+  "mode": null,
+  "data": "00 00 ~ 23 59",
+  "desc": "Sets or reads the Time setting- (00 00=00:00 ~ 23 59=23:59)",
+  "page": 11
+ },
+ {
+  "code": "0134",
+  "cat": "Time Set > Date/Time | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the NTP Function setting- (00=OFF, 01=ON)",
+  "page": 11
+ },
+ {
+  "code": "0135",
+  "cat": "Time Set > Date/Time | | |",
+  "mode": null,
+  "data": "Sets or reads the NTP Server Address setting- (Up to 64 characters)",
+  "desc": "Sets or reads the NTP Server Address setting- (Up to 64 characters)",
+  "page": 11
+ },
+ {
+  "code": "0136",
+  "cat": "Time Set | | |",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the UTC Offset setting.",
+  "page": 11
+ },
+ {
+  "code": "0137",
+  "cat": "1A* 05 SCOPE SET: SCOPE > EXPD/SET (Touch for 1 second)",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Scope during Tx (CENTER Type) setting- (00=OFF, 01=ON)",
+  "page": 11
+ },
+ {
+  "code": "0138",
+  "cat": "1A* 05 SCOPE SET: SCOPE > EXPD/SET (Touch for 1 second)",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Sets or reads the the Max Hold setting- ( 00=OFF, 01=10s Hold, 02=ON)",
+  "page": 11
+ },
+ {
+  "code": "0139",
+  "cat": "1A* 05 SCOPE SET: SCOPE > EXPD/SET (Touch for 1 second)",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Sets or reads the CENTER Type Display setting- ( 00=Filter Center, 01=Carrier Point center, 02=Carrier Point center (Abs- Freq-))",
+  "page": 11
+ },
+ {
+  "code": "0140",
+  "cat": "1A* 05 SCOPE SET: SCOPE > EXPD/SET (Touch for 1 second)",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Marker Position (Fix Type/SCROLL Type) setting- (00=Filter Center, 01=Carrier Point)",
+  "page": 11
+ },
+ {
+  "code": "0141",
+  "cat": "1A* 05 SCOPE SET: SCOPE > EXPD/SET (Touch for 1 second)",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the VBW setting- (00=Narrow, 01=Wide)",
+  "page": 11
+ },
+ {
+  "code": "0142",
+  "cat": "1A* 05 SCOPE SET: SCOPE > EXPD/SET (Touch for 1 second)",
+  "mode": null,
+  "data": "00 ~ 03",
+  "desc": "Sets or reads the Averaging setting- ( 00=OFF, 01=2, 02=3, 03=4)",
+  "page": 11
+ },
+ {
+  "code": "0143",
+  "cat": "1A* 05 SCOPE SET: SCOPE > EXPD/SET (Touch for 1 second)",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Waveform Type setting- (00=Fill, 01=Fill+Line)",
+  "page": 11
+ },
+ {
+  "code": "0144",
+  "cat": "1A* 05 SCOPE SET: SCOPE > EXPD/SET (Touch for 1 second)",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the Waveform Color (Current) setting-",
+  "page": 11
+ },
+ {
+  "code": "0145",
+  "cat": "1A* 05 SCOPE SET: SCOPE > EXPD/SET (Touch for 1 second)",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the Waveform Color (Line) setting-",
+  "page": 11
+ },
+ {
+  "code": "0146",
+  "cat": "1A* 05 SCOPE SET: SCOPE > EXPD/SET (Touch for 1 second)",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the Waveform Color (Max Hold) setting-",
+  "page": 11
+ },
+ {
+  "code": "0147",
+  "cat": "1A* 05 SCOPE SET: SCOPE > EXPD/SET (Touch for 1 second)",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Waterfall Display setting- (00=OFF, 01=ON)",
+  "page": 11
+ },
+ {
+  "code": "0148",
+  "cat": "1A* 05 SCOPE SET: SCOPE > EXPD/SET (Touch for 1 second)",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Sets or reads the Waterfall Speed setting- (00=Slow, 01=Mid, 02=Fast)",
+  "page": 11
+ },
+ {
+  "code": "0149",
+  "cat": "1A* 05 SCOPE SET: SCOPE > EXPD/SET (Touch for 1 second)",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Sets or reads the Waterfall Size (Expand Screen) setting- (00=Small, 01=Mid, 02=Large)",
+  "page": 11
+ },
+ {
+  "code": "0150",
+  "cat": "1A* 05 SCOPE SET: SCOPE > EXPD/SET (Touch for 1 second)",
+  "mode": null,
+  "data": "00 ~ 07",
+  "desc": "Sets or reads the Waterfall Peak Color Level setting- (00=Grid 1 ~ 07=Grid 8)",
+  "page": 11
+ },
+ {
+  "code": "0151",
+  "cat": "1A* 05 SCOPE SET: SCOPE > EXPD/SET (Touch for 1 second)",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Waterfall Marker Auto-hide setting- (00=OFF, 01=ON)",
+  "page": 11
+ },
+ {
+  "code": "0152",
+  "cat": "1A* 05 SCOPE SET: SCOPE > EXPD/SET (Touch for 1 second)",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-1 setting-",
+  "page": 11
+ },
+ {
+  "code": "0153",
+  "cat": "1A* 05 SCOPE SET: SCOPE > EXPD/SET (Touch for 1 second)",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-2 setting-",
+  "page": 11
+ },
+ {
+  "code": "0154",
+  "cat": "1A* 05 SCOPE SET: SCOPE > EXPD/SET (Touch for 1 second)",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-3 setting-",
+  "page": 11
+ },
+ {
+  "code": "0155",
+  "cat": "1A* 05 SCOPE SET: SCOPE > EXPD/SET (Touch for 1 second)",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-4 setting-",
+  "page": 11
+ },
+ {
+  "code": "0156",
+  "cat": "1A* 05 SCOPE SET: SCOPE > EXPD/SET (Touch for 1 second)",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-1 setting-",
+  "page": 11
+ },
+ {
+  "code": "0157",
+  "cat": "1A* 05 SCOPE SET: SCOPE > EXPD/SET (Touch for 1 second)",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-2 setting-",
+  "page": 11
+ },
+ {
+  "code": "0158",
+  "cat": "1A* 05 SCOPE SET: SCOPE > EXPD/SET (Touch for 1 second)",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-3 setting-",
+  "page": 11
+ },
+ {
+  "code": "0159",
+  "cat": "1A* 05 SCOPE SET: SCOPE > EXPD/SET (Touch for 1 second)",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-4 setting-",
+  "page": 11
+ },
+ {
+  "code": "0160",
+  "cat": "1A* 05 SCOPE SET: SCOPE > EXPD/SET (Touch for 1 second)",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-1 setting-",
+  "page": 11
+ },
+ {
+  "code": "0161",
+  "cat": "1A* 05 SCOPE SET: SCOPE > EXPD/SET (Touch for 1 second)",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-2 setting-",
+  "page": 11
+ },
+ {
+  "code": "0162",
+  "cat": "1A* 05 SCOPE SET: SCOPE > EXPD/SET (Touch for 1 second)",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-3 setting-",
+  "page": 11
+ },
+ {
+  "code": "0163",
+  "cat": "1A* 05 SCOPE SET: SCOPE > EXPD/SET (Touch for 1 second)",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-4 setting-",
+  "page": 11
+ },
+ {
+  "code": "0164",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-1 setting-",
+  "page": 12
+ },
+ {
+  "code": "0165",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-2 setting-",
+  "page": 12
+ },
+ {
+  "code": "0166",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-3 setting-",
+  "page": 12
+ },
+ {
+  "code": "0167",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-4 setting-",
+  "page": 12
+ },
+ {
+  "code": "0168",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-1 setting-",
+  "page": 12
+ },
+ {
+  "code": "0169",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-2 setting-",
+  "page": 12
+ },
+ {
+  "code": "0170",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-3 setting-",
+  "page": 12
+ },
+ {
+  "code": "0171",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-4 setting-",
+  "page": 12
+ },
+ {
+  "code": "0172",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-1 setting-",
+  "page": 12
+ },
+ {
+  "code": "0173",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-2 setting-",
+  "page": 12
+ },
+ {
+  "code": "0174",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-3 setting-",
+  "page": 12
+ },
+ {
+  "code": "0175",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-4 setting-",
+  "page": 12
+ },
+ {
+  "code": "0176",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-1 setting-",
+  "page": 12
+ },
+ {
+  "code": "0177",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-2 setting-",
+  "page": 12
+ },
+ {
+  "code": "0178",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-3 setting-",
+  "page": 12
+ },
+ {
+  "code": "0179",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-4 setting-",
+  "page": 12
+ },
+ {
+  "code": "0180",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-1 setting-",
+  "page": 12
+ },
+ {
+  "code": "0181",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-2 setting-",
+  "page": 12
+ },
+ {
+  "code": "0182",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-3 setting-",
+  "page": 12
+ },
+ {
+  "code": "0183",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-4 setting-",
+  "page": 12
+ },
+ {
+  "code": "0184",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-1 setting-",
+  "page": 12
+ },
+ {
+  "code": "0185",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-2 setting-",
+  "page": 12
+ },
+ {
+  "code": "0186",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-3 setting-",
+  "page": 12
+ },
+ {
+  "code": "0187",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-4 setting-",
+  "page": 12
+ },
+ {
+  "code": "0188",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-1 setting-",
+  "page": 12
+ },
+ {
+  "code": "0189",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-2 setting-",
+  "page": 12
+ },
+ {
+  "code": "0190",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-3 setting-",
+  "page": 12
+ },
+ {
+  "code": "0191",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-4 setting-",
+  "page": 12
+ },
+ {
+  "code": "0192",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-1 setting-",
+  "page": 12
+ },
+ {
+  "code": "0193",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-2 setting-",
+  "page": 12
+ },
+ {
+  "code": "0194",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-3 setting-",
+  "page": 12
+ },
+ {
+  "code": "0195",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-4 setting-",
+  "page": 12
+ },
+ {
+  "code": "0196",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-1 setting-",
+  "page": 12
+ },
+ {
+  "code": "0197",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-2 setting-",
+  "page": 12
+ },
+ {
+  "code": "0198",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-3 setting-",
+  "page": 12
+ },
+ {
+  "code": "0199",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-4 setting-",
+  "page": 12
+ },
+ {
+  "code": "0200",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-1 setting-",
+  "page": 12
+ },
+ {
+  "code": "0201",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-2 setting-",
+  "page": 12
+ },
+ {
+  "code": "0202",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-3 setting-",
+  "page": 12
+ },
+ {
+  "code": "0203",
+  "cat": "1A* 05 SCOPE > EXPD/SET (Touch for 1 second) > Fixed Edges",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the No-4 setting-",
+  "page": 12
+ },
+ {
+  "code": "0204",
+  "cat": "1A* 05 AUDIO SCOPE SET: AUDIO > EXPD/SET (Touch for 1 second)",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the FFT Scope Waveform Type setting- (00=Line, 01=Fill)",
+  "page": 12
+ },
+ {
+  "code": "0205",
+  "cat": "1A* 05 AUDIO SCOPE SET: AUDIO > EXPD/SET (Touch for 1 second)",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the FFT Scope Waveform Color setting-",
+  "page": 12
+ },
+ {
+  "code": "0206",
+  "cat": "1A* 05 AUDIO SCOPE SET: AUDIO > EXPD/SET (Touch for 1 second)",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the FFT Scope Waterfall Display setting- (00=OFF, 01=ON)",
+  "page": 12
+ },
+ {
+  "code": "0207",
+  "cat": "1A* 05 AUDIO SCOPE SET: AUDIO > EXPD/SET (Touch for 1 second)",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the Oscilloscope Waveform Color setting-",
+  "page": 12
+ },
+ {
+  "code": "0208",
+  "cat": "001 SET | | |",
+  "mode": null,
+  "data": "00 ~ 04",
+  "desc": "Sets or reads the Number Style setting- ( 00=Normal, 01=190→ANO, 02=190→ANT, 03=90→NO, 04=90→NT)",
+  "page": 12
+ },
+ {
+  "code": "0209",
+  "cat": "001 SET | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Count Up Trigger (M1) setting- (00=OFF, 01=ON)",
+  "page": 12
+ },
+ {
+  "code": "0210",
+  "cat": "001 SET | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Count Up Trigger (M2) setting- (00=OFF, 01=ON)",
+  "page": 12
+ },
+ {
+  "code": "0211",
+  "cat": "001 SET | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Count Up Trigger (M3) setting- (00=OFF, 01=ON)",
+  "page": 12
+ },
+ {
+  "code": "0212",
+  "cat": "001 SET | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Count Up Trigger (M4) setting- (00=OFF, 01=ON)",
+  "page": 12
+ },
+ {
+  "code": "0213",
+  "cat": "001 SET | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Count Up Trigger (M5) setting- (00=OFF, 01=ON)",
+  "page": 12
+ },
+ {
+  "code": "0214",
+  "cat": "001 SET | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Count Up Trigger (M6) setting- (00=OFF, 01=ON)",
+  "page": 12
+ },
+ {
+  "code": "0215",
+  "cat": "001 SET | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Count Up Trigger (M7) setting- (00=OFF, 01=ON)",
+  "page": 12
+ },
+ {
+  "code": "0216",
+  "cat": "001 SET | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Count Up Trigger (M8) setting- (00=OFF, 01=ON)",
+  "page": 12
+ },
+ {
+  "code": "0217",
+  "cat": "001 SET | | |",
+  "mode": null,
+  "data": "00 01 ~ 99 99",
+  "desc": "Sets or reads the Present Number setting- (00 01=1 ~ 99 99=9999)",
+  "page": 12
+ },
+ {
+  "code": "0218",
+  "cat": "CW-KEY Set | | |",
+  "mode": null,
+  "data": "00 00 ~ 02 25",
+  "desc": "Sets or reads the Side Tone Level setting- (00 00=0% ~ 02 55=100%)",
+  "page": 13
+ },
+ {
+  "code": "0219",
+  "cat": "CW-KEY Set | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Side Tone Level Limit setting- (00=OFF, 01=ON)",
+  "page": 13
+ },
+ {
+  "code": "0220",
+  "cat": "CW-KEY Set | | |",
+  "mode": null,
+  "data": "01 ~ 60",
+  "desc": "Sets or reads the Keyer Repeat time setting- (01=1 sec- ~ 60=60 sec-)",
+  "page": 13
+ },
+ {
+  "code": "0221",
+  "cat": "CW-KEY Set | | |",
+  "mode": null,
+  "data": "28 ~ 45",
+  "desc": "Sets or reads the Dot/Dash Ratio setting- (28=1:1:2-8 ~ 45=1:1:4-5; 0-1 steps)",
+  "page": 13
+ },
+ {
+  "code": "0222",
+  "cat": "CW-KEY Set | | |",
+  "mode": null,
+  "data": "00 ~ 03",
+  "desc": "Sets or reads the Rise Time setting- ( 00=2 ms, 01=4 ms, 02=6 ms, 03=8 ms)",
+  "page": 13
+ },
+ {
+  "code": "0223",
+  "cat": "CW-KEY Set | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Paddle Polarity setting- (00=Normal, 01=Reverse)",
+  "page": 13
+ },
+ {
+  "code": "0224",
+  "cat": "CW-KEY Set | | |",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Sets or reads the Key Type setting- (00=Straight, 01=Bug, 02=Paddle)",
+  "page": 13
+ },
+ {
+  "code": "0225",
+  "cat": "CW-KEY Set | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the MIC Up/Down Keyer setting- (00=OFF, 01=ON)",
+  "page": 13
+ },
+ {
+  "code": "0226",
+  "cat": "CW-KEY Set | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Decode Display setting- (00=OFF, 01=ON)",
+  "page": 13
+ },
+ {
+  "code": "0227",
+  "cat": "CW-KEY Set | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Japanese Morse Decode setting- (00=OFF, 01=ON) L System language must be set to Japanese (1A 05 01 31 01)-",
+  "page": 13
+ },
+ {
+  "code": "0228",
+  "cat": "CW-KEY Set | | |",
+  "mode": null,
+  "data": "00 ~ 03",
+  "desc": "Sets or reads the FFT Scope Averaging setting- (00=OFF, 01=2, 02=3, 03=4)",
+  "page": 13
+ },
+ {
+  "code": "0229",
+  "cat": "CW-KEY Set | | |",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the FFT Scope Waveform Color setting-",
+  "page": 13
+ },
+ {
+  "code": "0230",
+  "cat": "CW-KEY Set | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Decode USOS setting- (00=OFF, 01=ON)",
+  "page": 13
+ },
+ {
+  "code": "0231",
+  "cat": "CW-KEY Set | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Decode New Line Code setting- (00=CR, LF, CR+LF, 01=CR+LF)",
+  "page": 13
+ },
+ {
+  "code": "0232",
+  "cat": "CW-KEY Set | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the TX USOS setting- (00=OFF, 01=ON)",
+  "page": 13
+ },
+ {
+  "code": "0233",
+  "cat": "CW-KEY Set | | |",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the Font Color (Receive) setting-",
+  "page": 13
+ },
+ {
+  "code": "0234",
+  "cat": "CW-KEY Set | | |",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the Font Color (Transmit) setting-",
+  "page": 13
+ },
+ {
+  "code": "0235",
+  "cat": "001 SET | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Count Up Trigger (RT1) setting- (00=OFF, 01=ON)",
+  "page": 13
+ },
+ {
+  "code": "0236",
+  "cat": "001 SET | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Count Up Trigger (RT2) setting- (00=OFF, 01=ON)",
+  "page": 13
+ },
+ {
+  "code": "0237",
+  "cat": "001 SET | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Count Up Trigger (RT3) setting- (00=OFF, 01=ON)",
+  "page": 13
+ },
+ {
+  "code": "0238",
+  "cat": "001 SET | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Count Up Trigger (RT4) setting- (00=OFF, 01=ON)",
+  "page": 13
+ },
+ {
+  "code": "0239",
+  "cat": "001 SET | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Count Up Trigger (RT5) setting- (00=OFF, 01=ON)",
+  "page": 13
+ },
+ {
+  "code": "0240",
+  "cat": "001 SET | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Count Up Trigger (RT6) setting- (00=OFF, 01=ON)",
+  "page": 13
+ },
+ {
+  "code": "0241",
+  "cat": "001 SET | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Count Up Trigger (RT7) setting- (00=OFF, 01=ON)",
+  "page": 13
+ },
+ {
+  "code": "0242",
+  "cat": "001 SET | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Count Up Trigger (RT8) setting- (00=OFF, 01=ON)",
+  "page": 13
+ },
+ {
+  "code": "0243",
+  "cat": "001 SET | | |",
+  "mode": null,
+  "data": "00 01 ~ 99 99",
+  "desc": "Sets or reads the Present Number setting- (00 01=1 ~ 99 99=9999)",
+  "page": 13
+ },
+ {
+  "code": "0244",
+  "cat": "001 SET | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Decode Log setting- (00=OFF, 01=ON)",
+  "page": 13
+ },
+ {
+  "code": "0245",
+  "cat": "001 SET | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the File Type setting- (00=Text, 01=HTML)",
+  "page": 13
+ },
+ {
+  "code": "0246",
+  "cat": "001 SET | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Time Stamp setting- (00=OFF, 01=ON)",
+  "page": 13
+ },
+ {
+  "code": "0247",
+  "cat": "001 SET | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Time Stamp (Time) setting- ( 00=Local, 01=UTC)",
+  "page": 13
+ },
+ {
+  "code": "0248",
+  "cat": "001 SET | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Time Stamp (Frequency) setting- (00=OFF, 01=ON)",
+  "page": 13
+ },
+ {
+  "code": "0249",
+  "cat": "001 SET | | |",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the FFT Scope Waveform Color setting-",
+  "page": 13
+ },
+ {
+  "code": "0250",
+  "cat": "001 SET | | |",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the Signal Level Waveform Color setting-",
+  "page": 13
+ },
+ {
+  "code": "0251",
+  "cat": "001 SET | | |",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the Font Color (Receive) setting-",
+  "page": 13
+ },
+ {
+  "code": "0252",
+  "cat": "001 SET | | |",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the Font Color (Transmit) setting-",
+  "page": 13
+ },
+ {
+  "code": "0253",
+  "cat": "001 SET | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or read the SCAN Speed setting- (00=Slow, 01=Fast)",
+  "page": 13
+ },
+ {
+  "code": "0254",
+  "cat": "001 SET | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the SCAN Resume setting- (00=OFF, 01=ON)",
+  "page": 13
+ },
+ {
+  "code": "0255",
+  "cat": "1A* 05 VOICE TX: VOICE > TX LEVEL",
+  "mode": null,
+  "data": "00 00 ~ 02 25",
+  "desc": "Sets or reads the TX LEVEL setting- (00 00=0% ~ 02 55=100%)",
+  "page": 14
+ },
+ {
+  "code": "0256",
+  "cat": "SET | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the Auto Monitor setting- (00=OFF, 01=ON)",
+  "page": 14
+ },
+ {
+  "code": "0257",
+  "cat": "SET | | |",
+  "mode": null,
+  "data": "01 ~ 15",
+  "desc": "Sets or reads the Repeat Time setting- (01=1 sec- ~ 15=15 sec-)",
+  "page": 14
+ },
+ {
+  "code": "0258",
+  "cat": "SET | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the TX REC Audio setting- (00=Direct, 01=Monitor)",
+  "page": 14
+ },
+ {
+  "code": "0259",
+  "cat": "SET | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the RX REC Condition setting- (00=Always, 01=Squelch Auto)",
+  "page": 14
+ },
+ {
+  "code": "0260",
+  "cat": "SET | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the File Split setting- (00=OFF, 01=ON)",
+  "page": 14
+ },
+ {
+  "code": "0261",
+  "cat": "SET | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the PTT Auto REC setting- (00=OFF, 01=ON)",
+  "page": 14
+ },
+ {
+  "code": "0262",
+  "cat": "SET | | |",
+  "mode": null,
+  "data": "00 ~ 03",
+  "desc": "Sets or reads the PRE-REC for PTT Auto REC setting- ( 00=OFF, 01=5 sec, 02=10 sec, 03=15 sec)",
+  "page": 14
+ },
+ {
+  "code": "0263",
+  "cat": "SET | | |",
+  "mode": null,
+  "data": "00 ~ 03",
+  "desc": "Sets or reads the Skip Time setting- ( 00=3 sec, 01=5 sec, 02=10 sec, 03=30 sec)",
+  "page": 14
+ },
+ {
+  "code": "0264",
+  "cat": "SET | | |",
+  "mode": null,
+  "data": "",
+  "desc": "Sets or reads the CW [KEYER/DECODE] Key setting- ( 00=Select screen, 01=KEYER (Hold down: Select screen), 02=DECODE (Hold down: Select screen))",
+  "page": 14
+ },
+ {
+  "code": "0265",
+  "cat": "SET | | |",
+  "mode": null,
+  "data": "00 ~ 09",
+  "desc": "Sets or reads the DEPTH setting- (00=1 ~ 09=10)",
+  "page": 14
+ },
+ {
+  "code": "0266",
+  "cat": "SET | | |",
+  "mode": null,
+  "data": "00 00 ~ 02 25",
+  "desc": "Sets or reads the WIDTH setting- (00 00=1 ~ 02 55=100)",
+  "page": 14
+ },
+ {
+  "code": "0267",
+  "cat": "SET | | |",
+  "mode": null,
+  "data": "00 ~ 20",
+  "desc": "Sets or reads the Delay setting- ( 00=0-0 sec- ~ 20=2-0 sec- in 0-1 sec- steps)",
+  "page": 14
+ },
+ {
+  "code": "0268",
+  "cat": "SET | | |",
+  "mode": null,
+  "data": "00 ~ 03",
+  "desc": "Sets or reads the Voice delay setting- ( 00=OFF, 01=Short, 02=Mid, 03=Long)",
+  "page": 14
+ },
+ {
+  "code": "0269",
+  "cat": "SET | | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Sets or reads the TYPE setting- (00=SHARP, 01=SOFT)",
+  "page": 14
+ },
+ {
+  "code": "0270",
+  "cat": "SET | | |",
+  "mode": null,
+  "data": "00 ~ 06",
+  "desc": "Sets or reads the AF LEVEL setting- (00=0 dB ~ 06=6 dB)",
+  "page": 14
+ }
+]

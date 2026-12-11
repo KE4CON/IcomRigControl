@@ -1,0 +1,72 @@
+using System.Collections.Generic;
+using System.Linq;
+using IcomRigControl.RigModel;
+using IcomRigControl.Services;
+using Xunit;
+
+namespace IcomRigControl.Tests;
+
+// CI enforcement of the SET-menu catalog's structural invariants — the C# mirror of the Python
+// validate_catalog.py (docs/internal/reference/setitems-extract). This runs on every PR's
+// "Build and Test", so the WHOLE CLASS of extraction/typing error fails the build regardless of
+// anyone's memory: a dropped row shows up as a contiguity gap, a shadowed row as a duplicate, a
+// mis-typed item as a missing required field. (This is what would have caught the IC-705 "Tone
+// Control" mis-grounding — 18 items missing, 10 mislabeled — before it shipped.)
+public class RadioMenuCatalogValidationTests
+{
+    // Known-legit code gaps: the model genuinely lacks the band/mode the numbering reserves,
+    // verified against the CI-V reference page images. A NEW gap means a dropped row -> fail.
+    //   IC-705:  0040 (no 70 MHz TX-delay), 0122 (no 70 MHz SEND output) — the 705 has no 4 m band.
+    //   IC-7300MK2: 0054-0056.
+    private static readonly Dictionary<RadioModel, HashSet<int>> KnownGaps = new()
+    {
+        [RadioModel.IC705] = new HashSet<int> { 40, 122 },
+        [RadioModel.IC7300MK2] = new HashSet<int> { 54, 55, 56 },
+    };
+
+    // The two-tool-regenerated catalogs. (The IC-7300, still on the full-manual format, gets its
+    // own re-grounding PR; it is covered by the per-type-field test below but not yet contiguity.)
+    [Theory]
+    [InlineData(RadioModel.IC705)]
+    [InlineData(RadioModel.IC7300MK2)]
+    public void Catalog_HasNoDuplicates_AndNoUnexpectedGaps(RadioModel model)
+    {
+        var codes = RadioMenuCatalog.Load(model).Items.Select(i => int.Parse(i.Item)).ToList();
+
+        Assert.Equal(codes.Count, codes.Distinct().Count());        // no duplicate / shadowed rows
+
+        var known = KnownGaps[model];
+        var present = codes.ToHashSet();
+        var unexpected = Enumerable.Range(codes.Min(), codes.Max() - codes.Min() + 1)
+                                   .Where(n => !present.Contains(n) && !known.Contains(n))
+                                   .ToList();
+        Assert.True(unexpected.Count == 0,
+            $"{model}: unexpected SET-item code gaps (a gap means a dropped row): " +
+            string.Join(", ", unexpected.Select(n => n.ToString("D4"))));
+    }
+
+    [Theory]
+    [InlineData(RadioModel.IC705)]
+    [InlineData(RadioModel.IC7300MK2)]
+    [InlineData(RadioModel.IC7300)]
+    public void Catalog_EveryItem_IsWellFormedForItsType(RadioModel model)
+    {
+        foreach (var it in RadioMenuCatalog.Load(model).Items)
+        {
+            Assert.False(string.IsNullOrWhiteSpace(it.Name), $"{model} {it.Item}: blank name");
+            switch (it.Type)
+            {
+                case "pair":   // two BCD fields -> needs both option tables and both captions
+                    Assert.True(it.Options is { Count: > 0 }, $"{model} {it.Item}: pair missing Options (field A)");
+                    Assert.True(it.OptionsB is { Count: > 0 }, $"{model} {it.Item}: pair missing OptionsB (field B)");
+                    Assert.False(string.IsNullOrEmpty(it.LabelA), $"{model} {it.Item}: pair missing LabelA");
+                    Assert.False(string.IsNullOrEmpty(it.LabelB), $"{model} {it.Item}: pair missing LabelB");
+                    break;
+                case "signed":
+                case "level":
+                    Assert.True(it.Range is { Length: 2 }, $"{model} {it.Item}: {it.Type} missing [min,max] range");
+                    break;
+            }
+        }
+    }
+}

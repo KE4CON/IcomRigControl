@@ -84,13 +84,13 @@
     {"callout": {"kind": "note", "label": "You can leave Receive-Only on deliberately.", "text": "Receive-Only is also how you let another program own transmit while IcomRigControl just watches and logs. Turn it on, and IcomRigControl will decode and log happily but never key — handy when you want a different program (or the Rig Server path) to do the transmitting."}},
 
     {"h1": "Where the Mode Windows Live"},
-    {"p": "All of the digital-mode windows open from the main dashboard. The decode and keyer modes are grouped together:"},
+    {"p": "All of the digital-mode windows open from the menu bar across the top of the main window. The decode and keyer modes live together in one menu:"},
     {"bullets": [
-      "In the **DECODE & KEYER** group: **CW Decode**, **RTTY Decode**, **PSK31 Decode**, **MT63 Transmit**, **Feld-Hell Transmit**, and **Keyer**.",
-      "In the **REMOTE** group: **Rig Server** and **Companion Programs** — the FT8 path (covered in its own chapter)."
+      "In the **DECODE & KEYER** menu: **CW Decode**, **Keyer**, **RTTY Decode**, **PSK31 Decode**, **MT63 Transmit**, **MT63 Receive**, **Feld-Hell Transmit**, **Feld-Hell Receive**, **SSTV Transmit**, **SSTV Receive**, **WSPR Transmit**, and **WSPR Receive**. (The CW Trainer windows and the Voice Keyer live here too.)",
+      "In the **REMOTE** menu: **Rig Server** and **Companion Programs** — the FT8 path (covered in its own chapter)."
     ]},
     {"p": "Every mode window is **non-modal**, which means the main dashboard — the meters, the transmit indicator, the PTT controls, and the red TX-Inhibit banner — stays visible beside it. You can keep a mode window open and still watch your radio's status on the dashboard the whole time."},
-    {"image": {"path": "images/02-decode-keyer-group.png", "caption": "The dashboard's DECODE & KEYER button group — CW Decode, RTTY Decode, PSK31 Decode, MT63 Transmit, Feld-Hell Transmit, and Keyer — and, in the REMOTE group, the Rig Server and Companion Programs buttons."}},
+    {"image": {"path": "images/02-decode-keyer-group.png", "caption": "The DECODE & KEYER menu open in the menu bar — CW Decode, Keyer, RTTY Decode, PSK31 Decode, the MT63 / Feld-Hell / SSTV Transmit and Receive windows, and WSPR Transmit and Receive — with the REMOTE menu holding the Rig Server and Companion Programs."}},
     {"image": {"path": "images/02-alc-meter.png", "caption": "The dashboard meter switched to ALC during a test transmission, showing ALC barely moving — the target for a clean digital signal. (The red Receive-Only / TX-Inhibit banner is also visible across the dashboard when that switch is on.)"}},
 
     {"h1": "A One-Time Setup Checklist"},

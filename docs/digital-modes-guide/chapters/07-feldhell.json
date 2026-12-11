@@ -1,7 +1,7 @@
 {
   "order": 7,
   "title": "Feld-Hell — Text Painted as a Picture",
-  "subtitle": "The charming 1920s mode that draws your letters dot by dot, the way an old fax machine paints a page. Transmit side.",
+  "subtitle": "The charming 1920s mode that draws your letters dot by dot, the way an old fax machine paints a page. Sending and receiving, both built in.",
   "in_this_chapter": [
     "In a nutshell",
     "What Feld-Hell is and what it sounds like",
@@ -12,15 +12,18 @@
     "The Feld-Hell controls reference",
     "Operating example — calling CQ on a Feld-Hell frequency",
     "Honest limitations",
-    "Troubleshooting"
+    "Troubleshooting",
+    "Receiving Feld-Hell",
+    "The Feld-Hell Receive controls",
+    "Why there is no Save on receive"
   ],
   "blocks": [
-    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Feld-Hell (also written 'Feld Hell' or 'Hellschreiber') doesn't send letters as data — it *paints* them, dot by dot, the way an old fax machine draws a page. The receiving station's screen shows your letters as little dot pictures that the human eye reads straight off the screen. Because a person reads the picture, it stays readable in noise that defeats 'smarter' modes. IcomRigControl can **send** Feld-Hell with no extra software and no modem. Open **Feld-Hell Transmit** in the DECODE & KEYER group, set the radio to **USB**, type a line, and click **Send**. There are no speeds to match — just send. (Reading it off the air is planned for a later version; this release sends it.)"}},
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Feld-Hell (also written 'Feld Hell' or 'Hellschreiber') doesn't send letters as data — it *paints* them, dot by dot, the way an old fax machine draws a page. The receiving station's screen shows your letters as little dot pictures that the human eye reads straight off the screen. Because a person reads the picture, it stays readable in noise that defeats 'smarter' modes. IcomRigControl can **send** Feld-Hell with no extra software and no modem. Open **Feld-Hell Transmit** in the DECODE & KEYER menu, set the radio to **USB**, type a line, and click **Send**. There are no speeds to match — just send. To read incoming Feld-Hell, open **Feld-Hell Receive** and watch the letters paint across a scrolling strip."}},
 
     {"h1": "What Feld-Hell Is and What It Sounds Like"},
     {"p": "Feld-Hell was invented by **Rudolf Hell** in the 1920s–30s (the name 'Hell' is the inventor's surname, not the English word). It is a wonderfully old-fashioned text mode that does not send letters as data at all — it draws them. A character is painted on a small grid, **7 dots wide by 7 dots tall**, and sent one vertical column at a time, left to right, by switching a single audio tone on and off (on = a dot, off = a gap). Switching a tone simply on and off like this is called **OOK (On-Off Keying)**. On the air it sounds like a rapid, rhythmic chirping or buzzing — the sound of the dots being keyed."},
     {"p": "The whole thing runs at a steady **245 dots per second**, which works out to about **2.5 characters per second** — deliberately slow and sturdy. Feld-Hell is about as narrow as a CW (Morse) signal, so it's a polite, narrow mode that fits in a small slice of band. Its charm is its toughness through the human eye: there's nothing to decode *wrong*, because a person reads the painted letters directly — faint or broken dots are still legible the way faded handwriting still reads."},
-    {"callout": {"kind": "note", "label": "Transmit only, for this release.", "text": "IcomRigControl **sends** Feld-Hell today; reading it off the air (which needs a scrolling picture display to paint the incoming dots) is a planned later version. You can call CQ and send on a Feld-Hell frequency right now, and use another program (or a future IcomRigControl update) to see what comes back."}},
+    {"callout": {"kind": "note", "label": "Two windows: Transmit and Receive.", "text": "IcomRigControl both sends and shows Feld-Hell. This chapter covers sending first, then the **Feld-Hell Receive** window at the end. Receiving paints the incoming dots onto a scrolling strip you read with your own eyes — there is no decoded-text box and nothing to Save, because Feld-Hell is a picture, not data."}},
 
     {"h1": "When You'd Reach for Feld-Hell"},
     {"p": "Feld-Hell occupies a different niche from every other mode in this guide, and it helps to know when it shines. Because a human eye reads the painted letters rather than a machine decoding exact symbols, Feld-Hell degrades *gracefully*: as the signal weakens, the dots get fainter and the letters a little ragged, but they stay readable long after a 'cleverer' mode would have collapsed into gibberish. There's no decoder to fool, so there's no sudden cliff where copy drops to zero — it just fades, like old handwriting."},
@@ -28,7 +31,7 @@
     {"callout": {"kind": "tip", "label": "A mode with a following.", "text": "Feld-Hell has a small, enthusiastic community (there's even a long-running Feld-Hell club). Activity clusters around a few known frequencies and the occasional on-air gathering, so the best way to make a Feld-Hell contact is to show up on one of those frequencies — see the operating example below — rather than to expect random callers across the band."}},
 
     {"h1": "Opening the Feld-Hell Transmit Window"},
-    {"p": "On the dashboard, in the **DECODE & KEYER** group, click **Feld-Hell Transmit**. A non-modal window titled **Feld-Hell Transmit** opens, so the main dashboard — meters, the transmit indicator, the PTT controls, and the red TX-Inhibit banner if it's on — stays visible beside it. The window is simple: a **Tone** box (in **Hz**), a **Clear** button, a sent-text log, a **'Type to transmit (Feld-Hell)'** box with a **Send** button, and a status line. There's no decode area, because this window only transmits."},
+    {"p": "In the menu bar, open the **DECODE & KEYER** menu and choose **Feld-Hell Transmit**. A non-modal window titled **Feld-Hell Transmit** opens, so the main dashboard — meters, the transmit indicator, the PTT controls, and the red TX-Inhibit banner if it's on — stays visible beside it. The window is simple: a **Tone** box (in **Hz**), a **Clear** button, a sent-text log, a **'Type to transmit (Feld-Hell)'** box with a **Send** button, and a status line. There's no decode area, because this window only transmits."},
     {"image": {"path": "images/07-feldhell-transmit-window.png", "caption": "The Feld-Hell Transmit window: the single Tone (Hz) box, the sent-text log, and the type-to-transmit box with Send."}},
 
     {"h1": "Transmitting"},
@@ -63,14 +66,14 @@
       "Open **Feld-Hell Transmit** and leave the **Tone** at **1500 Hz**.",
       "In the type box, enter your call: `CQ CQ CQ DE KE4CON KE4CON KE4CON FELD HELL K` and click **Send**.",
       "The status reads 'Transmitting Feld-Hell…' and the log shows `>> CQ CQ CQ DE KE4CON KE4CON KE4CON FELD HELL K`. The radio keys and chirps out your dots; at any station watching this frequency, your call paints across their screen as neat dotted letters.",
-      "A station answering would paint their call back to you: you'd see `KE4CON DE K9HELL …` on *their* decoder (or, once IcomRigControl adds Feld-Hell receive, on yours). You'd then exchange names, a signal report ('your print is solid' / 'print is faint but readable'), and QTH — all typed and Sent the same way.",
+      "A station answering would paint their call back to you: you'd see `KE4CON DE K9HELL …` paint across your own **Feld-Hell Receive** window. You'd then exchange names, a signal report ('your print is solid' / 'print is faint but readable'), and QTH — all typed and Sent the same way.",
       "To sign off you'd type `K9HELL DE KE4CON TNX FB QSO 73 SK` and click **Send**. Click **Clear** to tidy the log afterward."
     ]},
     {"callout": {"kind": "tip", "label": "Report the 'print,' not just the signal.", "text": "Because Feld-Hell is read by eye, operators often describe how your text *looks* on their screen — 'solid print,' 'faint but readable,' 'doubling a little' — as well as (or instead of) a conventional RST report. If someone says your dots are smeared or doubled, that's almost always over-drive: turn your audio down."}},
 
     {"h1": "Honest Limitations"},
     {"bullets": [
-      "**Transmit only, for now.** This release sends Feld-Hell; reading it off the air (which needs a scrolling picture display) is a planned later version. Call CQ and send today; use another program to see replies until the update lands.",
+      "**Receive is a picture you read by eye.** Feld-Hell Receive paints the incoming dots onto a scrolling strip — there is no decoded-text box and no Save, because Feld-Hell is a picture, not data. It shows one signal at a time (tune the one you want onto the Center pitch).",
       "**Send is whole-buffer.** Clicking Send transmits the text you've typed as one over; it is not yet a live 'type while transmitting' terminal.",
       "**It's slow.** About 2.5 characters per second — deliberately. Keep overs short and to the point; Feld-Hell is for savoring a contact, not for rapid traffic.",
       "**Keep the drive low.** Feld-Hell's clean, narrow signal depends on low, undistorted drive; over-driving it smears the dots and makes the text hard to read at the far end."
@@ -83,6 +86,13 @@
       "**\"The other station can't find my signal.\"** Feld-Hell is narrow — make sure you told them the exact frequency. Unlike voice, there's no wide signal to stumble onto.",
       "**\"My PC speakers chirp but the radio transmits nothing.\"** The **Audio Output Device** is pointed at your computer speakers, not the radio — fix it in Settings (the Setup chapter)."
     ]},
+    {"h1": "Receiving Feld-Hell"},
+    {"p": "IcomRigControl can **read** Feld-Hell as well as send it, straight through the radio's USB audio with no extra software. Open **Feld-Hell Receive** in the **DECODE & KEYER** menu. It is a non-modal window, so the dashboard — meters, the waterfall, and the tuning controls — stays beside it, and receiving never keys the radio, so it's safe to leave running."},
+    {"p": "Remember that Feld-Hell is a **picture** mode: the program doesn't turn the signal into letters, it paints the dots and **you read them with your eyes**. So the receive window has no decoded-text box and **no Save button** — there's nothing in letter form to save. What it shows is a grey strip, like a scrolling ticker tape, with the incoming text painted on it as a dot picture. A clean signal paints crisp dark letters; a weak one paints fainter, grainier ones."},
+    {"steps": ["Put the radio in **USB** (Upper Sideband). Feld-Hell is operated on USB on every band.", "Set the **Center (Hz)** box to the tone you expect — **1500 Hz** is the usual value. You don't have to be exact, because a human reads the picture; close is good enough.", "Use the **waterfall** on the dashboard to tune the signal in. Feld-Hell is narrow, about as wide as a CW note; aim to put its tone at the Center pitch you set.", "Click **Start**. The strip begins scrolling. When a clear tone is being heard the hint reads **Signal present**.", "Read the letters off the strip as they scroll by, newest on the right. If they sit high or low, that's normal — the strip is drawn twice-tall so a full line is always readable in one of the two bands.", "Click **Clear** to wipe the strip for a fresh line, or **Stop** when you're done."]},
+    {"table": {"headers": ["Control", "What it means"], "widths": [2.3, 4.2], "rows": [["**Start**", "Begins listening to the radio's receive audio and painting the strip."], ["**Stop**", "Stops listening. Whatever is already on the strip stays visible."], ["**Clear**", "Wipes the strip clean so you can start a fresh line."], ["**Center (Hz)**", "The audio pitch the Feld-Hell tone sits on — 300 to 3000 Hz, 1500 Hz by default. Tune the radio so the signal lands here. Saved as your default, and locked while receiving."], ["**Signal present / No signal**", "A hint that a clear tone is being heard. It is not a 'lock' — Feld-Hell has nothing to lock onto — just a sign that something is coming in."], ["The strip (light panel)", "The scrolling dot-picture of the incoming text. Newest dots arrive on the right and scroll left, like a ticker tape. Read the letters off it by eye."], ["**Status line**", "Plain-language state — listening, stopped, or any problem starting up."]]}},
+    {"callout": {"kind": "note", "label": "You read it by eye — and there's no Save.", "text": "Feld-Hell deliberately has no decoded-text box and no **Save** on receive, because the program never turns the picture into letters — that's your job, and it's the whole point of a 'fuzzy' mode: your brain reads letters even when noise has smudged some dots. If you want to keep what you saw, use your operating system's screenshot feature (on Windows, **Windows key + Shift + S**). One signal at a time: the strip paints whatever tone sits on the Center frequency, so if several signals are close, tune the one you want onto Center."}},
+    {"image": {"path": "images/07-feldhell-receive-window.png", "caption": "The Feld-Hell Receive window: the Start / Stop / Clear buttons, the Center (Hz) box, the 'Signal present' hint, and the light strip where the dot-raster text scrolls by."}},
     {"p": "Next comes the one mode in this guide that sends a picture instead of text: SSTV."}
   ]
 }

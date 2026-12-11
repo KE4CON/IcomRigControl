@@ -1239,7 +1239,7 @@
    "itemLo": "0x50",
    "category": "Function",
    "subpath": null,
-   "name": "RTTY RTTY Mark Frequency",
+   "name": "RTTY Mark Frequency",
    "type": "enum",
    "range": [
     0,
@@ -1261,7 +1261,7 @@
    "itemLo": "0x51",
    "category": "Function",
    "subpath": null,
-   "name": "RTTY RTTY Shift Width",
+   "name": "RTTY Shift Width",
    "type": "enum",
    "range": [
     0,
@@ -1283,7 +1283,7 @@
    "itemLo": "0x52",
    "category": "Function",
    "subpath": null,
-   "name": "RTTY RTTY Keying Polarity",
+   "name": "RTTY Keying Polarity",
    "type": "toggle",
    "range": null,
    "options": {
@@ -1604,7 +1604,7 @@
    "itemLo": "0x69",
    "category": "Function",
    "subpath": null,
-   "name": "SSB SSB/CW Synchronous Tuning",
+   "name": "SSB/CW Synchronous Tuning",
    "type": "toggle",
    "range": null,
    "options": {
@@ -1622,7 +1622,7 @@
    "itemLo": "0x70",
    "category": "Function",
    "subpath": null,
-   "name": "CW CW Normal Side",
+   "name": "CW Normal Side",
    "type": "toggle",
    "range": null,
    "options": {
@@ -2073,7 +2073,7 @@
    "itemLo": "0x95",
    "category": "DV Set",
    "subpath": "TX",
-   "name": "DV TX TX Delay",
+   "name": "DV TX Delay",
    "type": "enum",
    "range": [
     0,
@@ -2134,7 +2134,7 @@
    "itemLo": "0x98",
    "category": "DV Set",
    "subpath": null,
-   "name": "DV DV Auto Detect",
+   "name": "DV Auto Detect",
    "type": "toggle",
    "range": null,
    "options": {
@@ -2152,7 +2152,7 @@
    "itemLo": "0x99",
    "category": "DV Set",
    "subpath": "RX",
-   "name": "DV RX RX Record",
+   "name": "DV RX Record",
    "type": "toggle",
    "range": null,
    "options": {
@@ -2658,7 +2658,7 @@
    "itemLo": "0x27",
    "category": "Connectors",
    "subpath": null,
-   "name": "CW USB Keying",
+   "name": "RTTY USB Keying",
    "type": "enum",
    "range": [
     0,
@@ -2715,7 +2715,7 @@
    "itemLo": "0x30",
    "category": "Connectors",
    "subpath": null,
-   "name": "RTTY RTTY",
+   "name": "RTTY",
    "type": "toggle",
    "range": null,
    "options": {
@@ -2769,7 +2769,7 @@
    "itemLo": "0x33",
    "category": "Connectors",
    "subpath": null,
-   "name": "DV USB",
+   "name": "USB",
    "type": "enum",
    "range": [
     0,
@@ -2792,7 +2792,7 @@
    "itemLo": "0x34",
    "category": "Connectors",
    "subpath": null,
-   "name": "DV GPS Out",
+   "name": "GPS Out",
    "type": "toggle",
    "range": null,
    "options": {
@@ -3415,11 +3415,8 @@
    "category": "Time Set",
    "subpath": null,
    "name": "Time",
-   "type": "level",
-   "range": [
-    0,
-    2359
-   ],
+   "type": "time",
+   "range": null,
    "options": null,
    "dataRaw": "0000 ~ 2359",
    "readOnly": false,
@@ -3451,7 +3448,7 @@
    "category": "Time Set",
    "subpath": null,
    "name": "NTP Server Address",
-   "type": "date",
+   "type": "text",
    "range": null,
    "options": null,
    "dataRaw": "",

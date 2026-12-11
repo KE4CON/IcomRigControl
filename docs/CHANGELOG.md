@@ -8,6 +8,40 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-10
 
+### Radio Menu — regrounded the IC-7300 catalog, and a cross-model check caught two IC-705/MK2 bugs
+
+Completes the Radio Menu re-grounding by rebuilding the **IC-7300** Set-menu catalog with the same
+two-tool pipeline, and adds a third independent verification pass that caught two real defects in the
+IC-705/IC-7300MK2 catalogs the previous PR had just shipped.
+
+The IC-7300 has **no standalone CI-V reference** — its `1A 05` Set-menu lives in the full operating
+manual (section 19, pages 162–165) as a flat, different-format command table. The extractors were
+adapted to that format and the catalog rebuilt:
+
+- **IC-7300: 199 items, numbers 0001–0199 fully contiguous**, two-tool verified (pdfplumber grid vs.
+  PyMuPDF geometry agree on every item). This **recovered 7 real items the old catalog had silently
+  dropped**. The five items where the two tools captured different amounts of option text were each
+  **verified by eye against the rendered manual page** (Band Edge Beep, the USB control-line setting,
+  the clock Date, the contest Number Style, and the AUTOTUNE front-key item) — all confirmed correct.
+- **Categories are derived, not guessed.** The full-manual table has no category headers, so each
+  item's group is cross-referenced to the already-correct IC-705 catalog by name, with a keyword
+  fallback for 7300-only items. The *items* (code/type/options) are fully grounded; only the
+  *grouping* is this convenience layer. The 7300 correctly shows **no SD Card** group (it has no card
+  slot) and a clean Time Set group of exactly Date/Time/UTC.
+
+**A new three-way cross-model consistency check** (items shared across the three radios must be typed
+the same — they share one CI-V command set) found **two real mis-types in the IC-705/IC-7300MK2
+catalogs** that round-trip tests and the structural validator could not catch (both were
+"well-formed"):
+
+- the **clock Time** item was typed as a 0–2359 *level* instead of a *time* (wrong editor/encoding);
+- the **NTP Server Address** was typed as a *date* instead of *text*.
+
+Both are fixed. The IC-705/IC-7300MK2 catalogs were regenerated with the improved typer (the two type
+fixes plus name tidy-ups like "RTTY RTTY" → "RTTY" and restoring mode qualifiers such as
+"SSB Mode Select"). The IC-7300 is now in the strict C# contiguity gate alongside the other two.
+Full suite: **1636 passing, 0-warning build.**
+
 ### Radio Menu — regrounded the IC-705 and IC-7300MK2 Set-menu catalogs (two-tool verified)
 
 Fixes a real grounding defect and rebuilds the data behind the **Radio Menu** screen for the

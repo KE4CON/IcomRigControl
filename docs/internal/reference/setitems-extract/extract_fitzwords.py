@@ -49,10 +49,16 @@ for pno in range(P0, P1 + 1):
             if FMT == "code4":
                 codews = [w for w in ws if CODE4.fullmatch(w[4])][:1]
                 code = codews[0][4] if codews else None
+            elif FMT == "bytes7300":  # code = leftmost byte(00/01) immediately followed by a byte
+                code = None
+                for k in range(len(ws) - 1):
+                    if BYTE.fullmatch(ws[k][4]) and ws[k][4] in ("00","01") and BYTE.fullmatch(ws[k+1][4]):
+                        codews = ws[:k+2]; code = ws[k][4] + ws[k+1][4]; break  # drop 1A*/05 prefix too
+                if code and cat is None: cat = "SET"
             else:  # two leftmost 2-digit tokens = hi, lo (hi is repeated every row, not merged)
                 bys = [w for w in ws if BYTE.fullmatch(w[4])]
                 codews = bys[:2]; code = (bys[0][4] + bys[1][4]) if len(bys) >= 2 else None
-            if code and cat and (FMT=="code4" or any(v in text for v in ("Send","Sets","Reads"))):  # bytes-only verb guard
+            if code and cat and (FMT in ("code4","bytes7300") or any(v in text for v in ("Send","Sets","Reads"))):  # verb guard (MK2 bytes only)
                 body = norm(" ".join(w[4] for w in ws if w not in codews))  # exclude code bytes
                 cur = {"code": code, "cat": cat, "mode": modectx, "text": body, "page": pno}; rows.append(cur)
             elif cur is not None:

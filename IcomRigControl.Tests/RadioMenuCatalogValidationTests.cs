@@ -18,17 +18,19 @@ public class RadioMenuCatalogValidationTests
     // verified against the CI-V reference page images. A NEW gap means a dropped row -> fail.
     //   IC-705:  0040 (no 70 MHz TX-delay), 0122 (no 70 MHz SEND output) — the 705 has no 4 m band.
     //   IC-7300MK2: 0054-0056.
+    //   IC-7300:  none — items 0001-0199 are fully contiguous (two-tool verified from the full manual).
     private static readonly Dictionary<RadioModel, HashSet<int>> KnownGaps = new()
     {
         [RadioModel.IC705] = new HashSet<int> { 40, 122 },
         [RadioModel.IC7300MK2] = new HashSet<int> { 54, 55, 56 },
+        [RadioModel.IC7300] = new HashSet<int>(),
     };
 
-    // The two-tool-regenerated catalogs. (The IC-7300, still on the full-manual format, gets its
-    // own re-grounding PR; it is covered by the per-type-field test below but not yet contiguity.)
+    // The two-tool-regenerated catalogs (IC-7300 from the full-manual §19 CI-V table, pages 162-165).
     [Theory]
     [InlineData(RadioModel.IC705)]
     [InlineData(RadioModel.IC7300MK2)]
+    [InlineData(RadioModel.IC7300)]
     public void Catalog_HasNoDuplicates_AndNoUnexpectedGaps(RadioModel model)
     {
         var codes = RadioMenuCatalog.Load(model).Items.Select(i => int.Parse(i.Item)).ToList();

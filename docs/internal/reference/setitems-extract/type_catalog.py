@@ -21,23 +21,29 @@ def opts_from(t):  # parse "(00=OFF, 01=ON, ...)" -> {"0":"OFF",...} (strip lead
         o[str(int(k))]=clean(v).rstrip(". ")
     return o or None
 def classify(code, cat, text, modefield=None):
-    t=clean(text); tl=t.lower()
+    t=clean(text)
+    t=re.sub(r"(?<=\d)\s+to\s+(?=[-+]?\d)", " ~ ", t)  # full-manual "NN to NN" -> "NN ~ NN" (705/MK2 use ~)
+    tl=t.lower()
     ctx=clean(" ".join(x for x in (modefield, cat, t) if x))
+    head=re.split(r"[(•:]", ctx)[0]   # detect mode/RX-TX from the lead phrase, not footnote notes
     category=(cat.split(">")[0].strip() if cat else None)
     sub_from_cat=(cat.split(">",1)[1].strip() if (cat and ">" in cat) else None)
     d={"item":code,"itemHi":"0x"+code[:2],"itemLo":"0x"+code[2:],"category":category,
        "subpath":None,"name":None,"type":"other","range":None,"options":None,
        "dataRaw":"","readOnly":False,"deferred":False,"civPage":None}
     # subpath + mode from an "A > B > Send/read" path
-    mode=next((m for m in MODES if re.search(rf"\b{re.escape(m)}\b", ctx)), None)
-    rxtx=("RX" if re.search(r"\bRX\b",ctx) else ("TX" if re.search(r"\bTX\b",ctx) else None))
+    mode=next((m for m in MODES if re.search(rf"\b{re.escape(m)}\b", head)), None)
+    if not mode:  # a LONE "(SSB)" qualifier is a real mode; a mode inside note prose ("both CW keying") is not
+        pm=re.search(r"\(\s*(SSB-D|SSB|AM|FM|DV|WFM|CW|RTTY|D-STAR|PSK)\s*\)", t)
+        if pm: mode=pm.group(1)
+    rxtx=("RX" if re.search(r"\bRX\b",head) else ("TX" if re.search(r"\bTX\b",head) else None))
     # data token
     dm=re.search(r"(See p\.?\s*\d+\.?|0000\s*~\s*\d{4}|\d\d\s*~\s*\d\d|\d\d\s*/\s*\d\d)", t)
     d["dataRaw"]=clean(dm.group(1)) if dm else ""
     # core phrase after the last "Send/read"/"Sets or reads"
     core=re.split(r"(?i)send/read|sets or reads|reads", t)[-1]
     core=re.split(r"\(|~|See p", core)[0]   # cut trailing option/range/See-p text from the name
-    core=re.sub(r"(?i)\bthe\b","",core)
+    core=re.sub(r"(?i)\bthe\b","",core); core=core.replace("*"," ")  # drop footnote markers
     is_hpf = "HPF/LPF" in t.upper() or "HPF/PF" in t.upper()
     is_tbw = "bandwidth" in tl or re.search(r"\bTBW\b",t)
     if is_hpf:
@@ -49,6 +55,12 @@ def classify(code, cat, text, modefield=None):
                  labelA="Higher edge", labelB="Lower edge")
         w=re.search(r"\b(wide|mid|narrow)\b", tl)
         setting="TBW (%s)"%({"wide":"WIDE","mid":"MID","narrow":"NAR"}[w.group(1)]) if w else "TBW"
+    elif re.search(r"\bdate\b", tl) and re.search(r"20\d\d", t):   # clock items BEFORE numeric patterns
+        d.update(type="date"); setting=clean(core)
+    elif re.search(r"\btime\b", tl) and re.search(r"\d\d\s*:\s*\d\d", t):  # colon time = the clock, not "rise time"
+        d.update(type="time"); setting=clean(core)
+    elif re.search(r"utc\s*offset", tl):
+        d.update(type="utcoffset"); setting="UTC Offset"
     elif (ml:=re.match(r"\s*\d\d\s+\d\d\s*~\s*(\d\d)\s+(\d\d)\b", t)) and not is_hpf and not is_tbw:
         d.update(type="level", range=[0, int(ml.group(1)+ml.group(2))]); setting=clean(core)
     elif re.match(r"\s*\d\d\s*~\s*10\b", t) and re.search(r"00\s*=\s*-\s*5", t):
@@ -65,7 +77,7 @@ def classify(code, cat, text, modefield=None):
         hi=re.match(r"\s*0000\s*~\s*(\d{4})",t); d.update(type="level", range=[0,int(hi.group(1))]); setting=clean(core)
     elif re.search(r"See p\.?\s*\d", t):
         d.update(type="deferred", deferred=True); setting=clean(core)
-    elif re.search(r"20\d\d\d\d\d\d\s*~\s*20\d\d\d\d\d\d", t) or re.search(r"\bDate\b", t):
+    elif re.search(r"20\d\d\d\d\d\d\s*~\s*20\d\d\d\d\d\d", t):   # clock date already caught early; no bare \bdate\b (a "Date/Time>" category must not type an NTP address as date)
         d.update(type="date"); setting=clean(core)
     elif re.search(r"UTC Offset", t, re.I):
         d.update(type="utcoffset"); setting="UTC Offset"
@@ -83,7 +95,9 @@ def classify(code, cat, text, modefield=None):
     parts=[p for p in ([mode, setting] if is_tbw else [mode, rxtx if (mode and rxtx) else None, setting]) if p]
     if mode and rxtx: d["subpath"]=rxtx
     elif sub_from_cat: d["subpath"]=sub_from_cat
-    d["name"]=clean(" ".join(parts)) or setting or code
+    nm=clean(" ".join(parts)) or setting or code
+    nm=re.sub(r"\b(\w+)(\s+\1\b)+", r"\1", nm, flags=re.I)   # dedupe adjacent repeats ("SSB SSB"->"SSB")
+    d["name"]=nm
     return d
 raw=json.load(open(RAW, encoding="utf-8"))
 items=[]

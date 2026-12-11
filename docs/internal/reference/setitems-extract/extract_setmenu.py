@@ -33,6 +33,12 @@ with pdfplumber.open(pdf) as doc:
                     code = None
                     if FMT == "code4":
                         code = next((c for c in cells if CODE4.fullmatch(c)), None)
+                    elif FMT == "bytes7300":
+                        # full-manual: code = first byte-pair with hi in {00,01} (the 1A05 range)
+                        for k in range(len(cells) - 1):
+                            if BYTE.fullmatch(cells[k]) and cells[k] in ("00","01") and BYTE.fullmatch(cells[k+1]):
+                                code = cells[k] + cells[k+1]; break
+                        if code: cat = cat or "SET"   # flat list: no headers; category derived in typing
                     else:
                         bys = [c for c in cells if BYTE.fullmatch(c)]
                         if len(bys) >= 2: code = bys[0] + bys[1]

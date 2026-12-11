@@ -9,6 +9,17 @@ refm = {it["item"]: it for it in ref["items"]}
 HPFLPF = refm["0001"]            # grounded HPF/LPF pair tables (options=HPF, optionsB=LPF)
 TBW    = refm["0014"]            # grounded TBW pair tables (options=higher, optionsB=lower)
 MODES = ["SSB-D","SSB","AM","FM","DV","WFM","CW","RTTY","D-STAR","PSK"]
+# Cross-source corrections (the never-guess tie-breaker): where ONE radio's PDF is the lone outlier
+# against the preponderance of grounded sources (the other Icom refs + Hamlib, tested on real rigs),
+# correct to the consensus and record WHY. PENDING real-hardware confirmation (see TESTING_CHECKLIST).
+CORRECTIONS = {
+ ("IC705", "0053"): dict(
+   options={"0": "English", "1": "Japanese"},
+   _note="705 CI-V ref prints 00=Japanese/01=English, but the IC-7300 ref, IC-7300MK2 ref, AND "
+         "Hamlib (rigs/icom/ic7300.c, speech-language item 0053) all say 00=English/01=Japanese. "
+         "The 705 PDF is the lone outlier (likely an Icom-doc typo), so this is corrected to the "
+         "3-source consensus; PENDING real-705 confirmation."),
+}
 def clean(t):
     t=re.sub(r"\bL(?=[A-Z][a-z])"," ",t); t=re.sub(r"(?<=\s)L(?=\s)"," ",t)  # caution glyph only, never LPF
     for ch in "\u2212\u2013\u2014\uFFFD": t=t.replace(ch,"-")
@@ -107,6 +118,11 @@ for r in raw:
     text=(r.get("data","")+" "+r.get("desc","")) if "desc" in r else r.get("text","")
     it=classify(r["code"], cat, text, r.get("mode"))
     it["civPage"]=r.get("page")
+    corr=CORRECTIONS.get((MODEL, r["code"]))
+    if corr:
+        for k,v in corr.items():
+            if not k.startswith("_"): it[k]=v
+        it["note"]=corr["_note"]   # traceability in the JSON (loader ignores unknown fields)
     items.append(it)
 cat={"model":MODEL,"civAddress":ADDR,"command":"1A 05","source":f"{MODEL} CI-V Reference (two-tool extraction + grounded pair tables)",
      "note":"Regenerated 2026-12-10 via two independent PDF extractors (pdfplumber grid + PyMuPDF words) that agree on every item; pair option tables reuse the grounded IC-7300 catalog.",

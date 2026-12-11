@@ -72,6 +72,35 @@ symptom next to anything that misbehaves so we can fix it.
 
 ---
 
+## 9. Radio Menu (CI-V `1A 05` Set-menu mirror)
+
+The Radio Menu window mirrors the radio's own SET menu. Its per-radio item catalogs were rebuilt
+by **two independent PDF extractors that must agree**, image-verified where they differed, and
+cross-checked three ways (across models, and against Hamlib). The data matches Icom's CI-V
+references — but the **real radio is the final word**, so walk the menu on each rig.
+
+- [ ] **Values read back correctly** — on each radio (IC-705, IC-7300, and the IC-7300MK2 when it
+  arrives), open the Radio Menu and confirm items show the radio's **actual current** settings
+  (change a setting on the radio's front panel, re-open/refresh, confirm the app now shows the new
+  value). Spot-check one of each type: a **toggle**, an **enum** (e.g. a mode/step picker), a
+  **level** slider, and an **HPF/LPF or TBW pair**.
+- [ ] **Edits take effect** — change a safe item in the app (e.g. beep level, a tone-control
+  setting) and confirm the radio's own menu now shows the change. (These are the same live-write
+  frames the clock/tone features use.)
+- [ ] **IC-705 speech-language polarity (0053) — KNOWN DISCREPANCY TO SETTLE.** The 705 CI-V
+  reference PDF prints this as `00=Japanese / 01=English`, but the IC-7300 reference, the
+  IC-7300MK2 reference, **and** Hamlib all say `00=English / 01=Japanese`. We corrected the 705
+  catalog to the 3-source consensus (`00=English`). **Confirm on the real 705:** set the SPEECH
+  Language on the radio's menu to **English**, then read item 0053 in the Radio Menu — it should
+  say English. If the app shows "Japanese" when the radio is set to English, the 705 PDF was right
+  after all and we flip it back. (This one PDF line is the only cross-source conflict the whole
+  verification turned up.)
+- [ ] **Less-common writes** — any item the app badges "pending hardware confirmation" (the rarer
+  writes that were byte-correct per the reference but never exercised on a real radio): try a few
+  and note anything that doesn't land.
+
+---
+
 ## Tuning knobs we can turn after testing (milestone 6)
 
 - Jitter buffer depth (default 3 frames ≈ 60 ms) — raise for stability, lower for latency.

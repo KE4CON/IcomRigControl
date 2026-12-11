@@ -8,6 +8,26 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-10
 
+### Radio Menu — third-party cross-reference (Hamlib) + corrected the IC-705 speech-language labels
+
+A fourth independent verification pass on the Set-menu catalogs: cross-referencing against
+**Hamlib's** Icom source (`rigs/icom/ic7300.c`, `icom.c`) — command tables written by different
+people, tested against real radios. Third-party tools like Hamlib and wfview deliberately expose
+only a *generic* CI-V subset (frequency/mode/levels/functions/scope), not the full ~200-item SET
+menu, so they can only spot-confirm overlapping items — but where they overlap they're a genuinely
+independent check.
+
+- **Confirmed:** Hamlib independently places the speech-language item at exactly the numbers our
+  catalogs use — IC-7300 **0039**, IC-705 **0053** — validating that numbering from a separate source.
+- **Corrected:** the IC-705 speech-language **option labels** were reversed. The IC-705 CI-V
+  reference PDF prints item 0053 as `00=Japanese / 01=English`, but the IC-7300 reference, the
+  IC-7300MK2 reference, **and** Hamlib all say `00=English / 01=Japanese`. The 705 PDF is the lone
+  outlier (a likely Icom-doc typo), so the 705 catalog is corrected to the three-source consensus
+  (`00=English`). The fix lives in the extraction pipeline (a documented cross-source correction, so
+  it survives regeneration), with a note recorded on the item itself. It's flagged in the hardware
+  testing checklist so the real IC-705 settles it definitively — and it's the **only** cross-source
+  conflict the entire verification effort turned up.
+
 ### Radio Menu — regrounded the IC-7300 catalog, and a cross-model check caught two IC-705/MK2 bugs
 
 Completes the Radio Menu re-grounding by rebuilding the **IC-7300** Set-menu catalog with the same

@@ -1,103 +1,223 @@
 # IcomRigControl — Hardware Testing Checklist
 
-Everything built in the 2026-08-15 session that needs verification against **real
-hardware** (your IC-7300 and IC-705, plus a Raspberry Pi for the remote-audio server).
-The unit test suite (323 tests) covers the logic; this list is the stuff only a real
-radio, real audio, and a real network can confirm. Check items off as you go; note the
-symptom next to anything that misbehaves so we can fix it.
+Everything the app does, laid out so you can confirm each function against **real hardware**
+(your IC-7300, IC-705, and the IC-7300MK2 when it arrives), plus a Raspberry Pi / Linux box for
+the remote-server pieces. The unit-test suite (1,600+ tests) covers the logic; this sheet is the
+stuff only a real radio, real audio, and a real network can confirm.
 
-> **In a nutshell:** connect a real radio, work down each section, and confirm each item
-> does what it says. The two biggest unknowns are **IC-705 meter scaling** and **remote
-> audio latency/quality** — spend the most time there.
+> **In a nutshell:** connect a real radio, work down each section, and tick each item that does
+> what it says. Write what you saw in the **Notes / result** column next to anything that
+> misbehaves (what you expected vs. what happened), then bring the sheet back and we'll fix it.
+> The biggest unknowns are **meter scaling on each real radio**, **remote-audio latency/quality**,
+> and the handful of **"pending hardware confirmation"** writes (tones, split-into-memory, D-PRS
+> TX, Radio-Menu less-common items).
 
----
-
-## 1. Audit fixes (mostly test-covered; confirm on a real rig)
-
-- [ ] **Echo does not kill reception** — with the radio connected and CI-V transceive on, turn the VFO and confirm the app keeps updating (before the fix, an echoed read crashed the receive loop). Do a Memory Editor "Read All" and confirm it completes.
-- [ ] **UI doesn't crash on live data** — spin the dial and let meters/scope stream; the dashboard must update smoothly with no crash.
-- [ ] **Stuck-PTT safety** — send an APRS beacon; confirm PTT always releases even if you yank the audio device mid-transmit.
-- [ ] **S-meter reading** — confirm the S-meter and the CSV log's dBm look sane (S9 ≈ −73 dBm).
-
-## 2. IC-705 support (the one radio not yet hardware-verified)
-
-- [ ] **Connect** — Settings → Radio Model → **IC705**, Serial mode, correct COM port, Save, restart. Confirm it connects and reads frequency/mode.
-- [ ] **Address** — confirm control works (the app addresses the 705 at `0xA4`).
-- [ ] **Meter scaling (IMPORTANT)** — check each meter against reality on the 705: S-meter on a known signal, **Po at a known power (e.g. 5 W / 10 W)**, SWR into a known load, ALC, Vd, Id. The 705 currently shares the IC-7300 decoder — if any meter reads wrong, note the raw-vs-expected so we can add a 705-specific scaling.
-- [ ] **Everything else** — frequency/mode/PTT, waterfall, memories, logging, APRS — confirm they work on the 705.
-
-## 3. Remote Power ON/OFF
-
-- [ ] **Set the radio's menu first** — Menu → SET → Function → "Power OFF Setting (for Remote Control)" → **Standby/Shutdown** (not "Shutdown only").
-- [ ] **Power Off** — click Power Off; radio powers down to standby.
-- [ ] **Power On** — click Power On; radio wakes (only works from standby with CI-V alive).
-
-## 4. CW keyer & voice memory (Keyer window)
-
-- [ ] Put the radio in a **CW mode**, connect an antenna/dummy load.
-- [ ] **Send a CW macro** — edit M1, click Send; the radio should key and send the text as Morse. Try `^` for a prosign.
-- [ ] **Stop CW** — click Stop mid-message; transmission aborts.
-- [ ] **Save Messages** — edit macros, Save, reopen the window; they persist.
-- [ ] **Voice memory** — record a voice memory on the radio, then fire **T1–T8** from the window; radio transmits it. Stop works.
-
-## 5. FT8 Setup button
-
-- [ ] Click **FT8 Setup**; confirm the radio switches to **USB-D** with a wide filter. (NB/NR/AGC you still set manually, as with Icom's own preset.) Confirm WSJT-X still decodes normally.
-
-## 6. DX Cluster window
-
-- [ ] **Connect** — pick a cluster (e.g. NC7J or a Reverse Beacon Network node), enter your callsign, Connect; spots start appearing.
-- [ ] **Click-to-tune** — click **Tune** on a spot; the radio QSYs to it.
-- [ ] **Post a spot** — enter a call, "use radio" to fill the frequency, "Spot It"; confirm it appears on the cluster (check another client or the RBN/cluster web view).
-- [ ] Try 2–3 different clusters from the dropdown to confirm login works across nodes.
-
-## 7. Linux/Pi audio (new — the APRS beacon on Linux)
-
-- [ ] On a **Raspberry Pi / Linux** desktop build, send an **APRS beacon** and confirm audio actually plays (this used to be Windows/macOS only). Requires ALSA `aplay`.
-
-## 8. Remote Audio (Phase 12) — the big one
-
-**Setup:** Pi at the radio running the headless server; a Windows (or Linux) client elsewhere.
-
-- [ ] **Start the Pi server with audio** —
-  `IcomRigControl.UI --headless-server --port /dev/ttyUSB0 --tcpport 7300 --token <secret> --model IC705 --audioport 7301 --audiocapture plughw:1,0 --audioout plughw:1,0`
-  (use `arecord -l` / `aplay -l` on the Pi to find the radio's ALSA device numbers).
-- [ ] **Client CI-V** — Settings → Remote mode, the Pi's host/port/token, restart; confirm remote frequency/mode control works (Phase 9).
-- [ ] **RX audio** — open **Remote Audio**, enter the Pi host + audio port 7301, Connect. Confirm you **hear the radio's receive audio**.
-- [ ] **Audio quality** — is the Opus audio clear? Note any dropouts/robotic artifacts (→ jitter buffer depth), or lag (→ latency).
-- [ ] **TX / push-to-talk** — hold **Transmit**; confirm the radio **keys up** (PTT) and your **mic audio goes out** (watch ALC/Po, or have someone confirm on another receiver). Release → returns to receive.
-- [ ] **Stuck-PTT check** — disconnect / close the window while "transmitting"; confirm the radio un-keys (must never be left transmitting).
-- [ ] **Latency feel** — is round-trip latency acceptable for operating? Note it; we can tune buffer depth / sample rate (milestone 6).
-- [ ] **Device routing** — confirm RX plays on your chosen speakers and TX uses your chosen mic.
+**How to use the printed sheet:** each line has a box to tick and room to write in the Notes
+column. Rows that want a specific reading — a meter count, a measured latency, a drive setting —
+come with a faint *value / reading:* cue in that column, so write the number there. Items tagged
+**[705]**, **[7300]**, **[MK2]** are per-radio — repeat them on each radio you have. Everything
+untagged applies to all three.
 
 ---
 
-## 9. Radio Menu (CI-V `1A 05` Set-menu mirror)
+## 1. Connection & pre-flight (do first, on each radio)
 
-The Radio Menu window mirrors the radio's own SET menu. Its per-radio item catalogs were rebuilt
-by **two independent PDF extractors that must agree**, image-verified where they differed, and
-cross-checked three ways (across models, and against Hamlib). The data matches Icom's CI-V
-references — but the **real radio is the final word**, so walk the menu on each rig.
+- [ ] **Build is intact** — the app launches to the main window with no error dialog.
+- [ ] **[705] Connect** — Settings → Radio Model → **IC705**, Serial, correct COM port, Save, restart. Confirm it connects and reads frequency/mode. (705 CI-V address `0xA4`.)
+- [ ] **[7300] Connect** — Radio Model → **IC7300**, correct COM port. Reads frequency/mode. (address `0x94`.)
+- [ ] **[MK2] Connect** — Radio Model → **IC7300MK2**, correct COM port. Reads frequency/mode. (address `0xB6`.) ✎ *(first real MK2 test — note anything that differs from the 7300.)*
+- [ ] **Model badge** — the selected model name shows at the top of the main window and matches the real radio.
+- [ ] **CI-V transceive survives echo** — turn the radio's dial; the app keeps updating and does not freeze (the old echoed-read crash).
+- [ ] **No crash under live streaming** — let meters + scope stream while you spin the dial; the dashboard updates smoothly.
 
-- [ ] **Values read back correctly** — on each radio (IC-705, IC-7300, and the IC-7300MK2 when it
-  arrives), open the Radio Menu and confirm items show the radio's **actual current** settings
-  (change a setting on the radio's front panel, re-open/refresh, confirm the app now shows the new
-  value). Spot-check one of each type: a **toggle**, an **enum** (e.g. a mode/step picker), a
-  **level** slider, and an **HPF/LPF or TBW pair**.
-- [ ] **Edits take effect** — change a safe item in the app (e.g. beep level, a tone-control
-  setting) and confirm the radio's own menu now shows the change. (These are the same live-write
-  frames the clock/tone features use.)
-- [ ] **IC-705 speech-language polarity (0053) — KNOWN DISCREPANCY TO SETTLE.** The 705 CI-V
-  reference PDF prints this as `00=Japanese / 01=English`, but the IC-7300 reference, the
-  IC-7300MK2 reference, **and** Hamlib all say `00=English / 01=Japanese`. We corrected the 705
-  catalog to the 3-source consensus (`00=English`). **Confirm on the real 705:** set the SPEECH
-  Language on the radio's menu to **English**, then read item 0053 in the Radio Menu — it should
-  say English. If the app shows "Japanese" when the radio is set to English, the 705 PDF was right
-  after all and we flip it back. (This one PDF line is the only cross-source conflict the whole
-  verification turned up.)
-- [ ] **Less-common writes** — any item the app badges "pending hardware confirmation" (the rarer
-  writes that were byte-correct per the reference but never exercised on a real radio): try a few
-  and note anything that doesn't land.
+## 2. Frequency, mode, VFO, split, bands
+
+- [ ] **Set frequency** — type a frequency in the app; the radio QSYs there exactly.
+- [ ] **Forgiving frequency entry** — try a few shorthand forms (e.g. `14074`, `14.074`, `14.074.000`); each lands on the right frequency.
+- [ ] **Tuning dial** — drag the rotary dial; the radio tunes. Try the ◄/► nudge and the 10/100/1k step selector; clamps at band edges.
+- [ ] **Set mode** — switch LSB/USB/CW/CW-R/RTTY/RTTY-R/AM/FM; the radio follows. **[705]** also DV.
+- [ ] **Band buttons** — one-click band buttons jump to the right band for the connected radio (per-radio coverage: **[705]** adds 2 m / 70 cm).
+- [ ] **Split — type TX freq** — set split and type a transmit frequency directly; TX is on the entered frequency, RX unchanged. Two-frequency display reads correctly.
+- [ ] **Duplex (FM)** — Simplex / DUP− / DUP+ set the repeater direction (command 0F). ✎
+- [ ] **Band-stacking recall** — jump to a band and confirm it recalls that band's last-used freq/mode (command 1A 01).
+
+## 3. Meters — scaling on each real radio (IMPORTANT)
+
+The breakpoints are grounded on the CI-V references + Hamlib; confirm the real readings. For any
+meter that looks wrong, write the **raw count vs. what it should be** so we can adjust.
+
+- [ ] **S-meter** — on a known signal, S9 ≈ −73 dBm; the CSV log's dBm looks sane. ✎
+- [ ] **Po (power out)** — key a carrier at a known power. **[705]** e.g. 5 W / 10 W; **[7300]/[MK2]** e.g. 50 W / 100 W. Reads right at 50 % (raw 143) and 100 % (raw 213)? ✎
+- [ ] **SWR** — into a known load / mismatch. 1.0 at match; the published points are 1.5 / 2.0 / 3.0. Note the reading at a real high SWR (we ground >3.0 on Hamlib = 6.0 at full scale). ✎
+- [ ] **ALC** — drive it up; reads 0 at no-ALC and full at the ALC line (raw 120). ✎
+- [ ] **[705] Vd / Id** — supply volts ≈ battery/PSU voltage; drain current sane for QRP (0–4 A range). ✎
+- [ ] **[7300]/[MK2] Vd / Id** — supply ≈ 13.8 V reads correctly (not ~10 V); drain current in the 0–25 A range. ✎
+- [ ] **COMP meter** — if shown, moves with speech compression.
+
+## 4. Spectrum scope & waterfall
+
+- [ ] **Waterfall runs** — the scope streams and the waterfall scrolls; it's the hero of the window.
+- [ ] **Center mode axis** — the frequency-axis labels match the radio; click-to-tune on the waterfall QSYs to where you clicked.
+- [ ] **Span sync** — change the span **on the radio**; the app's axis labels + click-to-tune re-scale to match (no stale axis). ✎
+- [ ] **Set span from app** — change span in the app; radio + axis follow.
+- [ ] **Reference level** — set the scope ref level from the app; trace brightness/scaling follows.
+- [ ] **Fixed mode axis** — switch the radio to Fixed/Scroll-F; the axis + click-to-tune stay correct (edge-to-edge), width matches. ✎
+- [ ] **Set Fixed edges from app** — set the Fixed band edges from the app (command 27 1E); radio follows.
+- [ ] **Scope background color** — the selectable scope background applies.
+
+## 5. Radio control panel (the collapsible drawer)
+
+- [ ] **Drawer expands/collapses** — the Radio Controls drawer opens and the waterfall reclaims the space when closed.
+- [ ] **Mode & band buttons** — as section 2.
+- [ ] **Preamp / AGC / ATT** — stepped preamp (OFF/AMP1/AMP2 or per-band), AGC (FAST/MID/SLOW), attenuator toggle — each matches the radio. ✎
+- [ ] **Function toggles** — NB, NR, ANF, notch, COMP, MONI, VOX, TPF, dial-lock, Tone, TSQL — each flips the radio's matching function.
+- [ ] **RX levels** — AF, RF gain, squelch, NR level, PBT1/PBT2, notch position — sliders move the radio. ✎
+- [ ] **TX levels** — RF power, mic gain, COMP level, BK-IN delay, VOX gain, Anti-VOX, monitor, backlight. ✎
+- [ ] **Filter FIL1/2/3** — switches the IF filter (re-sends mode+filter).
+- [ ] **BK-IN** — OFF / Semi / Full.
+- [ ] **DSP filter shape** — SHARP / SOFT; **manual notch width** WIDE/MID/NAR.
+- [ ] **FM CTCSS tones** — set repeater (TX) tone and tone-squelch (RX) tone from the pickers; radio shows the tones. ✎ **(pending-hardware item — confirm they land.)**
+- [ ] **DTCS** — digital tone-squelch code + polarity set correctly.
+- [ ] **ALC stays read-only** — there is no ALC "knob" (correct — ALC is a meter).
+- [ ] **Passband graphic** — the live receive-filter picture tracks PBT/width changes.
+
+## 6. Radio Menu (CI-V `1A 05` Set-menu mirror)
+
+The per-radio catalogs were two-tool extracted, image-verified, and cross-checked against Hamlib.
+The real radio is the final word.
+
+- [ ] **Values read back** — open the Radio Menu on each radio; change a setting on the radio's front panel, refresh, confirm the app shows the new value. Spot-check a **toggle**, an **enum**, a **level**, and an **HPF/LPF or TBW pair**. ✎
+- [ ] **Edits take effect** — change a safe item in the app (e.g. a beep level, a tone-control setting); the radio's own menu shows the change.
+- [ ] **[705] SPEECH Language (item 0053) — KNOWN DISCREPANCY.** Set the radio's SPEECH Language to **English**, then read item 0053 in the app — it should say **English**. If the app shows "Japanese", the 705 PDF's reversed labels were right after all and we flip it back. ✎ *(the one cross-source conflict found.)*
+- [ ] **Less-common writes** — try a few items badged "pending hardware confirmation"; note any that don't land. ✎
+
+## 7. Memory channels & ICS-205
+
+- [ ] **Read All** — Memory Editor → Read All completes without stalling.
+- [ ] **Hand-edit a channel** — edit freq/mode/name in the grid; write it; the radio's memory shows it.
+- [ ] **ICS-205 import (CSV)** — import `samples/ICS-205-template.csv`; channels + TX freq + tone columns populate; the report lists warnings.
+- [ ] **ICS-205 import (PDF)** — import a fillable ICS-205 PDF; fields map (or a clear "use CSV" fallback).
+- [ ] **Tone + split write** — write a known repeater channel (offset + PL tone) and confirm on the radio the offset + tone landed. ✎ **(pending-hardware item — the key thing to confirm; matters most on the [705] for 2 m/70 cm repeaters.)**
+
+## 8. CW
+
+- [ ] **Keyer macros** — CW mode, dummy load. Edit M1, Send; radio keys the text as Morse. `^` makes a prosign. Stop aborts. Macros persist after reopen.
+- [ ] **Voice memory** — fire T1–T8; radio plays the recorded voice memory. Stop works.
+- [ ] **CW decode** — feed received CW; the CW Decode window copies clean machine CW. Pitch box + live WPM update.
+- [ ] **Zero Beat** — click Zero Beat; the radio tunes to null the received tone. Confirm the sign is right (Reverse toggle for CW-R). ✎
+- [ ] **CW Auto** — tunes onto pitch **and** narrows the IF filter.
+- [ ] **CW copy trainer** — plays characters, you type, Reveal & check scores (LICW order, Farnsworth).
+- [ ] **CW send trainer** — key it back (keyboard or sound-card straight key); it grades honestly via the real decoder.
+
+## 9. RTTY
+
+- [ ] **RTTY decode** — feed received RTTY; the window copies. Reverse toggle recovers mark/space swap.
+- [ ] **RTTY transmit** — type + Send modulates and transmits; echoes `>> TEXT`. Live TX toggle streams per-keystroke.
+- [ ] **RTTY Auto** — measures shift + baud on a real signal and switches the decoder live.
+- [ ] **Save decoded** — Save… writes the buffer to `Documents/IcomRigControl/Decoded`.
+
+## 10. Other digital modes (USB sound card, no external program)
+
+- [ ] **PSK31 decode + TX** — PSK31 Decode window copies BPSK31; tuning hint tracks offset; Send transmits. Try PSK63/125 + QPSK31 (Mode picker).
+- [ ] **MT63 TX / RX** — MT63 Transmit sends; MT63 Receive locks + copies (bandwidth + interleave must match). ✎
+- [ ] **Feld-Hell TX / RX** — Transmit paints text; Receive shows the scrolling raster.
+- [ ] **SSTV TX / RX** — send a picture (Martin/Scottie/Robot); SSTV Receive auto-detects the mode and paints the image; Save… writes a PNG. ✎
+- [ ] **WSPR TX** — WSPR Transmit beacons on the even-minute boundary with your call/grid/power. ✎
+- [ ] **WSPR RX** — WSPR Receive decodes spots on the even-minute window; rows show call/grid/power/SNR; Map opens the grid. Cross-check against wsprnet.org. ✎
+- [ ] **Calibrate Drive (ALC)** — from a digital-mode window / control panel, run the drive auto-calibration **into a dummy load**; it settles drive to a near-zero ALC target. ✎
+
+## 11. HF APRS (self-contained, HF only)
+
+- [ ] **Beacon TX** — send an APRS beacon; confirm audible AFSK and that it decodes (another HF-APRS station or aprs.fi via an igate). ✎
+- [ ] **Receive** — HF APRS window builds a live station list from received packets; per-station aprs.fi link opens.
+- [ ] **Messaging** — send a message to a station; auto-ACK replies to numbered messages addressed to you.
+- [ ] **Stuck-PTT safety** — yank the audio device mid-beacon; PTT still releases.
+
+## 12. IC-705 only — D-STAR (DV) & GPS / D-PRS
+
+- [ ] **[705] DV config** — D-STAR window: switch to DV, set MY call+note (1F 00), UR/R1/R2 (1F 01), TX message (1F 02); Received panel shows caller/called/repeaters/message. ✎ **(TX frames pending-hardware.)**
+- [ ] **[705] GPS fix** — GPS/D-PRS window: Read my GPS shows lat/lon/alt/course/speed/UTC; Show-on-map link opens. ✎
+- [ ] **[705] D-PRS receive** — received D-PRS stations list (Position/Object/Item) with aprs.fi links.
+- [ ] **[705] D-PRS TX setup** — GPS source / TX mode / symbol / SSID / comment / manual position write; enabling a non-OFF TX mode is refused under Receive-Only. ✎ **(pending-hardware.)**
+
+## 13. Logging, awards, analytics, contesting
+
+- [ ] **Log a QSO** — QSO Logger writes to the local ADIF (`Documents/IcomRigControl/Logs`), independent of HRD.
+- [ ] **Per-QSO audio** — with Band DVR monitoring, a logged QSO gets a ♪ clip; Play works.
+- [ ] **Callsign lookup** — QRZ/HamQTH/Callook fills details (needs credentials where required).
+- [ ] **HRD bridge** — Awards/DX read worked entities from HRD's log (your v6.10 `.hrdsql`).
+- [ ] **Awards window** — DXCC / grid / WAS counts show from this app's log + HRD.
+- [ ] **Grid Map (VUCC)** — worked grids fill in on the map; unique-grid count vs. 100.
+- [ ] **Analytics** — totals + per-band/mode/year/hour charts render.
+- [ ] **Contest mode** — rate meter shows N/hr; dupe + new-mult banner updates live; super-check-partial suggests calls; F-key macros expand.
+- [ ] **Cabrillo export** — exports a valid Cabrillo log; confirm the contest ID + header are right for the contest.
+- [ ] **cty.dat** — import a cty.dat; DXCC resolves to full/exact entities.
+
+## 14. DX tools, propagation, satellites
+
+- [ ] **DX Cluster** — connect a node (NC7J / RBN), spots appear; ★ flags new DXCC entities; click-to-tune QSYs; post a spot (verify on a web cluster). ✎
+- [ ] **Propagation** — SFI/A/K/sunspots + per-band conditions load.
+- [ ] **NCDXF beacons** — the 18-beacon monitor shows which beacon is up on the tuned band; one-click tune; signal tally colors by region. World map draws the beacons. ✎
+- [ ] **Grey line** — sunrise/sunset + live grey-line window status for your location.
+- [ ] **Satellite tracking** — pick a bird; sky plot shows position + next-pass arc; Doppler auto-tune follows the downlink through a pass (RX-only). World ground-track map draws the pass. ✎ **[705]** flagship — confirm an end-to-end pass. ✎
+
+## 15. Remote operation
+
+- [ ] **CI-V network** — client in Remote mode → Pi/host server; remote freq/mode control works (Phase 9).
+- [ ] **Rig Server (rigctld :4532)** — point WSJT-X / N1MM / fldigi at "Hamlib NET rigctl" host:port; they control the radio through IcomRigControl. Keying refused when Receive-Only is on. ✎
+- [ ] **Web remote (phone/tablet)** — open `http(s)://IP:port/?token=…` on a phone; live freq/mode/meters; tap-to-tune on the waterfall; Listen plays RX audio; (HTTPS) Hold-to-Talk keys + sends mic. ✎
+- [ ] **Remote Audio (Phase 12) — the big one** — Pi server `--audioport`; client Remote Audio window: hear RX (Opus — note dropouts/robotic = jitter buffer; lag = latency); push-to-talk keys + sends mic (watch ALC/Po); disconnect always un-keys; note round-trip latency. ✎
+- [ ] **Remote Power ON/OFF** — set the radio's "Power OFF Setting (for Remote Control)" to **Standby/Shutdown** first; then Power Off → standby, Power On → wakes.
+
+## 16. Winlink (Pat bundled)
+
+- [ ] **Pat present** — the Pat path is pre-filled (bundled); Winlink window opens.
+- [ ] **Transport** — pick Pactor / (VARA on Windows) / Telnet; Check shows a green/red readiness reason.
+- [ ] **Start a session** — Start launches Pat pointed at the Rig Server; CAT keys through TX-Inhibit + SWR guard.
+- [ ] **Compose & forms** — "Open Winlink (compose & forms)" opens Pat's web GUI; Standard Templates download.
+- [ ] **[Pactor]** — with the SCS modem, confirm a real connect + message exchange. ✎
+- [ ] **Sound-card handover** — on a VARA session the app warns to stand audio features down.
+
+## 17. Companion programs & CAT sharing
+
+- [ ] **Detect/launch** — Companion Programs detects + launches WSJT-X, N1MM, HRD, fldigi, Pat, APRS-Command, ActivationPlanner, GridTracker, JTAlert (Browse override on a miss).
+- [ ] **Point WSJT-X** — "Point WSJT-X at IcomRigControl" writes the CAT settings (backup made); WSJT-X controls the radio via the Rig Server.
+- [ ] **com0com CAT sharing (Windows)** — the helper generates the setupc + hub4com batch scripts for a serial-only program (HRD Rig Control/DM780). ✎
+- [ ] **WSJT-X decode companions** — GridTracker/JTAlert receive decodes (UDP multicast guidance).
+
+## 18. Station tools
+
+- [ ] **Set Radio Clock** — set the radio's date/time/UTC-offset from PC / NTP / **[705]** GPS; optional auto-set-on-connect. Confirm the radio's clock updates. ✎ *(7300 offset-sign byte flagged — confirm +/− is right.)*
+- [ ] **Scheduler** — add a timed task (freq/mode/beacon/record/power); it fires at the set UTC time.
+- [ ] **Alerts** — add a meter rule (e.g. SWR ≥ 2.0); it fires on-screen / push / voice when crossed.
+- [ ] **SWR guard** — set a threshold; a high SWR while transmitting unkeys + inhibits TX. ✎
+- [ ] **Voice announcements** — freq/mode spoken after tuning; ID + SWR alerts spoken.
+- [ ] **Voice keyer** — record a message, Send transmits it (keys through TX-Inhibit + SWR guard).
+- [ ] **Backup & Restore** — create a backup ZIP; restore it (safe-merge / overwrite).
+- [ ] **Band DVR** — monitor; replay last 30/60 s; record to file; recordings manager Play/Delete (delete asks to confirm).
+- [ ] **Waterfall rewind** — replay the buffered scope frames.
+- [ ] **ID timer** — the 10-minute FCC ID countdown + banner + Identified reset.
+- [ ] **Push alerts** — ntfy topic receives a new-DXCC push.
+- [ ] **Macros** — write a macro (FREQ/MODE/PTT/CW/WAIT/REPEAT…), Run it; F1–F12 quick-run; a macro always un-keys at the end. ✎
+- [ ] **MQTT / Home Assistant** — bridge publishes freq/signal/SWR/power/supply + a mode select + a Transmit switch; HA "Transmit ON" refused under Receive-Only. ✎
+- [ ] **TX-Inhibit (Receive-Only)** — the master toggle blocks every keying path (PTT, CW, voice, beacon, remote, macro); red banner shows. ✎
+
+## 19. Two-radio (if you run two at once)
+
+- [ ] **[705]+[7300/MK2] side-by-side** — enable Radio B in Settings; both panels show live VFO/waterfall/meters.
+- [ ] **Focus follows click** — click a panel to move your ears (audio) + mic/TX to it; the unfocused radio is held receive-only. ✎
+
+## 20. Cross-platform & headless
+
+- [ ] **[Pi/Linux] APRS beacon audio** — a beacon actually plays on Linux (ALSA `aplay`).
+- [ ] **[Pi] Headless server** — `IcomRigControl.UI --headless-server --port /dev/ttyUSB0 --tcpport 7300 --token <secret> --model IC705 [--audioport 7301 --audiocapture plughw:1,0 --audioout plughw:1,0] [--webport 8080] [--rigctldport 4532]`. Use `arecord -l`/`aplay -l` for ALSA device numbers. ✎
+- [ ] **[macOS]** audio capture/stream (SoX `rec`/`play` — `brew install sox`) works.
+
+## 21. Per-radio differences to watch
+
+- **[705]** — QRP meter scales (Vd 0–16 V, Id 0–4 A); 2 m/70 cm bands; DV + GPS/D-PRS; USB-C (your modded board). The flagship for satellite + portable.
+- **[7300]** — HF/6 m, 100 W desk scales; no DV/GPS; antenna tuner refuses > 3:1 SWR (matches our SWR curve). Clock offset-sign byte to confirm.
+- **[MK2]** — treat as a 7300 with address `0xB6`; confirm the regrounded MK2 Radio-Menu catalog + MK2 meter scales on the real unit (first MK2 hardware pass). Note anything that differs from the 7300.
 
 ---
 
@@ -106,6 +226,7 @@ references — but the **real radio is the final word**, so walk the menu on eac
 - Jitter buffer depth (default 3 frames ≈ 60 ms) — raise for stability, lower for latency.
 - Opus sample rate (default 16 kHz) / frame size (default 20 ms).
 - ALSA device strings and Windows output-device selection.
-- Po/ALC meter-scaling breakpoints (also the deferred audit item — verify byte-for-byte vs the radio's meter table).
+- HF-APRS decode window/interval (and the deferred DPLL bit-sync rewrite).
+- Any meter-scaling breakpoint that read wrong on a real radio (bring the raw-vs-expected notes).
 
-*Bring the notes from this checklist back and we'll fix/tune whatever misbehaved.*
+*Bring the notes from this sheet back and we'll fix/tune whatever misbehaved.*

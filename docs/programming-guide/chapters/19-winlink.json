@@ -1,0 +1,226 @@
+{
+  "order": 19,
+  "title": "Winlink: the Pat Helper-Process Pattern",
+  "subtitle": "Bringing radio email inside the app without reimplementing the Winlink protocol — by bundling a third-party engine (Pat) as a separate helper process and talking to it over its own HTTP API, so IcomRigControl is the cockpit and Pat is the engine.",
+  "in_this_chapter": [
+    "Why not reimplement Winlink",
+    "The engine/cockpit split",
+    "Supervising the Pat process",
+    "The resilient HTTP client",
+    "PatConfigWriter: never-guess on someone else's config",
+    "CAT through the Rig Server",
+    "Transport policy, pure and testable",
+    "The VARA sound-card handover",
+    "Licensing and bundling honestly"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "note",
+        "label": "What this is / What it's for",
+        "text": "Winlink is radio email — a worldwide system for passing messages and ICS/Winlink forms over the air when the internet is down, the classic EMCOMM (emergency communications) use case. This chapter explains how IcomRigControl offers it without writing a single byte of the Winlink protocol: it bundles the open-source Pat client as a separate helper program, supervises that process, and drives it through Pat's own local web API. The design phrase is 'Pat is the engine, IcomRigControl is the cockpit.'"
+      }
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "In one sentence",
+        "text": "We launch `pat http`, talk to it over HTTP/JSON, point its config at our already-built Rig Server for CAT so TX-Inhibit and the SWR guard still gate keying, and keep every moving part — the config writer, the transport policy, the status parser — pure and resilient, so a down or absent Pat returns null instead of throwing."
+      }
+    },
+    {
+      "h1": "Why Not Reimplement Winlink"
+    },
+    {
+      "p": "Winlink is a large, mature, standards-tracking system: multiple on-air protocols (Pactor, VARA, ARDOP), a message store, form templates downloaded at runtime, and a global network of gateway stations. Reimplementing any serious fraction of that would be a multi-year project, and worse, an unverifiable one — the opposite of this project's honesty discipline. So IcomRigControl does not. It uses Pat (`la5nta/pat`, MIT-licensed, written in Go), pinned at v1.1.0, as the engine. Pat already speaks the Winlink protocols, already downloads the official Standard Templates, and already exposes a clean local HTTP API and JSON config. Our job is integration, not reinvention."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "Jargon, in plain words",
+        "text": "**Winlink** = email over ham radio. **Pat** = a free, open-source Winlink client program. **CAT** (Computer Aided Transceiver control) = telling the radio to change frequency / key up over a data link. **Pactor / VARA** = two ways of turning data into on-air sound; Pactor uses a dedicated hardware modem, VARA uses the PC sound card. **Helper process** = a second program we start and manage, running beside our own."
+      }
+    },
+    {
+      "h1": "The Engine/Cockpit Split"
+    },
+    {
+      "p": "Pat runs as a genuinely separate operating-system process — not a library we link, not code we call in-process. That boundary is deliberate and does three things at once. It keeps a different-language codebase (Go) at arm's length; it keeps Pat's MIT license and our GPLv3 license cleanly separated (a separate process is not linking); and it means Pat's crashes, hangs, and version quirks cannot take our UI down with them. The two halves of our side live in `WinlinkService` (process supervision plus the HTTP client) and the pure `PatConfigWriter` and `WinlinkTransports` (config and policy, no I/O). `WinlinkService` is explicit about its layer:"
+    },
+    {
+      "code": [
+        "// This is a Layer-3 Service: it consumes only the",
+        "// Pat process and (indirectly, through Pat's own hamlib config) IcomRigControl's Rig",
+        "// Server. It touches NO radio layer directly, so Winlink transmit still goes through CAT",
+        "// -> the Rig Server -> the TX-Inhibit + SWR guard."
+      ]
+    },
+    {
+      "h1": "Supervising the Pat Process"
+    },
+    {
+      "p": "`WinlinkService.StartPat` launches `pat --config <configPath> http` — Pat's web-server mode, which reads its listen address from the config's `http_addr`. The launch is quiet (`UseShellExecute = false`, `CreateNoWindow = true`), idempotent (if a Pat we already own is alive, it returns true without starting a second one), and — like every supervision method here — it never throws:"
+    },
+    {
+      "code": [
+        "if (string.IsNullOrWhiteSpace(patExePath) || !System.IO.File.Exists(patExePath)) return false;",
+        "lock (_procLock)",
+        "{",
+        "    if (_pat is { HasExited: false }) return true;",
+        "    ...",
+        "    psi.ArgumentList.Add(\"http\");",
+        "    _pat = Process.Start(psi);",
+        "    return _pat is not null;",
+        "}"
+      ]
+    },
+    {
+      "p": "`StopPat` kills the whole process tree (`Kill(entireProcessTree: true)`), waits briefly, and always disposes and clears the handle in a `finally` — best-effort teardown that is safe to call when nothing is running. `Dispose()` simply calls `StopPat()`, so letting the service go away cannot orphan a Pat process. Arguments are added through `ArgumentList` (which quotes each one correctly) rather than a hand-built command string — no quoting bugs, no injection surface from a path with spaces."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "Jargon, in plain words",
+        "text": "**Supervise** here means: start it, know whether it's alive (`IsPatRunning` checks `HasExited`), and stop it cleanly. **Process tree** = Pat plus any child programs it spawned (e.g. a modem bridge); killing the tree avoids leaving orphans. **Idempotent** = calling it twice does no harm."
+      }
+    },
+    {
+      "h1": "The Resilient HTTP Client"
+    },
+    {
+      "p": "Once Pat is up, we talk to it over HTTP on localhost. `GetStatusAsync` GETs `/api/status` and parses the body; crucially, it swallows every failure and returns null — a Pat that is down, not yet listening, or returning garbage is simply 'no status', never an exception climbing into the UI:"
+    },
+    {
+      "code": [
+        "try",
+        "{",
+        "    string json = await _http.GetStringAsync(_baseUrl + \"/api/status\", ct).ConfigureAwait(false);",
+        "    return ParseStatus(json);",
+        "}",
+        "catch",
+        "{",
+        "    return null; // Pat down / not yet listening / bad body",
+        "}"
+      ]
+    },
+    {
+      "p": "`IsApiReachableAsync` is just 'did status come back non-null', which is how the UI waits for `pat http` to finish starting. The `HttpClient` is injected through the constructor so the client can be tested against a stub listener. And the parsing is factored out into a static, pure `ParseStatus` so it needs no network to test: it reads Pat v1.1.0's documented `Status` fields (`connected`, `dialing`, `remote_addr`, `active_listeners`, `http_clients`, `config_hash`), treats a missing field as its zero value, and returns null on malformed JSON. Every field name is grounded on Pat's own `api/types/types.go`, not guessed."
+    },
+    {
+      "h1": "PatConfigWriter: Never-Guess on Someone Else's Config"
+    },
+    {
+      "p": "To make Pat use IcomRigControl, we write Pat's `config.json`. This is the never-guess rule (this project's #1 discipline) applied to a *different project's* file format: every key name and value `PatConfigWriter` writes is grounded on Pat v1.1.0's own source — `cfg/config.go`, `cfg/pactor_engine.go`, `cfg/locator.go`, `internal/directories/directories.go` — never assumed. Because Pat's config is plain JSON (unlike WSJT-X's opaque binary QSettings blobs), the writer is a clean parse → merge → re-serialize that preserves every key it does not own:"
+    },
+    {
+      "code": [
+        "var parsed = JsonNode.Parse(existingJson) as JsonObject",
+        "             ?? throw new JsonException(\"Pat config root is not a JSON object.\");",
+        "root = parsed;",
+        "// --- Identity ---",
+        "root[\"mycall\"] = input.MyCall ?? \"\";"
+      ]
+    },
+    {
+      "p": "Only three things are set: identity (`mycall`, and `locator` only when it is a valid 6-character grid — Pat v1.1.0 requires a well-formed locator, so the writer leaves a blank or short one alone rather than fabricate one), the `hamlib_rigs` entry pointed at our Rig Server, and the one selected transport's modem block. Existing nested values we do not own are read back and preserved — a hand-tuned `pactor` `custom_init_script`, for instance, survives via `GetExistingString`. VARA's `bandwidth` field carries `omitempty` in Pat, so we write it only when it is a real non-zero value."
+    },
+    {
+      "p": "`Configure` is the safe write wrapper, and it mirrors `WsjtxConfigurator`'s discipline exactly. If the existing file is present but not valid JSON, it refuses — returning `Result.InvalidJson` rather than overwrite a file Pat may have hand-tuned. Otherwise it backs the file up with a timestamped name, writes to a temp file, and copies it over atomically. It returns a `(Result, BackupPath, Message)` tuple and never throws:"
+    },
+    {
+      "code": [
+        "try { _ = JsonNode.Parse(existing); }",
+        "catch (JsonException)",
+        "{",
+        "    return (Result.InvalidJson, null,",
+        "        $\"Pat's config at {configPath} is not valid JSON. Not touching it -- \" +",
+        "        \"fix or remove it (or let Pat regenerate it), then try again.\");",
+        "}"
+      ]
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "Why it matters",
+        "text": "Editing another program's config is where an integration quietly corrupts a user's hand-tuned setup. Two rules prevent that: ground every field name in that program's own source (so you never invent a key Pat will ignore or choke on), and never clobber — load-then-modify, preserve unknown keys, refuse non-JSON, back up, write atomically. The result is a 'Point Pat at IcomRigControl' button that is safe to press on an existing, customized Pat install."
+      }
+    },
+    {
+      "h1": "CAT Through the Rig Server"
+    },
+    {
+      "p": "The most important integration detail is how Pat controls the radio's frequency and PTT (push-to-talk, i.e. keying the transmitter). It does *not* get its own serial link to the rig. Instead, `PatConfigWriter` writes a `hamlib_rigs` entry whose `network` is `tcp` and whose `address` is IcomRigControl's already-built Rig Server (the rigctld server, default `localhost:4532`), and each modem block's `rig` field references that entry:"
+    },
+    {
+      "code": [
+        "rigs[rigName] = new JsonObject",
+        "{",
+        "    [\"network\"] = \"tcp\",",
+        "    [\"address\"] = string.IsNullOrWhiteSpace(input.RigctldAddress) ? \"localhost:4532\" : input.RigctldAddress,",
+        "    [\"VFO\"] = \"\",",
+        "};"
+      ]
+    },
+    {
+      "p": "Because Pat keys the radio *through* our Rig Server rather than around it, the safety interlocks we already built stay in force: TX-Inhibit (the master receive-only switch) and the SWR guard still gate every transmission, even one Pat initiates. For VARA specifically, `PatConfigInput.VaraPttControl` defaults to true precisely so that hamlib (our Rig Server) keys PTT; the comment warns that setting it false hands PTT to VOX or a modem-owned line and bypasses the guard, which the UI must flag."
+    },
+    {
+      "h1": "Transport Policy, Pure and Testable"
+    },
+    {
+      "p": "Which on-air path to use is an operator choice, and the design mandates manual selection — never a silent auto-switch, because in an emergency the operator must always know which path is live. `WinlinkTransports` holds that policy as pure, unit-tested logic with no I/O. `PreferenceOrder` is Pactor (cross-platform, primary) → VARA HF → VARA FM (Windows-only fallbacks) → Telnet (last resort, always works). `Available(isWindows)` filters the VARA options out entirely off Windows, so the UI never even offers a path that cannot run:"
+    },
+    {
+      "code": [
+        "foreach (var t in PreferenceOrder)",
+        "    if (isWindows || !IsWindowsOnly(t))",
+        "        list.Add(t);"
+      ]
+    },
+    {
+      "p": "`Next` computes the 'try next fallback' target by stepping down the platform-filtered list and wrapping — and an unknown or now-unavailable current (VARA selected, then the config moved to Linux) restarts at the top. `CheckReadiness` turns observed real-world facts into a green/red answer with a plain-language reason: the UI supplies the facts (`ScsSerialPortPresent`, `VaraRunning`, `InternetReachable`) through `TransportPrerequisites`, and the policy over them stays pure. The split is the testability win — the UI probes the messy real world, the decision logic is data-in, answer-out."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "Jargon, in plain words",
+        "text": "**Transport** = the way the message physically gets on the air (or over the net). **Pactor** needs an external SCS hardware modem. **VARA** is software that uses the PC sound card, and it only ships for Windows. **Telnet** skips radio entirely and reaches a Winlink gateway over the internet — the fallback when radio can't."
+      }
+    },
+    {
+      "h1": "The VARA Sound-Card Handover"
+    },
+    {
+      "p": "VARA owns the PC sound card while it runs, and only one program can hold that device. IcomRigControl has many audio features of its own (RX decode, Band DVR, remote audio, SSTV…), so when a VARA session goes live, the app must stand those down and give the card up — then take it back when VARA is done. The rule is a single pure function:"
+    },
+    {
+      "code": [
+        "public static bool ShouldReleaseSoundCard(WinlinkTransport transport, bool patConnected)",
+        "    => UsesSoundCard(transport) && patConnected;"
+      ]
+    },
+    {
+      "p": "Only the VARA transports use the sound card; Pactor uses the SCS modem's own cabling and Telnet uses no audio, so neither ever triggers a release. `WinlinkService` drives the handover as a small state machine: `NotifyStatus` feeds it the latest Pat status from a poll loop, and `ReevaluateSoundCard` raises the `SoundCardInUseChanged` event — but only on a real transition, so the UI gets exactly one 'release now' and one 'resume now', not a flood. A null status (Pat unreachable) is treated as not-connected, which releases the card back to us — failing safe toward our own audio working again."
+    },
+    {
+      "h1": "Licensing and Bundling Honestly"
+    },
+    {
+      "p": "Pat ships inside IcomRigControl's installers (a `scripts/fetch-pat.sh` step pins and SHA-256-verifies the v1.1.0 release asset per platform), so the user does not download it separately. `PatConfigWriter.BundledPatPath` returns that bundled binary's location (`<app folder>/pat/pat`, `pat.exe` on Windows) when present, else null so the operator can point at their own copy. `DefaultConfigPath` targets Pat v1.1.0's real XDG config location per OS (`%LOCALAPPDATA%\\pat` on Windows, `~/.config/pat` on Linux honoring `XDG_CONFIG_HOME`, `~/Library/Application Support/pat` on macOS) and returns null rather than throw if it cannot resolve. Bundling Pat's binary carries its MIT license text alongside it and credits Pat in the manual — MIT requires shipping the license, and running Pat as a separate process keeps our GPLv3 and Pat's MIT cleanly uncoupled. The one honest gap: Pat publishes no native Apple-Silicon binary, so the Mac fallback documents `brew install la5nta/tap/pat`."
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "Design takeaways",
+        "text": "Don't reimplement a mature external protocol — wrap a trustworthy engine as a separate process and talk to its documented local API. Keep your side in three honest pieces: resilient process supervision + HTTP (never throws, null = down), a grounded load-then-modify config writer (every field verified against the engine's own source, non-JSON refused, atomic + backed up), and pure transport/sound-card policy (no I/O, fully testable). Route the engine's radio control through your existing Rig Server so your safety interlocks still apply."
+      }
+    },
+    {
+      "callout": {
+        "kind": "warning",
+        "label": "Maintainer's rule",
+        "text": "Treat Pat's config as foreign ground you must not damage. Before changing any key `PatConfigWriter` emits, read it in the matching Pat version's source (`cfg/config.go` et al.) and confirm the name and type — do not assume across Pat versions. Keep `Configure` clobber-proof (refuse non-JSON, back up, write atomically) and keep every HTTP/process call non-throwing. And never let Pat key the radio around the Rig Server: the hamlib rig entry pointing at rigctld is what keeps TX-Inhibit and the SWR guard in force, so that wiring is load-bearing safety, not convenience."
+      }
+    }
+  ]
+}

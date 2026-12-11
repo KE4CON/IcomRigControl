@@ -1,5 +1,5 @@
 {
-  "order": 17,
+  "order": 23,
   "title": "Build, Packaging & Signing",
   "subtitle": "One codebase to four platforms, installers built on each runner's own tools, and code signing that is optional, credential-gated, and inherited from a central account — so the same pipeline produces a signed release or an honest unsigned one with no change.",
   "in_this_chapter": [

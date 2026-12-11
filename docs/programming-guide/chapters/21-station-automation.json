@@ -1,0 +1,230 @@
+{
+  "order": 21,
+  "title": "Station Automation: Scheduler, Alerts & Macros",
+  "subtitle": "Three engines that let the station act on its own — timed tasks, meter-triggered alerts, and a little macro language — all built on one pattern: a pure, unit-tested decision core wrapped in a thin service that wires it to timers, events, and the radio.",
+  "in_this_chapter": [
+    "The pure-core + thin-wiring pattern",
+    "Scheduler: once-a-day via a pure IsDue()",
+    "Alerts: edge-triggered rules over meters",
+    "Fire once, re-arm on drop-out, cooldown",
+    "Sinks that never break the meter loop",
+    "Macros: a safe, parse-validated language",
+    "Running against an injected sink",
+    "Always unkey in a finally",
+    "Why keying routes through the Transceiver"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "note",
+        "label": "What this is / What it's for",
+        "text": "Three features let the station do things without you standing over it: the Scheduler runs a task at a set UTC time each day (start a net, beacon, record, power on/off); the Alerts engine watches the radio's meters and notifies you when one crosses a threshold; and Macros let you save a short script of radio actions and fire it with a button or a function key. This chapter is about the design pattern all three share, because that pattern is the real lesson."
+      }
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "In one sentence",
+        "text": "Each engine is a pure, audio-free, radio-free decision function that a unit test can drive directly — IsDue(), ShouldFire(), MacroScript.Parse() — wrapped in a thin service that connects it to a timer, an event, or the radio, so the hard thinking is testable and the wiring stays dumb."
+      }
+    },
+    {
+      "h1": "The Pattern: Pure Core, Thin Wiring"
+    },
+    {
+      "p": "Automation code is dangerous to get wrong: a scheduler that double-fires, an alert that storms every meter tick, a macro that leaves the radio transmitting. The project's answer is the same shape every time. Pull the decision — 'should this fire now?', 'is this script valid?' — into a pure function with no timers, no I/O, and no radio. Then write a thin service that owns the timer or the event subscription and calls that pure function. The pure part gets exhaustive unit tests; the thin part has almost nothing left to get wrong."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "Jargon, in plain words",
+        "text": "A **pure function** takes its inputs as plain arguments and returns a result with no side effects — no clock reads buried inside, no network, no hardware. That is exactly what makes it testable: you hand it a situation and assert the answer. **Edge-triggered** means something fires on the moment a condition becomes true, not continuously while it stays true. A **sink** is just a destination for an output — here, 'show on screen', 'push to phone', 'speak aloud'."
+      }
+    },
+    {
+      "h1": "Scheduler: Once a Day via a Pure IsDue()"
+    },
+    {
+      "p": "`Scheduler` fires `ScheduledTask`s — a positional record of an id, a UTC `\"HH:mm\"` time, an action name, a parameter, and an enabled flag. The service owns a `System.Threading.Timer` that ticks every 20 seconds, several times within any given minute. The whole problem of 'fire exactly once at the right minute, and no more' is isolated into one static, pure method:"
+    },
+    {
+      "code": [
+        "public static bool IsDue(ScheduledTask task, DateTime nowUtc, DateTime lastFired)",
+        "{",
+        "    if (!task.Enabled) return false;",
+        "    if (!TimeOnly.TryParse(task.TimeUtc, out var t)) return false;",
+        "",
+        "    bool sameMinute = nowUtc.Hour == t.Hour && nowUtc.Minute == t.Minute;",
+        "    bool firedThisMinute = lastFired != default &&",
+        "                           lastFired.Date == nowUtc.Date &&",
+        "                           lastFired.Hour == nowUtc.Hour &&",
+        "                           lastFired.Minute == nowUtc.Minute;",
+        "    return sameMinute && !firedThisMinute;",
+        "}"
+      ]
+    },
+    {
+      "p": "The timer's `Check` method is the thin wiring: under a lock it walks the tasks, asks `IsDue` for each (passing the last-fired time it remembers in a `Dictionary<string, DateTime>`), records the ones that fire, and raises `TaskDue` outside the lock. **Why 20 seconds, not 60?** A once-a-minute timer could drift past the target minute and miss it entirely; sampling several times inside the minute guarantees a hit, and the fired-this-minute check stops the extra ticks from firing the task again. **Why does dispatch live elsewhere?** The class comment is explicit: 'Action dispatch lives in the UI (which owns the services).' The Scheduler decides *that* a task is due; the UI thread decides *what* a 'Beacon' or 'RecordStart' action actually does, because that is where the services it needs are wired up."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "Jargon, in plain words",
+        "text": "A **positional record** is a C# one-line immutable data type — `record ScheduledTask(string Id, string TimeUtc, ...)`. The project reuses this shape for everything it persists to settings (ScheduledTask, OperatingProfile, AlertRule, Macro), so they all serialize to JSON the same way."
+      }
+    },
+    {
+      "h1": "Alerts: Edge-Triggered Rules Over the Meters"
+    },
+    {
+      "p": "An `AlertRule` watches one meter — SWR, signal in dBm or S-units, power %, ALC, supply voltage, or current draw (the `AlertMetric` enum) — and compares it to a threshold with an `AlertOp` of `AtOrAbove` or `AtOrBelow`. When the value crosses, it fires up to three notifications. The rule itself is a positional record with an `Enabled` flag, the three notify flags (`NotifyOnScreen`, `Push`, `Speak`), a `CooldownSeconds`, and an optional `Message`. Like the Scheduler, every piece of decision logic is pure and static in an `AlertRules` helper class, and the stateful part is a separate `AlertRuleEvaluator`."
+    },
+    {
+      "p": "The central rule — and the whole reason this is not just 'value past threshold' — is edge-triggering with a cooldown, one pure line:"
+    },
+    {
+      "code": [
+        "public static bool ShouldFire(bool matchingNow, bool wasMatching,",
+        "    double secondsSinceLastFire, int cooldownSeconds) =>",
+        "    matchingNow && !wasMatching &&",
+        "    (cooldownSeconds <= 0 || secondsSinceLastFire >= cooldownSeconds);"
+      ]
+    },
+    {
+      "p": "Read it plainly: fire only when the value is in the alerting range now (`matchingNow`) **and was not** last time (`!wasMatching`) — the rising edge — **and** enough time has passed since the last fire. Without the `!wasMatching` edge test, an SWR sitting at 3:1 would fire on every single meter update, dozens of times a second. The edge means it fires once when SWR first goes high. The value must drop back out of range to **re-arm** the rule, and the cooldown is a floor on how often even repeated edges can re-fire, so a value chattering right at the threshold cannot storm you with alerts."
+    },
+    {
+      "h1": "Where the Edge State Lives"
+    },
+    {
+      "p": "`AlertRuleEvaluator` is the stateful owner of those two facts per rule: was it matching last time, and when did it last fire. It keeps them in parallel arrays indexed alongside the rule list, and its `Evaluate(snapshot, now)` method is called once per meter snapshot:"
+    },
+    {
+      "code": [
+        "bool matching = AlertRules.Matches(r.Op, value, r.Threshold);",
+        "double since = _lastFired[i] == default",
+        "    ? double.PositiveInfinity",
+        "    : (now - _lastFired[i]).TotalSeconds;",
+        "",
+        "if (AlertRules.ShouldFire(matching, _wasMatching[i], since, r.CooldownSeconds))",
+        "{",
+        "    _lastFired[i] = now;",
+        "    fired.Add(new Alert(r.Name, AlertRules.ComposeText(r, value), now,",
+        "                        r.NotifyOnScreen, r.Push, r.Speak));",
+        "}",
+        "_wasMatching[i] = matching;"
+      ]
+    },
+    {
+      "p": "The evaluator is still pure in the sense that matters: no radio, no sinks, no clock of its own — `now` is passed in. That is what lets a test feed it a sequence of snapshots and assert exactly which alerts fire. One subtle, deliberate touch: a disabled rule sets `_wasMatching = false`, so it **re-arms** and can edge-trigger cleanly the next time it is enabled, rather than being stuck 'already matching'. A blank `Message` makes `ComposeText` build a plain-language line like 'SWR at or above 2 — now 3.1'."
+    },
+    {
+      "h1": "Sinks That Never Break the Meter Loop"
+    },
+    {
+      "p": "`AlertRulesEngine` is the thin wiring for alerts. Its constructor subscribes to `Transceiver.MeterUpdated`; `OnMeter` hands each snapshot to the evaluator and dispatches whatever fires. The engine is explicitly READ-ONLY — its class comment says it 'only reads meters and notifies; it never keys, tunes, or changes the radio' (that is the separate SWR guard's job). The three sinks are an `Alerted` event (for the on-screen banner and history), a `PushSink` (phone push via ntfy), and a `SpeakSink` (spoken announcement). The crucial design property is that **a sink failure can never break the meter polling loop**:"
+    },
+    {
+      "code": [
+        "private void Dispatch(Alert alert)",
+        "{",
+        "    try { Alerted?.Invoke(alert); } catch { /* a UI handler must never break the meter loop */ }",
+        "",
+        "    if (alert.Push && PushSink is not null)",
+        "        _ = SafePushAsync(alert);",
+        "",
+        "    if (alert.Speak && SpeakSink is not null)",
+        "    {",
+        "        try { SpeakSink.Invoke(alert); } catch { /* voice is best-effort */ }",
+        "    }",
+        "}"
+      ]
+    },
+    {
+      "p": "Every sink call is wrapped so an exception is swallowed rather than propagated back up the `MeterUpdated` event into the radio's polling. The push sink goes further: `SafePushAsync` awaits the network call inside its own try/catch so a dropped connection to ntfy.sh cannot throw into the loop either. This mirrors a rule stated throughout the project: network-calling services must never throw back into the Transceiver's event dispatch. There is also a public `Raise(Alert)` so other features can route their own notifications through the same three-sink fan-out instead of re-implementing it."
+    },
+    {
+      "h1": "Macros: a Small, Safe Language"
+    },
+    {
+      "p": "The Macros feature lets the operator save a short script and run it. Rather than embed a scripting runtime (which would be a large dependency and a sandboxing problem), the project ships a tiny in-house line-based language: one command per line, `#` and `//` comments, and `REPEAT <n> … END` (plus `REPEAT FOREVER … END`) blocks that may nest. The verbs are the `MacroVerb` enum: `FREQ`, `MODE`, `PTT`, `CW`, `WAIT`, `FILTER`, `SPLIT`, `POWER`, `SAY`, and `LOG`. `MacroScript` is a pure static parser — no radio, no I/O — so it is fully unit-testable."
+    },
+    {
+      "p": "The defining safety idea is that **every argument is validated at parse time**, so a saved macro is known-good before it ever runs. `Parse` returns a `MacroParseResult` carrying either a validated `MacroProgram` or a list of `MacroParseError`s, each with the 1-based line number. `FREQ` must parse to hertz (via the unambiguous `OperatingProfiles.ParseFrequencyHz`); `MODE` must be one of `AcceptedModes` (which the comment notes mirrors `Transceiver.StringToModeCode`); `CW` is bounded to `MaxCwLength` = 30 characters (the radio's keyer limit); `WAIT` accepts `2`, `2.5s`, or `500ms` up to one hour; `FILTER` must be 1, 2, or 3. The errors are plain English a non-programmer can act on:"
+    },
+    {
+      "code": [
+        "case \"FILTER\":",
+        "    if (arg.Trim() is not (\"1\" or \"2\" or \"3\"))",
+        "    { error = $\"FILTER must be 1, 2, or 3. Got \\\"{arg}\\\".\"; return false; }",
+        "    node = new ActionNode(lineNo, MacroVerb.Filter, arg.Trim(), rawLine);",
+        "    return true;"
+      ]
+    },
+    {
+      "p": "Block structure is validated too: a `Stack` of open frames catches an `END` without a matching `REPEAT` and, at end of input, any `REPEAT` still open without its `END`. Because parse-time validation is exhaustive, the runner can treat a parsed argument as canonical and re-parse it with the non-`Try` helpers (`ParseFrequencyHz`, `ParseWaitMs`) that are allowed to assume validity."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "Jargon, in plain words",
+        "text": "**Parse-time validation** means the program is checked for correctness when you save it, not when it runs. The win is that a mistake surfaces at the desk ('Line 3: MODE must be one of LSB, USB, …'), never as a half-executed macro that already retuned the radio before hitting a bad line."
+      }
+    },
+    {
+      "h1": "Running a Macro: an Injected Sink"
+    },
+    {
+      "p": "`MacroRunner` executes a parsed `MacroProgram` — but it does not know anything about a radio. It runs against an injected `IMacroActions` interface (frequency, mode, PTT, CW, filter, split, power, say, log), every method taking a `CancellationToken`. That injection is what makes the runner fully unit-testable: a test passes a fake sink and asserts the exact sequence of calls a script produces, with no hardware. The real sink is `TransceiverMacroActions`, which maps each action onto the live `Transceiver`."
+    },
+    {
+      "p": "`RunAsync` walks the node tree, raising `StepStarting` as each action begins (so the UI can highlight the running line) and honoring the `CancellationToken` before every step and every loop iteration — that token is how the Stop button works, surfacing as an `OperationCanceledException` that `RunAsync` turns into a `Stopped` result. `REPEAT FOREVER` is simply a `while (true)` that checks the token each pass."
+    },
+    {
+      "h1": "Always Unkey in a Finally"
+    },
+    {
+      "p": "A macro can key the transmitter, so the one thing that must never happen is a macro ending — normally, by Stop, or by an error — with the radio left transmitting. The runner guarantees it with a `finally`:"
+    },
+    {
+      "code": [
+        "finally",
+        "{",
+        "    // Safety net: never leave the radio keyed, however the run ended.",
+        "    try { await _actions.PttAsync(false, CancellationToken.None).ConfigureAwait(false); }",
+        "    catch { /* best-effort */ }",
+        "}"
+      ]
+    },
+    {
+      "p": "`CancellationToken.None` is deliberate: the unkey must run even when the run was cancelled, so it does not pass the (already-cancelled) token that would skip it. This is the macro mirror of the transmit discipline every other feature follows — key-first-on, unkey-always-off, in a finally that fires on every exit path."
+    },
+    {
+      "h1": "Why Keying Routes Through the Transceiver"
+    },
+    {
+      "p": "`TransceiverMacroActions` is a thin adapter: `PttAsync` calls `_tx.SetPttAsync`, `CwAsync` calls `_tx.SendCwMessageAsync`, `PowerAsync` calls `PowerOnAsync`/`PowerOffAsync`, and so on. Nothing in the macro layer talks CI-V directly. That is the whole point: because every keying action goes through the `Transceiver`'s own methods, the station-wide safety that lives there applies automatically. Its class comment states it: keying 'goes through the Transceiver's own methods, which refuse to key when TransmitInhibited is set and are cut by the SWR guard — so a macro is held to the same transmit safety as every other feature.' `SAY` and `LOG` route to optional UI callbacks and simply no-op when not supplied."
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "Why it matters",
+        "text": "Automation that acts on its own is exactly where a bug does unattended damage — a scheduler that fires twice, an alert that storms, a macro that transmits forever. Isolating the decision into a pure function (IsDue, ShouldFire, Parse) turns each of those risks into something a unit test pins down precisely, and keeps the timer/event/radio wiring so thin there is little left to break. The edge+cooldown rule and the always-unkey finally are small lines carrying most of the safety."
+      }
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "Design takeaways",
+        "text": "One pattern, three engines: pure core + thin wiring. The Scheduler decides due-ness in a static IsDue and lets the UI dispatch the action. The Alerts engine keeps all logic in AlertRules/AlertRuleEvaluator and makes every sink failure non-fatal to the meter loop. The Macro language validates completely at parse time, runs against an injected sink for testability, cancels cleanly, and always unkeys — and because keying flows through the Transceiver, TX-Inhibit and the SWR guard still govern every macro."
+      }
+    },
+    {
+      "callout": {
+        "kind": "warning",
+        "label": "Maintainer's rule",
+        "text": "Keep the decision in the pure core and keep the core free of clocks, radios, and I/O — pass the time and the snapshot in as arguments. When you add a verb, metric, or action type, validate it at parse/rule time, not at run time, and route anything that can key through the Transceiver so the transmit guards still apply. Never remove the unkey-in-finally, and never let a sink or network call throw back into the meter or scheduler loop."
+      }
+    }
+  ]
+}

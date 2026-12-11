@@ -8,6 +8,31 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-10
 
+### Programming Guide — caught up with the last two weeks of subsystems
+
+The Programming Guide had not been updated since Dec 3 while a large amount of code shipped.
+Brought it current: **six new chapters** (16-21), two expanded chapters, and a refreshed
+orientation, all grounded in the real source (every quoted class/method/constant verified
+against the code, not guessed).
+
+- **Ch. 16 — The Radio Menu & the Set-Item Catalog:** the data-driven CI-V `1A 05` engine, the
+  per-model JSON catalog as single source of truth, and the two-tool PDF-extraction grounding.
+- **Ch. 17 — More Digital Modes:** PSK/QPSK (Varicode, convolutional code + Viterbi), MT63
+  (Walsh/OFDM), Feld-Hell, SSTV, and WSPR (Fano decoder) — built on Ch. 7's two-stage pattern,
+  with the "copy interop constants verbatim from fldigi/WSJT-X" discipline.
+- **Ch. 18 — Satellite Tracking & Doppler:** the hand-ported, SGP4-VER-verified orbital core,
+  look-angle/Doppler math, and receive-only auto-tune.
+- **Ch. 19 — Winlink:** the Pat helper-process pattern (bundle the engine, talk to its API,
+  ground config edits in Pat's own source).
+- **Ch. 20 — Being Other Software's Radio:** the Hamlib rigctld server, the companion launcher,
+  and the Home Assistant/MQTT bridge — all consuming only the Transceiver so transmit safety holds.
+- **Ch. 21 — Station Automation:** the Scheduler, the edge-triggered Alerts engine, and the safe
+  macro language (parse-time validation, always-unkey).
+- Expanded **Ch. 1** (architecture map + feature list + current test count) and **Ch. 15**
+  (the two-radio `RadioPanel` + `RadioManager` focus seam); Testing/Packaging renumbered 22/23.
+
+Regenerated the guide's `.md` mirror (drift-checked), `.docx`, and `.pdf`.
+
 ### Testing — comprehensive hardware checklist + print-ready PDF
 
 Rewrote `docs/internal/TESTING_CHECKLIST.md` from the stale 2026-08-15 slice into a full,

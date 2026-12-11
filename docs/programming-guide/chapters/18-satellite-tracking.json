@@ -1,0 +1,201 @@
+{
+  "order": 18,
+  "title": "Satellite Tracking & Doppler",
+  "subtitle": "Predicting amateur-satellite passes and auto-correcting Doppler from first principles — a hand-ported, sub-meter-verified orbital propagator feeding pure look-angle geometry, with the honest edges (deep space, stale elements, receive-only tuning) drawn in.",
+  "in_this_chapter": [
+    "Why we ported SGP4 instead of taking a dependency",
+    "The TLE parser and the near-earth gate",
+    "The propagator and its sub-meter verification",
+    "Why deep space is rejected, not guessed",
+    "Observer math: look angles and Doppler",
+    "Finding passes: scan then refine",
+    "The curated catalog and the AO-7/AO-73 bug",
+    "TLE fetch and the import fallback",
+    "Receive-only Doppler auto-tune"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "note",
+        "label": "What this is / What it's for",
+        "text": "IcomRigControl predicts when amateur satellites pass over the operator, where to point in the sky, and — while a pass is in progress — how to retune the radio continuously so Doppler shift does not drag the signal out of the passband. This chapter explains the orbital math behind that: a two-line-element parser, a hand-ported SGP4 propagator, observer look-angle geometry, a pass finder, a curated satellite catalog, and the Doppler auto-tune that ties them together. Everything lives in IcomRigControl.Services/Satellites/ and is pure computation — no timer, no UI, no radio — so all of it is unit-testable."
+      }
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "In one sentence",
+        "text": "A TLE (two-line element set) feeds a near-earth SGP4 propagator that is verified against the official reference vectors to sub-meter accuracy; the resulting position is turned into az/el/range and range-rate, and range-rate becomes the Doppler correction that retunes the receiver — which is all it ever does, because Doppler auto-tune is receive-only by design."
+      }
+    },
+    {
+      "h1": "Why We Ported SGP4 Instead of Taking a Dependency"
+    },
+    {
+      "p": "Orbital prediction is a solved problem: the SGP4 model and its reference code are decades old and freely published. The maintainer's choice here was not whether to invent new math but whether to take a ready-made orbital NuGet package or port the reference algorithm into the project by hand. The project took the port. The whole satellite subsystem adds no new NuGet dependency — a deliberate goal recorded in the project notes — so it runs unchanged on every target including the Raspberry Pi, with no third-party library to track, pin, or have abandoned underneath it."
+    },
+    {
+      "p": "The cost of that choice is that the orbital math is now ours to get right, which is exactly why the verification discipline below is not optional. The source comment on the propagator states the provenance plainly: it is 'Ported faithfully from the Vallado / python-sgp4 reference implementation (sgp4init + sgp4 + _initl), WGS72 gravity constants.'"
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "Jargon, in plain words",
+        "text": "A **TLE** (two-line element set) is the standard text format NORAD and Celestrak publish an orbit in — two 69-character lines of numbers. **SGP4** (Simplified General Perturbations 4) is the matching math model that turns a TLE plus a time into a position and velocity. **LEO** is low-earth orbit. **Doppler shift** is the frequency change caused by the satellite moving toward or away from you — the same effect that raises and lowers a passing siren's pitch."
+      }
+    },
+    {
+      "h1": "The TLE Parser and the Near-Earth Gate"
+    },
+    {
+      "p": "`Tle` is a pure parser (no I/O, no guessing). `Tle.Parse` reads the two element lines by their rigid fixed-column positions — satellite number, epoch, inclination, eccentricity, and the rest — converting angles to radians and mean motion to radians per minute, the units SGP4 wants. Two corners of the format need care and get it: the two-digit epoch year is windowed (`epochYear2 < 57 ? 2000 + ... : 1900 + ...`), and the implied-decimal exponent fields (the B* drag term) go through a dedicated `ParseExp` that reconstructs values like ' 28098-4' into 0.28098×10⁻⁴. The epoch is also converted to a Julian date using Vallado's `Jday` so later time math is a simple subtraction."
+    },
+    {
+      "p": "The parser also computes the orbital period and exposes the gate the rest of the system leans on:"
+    },
+    {
+      "code": [
+        "public double PeriodMinutes => MeanMotionRevPerDay > 0 ? 1440.0 / MeanMotionRevPerDay : double.PositiveInfinity;",
+        "",
+        "/// True for a deep-space orbit (period >= 225 minutes)...",
+        "public bool IsDeepSpace => PeriodMinutes >= 225.0;"
+      ]
+    },
+    {
+      "p": "The 225-minute line is the standard SGP4/SDP4 boundary: below it an orbit is 'near-earth' and the plain SGP4 path is valid; at or above it the orbit needs the deep-space companion model. The parser does not reject a deep-space TLE itself — it only flags it — so the file can still be read and listed; the refusal happens one layer up, where it belongs."
+    },
+    {
+      "h1": "The Propagator and Its Sub-Meter Verification"
+    },
+    {
+      "p": "`Sgp4Propagator` is the near-earth SGP4 itself. Its constructor runs the reference `_initl` and `sgp4init` steps once — de-Kozai-ing the mean motion, deriving the semi-major axis, and precomputing the secular and drag constants (`_cc1`, `_cc4`, `_d2`…`_d4`, the `t*cof` terms, and so on) — using the WGS72 gravity constants (`Mu = 398600.8`, `RadiusEarthKm = 6378.135`, `J2`, `J3`, `J4`). `Propagate(tsinceMinutes)` then does the per-time work: secular update, Kepler's equation solved by the reference's Newton iteration, long- and short-period periodics, and finally a TEME position and velocity in km and km/s."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "Jargon, in plain words",
+        "text": "**TEME** (True Equator, Mean Equinox) is the inertial coordinate frame SGP4 outputs — an x/y/z frame centered on the earth that does not rotate with it. **WGS72** is the earth-shape/gravity model SGP4 was built against; using it (not the newer WGS84) keeps the port numerically identical to the reference. **De-Kozai** is a small correction to the published mean motion that SGP4 requires before use. **Kepler's equation** relates where a body is on its ellipse to time; it has no closed-form solution, so it is solved by iteration."
+      }
+    },
+    {
+      "p": "This is the never-guess rule applied to orbital mechanics. A port that merely looks right is worthless; the test suite proves it against ground truth. From the class comment: 'Verified against the official SGP4-VER test vectors (sats 00005, 06251, 28057) in the test suite, matching the reference position to sub-meter and velocity to mm/s.' Those three satellites are the standard verification cases (a high-eccentricity orbit, a moderate-drag orbit, and a sun-synchronous LEO), and SGP4-VER is the reference implementation's own published expected output. Matching it to under a meter is the difference between 'we think the math is right' and 'the math reproduces the reference exactly.'"
+    },
+    {
+      "h1": "Why Deep Space Is Rejected, Not Guessed"
+    },
+    {
+      "p": "The deep-space companion model (SDP4) is a large, separate algorithm, and this project does not implement it. The crucial decision is what to do when a deep-space TLE arrives: the propagator refuses rather than running near-earth SGP4 on an orbit it was never valid for. The constructor is blunt about it:"
+    },
+    {
+      "code": [
+        "if (tle.IsDeepSpace)",
+        "    throw new NotSupportedException(",
+        "        $\"'{tle.Name}' is a deep-space orbit (period {tle.PeriodMinutes:F0} min >= 225). \" +",
+        "        \"This propagator implements near-earth SGP4 only.\");"
+      ]
+    },
+    {
+      "p": "Running the near-earth path on a deep-space orbit would not crash — it would return plausible-looking but wrong numbers, which is the worst possible failure for a tool whose job is to point a radio at the right patch of sky. A loud `NotSupportedException` is the honest alternative. The practical cost is nearly zero: essentially every workable amateur satellite is LEO, and the deliberately excluded cases (such as the geostationary QO-100) are out of an IC-705's reach anyway."
+    },
+    {
+      "h1": "Observer Math: Look Angles and Doppler"
+    },
+    {
+      "p": "`SatelliteObserver` is pure geometry that turns a TEME state into what the operator actually needs. `Observe` places the ground observer in the same inertial frame (on the WGS72 oblate earth, including a velocity term from earth rotation), forms the range vector from observer to satellite, and resolves it into topocentric south-east-zenith components to read off azimuth, elevation, and slant range. The transform follows T.S. Kelso's 'Computing Satellite Look Angles' (Celestrak). It also computes range-rate — the speed along the line of sight — which is the one number Doppler needs:"
+    },
+    {
+      "code": [
+        "double rangeRate = (rx * rvx + ry * rvy + rz * rvz) / range;"
+      ]
+    },
+    {
+      "p": "Positive range-rate means the satellite is receding, which lowers the received frequency. The Doppler helpers turn that into tuning: `DownlinkTuneHz` gives what to set the receiver to (the satellite's transmitter is fixed; Doppler just moves where you hear it), `UplinkTuneHz` gives what to transmit so the satellite receives on its fixed input, and `DopplerShiftHz` reports the raw shift. `SubPoint` additionally converts the ECI position back to a geodetic lat/lon beneath the satellite (plus height) for a ground-track map, and `FootprintRadiusDeg` gives the visibility-circle radius."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "Jargon, in plain words",
+        "text": "**Azimuth** is compass bearing (0° = north, clockwise); **elevation** is angle above the horizon (above 0° means the satellite is up and workable). **Slant range** is the straight-line distance to the satellite. **Range-rate** is how fast that distance is changing — the component of velocity along the line of sight — and it alone sets the Doppler shift. **Sub-satellite point** is the spot on the ground directly beneath the satellite."
+      }
+    },
+    {
+      "h1": "Finding Passes: Scan Then Refine"
+    },
+    {
+      "p": "`PassPredictor.FindPasses` answers 'when is it next overhead, and how high does it get?' It uses the classic two-phase approach: a cheap coarse scan to bracket an event, then an accurate refine inside the bracket. It steps the propagator forward (30 s by default, which 'reliably catches LEO passes'), watches elevation cross zero upward to detect acquisition of signal (AOS), walks forward to find the setting crossing (LOS), and refines each horizon crossing by bisection and the elevation peak by a golden-section search."
+    },
+    {
+      "p": "One design detail is worth preserving: the predictor only emits a fully-bounded pass. If a satellite is still above the horizon when the search window ends, the code stops rather than reporting a truncated pass with a fabricated LOS time:"
+    },
+    {
+      "code": [
+        "// Only report a fully-bounded pass. If the satellite is still above the",
+        "// horizon at the window end, the pass is incomplete...",
+        "if (!foundLos)",
+        "    break;"
+      ]
+    },
+    {
+      "p": "Refusing to report a half-known pass is the same honesty discipline as the deep-space rejection, at the pass level: better to tell the caller to widen the window than to hand back a LOS time that is really just 'the window ran out.'"
+    },
+    {
+      "h1": "The Curated Catalog and the AO-7/AO-73 Bug"
+    },
+    {
+      "p": "`SatelliteCatalog.All` is a hand-maintained list of currently-active amateur satellites an IC-705 can actually work — FM voice (SO-50, AO-91, the ISS FM repeater, …), inverting linear transponders (RS-44, FO-29, AO-7, AO-73, …), and the ISS APRS digipeater — each with its uplink/downlink frequencies, modes, and access tone. The class comment records that the frequencies are 'GROUNDED on AMSAT's live frequency pages … NOT guessed (never-guess rule).' The orbital math works for any satellite given a TLE; the catalog is just the set worth presenting for operating."
+    },
+    {
+      "p": "Each entry carries `MatchTokens` — substrings used to pair the catalog entry with a Celestrak TLE by its name line. That pairing is where a real bug lived, and the fix is instructive. Celestrak names AO-7 'OSCAR 7 (AO-7)'. A naive token of 'AO-7' is a substring of 'AO-73', so AO-7's tokens would shadow AO-73 and mis-assign its orbit. A test caught it; the comment documents the fix in place:"
+    },
+    {
+      "code": [
+        "// Celestrak names it \"OSCAR 7 (AO-7)\"; match on \"OSCAR 7\" / \"(AO-7)\" so the bare",
+        "// token \"AO-7\" cannot shadow \"AO-73\" (a substring collision caught in testing).",
+        "new AmateurSatellite(\"AO-7 (Mode B)\", \"AMSAT-OSCAR 7\", new[] { \"OSCAR 7\", \"(AO-7)\" },"
+      ]
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "Why it matters",
+        "text": "A substring match is seductively simple and silently wrong: 'AO-7' matching 'AO-73' produces no error, just a satellite tracked against the wrong orbit — pointing the radio at empty sky. The only reason it was caught is a test that asserted each catalog entry resolves to its own distinct TLE. Matching real-world identifiers (callsigns, catalog names, prefixes) is a recurring trap where 'contains' quietly over-matches; the defense is a test that pins the exact pairing, not a careful reading."
+      }
+    },
+    {
+      "h1": "TLE Fetch and the Import Fallback"
+    },
+    {
+      "p": "`TleStore` holds the element sets and keeps them loadable even with no internet. It mirrors the project's `CtyService` posture exactly: Import (a file already on disk) is the always-works path, and Download is best-effort with a clear manual-import fallback. `DownloadLatestAsync` fetches Celestrak's amateur group, guards against getting an HTML error page instead of elements, caches it, and on any failure returns a message telling the operator to download the file by hand and Import it — it never throws out of its public methods. `Apply` parses both the three-line (name + two lines) and bare two-line forms, skipping malformed entries into a warnings list rather than failing the whole file."
+    },
+    {
+      "callout": {
+        "kind": "warning",
+        "label": "Maintainer's rule",
+        "text": "TLEs go stale. The source comment warns that 'a tracker fed a month-old TLE will point at the wrong patch of sky,' and `TleStore` exposes `CacheAgeUtc` precisely so the UI can nag for a refresh. Never treat a cached TLE as permanently valid, and never silence a download failure into a stale-cache success — surface the age and the failure so the operator knows the prediction may be pointing at yesterday's orbit."
+      }
+    },
+    {
+      "h1": "Receive-Only Doppler Auto-Tune"
+    },
+    {
+      "p": "`SatelliteTracker` ties a catalog entry, its current TLE, and the observer into one object and produces a `SatelliteTrackSample` per tick — look angle plus the Doppler-corrected downlink and uplink frequencies — computed in one place 'so the UI stays dumb.' Its constructor builds the propagator, which means a deep-space TLE's `NotSupportedException` surfaces here too. The downlink and uplink corrections move in opposite directions, which is exactly why full-duplex satellite work corrects each independently."
+    },
+    {
+      "p": "The single most important safety property is stated in the project notes and honored in the code: Doppler auto-tune is receive-only by design. It tunes the downlink and sets the mode through a pass; it never keys the transmitter. The uplink-corrected frequency is computed and shown as a readout for the operator to use manually, so the whole feature can only ever change the receiver — the radio's transmit-inhibit and SWR-guard logic is never even in question here. An azimuth/elevation rotator auto-tracker is a documented future follow-on built on this same orbital core, deliberately parked until real rotator hardware is available to test against."
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "Design takeaways",
+        "text": "The orbital stack is deliberately dependency-free and verified to ground truth: a hand-ported SGP4 checked against the official SGP4-VER vectors to sub-meter accuracy. It refuses what it cannot do correctly — deep-space orbits throw, truncated passes are not reported, stale TLEs are flagged — rather than returning confident wrong answers. Everything above the propagator is pure geometry, so pass prediction, look angles, and Doppler are all unit-testable without hardware. And the one place the radio is touched, Doppler auto-tune, is receive-only, keeping the whole feature safe by construction."
+      }
+    },
+    {
+      "callout": {
+        "kind": "warning",
+        "label": "Maintainer's rule",
+        "text": "Never ship a change to the propagator, observer, or catalog pairing without the proof. Re-run the SGP4-VER vector test after any touch to the orbital math — sub-meter agreement is the bar, not self-consistency — and keep the per-entry TLE-pairing test, which is the only thing that caught 'AO-7' shadowing 'AO-73.' If deep space is ever wanted, implement SDP4 properly; do not relax the 225-minute gate to let near-earth SGP4 pretend. And keep auto-tune receive-only: tune the downlink, show the uplink, never key."
+      }
+    }
+  ]
+}

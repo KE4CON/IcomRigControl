@@ -1,5 +1,5 @@
 {
-  "order": 11,
+  "order": 12,
   "title": "Glossary",
   "subtitle": "Every abbreviation and term used in this guide, spelled out in plain language.",
   "in_this_chapter": [
@@ -30,6 +30,8 @@
         ["**VIS (Vertical Interval Signaling)**", "The short two-tone header at the start of an SSTV transmission that labels which mode is coming, so the receiving program can switch to it automatically."],
         ["**RGB (Red, Green, Blue)**", "A color picture sent as three passes — one per primary color — which the receiver recombines into full color. The Martin and Scottie SSTV modes are RGB."],
         ["**FT8 / FT4**", "Modern weak-signal data modes with short, automatically-sequenced exchanges, run in WSJT-X. Work the world on tiny signals."],
+        ["**WSPR (Weak Signal Propagation Reporter)**", "Pronounced 'whisper'. A very slow, very narrow beacon mode that sends only a callsign, grid, and power, so listening stations worldwide can map where a signal reached. A propagation measurement tool, not a QSO mode."],
+        ["**dBm**", "A power scale used by WSPR: 30 dBm = 1 watt, 33 dBm = 2 W, 37 dBm = 5 W, 40 dBm = 10 W. The WSPR power dropdown shows the watts beside each value."],
         ["**OOK (On-Off Keying)**", "Switching a single tone simply on and off. CW and Feld-Hell use OOK."],
         ["**FEC (Forward Error Correction)**", "Extra information woven into a signal so the far end can rebuild characters that noise damaged. Used by MT63 and QPSK31."],
         ["**Interleave**", "Smearing each character out over time so a short burst of noise only nicks it instead of erasing it. MT63 offers Short (32) and Long (64) interleave."],

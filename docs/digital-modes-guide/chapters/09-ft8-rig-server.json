@@ -114,6 +114,6 @@
       "**\"Companion Programs says WSJT-X was 'not found.'\"** Paste the full path to `wsjtx.exe` in the Program file box (for example `C:\\Program Files\\WSJT-X\\bin\\wsjtx.exe`), click **Re-detect**, then use the buttons.",
       "**\"'Point WSJT-X at IcomRigControl' says it couldn't change the file.\"** WSJT-X is open (close it — it overwrites its settings on exit), or it hasn't been run yet (run WSJT-X once so it writes its settings, then retry). Your original is always backed up first."
     ]},
-    {"p": "That completes the mode chapters. The last two chapters are cross-mode references: a combined Troubleshooting & FAQ, and a Glossary."}
+    {"p": "One mode remains, and it is unlike any other in this guide — WSPR, which does not make contacts at all but beacons a tiny signal for the whole world to hear and map."}
   ]
 }

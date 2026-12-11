@@ -41,7 +41,8 @@
         ["**MT63 Transmit**", "MT63", "No (transmit only)", "Yes (keyboard)", "MT63"],
         ["**Feld-Hell Transmit**", "Feld-Hell", "No (transmit only)", "Yes (keyboard)", "Feld-Hell"],
         ["**SSTV Transmit**", "SSTV (pictures)", "No (transmit only)", "Yes (an image)", "SSTV"],
-        ["**Rig Server** (REMOTE group)", "FT8 / FT4 / other data modes", "In WSJT-X", "In WSJT-X", "FT8 via the rig server"]
+        ["**Rig Server** (REMOTE group)", "FT8 / FT4 / other data modes", "In WSJT-X", "In WSJT-X", "FT8 via the rig server"],
+        ["**WSPR Transmit** / **WSPR Receive**", "WSPR (propagation beacon)", "Yes", "Yes (beacon)", "WSPR"]
       ]
     }},
     {"p": "So: the modes that both read and send (**CW, RTTY, PSK**) have a decode window with a text display; the modes that only send for now (**MT63, Feld-Hell, SSTV**) have a transmit-only window; and **FT8** is special — it isn't done inside IcomRigControl at all, but in the well-known program WSJT-X, with IcomRigControl acting as the radio WSJT-X talks to. That last arrangement is what the Rig Server chapter explains."},

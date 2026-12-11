@@ -1,5 +1,5 @@
 {
-  "order": 10,
+  "order": 11,
   "title": "Troubleshooting & FAQ (All Modes)",
   "subtitle": "The cross-mode problems — no audio, wrong sideband, over-drive, transmit refused — and how to fix each.",
   "in_this_chapter": [
@@ -107,7 +107,8 @@
         ["Why is my signal 'wide'?", "Too much transmit drive. Turn the audio down until **ALC barely moves**."],
         ["Can I keep logging while I run FT8 in WSJT-X?", "Yes — that's the whole point of the Rig Server. IcomRigControl keeps its waterfall, meters, and logging running while WSJT-X uses the radio."],
         ["Does the TX-Inhibit switch stop WSJT-X too?", "Yes. Every transmit path — local Send buttons, the keyer, and programs connected through the Rig Server — obeys Receive-Only and the SWR guard."],
-        ["Can I print the decoded text?", "Use **Save…** in the CW/RTTY/PSK windows to write a timestamped file to Documents\\IcomRigControl\\Decoded, then open and print it in any text editor."]
+        ["Can I print the decoded text?", "Use **Save…** in the CW/RTTY/PSK windows to write a timestamped file to Documents\\IcomRigControl\\Decoded, then open and print it in any text editor."],
+        ["My WSPR beacon never shows on wsprnet.org — why?", "Almost always the PC clock. WSPR must start exactly on an even UTC minute, so keep your computer's time synced to the internet. Then confirm USB on the exact WSPR dial frequency and that your audio is reaching the radio. See the WSPR chapter."]
       ]
     }},
     {"p": "If a problem isn't here, check the specific mode's chapter — each ends with its own symptom-and-fix table — and the Glossary that follows for any unfamiliar term."}

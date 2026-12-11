@@ -54,6 +54,7 @@ Each digital mode has its own window, and all of them (except FT8) open from the
 | **Feld-Hell Transmit** | Feld-Hell | No (transmit only) | Yes (keyboard) | Feld-Hell |
 | **SSTV Transmit** | SSTV (pictures) | No (transmit only) | Yes (an image) | SSTV |
 | **Rig Server** (REMOTE group) | FT8 / FT4 / other data modes | In WSJT-X | In WSJT-X | FT8 via the rig server |
+| **WSPR Transmit** / **WSPR Receive** | WSPR (propagation beacon) | Yes | Yes (beacon) | WSPR |
 
 So: the modes that both read and send (**CW, RTTY, PSK**) have a decode window with a text display; the modes that only send for now (**MT63, Feld-Hell, SSTV**) have a transmit-only window; and **FT8** is special — it isn't done inside IcomRigControl at all, but in the well-known program WSJT-X, with IcomRigControl acting as the radio WSJT-X talks to. That last arrangement is what the Rig Server chapter explains.
 
@@ -1046,10 +1047,194 @@ Crucially, **all your transmit safety still applies**, because the other program
 - **"Companion Programs says WSJT-X was 'not found.'"** Paste the full path to `wsjtx.exe` in the Program file box (for example `C:\Program Files\WSJT-X\bin\wsjtx.exe`), click **Re-detect**, then use the buttons.
 - **"'Point WSJT-X at IcomRigControl' says it couldn't change the file."** WSJT-X is open (close it — it overwrites its settings on exit), or it hasn't been run yet (run WSJT-X once so it writes its settings, then retry). Your original is always backed up first.
 
+One mode remains, and it is unlike any other in this guide — WSPR, which does not make contacts at all but beacons a tiny signal for the whole world to hear and map.
+
+
+# 10. WSPR — Beacon Your Signal Worldwide
+
+*The tiny weak-signal beacon mode. Send a whisper of a signal, then let listening stations all over the world report on a map exactly where it landed and how strong it was. Transmit and receive, both built in.*
+
+> **In a nutshell** — WSPR (pronounced 'whisper', short for Weak Signal Propagation Reporter) sends a tiny, very slow beacon that says only three things: your callsign, your rough location, and how much power you used. Stations all over the world listen for these beacons and upload what they hear to a public website, so within minutes you can see on a map exactly where your signal reached and how strong it was there. IcomRigControl can both **send** and **receive** WSPR with no extra software and no modem. Open **WSPR Transmit** (to beacon) or **WSPR Receive** (to listen) in the DECODE & KEYER group, set the radio to **USB**, and go. It is the single best way to answer the question, 'is the band open, and to where?'
+
+
+## What WSPR Is and What It's For
+
+WSPR is a **weak-signal propagation beacon** mode designed by Nobel-prize-winning physicist **Joe Taylor, K1JT** (the same person behind FT8). A WSPR transmission carries a fixed, tiny message — just your **callsign**, the first four characters of your **Maidenhead grid square** (your rough location), and the **power** you transmitted, in dBm. That's all. It is sent extraordinarily slowly over about **two minutes**, in a signal only about **6 Hz wide** — narrower than a human whisper is quiet, which is exactly the point. Because it is so slow and so narrow, a WSPR beacon can be decoded far below the noise floor, when a signal is completely inaudible to the ear.
+
+The magic is what happens next. Thousands of stations around the world run WSPR receivers day and night, and every beacon they decode is uploaded to a public database and map at **wsprnet.org**. So a few minutes after you send a beacon, you can open that map and see little markers showing every station that heard you, where they are, and how strong your signal was at each one. You are not making a contact — you are measuring the ionosphere, live, with your own callsign as the test signal.
+
+> **Jargon, in plain words** — **Maidenhead grid square** is a short code for your location on Earth — two letters, two numbers for the rough square (for example EN52), optionally two more letters for a finer square. WSPR uses just the first four characters. **dBm** is a way of stating power on a logarithmic scale where 30 dBm = 1 watt, 33 dBm = 2 watts, 37 dBm = 5 watts; the dropdown shows the watts beside each value so you don't have to do the math.
+
+
+## Why WSPR Is Different — a Propagation Beacon, Not a QSO
+
+Every other mode in this guide is a conversation: you call CQ, someone answers, you exchange reports. WSPR is **not** a conversation. You do not call anyone and nobody answers on the air. Instead, you send a beacon and then go look at a website to see who heard it. This changes how you think about it completely — WSPR is a **measurement tool**, not a contact mode. Operators leave a WSPR beacon running for hours or overnight, often at very low power, specifically to study how far their station reaches on a given band at a given time of day, or to prove an antenna is working.
+
+This also means WSPR has an unusual culture around power: because the whole point is to see how far a *weak* signal travels, running high power defeats the purpose and is considered poor form. Many WSPR operators run **a few watts or even milliwatts** and delight in being heard across oceans on a fraction of a watt. WSPR is where 'how little power can reach how far' becomes a sport.
+
+> **The honest question WSPR answers.** — Before a contest, a POTA activation, or a Winlink session, a quick WSPR beacon (or just a few minutes of WSPR *receiving*) tells you, with real data rather than a guess, whether the band is open and which direction it favors right now. That is worth more than any propagation prediction.
+
+
+## The Two WSPR Windows
+
+IcomRigControl gives WSPR two separate windows, both in the **DECODE & KEYER** group on the dashboard, sitting next to each other:
+
+- **WSPR Transmit** — sends your beacon (callsign + grid + power) at the next even minute, then unkeys.
+- **WSPR Receive** — listens on a WSPR frequency and decodes the beacons it hears into a table of spots (who, where, how strong), with a Map button for each.
+
+They are independent. You can just listen (to see who you're hearing), just beacon (to let others report you), or — because both are non-modal windows — open the receive window to watch the band while your beacon goes out. Both leave the main dashboard, meters, and the red TX-Inhibit banner visible beside them.
+
+
+## Before You Start: an Accurate Clock
+
+WSPR is the one mode in this guide that is **fussy about time**. Every WSPR transmission must begin exactly at the start of an **even-numbered UTC minute** (00, 02, 04, …), and every receiver in the world is listening in those same two-minute windows. If your computer's clock is off by more than a second or two, your beacon starts in the wrong place and nobody decodes it — and your own receiver misses incoming beacons the same way.
+
+1. Make sure your computer is set to get its time automatically from the internet (on Windows: Settings → Time & language → Date & time → 'Set time automatically' on). This keeps you within a fraction of a second, which is plenty.
+2. If you are operating in the field with no internet, use the main program's clock check (the ⟳ button by the dashboard clock) to see how far your PC clock has drifted, and correct it if it is more than a second off.
+3. Leave **Start on even minute** turned on in the WSPR Transmit window (it is on by default). The program will wait for the next even minute for you — you do not have to watch the clock yourself.
+
+> **This is the number-one reason WSPR 'doesn't work.'** — If you send beacons and wsprnet.org never shows you, or you receive nothing while others clearly are, check your clock first. An inaccurate PC clock is far and away the most common WSPR problem, and it is invisible until you look for it.
+
+
+## Transmitting a WSPR Beacon
+
+1. Put the radio in **USB** (Upper Sideband). WSPR is operated on USB on every band. Tune to the band's WSPR dial frequency from the table below (for example 14.095600 MHz on 20 meters).
+2. Open **WSPR Transmit** in the DECODE & KEYER group.
+3. Check **Callsign**. If you have set your callsign in Settings it is filled in for you; otherwise type your plain callsign (for example KE4CON). Use a plain call with no '/P' or '/QRP' — see Honest Limitations.
+4. Check **Grid (4)** — the first four characters of your Maidenhead grid (for example EN52). This is filled from Settings if you've entered your grid there.
+5. Set **Power** from the dropdown. Pick the value that matches what your radio will actually transmit. Each entry shows the watts beside the dBm so you can match it to your rig's power setting. For WSPR, lower is better — see 'Choosing power' below.
+6. Leave **Tone (Hz)** at the default **1500 Hz** unless you have a reason to move your beacon within the WSPR window. Leave **Start on even minute** on.
+7. Read the **Beacon message** preview — this is the exact message that will be sent (your call, grid, and power). Confirm it looks right.
+8. Click **Transmit**. The program builds the message and waits for the next even UTC minute (the status line shows it waiting), then keys the radio and sends the ~2-minute beacon, then unkeys automatically. To stop a beacon that is still waiting for its window, click **Cancel**.
+
+> **Set your drive low first.** — Like every sound-card mode, WSPR needs clean, low drive — the ALC meter should barely move. Use **Calibrate Drive…** in the window to set it once. An over-driven WSPR signal splatters across the narrow WSPR window and is bad manners in a sub-band specifically reserved for whisper-quiet signals.
+
+
+## The WSPR Transmit Controls Reference
+
+| Control | What it means |
+| --- | --- |
+| **Callsign** | Your plain callsign (for example KE4CON). Filled from Settings if set. Plain calls only — no '/P', '/QRP', or other suffix (see Honest Limitations). |
+| **Grid (4)** | The first four characters of your Maidenhead grid (for example EN52). Filled from Settings if set. |
+| **Power** | A dropdown of common power levels, each shown in dBm with the watts beside it. Choose the one matching what the radio actually transmits. |
+| **Tone (Hz)** | The audio pitch of the lowest WSPR tone inside USB. Leave at 1500 Hz unless moving your beacon within the window. Saved as your default. |
+| **Start on even minute** | On by default. Leave it on: WSPR transmissions must begin at the top of an even UTC minute, and the program waits for it for you. |
+| **Beacon message** | A read-only preview of the exact message that will be sent — your call, grid, and power. Confirm before transmitting. |
+| **Transmit** | Builds the message, waits for the next even minute, keys the radio, sends the ~2-minute beacon, and unkeys. Obeys Receive-Only and the SWR guard. |
+| **Cancel** | Stops a beacon that is waiting for its even-minute window, or in progress. |
+| **Calibrate Drive…** | Opens the shared drive/ALC calibration window so your transmit audio is clean and low. |
+| **Status line** | Plain-language state — 'waiting for the even minute', 'transmitting', or why transmit was refused. |
+
+
+## Choosing Power — Less Is More
+
+WSPR rewards low power. The dropdown offers standard beacon levels; a few common ones:
+
+| Power setting | In watts |
+| --- | --- |
+| 23 dBm | 200 milliwatts (0.2 W) |
+| 30 dBm | 1 watt |
+| 33 dBm | 2 watts |
+| 37 dBm | 5 watts |
+| 40 dBm | 10 watts |
+| 43 dBm | 20 watts |
+
+Set your radio's actual transmit power to match the value you choose here, so the report other stations see is honest. For a first beacon, **5 watts (37 dBm)** is a sensible, easy level. Once you see yourself being decoded across the country or an ocean, try turning both your radio and this setting down to 1 watt, or even a few hundred milliwatts, and watch how far a true whisper still travels — that is the WSPR game.
+
+> **Report the power you actually sent.** — The power value is sent inside the beacon and shown on the map. Setting it to 1 watt here while your radio transmits 50 watts isn't a weak-signal triumph — it's a bad data point in a worldwide scientific database. Match the number to reality.
+
+
+## WSPR Dial Frequencies
+
+WSPR has a tiny, agreed slice of each band. Set the radio to **USB** at these dial frequencies (the standard WSPR frequencies); your beacon then lands inside the narrow WSPR window above the dial:
+
+| Band | USB dial frequency |
+| --- | --- |
+| 160 m | 1.836600 MHz |
+| 80 m | 3.568600 MHz |
+| 40 m | 7.038600 MHz |
+| 30 m | 10.138700 MHz |
+| 20 m | 14.095600 MHz |
+| 17 m | 18.104600 MHz |
+| 15 m | 21.094600 MHz |
+| 12 m | 24.924600 MHz |
+| 10 m | 28.124600 MHz |
+
+> **Where to start.** — 20 meters (14.095600 MHz) in the daytime and 40 meters (7.038600 MHz) in the evening are the busiest WSPR bands and the best place to see activity quickly — both for beaconing and for receiving.
+
+
+## Receiving WSPR
+
+Receiving is how you see who *you* are hearing — and it's the half that needs no transmit at all, so it's completely safe to run any time. The program listens on the WSPR frequency, decodes every beacon in the two-minute window, and lists each as a spot.
+
+1. Set the radio to **USB** at the band's WSPR dial frequency (same frequencies as the table above).
+2. Open **WSPR Receive** in the DECODE & KEYER group (next to WSPR Transmit).
+3. Leave **Audio tone (Hz)** at **1500 Hz** — the same pitch the transmit side uses.
+4. Click **Start**. The app begins capturing the radio's receive audio and, at the end of each even-minute window, decodes any beacons it heard and adds them to the list, newest at the top.
+5. Each decoded station appears as a row: the **UTC** time, the **Call**, the **Grid**, the reported **Power**, the **SNR** (how far above the noise it was), and the audio **Freq** where it was found. Where the grid can be placed on a map, a **Map** button opens that location in your browser.
+6. Click **Stop** to stop listening, or **Clear** to empty the list (Clear does not stop receiving — new spots keep arriving).
+
+
+## The WSPR Receive Controls and Spot Columns
+
+| Item | What it means |
+| --- | --- |
+| **Start** | Begins listening. Captures the radio's receive audio and decodes each even-minute window. |
+| **Stop** | Stops listening. Grayed out until you have started. |
+| **Clear** | Empties the spot list. Does not stop receiving. |
+| **Open wsprnet.org** | Opens the worldwide WSPR spot map and database in your browser. |
+| **Audio tone (Hz)** | The audio pitch of the lowest WSPR tone inside USB. Leave at 1500 Hz. |
+| **UTC** | The time (hours:minutes, UTC) the spot was decoded. |
+| **Call** | The transmitting station's callsign, shown in green. |
+| **Grid** | The station's 4-character Maidenhead grid square. |
+| **Power** | The power the station reported transmitting, in dBm. |
+| **SNR** | Signal-to-Noise Ratio — how far the signal stood above the noise (WSPR routinely decodes well below 0 dB). |
+| **Freq** | The audio frequency, in hertz, where the app found the signal inside the WSPR window. |
+| **Map** | Shown when the grid could be placed — opens that location in your browser. |
+
+
+## Reading the Results on wsprnet.org
+
+The app's receive list shows what **you** heard. To see who heard **you** after beaconing — the whole point of transmitting — click **Open wsprnet.org** (in either window's reach via your browser) and use the site's map and database. There you can search for your callsign and see every station that decoded your beacon in the last hours, plotted on a world map with the distance and signal strength for each. Give it a few minutes after your beacon goes out: receiving stations upload on their own schedule, usually within a minute or two of the window closing.
+
+> **Your receive spots help everyone.** — If you'd like the stations you hear to see that you decoded them, wsprnet.org accepts uploaded spots from receivers. IcomRigControl decodes and shows spots locally in this release; uploading your own receive spots to the network is done through the wsprnet.org site. Either way, running a receiver is a friendly contribution to a worldwide propagation map.
+
+
+## Operating Example — a 20-Meter Beacon from Illinois
+
+You want to know how far your station reaches on 20 meters this afternoon. You're KE4CON in Illinois (this example uses grid EN52), and you'll send a single low-power beacon and then check the map.
+
+1. Set the radio to **USB** and tune to **14.095600 MHz**. Confirm **Receive-Only** is off and your drive is calibrated low (ALC barely moving).
+2. Open **WSPR Transmit**. Callsign reads **KE4CON**, Grid reads **EN52** (both from Settings), Tone is **1500 Hz**, and **Start on even minute** is on.
+3. Set **Power** to **37 dBm (5 watts)** and set the radio's power to 5 watts to match.
+4. Read the **Beacon message** preview — it shows your call, grid, and power — then click **Transmit**. The status line reads 'waiting for the even minute…', then at the next even UTC minute the radio keys and sends the ~2-minute beacon, then unkeys.
+5. Meanwhile, open **WSPR Receive** and click **Start** to see who you're hearing on the same frequency — stations begin appearing as the window closes.
+6. After a few minutes, click **Open wsprnet.org**, search for **KE4CON**, and look at the map: each marker is a station that decoded your 5-watt whisper, with the distance and SNR. That's your real, measured 20-meter footprint this afternoon.
+7. Turn **Power** down to **30 dBm (1 watt)**, match the radio, and beacon again — watch how much of that footprint a single watt still reaches.
+
+
+## Honest Limitations
+
+- **Plain callsigns only.** This release beacons and decodes standard callsigns. WSPR's special 'type-2 / type-3' compound messages (for calls with a prefix or suffix like 'W1/KE4CON' or 'KE4CON/P') use a hashed format that is not supported here — use your plain base callsign.
+- **It needs an accurate clock.** WSPR lives and dies by even-minute timing. Keep your PC clock synced (see 'Before you start'); this is the most common reason a beacon or receiver seems not to work.
+- **It's a beacon, not a QSO.** WSPR does not make contacts. You send a beacon and read the results on a website; there's no on-air exchange. That is by design.
+- **Receive decodes locally; uploading spots is via the website.** The receive window shows the beacons you hear. Contributing those spots to the worldwide map is done through wsprnet.org.
+- **Real on-air confirmation still pending.** The WSPR encoder and decoder are built to the published WSPR specification and verified against reference examples, but a real over-the-air, wsprnet-confirmed exchange is the final proof — expected during on-air testing.
+
+
+## Troubleshooting
+
+- **"I beacon but wsprnet.org never shows me."** Check your PC clock first — it must be within a second or two of real UTC. Then confirm you're on the exact WSPR dial frequency in USB, that your audio is reaching the radio (not the PC speakers), and that your drive isn't so low the signal never leaves.
+- **"I receive nothing, but others are clearly active."** Same first suspect: the clock. Then confirm USB on the right dial frequency, that the Audio tone is 1500 Hz, and that the radio's receive audio is actually reaching the program (Audio Input Device in Settings).
+- **"Transmit does nothing / status says inhibited."** The red **TX-Inhibit** (Receive-Only) banner is on, or the SWR guard tripped. Clear it once it's safe to transmit.
+- **"My beacon starts late / at the wrong time."** Leave **Start on even minute** on and fix the PC clock. Don't click Transmit expecting it to go immediately — it waits for the next even minute on purpose.
+- **"My callsign won't go in."** Use your plain base callsign with no slash or suffix; compound/portable calls aren't supported in this release.
+- **"The map shows me weaker/stronger than expected."** Make sure the **Power** value matches the watts your radio actually transmitted — a mismatched power value is the usual cause of a surprising report.
+
 That completes the mode chapters. The last two chapters are cross-mode references: a combined Troubleshooting & FAQ, and a Glossary.
 
 
-# 10. Troubleshooting & FAQ (All Modes)
+# 11. Troubleshooting & FAQ (All Modes)
 
 *The cross-mode problems — no audio, wrong sideband, over-drive, transmit refused — and how to fix each.*
 
@@ -1152,11 +1337,12 @@ If a mode was decoding or transmitting fine and then quit:
 | Can I keep logging while I run FT8 in WSJT-X? | Yes — that's the whole point of the Rig Server. IcomRigControl keeps its waterfall, meters, and logging running while WSJT-X uses the radio. |
 | Does the TX-Inhibit switch stop WSJT-X too? | Yes. Every transmit path — local Send buttons, the keyer, and programs connected through the Rig Server — obeys Receive-Only and the SWR guard. |
 | Can I print the decoded text? | Use **Save…** in the CW/RTTY/PSK windows to write a timestamped file to Documents\IcomRigControl\Decoded, then open and print it in any text editor. |
+| My WSPR beacon never shows on wsprnet.org — why? | Almost always the PC clock. WSPR must start exactly on an even UTC minute, so keep your computer's time synced to the internet. Then confirm USB on the exact WSPR dial frequency and that your audio is reaching the radio. See the WSPR chapter. |
 
 If a problem isn't here, check the specific mode's chapter — each ends with its own symptom-and-fix table — and the Glossary that follows for any unfamiliar term.
 
 
-# 11. Glossary
+# 12. Glossary
 
 *Every abbreviation and term used in this guide, spelled out in plain language.*
 
@@ -1180,6 +1366,8 @@ If a problem isn't here, check the specific mode's chapter — each ends with it
 | **VIS (Vertical Interval Signaling)** | The short two-tone header at the start of an SSTV transmission that labels which mode is coming, so the receiving program can switch to it automatically. |
 | **RGB (Red, Green, Blue)** | A color picture sent as three passes — one per primary color — which the receiver recombines into full color. The Martin and Scottie SSTV modes are RGB. |
 | **FT8 / FT4** | Modern weak-signal data modes with short, automatically-sequenced exchanges, run in WSJT-X. Work the world on tiny signals. |
+| **WSPR (Weak Signal Propagation Reporter)** | Pronounced 'whisper'. A very slow, very narrow beacon mode that sends only a callsign, grid, and power, so listening stations worldwide can map where a signal reached. A propagation measurement tool, not a QSO mode. |
+| **dBm** | A power scale used by WSPR: 30 dBm = 1 watt, 33 dBm = 2 W, 37 dBm = 5 W, 40 dBm = 10 W. The WSPR power dropdown shows the watts beside each value. |
 | **OOK (On-Off Keying)** | Switching a single tone simply on and off. CW and Feld-Hell use OOK. |
 | **FEC (Forward Error Correction)** | Extra information woven into a signal so the far end can rebuild characters that noise damaged. Used by MT63 and QPSK31. |
 | **Interleave** | Smearing each character out over time so a short burst of noise only nicks it instead of erasing it. MT63 offers Short (32) and Long (64) interleave. |

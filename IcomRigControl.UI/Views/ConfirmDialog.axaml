@@ -5,20 +5,20 @@
         Width="420" SizeToContent="Height"
         CanResize="False"
         WindowStartupLocation="CenterOwner"
-        Background="#1a1a1a">
+        Background="{DynamicResource ThemeBg}">
 
     <StackPanel Margin="20" Spacing="16">
-        <TextBlock Text="⚠ Are you absolutely sure?" Foreground="#ffcc00" FontWeight="Bold" FontSize="16"/>
-        <TextBlock x:Name="MessageText" Foreground="#e0e0e0" TextWrapping="Wrap" FontSize="13"/>
-        <TextBlock Text="This cannot be undone." Foreground="#ff8888" FontSize="12"/>
+        <TextBlock Text="⚠ Are you absolutely sure?" Foreground="{DynamicResource ThemeAccentText}" FontWeight="Bold" FontSize="16"/>
+        <TextBlock x:Name="MessageText" Foreground="{DynamicResource ThemeText}" TextWrapping="Wrap" FontSize="13"/>
+        <TextBlock Text="This cannot be undone." Foreground="{DynamicResource ThemeDanger}" FontSize="12"/>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
             <Button x:Name="CancelButton" Content="Cancel" Padding="16,8"
-                    Background="#2a2a2a" Foreground="White" Click="OnCancel"/>
+                    Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Click="OnCancel"/>
             <Button x:Name="DeleteButton" Content="Delete" Padding="16,8"
-                    Background="#5a2a2a" Foreground="White" Click="OnConfirm">
+                    Background="{DynamicResource ThemeDanger}" Foreground="{DynamicResource ThemeText}" Click="OnConfirm">
                 <Button.Styles>
                     <Style Selector="Button:pointerover /template/ ContentPresenter">
-                        <Setter Property="Background" Value="Red"/><Setter Property="TextBlock.Foreground" Value="White"/>
+                        <Setter Property="Background" Value="{DynamicResource ThemeDanger}"/><Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnDanger}"/>
                     </Style>
                 </Button.Styles>
             </Button>

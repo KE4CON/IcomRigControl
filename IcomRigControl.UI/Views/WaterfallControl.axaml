@@ -4,7 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="475" d:DesignHeight="200"
              x:Class="IcomRigControl.UI.Views.WaterfallControl">
-    <Border Background="Black" BorderBrush="#333" BorderThickness="1"
+    <Border Background="Black" BorderBrush="{DynamicResource ThemePanelBorder}" BorderThickness="1"
             HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
         <Image x:Name="WaterfallImage" Stretch="Fill"
                HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>

@@ -8,12 +8,12 @@
         x:DataType="vm:SstvTransmitViewModel"
         Title="SSTV Transmit"
         Width="560" Height="560"
-        Background="#1a1a1a">
+        Background="{DynamicResource ThemeBg}">
 
     <Grid RowDefinitions="Auto,*,Auto,Auto" Margin="16">
 
         <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8" Margin="0,0,0,10">
-            <TextBlock Text="Mode" Foreground="Gray" VerticalAlignment="Center"/>
+            <TextBlock Text="Mode" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center"/>
             <ComboBox ItemsSource="{Binding Modes}" SelectedItem="{Binding SelectedMode}"
                       Width="190" IsEnabled="{Binding !IsSending}"
                       ToolTip.Tip="Which SSTV mode to send. Both stations must use the SAME mode. Martin M1 and Scottie S1 are the common HF color modes; Robot 36 is faster but lower resolution.">
@@ -26,16 +26,16 @@
 
             <Button Content="Choose Image…" Click="OnChooseImageClick"
                     IsEnabled="{Binding !IsSending}"
-                    Background="#2a2a2a" Foreground="White" Padding="12,6" Margin="12,0,0,0"/>
+                    Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="12,6" Margin="12,0,0,0"/>
             <Button Content="Calibrate Drive…" Command="{Binding OpenDriveCalibrationCommand}"
-                    Background="#2a2a2a" Foreground="White" Padding="12,6" Margin="4,0,0,0"
+                    Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="12,6" Margin="4,0,0,0"
                     ToolTip.Tip="Auto-set the transmit audio drive so the radio's ALC reads clean. Keys the radio with a test tone — use a dummy load."/>
         </StackPanel>
 
-        <Border Grid.Row="1" Background="#0d0d0d" CornerRadius="6" Padding="10">
+        <Border Grid.Row="1" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="10">
             <Grid>
                 <TextBlock Text="No image chosen. Click &quot;Choose Image…&quot; to pick a picture to send."
-                           Foreground="Gray" HorizontalAlignment="Center" VerticalAlignment="Center"
+                           Foreground="{DynamicResource ThemeSubtext}" HorizontalAlignment="Center" VerticalAlignment="Center"
                            TextWrapping="Wrap" TextAlignment="Center"
                            IsVisible="{Binding !HasImage}"/>
                 <Image Source="{Binding Preview}" Stretch="Uniform"
@@ -48,16 +48,16 @@
                     HorizontalAlignment="Right">
             <Button Content="Send Image" Command="{Binding SendCommand}"
                     IsEnabled="{Binding !IsSending}"
-                    Background="#243b5a" Foreground="White" Padding="14,6" FontWeight="Bold">
+                    Background="{DynamicResource ThemeAccent}" Foreground="{DynamicResource ThemeText}" Padding="14,6" FontWeight="Bold">
                 <Button.Styles>
                     <Style Selector="Button:pointerover /template/ ContentPresenter">
-                        <Setter Property="Background" Value="#3a6ea5"/>
+                        <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
                     </Style>
                 </Button.Styles>
             </Button>
         </StackPanel>
 
-        <TextBlock Grid.Row="3" Text="{Binding Status}" Foreground="#00ff88" FontSize="12"
+        <TextBlock Grid.Row="3" Text="{Binding Status}" Foreground="{DynamicResource ThemeSuccess}" FontSize="12"
                    TextWrapping="Wrap" Margin="0,10,0,0"/>
     </Grid>
 </Window>

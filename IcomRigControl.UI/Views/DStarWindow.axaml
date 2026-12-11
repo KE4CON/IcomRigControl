@@ -8,22 +8,22 @@
         x:DataType="vm:DStarViewModel"
         Title="D-STAR (DV) — IC-705"
         Width="480" Height="620"
-        Background="#1a1a1a">
+        Background="{DynamicResource ThemeBg}">
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="16" Spacing="12">
 
-            <TextBlock Text="D-STAR / DV — IC-705" Foreground="#88ccff" FontSize="16" FontWeight="Bold"/>
+            <TextBlock Text="D-STAR / DV — IC-705" Foreground="{DynamicResource ThemeAccentText}" FontSize="16" FontWeight="Bold"/>
             <TextBlock Text="Set your call signs and message, then switch to DV mode. For a local/simplex DV contact use UR = CQCQCQ with the repeater fields blank."
-                       Foreground="Gray" FontSize="11" TextWrapping="Wrap"/>
+                       Foreground="{DynamicResource ThemeSubtext}" FontSize="11" TextWrapping="Wrap"/>
 
             <Button Content="Switch radio to DV mode" Command="{Binding SetDvModeCommand}"
-                    Background="#3a6ea5" Foreground="White" Padding="12,6" HorizontalAlignment="Left"/>
+                    Background="{DynamicResource ThemeAccent}" Foreground="{DynamicResource ThemeText}" Padding="12,6" HorizontalAlignment="Left"/>
 
             <!-- MY call sign -->
-            <Border Background="#0d0d0d" CornerRadius="6" Padding="10">
+            <Border Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="10">
                 <StackPanel Spacing="6">
-                    <TextBlock Text="MY call sign (your own)" Foreground="#e0e0e0" FontWeight="Bold"/>
+                    <TextBlock Text="MY call sign (your own)" Foreground="{DynamicResource ThemeText}" FontWeight="Bold"/>
                     <Grid ColumnDefinitions="*,90" ColumnSpacing="8">
                         <TextBox Grid.Column="0" Text="{Binding MyCall}" PlaceholderText="e.g. KE4CON"
                                  FontFamily="Courier New"/>
@@ -31,75 +31,75 @@
                                  FontFamily="Courier New"/>
                     </Grid>
                     <Button Content="Set MY Call" Command="{Binding SetMyCallSignCommand}"
-                            Background="#2a2a2a" Foreground="White" Padding="10,5" HorizontalAlignment="Left"/>
+                            Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="10,5" HorizontalAlignment="Left"/>
                 </StackPanel>
             </Border>
 
             <!-- TX call signs -->
-            <Border Background="#0d0d0d" CornerRadius="6" Padding="10">
+            <Border Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="10">
                 <StackPanel Spacing="6">
-                    <TextBlock Text="TX routing call signs" Foreground="#e0e0e0" FontWeight="Bold"/>
+                    <TextBlock Text="TX routing call signs" Foreground="{DynamicResource ThemeText}" FontWeight="Bold"/>
                     <Grid ColumnDefinitions="60,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="8" RowSpacing="6">
-                        <TextBlock Grid.Row="0" Grid.Column="0" Text="UR" Foreground="Gray" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="UR" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center"/>
                         <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding UrCall}" PlaceholderText="CQCQCQ (destination)" FontFamily="Courier New"/>
-                        <TextBlock Grid.Row="1" Grid.Column="0" Text="RPT1" Foreground="Gray" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="RPT1" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center"/>
                         <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Rpt1}" PlaceholderText="access repeater (blank = simplex)" FontFamily="Courier New"/>
-                        <TextBlock Grid.Row="2" Grid.Column="0" Text="RPT2" Foreground="Gray" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="RPT2" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center"/>
                         <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Rpt2}" PlaceholderText="gateway / link repeater" FontFamily="Courier New"/>
                     </Grid>
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <Button Content="Set TX Calls" Command="{Binding SetTxCallsCommand}"
-                                Background="#2a2a2a" Foreground="White" Padding="10,5"/>
+                                Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="10,5"/>
                         <Button Content="Simplex CQ" Command="{Binding SimplexCqCommand}"
-                                Background="#2a2a2a" Foreground="White" Padding="10,5"/>
+                                Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="10,5"/>
                     </StackPanel>
                 </StackPanel>
             </Border>
 
             <!-- TX message -->
-            <Border Background="#0d0d0d" CornerRadius="6" Padding="10">
+            <Border Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="10">
                 <StackPanel Spacing="6">
-                    <TextBlock Text="TX message (up to 20 characters)" Foreground="#e0e0e0" FontWeight="Bold"/>
+                    <TextBlock Text="TX message (up to 20 characters)" Foreground="{DynamicResource ThemeText}" FontWeight="Bold"/>
                     <TextBox Text="{Binding TxMessage}" MaxLength="20" PlaceholderText="e.g. KE4CON Illinois"/>
                     <Button Content="Set Message" Command="{Binding SetMessageCommand}"
-                            Background="#2a2a2a" Foreground="White" Padding="10,5" HorizontalAlignment="Left"/>
+                            Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="10,5" HorizontalAlignment="Left"/>
                 </StackPanel>
             </Border>
 
             <!-- Received -->
-            <Border Background="#0d0d0d" CornerRadius="6" Padding="10">
+            <Border Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="10">
                 <StackPanel Spacing="6">
-                    <TextBlock Text="Received (DV)" Foreground="#e0e0e0" FontWeight="Bold"/>
+                    <TextBlock Text="Received (DV)" Foreground="{DynamicResource ThemeText}" FontWeight="Bold"/>
                     <Grid ColumnDefinitions="110,*" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="3">
-                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Caller" Foreground="Gray"/>
-                        <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding RxCaller}" Foreground="#00ff88" FontFamily="Courier New"/>
-                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Called" Foreground="Gray"/>
-                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding RxCalled}" Foreground="#e0e0e0" FontFamily="Courier New"/>
-                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Repeaters" Foreground="Gray"/>
-                        <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding RxRepeaters}" Foreground="#e0e0e0" FontFamily="Courier New"/>
-                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Message" Foreground="Gray"/>
-                        <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding RxMessage}" Foreground="#88ccff" TextWrapping="Wrap"/>
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Caller" Foreground="{DynamicResource ThemeSubtext}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding RxCaller}" Foreground="{DynamicResource ThemeSuccess}" FontFamily="Courier New"/>
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Called" Foreground="{DynamicResource ThemeSubtext}"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding RxCalled}" Foreground="{DynamicResource ThemeText}" FontFamily="Courier New"/>
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Repeaters" Foreground="{DynamicResource ThemeSubtext}"/>
+                        <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding RxRepeaters}" Foreground="{DynamicResource ThemeText}" FontFamily="Courier New"/>
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Message" Foreground="{DynamicResource ThemeSubtext}"/>
+                        <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding RxMessage}" Foreground="{DynamicResource ThemeAccentText}" TextWrapping="Wrap"/>
                     </Grid>
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <Button Content="Read last RX" Command="{Binding ReadRxCommand}"
-                                Background="#2a2a2a" Foreground="White" Padding="10,5"/>
+                                Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="10,5"/>
                         <ToggleButton IsChecked="{Binding AutoRx}" Content="Auto RX" Padding="10,5">
                             <ToggleButton.Styles>
                                 <Style Selector="ToggleButton">
-                                    <Setter Property="Background" Value="#2a2a2a"/>
-                                    <Setter Property="Foreground" Value="White"/>
+                                    <Setter Property="Background" Value="{DynamicResource ThemeButton}"/>
+                                    <Setter Property="Foreground" Value="{DynamicResource ThemeButtonText}"/>
                                     <Setter Property="Padding" Value="10,5"/>
                                 </Style>
                                 <Style Selector="ToggleButton:checked /template/ ContentPresenter">
-                                    <Setter Property="Background" Value="#b8860b"/>
-                                    <Setter Property="TextBlock.Foreground" Value="Black"/>
+                                    <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                                    <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                                 </Style>
                                 <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
-                                    <Setter Property="Background" Value="#3a3a3a"/>
+                                    <Setter Property="Background" Value="{DynamicResource ThemeButton}"/>
                                 </Style>
                                 <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
-                                    <Setter Property="Background" Value="#d4a017"/>
-                                    <Setter Property="TextBlock.Foreground" Value="Black"/>
+                                    <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                                    <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                                 </Style>
                             </ToggleButton.Styles>
                         </ToggleButton>
@@ -107,9 +107,9 @@
                 </StackPanel>
             </Border>
 
-            <TextBlock Text="{Binding Status}" Foreground="Gray" FontSize="11" TextWrapping="Wrap"/>
+            <TextBlock Text="{Binding Status}" Foreground="{DynamicResource ThemeSubtext}" FontSize="11" TextWrapping="Wrap"/>
             <TextBlock Text="Note: the TX call-sign/message frames are byte-correct per the IC-705 CI-V reference but are pending confirmation on real IC-705 hardware."
-                       Foreground="#6a6a6a" FontSize="10" TextWrapping="Wrap"/>
+                       Foreground="{DynamicResource ThemeMuted}" FontSize="10" TextWrapping="Wrap"/>
         </StackPanel>
     </ScrollViewer>
 </Window>

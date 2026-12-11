@@ -8,21 +8,21 @@
         x:DataType="vm:MacrosViewModel"
         Title="Macros &amp; Scripts"
         Width="820" Height="600"
-        Background="#1a1a1a">
+        Background="{DynamicResource ThemeBg}">
 
     <Grid ColumnDefinitions="220,*" Margin="14" ColumnSpacing="14">
 
         <!-- Left: the list of macros -->
         <Grid Grid.Column="0" RowDefinitions="Auto,*,Auto" RowSpacing="8">
-            <TextBlock Grid.Row="0" Text="Your macros" Foreground="#88ccff" FontWeight="Bold"/>
-            <Border Grid.Row="1" Background="#0d0d0d" CornerRadius="6">
+            <TextBlock Grid.Row="0" Text="Your macros" Foreground="{DynamicResource ThemeAccentText}" FontWeight="Bold"/>
+            <Border Grid.Row="1" Background="{DynamicResource ThemePanel}" CornerRadius="6">
                 <ListBox ItemsSource="{Binding Macros}" SelectedItem="{Binding SelectedMacro}"
                          Background="Transparent">
                     <ListBox.ItemTemplate>
                         <DataTemplate>
                             <StackPanel>
-                                <TextBlock Text="{Binding Name}" Foreground="White"/>
-                                <TextBlock Text="{Binding FunctionKey}" Foreground="#d4a017" FontSize="11"
+                                <TextBlock Text="{Binding Name}" Foreground="{DynamicResource ThemeText}"/>
+                                <TextBlock Text="{Binding FunctionKey}" Foreground="{DynamicResource ThemeAccentText}" FontSize="11"
                                            IsVisible="{Binding FunctionKey, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
                             </StackPanel>
                         </DataTemplate>
@@ -31,24 +31,24 @@
             </Border>
             <Button Grid.Row="2" Content="+ Add macro" Command="{Binding AddNewCommand}"
                     HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
-                    Background="#2a2a2a" Foreground="White" Padding="10,6"/>
+                    Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="10,6"/>
         </Grid>
 
         <!-- Right: editor + controls + run log -->
         <Grid Grid.Column="1" RowDefinitions="Auto,Auto,*,Auto,Auto,Auto" RowSpacing="8">
 
             <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8">
-                <TextBlock Text="Name" Foreground="Gray" VerticalAlignment="Center" Width="40"/>
+                <TextBlock Text="Name" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center" Width="40"/>
                 <TextBox Text="{Binding EditName}" Width="260"/>
-                <TextBlock Text="Key" Foreground="Gray" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                <TextBlock Text="Key" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center" Margin="10,0,0,0"/>
                 <ComboBox ItemsSource="{Binding FunctionKeys}" SelectedItem="{Binding EditFunctionKey}" Width="80"
                           ToolTip.Tip="Optionally bind a function key (F1–F12) to run this macro from the main window."/>
             </StackPanel>
 
-            <TextBlock Grid.Row="1" Foreground="Gray" FontSize="11"
+            <TextBlock Grid.Row="1" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"
                        Text="One command per line. Commands: FREQ, MODE, PTT, CW, WAIT, FILTER, SPLIT, POWER, SAY, LOG — plus REPEAT n … END. Lines starting with # or // are notes."/>
 
-            <Border Grid.Row="2" Background="#0d0d0d" CornerRadius="6" Padding="2">
+            <Border Grid.Row="2" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="2">
                 <TextBox Text="{Binding EditScript}" AcceptsReturn="True" AcceptsTab="True"
                          FontFamily="Courier New" FontSize="14" Background="Transparent"
                          VerticalAlignment="Stretch" TextWrapping="NoWrap"
@@ -59,51 +59,51 @@
 
             <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="8">
                 <Button Content="Save" Command="{Binding SaveCommand}"
-                        Background="#2a2a2a" Foreground="White" Padding="14,6">
+                        Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="14,6">
                     <Button.Styles>
                         <Style Selector="Button:pointerover /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#00ff88"/>
-                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                         </Style>
                     </Button.Styles>
                 </Button>
                 <Button Content="▶ Run" Command="{Binding RunCommand}" IsEnabled="{Binding !IsRunning}"
-                        Background="#2a4a2a" Foreground="White" Padding="14,6">
+                        Background="{DynamicResource ThemeSuccessPanel}" Foreground="{DynamicResource ThemeText}" Padding="14,6">
                     <Button.Styles>
                         <Style Selector="Button:pointerover /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#00ff88"/>
-                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                         </Style>
                     </Button.Styles>
                 </Button>
                 <Button Content="■ Stop" Command="{Binding StopCommand}" IsEnabled="{Binding IsRunning}"
-                        Background="#5a2a2a" Foreground="White" Padding="14,6">
+                        Background="{DynamicResource ThemeDanger}" Foreground="{DynamicResource ThemeText}" Padding="14,6">
                     <Button.Styles>
                         <Style Selector="Button:pointerover /template/ ContentPresenter">
-                            <Setter Property="Background" Value="Red"/>
-                            <Setter Property="TextBlock.Foreground" Value="White"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeDanger}"/>
+                            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnDanger}"/>
                         </Style>
                     </Button.Styles>
                 </Button>
                 <Button Content="Insert example" Command="{Binding InsertExampleCommand}"
-                        Background="#2a2a2a" Foreground="White" Padding="12,6"/>
+                        Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="12,6"/>
                 <Button Content="Delete" Command="{Binding DeleteCommand}"
-                        Background="#3a2a2a" Foreground="#ff8888" Padding="12,6"/>
+                        Background="{DynamicResource ThemeDanger}" Foreground="{DynamicResource ThemeDanger}" Padding="12,6"/>
             </StackPanel>
 
-            <Border Grid.Row="4" Background="#0d0d0d" CornerRadius="6" Padding="8" Height="150" Margin="0,2,0,0">
+            <Border Grid.Row="4" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="8" Height="150" Margin="0,2,0,0">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <ItemsControl ItemsSource="{Binding RunLog}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding}" Foreground="#00ff88" FontFamily="Courier New" FontSize="12"/>
+                                <TextBlock Text="{Binding}" Foreground="{DynamicResource ThemeSuccess}" FontFamily="Courier New" FontSize="12"/>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
                 </ScrollViewer>
             </Border>
 
-            <TextBlock Grid.Row="5" Text="{Binding Status}" Foreground="#88ccff" FontSize="12"
+            <TextBlock Grid.Row="5" Text="{Binding Status}" Foreground="{DynamicResource ThemeAccentText}" FontSize="12"
                        TextWrapping="Wrap" Margin="0,2,0,0"/>
         </Grid>
     </Grid>

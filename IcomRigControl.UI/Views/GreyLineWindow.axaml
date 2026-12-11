@@ -8,21 +8,21 @@
         x:DataType="vm:GreyLineViewModel"
         Title="Grey Line"
         Width="440" Height="320"
-        Background="#1a1a1a">
+        Background="{DynamicResource ThemeBg}">
 
     <StackPanel Margin="16" Spacing="12">
-        <TextBlock Text="Grey-line DX timing" Foreground="#88ccff" FontSize="16" FontWeight="Bold"/>
+        <TextBlock Text="Grey-line DX timing" Foreground="{DynamicResource ThemeAccentText}" FontSize="16" FontWeight="Bold"/>
 
-        <Border Background="#0d0d0d" CornerRadius="6" Padding="12">
+        <Border Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12">
             <StackPanel Spacing="6">
-                <TextBlock Text="{Binding Location, StringFormat='Your location: {0}'}" Foreground="Gray" FontSize="12"/>
+                <TextBlock Text="{Binding Location, StringFormat='Your location: {0}'}" Foreground="{DynamicResource ThemeSubtext}" FontSize="12"/>
                 <Grid ColumnDefinitions="Auto,*">
-                    <TextBlock Grid.Column="0" Text="Sunrise" Foreground="Gray" Width="70"/>
-                    <TextBlock Grid.Column="1" Text="{Binding Sunrise}" Foreground="#00ff88" FontFamily="Courier New"/>
+                    <TextBlock Grid.Column="0" Text="Sunrise" Foreground="{DynamicResource ThemeSubtext}" Width="70"/>
+                    <TextBlock Grid.Column="1" Text="{Binding Sunrise}" Foreground="{DynamicResource ThemeSuccess}" FontFamily="Courier New"/>
                 </Grid>
                 <Grid ColumnDefinitions="Auto,*">
-                    <TextBlock Grid.Column="0" Text="Sunset" Foreground="Gray" Width="70"/>
-                    <TextBlock Grid.Column="1" Text="{Binding Sunset}" Foreground="#00ff88" FontFamily="Courier New"/>
+                    <TextBlock Grid.Column="0" Text="Sunset" Foreground="{DynamicResource ThemeSubtext}" Width="70"/>
+                    <TextBlock Grid.Column="1" Text="{Binding Sunset}" Foreground="{DynamicResource ThemeSuccess}" FontFamily="Courier New"/>
                 </Grid>
             </StackPanel>
         </Border>
@@ -30,15 +30,15 @@
         <Border CornerRadius="6" Padding="12">
             <Border.Styles>
                 <Style Selector="Border">
-                    <Setter Property="Background" Value="#0d0d0d"/>
+                    <Setter Property="Background" Value="{DynamicResource ThemePanel}"/>
                 </Style>
             </Border.Styles>
-            <TextBlock Text="{Binding StatusText}" Foreground="#ffcc00" FontWeight="Bold" TextWrapping="Wrap"/>
+            <TextBlock Text="{Binding StatusText}" Foreground="{DynamicResource ThemeAccentText}" FontWeight="Bold" TextWrapping="Wrap"/>
         </Border>
 
-        <TextBlock Text="{Binding Note}" Foreground="Gray" FontSize="11" TextWrapping="Wrap"/>
+        <TextBlock Text="{Binding Note}" Foreground="{DynamicResource ThemeSubtext}" FontSize="11" TextWrapping="Wrap"/>
 
         <Button Content="Refresh" Command="{Binding RefreshCommand}"
-                HorizontalAlignment="Left" Background="#2a2a2a" Foreground="White" Padding="12,6"/>
+                HorizontalAlignment="Left" Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="12,6"/>
     </StackPanel>
 </Window>

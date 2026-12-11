@@ -8,56 +8,56 @@
         x:DataType="vm:PskDecodeViewModel"
         Title="PSK31 Decode"
         Width="680" Height="520"
-        Background="#1a1a1a">
+        Background="{DynamicResource ThemeBg}">
 
     <Grid RowDefinitions="Auto,*,Auto,Auto" Margin="16">
 
         <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8" Margin="0,0,0,10">
             <Button Content="Start" Command="{Binding StartReceiveCommand}"
                     IsEnabled="{Binding !IsReceiving}"
-                    Background="#2a2a2a" Foreground="White" Padding="12,6">
+                    Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="12,6">
                 <Button.Styles>
                     <Style Selector="Button:pointerover /template/ ContentPresenter">
-                        <Setter Property="Background" Value="#00ff88"/>
-                        <Setter Property="TextBlock.Foreground" Value="Black"/>
+                        <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                        <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                     </Style>
                 </Button.Styles>
             </Button>
             <Button Content="Stop" Command="{Binding StopReceiveCommand}"
                     IsEnabled="{Binding IsReceiving}"
-                    Background="#5a2a2a" Foreground="White" Padding="12,6">
+                    Background="{DynamicResource ThemeDanger}" Foreground="{DynamicResource ThemeText}" Padding="12,6">
                 <Button.Styles>
                     <Style Selector="Button:pointerover /template/ ContentPresenter">
-                        <Setter Property="Background" Value="Red"/>
-                        <Setter Property="TextBlock.Foreground" Value="White"/>
+                        <Setter Property="Background" Value="{DynamicResource ThemeDanger}"/>
+                        <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnDanger}"/>
                     </Style>
                 </Button.Styles>
             </Button>
             <Button Content="Clear" Command="{Binding ClearCommand}"
-                    Background="#2a2a2a" Foreground="White" Padding="12,6"/>
+                    Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="12,6"/>
             <Button Content="Save…" Command="{Binding SaveCommand}"
-                    Background="#2a2a2a" Foreground="White" Padding="12,6"
+                    Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="12,6"
                     ToolTip.Tip="Save the decoded text to a file you can open and print."/>
 
-            <TextBlock Text="Mode" Foreground="Gray" VerticalAlignment="Center" Margin="10,0,0,0"/>
+            <TextBlock Text="Mode" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center" Margin="10,0,0,0"/>
             <ComboBox ItemsSource="{Binding Speeds}" SelectedItem="{Binding SelectedSpeed}"
                       Width="100" IsEnabled="{Binding !IsReceiving}"
                       ToolTip.Tip="PSK31 (standard), PSK63/PSK125 (faster but wider, need a stronger signal), or QPSK31 (error-corrected — copies better in noise, but sideband-sensitive). Set before Start."/>
 
-            <TextBlock Text="Center" Foreground="Gray" VerticalAlignment="Center" Margin="10,0,0,0"/>
+            <TextBlock Text="Center" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center" Margin="10,0,0,0"/>
             <NumericUpDown Value="{Binding CenterHz}" Minimum="300" Maximum="3000" Increment="10"
                            FormatString="0" Width="110"
                            IsEnabled="{Binding !IsReceiving}"
                            ToolTip.Tip="The audio tone (Hz) the decoder listens on. Set it to where the signal sits; the AFC fine-tracks a few Hz around it."/>
-            <TextBlock Text="Hz" Foreground="Gray" VerticalAlignment="Center"/>
+            <TextBlock Text="Hz" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center"/>
 
-            <TextBlock Text="{Binding TuningHint}" Foreground="#00ff88"
+            <TextBlock Text="{Binding TuningHint}" Foreground="{DynamicResource ThemeSuccess}"
                        VerticalAlignment="Center" FontSize="12" Margin="12,0,0,0"/>
         </StackPanel>
 
-        <Border Grid.Row="1" Background="#0d0d0d" CornerRadius="6" Padding="10">
+        <Border Grid.Row="1" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="10">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
-                <TextBlock Text="{Binding DecodedText}" Foreground="#e0e0e0"
+                <TextBlock Text="{Binding DecodedText}" Foreground="{DynamicResource ThemeText}"
                            FontFamily="Courier New" FontSize="18" TextWrapping="Wrap"/>
             </ScrollViewer>
         </Border>
@@ -65,19 +65,19 @@
         <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8" Margin="0,10,0,0">
             <TextBox Text="{Binding SendText}" Width="380" PlaceholderText="Type to transmit (PSK31)"/>
             <Button Content="Send" Command="{Binding SendCommand}"
-                    Background="#243b5a" Foreground="White" Padding="14,6" FontWeight="Bold">
+                    Background="{DynamicResource ThemeAccent}" Foreground="{DynamicResource ThemeText}" Padding="14,6" FontWeight="Bold">
                 <Button.Styles>
                     <Style Selector="Button:pointerover /template/ ContentPresenter">
-                        <Setter Property="Background" Value="#3a6ea5"/>
+                        <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
                     </Style>
                 </Button.Styles>
             </Button>
             <Button Content="Calibrate Drive…" Command="{Binding OpenDriveCalibrationCommand}"
-                    Background="#2a2a2a" Foreground="White" Padding="12,6"
+                    Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="12,6"
                     ToolTip.Tip="Auto-set the transmit audio drive so the radio's ALC reads clean. Keys the radio with a test tone — use a dummy load."/>
         </StackPanel>
 
-        <TextBlock Grid.Row="3" Text="{Binding Status}" Foreground="#00ff88" FontSize="12"
+        <TextBlock Grid.Row="3" Text="{Binding Status}" Foreground="{DynamicResource ThemeSuccess}" FontSize="12"
                    TextWrapping="Wrap" Margin="0,10,0,0"/>
     </Grid>
 </Window>

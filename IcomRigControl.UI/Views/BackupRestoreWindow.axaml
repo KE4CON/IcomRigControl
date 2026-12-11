@@ -8,29 +8,29 @@
         x:DataType="vm:BackupRestoreViewModel"
         Title="Backup and Restore"
         Width="600" Height="560"
-        Background="#1a1a1a">
+        Background="{DynamicResource ThemeBg}">
 
     <Window.Styles>
         <!-- One shared ToggleButton look, so every category/overwrite toggle carries the
              full three-selector style set (CLAUDE.md ToggleButton rule). -->
         <Style Selector="ToggleButton">
-            <Setter Property="Background" Value="#2a2a2a"/>
-            <Setter Property="Foreground" Value="#e0e0e0"/>
+            <Setter Property="Background" Value="{DynamicResource ThemeButton}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeButtonText}"/>
             <Setter Property="Padding" Value="10,6"/>
             <Setter Property="Margin" Value="0,0,8,8"/>
             <Setter Property="CornerRadius" Value="4"/>
         </Style>
         <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="#3a3a3a"/>
-            <Setter Property="TextBlock.Foreground" Value="White"/>
+            <Setter Property="Background" Value="{DynamicResource ThemeButton}"/>
+            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeButtonText}"/>
         </Style>
         <Style Selector="ToggleButton:checked /template/ ContentPresenter">
-            <Setter Property="Background" Value="#243b5a"/>
-            <Setter Property="TextBlock.Foreground" Value="White"/>
+            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
         </Style>
         <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="#3a6ea5"/>
-            <Setter Property="TextBlock.Foreground" Value="White"/>
+            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
         </Style>
     </Window.Styles>
 
@@ -38,14 +38,14 @@
         <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,*" Margin="16">
 
             <TextBlock Grid.Row="0" Text="Backup and Restore"
-                       Foreground="#88ccff" FontSize="16" FontWeight="Bold"/>
+                       Foreground="{DynamicResource ThemeAccentText}" FontSize="16" FontWeight="Bold"/>
             <TextBlock Grid.Row="1" Text="{Binding DataFolder, StringFormat='Data folder: {0}'}"
-                       Foreground="Gray" FontSize="11" TextWrapping="Wrap" Margin="0,2,0,12"/>
+                       Foreground="{DynamicResource ThemeSubtext}" FontSize="11" TextWrapping="Wrap" Margin="0,2,0,12"/>
 
             <!-- What to include -->
-            <Border Grid.Row="2" Background="#0d0d0d" CornerRadius="6" Padding="12" Margin="0,0,0,12">
+            <Border Grid.Row="2" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12" Margin="0,0,0,12">
                 <StackPanel Spacing="4">
-                    <TextBlock Text="What to include" Foreground="#88ccff" FontWeight="Bold" Margin="0,0,0,6"/>
+                    <TextBlock Text="What to include" Foreground="{DynamicResource ThemeAccentText}" FontWeight="Bold" Margin="0,0,0,6"/>
                     <WrapPanel>
                         <ToggleButton Content="Settings" IsChecked="{Binding IncludeSettings}"
                                       ToolTip.Tip="settings.json — all your preferences. May contain saved passwords/tokens."/>
@@ -59,22 +59,22 @@
                                       ToolTip.Tip="Band-DVR recordings and per-QSO audio clips. These can be very large, so this is off by default."/>
                     </WrapPanel>
                     <TextBlock Text="Tip: a backup that includes Settings can contain saved passwords. Keep that backup file private — don't post it online."
-                               Foreground="#d0a000" FontSize="11" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                               Foreground="{DynamicResource ThemeAccentText}" FontSize="11" TextWrapping="Wrap" Margin="0,4,0,0"/>
                 </StackPanel>
             </Border>
 
             <!-- Create backup -->
-            <Border Grid.Row="3" Background="#0d0d0d" CornerRadius="6" Padding="12" Margin="0,0,0,12">
+            <Border Grid.Row="3" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12" Margin="0,0,0,12">
                 <StackPanel Spacing="6">
-                    <TextBlock Text="Create a backup" Foreground="#88ccff" FontWeight="Bold"/>
+                    <TextBlock Text="Create a backup" Foreground="{DynamicResource ThemeAccentText}" FontWeight="Bold"/>
                     <TextBlock Text="Saves the ticked items above into one ZIP file. Choose where to put it (a USB stick, a cloud-synced folder, or another drive is ideal)."
-                               Foreground="#b0b0b0" FontSize="12" TextWrapping="Wrap"/>
+                               Foreground="{DynamicResource ThemeSubtext}" FontSize="12" TextWrapping="Wrap"/>
                     <Button Content="Create Backup…" Click="OnCreateBackupClick"
                             IsEnabled="{Binding !IsBusy}" HorizontalAlignment="Left"
-                            Background="#243b5a" Foreground="White" Padding="14,6" FontWeight="Bold">
+                            Background="{DynamicResource ThemeAccent}" Foreground="{DynamicResource ThemeText}" Padding="14,6" FontWeight="Bold">
                         <Button.Styles>
                             <Style Selector="Button:pointerover /template/ ContentPresenter">
-                                <Setter Property="Background" Value="#3a6ea5"/>
+                                <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
                             </Style>
                         </Button.Styles>
                     </Button>
@@ -82,29 +82,29 @@
             </Border>
 
             <!-- Restore -->
-            <Border Grid.Row="4" Background="#0d0d0d" CornerRadius="6" Padding="12" Margin="0,0,0,12">
+            <Border Grid.Row="4" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12" Margin="0,0,0,12">
                 <StackPanel Spacing="6">
-                    <TextBlock Text="Restore from a backup" Foreground="#88ccff" FontWeight="Bold"/>
+                    <TextBlock Text="Restore from a backup" Foreground="{DynamicResource ThemeAccentText}" FontWeight="Bold"/>
                     <TextBlock Text="Brings back the ticked items above from a backup ZIP. By default your current files are kept and only missing ones are added."
-                               Foreground="#b0b0b0" FontSize="12" TextWrapping="Wrap"/>
+                               Foreground="{DynamicResource ThemeSubtext}" FontSize="12" TextWrapping="Wrap"/>
                     <ToggleButton Content="Overwrite my current files" IsChecked="{Binding OverwriteOnRestore}"
                                   HorizontalAlignment="Left"
                                   ToolTip.Tip="On: files in the backup replace the ones you have now (a full restore). Off: your existing files are kept; only missing files are added (a safe merge)."/>
                     <TextBlock Text="Overwrite replaces your current files with the backup's versions. Leave it off if you only want to fill in what's missing."
-                               Foreground="#d0a000" FontSize="11" TextWrapping="Wrap"/>
+                               Foreground="{DynamicResource ThemeAccentText}" FontSize="11" TextWrapping="Wrap"/>
                     <Button Content="Restore from Backup…" Click="OnRestoreClick"
                             IsEnabled="{Binding !IsBusy}" HorizontalAlignment="Left"
-                            Background="#2a2a2a" Foreground="White" Padding="14,6">
+                            Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="14,6">
                         <Button.Styles>
                             <Style Selector="Button:pointerover /template/ ContentPresenter">
-                                <Setter Property="Background" Value="#3a3a3a"/>
+                                <Setter Property="Background" Value="{DynamicResource ThemeButton}"/>
                             </Style>
                         </Button.Styles>
                     </Button>
                 </StackPanel>
             </Border>
 
-            <TextBlock Grid.Row="5" Text="{Binding Status}" Foreground="#00ff88" FontSize="12"
+            <TextBlock Grid.Row="5" Text="{Binding Status}" Foreground="{DynamicResource ThemeSuccess}" FontSize="12"
                        TextWrapping="Wrap" Margin="0,4,0,0"/>
         </Grid>
     </ScrollViewer>

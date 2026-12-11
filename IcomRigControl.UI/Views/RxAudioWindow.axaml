@@ -8,7 +8,7 @@
         x:DataType="vm:RxAudioViewModel"
         Title="RX Audio — EQ &amp; Notch"
         Width="560" Height="520"
-        Background="#1a1a1a">
+        Background="{DynamicResource ThemeBg}">
 
     <Grid RowDefinitions="Auto,Auto,Auto,Auto,*,Auto" Margin="16">
 
@@ -16,24 +16,24 @@
         <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
             <Button Content="Start" Command="{Binding StartCommand}"
                     IsEnabled="{Binding !IsRunning}"
-                    Background="#243b5a" Foreground="White" Padding="14,6" FontWeight="Bold">
+                    Background="{DynamicResource ThemeAccent}" Foreground="{DynamicResource ThemeText}" Padding="14,6" FontWeight="Bold">
                 <Button.Styles>
                     <Style Selector="Button:pointerover /template/ ContentPresenter">
-                        <Setter Property="Background" Value="#3a6ea5"/>
+                        <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
                     </Style>
                 </Button.Styles>
             </Button>
             <Button Content="Stop" Command="{Binding StopCommand}"
                     IsEnabled="{Binding IsRunning}"
-                    Background="#2a2a2a" Foreground="White" Padding="14,6"/>
+                    Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="14,6"/>
             <Button Content="Flatten EQ" Command="{Binding FlattenCommand}"
-                    Background="#2a2a2a" Foreground="White" Padding="14,6"
+                    Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="14,6"
                     ToolTip.Tip="Set all three tone sliders back to 0 dB (flat)."/>
         </StackPanel>
 
         <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" Margin="0,10,0,0"
                     VerticalAlignment="Center">
-            <TextBlock Text="Radio audio input" Foreground="Gray" VerticalAlignment="Center"/>
+            <TextBlock Text="Radio audio input" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center"/>
             <ComboBox ItemsSource="{Binding CaptureDevices}"
                       SelectedItem="{Binding SelectedCaptureDevice}"
                       IsEnabled="{Binding !IsRunning}" MinWidth="260"
@@ -42,64 +42,64 @@
         </StackPanel>
 
         <!-- Three-band equalizer -->
-        <Border Grid.Row="2" Background="#222" CornerRadius="6" Padding="12" Margin="0,14,0,0">
+        <Border Grid.Row="2" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12" Margin="0,14,0,0">
             <StackPanel Spacing="10">
-                <TextBlock Text="Tone (equalizer)" Foreground="#9fd0ff" FontWeight="Bold"/>
+                <TextBlock Text="Tone (equalizer)" Foreground="{DynamicResource ThemeAccentText}" FontWeight="Bold"/>
 
                 <Grid ColumnDefinitions="90,*,56">
-                    <TextBlock Grid.Column="0" Text="Low" Foreground="White" VerticalAlignment="Center"
+                    <TextBlock Grid.Column="0" Text="Low" Foreground="{DynamicResource ThemeText}" VerticalAlignment="Center"
                                ToolTip.Tip="Boost or cut the low end (~300 Hz) — warmth/rumble."/>
                     <Slider Grid.Column="1" Minimum="-12" Maximum="12" Value="{Binding LowDb}" TickFrequency="3"/>
                     <TextBlock Grid.Column="2" Text="{Binding LowDb, StringFormat='{}{0:+0;-0;0} dB'}"
-                               Foreground="Gray" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+                               Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center" HorizontalAlignment="Right"/>
                 </Grid>
 
                 <Grid ColumnDefinitions="90,*,56">
-                    <TextBlock Grid.Column="0" Text="Mid" Foreground="White" VerticalAlignment="Center"
+                    <TextBlock Grid.Column="0" Text="Mid" Foreground="{DynamicResource ThemeText}" VerticalAlignment="Center"
                                ToolTip.Tip="Boost or cut the midrange (~1 kHz) — speech presence."/>
                     <Slider Grid.Column="1" Minimum="-12" Maximum="12" Value="{Binding MidDb}" TickFrequency="3"/>
                     <TextBlock Grid.Column="2" Text="{Binding MidDb, StringFormat='{}{0:+0;-0;0} dB'}"
-                               Foreground="Gray" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+                               Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center" HorizontalAlignment="Right"/>
                 </Grid>
 
                 <Grid ColumnDefinitions="90,*,56">
-                    <TextBlock Grid.Column="0" Text="High" Foreground="White" VerticalAlignment="Center"
+                    <TextBlock Grid.Column="0" Text="High" Foreground="{DynamicResource ThemeText}" VerticalAlignment="Center"
                                ToolTip.Tip="Boost or cut the high end (~2.4 kHz) — crispness/hiss."/>
                     <Slider Grid.Column="1" Minimum="-12" Maximum="12" Value="{Binding HighDb}" TickFrequency="3"/>
                     <TextBlock Grid.Column="2" Text="{Binding HighDb, StringFormat='{}{0:+0;-0;0} dB'}"
-                               Foreground="Gray" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+                               Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center" HorizontalAlignment="Right"/>
                 </Grid>
             </StackPanel>
         </Border>
 
         <!-- Notch -->
-        <Border Grid.Row="3" Background="#222" CornerRadius="6" Padding="12" Margin="0,12,0,0">
+        <Border Grid.Row="3" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12" Margin="0,12,0,0">
             <StackPanel Spacing="10">
-                <TextBlock Text="Notch (kill a whistle)" Foreground="#9fd0ff" FontWeight="Bold"/>
+                <TextBlock Text="Notch (kill a whistle)" Foreground="{DynamicResource ThemeAccentText}" FontWeight="Bold"/>
                 <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
                     <ToggleButton Content="Notch on" IsChecked="{Binding NotchEnabled}"
-                                  Foreground="White" Padding="12,6"
+                                  Foreground="{DynamicResource ThemeText}" Padding="12,6"
                                   ToolTip.Tip="Remove a single steady tone (a heterodyne or tuning whistle) from the audio."/>
                     <ToggleButton Content="Auto" IsChecked="{Binding NotchAuto}"
-                                  IsEnabled="{Binding NotchEnabled}" Foreground="White" Padding="12,6"
+                                  IsEnabled="{Binding NotchEnabled}" Foreground="{DynamicResource ThemeText}" Padding="12,6"
                                   ToolTip.Tip="Automatically find the loudest whistle and park the notch on it. Turn off to set the frequency by hand."/>
-                    <TextBlock Text="Frequency (Hz)" Foreground="Gray" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                    <TextBlock Text="Frequency (Hz)" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center" Margin="8,0,0,0"/>
                     <NumericUpDown Value="{Binding NotchHz}" Minimum="100" Maximum="3400" Increment="10"
                                    Width="130"
                                    IsEnabled="{Binding NotchEnabled}"
                                    ToolTip.Tip="The whistle's pitch. With Auto off, set this to the tone you want gone."/>
                 </StackPanel>
-                <TextBlock Text="{Binding NotchReadout}" Foreground="#ffdd55" FontSize="12"/>
+                <TextBlock Text="{Binding NotchReadout}" Foreground="{DynamicResource ThemeAccentText}" FontSize="12"/>
             </StackPanel>
         </Border>
 
         <!-- Spacer / note -->
         <TextBlock Grid.Row="4"
                    Text="This shapes only the audio played to your computer — it does not change the radio's own filters, NR, or notch, and it never transmits. Use it alongside, or instead of, the radio's DSP."
-                   Foreground="Gray" FontSize="11" TextWrapping="Wrap"
+                   Foreground="{DynamicResource ThemeSubtext}" FontSize="11" TextWrapping="Wrap"
                    VerticalAlignment="Bottom" Margin="0,12,0,0"/>
 
-        <TextBlock Grid.Row="5" Text="{Binding Status}" Foreground="#00ff88" FontSize="12"
+        <TextBlock Grid.Row="5" Text="{Binding Status}" Foreground="{DynamicResource ThemeSuccess}" FontSize="12"
                    TextWrapping="Wrap" Margin="0,8,0,0"/>
     </Grid>
 </Window>

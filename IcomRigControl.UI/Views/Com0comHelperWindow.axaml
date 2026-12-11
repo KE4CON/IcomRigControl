@@ -9,131 +9,131 @@
         x:Name="Root"
         Title="CAT Port Sharing (com0com)"
         Width="720" Height="760"
-        Background="#1a1a1a">
+        Background="{DynamicResource ThemeBg}">
 
     <ScrollViewer>
         <StackPanel Margin="16" Spacing="12">
 
-            <TextBlock Text="CAT Port Sharing (com0com)" Foreground="White"
+            <TextBlock Text="CAT Port Sharing (com0com)" Foreground="{DynamicResource ThemeText}"
                        FontWeight="Bold" FontSize="20"/>
 
             <!-- Cross-platform notice (shown on macOS / Linux instead of the Windows setup) -->
-            <Border Background="#2a2010" CornerRadius="6" Padding="12" IsVisible="{Binding IsNotWindows}">
-                <TextBlock Text="{Binding CrossPlatformNote}" Foreground="#ffd27f" TextWrapping="Wrap"/>
+            <Border Background="{DynamicResource ThemeWarningPanel}" CornerRadius="6" Padding="12" IsVisible="{Binding IsNotWindows}">
+                <TextBlock Text="{Binding CrossPlatformNote}" Foreground="{DynamicResource ThemeAccentText}" TextWrapping="Wrap"/>
             </Border>
 
             <!-- Windows setup -->
             <StackPanel Spacing="12" IsVisible="{Binding IsWindows}">
 
-                <Border Background="#0d2a1a" CornerRadius="6" Padding="12">
+                <Border Background="{DynamicResource ThemeSuccessPanel}" CornerRadius="6" Padding="12">
                     <StackPanel Spacing="6">
-                        <TextBlock Foreground="#88ccff" TextWrapping="Wrap"
+                        <TextBlock Foreground="{DynamicResource ThemeAccentText}" TextWrapping="Wrap"
                                    Text="Most programs should use the Rig Server instead (REMOTE &#x2192; Rig Server) &#x2014; it is cleaner and needs no virtual COM ports. Use com0com only for programs that can ONLY talk to a serial port and cannot use Hamlib NET rigctld (mainly Ham Radio Deluxe's Rig Control, DM780, and Satellite)."/>
-                        <TextBlock Foreground="#b0b0b0" FontSize="12" TextWrapping="Wrap"
+                        <TextBlock Foreground="{DynamicResource ThemeSubtext}" FontSize="12" TextWrapping="Wrap"
                                    Text="This tool only writes the exact commands and scripts for you. You install com0com yourself (choose the SIGNED version from SourceForge), then run the install script ONCE as Administrator and the startup script each time Windows starts."/>
                     </StackPanel>
                 </Border>
 
                 <!-- Executable paths -->
-                <Border Background="#0d0d0d" CornerRadius="6" Padding="12">
+                <Border Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12">
                     <StackPanel Spacing="8">
-                        <TextBlock Text="Step 1 &#x2014; com0com / hub4com programs" Foreground="White" FontWeight="Bold"/>
+                        <TextBlock Text="Step 1 &#x2014; com0com / hub4com programs" Foreground="{DynamicResource ThemeText}" FontWeight="Bold"/>
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <TextBlock Text="setupc.exe:" Foreground="Gray" Width="90" VerticalAlignment="Center"/>
+                            <TextBlock Text="setupc.exe:" Foreground="{DynamicResource ThemeSubtext}" Width="90" VerticalAlignment="Center"/>
                             <TextBox Text="{Binding SetupcPath}" Width="440"
                                      PlaceholderText="auto-detected, or paste the full path"/>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <TextBlock Text="hub4com.exe:" Foreground="Gray" Width="90" VerticalAlignment="Center"/>
+                            <TextBlock Text="hub4com.exe:" Foreground="{DynamicResource ThemeSubtext}" Width="90" VerticalAlignment="Center"/>
                             <TextBox Text="{Binding Hub4comPath}" Width="440"
                                      PlaceholderText="auto-detected, or paste the full path"/>
                             <Button Content="Re-detect" Command="{Binding RedetectCommand}"
-                                    Background="#2a2a2a" Foreground="White" Padding="10,4"/>
+                                    Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="10,4"/>
                         </StackPanel>
-                        <TextBlock Text="{Binding DetectionStatus}" Foreground="#00ff88" FontSize="12" TextWrapping="Wrap"/>
+                        <TextBlock Text="{Binding DetectionStatus}" Foreground="{DynamicResource ThemeSuccess}" FontSize="12" TextWrapping="Wrap"/>
                     </StackPanel>
                 </Border>
 
                 <!-- Radio port + baud -->
-                <Border Background="#0d0d0d" CornerRadius="6" Padding="12">
+                <Border Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12">
                     <StackPanel Spacing="8">
-                        <TextBlock Text="Step 2 &#x2014; your radio's CAT port" Foreground="White" FontWeight="Bold"/>
+                        <TextBlock Text="Step 2 &#x2014; your radio's CAT port" Foreground="{DynamicResource ThemeText}" FontWeight="Bold"/>
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <TextBlock Text="Radio CAT port:" Foreground="Gray" Width="110" VerticalAlignment="Center"/>
+                            <TextBlock Text="Radio CAT port:" Foreground="{DynamicResource ThemeSubtext}" Width="110" VerticalAlignment="Center"/>
                             <TextBox Text="{Binding RealPort}" Width="120" PlaceholderText="e.g. COM5"/>
-                            <TextBlock Text="Baud:" Foreground="Gray" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                            <TextBlock Text="Baud:" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center" Margin="12,0,0,0"/>
                             <NumericUpDown Value="{Binding Baud}" Minimum="300" Maximum="921600" Increment="1200"
                                            FormatString="0" Width="150"/>
                         </StackPanel>
-                        <TextBlock Foreground="#b0b0b0" FontSize="12" TextWrapping="Wrap"
+                        <TextBlock Foreground="{DynamicResource ThemeSubtext}" FontSize="12" TextWrapping="Wrap"
                                    Text="Use the COM port Windows assigned to the radio (Device Manager), and the baud that matches the radio's CI-V setting (Menu &#x2192; Set &#x2192; Connectors &#x2192; CI-V)."/>
                     </StackPanel>
                 </Border>
 
                 <!-- Program rows -->
-                <Border Background="#0d0d0d" CornerRadius="6" Padding="12">
+                <Border Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12">
                     <StackPanel Spacing="8">
-                        <TextBlock Text="Step 3 &#x2014; one virtual COM port per program" Foreground="White" FontWeight="Bold"/>
+                        <TextBlock Text="Step 3 &#x2014; one virtual COM port per program" Foreground="{DynamicResource ThemeText}" FontWeight="Bold"/>
                         <ItemsControl ItemsSource="{Binding Pairs}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="vm:Com0comPairRow">
                                     <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,6">
                                         <TextBox Text="{Binding ProgramLabel}" Width="320"
                                                  PlaceholderText="program (e.g. Ham Radio Deluxe)"/>
-                                        <TextBlock Text="&#x2192; opens" Foreground="Gray" VerticalAlignment="Center"/>
+                                        <TextBlock Text="&#x2192; opens" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center"/>
                                         <TextBox Text="{Binding VisiblePortName}" Width="90" PlaceholderText="COM14"/>
                                         <Button Content="Remove"
                                                 Command="{Binding #Root.((vm:Com0comHelperViewModel)DataContext).RemovePairCommand}"
                                                 CommandParameter="{Binding}"
-                                                Background="#3a1a1a" Foreground="#ffb0b0" Padding="10,4"/>
+                                                Background="{DynamicResource ThemeDangerPanel}" Foreground="{DynamicResource ThemeDanger}" Padding="10,4"/>
                                     </StackPanel>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
                         <Button Content="Add a program" Command="{Binding AddPairCommand}"
-                                Background="#2a2a2a" Foreground="White" Padding="12,4" HorizontalAlignment="Left"/>
+                                Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="12,4" HorizontalAlignment="Left"/>
                     </StackPanel>
                 </Border>
 
                 <Button Content="Generate the setup scripts" Command="{Binding GenerateCommand}"
-                        Background="#2a3a5a" Foreground="White" Padding="16,8" HorizontalAlignment="Left"
+                        Background="{DynamicResource ThemeAccent}" Foreground="{DynamicResource ThemeText}" Padding="16,8" HorizontalAlignment="Left"
                         FontWeight="Bold">
                     <Button.Styles>
                         <Style Selector="Button:pointerover /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#88ccff"/>
-                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                         </Style>
                     </Button.Styles>
                 </Button>
 
-                <TextBlock Text="{Binding PlanStatus}" Foreground="#00ff88" FontSize="12" TextWrapping="Wrap"/>
+                <TextBlock Text="{Binding PlanStatus}" Foreground="{DynamicResource ThemeSuccess}" FontSize="12" TextWrapping="Wrap"/>
 
                 <!-- Generated output -->
                 <StackPanel Spacing="10" IsVisible="{Binding HasPlan}">
-                    <Border Background="#0d0d0d" CornerRadius="6" Padding="12">
+                    <Border Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12">
                         <StackPanel Spacing="6">
-                            <TextBlock Text="Install script (run ONCE, as Administrator)" Foreground="White" FontWeight="Bold"/>
+                            <TextBlock Text="Install script (run ONCE, as Administrator)" Foreground="{DynamicResource ThemeText}" FontWeight="Bold"/>
                             <TextBox Text="{Binding InstallBatchText}" IsReadOnly="True" AcceptsReturn="True"
                                      FontFamily="Courier New" FontSize="12" Height="120"
                                      TextWrapping="NoWrap" ScrollViewer.HorizontalScrollBarVisibility="Auto"/>
                             <Button Content="Save install script (.bat)&#x2026;" Click="OnSaveInstallClick"
-                                    Background="#2a2a2a" Foreground="White" Padding="12,4" HorizontalAlignment="Left"/>
+                                    Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="12,4" HorizontalAlignment="Left"/>
                         </StackPanel>
                     </Border>
 
-                    <Border Background="#0d0d0d" CornerRadius="6" Padding="12">
+                    <Border Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12">
                         <StackPanel Spacing="6">
                             <TextBlock Text="Startup script (runs the splitter &#x2014; every time Windows starts)"
-                                       Foreground="White" FontWeight="Bold"/>
+                                       Foreground="{DynamicResource ThemeText}" FontWeight="Bold"/>
                             <TextBox Text="{Binding StartupBatchText}" IsReadOnly="True" AcceptsReturn="True"
                                      FontFamily="Courier New" FontSize="12" Height="120"
                                      TextWrapping="NoWrap" ScrollViewer.HorizontalScrollBarVisibility="Auto"/>
                             <Button Content="Save startup script (.bat)&#x2026;" Click="OnSaveStartupClick"
-                                    Background="#2a2a2a" Foreground="White" Padding="12,4" HorizontalAlignment="Left"/>
+                                    Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="12,4" HorizontalAlignment="Left"/>
                         </StackPanel>
                     </Border>
 
-                    <TextBlock Text="{Binding SaveStatus}" Foreground="#00ff88" FontSize="12" TextWrapping="Wrap"/>
+                    <TextBlock Text="{Binding SaveStatus}" Foreground="{DynamicResource ThemeSuccess}" FontSize="12" TextWrapping="Wrap"/>
                 </StackPanel>
 
             </StackPanel>

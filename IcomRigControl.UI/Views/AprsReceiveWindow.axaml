@@ -8,57 +8,57 @@
         x:DataType="vm:AprsReceiveViewModel"
         Title="HF APRS"
         Width="740" Height="640"
-        Background="#1a1a1a">
+        Background="{DynamicResource ThemeBg}">
 
     <Grid RowDefinitions="Auto,*,Auto,Auto" Margin="16">
 
         <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8" Margin="0,0,0,10">
             <Button Content="Start Receive" Command="{Binding StartReceiveCommand}"
                     IsEnabled="{Binding !IsReceiving}"
-                    Background="#2a2a2a" Foreground="White" Padding="12,6">
+                    Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="12,6">
                 <Button.Styles>
                     <Style Selector="Button:pointerover /template/ ContentPresenter">
-                        <Setter Property="Background" Value="#00ff88"/>
-                        <Setter Property="TextBlock.Foreground" Value="Black"/>
+                        <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                        <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                     </Style>
                 </Button.Styles>
             </Button>
             <Button Content="Stop" Command="{Binding StopReceiveCommand}"
                     IsEnabled="{Binding IsReceiving}"
-                    Background="#5a2a2a" Foreground="White" Padding="12,6">
+                    Background="{DynamicResource ThemeDanger}" Foreground="{DynamicResource ThemeText}" Padding="12,6">
                 <Button.Styles>
                     <Style Selector="Button:pointerover /template/ ContentPresenter">
-                        <Setter Property="Background" Value="Red"/>
-                        <Setter Property="TextBlock.Foreground" Value="White"/>
+                        <Setter Property="Background" Value="{DynamicResource ThemeDanger}"/>
+                        <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnDanger}"/>
                     </Style>
                 </Button.Styles>
             </Button>
             <TextBlock Text="HF APRS: 30m 10.1476 MHz / 20m 14.1000 MHz USB (300 baud)."
-                       Foreground="Gray" FontSize="11" VerticalAlignment="Center"/>
+                       Foreground="{DynamicResource ThemeSubtext}" FontSize="11" VerticalAlignment="Center"/>
         </StackPanel>
 
         <!-- Decoded station list -->
         <ScrollViewer Grid.Row="1">
             <StackPanel>
-                <Grid ColumnDefinitions="70,120,150,*,80" Background="#2a2a2a" Margin="0,0,0,2">
-                    <TextBlock Grid.Column="0" Text="Heard" Foreground="White" FontWeight="Bold" Padding="6,6"/>
-                    <TextBlock Grid.Column="1" Text="Station" Foreground="White" FontWeight="Bold" Padding="6,6"/>
-                    <TextBlock Grid.Column="2" Text="Position" Foreground="White" FontWeight="Bold" Padding="6,6"/>
-                    <TextBlock Grid.Column="3" Text="Info / Comment" Foreground="White" FontWeight="Bold" Padding="6,6"/>
+                <Grid ColumnDefinitions="70,120,150,*,80" Background="{DynamicResource ThemeButton}" Margin="0,0,0,2">
+                    <TextBlock Grid.Column="0" Text="Heard" Foreground="{DynamicResource ThemeText}" FontWeight="Bold" Padding="6,6"/>
+                    <TextBlock Grid.Column="1" Text="Station" Foreground="{DynamicResource ThemeText}" FontWeight="Bold" Padding="6,6"/>
+                    <TextBlock Grid.Column="2" Text="Position" Foreground="{DynamicResource ThemeText}" FontWeight="Bold" Padding="6,6"/>
+                    <TextBlock Grid.Column="3" Text="Info / Comment" Foreground="{DynamicResource ThemeText}" FontWeight="Bold" Padding="6,6"/>
                     <TextBlock Grid.Column="4" Text="" Padding="6,6"/>
                 </Grid>
                 <ItemsControl ItemsSource="{Binding Stations}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <Grid ColumnDefinitions="70,120,150,*,80" Background="#0d0d0d" Margin="0,0,0,1">
-                                <TextBlock Grid.Column="0" Text="{Binding LastHeard}" Foreground="Gray" Padding="6,5" FontFamily="Courier New"/>
-                                <TextBlock Grid.Column="1" Text="{Binding Callsign}" Foreground="#00ff88" FontWeight="Bold" Padding="6,5" FontFamily="Courier New"/>
-                                <TextBlock Grid.Column="2" Text="{Binding Position}" Foreground="#88ccff" Padding="6,5" FontFamily="Courier New"/>
-                                <TextBlock Grid.Column="3" Text="{Binding Info}" Foreground="White" Padding="6,5" TextTrimming="CharacterEllipsis"/>
+                            <Grid ColumnDefinitions="70,120,150,*,80" Background="{DynamicResource ThemePanel}" Margin="0,0,0,1">
+                                <TextBlock Grid.Column="0" Text="{Binding LastHeard}" Foreground="{DynamicResource ThemeSubtext}" Padding="6,5" FontFamily="Courier New"/>
+                                <TextBlock Grid.Column="1" Text="{Binding Callsign}" Foreground="{DynamicResource ThemeSuccess}" FontWeight="Bold" Padding="6,5" FontFamily="Courier New"/>
+                                <TextBlock Grid.Column="2" Text="{Binding Position}" Foreground="{DynamicResource ThemeAccentText}" Padding="6,5" FontFamily="Courier New"/>
+                                <TextBlock Grid.Column="3" Text="{Binding Info}" Foreground="{DynamicResource ThemeText}" Padding="6,5" TextTrimming="CharacterEllipsis"/>
                                 <Button Grid.Column="4" Content="aprs.fi"
                                         Command="{Binding $parent[ItemsControl].((vm:AprsReceiveViewModel)DataContext).OpenInAprsFiCommand}"
                                         CommandParameter="{Binding}"
-                                        Background="#2a2a2a" Foreground="White" Margin="4,2" HorizontalAlignment="Stretch"/>
+                                        Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Margin="4,2" HorizontalAlignment="Stretch"/>
                             </Grid>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
@@ -67,16 +67,16 @@
         </ScrollViewer>
 
         <!-- Messages -->
-        <Border Grid.Row="2" Background="#0d0d0d" CornerRadius="6" Padding="10" Margin="0,10,0,0">
+        <Border Grid.Row="2" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="10" Margin="0,10,0,0">
             <StackPanel Spacing="6">
-                <TextBlock Text="Messages" Foreground="#88ccff" FontSize="13" FontWeight="Bold"/>
+                <TextBlock Text="Messages" Foreground="{DynamicResource ThemeAccentText}" FontSize="13" FontWeight="Bold"/>
                 <ItemsControl ItemsSource="{Binding Messages}" MaxHeight="120">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
                             <TextBlock Padding="0,2" TextWrapping="Wrap">
-                                <Run Text="{Binding Time}" Foreground="Gray" FontFamily="Courier New"/>
-                                <Run Text="{Binding From}" Foreground="#00ff88" FontWeight="Bold"/>
-                                <Run Text="{Binding Text}" Foreground="White"/>
+                                <Run Text="{Binding Time}" Foreground="{DynamicResource ThemeSubtext}" FontFamily="Courier New"/>
+                                <Run Text="{Binding From}" Foreground="{DynamicResource ThemeSuccess}" FontWeight="Bold"/>
+                                <Run Text="{Binding Text}" Foreground="{DynamicResource ThemeText}"/>
                             </TextBlock>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
@@ -85,11 +85,11 @@
                     <TextBox Text="{Binding MessageToCall}" Width="110" PlaceholderText="To (call)"/>
                     <TextBox Text="{Binding MessageText}" Width="300" PlaceholderText="Message text"/>
                     <Button Content="Send" Command="{Binding SendMessageCommand}"
-                            Background="#2a2a2a" Foreground="White" Padding="12,6">
+                            Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="12,6">
                         <Button.Styles>
                             <Style Selector="Button:pointerover /template/ ContentPresenter">
-                                <Setter Property="Background" Value="#00ff88"/>
-                                <Setter Property="TextBlock.Foreground" Value="Black"/>
+                                <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                                <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                             </Style>
                         </Button.Styles>
                     </Button>
@@ -98,20 +98,20 @@
                                   ToolTip.Tip="Automatically reply with an ACK when someone sends you a numbered message.">
                         <ToggleButton.Styles>
                             <Style Selector="ToggleButton">
-                                <Setter Property="Background" Value="#2a2a2a"/>
-                                <Setter Property="Foreground" Value="White"/>
+                                <Setter Property="Background" Value="{DynamicResource ThemeButton}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource ThemeButtonText}"/>
                                 <Setter Property="Padding" Value="10,6"/>
                             </Style>
                             <Style Selector="ToggleButton:checked /template/ ContentPresenter">
-                                <Setter Property="Background" Value="#00ff88"/>
-                                <Setter Property="TextBlock.Foreground" Value="Black"/>
+                                <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                                <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                             </Style>
                             <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
-                                <Setter Property="Background" Value="#3a3a3a"/>
+                                <Setter Property="Background" Value="{DynamicResource ThemeButton}"/>
                             </Style>
                             <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
-                                <Setter Property="Background" Value="#33ffa2"/>
-                                <Setter Property="TextBlock.Foreground" Value="Black"/>
+                                <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                                <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                             </Style>
                         </ToggleButton.Styles>
                     </ToggleButton>
@@ -119,7 +119,7 @@
             </StackPanel>
         </Border>
 
-        <TextBlock Grid.Row="3" Text="{Binding Status}" Foreground="#00ff88" FontSize="12"
+        <TextBlock Grid.Row="3" Text="{Binding Status}" Foreground="{DynamicResource ThemeSuccess}" FontSize="12"
                    TextWrapping="Wrap" Margin="0,10,0,0"/>
     </Grid>
 </Window>

@@ -8,10 +8,10 @@
         x:DataType="vm:RadioMenuViewModel"
         Title="Radio Menu"
         Width="640" Height="720"
-        Background="#000000">
+        Background="{DynamicResource ThemeBg}">
 
-    <!-- Black background + white lettering to match the radio's own SET-menu screen. Colors are
-         fixed here (not theme brushes) so the screen looks like the rig regardless of app theme. -->
+    <!-- Follows the app theme (DynamicResource brushes) like every other window, so the whole
+         app is visually consistent. The category bars + item editors use the themed palette. -->
 
     <Window.Resources>
         <vm:RadioMenuOnOffConverter x:Key="OnOff"/>
@@ -20,8 +20,8 @@
     <Window.Styles>
         <!-- Tappable category header bar. -->
         <Style Selector="Button.cat">
-            <Setter Property="Background" Value="#141414"/>
-            <Setter Property="BorderBrush" Value="#2a2a2a"/>
+            <Setter Property="Background" Value="{DynamicResource ThemePanel}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemePanelBorder}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="CornerRadius" Value="4"/>
             <Setter Property="Padding" Value="10,8"/>
@@ -29,29 +29,29 @@
             <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
         </Style>
         <Style Selector="Button.cat:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="#242424"/>
-            <Setter Property="BorderBrush" Value="#3a6ea5"/>
+            <Setter Property="Background" Value="{DynamicResource ThemeButton}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}"/>
         </Style>
 
         <!-- ToggleButton look: full three-selector set (CLAUDE.md ToggleButton rule). -->
         <Style Selector="ToggleButton">
-            <Setter Property="Background" Value="#2a2a2a"/>
-            <Setter Property="Foreground" Value="#e0e0e0"/>
+            <Setter Property="Background" Value="{DynamicResource ThemeButton}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeButtonText}"/>
             <Setter Property="Padding" Value="14,6"/>
             <Setter Property="MinWidth" Value="70"/>
             <Setter Property="CornerRadius" Value="4"/>
         </Style>
         <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="#3a3a3a"/>
-            <Setter Property="TextBlock.Foreground" Value="White"/>
+            <Setter Property="Background" Value="{DynamicResource ThemeButton}"/>
+            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeButtonText}"/>
         </Style>
         <Style Selector="ToggleButton:checked /template/ ContentPresenter">
-            <Setter Property="Background" Value="#243b5a"/>
-            <Setter Property="TextBlock.Foreground" Value="White"/>
+            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
         </Style>
         <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="#3a6ea5"/>
-            <Setter Property="TextBlock.Foreground" Value="White"/>
+            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
         </Style>
     </Window.Styles>
 
@@ -63,7 +63,7 @@
         <!-- On/off → ToggleButton -->
         <DataTemplate DataType="vm:ToggleItemViewModel">
             <Grid ColumnDefinitions="*,Auto" Margin="0,5">
-                <TextBlock Grid.Column="0" Text="{Binding Name}" Foreground="White" VerticalAlignment="Center"/>
+                <TextBlock Grid.Column="0" Text="{Binding Name}" Foreground="{DynamicResource ThemeText}" VerticalAlignment="Center"/>
                 <ToggleButton Grid.Column="1" IsChecked="{Binding IsOn}"
                               Content="{Binding IsOn, Converter={StaticResource OnOff}}"/>
             </Grid>
@@ -72,7 +72,7 @@
         <!-- Choice → ComboBox -->
         <DataTemplate DataType="vm:EnumItemViewModel">
             <Grid ColumnDefinitions="*,Auto" Margin="0,5">
-                <TextBlock Grid.Column="0" Text="{Binding Name}" Foreground="White" VerticalAlignment="Center"/>
+                <TextBlock Grid.Column="0" Text="{Binding Name}" Foreground="{DynamicResource ThemeText}" VerticalAlignment="Center"/>
                 <ComboBox Grid.Column="1" MinWidth="150"
                           ItemsSource="{Binding Options}"
                           SelectedItem="{Binding Selected}"/>
@@ -82,33 +82,33 @@
         <!-- Signed trim (−5…+5) → slider + readout -->
         <DataTemplate DataType="vm:SignedItemViewModel">
             <Grid ColumnDefinitions="*,160,44" Margin="0,5">
-                <TextBlock Grid.Column="0" Text="{Binding Name}" Foreground="White" VerticalAlignment="Center"/>
+                <TextBlock Grid.Column="0" Text="{Binding Name}" Foreground="{DynamicResource ThemeText}" VerticalAlignment="Center"/>
                 <Slider Grid.Column="1" Minimum="{Binding Minimum}" Maximum="{Binding Maximum}"
                         Value="{Binding Value}" TickFrequency="1" IsSnapToTickEnabled="True"
                         VerticalAlignment="Center"/>
                 <TextBlock Grid.Column="2" Text="{Binding ValueText}" VerticalAlignment="Center"
-                           HorizontalAlignment="Right" Foreground="White" FontFamily="Courier New"/>
+                           HorizontalAlignment="Right" Foreground="{DynamicResource ThemeText}" FontFamily="Courier New"/>
             </Grid>
         </DataTemplate>
 
         <!-- Level (0-255) → 0–100% slider + readout -->
         <DataTemplate DataType="vm:LevelItemViewModel">
             <Grid ColumnDefinitions="*,160,44" Margin="0,5">
-                <TextBlock Grid.Column="0" Text="{Binding Name}" Foreground="White" VerticalAlignment="Center"/>
+                <TextBlock Grid.Column="0" Text="{Binding Name}" Foreground="{DynamicResource ThemeText}" VerticalAlignment="Center"/>
                 <Slider Grid.Column="1" Minimum="0" Maximum="100"
                         Value="{Binding Percent}" VerticalAlignment="Center"/>
                 <TextBlock Grid.Column="2" Text="{Binding ValueText}" VerticalAlignment="Center"
-                           HorizontalAlignment="Right" Foreground="White" FontFamily="Courier New"/>
+                           HorizontalAlignment="Right" Foreground="{DynamicResource ThemeText}" FontFamily="Courier New"/>
             </Grid>
         </DataTemplate>
 
         <!-- Pair (two BCD fields in one command: RX HPF/LPF, TX passband edges) → two pickers -->
         <DataTemplate DataType="vm:PairItemViewModel">
             <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto" Margin="0,5">
-                <TextBlock Grid.Column="0" Text="{Binding Name}" Foreground="White" VerticalAlignment="Center"/>
-                <TextBlock Grid.Column="1" Text="{Binding LabelA}" Foreground="#AAAAAA" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                <TextBlock Grid.Column="0" Text="{Binding Name}" Foreground="{DynamicResource ThemeText}" VerticalAlignment="Center"/>
+                <TextBlock Grid.Column="1" Text="{Binding LabelA}" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center" Margin="0,0,5,0"/>
                 <ComboBox Grid.Column="2" MinWidth="110" ItemsSource="{Binding OptionsA}" SelectedItem="{Binding SelectedA}"/>
-                <TextBlock Grid.Column="3" Text="{Binding LabelB}" Foreground="#AAAAAA" VerticalAlignment="Center" Margin="12,0,5,0"/>
+                <TextBlock Grid.Column="3" Text="{Binding LabelB}" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center" Margin="12,0,5,0"/>
                 <ComboBox Grid.Column="4" MinWidth="110" ItemsSource="{Binding OptionsB}" SelectedItem="{Binding SelectedB}"/>
             </Grid>
         </DataTemplate>
@@ -116,7 +116,7 @@
         <!-- Sub-section: an optional sub-header (RX / TX / …) over its items -->
         <DataTemplate DataType="vm:RadioMenuSubsection">
             <StackPanel Margin="0,2,0,6">
-                <TextBlock Text="{Binding Name}" Foreground="#9a9a9a" FontSize="12" FontWeight="SemiBold"
+                <TextBlock Text="{Binding Name}" Foreground="{DynamicResource ThemeSubtext}" FontSize="12" FontWeight="SemiBold"
                            Margin="0,4,0,2" IsVisible="{Binding HasName}"/>
                 <ItemsControl ItemsSource="{Binding Items}"/>
             </StackPanel>
@@ -128,17 +128,17 @@
 
         <!-- Header: title + help + Refresh + status -->
         <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,10">
-            <TextBlock Text="{Binding Title}" FontSize="18" FontWeight="Bold" Foreground="White"/>
+            <TextBlock Text="{Binding Title}" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource ThemeText}"/>
             <TextBlock Text="The radio's own SET menu, in the same groups and order as the rig's screen. Tap a group to open it. Values are read live over the control cable; changing one sends it to the radio immediately."
-                       Foreground="#9a9a9a" TextWrapping="Wrap" FontSize="12"/>
+                       Foreground="{DynamicResource ThemeSubtext}" TextWrapping="Wrap" FontSize="12"/>
             <Grid ColumnDefinitions="*,Auto" Margin="0,4,0,0">
                 <TextBlock Grid.Column="0" Text="{Binding Status}" VerticalAlignment="Center"
-                           Foreground="#9a9a9a" FontSize="12"/>
+                           Foreground="{DynamicResource ThemeSubtext}" FontSize="12"/>
                 <Button Grid.Column="1" Content="Re-read from radio" Command="{Binding RefreshCommand}"
-                        Background="#243b5a" Foreground="White"/>
+                        Background="{DynamicResource ThemeAccent}" Foreground="{DynamicResource ThemeText}"/>
             </Grid>
             <TextBlock Text="{Binding Source, StringFormat='Grounded in: {0}'}"
-                       Foreground="#666" FontSize="11" TextWrapping="Wrap"/>
+                       Foreground="{DynamicResource ThemeMuted}" FontSize="11" TextWrapping="Wrap"/>
         </StackPanel>
 
         <!-- Category groups: tap a header to expand its items -->
@@ -149,11 +149,11 @@
                         <StackPanel Margin="0,0,0,6">
                             <Button Classes="cat" Command="{Binding ToggleCommand}">
                                 <Grid ColumnDefinitions="Auto,*,Auto">
-                                    <TextBlock Grid.Column="0" Text="{Binding HeaderGlyph}" Foreground="#e0b000"
+                                    <TextBlock Grid.Column="0" Text="{Binding HeaderGlyph}" Foreground="{DynamicResource ThemeAccentText}"
                                                FontSize="13" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                                    <TextBlock Grid.Column="1" Text="{Binding Name}" Foreground="White"
+                                    <TextBlock Grid.Column="1" Text="{Binding Name}" Foreground="{DynamicResource ThemeText}"
                                                FontWeight="Bold" VerticalAlignment="Center"/>
-                                    <TextBlock Grid.Column="2" Text="{Binding Count}" Foreground="#777"
+                                    <TextBlock Grid.Column="2" Text="{Binding Count}" Foreground="{DynamicResource ThemeSubtext}"
                                                FontSize="11" VerticalAlignment="Center"/>
                                 </Grid>
                             </Button>

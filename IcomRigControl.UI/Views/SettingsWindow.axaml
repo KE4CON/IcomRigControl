@@ -10,23 +10,23 @@
         Width="520" Height="900"
         MinWidth="380" MinHeight="400"
         WindowStartupLocation="CenterScreen"
-        Background="#1a1a1a">
+        Background="{DynamicResource ThemeBg}">
 
     <DockPanel>
     <!-- Save bar stays pinned to the bottom so it is always reachable, no
          matter how tall the content is or how small the window. -->
-    <Border DockPanel.Dock="Bottom" Background="#111111" Padding="20,12">
+    <Border DockPanel.Dock="Bottom" Background="{DynamicResource ThemePanel}" Padding="20,12">
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="16">
             <Button Content="Save Settings" Command="{Binding SaveSettingsCommand}"
-                    Width="150" Background="#2a2a2a" Foreground="White" Padding="10,8">
+                    Width="150" Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="10,8">
                 <Button.Styles>
                     <Style Selector="Button:pointerover /template/ ContentPresenter">
-                        <Setter Property="Background" Value="#00ff88"/>
-                        <Setter Property="TextBlock.Foreground" Value="Black"/>
+                        <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                        <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                     </Style>
                 </Button.Styles>
             </Button>
-            <TextBlock Text="{Binding StatusMessage}" Foreground="#00ff88" FontSize="12"
+            <TextBlock Text="{Binding StatusMessage}" Foreground="{DynamicResource ThemeSuccess}" FontSize="12"
                        VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="300"/>
         </StackPanel>
     </Border>
@@ -34,18 +34,18 @@
     <ScrollViewer>
     <StackPanel Margin="20" Spacing="16">
 
-        <TextBlock Text="Appearance" Foreground="#88ccff" FontSize="14" FontWeight="Bold"/>
-        <Border Background="#0d0d0d" CornerRadius="6" Padding="12">
+        <TextBlock Text="Appearance" Foreground="{DynamicResource ThemeAccentText}" FontSize="14" FontWeight="Bold"/>
+        <Border Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12">
             <StackPanel Spacing="8">
-                <TextBlock Text="Theme Style" Foreground="Gray" FontSize="11"/>
+                <TextBlock Text="Theme Style" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                 <ComboBox ItemsSource="{Binding AvailableThemeStyles}"
                           SelectedItem="{Binding SelectedThemeStyle}"
                           HorizontalAlignment="Stretch"/>
-                <TextBlock Text="Mode" Foreground="Gray" FontSize="11" Margin="0,8,0,0"/>
+                <TextBlock Text="Mode" Foreground="{DynamicResource ThemeSubtext}" FontSize="11" Margin="0,8,0,0"/>
                 <ComboBox ItemsSource="{Binding AvailableThemeModes}"
                           SelectedItem="{Binding SelectedThemeMode}"
                           HorizontalAlignment="Stretch"/>
-                <TextBlock Text="Accent Color" Foreground="Gray" FontSize="11" Margin="0,8,0,0"/>
+                <TextBlock Text="Accent Color" Foreground="{DynamicResource ThemeSubtext}" FontSize="11" Margin="0,8,0,0"/>
                 <ComboBox ItemsSource="{Binding AvailableAccentColors}"
                           SelectedItem="{Binding SelectedAccentColor}"
                           HorizontalAlignment="Stretch"/>
@@ -53,22 +53,22 @@
                 <!-- Custom LIGHT-mode background: a color wheel. Only affects the
                      page background, and only in Light mode. Off = the style's own
                      light background (warm sand for Soft raised). -->
-                <TextBlock Text="Custom light-mode background" Foreground="Gray" FontSize="11" Margin="0,8,0,0"/>
+                <TextBlock Text="Custom light-mode background" Foreground="{DynamicResource ThemeSubtext}" FontSize="11" Margin="0,8,0,0"/>
                 <ToggleButton IsChecked="{Binding UseCustomLightBackground}"
                               Content="Use my own background color (Light mode)"
                               HorizontalAlignment="Left">
                     <ToggleButton.Styles>
                         <Style Selector="ToggleButton">
-                            <Setter Property="Background" Value="#2a2a2a"/><Setter Property="Foreground" Value="White"/><Setter Property="Padding" Value="8,6"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeButton}"/><Setter Property="Foreground" Value="{DynamicResource ThemeButtonText}"/><Setter Property="Padding" Value="8,6"/>
                         </Style>
                         <Style Selector="ToggleButton:checked /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#00ff88"/><Setter Property="TextBlock.Foreground" Value="Black"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/><Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                         </Style>
                         <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#3a3a3a"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeButton}"/>
                         </Style>
                         <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#33ffa2"/><Setter Property="TextBlock.Foreground" Value="Black"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/><Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                         </Style>
                     </ToggleButton.Styles>
                 </ToggleButton>
@@ -80,57 +80,57 @@
                            HorizontalAlignment="Left"/>
 
                 <TextBlock Text="Choose how the whole app looks. Applies when you click Save Settings. Turn on &quot;Use my own background color&quot; and pick a shade from the wheel to set your own Light-mode page background; it is saved as your default. Note: &quot;Night (red)&quot; stays dim red on black and ignores the mode, accent, and custom background, to protect your night vision."
-                           Foreground="Gray" FontSize="10" TextWrapping="Wrap"/>
+                           Foreground="{DynamicResource ThemeSubtext}" FontSize="10" TextWrapping="Wrap"/>
             </StackPanel>
         </Border>
 
-        <TextBlock Text="My Station" Foreground="#88ccff" FontSize="14" FontWeight="Bold"/>
-        <Border Background="#0d0d0d" CornerRadius="6" Padding="12">
+        <TextBlock Text="My Station" Foreground="{DynamicResource ThemeAccentText}" FontSize="14" FontWeight="Bold"/>
+        <Border Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12">
             <StackPanel Spacing="8">
                 <TextBlock Text="Your own location — used to pre-fill the sent exchange in contests so you don't retype it, and for location features. Set these yourself; they are not guessed from your callsign."
-                           Foreground="Gray" FontSize="10" TextWrapping="Wrap"/>
+                           Foreground="{DynamicResource ThemeSubtext}" FontSize="10" TextWrapping="Wrap"/>
                 <StackPanel Orientation="Horizontal" Spacing="12">
                     <StackPanel Spacing="4">
-                        <TextBlock Text="Callsign" Foreground="Gray" FontSize="11"/>
+                        <TextBlock Text="Callsign" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                         <TextBox Text="{Binding MyCallsign}" Width="110" PlaceholderText="KE4CON"
                                  ToolTip.Tip="Your own callsign — used for the [MYCALL] contest macro."/>
                     </StackPanel>
                     <StackPanel Spacing="4">
-                        <TextBlock Text="State" Foreground="Gray" FontSize="11"/>
+                        <TextBlock Text="State" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                         <TextBox Text="{Binding MyState}" Width="70" MaxLength="2" PlaceholderText="IL"/>
                     </StackPanel>
                     <StackPanel Spacing="4">
-                        <TextBlock Text="ARRL/RAC Section" Foreground="Gray" FontSize="11"/>
+                        <TextBlock Text="ARRL/RAC Section" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                         <TextBox Text="{Binding MySection}" Width="90" PlaceholderText="IL"/>
                     </StackPanel>
                     <StackPanel Spacing="4">
-                        <TextBlock Text="Grid square" Foreground="Gray" FontSize="11"/>
+                        <TextBlock Text="Grid square" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                         <TextBox Text="{Binding MyGrid}" Width="110" PlaceholderText="EN52"/>
                     </StackPanel>
                 </StackPanel>
                 <TextBlock Text="State is your 2-letter US state (e.g. IL). Section is your ARRL/RAC section abbreviation (often the same as the state, e.g. IL). Grid is your Maidenhead locator (e.g. EN52)."
-                           Foreground="Gray" FontSize="10" TextWrapping="Wrap"/>
+                           Foreground="{DynamicResource ThemeSubtext}" FontSize="10" TextWrapping="Wrap"/>
             </StackPanel>
         </Border>
 
-        <TextBlock Text="Radio Connection" Foreground="#88ccff" FontSize="14" FontWeight="Bold"/>
-        <Border Background="#0d0d0d" CornerRadius="6" Padding="12">
+        <TextBlock Text="Radio Connection" Foreground="{DynamicResource ThemeAccentText}" FontSize="14" FontWeight="Bold"/>
+        <Border Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12">
             <StackPanel Spacing="8">
-                <TextBlock Text="Radio Model" Foreground="Gray" FontSize="11"/>
+                <TextBlock Text="Radio Model" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                 <ComboBox ItemsSource="{Binding AvailableRadioModels}"
                           SelectedItem="{Binding SelectedRadioModel}"
                           HorizontalAlignment="Stretch"/>
                 <TextBlock Text="IC-7300 (CI-V 0x94), IC-7300MK2 (0xB6), or IC-705 (0xA4). Takes effect after an app restart."
-                           Foreground="Gray" FontSize="10" TextWrapping="Wrap"/>
+                           Foreground="{DynamicResource ThemeSubtext}" FontSize="10" TextWrapping="Wrap"/>
 
-                <TextBlock Text="Connection Mode" Foreground="Gray" FontSize="11" Margin="0,8,0,0"/>
+                <TextBlock Text="Connection Mode" Foreground="{DynamicResource ThemeSubtext}" FontSize="11" Margin="0,8,0,0"/>
                 <ComboBox ItemsSource="{Binding AvailableConnectionModes}"
                           SelectedItem="{Binding ConnectionMode}"
                           HorizontalAlignment="Stretch"/>
                 <TextBlock Text="Demo: no hardware needed. Serial: local USB radio. Remote: connect to a CivTcpServer over TCP (e.g. a Pi running --headless-server, possibly over 44Net/AMPRNet)."
-                           Foreground="Gray" FontSize="10" TextWrapping="Wrap"/>
+                           Foreground="{DynamicResource ThemeSubtext}" FontSize="10" TextWrapping="Wrap"/>
 
-                <TextBlock Text="Serial Port (Serial mode)" Foreground="Gray" FontSize="11" Margin="0,8,0,0"/>
+                <TextBlock Text="Serial Port (Serial mode)" Foreground="{DynamicResource ThemeSubtext}" FontSize="11" Margin="0,8,0,0"/>
                 <Grid ColumnDefinitions="*,Auto">
                     <AutoCompleteBox Grid.Column="0" Text="{Binding SerialPortName}"
                                      ItemsSource="{Binding AvailablePorts}"
@@ -140,390 +140,390 @@
                             Margin="6,0,0,0"/>
                 </Grid>
 
-                <TextBlock Text="Remote Host (Remote mode)" Foreground="Gray" FontSize="11" Margin="0,8,0,0"/>
+                <TextBlock Text="Remote Host (Remote mode)" Foreground="{DynamicResource ThemeSubtext}" FontSize="11" Margin="0,8,0,0"/>
                 <TextBox Text="{Binding RemoteHost}" PlaceholderText="44.xx.xx.xx or hostname"/>
-                <TextBlock Text="Remote Port" Foreground="Gray" FontSize="11"/>
+                <TextBlock Text="Remote Port" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                 <NumericUpDown Value="{Binding RemotePort}" Minimum="1" Maximum="65535"/>
-                <TextBlock Text="Remote Auth Token" Foreground="Gray" FontSize="11"/>
+                <TextBlock Text="Remote Auth Token" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                 <TextBox Text="{Binding RemoteAuthToken}" PasswordChar="*"/>
 
-                <TextBlock Text="Voice announcements (turn on with the Voice button on the dashboard)" Foreground="Gray" FontSize="11" Margin="0,8,0,0"/>
+                <TextBlock Text="Voice announcements (turn on with the Voice button on the dashboard)" Foreground="{DynamicResource ThemeSubtext}" FontSize="11" Margin="0,8,0,0"/>
                 <StackPanel Spacing="6">
                     <ToggleButton IsChecked="{Binding VoiceAnnounceFrequency}" Content="Speak frequency &amp; mode after tuning" HorizontalAlignment="Left">
                         <ToggleButton.Styles>
                             <Style Selector="ToggleButton">
-                                <Setter Property="Background" Value="#2a2a2a"/><Setter Property="Foreground" Value="White"/><Setter Property="Padding" Value="8,6"/>
+                                <Setter Property="Background" Value="{DynamicResource ThemeButton}"/><Setter Property="Foreground" Value="{DynamicResource ThemeButtonText}"/><Setter Property="Padding" Value="8,6"/>
                             </Style>
                             <Style Selector="ToggleButton:checked /template/ ContentPresenter">
-                                <Setter Property="Background" Value="#00ff88"/><Setter Property="TextBlock.Foreground" Value="Black"/>
+                                <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/><Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                             </Style>
                             <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
-                                <Setter Property="Background" Value="#3a3a3a"/>
+                                <Setter Property="Background" Value="{DynamicResource ThemeButton}"/>
                             </Style>
                             <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
-                                <Setter Property="Background" Value="#33ffa2"/><Setter Property="TextBlock.Foreground" Value="Black"/>
+                                <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/><Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                             </Style>
                         </ToggleButton.Styles>
                     </ToggleButton>
                     <ToggleButton IsChecked="{Binding VoiceAnnounceIdReminder}" Content="Speak the FCC 10-minute ID reminder" HorizontalAlignment="Left">
                         <ToggleButton.Styles>
                             <Style Selector="ToggleButton">
-                                <Setter Property="Background" Value="#2a2a2a"/><Setter Property="Foreground" Value="White"/><Setter Property="Padding" Value="8,6"/>
+                                <Setter Property="Background" Value="{DynamicResource ThemeButton}"/><Setter Property="Foreground" Value="{DynamicResource ThemeButtonText}"/><Setter Property="Padding" Value="8,6"/>
                             </Style>
                             <Style Selector="ToggleButton:checked /template/ ContentPresenter">
-                                <Setter Property="Background" Value="#00ff88"/><Setter Property="TextBlock.Foreground" Value="Black"/>
+                                <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/><Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                             </Style>
                             <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
-                                <Setter Property="Background" Value="#3a3a3a"/>
+                                <Setter Property="Background" Value="{DynamicResource ThemeButton}"/>
                             </Style>
                             <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
-                                <Setter Property="Background" Value="#33ffa2"/><Setter Property="TextBlock.Foreground" Value="Black"/>
+                                <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/><Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                             </Style>
                         </ToggleButton.Styles>
                     </ToggleButton>
                     <ToggleButton IsChecked="{Binding VoiceAnnounceAlerts}" Content="Speak alerts (SWR trip, new DXCC entity)" HorizontalAlignment="Left">
                         <ToggleButton.Styles>
                             <Style Selector="ToggleButton">
-                                <Setter Property="Background" Value="#2a2a2a"/><Setter Property="Foreground" Value="White"/><Setter Property="Padding" Value="8,6"/>
+                                <Setter Property="Background" Value="{DynamicResource ThemeButton}"/><Setter Property="Foreground" Value="{DynamicResource ThemeButtonText}"/><Setter Property="Padding" Value="8,6"/>
                             </Style>
                             <Style Selector="ToggleButton:checked /template/ ContentPresenter">
-                                <Setter Property="Background" Value="#00ff88"/><Setter Property="TextBlock.Foreground" Value="Black"/>
+                                <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/><Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                             </Style>
                             <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
-                                <Setter Property="Background" Value="#3a3a3a"/>
+                                <Setter Property="Background" Value="{DynamicResource ThemeButton}"/>
                             </Style>
                             <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
-                                <Setter Property="Background" Value="#33ffa2"/><Setter Property="TextBlock.Foreground" Value="Black"/>
+                                <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/><Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                             </Style>
                         </ToggleButton.Styles>
                     </ToggleButton>
                     <TextBlock Text="On Linux/Raspberry Pi, install espeak for voice (sudo apt install espeak). Windows and macOS speak out of the box."
-                               Foreground="#777" FontSize="10" TextWrapping="Wrap"/>
+                               Foreground="{DynamicResource ThemeSubtext}" FontSize="10" TextWrapping="Wrap"/>
                 </StackPanel>
 
-                <TextBlock Text="SWR protection (rig-saver)" Foreground="Gray" FontSize="11" Margin="0,8,0,0"/>
+                <TextBlock Text="SWR protection (rig-saver)" Foreground="{DynamicResource ThemeSubtext}" FontSize="11" Margin="0,8,0,0"/>
                 <StackPanel Orientation="Horizontal" Spacing="8">
                     <ToggleButton IsChecked="{Binding SwrGuardEnabled}" Content="Auto-inhibit TX above" VerticalAlignment="Center">
                         <ToggleButton.Styles>
                             <Style Selector="ToggleButton">
-                                <Setter Property="Background" Value="#2a2a2a"/><Setter Property="Foreground" Value="White"/><Setter Property="Padding" Value="8,6"/>
+                                <Setter Property="Background" Value="{DynamicResource ThemeButton}"/><Setter Property="Foreground" Value="{DynamicResource ThemeButtonText}"/><Setter Property="Padding" Value="8,6"/>
                             </Style>
                             <Style Selector="ToggleButton:checked /template/ ContentPresenter">
-                                <Setter Property="Background" Value="#00ff88"/><Setter Property="TextBlock.Foreground" Value="Black"/>
+                                <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/><Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                             </Style>
                             <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
-                                <Setter Property="Background" Value="#3a3a3a"/>
+                                <Setter Property="Background" Value="{DynamicResource ThemeButton}"/>
                             </Style>
                             <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
-                                <Setter Property="Background" Value="#33ffa2"/><Setter Property="TextBlock.Foreground" Value="Black"/>
+                                <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/><Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                             </Style>
                         </ToggleButton.Styles>
                     </ToggleButton>
                     <NumericUpDown Value="{Binding SwrGuardThreshold}" Minimum="1.5" Maximum="10" Increment="0.5"
                                    FormatString="0.0" Width="110"/>
-                    <TextBlock Text=":1 SWR" Foreground="Gray" VerticalAlignment="Center"/>
+                    <TextBlock Text=":1 SWR" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center"/>
                 </StackPanel>
 
-                <TextBlock Text="Phone push alerts (ntfy.sh)" Foreground="Gray" FontSize="11" Margin="0,8,0,0"/>
+                <TextBlock Text="Phone push alerts (ntfy.sh)" Foreground="{DynamicResource ThemeSubtext}" FontSize="11" Margin="0,8,0,0"/>
                 <StackPanel Orientation="Horizontal" Spacing="8">
                     <ToggleButton IsChecked="{Binding PushEnabled}" Content="Push 'new one!' alerts" VerticalAlignment="Center">
                         <ToggleButton.Styles>
                             <Style Selector="ToggleButton">
-                                <Setter Property="Background" Value="#2a2a2a"/><Setter Property="Foreground" Value="White"/><Setter Property="Padding" Value="8,6"/>
+                                <Setter Property="Background" Value="{DynamicResource ThemeButton}"/><Setter Property="Foreground" Value="{DynamicResource ThemeButtonText}"/><Setter Property="Padding" Value="8,6"/>
                             </Style>
                             <Style Selector="ToggleButton:checked /template/ ContentPresenter">
-                                <Setter Property="Background" Value="#00ff88"/><Setter Property="TextBlock.Foreground" Value="Black"/>
+                                <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/><Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                             </Style>
                             <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
-                                <Setter Property="Background" Value="#3a3a3a"/>
+                                <Setter Property="Background" Value="{DynamicResource ThemeButton}"/>
                             </Style>
                             <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
-                                <Setter Property="Background" Value="#33ffa2"/><Setter Property="TextBlock.Foreground" Value="Black"/>
+                                <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/><Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                             </Style>
                         </ToggleButton.Styles>
                     </ToggleButton>
                     <TextBox Text="{Binding PushTopic}" Width="160" PlaceholderText="a secret topic name"/>
                 </StackPanel>
                 <TextBlock Text="Install the free 'ntfy' app on your phone and subscribe to this topic name to receive alerts (e.g. when a DXCC country you need is spotted)."
-                           Foreground="Gray" FontSize="10" TextWrapping="Wrap"/>
+                           Foreground="{DynamicResource ThemeSubtext}" FontSize="10" TextWrapping="Wrap"/>
             </StackPanel>
         </Border>
 
-        <TextBlock Text="APRS Beacon" Foreground="#88ccff" FontSize="14" FontWeight="Bold"/>
-        <Border Background="#0d0d0d" CornerRadius="6" Padding="12">
+        <TextBlock Text="APRS Beacon" Foreground="{DynamicResource ThemeAccentText}" FontSize="14" FontWeight="Bold"/>
+        <Border Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12">
             <StackPanel Spacing="8">
-                <TextBlock Text="Callsign" Foreground="Gray" FontSize="11"/>
+                <TextBlock Text="Callsign" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                 <TextBox Text="{Binding AprsCallsign}" PlaceholderText="KE4CON"/>
-                <TextBlock Text="SSID (9 is conventional for mobile/HF APRS)" Foreground="Gray" FontSize="11"/>
+                <TextBlock Text="SSID (9 is conventional for mobile/HF APRS)" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                 <NumericUpDown Value="{Binding AprsSsid}" Minimum="0" Maximum="15"/>
-                <TextBlock Text="Symbol Table (usually /)" Foreground="Gray" FontSize="11"/>
+                <TextBlock Text="Symbol Table (usually /)" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                 <TextBox Text="{Binding AprsSymbolTable}" MaxLength="1"/>
-                <TextBlock Text="Symbol Code (&gt; for car/mobile)" Foreground="Gray" FontSize="11"/>
+                <TextBlock Text="Symbol Code (&gt; for car/mobile)" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                 <TextBox Text="{Binding AprsSymbolCode}" MaxLength="1"/>
-                <TextBlock Text="Comment" Foreground="Gray" FontSize="11"/>
+                <TextBlock Text="Comment" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                 <TextBox Text="{Binding AprsComment}" PlaceholderText="Optional comment text"/>
-                <TextBlock Text="Latitude (decimal degrees, negative for South)" Foreground="Gray" FontSize="11"/>
+                <TextBlock Text="Latitude (decimal degrees, negative for South)" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                 <TextBox Text="{Binding AprsLatitude}"/>
-                <TextBlock Text="Longitude (decimal degrees, negative for West)" Foreground="Gray" FontSize="11"/>
+                <TextBlock Text="Longitude (decimal degrees, negative for West)" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                 <TextBox Text="{Binding AprsLongitude}"/>
-                <TextBlock Text="Audio Output Device" Foreground="Gray" FontSize="11" Margin="0,8,0,0"/>
+                <TextBlock Text="Audio Output Device" Foreground="{DynamicResource ThemeSubtext}" FontSize="11" Margin="0,8,0,0"/>
                 <ComboBox ItemsSource="{Binding AvailableAudioDevices}"
                           SelectedItem="{Binding AudioOutputDeviceName}"
                           HorizontalAlignment="Stretch"/>
                 <TextBlock Text="Select the audio interface connected to the radio (e.g. its USB audio device, or an external soundcard wired to the mic/data port)."
-                           Foreground="Gray" FontSize="10" TextWrapping="Wrap"/>
-                <TextBlock Text="Auto-Beacon Interval (minutes, 0 = manual only)" Foreground="Gray" FontSize="11" Margin="0,8,0,0"/>
+                           Foreground="{DynamicResource ThemeSubtext}" FontSize="10" TextWrapping="Wrap"/>
+                <TextBlock Text="Auto-Beacon Interval (minutes, 0 = manual only)" Foreground="{DynamicResource ThemeSubtext}" FontSize="11" Margin="0,8,0,0"/>
                 <NumericUpDown Value="{Binding AprsBeaconIntervalMinutes}" Minimum="0" Maximum="1440"/>
             </StackPanel>
         </Border>
 
-        <TextBlock Text="Callsign Lookup" Foreground="#88ccff" FontSize="14" FontWeight="Bold"/>
-        <Border Background="#0d0d0d" CornerRadius="6" Padding="12">
+        <TextBlock Text="Callsign Lookup" Foreground="{DynamicResource ThemeAccentText}" FontSize="14" FontWeight="Bold"/>
+        <Border Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12">
             <StackPanel Spacing="8">
-                <TextBlock Text="Lookup Source" Foreground="Gray" FontSize="11"/>
+                <TextBlock Text="Lookup Source" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                 <ComboBox ItemsSource="{Binding AvailableLookupSources}"
                           SelectedItem="{Binding CallsignLookupSource}"
                           HorizontalAlignment="Stretch"/>
-                <TextBlock Text="QRZ.com Username (requires paid subscription)" Foreground="Gray" FontSize="11" Margin="0,8,0,0"/>
+                <TextBlock Text="QRZ.com Username (requires paid subscription)" Foreground="{DynamicResource ThemeSubtext}" FontSize="11" Margin="0,8,0,0"/>
                 <TextBox Text="{Binding QrzUsername}"/>
-                <TextBlock Text="QRZ.com Password" Foreground="Gray" FontSize="11"/>
+                <TextBlock Text="QRZ.com Password" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                 <TextBox Text="{Binding QrzPassword}" PasswordChar="*"/>
-                <TextBlock Text="HamQTH.com Username (free, requires registration)" Foreground="Gray" FontSize="11" Margin="0,8,0,0"/>
+                <TextBlock Text="HamQTH.com Username (free, requires registration)" Foreground="{DynamicResource ThemeSubtext}" FontSize="11" Margin="0,8,0,0"/>
                 <TextBox Text="{Binding HamQthUsername}"/>
-                <TextBlock Text="HamQTH.com Password" Foreground="Gray" FontSize="11"/>
+                <TextBlock Text="HamQTH.com Password" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                 <TextBox Text="{Binding HamQthPassword}" PasswordChar="*"/>
             </StackPanel>
         </Border>
 
-        <TextBlock Text="Logbook of the World" Foreground="#88ccff" FontSize="14" FontWeight="Bold"/>
-        <Border Background="#0d0d0d" CornerRadius="6" Padding="12">
+        <TextBlock Text="Logbook of the World" Foreground="{DynamicResource ThemeAccentText}" FontSize="14" FontWeight="Bold"/>
+        <Border Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12">
             <StackPanel Spacing="8">
-                <TextBlock Text="TQSL executable path (requires TQSL already installed via ARRL)" Foreground="Gray" FontSize="11"/>
+                <TextBlock Text="TQSL executable path (requires TQSL already installed via ARRL)" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                 <TextBox Text="{Binding TqslExecutablePath}"
                          PlaceholderText="C:\Program Files (x86)\TrustedQSL\tqsl.exe"/>
             </StackPanel>
         </Border>
 
-        <TextBlock Text="Ham Radio Deluxe" Foreground="#88ccff" FontSize="14" FontWeight="Bold"/>
-        <Border Background="#0d0d0d" CornerRadius="6" Padding="12">
+        <TextBlock Text="Ham Radio Deluxe" Foreground="{DynamicResource ThemeAccentText}" FontSize="14" FontWeight="Bold"/>
+        <Border Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12">
             <StackPanel Spacing="8">
                 <ToggleButton Content="{Binding HrdBridgeEnabled, Converter={x:Static vm:HrdBridgeButtonTextConverter.Instance}}"
                               IsChecked="{Binding HrdBridgeEnabled}"
                               Width="200" HorizontalAlignment="Left"
-                              Background="#2a2a2a" Foreground="White">
+                              Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}">
                     <ToggleButton.Styles>
                         <Style Selector="ToggleButton:checked /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#00ff88"/>
-                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                         </Style>
                         <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#00ff88"/>
-                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                         </Style>
                         <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#00cc70"/>
-                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                         </Style>
                     </ToggleButton.Styles>
                 </ToggleButton>
-                <TextBlock Text="HRD Logbook database path" Foreground="Gray" FontSize="11"/>
+                <TextBlock Text="HRD Logbook database path" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                 <TextBox Text="{Binding HrdDatabasePath}"
                          PlaceholderText="C:\Users\...\AppData\Roaming\Simon Brown, HB9DRV\HRD Logbook\..."/>
             </StackPanel>
         </Border>
 
-        <TextBlock Text="N1MM / WSJT-X Integration" Foreground="#88ccff" FontSize="14" FontWeight="Bold"/>
-        <Border Background="#0d0d0d" CornerRadius="6" Padding="12">
+        <TextBlock Text="N1MM / WSJT-X Integration" Foreground="{DynamicResource ThemeAccentText}" FontSize="14" FontWeight="Bold"/>
+        <Border Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12">
             <StackPanel Spacing="8">
                 <ToggleButton Content="{Binding N1mmSendEnabled, Converter={x:Static vm:N1mmSendButtonTextConverter.Instance}}"
                               IsChecked="{Binding N1mmSendEnabled}"
                               Width="200" HorizontalAlignment="Left"
-                              Background="#2a2a2a" Foreground="White">
+                              Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}">
                     <ToggleButton.Styles>
                         <Style Selector="ToggleButton:checked /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#00ff88"/>
-                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                         </Style>
                         <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#00ff88"/>
-                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                         </Style>
                         <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#00cc70"/>
-                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                         </Style>
                     </ToggleButton.Styles>
                 </ToggleButton>
-                <TextBlock Text="Destination (IP:Port)" Foreground="Gray" FontSize="11"/>
+                <TextBlock Text="Destination (IP:Port)" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                 <TextBox Text="{Binding N1mmDestinationInput}" PlaceholderText="127.0.0.1:12060"/>
                 <ToggleButton Content="{Binding N1mmReceiveEnabled, Converter={x:Static vm:N1mmReceiveButtonTextConverter.Instance}}"
                               IsChecked="{Binding N1mmReceiveEnabled}"
                               Width="200" HorizontalAlignment="Left"
-                              Background="#2a2a2a" Foreground="White" Margin="0,8,0,0">
+                              Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Margin="0,8,0,0">
                     <ToggleButton.Styles>
                         <Style Selector="ToggleButton:checked /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#00ff88"/>
-                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                         </Style>
                         <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#00ff88"/>
-                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                         </Style>
                         <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#00cc70"/>
-                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                         </Style>
                     </ToggleButton.Styles>
                 </ToggleButton>
-                <TextBlock Text="Listen Port" Foreground="Gray" FontSize="11"/>
+                <TextBlock Text="Listen Port" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                 <NumericUpDown Value="{Binding ContactListenPort}" Minimum="1" Maximum="65535"/>
 
                 <TextBlock Text="Broadcast my logged QSOs to other loggers (to the Destination above)"
-                           Foreground="Gray" FontSize="11" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                           Foreground="{DynamicResource ThemeSubtext}" FontSize="11" TextWrapping="Wrap" Margin="0,8,0,0"/>
                 <ToggleButton Content="{Binding ContactBroadcastEnabled, Converter={x:Static vm:ContactBroadcastButtonTextConverter.Instance}}"
                               IsChecked="{Binding ContactBroadcastEnabled}"
                               Width="200" HorizontalAlignment="Left"
-                              Background="#2a2a2a" Foreground="White">
+                              Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}">
                     <ToggleButton.Styles>
                         <Style Selector="ToggleButton:checked /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#00ff88"/>
-                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                         </Style>
                         <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#00ff88"/>
-                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                         </Style>
                         <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#00cc70"/>
-                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                         </Style>
                     </ToggleButton.Styles>
                 </ToggleButton>
             </StackPanel>
         </Border>
 
-        <TextBlock Text="Cloudlog / Wavelog (web logbook)" Foreground="#88ccff" FontSize="14" FontWeight="Bold"/>
-        <Border Background="#0d0d0d" CornerRadius="6" Padding="12">
+        <TextBlock Text="Cloudlog / Wavelog (web logbook)" Foreground="{DynamicResource ThemeAccentText}" FontSize="14" FontWeight="Bold"/>
+        <Border Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12">
             <StackPanel Spacing="8">
                 <TextBlock Text="Upload each QSO you log to a Cloudlog or Wavelog site automatically. Leave off if you don't use one."
-                           Foreground="Gray" FontSize="11" TextWrapping="Wrap"/>
-                <TextBlock Text="Site URL (e.g. https://log.example.com)" Foreground="Gray" FontSize="11"/>
+                           Foreground="{DynamicResource ThemeSubtext}" FontSize="11" TextWrapping="Wrap"/>
+                <TextBlock Text="Site URL (e.g. https://log.example.com)" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                 <TextBox Text="{Binding CloudlogUrl}" PlaceholderText="https://log.example.com"/>
-                <TextBlock Text="API Key" Foreground="Gray" FontSize="11"/>
+                <TextBlock Text="API Key" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                 <TextBox Text="{Binding CloudlogApiKey}" PasswordChar="•"/>
-                <TextBlock Text="Station Profile ID (a number, from your Cloudlog station profile)" Foreground="Gray" FontSize="11"/>
+                <TextBlock Text="Station Profile ID (a number, from your Cloudlog station profile)" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                 <TextBox Text="{Binding CloudlogStationProfileId}" PlaceholderText="1"/>
                 <ToggleButton Content="{Binding CloudlogEnabled, Converter={x:Static vm:CloudlogUploadButtonTextConverter.Instance}}"
                               IsChecked="{Binding CloudlogEnabled}"
                               Width="260" HorizontalAlignment="Left"
-                              Background="#2a2a2a" Foreground="White" Margin="0,4,0,0">
+                              Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Margin="0,4,0,0">
                     <ToggleButton.Styles>
                         <Style Selector="ToggleButton:checked /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#00ff88"/>
-                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                         </Style>
                         <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#00ff88"/>
-                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                         </Style>
                         <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#00cc70"/>
-                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                         </Style>
                     </ToggleButton.Styles>
                 </ToggleButton>
             </StackPanel>
         </Border>
 
-        <TextBlock Text="Club Log (DXCC / award tracking)" Foreground="#88ccff" FontSize="14" FontWeight="Bold"/>
-        <Border Background="#0d0d0d" CornerRadius="6" Padding="12">
+        <TextBlock Text="Club Log (DXCC / award tracking)" Foreground="{DynamicResource ThemeAccentText}" FontSize="14" FontWeight="Bold"/>
+        <Border Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12">
             <StackPanel Spacing="8">
                 <TextBlock Text="Upload each QSO you log to your Club Log account in real time (one at a time, as you make them — Club Log asks that software not bulk-upload here). Leave off if you don't use Club Log. You need a Club Log API key: get one at clublog.org under Settings."
-                           Foreground="Gray" FontSize="11" TextWrapping="Wrap"/>
-                <TextBlock Text="Club Log e-mail (the e-mail you log in to Club Log with — not your callsign)" Foreground="Gray" FontSize="11"/>
+                           Foreground="{DynamicResource ThemeSubtext}" FontSize="11" TextWrapping="Wrap"/>
+                <TextBlock Text="Club Log e-mail (the e-mail you log in to Club Log with — not your callsign)" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                 <TextBox Text="{Binding ClubLogEmail}" PlaceholderText="you@example.com"/>
-                <TextBlock Text="Club Log password" Foreground="Gray" FontSize="11"/>
+                <TextBlock Text="Club Log password" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                 <TextBox Text="{Binding ClubLogPassword}" PasswordChar="•"/>
-                <TextBlock Text="Callsign the log is filed under (leave blank to use your station callsign)" Foreground="Gray" FontSize="11"/>
+                <TextBlock Text="Callsign the log is filed under (leave blank to use your station callsign)" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                 <TextBox Text="{Binding ClubLogCallsign}" PlaceholderText="(uses your station callsign)"/>
-                <TextBlock Text="API Key" Foreground="Gray" FontSize="11"/>
+                <TextBlock Text="API Key" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                 <TextBox Text="{Binding ClubLogApiKey}" PasswordChar="•"/>
                 <ToggleButton Content="{Binding ClubLogEnabled, Converter={x:Static vm:ClubLogUploadButtonTextConverter.Instance}}"
                               IsChecked="{Binding ClubLogEnabled}"
                               Width="260" HorizontalAlignment="Left"
-                              Background="#2a2a2a" Foreground="White" Margin="0,4,0,0">
+                              Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Margin="0,4,0,0">
                     <ToggleButton.Styles>
                         <Style Selector="ToggleButton:checked /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#00ff88"/>
-                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                         </Style>
                         <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#00ff88"/>
-                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                         </Style>
                         <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#00cc70"/>
-                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                         </Style>
                     </ToggleButton.Styles>
                 </ToggleButton>
             </StackPanel>
         </Border>
 
-        <TextBlock Text="QRZ.com Logbook (upload)" Foreground="#88ccff" FontSize="14" FontWeight="Bold"/>
-        <Border Background="#0d0d0d" CornerRadius="6" Padding="12">
+        <TextBlock Text="QRZ.com Logbook (upload)" Foreground="{DynamicResource ThemeAccentText}" FontSize="14" FontWeight="Bold"/>
+        <Border Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12">
             <StackPanel Spacing="8">
                 <TextBlock Text="Upload each QSO you log to your QRZ.com logbook automatically. This uses your QRZ logbook API KEY — a separate key from your QRZ lookup login above. Find it on qrz.com under your logbook's Settings (look for the API key). Leave off if you don't use QRZ logbook."
-                           Foreground="Gray" FontSize="11" TextWrapping="Wrap"/>
-                <TextBlock Text="Logbook API Key" Foreground="Gray" FontSize="11"/>
+                           Foreground="{DynamicResource ThemeSubtext}" FontSize="11" TextWrapping="Wrap"/>
+                <TextBlock Text="Logbook API Key" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                 <TextBox Text="{Binding QrzLogbookApiKey}" PasswordChar="•"/>
                 <ToggleButton Content="{Binding QrzLogbookEnabled, Converter={x:Static vm:QrzUploadButtonTextConverter.Instance}}"
                               IsChecked="{Binding QrzLogbookEnabled}"
                               Width="260" HorizontalAlignment="Left"
-                              Background="#2a2a2a" Foreground="White" Margin="0,4,0,0">
+                              Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Margin="0,4,0,0">
                     <ToggleButton.Styles>
                         <Style Selector="ToggleButton:checked /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#00ff88"/>
-                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                         </Style>
                         <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#00ff88"/>
-                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                         </Style>
                         <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#00cc70"/>
-                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                         </Style>
                     </ToggleButton.Styles>
                 </ToggleButton>
             </StackPanel>
         </Border>
 
-        <TextBlock Text="eQSL.cc (upload)" Foreground="#88ccff" FontSize="14" FontWeight="Bold"/>
-        <Border Background="#0d0d0d" CornerRadius="6" Padding="12">
+        <TextBlock Text="eQSL.cc (upload)" Foreground="{DynamicResource ThemeAccentText}" FontSize="14" FontWeight="Bold"/>
+        <Border Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12">
             <StackPanel Spacing="8">
                 <TextBlock Text="Upload each QSO you log to your eQSL.cc account automatically. Your eQSL username is your callsign (the account name); the password is your eQSL.cc password. Leave off if you don't use eQSL.cc."
-                           Foreground="Gray" FontSize="11" TextWrapping="Wrap"/>
-                <TextBlock Text="eQSL username (your callsign / account name)" Foreground="Gray" FontSize="11"/>
+                           Foreground="{DynamicResource ThemeSubtext}" FontSize="11" TextWrapping="Wrap"/>
+                <TextBlock Text="eQSL username (your callsign / account name)" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                 <TextBox Text="{Binding EqslUsername}" PlaceholderText="e.g. your callsign"/>
-                <TextBlock Text="eQSL password" Foreground="Gray" FontSize="11"/>
+                <TextBlock Text="eQSL password" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                 <TextBox Text="{Binding EqslPassword}" PasswordChar="•"/>
                 <ToggleButton Content="{Binding EqslEnabled, Converter={x:Static vm:EqslUploadButtonTextConverter.Instance}}"
                               IsChecked="{Binding EqslEnabled}"
                               Width="260" HorizontalAlignment="Left"
-                              Background="#2a2a2a" Foreground="White" Margin="0,4,0,0">
+                              Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Margin="0,4,0,0">
                     <ToggleButton.Styles>
                         <Style Selector="ToggleButton:checked /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#00ff88"/>
-                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                         </Style>
                         <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#00ff88"/>
-                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                         </Style>
                         <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#00cc70"/>
-                            <Setter Property="TextBlock.Foreground" Value="Black"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                         </Style>
                     </ToggleButton.Styles>
                 </ToggleButton>

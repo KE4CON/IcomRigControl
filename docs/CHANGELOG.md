@@ -8,6 +8,19 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-10
 
+### Testing — comprehensive hardware checklist + print-ready PDF
+
+Rewrote `docs/internal/TESTING_CHECKLIST.md` from the stale 2026-08-15 slice into a full,
+per-radio checklist covering **every** function the app now has (21 sections: connection,
+freq/mode/split/bands, meters, scope, control panel, Radio Menu, memory/ICS-205, every digital
+mode, APRS, 705 D-STAR/GPS, logging/awards/contesting, DX/propagation/satellite, all remote
+paths, Winlink, companion programs, station tools, two-radio, cross-platform). Items are tagged
+[705]/[7300]/[MK2] where they're per-radio, and the known "pending hardware confirmation" writes
+are called out. Added a pure-Python generator (`docs/internal/build_testing_checklist.py`,
+reportlab) that renders the Markdown into a print-ready PDF with a tick box and a blank
+"Notes / result" column on every line, plus a committed `TESTING_CHECKLIST.pdf`. Internal doc
+(not a shipped artifact); the Markdown stays the single source, the PDF regenerates from it.
+
 ### Meters — re-verified every scale against the CI-V references + Hamlib; fixed the high-SWR curve
 
 Re-grounded the meter decoder (`MeterDecoder.cs`) the same rigorous way as the Radio Menu

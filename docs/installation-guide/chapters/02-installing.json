@@ -13,7 +13,7 @@
     "Building from source (optional)"
   ],
   "blocks": [
-    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Go to the official releases page, download the file for your computer, and run it. On Windows that is a Setup program; on macOS a disk image you drag into Applications; on Linux and the Raspberry Pi a package you install with one command. Current builds are code-signed on Windows and macOS, so they usually just install. If you ever see a one-time security caution, that is nothing to worry about — this chapter tells you the exact clicks to get past it."}},
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Go to the official releases page, download the file for your computer, and run it. On Windows that is a Setup program; on macOS a disk image you drag into Applications; on Linux and the Raspberry Pi a package you install with one command. Current builds are code-signed on both Windows and macOS (the Mac builds are also notarized by Apple), so they usually just install and open normally. If you ever see a one-time security caution, that is nothing to worry about — this chapter tells you the exact clicks to get past it."}},
 
     {"h1": "Where to Download"},
     {"p": "Always download IcomRigControl from its official releases page. Do not get it from anywhere else."},
@@ -36,7 +36,7 @@
 
     {"h1": "Signed vs. Unsigned: What You'll See"},
     {"p": "Before you install, it helps to understand the one security message your computer might show — so read this first. 'Code signing' is a digital seal that tells your computer who made a program and proves it has not been altered. When a program is **signed**, Windows and macOS trust it and open it normally, showing the author's name. When a program is **unsigned**, they show a one-time caution the first time you run it — not because anything is wrong, but because they cannot confirm the author automatically."},
-    {"callout": {"kind": "note", "label": "Right now, both Windows and macOS builds are signed.", "text": "The signing/registration fees for both the Windows and macOS versions are currently paid, so most downloads install and open normally (the macOS builds are also notarized by Apple). Because IcomRigControl is **free** software, there is no guarantee those yearly fees will always be paid — so a future build could ship **unsigned**. If that ever happens, nothing is wrong with the program; you simply use the one-time steps in the 'unsigned' column below to open it. Linux and the Raspberry Pi never show this kind of message either way."}},
+    {"callout": {"kind": "note", "label": "Right now, both Windows and macOS builds are signed.", "text": "Windows code signing and macOS signing plus Apple notarization are both set up and the fees are paid, so downloads install and open normally, showing the author. Because IcomRigControl is **free** software, there is no guarantee those yearly fees will always be paid — so a future build could ship **unsigned**. If that ever happens, nothing is wrong with the program; you simply use the one-time steps in the 'unsigned' column below to open it. Linux and the Raspberry Pi never show this kind of message either way."}},
     {"p": "Here is exactly what to expect, and what to do, in both cases. Either way it is the identical program."},
     {"table": {
       "headers": ["Your computer", "If the copy is signed (the usual case now)", "If the copy is unsigned — and what to do"],

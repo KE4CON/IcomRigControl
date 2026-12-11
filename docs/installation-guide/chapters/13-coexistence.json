@@ -7,13 +7,14 @@
     "Problem 1 — who is allowed to transmit",
     "Using Receive-Only to hand transmit to the other program",
     "Problem 2 — sharing the one serial port",
-    "Sharing the port on Windows (com0com + hub4com)",
+    "The easy way — the built-in Rig Server",
+    "The serial-only fallback — com0com + hub4com",
     "The IC-7300MK2's two ports",
     "Running three programs at once",
     "Troubleshooting"
   ],
   "blocks": [
-    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Two programs sharing one radio face two issues: **who transmits** and **who owns the USB serial port**. For transmit, use IcomRigControl's master **Receive-Only** switch so only the other program keys the radio. For the serial port, use an external CAT-sharing tool (on Windows, the free `com0com` virtual port pair plus its companion `hub4com`) — the radio has only one USB control channel, so something has to split it."}},
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Two programs sharing one radio face two issues: **who transmits** and **who owns the USB serial port**. For transmit, use IcomRigControl's master **Receive-Only** switch so only the other program keys the radio. For the serial port, the easy path is IcomRigControl's **built-in Rig Server**: it holds the radio and lets other programs use it over the network (they pick 'Hamlib NET rigctl', no virtual ports needed). Only programs that can use nothing but a serial COM port need the older external splitter (on Windows, the free `com0com` + `hub4com`)."}},
 
     {"h1": "The Two Problems to Solve"},
     {"p": "Say you want IcomRigControl running at the same time as another program — for example a VHF APRS client, a digital-mode program, or a second logger — both using the one radio. Two things can collide:"},
@@ -37,15 +38,31 @@
     {"callout": {"kind": "note", "label": "Why this is the clean solution.", "text": "The Receive-Only switch is completely self-contained — it knows nothing about the other program. That's the point: it's a coupling-free way to guarantee IcomRigControl stays off the air, no matter what the other program is doing. The setting is remembered between sessions."}},
 
     {"h1": "Problem 2 — Sharing the One Serial Port"},
-    {"p": "The radio's USB connection provides a single serial (CI-V) control port. By default, whichever program opens it first has it, and the second program gets an 'in use' error. To let two programs talk to the radio at once, you insert a **CAT-sharing** layer between them and the port. This is standard ham-radio practice and is handled by free external tools — it is intentionally **not** built into IcomRigControl, so IcomRigControl stays a well-behaved single client of whatever port you give it."},
+    {"p": "The radio's USB connection provides a single serial (CI-V) control port. By default, whichever program opens it first has it, and the second program gets an 'in use' error. There are two ways to share it, and IcomRigControl supports the easier one directly:"},
+    {"bullets": [
+      "**Let IcomRigControl be the shared radio (recommended).** Its built-in **Rig Server** holds the real port and serves the radio to other programs over the network — nothing to install, no virtual ports to create.",
+      "**Split the one port with an external tool.** For a program that can talk to nothing but a serial COM port (not a network rig), a CAT-sharing layer like `com0com` + `hub4com` splits the hardware port into virtual ones."
+    ]},
 
-    {"h1": "Sharing the Port on Windows (com0com + hub4com)"},
-    {"p": "The common Windows recipe uses two free tools that come together in a single download:"},
+    {"h1": "The Easy Way — IcomRigControl's Built-In Rig Server"},
+    {"p": "IcomRigControl includes a **Rig Server** that speaks the standard **Hamlib NET rigctl** protocol. Turn it on and IcomRigControl holds the radio's real serial port itself, then lets other programs control the radio by connecting to it over the network — so WSJT-X, N1MM+, JTDX, fldigi, Log4OM, Pat (Winlink), and anything else that supports 'Hamlib NET rigctl' can all use the radio through IcomRigControl, with no virtual COM ports to set up."},
+    {"steps": [
+      "Open the **Rig Server** window from the **REMOTE** menu.",
+      "Click **Start**. It listens on `127.0.0.1` (this same computer) at port **4532** by default. Turn on **Allow other computers on my network** only if the other program runs on a different PC, and use the network address it then shows.",
+      "In the other program, choose **'Hamlib NET rigctl'** as the radio type and enter the address **`127.0.0.1:4532`** (or the LAN address shown). For example, in WSJT-X that is Settings → Radio → Rig = 'Hamlib NET rigctl', Network Server = `127.0.0.1:4532`.",
+      "That program now controls the radio through IcomRigControl. Both can run at once; IcomRigControl owns the one serial port and shares it."
+    ]},
+    {"callout": {"kind": "note", "label": "A safety bonus the splitter can't give you.", "text": "Because every command still routes through IcomRigControl, your master **Receive-Only** switch and the **SWR guard** apply to those other programs too. With an external port splitter the other program talks straight to the radio, so those protections don't cover it. That makes the Rig Server the safer as well as the simpler choice."}},
+    {"callout": {"kind": "tip", "label": "Let the Companion Programs window set it up for you.", "text": "The **Companion Programs** window (REMOTE menu) can detect WSJT-X, N1MM+, HRD, fldigi, Pat, and others, launch them, and — for WSJT-X — point it at the Rig Server for you with its **'Point WSJT-X at IcomRigControl'** button. It's the fastest way to wire this up."}},
+    {"callout": {"kind": "important", "label": "When the Rig Server does NOT fit.", "text": "A program that can use only a serial COM port and offers no network 'Hamlib NET rigctl' option can't connect to the Rig Server — notably **HRD's own rig control**, **HRD DM780**, and **fldigi's built-in CAT**. Those still need the serial-splitter method below. (HRD Logbook and fldigi can often log or decode alongside IcomRigControl without touching CAT at all; it's only their rig-control that needs a serial port.)"}},
+
+    {"h1": "The Serial-Only Fallback — com0com + hub4com (Windows)"},
+    {"p": "If a program can use nothing but a serial COM port (see the caveat just above), split the radio's one real port with two free tools that come together in a single download:"},
     {"bullets": [
       "**com0com** — a free, open-source virtual serial-port driver that creates linked pairs of fake COM ports (for example COM10 ↔ COM11). A program opening COM10 is really talking to whatever is on COM11.",
       "**hub4com** — the companion 'CI-V hub' program, **included in the same com0com download**. It opens the radio's **real** COM port once and relays that single connection out to several virtual ports, so each program gets its own port while hub4com owns the hardware."
     ]},
-    {"callout": {"kind": "note", "label": "Where to get these — both free.", "text": "**com0com and hub4com** are one free, open-source (GPL) download from the official project page: `https://sourceforge.net/projects/com0com/` — com0com is the virtual-port driver, and hub4com (the splitter/hub) is included with it. A good free alternative to this whole recipe is **Hamlib's rigctld** (`https://hamlib.github.io`): instead of virtual ports, one program holds the radio's real port and acts as a shared server the other programs connect to. Both are free — pick whichever suits your setup."}},
+    {"callout": {"kind": "note", "label": "Where to get these — both free.", "text": "**com0com and hub4com** are one free, open-source (GPL) download from the official project page: `https://sourceforge.net/projects/com0com/` — com0com is the virtual-port driver, and hub4com (the splitter/hub) is included with it. IcomRigControl's **built-in Rig Server** (above) is its own version of this same idea, so prefer it whenever the other program supports 'Hamlib NET rigctl', and use com0com + hub4com only for programs that need a real serial COM port."}},
     {"p": "The general arrangement:"},
     {"steps": [
       "Install com0com and create one or more virtual port pairs.",
@@ -62,9 +79,9 @@
 
     {"h1": "Running Three Programs at Once"},
     {"p": "A common wish is to run **IcomRigControl, Ham Radio Deluxe (HRD), and a digital/contest program (WSJT-X or N1MM) all together** on the one radio — HRD as your logbook, WSJT-X for FT8, and IcomRigControl for the scope, waterfall, and monitoring. This works, using the same method above; three programs is just more demanding than two, so there are three things to manage and one shortcut worth knowing."},
-    {"callout": {"kind": "tip", "label": "In a nutshell (recommended three-program setup).", "text": "On Windows: run **hub4com** to split the radio's one COM port into virtual ports; let **HRD** own the radio's CAT; set **WSJT-X** to use 'Ham Radio Deluxe' as its radio (so it rides on HRD instead of being a third CAT client); and run **IcomRigControl in Receive-Only** for the scope/waterfall and monitoring. That runs all three happily together."}},
+    {"callout": {"kind": "tip", "label": "In a nutshell (recommended three-program setup).", "text": "On Windows: run **hub4com** to split the radio's one COM port into virtual ports; let **HRD** own the radio's CAT; set **WSJT-X** to use 'Ham Radio Deluxe' as its radio (so it rides on HRD instead of being a third CAT client); and run **IcomRigControl in Receive-Only** for the scope/waterfall and monitoring. That runs all three happily together. Even simpler where it fits: point **WSJT-X at IcomRigControl's built-in Rig Server** (REMOTE menu) instead — then WSJT-X needs no COM port and you only have HRD's serial CAT to split."}},
     {"h2": "1. Control (CAT): split the one port"},
-    {"p": "hub4com isn't limited to two outputs — it fans the radio's single real COM port out to several virtual ports, so each program can have its own. The IC-7300MK2's two native ports help but are not enough for three programs on their own; you would still use hub4com to split further. (Hamlib `rigctld` is the alternative: one program holds the real port and serves the others.)"},
+    {"p": "hub4com isn't limited to two outputs — it fans the radio's single real COM port out to several virtual ports, so each program can have its own. The IC-7300MK2's two native ports help but are not enough for three programs on their own; you would still use hub4com to split further. Simplest of all: point WSJT-X or N1MM at IcomRigControl's **built-in Rig Server** (REMOTE menu, 'Hamlib NET rigctl' at `127.0.0.1:4532`) — then those programs need no COM port at all, and only a serial-only program like HRD's rig control is left to split."},
     {"callout": {"kind": "tip", "label": "The shortcut: let WSJT-X ride on HRD.", "text": "WSJT-X can be set (Settings → Radio → Rig) to use **'Ham Radio Deluxe'** as its radio. Then HRD owns the CAT port and WSJT-X controls the rig *through* HRD — so you have only **two** real CAT clients to split (HRD and IcomRigControl), not three. Fewer programs polling the one CI-V bus means fewer glitches. (N1MM has similar rig-interfacing options.)"}},
     {"h2": "2. Transmit: only one program keys the radio"},
     {"p": "This is the safety rule, and it matters more with three programs that can all transmit. Pick your transmitter for the session — usually WSJT-X for FT8 — and put **IcomRigControl in Receive-Only** so it watches, logs, and shows the scope but can never key up. IcomRigControl simply follows the radio as WSJT-X changes bands. Never let two programs transmit at once."},

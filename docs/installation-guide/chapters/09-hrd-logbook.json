@@ -46,7 +46,7 @@
 
     {"h1": "What You'll See Once It's Working"},
     {"bullets": [
-      "Open the **Awards** window (the **Awards** dashboard button): your DXCC-entity count, grid squares, and US states now reflect your HRD history plus this session's contacts.",
+      "Open the **Awards** window (the **LOGGING** menu → **Awards**): your DXCC-entity count, grid squares, and US states now reflect your HRD history plus this session's contacts.",
       "In the **DX Cluster** window, spots for a country you haven't worked are flagged with a gold ★ and counted as 'new' — drawn from your HRD log.",
       "New contacts you log in IcomRigControl are added into HRD's logbook as well."
     ]},

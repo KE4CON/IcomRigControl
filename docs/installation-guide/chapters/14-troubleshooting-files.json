@@ -45,14 +45,19 @@
         ["Editable contest rules", "`contests.json` (+ `contests.README.txt` explaining it)"],
         ["Band DVR recordings", "`Recordings\\`"],
         ["Per-contact audio clips", "`QsoAudio\\`"],
-        ["Saved CW / RTTY decoded text", "`Decoded\\`"]
+        ["Saved CW / RTTY / PSK / MT63 decoded text", "`Decoded\\`"],
+        ["Saved SSTV pictures", "`SSTV\\`"],
+        ["Voice-keyer recordings", "`VoiceKeyer\\`"],
+        ["Satellite orbit data (TLEs), the DXCC country file, and speech-recognition models", "`tle\\`, `cty.dat`, `models\\`"]
       ]
     }},
+    {"p": "The table above is a representative list, not an exhaustive one — the app creates folders as you use features (for example a backup you make yourself). The safe rule is simple: **the whole `IcomRigControl` folder is the thing to keep**, so backing it up captures everything regardless of what's inside."},
     {"callout": {"kind": "important", "label": "Your Documents may be in the cloud.", "text": "On many Windows PCs, **Documents** is redirected into **OneDrive**, and on a Mac it may be in **iCloud Drive**. That is fine — but it means your logs and the settings file may be syncing to the cloud. If you don't want that (especially for the settings file, which holds passwords), move the IcomRigControl folder out of the synced location, or exclude it from syncing."}},
 
     {"h1": "Backing Up (and the One File with Secrets)"},
     {"bullets": [
-      "**To back up everything, copy the whole `Documents\\IcomRigControl` folder** to another drive or backup. That captures your log, recordings, and settings in one step.",
+      "**The one-click way: use the built-in Backup & Restore window** (the **TOOLS & SETUP** menu → **Backup & Restore**). It writes a single ZIP file containing the categories you tick — settings, logs, reference data, decoded text, and (optionally) audio — and restores from one later. It warns you that a settings backup can include your saved passwords, so keep that ZIP private.",
+      "**Or by hand: copy the whole `Documents\\IcomRigControl` folder** to another drive or backup. That captures your log, recordings, and settings in one step.",
       "**`settings.json` contains secrets** — your QRZ/HamQTH passwords, the remote **auth token**, and the web-remote token. Treat it like a password file: don't post it, don't put it in a shared or public folder, and don't commit it to any code repository.",
       "**Your contact log is the master record.** Everything else (HRD, LoTW, N1MM) is a bonus copy. As long as you have this folder backed up, your log is safe even if every other program is gone."
     ]},

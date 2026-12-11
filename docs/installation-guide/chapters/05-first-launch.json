@@ -18,7 +18,7 @@
     {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Open the app, click **Settings**. Under **Radio Connection**, set **Radio Model** to your radio, set **Connection Mode** to **Serial**, click **Refresh** and pick your **Serial Port** from the list, then click **Save Settings** and restart the app. When it reopens it connects automatically and shows your radio's real frequency."}},
 
     {"h1": "Starting the App for the First Time"},
-    {"p": "Start IcomRigControl the normal way — the Desktop or Start-menu shortcut on Windows, the app in your Applications folder on macOS, or the application-menu entry on Linux and the Raspberry Pi. The main **dashboard** opens: a frequency readout, mode buttons, meters, a spectrum waterfall area, a row of transmit controls, and a strip of buttons that open the other features."},
+    {"p": "Start IcomRigControl the normal way — the Desktop or Start-menu shortcut on Windows, the app in your Applications folder on macOS, or the application-menu entry on Linux and the Raspberry Pi. The main window opens as a transceiver-style front panel: a large frequency readout and tuning dial, a spectrum waterfall taking up most of the window, meters, transmit controls, and a collapsible panel of radio controls. Across the very top is a **menu bar** — **LOGGING**, **DECODE & KEYER**, **DX & PROPAGATION**, **REMOTE**, and **TOOLS & SETUP** — and every other feature opens from one of those menus."},
     {"screenshot": "The IcomRigControl main dashboard as it first opens in Demo mode, with the frequency readout, meters, waterfall area, and the button strip labeled"},
 
     {"h1": "Trying It in Demo Mode"},
@@ -27,7 +27,7 @@
 
     {"h1": "Opening Settings"},
     {"steps": [
-      "On the dashboard, find and click the **Settings** button.",
+      "In the menu bar, open the **TOOLS & SETUP** menu and choose **Settings**.",
       "The **Settings** window opens. The very first section at the top is **Radio Connection** — that is the only section you need for now."
     ]},
     {"screenshot": "The Settings window open, scrolled to the top, with the 'Radio Connection' section and its Radio Model, Connection Mode, and Serial Port controls visible"},

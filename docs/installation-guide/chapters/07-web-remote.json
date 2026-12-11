@@ -13,14 +13,14 @@
     "Troubleshooting"
   ],
   "blocks": [
-    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "On the computer at the radio, click the **Phone / Tablet** button, set an **Access token**, turn on **Use HTTPS**, and click **Start**. On your phone's browser (same Wi-Fi), open one of the addresses it lists, accept the certificate warning, enter the token, and you have the radio's frequency, waterfall, Listen, and Hold-to-Talk on your phone — with no app to install."}},
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "On the computer at the radio, open the **REMOTE** menu and choose **Phone / Tablet**, set an **Access token**, turn on **Use HTTPS**, and click **Start**. On your phone's browser (same Wi-Fi), open one of the addresses it lists, accept the certificate warning, enter the token, and you have the radio's frequency, waterfall, Listen, and Hold-to-Talk on your phone — with no app to install."}},
 
     {"h1": "What This Is"},
     {"p": "The web remote turns IcomRigControl into a tiny web server that serves a control page to any phone or tablet **browser** on your network. You tune, watch the **waterfall** (the live picture of the band), **Listen** to the received audio, and **Hold to Talk** — all from the phone, with nothing installed on it. This goes beyond Icom's RS-BA1, which needs its own software on the client device."},
 
     {"h1": "On a Desktop: Start the Web Remote"},
     {"steps": [
-      "On the computer connected to the radio, click the **Phone / Tablet** button on the dashboard. A window titled **Phone / Tablet Remote** opens.",
+      "On the computer connected to the radio, open the **REMOTE** menu in the menu bar and choose **Phone / Tablet**. A window titled **Phone / Tablet Remote** opens.",
       "In the **Port:** box, leave the default **`8080`** unless that port is in use.",
       "In **Access token (optional):**, type a secret word (strongly recommended — see below). The box hints `leave blank = none`.",
       "Turn on the **Use HTTPS (needed to Talk from a phone)** toggle if you want to use the microphone from the phone (almost always yes).",

@@ -6,6 +6,31 @@ in, so it can always be traced back in the git history.
 
 ---
 
+## 2026-12-11
+
+### Digital Modes Guide — currency pass: MT63 / Feld-Hell / SSTV receive + menu-bar wording
+
+A staleness audit found the guide still described MT63, Feld-Hell, and SSTV as transmit-only, though
+their receive windows shipped on 2026-12-05 (Wave 1). Brought the whole guide current:
+
+- **Added a "Receiving" section** to the MT63 (ch.6), Feld-Hell (ch.7), and SSTV (ch.8) chapters —
+  each with step-by-step use, a controls reference, and the key gotcha (MT63 receive must match the
+  sender's Bandwidth/Interleave and locks once; Feld-Hell receive is a picture you read by eye, no
+  Save; SSTV receive auto-detects the mode from the VIS header). Grounded in the User Manual's
+  4070/4080/4090 receive coverage and CLAUDE.md's Wave-1 entries.
+- **Removed every "transmit only / planned later version" claim** for those three modes from their
+  subtitles, "In a nutshell" callouts, notes, honest-limitations, troubleshooting, and operating
+  examples; retitled the SSTV chapter "Sending and Receiving a Picture".
+- **Fixed the intro "Which Window Does What" table** (MT63/Feld-Hell/SSTV now Receive = Yes, with both
+  windows named) and the paragraph after it; the **setup "where the windows live" list** (now the full
+  DECODE & KEYER menu contents); the **FAQ** ("which modes can I receive" + "can I send a picture");
+  and the **glossary** (SSTV + Martin/Scottie/Robot now "sends and receives").
+- **Menu-bar navigation drift** — reworded "the DECODE & KEYER group of buttons / on the dashboard,
+  click X" to "the DECODE & KEYER menu / open the menu and choose X" across all chapters (the main
+  window moved to a top menu bar on 2026-12-06).
+
+Regenerated the `.md` mirror (drift-checked + deterministic), `.docx`, and `.pdf`.
+
 ## 2026-12-10
 
 ### Digital Modes Guide — add the WSPR chapter

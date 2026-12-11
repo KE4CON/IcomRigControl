@@ -42,7 +42,7 @@ The guide is written for IcomRigControl's three supported radios: the **Icom IC-
 
 ## Which Window Does What
 
-Each digital mode has its own window, and all of them (except FT8) open from the same place: the **DECODE & KEYER** group of buttons on the main dashboard. Here is the map:
+Each digital mode has its own window, and all of them (except FT8) open from the same place: the **DECODE & KEYER** menu in the menu bar across the top of the main window. Here is the map:
 
 | Button (dashboard) | Mode | Receive? | Transmit? | Guide chapter |
 | --- | --- | --- | --- | --- |
@@ -50,13 +50,13 @@ Each digital mode has its own window, and all of them (except FT8) open from the
 | **Keyer** | CW keyer memories | No | Yes (Morse) | CW |
 | **RTTY Decode** | RTTY (radioteletype) | Yes | Yes (keyboard) | RTTY |
 | **PSK31 Decode** | PSK31 / 63 / 125 / QPSK31 | Yes | Yes (keyboard) | PSK family |
-| **MT63 Transmit** | MT63 | No (transmit only) | Yes (keyboard) | MT63 |
-| **Feld-Hell Transmit** | Feld-Hell | No (transmit only) | Yes (keyboard) | Feld-Hell |
-| **SSTV Transmit** | SSTV (pictures) | No (transmit only) | Yes (an image) | SSTV |
-| **Rig Server** (REMOTE group) | FT8 / FT4 / other data modes | In WSJT-X | In WSJT-X | FT8 via the rig server |
+| **MT63 Transmit** / **MT63 Receive** | MT63 | Yes | Yes (keyboard) | MT63 |
+| **Feld-Hell Transmit** / **Feld-Hell Receive** | Feld-Hell | Yes (as a picture) | Yes (keyboard) | Feld-Hell |
+| **SSTV Transmit** / **SSTV Receive** | SSTV (pictures) | Yes (auto-detects mode) | Yes (an image) | SSTV |
+| **Rig Server** (REMOTE menu) | FT8 / FT4 / other data modes | In WSJT-X | In WSJT-X | FT8 via the rig server |
 | **WSPR Transmit** / **WSPR Receive** | WSPR (propagation beacon) | Yes | Yes (beacon) | WSPR |
 
-So: the modes that both read and send (**CW, RTTY, PSK**) have a decode window with a text display; the modes that only send for now (**MT63, Feld-Hell, SSTV**) have a transmit-only window; and **FT8** is special — it isn't done inside IcomRigControl at all, but in the well-known program WSJT-X, with IcomRigControl acting as the radio WSJT-X talks to. That last arrangement is what the Rig Server chapter explains.
+So: most modes both read and send — **CW, RTTY, PSK, WSPR** have a decode window with a text display, and **MT63, Feld-Hell, and SSTV** have a separate Transmit window and a Receive window each (Feld-Hell receive shows a picture, SSTV receive paints the image and auto-detects the mode). Only **FT8** is special — it isn't done inside IcomRigControl at all, but in the well-known program WSJT-X, with IcomRigControl acting as the radio WSJT-X talks to. That last arrangement is what the Rig Server chapter explains.
 
 > **Why FT8 is handled differently.** — FT8 is a tightly-timed, automatically-sequenced mode that WSJT-X already does superbly and that nearly every operator in the world runs with WSJT-X. Rather than reinvent it, IcomRigControl lets WSJT-X use your radio *through* IcomRigControl (so your waterfall, meters, and logging keep running). You get the best FT8 software and IcomRigControl's safety and conveniences at the same time.
 
@@ -194,14 +194,14 @@ The **SWR (Standing Wave Ratio) guard** watches your antenna match while you tra
 
 ## Where the Mode Windows Live
 
-All of the digital-mode windows open from the main dashboard. The decode and keyer modes are grouped together:
+All of the digital-mode windows open from the menu bar across the top of the main window. The decode and keyer modes live together in one menu:
 
-- In the **DECODE & KEYER** group: **CW Decode**, **RTTY Decode**, **PSK31 Decode**, **MT63 Transmit**, **Feld-Hell Transmit**, and **Keyer**.
-- In the **REMOTE** group: **Rig Server** and **Companion Programs** — the FT8 path (covered in its own chapter).
+- In the **DECODE & KEYER** menu: **CW Decode**, **Keyer**, **RTTY Decode**, **PSK31 Decode**, **MT63 Transmit**, **MT63 Receive**, **Feld-Hell Transmit**, **Feld-Hell Receive**, **SSTV Transmit**, **SSTV Receive**, **WSPR Transmit**, and **WSPR Receive**. (The CW Trainer windows and the Voice Keyer live here too.)
+- In the **REMOTE** menu: **Rig Server** and **Companion Programs** — the FT8 path (covered in its own chapter).
 
 Every mode window is **non-modal**, which means the main dashboard — the meters, the transmit indicator, the PTT controls, and the red TX-Inhibit banner — stays visible beside it. You can keep a mode window open and still watch your radio's status on the dashboard the whole time.
 
-![The dashboard's DECODE & KEYER button group — CW Decode, RTTY Decode, PSK31 Decode, MT63 Transmit, Feld-Hell Transmit, and Keyer — and, in the REMOTE group, the Rig Server and Companion Programs buttons.](images/02-decode-keyer-group.png)
+![The DECODE & KEYER menu open in the menu bar — CW Decode, Keyer, RTTY Decode, PSK31 Decode, the MT63 / Feld-Hell / SSTV Transmit and Receive windows, and WSPR Transmit and Receive — with the REMOTE menu holding the Rig Server and Companion Programs.](images/02-decode-keyer-group.png)
 
 ![The dashboard meter switched to ALC during a test transmission, showing ALC barely moving — the target for a clean digital signal. (The red Receive-Only / TX-Inhibit banner is also visible across the dashboard when that switch is on.)](images/02-alc-meter.png)
 
@@ -234,7 +234,7 @@ With the station set up, pick a mode and turn to its chapter. We'll start with C
 
 *Read Morse on the screen, tune onto a signal with Zero Beat and CW Auto, and answer with the keyer memories.*
 
-> **In a nutshell** — CW (Continuous Wave) is Morse code. Open **CW Decode** in the DECODE & KEYER group, tune in a Morse signal, and click **Start** — the letters scroll across the screen. Set **Pitch (Hz)** to the tone you like to hear (around 600 is typical); the **WPM** readout shows the sending speed. Click **Zero Beat** to have the radio nudge the signal exactly onto your pitch, or **CW Auto** to do that *and* narrow the filter. To send, open the **Keyer** window and click a memory — the radio sends it as clean Morse over the control link.
+> **In a nutshell** — CW (Continuous Wave) is Morse code. Open **CW Decode** in the DECODE & KEYER menu, tune in a Morse signal, and click **Start** — the letters scroll across the screen. Set **Pitch (Hz)** to the tone you like to hear (around 600 is typical); the **WPM** readout shows the sending speed. Click **Zero Beat** to have the radio nudge the signal exactly onto your pitch, or **CW Auto** to do that *and* narrow the filter. To send, open the **Keyer** window and click a memory — the radio sends it as clean Morse over the control link.
 
 
 ## What CW Is and What It Sounds Like
@@ -303,7 +303,7 @@ The **Reverse** toggle handles CW-Reverse operation (listening on the opposite s
 
 ## Sending CW with the Keyer Window
 
-To *send* CW, you use the **Keyer** window rather than the CW Decode window. Click **Keyer** in the DECODE & KEYER group. A window titled **Keyer Memories** opens. It has a row of CW message memories (labeled **M1**, **M2**, and so on), each with a text box you can edit and a **Send** button, plus a **Save Messages** button to keep your edits and a **Stop CW** button to abort a sending message. (The window also has voice-memory buttons **T1–T8**, which play recordings stored in the radio — not part of CW, and covered in the User Manual.)
+To *send* CW, you use the **Keyer** window rather than the CW Decode window. Click **Keyer** in the DECODE & KEYER menu. A window titled **Keyer Memories** opens. It has a row of CW message memories (labeled **M1**, **M2**, and so on), each with a text box you can edit and a **Send** button, plus a **Save Messages** button to keep your edits and a **Stop CW** button to abort a sending message. (The window also has voice-memory buttons **T1–T8**, which play recordings stored in the radio — not part of CW, and covered in the User Manual.)
 
 When you click a memory's **Send**, IcomRigControl hands the text to the radio's **own built-in keyer** (over the control link), and the radio sends it as clean, perfectly-timed Morse. This is cleaner than generating audio tones, and it's why CW transmit is done this way. Each CW message is capped at **30 characters**, and the radio must be in a **CW** mode for the keyer to send.
 
@@ -375,7 +375,7 @@ Next up: RTTY — radioteletype, which both reads and sends from the keyboard.
 
 *Decode radioteletype, flip it right-side-up with Reverse, lock its speed with Auto, and transmit from the keyboard.*
 
-> **In a nutshell** — RTTY (Radioteletype) is a text mode that sounds like a two-note 'diddle.' Open **RTTY Decode** in the DECODE & KEYER group, set the radio to RTTY (or USB), and click **Start** — the text scrolls on screen. If it's garbage, click **Reverse** to flip it right-side-up; click **Auto** to measure and match the signal's shift and speed automatically. To send, type in the box and click **Send**, or turn on **Live TX** to stay keyed and type as you go. Default settings are 45.45 baud and a 170 Hz shift — standard HF RTTY.
+> **In a nutshell** — RTTY (Radioteletype) is a text mode that sounds like a two-note 'diddle.' Open **RTTY Decode** in the DECODE & KEYER menu, set the radio to RTTY (or USB), and click **Start** — the text scrolls on screen. If it's garbage, click **Reverse** to flip it right-side-up; click **Auto** to measure and match the signal's shift and speed automatically. To send, type in the box and click **Send**, or turn on **Live TX** to stay keyed and type as you go. Default settings are 45.45 baud and a 170 Hz shift — standard HF RTTY.
 
 
 ## What RTTY Is and What It Sounds Like
@@ -453,7 +453,7 @@ Turn on the **Live TX** toggle and IcomRigControl keys the radio and *holds it k
 
 ## Contest Aids That Pair with RTTY
 
-RTTY is one of the most popular contest modes, and IcomRigControl has a set of operating aids built specifically to make RTTY contesting fast and error-free. They don't live in the RTTY Decode window — they're in the **QSO Logger's Contest Mode** — but they're designed to work hand-in-hand with RTTY, to the point that the function-key macros tell you to paste their output straight into the RTTY transmit box. To turn them on, open the **QSO Logger** from the dashboard, click the **Contest Mode** toggle, and pick your contest from the dropdown. Three aids then appear.
+RTTY is one of the most popular contest modes, and IcomRigControl has a set of operating aids built specifically to make RTTY contesting fast and error-free. They don't live in the RTTY Decode window — they're in the **QSO Logger's Contest Mode** — but they're designed to work hand-in-hand with RTTY, to the point that the function-key macros tell you to paste their output straight into the RTTY transmit box. To turn them on, open the **QSO Logger** from the **LOGGING** menu, click the **Contest Mode** toggle, and pick your contest from the dropdown. Three aids then appear.
 
 | Aid | What it does |
 | --- | --- |
@@ -506,7 +506,7 @@ Next: the PSK family — PSK31 and its faster and error-correcting relatives.
 
 *The warbly keyboard-to-keyboard chat mode and its faster and error-correcting relatives.*
 
-> **In a nutshell** — PSK31 is the popular keyboard-to-keyboard chat mode you hear as a warbly two-tone whistle on the HF bands. Open **PSK31 Decode** in the DECODE & KEYER group, set the radio to **USB**, set the **Center (Hz)** near where the signal sits, pick the **Mode** (PSK31, PSK63, PSK125, or QPSK31), and click **Start** — the text scrolls on screen. Watch the green **tuning hint** and nudge onto the signal. Type in the box and click **Send** to transmit. It needs no extra software and no modem — it decodes and generates the audio itself.
+> **In a nutshell** — PSK31 is the popular keyboard-to-keyboard chat mode you hear as a warbly two-tone whistle on the HF bands. Open **PSK31 Decode** in the DECODE & KEYER menu, set the radio to **USB**, set the **Center (Hz)** near where the signal sits, pick the **Mode** (PSK31, PSK63, PSK125, or QPSK31), and click **Start** — the text scrolls on screen. Watch the green **tuning hint** and nudge onto the signal. Type in the box and click **Send** to transmit. It needs no extra software and no modem — it decodes and generates the audio itself.
 
 
 ## What PSK31 Is and What It Sounds Like
@@ -618,9 +618,9 @@ Next: MT63 — the rugged, wideband mode built for emergency traffic nets.
 
 # 6. MT63 — Rugged Traffic-Net Mode
 
-*The wide, tough keyboard mode that keeps copying through noise and fading — a favorite for emergency traffic nets. Transmit side.*
+*The wide, tough keyboard mode that keeps copying through noise and fading — a favorite for emergency traffic nets. Sending and receiving, both built in.*
 
-> **In a nutshell** — MT63 is a rugged keyboard-to-keyboard HF text mode that sounds like a wide, rushing waterfall. It spreads your message across 64 tones at once with heavy error correction, so it keeps copying through noise, fading, and interference that would wipe out narrower modes — which is why emergency (EMCOMM) traffic nets love it. IcomRigControl can **send** MT63 with no extra software and no modem. Open **MT63 Transmit** in the DECODE & KEYER group, set the radio to **USB**, pick the **Bandwidth** and **Interleave** the net is using, type a line, and click **Send**. (Reading MT63 off the air is planned for a later version; this release sends it.)
+> **In a nutshell** — MT63 is a rugged keyboard-to-keyboard HF text mode that sounds like a wide, rushing waterfall. It spreads your message across 64 tones at once with heavy error correction, so it keeps copying through noise, fading, and interference that would wipe out narrower modes — which is why emergency (EMCOMM) traffic nets love it. IcomRigControl can **send** MT63 with no extra software and no modem. Open **MT63 Transmit** in the DECODE & KEYER menu, set the radio to **USB**, pick the **Bandwidth** and **Interleave** the net is using, type a line, and click **Send**. To read incoming MT63, open **MT63 Receive** and set it to the same Bandwidth and Interleave the sender is using.
 
 
 ## What MT63 Is and What It Sounds Like
@@ -629,7 +629,7 @@ MT63 carries data on **63 to 64 tones** side by side — that's where the name c
 
 The price for that toughness is that MT63 is **wide** and **slow to start** compared with PSK31: it takes up more room on the band and has a short built-in delay before text appears. That trade is exactly why nets like it for passing written messages (formal traffic) under bad conditions — when the message absolutely has to get through, ruggedness beats speed.
 
-> **Transmit only, for this release.** — IcomRigControl **sends** MT63 today; reading MT63 off the air (which requires acquiring the signal's timing from scratch) is a planned later version. You can run an MT63 net as a sending station right now — a net control station, or a member sending traffic — and use another program (or a future IcomRigControl update) to decode what you receive.
+> **Two windows: Transmit and Receive.** — IcomRigControl both sends and reads MT63, in two separate windows. This chapter covers transmitting first, then receiving (the **MT63 Receive** window) at the end. The one rule for receiving: it must be set to the **same Bandwidth and Interleave as the sender** — there is no auto-detect, so a mismatch means nothing decodes.
 
 
 ## What You Must Match With the Other Station
@@ -646,7 +646,7 @@ A common shorthand you'll hear on the air is **'MT63-1000L'** (1000 Hz bandwidth
 
 ## Opening the MT63 Transmit Window
 
-On the dashboard, in the **DECODE & KEYER** group, click **MT63 Transmit**. A non-modal window titled **MT63 Transmit** opens, so the main dashboard — meters, the transmit indicator, the PTT controls, and the red TX-Inhibit banner if it's on — stays visible beside it. The window has a **Bandwidth** picker (500 / 1000 / 2000 **Hz**), an **Interleave** picker (Short / Long), a **Clear** button, a sent-text log, a **'Type to transmit (MT63)'** box with a **Send** button, and a status line. There is no decode area, because this window only transmits.
+In the menu bar, open the **DECODE & KEYER** menu and choose **MT63 Transmit**. A non-modal window titled **MT63 Transmit** opens, so the main dashboard — meters, the transmit indicator, the PTT controls, and the red TX-Inhibit banner if it's on — stays visible beside it. The window has a **Bandwidth** picker (500 / 1000 / 2000 **Hz**), an **Interleave** picker (Short / Long), a **Clear** button, a sent-text log, a **'Type to transmit (MT63)'** box with a **Send** button, and a status line. There is no decode area, because this window only transmits.
 
 ![The MT63 Transmit window: the Bandwidth and Interleave pickers, the sent-text log, and the type-to-transmit box with Send.](images/06-mt63-transmit-window.png)
 
@@ -690,7 +690,7 @@ There's a weekly emergency-communications (EMCOMM) net on 40 meters that runs MT
 
 ## Honest Limitations
 
-- **Transmit only, for now.** This release sends MT63; reading it off the air is a planned later version. Run an MT63 net as a sending station today; decode what you receive with another program meanwhile.
+- **Receive locks once and holds.** MT63 Receive acquires the signal's timing once and then holds it; if conditions change badly it can lose copy, so click Stop then Start to re-lock. Its Bandwidth and Interleave must match the sender — there is no auto-detect.
 - **Send is whole-buffer.** Clicking Send transmits the text you've typed as one over; it is not yet a live 'type while transmitting' terminal.
 - **Mind the drive level.** MT63's high peak-to-average level makes it unforgiving of over-drive — keep ALC barely moving.
 - **It's wide — pick your spot.** A 2000 Hz MT63 signal is as wide as an SSB voice signal. Make sure the frequency is clear, especially at 2000 Hz.
@@ -702,16 +702,46 @@ There's a weekly emergency-communications (EMCOMM) net on 40 meters that runs MT
 - **"Send does nothing / status says inhibited."** The red **TX-Inhibit** banner is on, or the SWR guard tripped. Clear the inhibit once it's safe to transmit.
 - **"My signal is reported as wide or distorted."** Transmit drive is too high. Lower the computer's output level and/or the radio's audio-input gain until **ALC barely moves**.
 - **"There's a delay before my text appears at the far end."** Normal for MT63, especially on **Long** interleave — the interleaving deliberately spreads characters over time. Use Short interleave if the band is good and you want less delay.
-- **"I want to read incoming MT63 too."** This release transmits only; use a separate decoder for now, or watch for a future IcomRigControl update that adds MT63 receive.
+- **"MT63 Receive shows nothing or garbled text."** Confirm the **Bandwidth and Interleave match the sender exactly** (there is no auto-detect), that you're on **USB**, and that the signal is tuned into the passband. If it locked and then drifted, click Stop then Start to re-lock.
+
+
+## Receiving MT63
+
+IcomRigControl can now **read** MT63 straight off the air as well as send it — no extra software and no modem, using the same radio USB audio the transmit side uses. Open **MT63 Receive** in the **DECODE & KEYER** menu. It is a non-modal window, so the dashboard — meters, the waterfall you tune with, and the red TX-Inhibit banner if it's on — stays visible beside it. Receiving never keys the radio, so it is always safe to leave running.
+
+The big difference from every other reader is that MT63 carries **no 'push to start' marker**. The receiver has to find the signal on its own — where its grid of tones sits in time, and how many hertz off your tuning is — before it can decode anything. So there is nothing to click at the exact right moment: set the two pickers, tune close, click **Start**, and leave it. And exactly as on transmit, the **Bandwidth** and **Interleave** must match the sending station or you copy nothing — there is no auto-detect.
+
+1. Put the radio in **USB** (Upper Sideband). MT63 is operated on USB on the HF bands.
+2. Set **Bandwidth** (500 / 1000 / 2000 Hz) and **Interleave** (Short / Long) to match the station you're listening to — commonly **MT63-1000 Long** for EMCOMM nets. If either is wrong you copy nothing, so check this first. Both are locked once you click Start.
+3. Use the **waterfall** on the dashboard to tune the MT63 signal into the audio passband. It looks like a solid rectangular block of tones; sit it squarely in your filter. You don't have to be perfect — the program corrects a few hertz of mistuning itself — but closer is better.
+4. Click **Start**. The indicator reads **Listening…** while it hunts for the signal.
+5. When it locks, the indicator changes to **● LOCKED — copying** and decoded text scrolls in. Expect a short delay before text appears, especially on Long interleave — that's the interleaving, not a fault. The tuning hint tells you how far off you were ('On frequency ✓', or e.g. 'Signal is 2 Hz above center').
+6. Click **Save…** at any time to keep the text, and **Stop** when you're done.
+
+| Control | What it means |
+| --- | --- |
+| **Start** | Begins listening to the radio's receive audio and hunting for an MT63 signal to lock onto. |
+| **Stop** | Stops listening. Any text already decoded stays in the window so you can still save it. |
+| **Clear** | Empties the decoded-text area. |
+| **Save…** | Writes the decoded text to a timestamped .txt file in Documents\IcomRigControl\Decoded, ready to open and print. |
+| **Bandwidth** | 500, 1000, or 2000 Hz. Must match the sending station — set it before Start (locked while receiving). |
+| **Interleave** | Short (32) or Long (64). Must match the sending station — set it before Start (locked while receiving). |
+| **LOCKED indicator** | Reads **Listening…** while still hunting, and **● LOCKED — copying** once it has locked and is decoding. |
+| **Tuning hint** | Once locked, shows how far off your tuning is. The program corrects small offsets itself; this just tells you how close you are. |
+| **Status line** | Plain-language state — which mode it's decoding, when it stopped, and where a saved file went. |
+
+> **It locks once, and both settings must match.** — Two things trip people up. First, **Bandwidth and Interleave must match the sender exactly** — there's no auto-detect, so a mismatch in either means garbage or nothing. Second, this first version **locks once and holds**: it doesn't continuously re-track a drifting signal. If conditions change a lot and it stops copying, click **Stop** then **Start** to re-lock. And tune reasonably close — it corrects only a few hertz on its own (about ±2.5 Hz at 1000 Hz, less at 500, more at 2000).
+
+![The MT63 Receive window: the Start / Stop / Clear / Save… buttons and the Bandwidth and Interleave pickers, the scrolling decoded-text area, and the LOCKED indicator with its tuning hint.](images/06-mt63-receive-window.png)
 
 Next: Feld-Hell — the mode that paints your text as a picture.
 
 
 # 7. Feld-Hell — Text Painted as a Picture
 
-*The charming 1920s mode that draws your letters dot by dot, the way an old fax machine paints a page. Transmit side.*
+*The charming 1920s mode that draws your letters dot by dot, the way an old fax machine paints a page. Sending and receiving, both built in.*
 
-> **In a nutshell** — Feld-Hell (also written 'Feld Hell' or 'Hellschreiber') doesn't send letters as data — it *paints* them, dot by dot, the way an old fax machine draws a page. The receiving station's screen shows your letters as little dot pictures that the human eye reads straight off the screen. Because a person reads the picture, it stays readable in noise that defeats 'smarter' modes. IcomRigControl can **send** Feld-Hell with no extra software and no modem. Open **Feld-Hell Transmit** in the DECODE & KEYER group, set the radio to **USB**, type a line, and click **Send**. There are no speeds to match — just send. (Reading it off the air is planned for a later version; this release sends it.)
+> **In a nutshell** — Feld-Hell (also written 'Feld Hell' or 'Hellschreiber') doesn't send letters as data — it *paints* them, dot by dot, the way an old fax machine draws a page. The receiving station's screen shows your letters as little dot pictures that the human eye reads straight off the screen. Because a person reads the picture, it stays readable in noise that defeats 'smarter' modes. IcomRigControl can **send** Feld-Hell with no extra software and no modem. Open **Feld-Hell Transmit** in the DECODE & KEYER menu, set the radio to **USB**, type a line, and click **Send**. There are no speeds to match — just send. To read incoming Feld-Hell, open **Feld-Hell Receive** and watch the letters paint across a scrolling strip.
 
 
 ## What Feld-Hell Is and What It Sounds Like
@@ -720,7 +750,7 @@ Feld-Hell was invented by **Rudolf Hell** in the 1920s–30s (the name 'Hell' is
 
 The whole thing runs at a steady **245 dots per second**, which works out to about **2.5 characters per second** — deliberately slow and sturdy. Feld-Hell is about as narrow as a CW (Morse) signal, so it's a polite, narrow mode that fits in a small slice of band. Its charm is its toughness through the human eye: there's nothing to decode *wrong*, because a person reads the painted letters directly — faint or broken dots are still legible the way faded handwriting still reads.
 
-> **Transmit only, for this release.** — IcomRigControl **sends** Feld-Hell today; reading it off the air (which needs a scrolling picture display to paint the incoming dots) is a planned later version. You can call CQ and send on a Feld-Hell frequency right now, and use another program (or a future IcomRigControl update) to see what comes back.
+> **Two windows: Transmit and Receive.** — IcomRigControl both sends and shows Feld-Hell. This chapter covers sending first, then the **Feld-Hell Receive** window at the end. Receiving paints the incoming dots onto a scrolling strip you read with your own eyes — there is no decoded-text box and nothing to Save, because Feld-Hell is a picture, not data.
 
 
 ## When You'd Reach for Feld-Hell
@@ -734,7 +764,7 @@ That gives Feld-Hell three real strengths. First, it's **forgiving of tuning and
 
 ## Opening the Feld-Hell Transmit Window
 
-On the dashboard, in the **DECODE & KEYER** group, click **Feld-Hell Transmit**. A non-modal window titled **Feld-Hell Transmit** opens, so the main dashboard — meters, the transmit indicator, the PTT controls, and the red TX-Inhibit banner if it's on — stays visible beside it. The window is simple: a **Tone** box (in **Hz**), a **Clear** button, a sent-text log, a **'Type to transmit (Feld-Hell)'** box with a **Send** button, and a status line. There's no decode area, because this window only transmits.
+In the menu bar, open the **DECODE & KEYER** menu and choose **Feld-Hell Transmit**. A non-modal window titled **Feld-Hell Transmit** opens, so the main dashboard — meters, the transmit indicator, the PTT controls, and the red TX-Inhibit banner if it's on — stays visible beside it. The window is simple: a **Tone** box (in **Hz**), a **Clear** button, a sent-text log, a **'Type to transmit (Feld-Hell)'** box with a **Send** button, and a status line. There's no decode area, because this window only transmits.
 
 ![The Feld-Hell Transmit window: the single Tone (Hz) box, the sent-text log, and the type-to-transmit box with Send.](images/07-feldhell-transmit-window.png)
 
@@ -773,7 +803,7 @@ Feld-Hell has a small, friendly following, and operators gather around known 'wa
 2. Open **Feld-Hell Transmit** and leave the **Tone** at **1500 Hz**.
 3. In the type box, enter your call: `CQ CQ CQ DE KE4CON KE4CON KE4CON FELD HELL K` and click **Send**.
 4. The status reads 'Transmitting Feld-Hell…' and the log shows `>> CQ CQ CQ DE KE4CON KE4CON KE4CON FELD HELL K`. The radio keys and chirps out your dots; at any station watching this frequency, your call paints across their screen as neat dotted letters.
-5. A station answering would paint their call back to you: you'd see `KE4CON DE K9HELL …` on *their* decoder (or, once IcomRigControl adds Feld-Hell receive, on yours). You'd then exchange names, a signal report ('your print is solid' / 'print is faint but readable'), and QTH — all typed and Sent the same way.
+5. A station answering would paint their call back to you: you'd see `KE4CON DE K9HELL …` paint across your own **Feld-Hell Receive** window. You'd then exchange names, a signal report ('your print is solid' / 'print is faint but readable'), and QTH — all typed and Sent the same way.
 6. To sign off you'd type `K9HELL DE KE4CON TNX FB QSO 73 SK` and click **Send**. Click **Clear** to tidy the log afterward.
 
 > **Report the 'print,' not just the signal.** — Because Feld-Hell is read by eye, operators often describe how your text *looks* on their screen — 'solid print,' 'faint but readable,' 'doubling a little' — as well as (or instead of) a conventional RST report. If someone says your dots are smeared or doubled, that's almost always over-drive: turn your audio down.
@@ -781,7 +811,7 @@ Feld-Hell has a small, friendly following, and operators gather around known 'wa
 
 ## Honest Limitations
 
-- **Transmit only, for now.** This release sends Feld-Hell; reading it off the air (which needs a scrolling picture display) is a planned later version. Call CQ and send today; use another program to see replies until the update lands.
+- **Receive is a picture you read by eye.** Feld-Hell Receive paints the incoming dots onto a scrolling strip — there is no decoded-text box and no Save, because Feld-Hell is a picture, not data. It shows one signal at a time (tune the one you want onto the Center pitch).
 - **Send is whole-buffer.** Clicking Send transmits the text you've typed as one over; it is not yet a live 'type while transmitting' terminal.
 - **It's slow.** About 2.5 characters per second — deliberately. Keep overs short and to the point; Feld-Hell is for savoring a contact, not for rapid traffic.
 - **Keep the drive low.** Feld-Hell's clean, narrow signal depends on low, undistorted drive; over-driving it smears the dots and makes the text hard to read at the far end.
@@ -794,14 +824,42 @@ Feld-Hell has a small, friendly following, and operators gather around known 'wa
 - **"The other station can't find my signal."** Feld-Hell is narrow — make sure you told them the exact frequency. Unlike voice, there's no wide signal to stumble onto.
 - **"My PC speakers chirp but the radio transmits nothing."** The **Audio Output Device** is pointed at your computer speakers, not the radio — fix it in Settings (the Setup chapter).
 
+
+## Receiving Feld-Hell
+
+IcomRigControl can **read** Feld-Hell as well as send it, straight through the radio's USB audio with no extra software. Open **Feld-Hell Receive** in the **DECODE & KEYER** menu. It is a non-modal window, so the dashboard — meters, the waterfall, and the tuning controls — stays beside it, and receiving never keys the radio, so it's safe to leave running.
+
+Remember that Feld-Hell is a **picture** mode: the program doesn't turn the signal into letters, it paints the dots and **you read them with your eyes**. So the receive window has no decoded-text box and **no Save button** — there's nothing in letter form to save. What it shows is a grey strip, like a scrolling ticker tape, with the incoming text painted on it as a dot picture. A clean signal paints crisp dark letters; a weak one paints fainter, grainier ones.
+
+1. Put the radio in **USB** (Upper Sideband). Feld-Hell is operated on USB on every band.
+2. Set the **Center (Hz)** box to the tone you expect — **1500 Hz** is the usual value. You don't have to be exact, because a human reads the picture; close is good enough.
+3. Use the **waterfall** on the dashboard to tune the signal in. Feld-Hell is narrow, about as wide as a CW note; aim to put its tone at the Center pitch you set.
+4. Click **Start**. The strip begins scrolling. When a clear tone is being heard the hint reads **Signal present**.
+5. Read the letters off the strip as they scroll by, newest on the right. If they sit high or low, that's normal — the strip is drawn twice-tall so a full line is always readable in one of the two bands.
+6. Click **Clear** to wipe the strip for a fresh line, or **Stop** when you're done.
+
+| Control | What it means |
+| --- | --- |
+| **Start** | Begins listening to the radio's receive audio and painting the strip. |
+| **Stop** | Stops listening. Whatever is already on the strip stays visible. |
+| **Clear** | Wipes the strip clean so you can start a fresh line. |
+| **Center (Hz)** | The audio pitch the Feld-Hell tone sits on — 300 to 3000 Hz, 1500 Hz by default. Tune the radio so the signal lands here. Saved as your default, and locked while receiving. |
+| **Signal present / No signal** | A hint that a clear tone is being heard. It is not a 'lock' — Feld-Hell has nothing to lock onto — just a sign that something is coming in. |
+| The strip (light panel) | The scrolling dot-picture of the incoming text. Newest dots arrive on the right and scroll left, like a ticker tape. Read the letters off it by eye. |
+| **Status line** | Plain-language state — listening, stopped, or any problem starting up. |
+
+> **You read it by eye — and there's no Save.** — Feld-Hell deliberately has no decoded-text box and no **Save** on receive, because the program never turns the picture into letters — that's your job, and it's the whole point of a 'fuzzy' mode: your brain reads letters even when noise has smudged some dots. If you want to keep what you saw, use your operating system's screenshot feature (on Windows, **Windows key + Shift + S**). One signal at a time: the strip paints whatever tone sits on the Center frequency, so if several signals are close, tune the one you want onto Center.
+
+![The Feld-Hell Receive window: the Start / Stop / Clear buttons, the Center (Hz) box, the 'Signal present' hint, and the light strip where the dot-raster text scrolls by.](images/07-feldhell-receive-window.png)
+
 Next comes the one mode in this guide that sends a picture instead of text: SSTV.
 
 
-# 8. SSTV — Sending a Picture
+# 8. SSTV — Sending and Receiving a Picture
 
-*Slow-Scan Television: turn a photo into sound, send it over the air, and watch it paint onto the other operator's screen. Transmit side.*
+*Slow-Scan Television: turn a photo into sound, send it over the air, and watch it paint onto the other operator's screen. Sending and receiving, both built in.*
 
-> **In a nutshell** — SSTV (Slow-Scan Television) sends a still picture over the air as a stream of audio tones. On the air it sounds like a rising-and-falling warble with a steady 'tick' at the start of each line. IcomRigControl can **send** an SSTV picture with no extra software and no modem. Open **SSTV Transmit** in the DECODE & KEYER group, set the radio to **USB**, pick a **Mode** (Martin M1, Scottie S1, or Robot 36 — both stations must use the same one), click **Choose Image…** to pick a photo, check the preview, and click **Send Image**. A full picture takes from about half a minute to two minutes to send, so do not touch the dial while it transmits. (Reading pictures off the air is planned for a later version; this release sends them.)
+> **In a nutshell** — SSTV (Slow-Scan Television) sends a still picture over the air as a stream of audio tones. On the air it sounds like a rising-and-falling warble with a steady 'tick' at the start of each line. IcomRigControl can **send** an SSTV picture with no extra software and no modem. Open **SSTV Transmit** in the DECODE & KEYER menu, set the radio to **USB**, pick a **Mode** (Martin M1, Scottie S1, or Robot 36 — both stations must use the same one), click **Choose Image…** to pick a photo, check the preview, and click **Send Image**. A full picture takes from about half a minute to two minutes to send, so do not touch the dial while it transmits. To read incoming pictures, open **SSTV Receive**, which detects the mode automatically and paints each picture as it arrives.
 
 
 ## What SSTV Is and What It Sounds Like
@@ -810,7 +868,7 @@ SSTV stands for **Slow-Scan Television** — a way of sending a single still pic
 
 On the air, SSTV is unmistakable once you've heard it: a continuously rising and falling warble (that's the picture brightness sweeping across each line) punctuated by a short, regular **tick** at the very start of every line (that's the line-sync pulse that keeps the two stations lined up). At the very beginning of a transmission you'll hear a brief two-tone 'header' — this is the **VIS (Vertical Interval Signaling)** code, a little digital label that tells the receiving program *which SSTV mode* is coming, so modern SSTV software can switch to the right mode automatically. IcomRigControl sends that header for you, so the station receiving your picture doesn't have to guess the mode.
 
-> **Transmit only, for this release.** — IcomRigControl **sends** SSTV pictures today; receiving them off the air (which needs a scrolling picture display that paints the incoming lines and locks onto the sync) is a planned later version. You can transmit a picture right now and use another SSTV program — or a future IcomRigControl update — to see the pictures other stations send back.
+> **Two windows: Transmit and Receive.** — IcomRigControl both sends and receives SSTV, in two separate windows. This chapter covers sending first, then the **SSTV Receive** window at the end. Receiving is even easier than sending: it reads the VIS header at the start of each picture and sets the mode for you automatically, so there's nothing to match — you just tune the signal in.
 
 
 ## When You'd Reach for SSTV
@@ -835,7 +893,7 @@ SSTV isn't a single format — there are dozens of named modes, differing in how
 
 ## Opening the SSTV Transmit Window
 
-On the dashboard, in the **DECODE & KEYER** group, click **SSTV Transmit**. A non-modal window titled **SSTV Transmit** opens, so the main dashboard — meters, the transmit indicator, the PTT controls, and the red Receive-Only banner if it's on — stays visible beside it. The window is laid out top to bottom: a **Mode** dropdown with a **Choose Image…** button and a **Calibrate Drive…** button along the top, a large **preview area** in the middle (showing exactly the picture that will be sent), a **Send Image** button at the bottom right, and a green **status line** underneath. There's no decode area, because this window only transmits.
+In the menu bar, open the **DECODE & KEYER** menu and choose **SSTV Transmit**. A non-modal window titled **SSTV Transmit** opens, so the main dashboard — meters, the transmit indicator, the PTT controls, and the red Receive-Only banner if it's on — stays visible beside it. The window is laid out top to bottom: a **Mode** dropdown with a **Choose Image…** button and a **Calibrate Drive…** button along the top, a large **preview area** in the middle (showing exactly the picture that will be sent), a **Send Image** button at the bottom right, and a green **status line** underneath. There's no decode area, because this window only transmits.
 
 ![The SSTV Transmit window: the Mode dropdown, Choose Image… and Calibrate Drive… buttons, the central image preview, the Send Image button, and the status line.](images/08-sstv-transmit-window.png)
 
@@ -897,7 +955,7 @@ SSTV operators gather around a few well-known 'watering-hole' frequencies, and o
 3. Confirm **Receive-Only** is off. Click **Send Image**.
 4. The status reads 'Transmitting Martin M1 (~114 s)… do not touch the dial.' You hear the brief VIS header, then the warble-and-tick of the picture going out. The radio is keyed for about two minutes.
 5. **Wait it out without touching anything.** At the far end, any station tuned to 14.230 watches your photo paint down their screen, line by line, with your callsign appearing across the bottom. When it finishes, the status reads 'Image sent.'
-6. A station that caught your picture might call you by voice or send a picture back (using their SSTV program). If they send one, you'd receive it in another SSTV program for now — IcomRigControl's own receive is a later version. You'd then swap a signal report and perhaps another picture, taking turns so you never transmit over each other.
+6. A station that caught your picture might call you by voice or send a picture back. If they send one, you'd watch it paint into your own **SSTV Receive** window (covered at the end of this chapter). You'd then swap a signal report and perhaps another picture, taking turns so you never transmit over each other.
 7. When you're done, there's nothing to clean up — just stop sending and tune on.
 
 > **Put your callsign in the picture.** — SSTV operators conventionally overlay their callsign on the image itself, large and legible, so anyone who catches the picture knows instantly who sent it — and so you satisfy station-identification rules with the picture itself. Big, bold, high-contrast text survives the trip; thin, small text softens and can become unreadable.
@@ -905,7 +963,7 @@ SSTV operators gather around a few well-known 'watering-hole' frequencies, and o
 
 ## Honest Limitations
 
-- **Transmit only, for now.** This release sends SSTV pictures; receiving them off the air (which needs a scrolling picture display and sync lock) is a planned later version. Send today; use another SSTV program to see replies until the update lands.
+- **Receive auto-detects the mode.** SSTV Receive reads the VIS header and picks Martin M1 / Scottie S1 / Robot 36 for you — there's no mode to set. It decodes those three modes; other SSTV modes (PD and other variants) aren't decoded yet, and within-line slant isn't auto-corrected, so a sound-card speed mismatch can lean a received picture slightly.
 - **Three modes.** IcomRigControl sends the three most common HF modes — Martin M1, Scottie S1, and Robot 36. Other named SSTV modes (PD modes, other Scottie/Martin variants, and so on) aren't offered yet.
 - **Both stations must use the same mode.** The VIS header lets modern receiving software match your mode automatically, but a contact using a program without auto-mode-detect must set the mode by hand — so tell them which one you're sending.
 - **It's slow and wide.** A picture occupies a full voice-width channel for up to two minutes. Listen first, keep the drive low, and don't tune or key anything else while it sends.
@@ -921,6 +979,34 @@ SSTV operators gather around a few well-known 'watering-hole' frequencies, and o
 - **"My PC speakers warble but the radio transmits nothing."** The **Audio Output Device** is pointed at your computer speakers, not the radio — fix it in Settings (the Setup chapter).
 - **"The picture looks wrong in the preview."** The preview is exactly what will send. Crop or rotate the picture in a photo app first, then click **Choose Image…** again, or switch **Mode** to re-fit it.
 
+
+## Receiving SSTV
+
+IcomRigControl can **receive** SSTV pictures as well as send them, with no extra software and no external hardware. Open **SSTV Receive** in the **DECODE & KEYER** menu. It is a non-modal window, so the dashboard — meters, the waterfall you tune with, and the red TX-Inhibit banner if it's on — stays visible beside it. Receiving never transmits, so it's always safe to leave running.
+
+The key difference from transmitting is that you **do not pick a mode**. Every SSTV transmission starts with a short VIS code (Vertical Interval Signaling) that announces which mode is coming; the receive window reads it and switches itself to Martin M1, Scottie S1, or Robot 36 automatically, then paints the picture on screen **line by line, top to bottom**, as the audio arrives. You just tune the signal in and click Start.
+
+1. Put the radio in **USB** (Upper Sideband). On 20 meters, tune to the SSTV calling frequency **14.230 MHz** (14.233 MHz is also common). You should hear the warbling, fluttering tones of SSTV.
+2. Use the **waterfall** on the dashboard to center the signal — SSTV fills the audio passband, so aim for it sitting squarely in the filter, not off to one edge. Good tuning gives the cleanest picture.
+3. Click **Start**. The status line says it is listening. Nothing appears until a transmission actually begins — pictures start with the VIS header, so if one is already halfway through, wait for the next.
+4. When a transmission begins, the **Mode** readout shows what was detected and the picture starts filling from the top. The **Progress** readout climbs toward 100%.
+5. When the picture is complete, the status line says so. Click **Save Image…** to keep it as a PNG. The window keeps listening for the next picture automatically.
+6. Click **Stop** when you're done.
+
+| Control | What it means |
+| --- | --- |
+| **Start** | Begins listening to the radio's receive audio. The program hunts for an SSTV VIS header and, once it hears one, locks to that mode and starts drawing. |
+| **Stop** | Stops listening. Any picture already on screen stays visible so you can still save it. |
+| **Mode** | Shows the mode detected from the signal — '—' until a picture starts, then 'Martin M1', 'Scottie S1', or 'Robot 36'. You do not set this; it's read from the signal's VIS header. |
+| **Progress** | How much of the current picture has arrived, as a line count and percentage, for example '128 / 256 lines (50%)'. |
+| Picture area | The large panel where the received picture builds, scan line by scan line, from the top down. |
+| **Save Image…** | Saves the picture currently on screen as a PNG to Documents\IcomRigControl\SSTV. Enabled once a picture has started arriving. |
+| **Status line** | Plain-language state — listening, which mode it locked, when an image is complete, and where a saved file went. |
+
+> **The mode is detected, not chosen.** — Unlike transmitting, you never pick a mode when receiving — the program reads the VIS header at the start of each transmission and sets itself to Martin M1, Scottie S1, or Robot 36 automatically. If a signal uses a mode this version doesn't support, the picture won't decode correctly. Two more honest notes: it locks to **one signal at a time** (tune the one you want in cleanly if several are close), and within-line **slant** isn't auto-corrected yet, so a slight sound-card speed mismatch can lean the picture a little — automatic slant correction is a planned refinement. Saved files land in Documents\IcomRigControl\SSTV (on Windows this may be redirected into OneDrive — search for the file name in the status line if you can't find it).
+
+![The SSTV Receive window: the Start / Stop buttons, the green Mode readout, the blue Progress readout, the picture area filling in from the top, and the Save Image… button.](images/08-sstv-receive-window.png)
+
 That completes the picture mode. The last mode chapter is different again: FT8 and the other weak-signal data modes, run in WSJT-X with IcomRigControl as the radio.
 
 
@@ -928,7 +1014,7 @@ That completes the picture mode. The last mode chapter is different again: FT8 a
 
 *Let WSJT-X (and N1MM+, JTDX, fldigi) use this radio through IcomRigControl — the way to run FT8, FT4, and more.*
 
-> **In a nutshell** — FT8 (and FT4, JS8, and other data modes) aren't operated inside IcomRigControl — they run in **WSJT-X**, with IcomRigControl acting as the radio WSJT-X controls. Open the **Rig Server** window (REMOTE group), click **Start**, then in WSJT-X choose the radio type **'Hamlib NET rigctl'** and enter the address the window shows (by default `127.0.0.1` and port `4532`). WSJT-X now tunes and keys your radio *through* IcomRigControl, while IcomRigControl keeps running its waterfall, meters, and logging. Nothing extra to install; your transmit-safety switches still apply.
+> **In a nutshell** — FT8 (and FT4, JS8, and other data modes) aren't operated inside IcomRigControl — they run in **WSJT-X**, with IcomRigControl acting as the radio WSJT-X controls. Open the **Rig Server** window (REMOTE menu), click **Start**, then in WSJT-X choose the radio type **'Hamlib NET rigctl'** and enter the address the window shows (by default `127.0.0.1` and port `4532`). WSJT-X now tunes and keys your radio *through* IcomRigControl, while IcomRigControl keeps running its waterfall, meters, and logging. Nothing extra to install; your transmit-safety switches still apply.
 
 
 ## Why FT8 Is Run This Way
@@ -990,7 +1076,7 @@ In every case the idea is the same: pick the program's **'Hamlib network' / 'rig
 
 ## The Companion Programs Window
 
-Rather than opening and setting up each program by hand, the dashboard has a **Companion Programs** button (REMOTE group) that gathers it in one place. It finds WSJT-X, N1MM+, and Ham Radio Deluxe on your computer, launches them, and — for WSJT-X — writes its config to point at IcomRigControl automatically. At the top it shows the exact **rig address** to enter (for example `127.0.0.1:4532`) and a reminder to start the Rig Server first. Below is one card per program with a **Program file** box (auto-filled, or paste the path if not found), a **Re-detect** button, a **Launch** button, and — on the WSJT-X card — a **'Point WSJT-X at IcomRigControl'** button.
+Rather than opening and setting up each program by hand, the dashboard has a **Companion Programs** button (REMOTE menu) that gathers it in one place. It finds WSJT-X, N1MM+, and Ham Radio Deluxe on your computer, launches them, and — for WSJT-X — writes its config to point at IcomRigControl automatically. At the top it shows the exact **rig address** to enter (for example `127.0.0.1:4532`) and a reminder to start the Rig Server first. Below is one card per program with a **Program file** box (auto-filled, or paste the path if not found), a **Re-detect** button, a **Launch** button, and — on the WSJT-X card — a **'Point WSJT-X at IcomRigControl'** button.
 
 ![The Companion Programs window: the rig address to enter at the top, and one card per program (WSJT-X, N1MM+, HRD) with its Program file box, Re-detect and Launch buttons, and — on the WSJT-X card — the 'Point WSJT-X at IcomRigControl' button.](images/09-companion-programs-window.png)
 
@@ -1054,7 +1140,7 @@ One mode remains, and it is unlike any other in this guide — WSPR, which does 
 
 *The tiny weak-signal beacon mode. Send a whisper of a signal, then let listening stations all over the world report on a map exactly where it landed and how strong it was. Transmit and receive, both built in.*
 
-> **In a nutshell** — WSPR (pronounced 'whisper', short for Weak Signal Propagation Reporter) sends a tiny, very slow beacon that says only three things: your callsign, your rough location, and how much power you used. Stations all over the world listen for these beacons and upload what they hear to a public website, so within minutes you can see on a map exactly where your signal reached and how strong it was there. IcomRigControl can both **send** and **receive** WSPR with no extra software and no modem. Open **WSPR Transmit** (to beacon) or **WSPR Receive** (to listen) in the DECODE & KEYER group, set the radio to **USB**, and go. It is the single best way to answer the question, 'is the band open, and to where?'
+> **In a nutshell** — WSPR (pronounced 'whisper', short for Weak Signal Propagation Reporter) sends a tiny, very slow beacon that says only three things: your callsign, your rough location, and how much power you used. Stations all over the world listen for these beacons and upload what they hear to a public website, so within minutes you can see on a map exactly where your signal reached and how strong it was there. IcomRigControl can both **send** and **receive** WSPR with no extra software and no modem. Open **WSPR Transmit** (to beacon) or **WSPR Receive** (to listen) in the DECODE & KEYER menu, set the radio to **USB**, and go. It is the single best way to answer the question, 'is the band open, and to where?'
 
 
 ## What WSPR Is and What It's For
@@ -1077,7 +1163,7 @@ This also means WSPR has an unusual culture around power: because the whole poin
 
 ## The Two WSPR Windows
 
-IcomRigControl gives WSPR two separate windows, both in the **DECODE & KEYER** group on the dashboard, sitting next to each other:
+IcomRigControl gives WSPR two separate windows, both in the **DECODE & KEYER** menu, sitting next to each other:
 
 - **WSPR Transmit** — sends your beacon (callsign + grid + power) at the next even minute, then unkeys.
 - **WSPR Receive** — listens on a WSPR frequency and decodes the beacons it hears into a table of spots (who, where, how strong), with a Map button for each.
@@ -1099,7 +1185,7 @@ WSPR is the one mode in this guide that is **fussy about time**. Every WSPR tran
 ## Transmitting a WSPR Beacon
 
 1. Put the radio in **USB** (Upper Sideband). WSPR is operated on USB on every band. Tune to the band's WSPR dial frequency from the table below (for example 14.095600 MHz on 20 meters).
-2. Open **WSPR Transmit** in the DECODE & KEYER group.
+2. Open **WSPR Transmit** in the DECODE & KEYER menu.
 3. Check **Callsign**. If you have set your callsign in Settings it is filled in for you; otherwise type your plain callsign (for example KE4CON). Use a plain call with no '/P' or '/QRP' — see Honest Limitations.
 4. Check **Grid (4)** — the first four characters of your Maidenhead grid (for example EN52). This is filled from Settings if you've entered your grid there.
 5. Set **Power** from the dropdown. Pick the value that matches what your radio will actually transmit. Each entry shows the watts beside the dBm so you can match it to your rig's power setting. For WSPR, lower is better — see 'Choosing power' below.
@@ -1168,7 +1254,7 @@ WSPR has a tiny, agreed slice of each band. Set the radio to **USB** at these di
 Receiving is how you see who *you* are hearing — and it's the half that needs no transmit at all, so it's completely safe to run any time. The program listens on the WSPR frequency, decodes every beacon in the two-minute window, and lists each as a spot.
 
 1. Set the radio to **USB** at the band's WSPR dial frequency (same frequencies as the table above).
-2. Open **WSPR Receive** in the DECODE & KEYER group (next to WSPR Transmit).
+2. Open **WSPR Receive** in the DECODE & KEYER menu (next to WSPR Transmit).
 3. Leave **Audio tone (Hz)** at **1500 Hz** — the same pitch the transmit side uses.
 4. Click **Start**. The app begins capturing the radio's receive audio and, at the end of each even-minute window, decodes any beacons it heard and adds them to the list, newest at the top.
 5. Each decoded station appears as a row: the **UTC** time, the **Call**, the **Grid**, the reported **Power**, the **SNR** (how far above the noise it was), and the audio **Freq** where it was found. Where the grid can be placed on a map, a **Map** button opens that location in your browser.
@@ -1329,8 +1415,8 @@ If a mode was decoding or transmitting fine and then quit:
 | --- | --- |
 | Do I need a TNC or a sound-card interface box? | No. IcomRigControl uses the radio's built-in USB sound card directly — no external modem or interface. One USB cable does everything. |
 | Do I need any other software? | No, except for **FT8/FT4**, which run in WSJT-X through the Rig Server. CW, RTTY, PSK, MT63, Feld-Hell, and SSTV are all built in. |
-| Which modes can I receive, and which only transmit? | **Receive + transmit:** CW, RTTY, PSK (31/63/125/QPSK31). **Transmit only (for now):** MT63, Feld-Hell, and SSTV. Receive for those is planned for a later version. |
-| Can I send a picture? | Yes — **SSTV (Slow-Scan Television)** sends a still picture as audio. Open **SSTV Transmit**, pick a mode (Martin M1, Scottie S1, or Robot 36), choose an image, and click **Send Image**. Both stations must use the same mode; reading pictures off the air is a planned later version. |
+| Which modes can I receive, and which only transmit? | **Receive + transmit:** CW, RTTY, PSK (31/63/125/QPSK31), MT63, Feld-Hell, SSTV, and WSPR — each has a receive window (Feld-Hell and SSTV receive show a picture). The only mode you can't do in-app is **FT8**, which runs in WSJT-X through the Rig Server. |
+| Can I send a picture? | Yes — **SSTV (Slow-Scan Television)** sends a still picture as audio. Open **SSTV Transmit**, pick a mode (Martin M1, Scottie S1, or Robot 36), choose an image, and click **Send Image**. Both stations must use the same mode. You can also **receive** pictures: open **SSTV Receive**, which detects the incoming mode automatically and paints the picture as it arrives. |
 | My SSTV picture arrived torn or in the wrong colors — why? | The far station was on a different SSTV mode, or their software didn't catch the mode-label header. Tell them exactly which mode you sent. If the picture is smeared or streaked, your transmit drive was too high — lower it until **ALC barely moves**. |
 | What sideband should I use? | **USB** for all data modes on every band. CW uses the radio's own CW mode. |
 | Why is my signal 'wide'? | Too much transmit drive. Turn the audio down until **ALC barely moves**. |
@@ -1361,8 +1447,8 @@ If a problem isn't here, check the specific mode's chapter — each ends with it
 | **QPSK (Quadrature PSK) / QPSK31** | PSK31 with built-in error correction. Copies better in noise, but is sideband-sensitive — both stations must be on USB and QPSK31. |
 | **MT63** | A rugged text mode spread across 63–64 tones with heavy error correction; keeps copying through noise and fading. Comes in 500/1000/2000 Hz widths. |
 | **Feld-Hell / Hellschreiber** | A 1920s mode that paints letters as dot pictures (7×7 grid) rather than sending data; read by the human eye off the screen. |
-| **SSTV (Slow-Scan Television)** | Sending a still picture over a normal voice-width channel as audio tones, one scan line at a time. IcomRigControl transmits it; receiving is planned. |
-| **Martin M1 / Scottie S1 / Robot 36** | The three SSTV modes IcomRigControl sends. Martin M1 and Scottie S1 are the common full-color HF modes (~2 minutes a picture); Robot 36 is faster (~36 seconds) with softer color. Both stations must use the same one. |
+| **SSTV (Slow-Scan Television)** | Sending a still picture over a normal voice-width channel as audio tones, one scan line at a time. IcomRigControl both transmits and receives it (receive auto-detects the mode and paints the picture as it arrives). |
+| **Martin M1 / Scottie S1 / Robot 36** | The three SSTV modes IcomRigControl sends and receives. Martin M1 and Scottie S1 are the common full-color HF modes (~2 minutes a picture); Robot 36 is faster (~36 seconds) with softer color. Both stations must use the same one (on receive the mode is auto-detected from the signal). |
 | **VIS (Vertical Interval Signaling)** | The short two-tone header at the start of an SSTV transmission that labels which mode is coming, so the receiving program can switch to it automatically. |
 | **RGB (Red, Green, Blue)** | A color picture sent as three passes — one per primary color — which the receiver recombines into full color. The Martin and Scottie SSTV modes are RGB. |
 | **FT8 / FT4** | Modern weak-signal data modes with short, automatically-sequenced exchanges, run in WSJT-X. Work the world on tiny signals. |

@@ -17,7 +17,7 @@
     "Troubleshooting"
   ],
   "blocks": [
-    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "RTTY (Radioteletype) is a text mode that sounds like a two-note 'diddle.' Open **RTTY Decode** in the DECODE & KEYER group, set the radio to RTTY (or USB), and click **Start** — the text scrolls on screen. If it's garbage, click **Reverse** to flip it right-side-up; click **Auto** to measure and match the signal's shift and speed automatically. To send, type in the box and click **Send**, or turn on **Live TX** to stay keyed and type as you go. Default settings are 45.45 baud and a 170 Hz shift — standard HF RTTY."}},
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "RTTY (Radioteletype) is a text mode that sounds like a two-note 'diddle.' Open **RTTY Decode** in the DECODE & KEYER menu, set the radio to RTTY (or USB), and click **Start** — the text scrolls on screen. If it's garbage, click **Reverse** to flip it right-side-up; click **Auto** to measure and match the signal's shift and speed automatically. To send, type in the box and click **Send**, or turn on **Live TX** to stay keyed and type as you go. Default settings are 45.45 baud and a 170 Hz shift — standard HF RTTY."}},
 
     {"h1": "What RTTY Is and What It Sounds Like"},
     {"p": "RTTY stands for **Radioteletype** — the oldest keyboard-to-keyboard text mode, dating back to mechanical teleprinters. It sends text by switching between two audio tones: a **mark** tone and a **space** tone. Each letter is a pattern of mark-and-space, so on the air RTTY sounds like a rapid, rhythmic two-note warble — operators call the idle pattern the 'diddle.' Standard HF (High Frequency) RTTY uses a **170 Hz shift** (the two tones are 170 Hz apart: 2125 Hz mark, 2295 Hz space) at **45.45 baud** (about 60 words per minute). RTTY is rugged and decodes far more reliably than CW because it follows a rigid machine standard — there's no 'fist' to misread."},
@@ -75,7 +75,7 @@
     }},
 
     {"h1": "Contest Aids That Pair with RTTY"},
-    {"p": "RTTY is one of the most popular contest modes, and IcomRigControl has a set of operating aids built specifically to make RTTY contesting fast and error-free. They don't live in the RTTY Decode window — they're in the **QSO Logger's Contest Mode** — but they're designed to work hand-in-hand with RTTY, to the point that the function-key macros tell you to paste their output straight into the RTTY transmit box. To turn them on, open the **QSO Logger** from the dashboard, click the **Contest Mode** toggle, and pick your contest from the dropdown. Three aids then appear."},
+    {"p": "RTTY is one of the most popular contest modes, and IcomRigControl has a set of operating aids built specifically to make RTTY contesting fast and error-free. They don't live in the RTTY Decode window — they're in the **QSO Logger's Contest Mode** — but they're designed to work hand-in-hand with RTTY, to the point that the function-key macros tell you to paste their output straight into the RTTY transmit box. To turn them on, open the **QSO Logger** from the **LOGGING** menu, click the **Contest Mode** toggle, and pick your contest from the dropdown. Three aids then appear."},
     {"table": {
       "headers": ["Aid", "What it does"],
       "widths": [1.9, 4.6],

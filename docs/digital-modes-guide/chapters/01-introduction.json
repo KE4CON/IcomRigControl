@@ -29,7 +29,7 @@
     {"p": "The guide is written for IcomRigControl's three supported radios: the **Icom IC-7300**, the **IC-7300MK2**, and the **IC-705**. Everything here works the same across all three, because they all present the same USB sound card and the same control commands. Where a radio-specific detail matters, it is called out."},
 
     {"h1": "Which Window Does What"},
-    {"p": "Each digital mode has its own window, and all of them (except FT8) open from the same place: the **DECODE & KEYER** group of buttons on the main dashboard. Here is the map:"},
+    {"p": "Each digital mode has its own window, and all of them (except FT8) open from the same place: the **DECODE & KEYER** menu in the menu bar across the top of the main window. Here is the map:"},
     {"table": {
       "headers": ["Button (dashboard)", "Mode", "Receive?", "Transmit?", "Guide chapter"],
       "widths": [1.5, 1.6, 0.9, 0.9, 1.6],
@@ -38,14 +38,14 @@
         ["**Keyer**", "CW keyer memories", "No", "Yes (Morse)", "CW"],
         ["**RTTY Decode**", "RTTY (radioteletype)", "Yes", "Yes (keyboard)", "RTTY"],
         ["**PSK31 Decode**", "PSK31 / 63 / 125 / QPSK31", "Yes", "Yes (keyboard)", "PSK family"],
-        ["**MT63 Transmit**", "MT63", "No (transmit only)", "Yes (keyboard)", "MT63"],
-        ["**Feld-Hell Transmit**", "Feld-Hell", "No (transmit only)", "Yes (keyboard)", "Feld-Hell"],
-        ["**SSTV Transmit**", "SSTV (pictures)", "No (transmit only)", "Yes (an image)", "SSTV"],
-        ["**Rig Server** (REMOTE group)", "FT8 / FT4 / other data modes", "In WSJT-X", "In WSJT-X", "FT8 via the rig server"],
+        ["**MT63 Transmit** / **MT63 Receive**", "MT63", "Yes", "Yes (keyboard)", "MT63"],
+        ["**Feld-Hell Transmit** / **Feld-Hell Receive**", "Feld-Hell", "Yes (as a picture)", "Yes (keyboard)", "Feld-Hell"],
+        ["**SSTV Transmit** / **SSTV Receive**", "SSTV (pictures)", "Yes (auto-detects mode)", "Yes (an image)", "SSTV"],
+        ["**Rig Server** (REMOTE menu)", "FT8 / FT4 / other data modes", "In WSJT-X", "In WSJT-X", "FT8 via the rig server"],
         ["**WSPR Transmit** / **WSPR Receive**", "WSPR (propagation beacon)", "Yes", "Yes (beacon)", "WSPR"]
       ]
     }},
-    {"p": "So: the modes that both read and send (**CW, RTTY, PSK**) have a decode window with a text display; the modes that only send for now (**MT63, Feld-Hell, SSTV**) have a transmit-only window; and **FT8** is special — it isn't done inside IcomRigControl at all, but in the well-known program WSJT-X, with IcomRigControl acting as the radio WSJT-X talks to. That last arrangement is what the Rig Server chapter explains."},
+    {"p": "So: most modes both read and send — **CW, RTTY, PSK, WSPR** have a decode window with a text display, and **MT63, Feld-Hell, and SSTV** have a separate Transmit window and a Receive window each (Feld-Hell receive shows a picture, SSTV receive paints the image and auto-detects the mode). Only **FT8** is special — it isn't done inside IcomRigControl at all, but in the well-known program WSJT-X, with IcomRigControl acting as the radio WSJT-X talks to. That last arrangement is what the Rig Server chapter explains."},
     {"callout": {"kind": "note", "label": "Why FT8 is handled differently.", "text": "FT8 is a tightly-timed, automatically-sequenced mode that WSJT-X already does superbly and that nearly every operator in the world runs with WSJT-X. Rather than reinvent it, IcomRigControl lets WSJT-X use your radio *through* IcomRigControl (so your waterfall, meters, and logging keep running). You get the best FT8 software and IcomRigControl's safety and conveniences at the same time."}},
 
     {"h1": "How Each Mode Chapter Is Laid Out"},

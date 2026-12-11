@@ -20,7 +20,7 @@
     "Troubleshooting"
   ],
   "blocks": [
-    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "WSPR (pronounced 'whisper', short for Weak Signal Propagation Reporter) sends a tiny, very slow beacon that says only three things: your callsign, your rough location, and how much power you used. Stations all over the world listen for these beacons and upload what they hear to a public website, so within minutes you can see on a map exactly where your signal reached and how strong it was there. IcomRigControl can both **send** and **receive** WSPR with no extra software and no modem. Open **WSPR Transmit** (to beacon) or **WSPR Receive** (to listen) in the DECODE & KEYER group, set the radio to **USB**, and go. It is the single best way to answer the question, 'is the band open, and to where?'"}},
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "WSPR (pronounced 'whisper', short for Weak Signal Propagation Reporter) sends a tiny, very slow beacon that says only three things: your callsign, your rough location, and how much power you used. Stations all over the world listen for these beacons and upload what they hear to a public website, so within minutes you can see on a map exactly where your signal reached and how strong it was there. IcomRigControl can both **send** and **receive** WSPR with no extra software and no modem. Open **WSPR Transmit** (to beacon) or **WSPR Receive** (to listen) in the DECODE & KEYER menu, set the radio to **USB**, and go. It is the single best way to answer the question, 'is the band open, and to where?'"}},
 
     {"h1": "What WSPR Is and What It's For"},
     {"p": "WSPR is a **weak-signal propagation beacon** mode designed by Nobel-prize-winning physicist **Joe Taylor, K1JT** (the same person behind FT8). A WSPR transmission carries a fixed, tiny message — just your **callsign**, the first four characters of your **Maidenhead grid square** (your rough location), and the **power** you transmitted, in dBm. That's all. It is sent extraordinarily slowly over about **two minutes**, in a signal only about **6 Hz wide** — narrower than a human whisper is quiet, which is exactly the point. Because it is so slow and so narrow, a WSPR beacon can be decoded far below the noise floor, when a signal is completely inaudible to the ear."},
@@ -33,7 +33,7 @@
     {"callout": {"kind": "tip", "label": "The honest question WSPR answers.", "text": "Before a contest, a POTA activation, or a Winlink session, a quick WSPR beacon (or just a few minutes of WSPR *receiving*) tells you, with real data rather than a guess, whether the band is open and which direction it favors right now. That is worth more than any propagation prediction."}},
 
     {"h1": "The Two WSPR Windows"},
-    {"p": "IcomRigControl gives WSPR two separate windows, both in the **DECODE & KEYER** group on the dashboard, sitting next to each other:"},
+    {"p": "IcomRigControl gives WSPR two separate windows, both in the **DECODE & KEYER** menu, sitting next to each other:"},
     {"bullets": [
       "**WSPR Transmit** — sends your beacon (callsign + grid + power) at the next even minute, then unkeys.",
       "**WSPR Receive** — listens on a WSPR frequency and decodes the beacons it hears into a table of spots (who, where, how strong), with a Map button for each."
@@ -52,7 +52,7 @@
     {"h1": "Transmitting a WSPR Beacon"},
     {"steps": [
       "Put the radio in **USB** (Upper Sideband). WSPR is operated on USB on every band. Tune to the band's WSPR dial frequency from the table below (for example 14.095600 MHz on 20 meters).",
-      "Open **WSPR Transmit** in the DECODE & KEYER group.",
+      "Open **WSPR Transmit** in the DECODE & KEYER menu.",
       "Check **Callsign**. If you have set your callsign in Settings it is filled in for you; otherwise type your plain callsign (for example KE4CON). Use a plain call with no '/P' or '/QRP' — see Honest Limitations.",
       "Check **Grid (4)** — the first four characters of your Maidenhead grid (for example EN52). This is filled from Settings if you've entered your grid there.",
       "Set **Power** from the dropdown. Pick the value that matches what your radio will actually transmit. Each entry shows the watts beside the dBm so you can match it to your rig's power setting. For WSPR, lower is better — see 'Choosing power' below.",
@@ -120,7 +120,7 @@
     {"p": "Receiving is how you see who *you* are hearing — and it's the half that needs no transmit at all, so it's completely safe to run any time. The program listens on the WSPR frequency, decodes every beacon in the two-minute window, and lists each as a spot."},
     {"steps": [
       "Set the radio to **USB** at the band's WSPR dial frequency (same frequencies as the table above).",
-      "Open **WSPR Receive** in the DECODE & KEYER group (next to WSPR Transmit).",
+      "Open **WSPR Receive** in the DECODE & KEYER menu (next to WSPR Transmit).",
       "Leave **Audio tone (Hz)** at **1500 Hz** — the same pitch the transmit side uses.",
       "Click **Start**. The app begins capturing the radio's receive audio and, at the end of each even-minute window, decodes any beacons it heard and adds them to the list, newest at the top.",
       "Each decoded station appears as a row: the **UTC** time, the **Call**, the **Grid**, the reported **Power**, the **SNR** (how far above the noise it was), and the audio **Freq** where it was found. Where the grid can be placed on a map, a **Map** button opens that location in your browser.",

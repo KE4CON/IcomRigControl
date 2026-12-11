@@ -35,7 +35,7 @@
     {"callout": {"kind": "note", "label": "What are those plughw names?", "text": "On Linux/Pi, sound devices have ALSA names like `plughw:1,0` (card 1, device 0). List them with `arecord -l` (capture) and `aplay -l` (playback). The radio's USB audio is usually card 1 once a USB radio is attached. On Windows and Mac you can usually leave these off and use the system default."}},
 
     {"h1": "Connect the Client's Remote Audio Window"},
-    {"p": "On your operating computer (the one already set to **Remote** mode from the network chapter), click the **Remote Audio** button on the dashboard. A window titled **Remote Audio** opens."},
+    {"p": "On your operating computer (the one already set to **Remote** mode from the network chapter), open the **REMOTE** menu in the menu bar and choose **Remote Audio**. A window titled **Remote Audio** opens."},
     {"steps": [
       "In **Server host**, enter the same address as your Remote host — the computer at the radio (e.g. `192.168.1.50`). It is pre-filled from your remote settings.",
       "In **Audio UDP port**, enter the same number you gave the server's `--audioport` — for example **`7301`** (the default).",

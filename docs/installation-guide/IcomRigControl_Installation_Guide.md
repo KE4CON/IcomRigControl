@@ -96,7 +96,7 @@ Dashed boxes marked **SCREENSHOT** show where a picture of the screen will appea
 
 *Getting the program onto your computer — Windows, macOS, Linux, or a Raspberry Pi.*
 
-> **In a nutshell** — Go to the official releases page, download the file for your computer, and run it. On Windows that is a Setup program; on macOS a disk image you drag into Applications; on Linux and the Raspberry Pi a package you install with one command. Current builds are code-signed on Windows and macOS, so they usually just install. If you ever see a one-time security caution, that is nothing to worry about — this chapter tells you the exact clicks to get past it.
+> **In a nutshell** — Go to the official releases page, download the file for your computer, and run it. On Windows that is a Setup program; on macOS a disk image you drag into Applications; on Linux and the Raspberry Pi a package you install with one command. Current builds are code-signed on both Windows and macOS (the Mac builds are also notarized by Apple), so they usually just install and open normally. If you ever see a one-time security caution, that is nothing to worry about — this chapter tells you the exact clicks to get past it.
 
 
 ## Where to Download
@@ -126,7 +126,7 @@ On that page, open the most recent release and look under **Assets** for the lis
 
 Before you install, it helps to understand the one security message your computer might show — so read this first. 'Code signing' is a digital seal that tells your computer who made a program and proves it has not been altered. When a program is **signed**, Windows and macOS trust it and open it normally, showing the author's name. When a program is **unsigned**, they show a one-time caution the first time you run it — not because anything is wrong, but because they cannot confirm the author automatically.
 
-> **Right now, both Windows and macOS builds are signed.** — The signing/registration fees for both the Windows and macOS versions are currently paid, so most downloads install and open normally (the macOS builds are also notarized by Apple). Because IcomRigControl is **free** software, there is no guarantee those yearly fees will always be paid — so a future build could ship **unsigned**. If that ever happens, nothing is wrong with the program; you simply use the one-time steps in the 'unsigned' column below to open it. Linux and the Raspberry Pi never show this kind of message either way.
+> **Right now, both Windows and macOS builds are signed.** — Windows code signing and macOS signing plus Apple notarization are both set up and the fees are paid, so downloads install and open normally, showing the author. Because IcomRigControl is **free** software, there is no guarantee those yearly fees will always be paid — so a future build could ship **unsigned**. If that ever happens, nothing is wrong with the program; you simply use the one-time steps in the 'unsigned' column below to open it. Linux and the Raspberry Pi never show this kind of message either way.
 
 Here is exactly what to expect, and what to do, in both cases. Either way it is the identical program.
 
@@ -506,7 +506,7 @@ The radio is now ready to answer. The next chapter opens the app, points it at y
 
 ## Starting the App for the First Time
 
-Start IcomRigControl the normal way — the Desktop or Start-menu shortcut on Windows, the app in your Applications folder on macOS, or the application-menu entry on Linux and the Raspberry Pi. The main **dashboard** opens: a frequency readout, mode buttons, meters, a spectrum waterfall area, a row of transmit controls, and a strip of buttons that open the other features.
+Start IcomRigControl the normal way — the Desktop or Start-menu shortcut on Windows, the app in your Applications folder on macOS, or the application-menu entry on Linux and the Raspberry Pi. The main window opens as a transceiver-style front panel: a large frequency readout and tuning dial, a spectrum waterfall taking up most of the window, meters, transmit controls, and a collapsible panel of radio controls. Across the very top is a **menu bar** — **LOGGING**, **DECODE & KEYER**, **DX & PROPAGATION**, **REMOTE**, and **TOOLS & SETUP** — and every other feature opens from one of those menus.
 
 > _[Figure: The IcomRigControl main dashboard as it first opens in Demo mode, with the frequency readout, meters, waterfall area, and the button strip labeled]_
 
@@ -520,7 +520,7 @@ Out of the box, IcomRigControl starts in **Demo** mode. Demo needs no radio and 
 
 ## Opening Settings
 
-1. On the dashboard, find and click the **Settings** button.
+1. In the menu bar, open the **TOOLS & SETUP** menu and choose **Settings**.
 2. The **Settings** window opens. The very first section at the top is **Radio Connection** — that is the only section you need for now.
 
 > _[Figure: The Settings window open, scrolled to the top, with the 'Radio Connection' section and its Radio Model, Connection Mode, and Serial Port controls visible]_
@@ -706,7 +706,7 @@ With network control working, the next chapter turns the same server into a page
 
 *Operate the radio from any phone or tablet browser — nothing to install on the phone.*
 
-> **In a nutshell** — On the computer at the radio, click the **Phone / Tablet** button, set an **Access token**, turn on **Use HTTPS**, and click **Start**. On your phone's browser (same Wi-Fi), open one of the addresses it lists, accept the certificate warning, enter the token, and you have the radio's frequency, waterfall, Listen, and Hold-to-Talk on your phone — with no app to install.
+> **In a nutshell** — On the computer at the radio, open the **REMOTE** menu and choose **Phone / Tablet**, set an **Access token**, turn on **Use HTTPS**, and click **Start**. On your phone's browser (same Wi-Fi), open one of the addresses it lists, accept the certificate warning, enter the token, and you have the radio's frequency, waterfall, Listen, and Hold-to-Talk on your phone — with no app to install.
 
 
 ## What This Is
@@ -716,7 +716,7 @@ The web remote turns IcomRigControl into a tiny web server that serves a control
 
 ## On a Desktop: Start the Web Remote
 
-1. On the computer connected to the radio, click the **Phone / Tablet** button on the dashboard. A window titled **Phone / Tablet Remote** opens.
+1. On the computer connected to the radio, open the **REMOTE** menu in the menu bar and choose **Phone / Tablet**. A window titled **Phone / Tablet Remote** opens.
 2. In the **Port:** box, leave the default **`8080`** unless that port is in use.
 3. In **Access token (optional):**, type a secret word (strongly recommended — see below). The box hints `leave blank = none`.
 4. Turn on the **Use HTTPS (needed to Talk from a phone)** toggle if you want to use the microphone from the phone (almost always yes).
@@ -862,7 +862,7 @@ icomrigcontrol --headless-server --port /dev/ttyUSB0 --tcpport 7300 --token myse
 
 ## Connect the Client's Remote Audio Window
 
-On your operating computer (the one already set to **Remote** mode from the network chapter), click the **Remote Audio** button on the dashboard. A window titled **Remote Audio** opens.
+On your operating computer (the one already set to **Remote** mode from the network chapter), open the **REMOTE** menu in the menu bar and choose **Remote Audio**. A window titled **Remote Audio** opens.
 
 1. In **Server host**, enter the same address as your Remote host — the computer at the radio (e.g. `192.168.1.50`). It is pre-filled from your remote settings.
 2. In **Audio UDP port**, enter the same number you gave the server's `--audioport` — for example **`7301`** (the default).
@@ -953,7 +953,7 @@ IcomRigControl needs the full path to HRD Logbook's database **file**. On curren
 
 ## What You'll See Once It's Working
 
-- Open the **Awards** window (the **Awards** dashboard button): your DXCC-entity count, grid squares, and US states now reflect your HRD history plus this session's contacts.
+- Open the **Awards** window (the **LOGGING** menu → **Awards**): your DXCC-entity count, grid squares, and US states now reflect your HRD history plus this session's contacts.
 - In the **DX Cluster** window, spots for a country you haven't worked are flagged with a gold ★ and counted as 'new' — drawn from your HRD log.
 - New contacts you log in IcomRigControl are added into HRD's logbook as well.
 
@@ -1222,7 +1222,7 @@ The next chapter covers running IcomRigControl alongside another program that al
 
 *Share the radio with another program (like APRS or a logger) without the two fighting over it.*
 
-> **In a nutshell** — Two programs sharing one radio face two issues: **who transmits** and **who owns the USB serial port**. For transmit, use IcomRigControl's master **Receive-Only** switch so only the other program keys the radio. For the serial port, use an external CAT-sharing tool (on Windows, the free `com0com` virtual port pair plus its companion `hub4com`) — the radio has only one USB control channel, so something has to split it.
+> **In a nutshell** — Two programs sharing one radio face two issues: **who transmits** and **who owns the USB serial port**. For transmit, use IcomRigControl's master **Receive-Only** switch so only the other program keys the radio. For the serial port, the easy path is IcomRigControl's **built-in Rig Server**: it holds the radio and lets other programs use it over the network (they pick 'Hamlib NET rigctl', no virtual ports needed). Only programs that can use nothing but a serial COM port need the older external splitter (on Windows, the free `com0com` + `hub4com`).
 
 
 ## The Two Problems to Solve
@@ -1254,17 +1254,36 @@ IcomRigControl has a master **Receive-Only** switch (also called TX-Inhibit) on 
 
 ## Problem 2 — Sharing the One Serial Port
 
-The radio's USB connection provides a single serial (CI-V) control port. By default, whichever program opens it first has it, and the second program gets an 'in use' error. To let two programs talk to the radio at once, you insert a **CAT-sharing** layer between them and the port. This is standard ham-radio practice and is handled by free external tools — it is intentionally **not** built into IcomRigControl, so IcomRigControl stays a well-behaved single client of whatever port you give it.
+The radio's USB connection provides a single serial (CI-V) control port. By default, whichever program opens it first has it, and the second program gets an 'in use' error. There are two ways to share it, and IcomRigControl supports the easier one directly:
+
+- **Let IcomRigControl be the shared radio (recommended).** Its built-in **Rig Server** holds the real port and serves the radio to other programs over the network — nothing to install, no virtual ports to create.
+- **Split the one port with an external tool.** For a program that can talk to nothing but a serial COM port (not a network rig), a CAT-sharing layer like `com0com` + `hub4com` splits the hardware port into virtual ones.
 
 
-## Sharing the Port on Windows (com0com + hub4com)
+## The Easy Way — IcomRigControl's Built-In Rig Server
 
-The common Windows recipe uses two free tools that come together in a single download:
+IcomRigControl includes a **Rig Server** that speaks the standard **Hamlib NET rigctl** protocol. Turn it on and IcomRigControl holds the radio's real serial port itself, then lets other programs control the radio by connecting to it over the network — so WSJT-X, N1MM+, JTDX, fldigi, Log4OM, Pat (Winlink), and anything else that supports 'Hamlib NET rigctl' can all use the radio through IcomRigControl, with no virtual COM ports to set up.
+
+1. Open the **Rig Server** window from the **REMOTE** menu.
+2. Click **Start**. It listens on `127.0.0.1` (this same computer) at port **4532** by default. Turn on **Allow other computers on my network** only if the other program runs on a different PC, and use the network address it then shows.
+3. In the other program, choose **'Hamlib NET rigctl'** as the radio type and enter the address **`127.0.0.1:4532`** (or the LAN address shown). For example, in WSJT-X that is Settings → Radio → Rig = 'Hamlib NET rigctl', Network Server = `127.0.0.1:4532`.
+4. That program now controls the radio through IcomRigControl. Both can run at once; IcomRigControl owns the one serial port and shares it.
+
+> **A safety bonus the splitter can't give you.** — Because every command still routes through IcomRigControl, your master **Receive-Only** switch and the **SWR guard** apply to those other programs too. With an external port splitter the other program talks straight to the radio, so those protections don't cover it. That makes the Rig Server the safer as well as the simpler choice.
+
+> **Let the Companion Programs window set it up for you.** — The **Companion Programs** window (REMOTE menu) can detect WSJT-X, N1MM+, HRD, fldigi, Pat, and others, launch them, and — for WSJT-X — point it at the Rig Server for you with its **'Point WSJT-X at IcomRigControl'** button. It's the fastest way to wire this up.
+
+> **When the Rig Server does NOT fit.** — A program that can use only a serial COM port and offers no network 'Hamlib NET rigctl' option can't connect to the Rig Server — notably **HRD's own rig control**, **HRD DM780**, and **fldigi's built-in CAT**. Those still need the serial-splitter method below. (HRD Logbook and fldigi can often log or decode alongside IcomRigControl without touching CAT at all; it's only their rig-control that needs a serial port.)
+
+
+## The Serial-Only Fallback — com0com + hub4com (Windows)
+
+If a program can use nothing but a serial COM port (see the caveat just above), split the radio's one real port with two free tools that come together in a single download:
 
 - **com0com** — a free, open-source virtual serial-port driver that creates linked pairs of fake COM ports (for example COM10 ↔ COM11). A program opening COM10 is really talking to whatever is on COM11.
 - **hub4com** — the companion 'CI-V hub' program, **included in the same com0com download**. It opens the radio's **real** COM port once and relays that single connection out to several virtual ports, so each program gets its own port while hub4com owns the hardware.
 
-> **Where to get these — both free.** — **com0com and hub4com** are one free, open-source (GPL) download from the official project page: `https://sourceforge.net/projects/com0com/` — com0com is the virtual-port driver, and hub4com (the splitter/hub) is included with it. A good free alternative to this whole recipe is **Hamlib's rigctld** (`https://hamlib.github.io`): instead of virtual ports, one program holds the radio's real port and acts as a shared server the other programs connect to. Both are free — pick whichever suits your setup.
+> **Where to get these — both free.** — **com0com and hub4com** are one free, open-source (GPL) download from the official project page: `https://sourceforge.net/projects/com0com/` — com0com is the virtual-port driver, and hub4com (the splitter/hub) is included with it. IcomRigControl's **built-in Rig Server** (above) is its own version of this same idea, so prefer it whenever the other program supports 'Hamlib NET rigctl', and use com0com + hub4com only for programs that need a real serial COM port.
 
 The general arrangement:
 
@@ -1288,12 +1307,12 @@ The **IC-7300MK2** is a special case: it presents **two** USB serial ports inste
 
 A common wish is to run **IcomRigControl, Ham Radio Deluxe (HRD), and a digital/contest program (WSJT-X or N1MM) all together** on the one radio — HRD as your logbook, WSJT-X for FT8, and IcomRigControl for the scope, waterfall, and monitoring. This works, using the same method above; three programs is just more demanding than two, so there are three things to manage and one shortcut worth knowing.
 
-> **In a nutshell (recommended three-program setup).** — On Windows: run **hub4com** to split the radio's one COM port into virtual ports; let **HRD** own the radio's CAT; set **WSJT-X** to use 'Ham Radio Deluxe' as its radio (so it rides on HRD instead of being a third CAT client); and run **IcomRigControl in Receive-Only** for the scope/waterfall and monitoring. That runs all three happily together.
+> **In a nutshell (recommended three-program setup).** — On Windows: run **hub4com** to split the radio's one COM port into virtual ports; let **HRD** own the radio's CAT; set **WSJT-X** to use 'Ham Radio Deluxe' as its radio (so it rides on HRD instead of being a third CAT client); and run **IcomRigControl in Receive-Only** for the scope/waterfall and monitoring. That runs all three happily together. Even simpler where it fits: point **WSJT-X at IcomRigControl's built-in Rig Server** (REMOTE menu) instead — then WSJT-X needs no COM port and you only have HRD's serial CAT to split.
 
 
 ### 1. Control (CAT): split the one port
 
-hub4com isn't limited to two outputs — it fans the radio's single real COM port out to several virtual ports, so each program can have its own. The IC-7300MK2's two native ports help but are not enough for three programs on their own; you would still use hub4com to split further. (Hamlib `rigctld` is the alternative: one program holds the real port and serves the others.)
+hub4com isn't limited to two outputs — it fans the radio's single real COM port out to several virtual ports, so each program can have its own. The IC-7300MK2's two native ports help but are not enough for three programs on their own; you would still use hub4com to split further. Simplest of all: point WSJT-X or N1MM at IcomRigControl's **built-in Rig Server** (REMOTE menu, 'Hamlib NET rigctl' at `127.0.0.1:4532`) — then those programs need no COM port at all, and only a serial-only program like HRD's rig control is left to split.
 
 > **The shortcut: let WSJT-X ride on HRD.** — WSJT-X can be set (Settings → Radio → Rig) to use **'Ham Radio Deluxe'** as its radio. Then HRD owns the CAT port and WSJT-X controls the rig *through* HRD — so you have only **two** real CAT clients to split (HRD and IcomRigControl), not three. Fewer programs polling the one CI-V bus means fewer glitches. (N1MM has similar rig-interfacing options.)
 
@@ -1359,14 +1378,20 @@ IcomRigControl keeps everything under one folder in your **Documents**: a folder
 | Editable contest rules | `contests.json` (+ `contests.README.txt` explaining it) |
 | Band DVR recordings | `Recordings\` |
 | Per-contact audio clips | `QsoAudio\` |
-| Saved CW / RTTY decoded text | `Decoded\` |
+| Saved CW / RTTY / PSK / MT63 decoded text | `Decoded\` |
+| Saved SSTV pictures | `SSTV\` |
+| Voice-keyer recordings | `VoiceKeyer\` |
+| Satellite orbit data (TLEs), the DXCC country file, and speech-recognition models | `tle\`, `cty.dat`, `models\` |
+
+The table above is a representative list, not an exhaustive one — the app creates folders as you use features (for example a backup you make yourself). The safe rule is simple: **the whole `IcomRigControl` folder is the thing to keep**, so backing it up captures everything regardless of what's inside.
 
 > **Your Documents may be in the cloud.** — On many Windows PCs, **Documents** is redirected into **OneDrive**, and on a Mac it may be in **iCloud Drive**. That is fine — but it means your logs and the settings file may be syncing to the cloud. If you don't want that (especially for the settings file, which holds passwords), move the IcomRigControl folder out of the synced location, or exclude it from syncing.
 
 
 ## Backing Up (and the One File with Secrets)
 
-- **To back up everything, copy the whole `Documents\IcomRigControl` folder** to another drive or backup. That captures your log, recordings, and settings in one step.
+- **The one-click way: use the built-in Backup & Restore window** (the **TOOLS & SETUP** menu → **Backup & Restore**). It writes a single ZIP file containing the categories you tick — settings, logs, reference data, decoded text, and (optionally) audio — and restores from one later. It warns you that a settings backup can include your saved passwords, so keep that ZIP private.
+- **Or by hand: copy the whole `Documents\IcomRigControl` folder** to another drive or backup. That captures your log, recordings, and settings in one step.
 - **`settings.json` contains secrets** — your QRZ/HamQTH passwords, the remote **auth token**, and the web-remote token. Treat it like a password file: don't post it, don't put it in a shared or public folder, and don't commit it to any code repository.
 - **Your contact log is the master record.** Everything else (HRD, LoTW, N1MM) is a bonus copy. As long as you have this folder backed up, your log is safe even if every other program is gone.
 

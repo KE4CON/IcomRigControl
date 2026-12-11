@@ -94,10 +94,10 @@ jobs:
             artifact: IcomRigControl-${{ github.ref_name }}-macos-arm64-installer
           - rid: osx-x64
             artifact: IcomRigControl-${{ github.ref_name }}-macos-x64-installer
-    # Apple signing is DORMANT until the account-level secrets below are configured. The
-    # "Sign + notarize + staple" step self-gates on APPLE_SIGNING_IDENTITY, so until it is set the
-    # job builds an UNSIGNED .dmg. Once the secrets are present, tagging a release signs, notarizes,
-    # staples, and re-signs the .dmg automatically. Required (account-level) secrets:
+    # Apple signing + notarization is SET UP (confirmed 2026-12-11): the account-level secrets below
+    # are configured, so tagging a release signs, notarizes, staples, and re-signs the .dmg automatically.
+    # The "Sign + notarize + staple" step self-gates on APPLE_SIGNING_IDENTITY (the normal pattern) — if
+    # that secret is ever removed the job falls back to building an UNSIGNED .dmg. Required (account-level) secrets:
     #   APPLE_SIGNING_IDENTITY  (e.g. "Developer ID Application: James Rospopo (TEAMID)") — the on-switch
     #   APPLE_CERT_P12_BASE64 / APPLE_CERT_PASSWORD                (the exported cert + private key)
     #   APPLE_API_KEY_P8_BASE64 / APPLE_API_KEY_ID / APPLE_API_ISSUER_ID   (App Store Connect API key)
@@ -189,9 +189,10 @@ jobs:
           pwsh scripts/make-windows-installer.ps1 -Version $v
 
       # ── Azure Trusted / Artifact Signing ──────────────────────────────────────
-      # DORMANT until the account-level signing config is present. It activates automatically once the
-      # (account-level) VARIABLE `AZURE_SIGNING_ACCOUNT` is set; until then this step is skipped and an
-      # unsigned installer ships. It signs the Setup.exe in place, so the upload step then publishes the
+      # SET UP (confirmed 2026-12-11): the account-level signing config is present, so this step runs and
+      # signs the Setup.exe in place. It self-gates on the (account-level) VARIABLE `AZURE_SIGNING_ACCOUNT`
+      # (the normal pattern) — if that variable is ever removed the step is skipped and an unsigned
+      # installer ships. When it runs it signs the Setup.exe in place, so the upload step then publishes the
       # signed file. Account-level (inherited by every repo):
       #   Secrets:   AZURE_TENANT_ID   AZURE_CLIENT_ID   AZURE_CLIENT_SECRET
       #   Variables: AZURE_SIGNING_ENDPOINT (e.g. https://eus.codesigning.azure.net/)

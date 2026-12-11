@@ -8,6 +8,30 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-11
 
+### Installation Guide — currency pass: CAT sharing via the Rig Server, menu-bar wording, backup & files
+
+A staleness audit of the Installation Guide found several places that had fallen behind the app.
+Brought the whole guide current:
+
+- **CAT sharing now leads with the built-in Rig Server (ch.13).** The guide previously presented
+  `com0com` + `hub4com` as the primary way to share the radio's one serial port. Rewrote it to lead
+  with IcomRigControl's own **Rig Server** (Hamlib NET rigctl, `127.0.0.1:4532`, REMOTE menu) as the
+  recommended path — no virtual ports, and the Receive-Only switch and SWR guard still protect the
+  other program — and demoted `com0com` + `hub4com` to the serial-only fallback for programs that can
+  use nothing but a COM port (HRD rig control, DM780, fldigi CAT). Added a pointer to the Companion
+  Programs window's auto-setup, and updated the three-program setup to prefer the Rig Server.
+- **Menu-bar navigation drift** — reworded "click the X button on the dashboard / a strip of buttons"
+  to "open the <menu> menu and choose X" in the first-launch (ch.5), web-remote (ch.7), remote-audio
+  (ch.8), and HRD (ch.9) chapters, and rewrote ch.5's dashboard description as the transceiver
+  front-panel + top menu bar (LOGGING / DECODE & KEYER / DX & PROPAGATION / REMOTE / TOOLS & SETUP).
+- **Backup & Restore + files list (ch.14)** — documented the built-in **Backup & Restore** window
+  (TOOLS & SETUP) as the one-click backup path alongside copying the folder by hand, and expanded the
+  "Where Your Files Live" table (SSTV pictures, voice-keyer recordings, TLE/cty.dat/models) with a note
+  that the whole `IcomRigControl` folder is the thing to keep.
+- No change to the macOS/Windows signing text: both platforms are code-signed (macOS also notarized),
+  which the guide already stated correctly. Also refreshed the stale "signing not set up yet" comments
+  in `release.yml` to reflect that both are configured.
+
 ### Digital Modes Guide — currency pass: MT63 / Feld-Hell / SSTV receive + menu-bar wording
 
 A staleness audit found the guide still described MT63, Feld-Hell, and SSTV as transmit-only, though

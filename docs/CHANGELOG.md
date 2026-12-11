@@ -8,6 +8,28 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-10
 
+### Digital Modes Guide — add the WSPR chapter
+
+The Digital Modes Operating Guide was missing WSPR, which shipped (transmit Dec 6, receive Dec 8)
+after the guide's last update. Added a full **WSPR chapter** (new ch. 10, "WSPR — Beacon Your Signal
+Worldwide"), in the guide's plain-language operator voice and grounded in the real UI:
+
+- What WSPR is and why it's different (a worldwide propagation *beacon*, not a QSO), the two windows
+  (WSPR Transmit / WSPR Receive), the even-UTC-minute clock requirement, step-by-step transmit and
+  receive, full controls references, the power table (dBm → watts), the standard WSPR dial-frequency
+  table, reading results on wsprnet.org, an operating example, honest limitations, and troubleshooting.
+- Grounded against the real control labels (Callsign / Grid (4) / Power / Tone / Start on even minute /
+  Beacon message / Transmit / Cancel / Calibrate Drive; and the receive Start/Stop/Clear/Open wsprnet.org
+  + the UTC/Call/Grid/Power/SNR/Freq/Map spot columns) and the standard WSPR frequencies.
+- Renumbered Troubleshooting → 11 and Glossary → 12 (git mv, order line only — no reflow); updated the
+  intro "Which Window Does What" table (WSPR row), the FT8 chapter's forward-reference, the glossary
+  (WSPR + dBm terms), and the FAQ (the WSPR even-minute/clock question).
+
+Regenerated the guide's `.md` mirror (drift-checked + deterministic), `.docx`, and `.pdf`.
+
+NOTE for the next pass: this guide still describes MT63 / Feld-Hell / SSTV as transmit-only, but their
+receive windows shipped (Wave 1, Dec 5). That receive catch-up is a separate follow-up PR.
+
 ### Programming Guide — caught up with the last two weeks of subsystems
 
 The Programming Guide had not been updated since Dec 3 while a large amount of code shipped.

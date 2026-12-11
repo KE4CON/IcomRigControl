@@ -1,23 +1,33 @@
-# SET-menu catalog extraction (reproducibility)
+# `1A 05` Set-menu catalog extraction (two-tool, grounded)
 
-Regenerates the three `IcomRigControl.CivEngine/SetItems/set-items.*.json` catalogs from
-Icom's CI-V reference PDFs (copyrighted — **not** committed; keep them in `~/Downloads`).
+Regenerates the per-radio `1A 05` Set-menu catalogs
+(`IcomRigControl.CivEngine/SetItems/set-items.*.json`) from the Icom **CI-V reference PDFs**.
 
-Needs: `python` + `pymupdf` (`pip install pymupdf`).
+## Why two tools
+A single PDF-table extractor can silently drop or mis-key rows and still look self-consistent
+(this is exactly how an earlier pass shipped the IC-705 "Tone Control" block with 18 items
+missing and 10 mislabeled). So **two independent extractors must agree** before any catalog is
+written, and structural invariants are asserted on the result:
 
+| Step | Tool | Method (deliberately different blind spots) |
+|---|---|---|
+| Tool A | `extract_setmenu.py` | **pdfplumber** (pdfminer) — ruled-grid cells, cropped per column |
+| Tool B | `extract_fitzwords.py` | **PyMuPDF/fitz** (MuPDF) — word-coordinate geometry, no ruled lines |
+| Cross-check | `crosscheck.py` | fails on ANY code-level disagreement; the rendered page breaks a tie |
+| Typing | `type_catalog.py` | types the AGREED raw; reuses the grounded IC-7300 pair tables |
+| Validate | `validate_catalog.py` | contiguity (gap = dropped row), count, no dupes, per-type fields, name-in-raw |
+
+## Run
 ```
-# 1) grounded rows from each PDF's 1A 05 table
-python -I rawdump.py <IC-705 CI-V PDF>      IC705      raw.ic705.json
-python -I rawdump.py <IC-7300MK2 CI-V PDF>  IC7300MK2  raw.ic7300mk2.json
-python -I rawdump.py <IC-7300 FM manual>    IC7300     raw.ic7300.json 161 166 gate05
-# 2) typed + categorized catalog
-python -I build_catalog.py raw.ic705.json     IC705     705_catalog.json
-python -I build_catalog.py raw.ic7300mk2.json IC7300MK2 mk2_catalog.json
-python -I build_catalog.py raw.ic7300.json    IC7300    7300_catalog.json
-# 3) final resources (schema + metadata) into the repo
-python -I finalize.py <repo-root>
+python run_pipeline.py [IC705|IC7300MK2|all]      # PDFs default to ~/Downloads (ICOM_PDF_DIR overrides)
 ```
+The pipeline **aborts** if the two extractors disagree or validation fails — it never writes a
+catalog it can't stand behind. `raw.<MODEL>.A/B.json` are the two extractions (kept for review).
 
-The 705 prints item numbers as one 4-digit cell; the MK2/7300 split them into two byte
-cells and use "to"/"or" for ranges — `rawdump.py` handles both. The 7300's table has no
-`SET >` headers, so categories there are grouped from each item's own name.
+## CI enforcement
+This pipeline needs the PDFs, so it is **not** run in CI. The same structural invariants run in
+CI on every PR via `IcomRigControl.Tests/RadioMenuCatalogValidationTests` against the committed
+JSON, so a dropped/duplicated/mis-typed item fails the build.
+
+Source PDFs: IC-705 CI-V Reference (pp. 5-10 printed), IC-7300MK2 CI-V Reference (pp. 7-14).
+The IC-7300 catalog is grounded from the IC-7300 full manual §19 (different, interleaved format).

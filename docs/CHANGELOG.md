@@ -8,6 +8,36 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-10
 
+### Radio Menu — regrounded the IC-705 and IC-7300MK2 Set-menu catalogs (two-tool verified)
+
+Fixes a real grounding defect and rebuilds the data behind the **Radio Menu** screen for the
+IC-705 and IC-7300MK2. The catalogs are generated from the radios' CI-V reference PDFs, and the
+earlier one-tool extraction had **silently mis-read the tables**: on the IC-705 the whole *Tone
+Control / TBW* block was scrambled — 18 items missing and 10 mislabeled (e.g. an item shown as
+"RX Bass" was really *SSB TX Treble*, and "TBW (WIDE)" was really *AM TX Treble*). On a real radio
+that means editing a mislabeled item would send a correct CI-V frame to the **wrong setting**. The
+IC-7300MK2 was affected too, and both catalogs were missing dozens of real items.
+
+What changed:
+
+- **New two-tool extraction pipeline** (`docs/internal/reference/setitems-extract/`). Every item
+  must be produced **identically by two independent PDF extractors** — pdfplumber (ruled-grid
+  cells) and PyMuPDF/fitz (word-coordinate geometry) — before any catalog is written; where they
+  disagree, the rendered page breaks the tie. The old single extractor that caused the defect is
+  retired. A **structural validator** then asserts the whole error class: code contiguity (a gap =
+  a dropped row), count vs. the agreed extraction, no duplicates, and per-type required fields.
+- **Corrected catalogs.** IC-705 **161 → 236** items, IC-7300MK2 **223 → 267** items, with the Tone
+  Control / TBW blocks now correct and the HPF/LPF and TX-bandwidth *pair* option tables reusing the
+  already-grounded IC-7300 values. Items whose data lives only on a detail page (scope colors,
+  fixed-edge frequencies, etc.) are catalogued but marked **deferred** — listed, not editable in
+  v1 — so an uncertain item can never send a frame to the radio.
+- **CI enforcement** (`RadioMenuCatalogValidationTests`). The same structural invariants now run as
+  a C# test on every PR's *Build and Test*, so a dropped, duplicated, or mis-typed item fails the
+  build — mechanical enforcement, not memory. Full suite: 1635 passing, 0-warning build.
+
+The IC-7300 catalog (built from the full-manual's interleaved CI-V table, a different format) has
+its own re-grounding in the next PR; validation already shows it needs the same treatment.
+
 ### Per-radio UI — Band Map bands and Satellites follow the selected radio
 
 Finishing the per-radio sweep across the whole app. Two more places now match what the selected

@@ -1,0 +1,1890 @@
+[
+ {
+  "code": "0001",
+  "cat": "Tone Control/TBW | |",
+  "mode": null,
+  "data": "",
+  "desc": "RX > SSB > Send/read RX HPF/LPF settings",
+  "page": 6
+ },
+ {
+  "code": "0002",
+  "cat": "Tone Control/TBW | |",
+  "mode": null,
+  "data": "00 ~ 10",
+  "desc": "RX > SSB > Send/read RX Tone (Bass) level (00=-5 ~ 10=+5)",
+  "page": 6
+ },
+ {
+  "code": "0003",
+  "cat": "Tone Control/TBW | |",
+  "mode": null,
+  "data": "00 ~ 10",
+  "desc": "RX > SSB > Send/read RX Tone (Treble) level (00=-5 ~ 10=+5)",
+  "page": 6
+ },
+ {
+  "code": "0004",
+  "cat": "Tone Control/TBW | |",
+  "mode": null,
+  "data": "",
+  "desc": "RX > AM > Send/read RX HPF/LPF settings",
+  "page": 6
+ },
+ {
+  "code": "0005",
+  "cat": "Tone Control/TBW | |",
+  "mode": null,
+  "data": "00 ~ 10",
+  "desc": "RX > AM > Send/read RX Tone (Bass) level (00=-5 ~ 10=+5)",
+  "page": 6
+ },
+ {
+  "code": "0006",
+  "cat": "Tone Control/TBW | |",
+  "mode": null,
+  "data": "00 ~ 10",
+  "desc": "RX > AM > Send/read RX Tone (Treble) level (00=-5 ~ 10=+5)",
+  "page": 6
+ },
+ {
+  "code": "0007",
+  "cat": "Tone Control/TBW | |",
+  "mode": null,
+  "data": "",
+  "desc": "RX > FM > Send/read RX HPF/LPF settings",
+  "page": 6
+ },
+ {
+  "code": "0008",
+  "cat": "Tone Control/TBW | |",
+  "mode": null,
+  "data": "00 ~ 10",
+  "desc": "RX > FM > Send/read RX Tone (Bass) level (00=-5 ~ 10=+5)",
+  "page": 6
+ },
+ {
+  "code": "0009",
+  "cat": "Tone Control/TBW | |",
+  "mode": null,
+  "data": "00 ~ 10",
+  "desc": "RX > FM > Send/read RX Tone (Treble) level (00=-5 ~ 10=+5)",
+  "page": 6
+ },
+ {
+  "code": "0010",
+  "cat": "Tone Control/TBW | |",
+  "mode": null,
+  "data": "",
+  "desc": "RX > DV > Send/read RX HPF/LPF settings",
+  "page": 6
+ },
+ {
+  "code": "0011",
+  "cat": "Tone Control/TBW | |",
+  "mode": null,
+  "data": "00 ~ 10",
+  "desc": "RX > DV > Send/read RX Tone (Bass) level (00=-5 ~ 10=+5)",
+  "page": 6
+ },
+ {
+  "code": "0012",
+  "cat": "Tone Control/TBW | |",
+  "mode": null,
+  "data": "00 ~ 10",
+  "desc": "RX > DV > Send/read RX Tone (Treble) level (00=-5 ~ 10=+5)",
+  "page": 6
+ },
+ {
+  "code": "0013",
+  "cat": "Tone Control/TBW | |",
+  "mode": null,
+  "data": "00 ~ 10",
+  "desc": "RX > WFM > Send/read RX Tone (Bass) level (00=-5 ~ 10=+5)",
+  "page": 6
+ },
+ {
+  "code": "0014",
+  "cat": "Tone Control/TBW | |",
+  "mode": null,
+  "data": "00 ~ 10",
+  "desc": "RX > WFM > Send/read RX Tone (Treble) level (00=-5 ~ 10=+5)",
+  "page": 6
+ },
+ {
+  "code": "0015",
+  "cat": "Tone Control/TBW | |",
+  "mode": null,
+  "data": "",
+  "desc": "RX > CW > Send/read RX HPF/LPF settings",
+  "page": 6
+ },
+ {
+  "code": "0016",
+  "cat": "Tone Control/TBW | |",
+  "mode": null,
+  "data": "",
+  "desc": "RX > RTTY > Send/read RX HPF/LPF settings",
+  "page": 6
+ },
+ {
+  "code": "0017",
+  "cat": "Tone Control/TBW | |",
+  "mode": null,
+  "data": "00 ~ 10",
+  "desc": "TX > SSB > Send/read TX Tone (Bass) level (00=-5 ~ 10=+5)",
+  "page": 6
+ },
+ {
+  "code": "0018",
+  "cat": "Tone Control/TBW | |",
+  "mode": null,
+  "data": "00 ~ 10",
+  "desc": "TX > SSB > Send/read TX Tone (Treble) level (00=-5 ~ 10=+5)",
+  "page": 6
+ },
+ {
+  "code": "0019",
+  "cat": "Tone Control/TBW | |",
+  "mode": null,
+  "data": "",
+  "desc": "TX > SSB > Send/read TX bandwidth for wide",
+  "page": 6
+ },
+ {
+  "code": "0020",
+  "cat": "Tone Control/TBW | |",
+  "mode": null,
+  "data": "",
+  "desc": "TX > SSB > Send/read TX bandwidth for mid",
+  "page": 6
+ },
+ {
+  "code": "0021",
+  "cat": "Tone Control/TBW | |",
+  "mode": null,
+  "data": "",
+  "desc": "TX > SSB > Send/read TX bandwidth for narrow",
+  "page": 6
+ },
+ {
+  "code": "0022",
+  "cat": "Tone Control/TBW | |",
+  "mode": null,
+  "data": "",
+  "desc": "TX > SSB-D > Send/read TX bandwidth",
+  "page": 6
+ },
+ {
+  "code": "0023",
+  "cat": "Tone Control/TBW | |",
+  "mode": null,
+  "data": "00 ~ 10",
+  "desc": "TX > AM > Send/read TX Tone (Bass) level (00=-5 ~ 10=+5)",
+  "page": 6
+ },
+ {
+  "code": "0024",
+  "cat": "Tone Control/TBW | |",
+  "mode": null,
+  "data": "00 ~ 10",
+  "desc": "TX > AM > Send/read TX Tone (Treble) level (00=-5 ~ 10=+5)",
+  "page": 6
+ },
+ {
+  "code": "0025",
+  "cat": "Tone Control/TBW | |",
+  "mode": null,
+  "data": "00 ~ 10",
+  "desc": "TX > FM > Send/read TX Tone (Bass) level (00=-5 ~ 10=+5)",
+  "page": 6
+ },
+ {
+  "code": "0026",
+  "cat": "Tone Control/TBW | |",
+  "mode": null,
+  "data": "00 ~ 10",
+  "desc": "TX > FM > Send/read TX Tone (Treble) level (00=-5 ~ 10=+5)",
+  "page": 6
+ },
+ {
+  "code": "0027",
+  "cat": "Tone Control/TBW | |",
+  "mode": null,
+  "data": "00 ~ 10",
+  "desc": "TX > DV > Send/read TX Tone (Bass) level (00=-5 ~ 10=+5)",
+  "page": 6
+ },
+ {
+  "code": "0028",
+  "cat": "Tone Control/TBW | |",
+  "mode": null,
+  "data": "00 ~ 10",
+  "desc": "TX > DV > Send/read TX Tone (Treble) level (00=-5 ~ 10=+5)",
+  "page": 6
+ },
+ {
+  "code": "0029",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "0000 ~ 0255",
+  "desc": "Send/read the Beep Level setting (0000=Minimum ~ 0255=Maximum)",
+  "page": 6
+ },
+ {
+  "code": "0030",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Beep Level Limit setting (00=OFF, 01=ON)",
+  "page": 6
+ },
+ {
+  "code": "0031",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Beep (Confirmation) setting (00=OFF, 01=ON)",
+  "page": 6
+ },
+ {
+  "code": "0032",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Home CH Beep setting (00=OFF, 01=ON)",
+  "page": 6
+ },
+ {
+  "code": "0033",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00 ~ 03",
+  "desc": "Send/read the Band Edge Beep setting ( 00=OFF, 01=ON (Default), 02=ON (User), 03=ON (User) & TX Limit)",
+  "page": 6
+ },
+ {
+  "code": "0034",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00 ~ 04",
+  "desc": "Send/read the Auto Power OFF setting ( 00=OFF, 01=30 min, 02=60 min, 03=90 min, 04=120 min)",
+  "page": 6
+ },
+ {
+  "code": "0035",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00 ~ 03",
+  "desc": "Send/read the Power Save setting ( 00=OFF, 01=Auto (Short), 02=Auto (Middle), 03=Auto (Long))",
+  "page": 6
+ },
+ {
+  "code": "0036",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00 ~ 03",
+  "desc": "Send/read the Max TX Power (Battery Pack) setting ( 00=0-5 W, 01=1 W, 02=2-5 W, 03=5 W)",
+  "page": 6
+ },
+ {
+  "code": "0037",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00 ~ 04",
+  "desc": "Send/read the Max TX Power (DC 13-8V) setting ( 00=0-5 W, 01=1 W, 02=2-5 W, 03=5 W, 04=10 W)",
+  "page": 6
+ },
+ {
+  "code": "0038",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00 ~ 05",
+  "desc": "Send/read the TX Delay (HF) setting ( 00=OFF, 01=10 ms, 02=15 ms, 03=20 ms, 04=25 ms, 05=30 ms)",
+  "page": 6
+ },
+ {
+  "code": "0039",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00 ~ 05",
+  "desc": "Send/read the TX Delay (50 MHz) setting ( 00=OFF, 01=10 ms, 02=15 ms, 03=20 ms, 04=25 ms, 05=30 ms)",
+  "page": 7
+ },
+ {
+  "code": "0041",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00 ~ 05",
+  "desc": "Send/read the TX Delay (144 MHz) setting ( 00=OFF, 01=10 ms, 02=15 ms, 03=20 ms, 04=25 ms, 05=30 ms)",
+  "page": 7
+ },
+ {
+  "code": "0042",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00 ~ 05",
+  "desc": "Send/read the TX Delay (430 MHz) setting ( 00=OFF, 01=10 ms, 02=15 ms, 03=20 ms, 04=25 ms, 05=30 ms)",
+  "page": 7
+ },
+ {
+  "code": "0043",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00 ~ 05",
+  "desc": "Send/read the Time-Out Timer setting ( 00=OFF, 01=3 min, 02=5 min, 03=10 min, 04=20 min, 05=30 min)",
+  "page": 7
+ },
+ {
+  "code": "0044",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the PTT Lock setting ( 00=OFF, 01=ON)",
+  "page": 7
+ },
+ {
+  "code": "0045",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "SPLIT > Send/read the Quick SPLIT setting ( 00=OFF, 01=ON)",
+  "page": 7
+ },
+ {
+  "code": "0046",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "",
+  "desc": "SPLIT > Send/read the SPLIT Offset setting",
+  "page": 7
+ },
+ {
+  "code": "0047",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "SPLIT > Send/read the SPLIT LOCK setting ( 00=OFF, 01=ON)",
+  "page": 7
+ },
+ {
+  "code": "0048",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Tuner > Send/read the PTT Start setting ( 00=OFF, 01=ON)",
+  "page": 7
+ },
+ {
+  "code": "0049",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Send/read the Auto Repeater setting ( 00=OFF, 01=ON (DUP), 02=ON (DUP,TONE))",
+  "page": 7
+ },
+ {
+  "code": "0050",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Send/read the RTTY Mark Frequency setting ( 00=1275 Hz, 01=1615 Hz, 02=2125 Hz)",
+  "page": 7
+ },
+ {
+  "code": "0051",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Send/read the RTTY Shift Width setting ( 00=170 Hz, 01=200 Hz, 02=425 Hz)",
+  "page": 7
+ },
+ {
+  "code": "0052",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the RTTY Keying Polarity setting ( 00=Normal, 01=Reverse)",
+  "page": 7
+ },
+ {
+  "code": "0053",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "SPEECH > Send/read the SPEECH Language setting ( 00=Japanese, 01=English)",
+  "page": 7
+ },
+ {
+  "code": "0054",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "SPEECH > Send/read the Alphabet setting ( 00=Normal, 01=Phonetic Code)",
+  "page": 7
+ },
+ {
+  "code": "0055",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "SPEECH > Send/read the SPEECH Speed setting ( 00=Slow, 01=Fast)",
+  "page": 7
+ },
+ {
+  "code": "0056",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "SPEECH > Send/read the RX Call Sign SPEECH setting ( 00=OFF, 01=ON (Kerchunk), 02=ON (All))",
+  "page": 7
+ },
+ {
+  "code": "0057",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "SPEECH > Send/read the RX>CS SPEECH setting ( 00=OFF, 01=ON)",
+  "page": 7
+ },
+ {
+  "code": "0058",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "SPEECH > Send/read the MIC Up/Down SPEECH setting ( 00=OFF, 01=ON)",
+  "page": 7
+ },
+ {
+  "code": "0059",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "SPEECH > Send/read the S-Level SPEECH setting ( 00=OFF, 01=ON)",
+  "page": 7
+ },
+ {
+  "code": "0060",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "SPEECH > Send/read the MODE SPEECH setting ( 00=OFF, 01=ON)",
+  "page": 7
+ },
+ {
+  "code": "0061",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "0000 ~ 0255",
+  "desc": "SPEECH > Send/read the SPEECH Level setting ( 0000=0% ~ 0255=100%)",
+  "page": 7
+ },
+ {
+  "code": "0062",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the [SPEECH/LOCK] Switch setting ( 00=SPEECH/LOCK, 01=LOCK/SPEECH)",
+  "page": 7
+ },
+ {
+  "code": "0063",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Lock Function setting ( 00=MAIN DIAL, 01=PANEL)",
+  "page": 7
+ },
+ {
+  "code": "0064",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Memo Pad Quantity setting ( 00=5 ch, 01=10 ch)",
+  "page": 7
+ },
+ {
+  "code": "0065",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Send/read the MAIN DIAL Auto TS setting (00=OFF, 01=Low, 02=High)",
+  "page": 7
+ },
+ {
+  "code": "0066",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the MIC Up/Down Speed setting (00=Slow, 01=Fast)",
+  "page": 7
+ },
+ {
+  "code": "0067",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Send/read the [NOTCH] Switch (SSB) setting (00=Auto, 01=Manual, 02=Auto/Manual)",
+  "page": 7
+ },
+ {
+  "code": "0068",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Send/read the [NOTCH] Switch (AM) setting (00=Auto, 01=Manual, 02=Auto/Manual)",
+  "page": 7
+ },
+ {
+  "code": "0069",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the SSB/CW Synchronous Tuning setting (00=OFF, 01=ON)",
+  "page": 7
+ },
+ {
+  "code": "0070",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the CW Normal Side setting (00=LSB, 01=USB)",
+  "page": 7
+ },
+ {
+  "code": "0071",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Charging (Power ON) setting (00=OFF, 01=ON)",
+  "page": 7
+ },
+ {
+  "code": "0072",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the USB Power Input (Phone, Tablet, PC) setting (00=OFF, 01=ON)",
+  "page": 7
+ },
+ {
+  "code": "0073",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Power OFF Setting (for Remote Control) setting ( 00=Shutdown only, 01=Standby/Shutdown)",
+  "page": 7
+ },
+ {
+  "code": "0074",
+  "cat": "Function > Remote MIC Key | |",
+  "mode": null,
+  "data": "",
+  "desc": "Send/read the [A] setting",
+  "page": 7
+ },
+ {
+  "code": "0075",
+  "cat": "Function > Remote MIC Key | |",
+  "mode": null,
+  "data": "",
+  "desc": "Send/read the [B] setting",
+  "page": 7
+ },
+ {
+  "code": "0076",
+  "cat": "Function > Remote MIC Key | |",
+  "mode": null,
+  "data": "",
+  "desc": "Send/read the [] setting",
+  "page": 7
+ },
+ {
+  "code": "0077",
+  "cat": "Function > Remote MIC Key | |",
+  "mode": null,
+  "data": "",
+  "desc": "Send/read the [] setting",
+  "page": 7
+ },
+ {
+  "code": "0078",
+  "cat": "Function > Remote MIC Key | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Mode Select (SSB) setting (00=OFF, 01=ON)",
+  "page": 8
+ },
+ {
+  "code": "0079",
+  "cat": "Function > Remote MIC Key | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Mode Select (CW) setting (00=OFF, 01=ON)",
+  "page": 8
+ },
+ {
+  "code": "0080",
+  "cat": "Function > Remote MIC Key | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Mode Select (RTTY) setting (00=OFF, 01=ON)",
+  "page": 8
+ },
+ {
+  "code": "0081",
+  "cat": "Function > Remote MIC Key | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Mode Select (AM) setting (00=OFF, 01=ON)",
+  "page": 8
+ },
+ {
+  "code": "0082",
+  "cat": "Function > Remote MIC Key | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Mode Select (FM) setting (00=OFF, 01=ON)",
+  "page": 8
+ },
+ {
+  "code": "0083",
+  "cat": "Function > Remote MIC Key | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Mode Select (DV) setting (00=OFF, 01=ON)",
+  "page": 8
+ },
+ {
+  "code": "0084",
+  "cat": "Function > Remote MIC Key | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Mode Select (WFM) setting (00=OFF, 01=ON)",
+  "page": 8
+ },
+ {
+  "code": "0085",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Keyboard Type setting (00=Ten-key, 01=Full Keyboard)",
+  "page": 8
+ },
+ {
+  "code": "0086",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Send/read the Full Keyboard Layout setting ( 00=English, 01=German, 02=French)",
+  "page": 8
+ },
+ {
+  "code": "0087",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Screen Capture [POWER] Switch setting (00=OFF, 01=ON)",
+  "page": 8
+ },
+ {
+  "code": "0088",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Screen Capture File Type setting (00=PNG, 01=BMP)",
+  "page": 8
+ },
+ {
+  "code": "0089",
+  "cat": "Function | |",
+  "mode": null,
+  "data": "0000 ~ 0511",
+  "desc": "Send/read the REF Adjust setting (0000=0% ~ 0511=100%)",
+  "page": 8
+ },
+ {
+  "code": "0090",
+  "cat": "DV Set | |",
+  "mode": null,
+  "data": "00 ~ 03",
+  "desc": "Send/read the Standby Beep setting ( 00=OFF, 01=ON, 02=ON (to me:High Tone), 03=ON (to me:Alarm/High Tone))",
+  "page": 8
+ },
+ {
+  "code": "0091",
+  "cat": "DV Set | |",
+  "mode": null,
+  "data": "00 ~ 03",
+  "desc": "Send/read the Auto Reply setting ( 00=OFF, 01=ON, 02=Voice, 03=Position)",
+  "page": 8
+ },
+ {
+  "code": "0092",
+  "cat": "DV Set | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the DV Data TX setting (00=PTT, 01=Auto)",
+  "page": 8
+ },
+ {
+  "code": "0093",
+  "cat": "DV Set | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "DV Fast Data > Send/read the Fast Data setting (00=OFF, 01=ON)",
+  "page": 8
+ },
+ {
+  "code": "0094",
+  "cat": "DV Set | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "DV Fast Data > Send/read the GPS Data Speed setting (00=Slow, 01=Fast)",
+  "page": 8
+ },
+ {
+  "code": "0095",
+  "cat": "DV Set | |",
+  "mode": null,
+  "data": "00 ~ 10",
+  "desc": "DV Fast Data > Send/read the TX Delay (PTT) setting (00=OFF, 01=1sec ~ 10=10sec)",
+  "page": 8
+ },
+ {
+  "code": "0096",
+  "cat": "DV Set | |",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Send/read the Digital Monitor setting (00=Auto, 01=Digital, 02=Analog)",
+  "page": 8
+ },
+ {
+  "code": "0097",
+  "cat": "DV Set | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Digital Repeater Set setting (00=OFF, 01=ON)",
+  "page": 8
+ },
+ {
+  "code": "0098",
+  "cat": "DV Set | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the DV Auto Detect setting (00=OFF, 01=ON)",
+  "page": 8
+ },
+ {
+  "code": "0099",
+  "cat": "DV Set | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the RX Record (RPT) setting (00=ALL, 01=Latest Only)",
+  "page": 8
+ },
+ {
+  "code": "0100",
+  "cat": "DV Set | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the BK setting (00=OFF, 01=ON)",
+  "page": 8
+ },
+ {
+  "code": "0101",
+  "cat": "DV Set | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the EMR setting (00=OFF, 01=ON)",
+  "page": 8
+ },
+ {
+  "code": "0102",
+  "cat": "DV Set | |",
+  "mode": null,
+  "data": "0000 ~ 0255",
+  "desc": "Send/read the EMR AF Level setting (0000=0% ~ 0255=100%)",
+  "page": 8
+ },
+ {
+  "code": "0103",
+  "cat": "QSO/RX Log | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the QSO Log setting (00=OFF, 01=ON)",
+  "page": 8
+ },
+ {
+  "code": "0104",
+  "cat": "QSO/RX Log | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the RX History Log setting (00=OFF, 01=ON)",
+  "page": 8
+ },
+ {
+  "code": "0105",
+  "cat": "QSO/RX Log | |",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "CSV Format > Send/read the Separator/Decimal setting ( 00=Separator is “ , ” and Decimal is “ - ,” 01=Separator is “ ; ” and Decimal is “ - ,” 02=Separator is “ ; ” and Decimal is “ , ”)",
+  "page": 8
+ },
+ {
+  "code": "0106",
+  "cat": "QSO/RX Log | |",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "CSV Format > Send/read the Date setting ( 00=“yyyy/mm/dd,” 01=“mm/dd/yyyy,” 02=“dd/mm/yyyy”)",
+  "page": 8
+ },
+ {
+  "code": "0107",
+  "cat": "Connectors | |",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Send/read the SP Jack Function setting ( 00=Speaker, 01=Phone, 02=Phone (L+R))",
+  "page": 8
+ },
+ {
+  "code": "0108",
+  "cat": "Connectors | |",
+  "mode": null,
+  "data": "00 ~ 30",
+  "desc": "Send/read the Phones Level setting (00=-15 ~ 30=+15)",
+  "page": 8
+ },
+ {
+  "code": "0109",
+  "cat": "Connectors | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "USB AF/IF Output > Send/read the Output Select setting (00=AF, 01=IF)",
+  "page": 8
+ },
+ {
+  "code": "0110",
+  "cat": "Connectors | |",
+  "mode": null,
+  "data": "0000 ~ 0255",
+  "desc": "USB AF/IF Output > Send/read the AF Output Level setting (0000=0% ~ 0255=100%)",
+  "page": 8
+ },
+ {
+  "code": "0111",
+  "cat": "Connectors | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "USB AF/IF Output > Send/read the AF SQL setting (00=OFF (Open), 01=ON)",
+  "page": 8
+ },
+ {
+  "code": "0112",
+  "cat": "Connectors | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "USB AF/IF Output > Send/read the AF Beep/Speech--- Output setting (00=OFF, 01=ON)",
+  "page": 8
+ },
+ {
+  "code": "0113",
+  "cat": "Connectors | |",
+  "mode": null,
+  "data": "0000 ~ 0255",
+  "desc": "USB AF/IF Output > Send/read the IF Output Level setting (0000=0% ~ 0255=100%)",
+  "page": 8
+ },
+ {
+  "code": "0114",
+  "cat": "Connectors | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "WLAN AF/IF Output > Send/read the Output Select setting (00=AF, 01=IF)",
+  "page": 8
+ },
+ {
+  "code": "0115",
+  "cat": "Connectors | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "WLAN AF/IF Output > Send/read the AF SQL setting (00=OFF (Open), 01=ON)",
+  "page": 8
+ },
+ {
+  "code": "0116",
+  "cat": "Connectors | |",
+  "mode": null,
+  "data": "0000 ~ 0255",
+  "desc": "MOD Input > Send/read the USB MOD Level setting (0000=0% ~ 0255=100%)",
+  "page": 9
+ },
+ {
+  "code": "0117",
+  "cat": "Connectors | |",
+  "mode": null,
+  "data": "0000 ~ 0255",
+  "desc": "MOD Input > Send/read the WLAN MOD Level setting (0000=0% ~ 0255=100%)",
+  "page": 9
+ },
+ {
+  "code": "0118",
+  "cat": "Connectors | |",
+  "mode": null,
+  "data": "00 ~ 03",
+  "desc": "MOD Input > Send/read the DATA OFF MOD setting ( 00=MIC, 01=USB, 02=MIC, USB, 03=WLAN)",
+  "page": 9
+ },
+ {
+  "code": "0119",
+  "cat": "Connectors | |",
+  "mode": null,
+  "data": "00 ~ 03",
+  "desc": "MOD Input > Send/read the DATA MOD setting ( 00=MIC, 01=USB, 02=MIC, USB, 03=WLAN)",
+  "page": 9
+ },
+ {
+  "code": "0120",
+  "cat": "Connectors | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "SEND Output > Send/read the HF setting (00=OFF, 01=ON)",
+  "page": 9
+ },
+ {
+  "code": "0121",
+  "cat": "Connectors | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "SEND Output > Send/read the 50M setting (00=OFF, 01=ON)",
+  "page": 9
+ },
+ {
+  "code": "0123",
+  "cat": "Connectors | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "SEND Output > Send/read the 144M setting (00=OFF, 01=ON)",
+  "page": 9
+ },
+ {
+  "code": "0124",
+  "cat": "Connectors | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "SEND Output > Send/read the 430M setting (00=OFF, 01=ON)",
+  "page": 9
+ },
+ {
+  "code": "0125",
+  "cat": "Connectors | |",
+  "mode": null,
+  "data": "00 ~ 04",
+  "desc": "USB SEND/Keying > Send/read the USB SEND setting ( 00=OFF, 01=USB (A) DTR, 02=USB (A) RTS, 03=USB (B) DTR, 04=USB (B) RTS) L You cannot select the terminal which is already selected in the “USB Keying (CW)” or “USB Keying (RTTY)” item-",
+  "page": 9
+ },
+ {
+  "code": "0126",
+  "cat": "Connectors | |",
+  "mode": null,
+  "data": "00 ~ 04",
+  "desc": "USB SEND/Keying > Send/read the USB Keying (CW) setting ( 00=OFF, 01=USB (A) DTR, 02=USB (A) RTS, 03=USB (B) DTR, 04=USB (B) RTS) L You cannot select the terminal which is already selected in the “USB SEND” or “USB Keying (RTTY)” item-",
+  "page": 9
+ },
+ {
+  "code": "0127",
+  "cat": "Connectors | |",
+  "mode": null,
+  "data": "00 ~ 04",
+  "desc": "USB SEND/Keying > Send/read the USB Keying (RTTY) setting ( 00=OFF, 01=USB (A) DTR, 02=USB (A) RTS, 03=USB (B) DTR, 04=USB (B) RTS) L You cannot select the terminal which is already selected in the “USB SEND” or “USB Keying (CW)” item-",
+  "page": 9
+ },
+ {
+  "code": "0128",
+  "cat": "Connectors | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "External Keypad > Send/read the VOICE setting (00=OFF, 01=ON)",
+  "page": 9
+ },
+ {
+  "code": "0129",
+  "cat": "Connectors | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "External Keypad > Send/read the KEYER setting (00=OFF, 01=ON)",
+  "page": 9
+ },
+ {
+  "code": "0130",
+  "cat": "Connectors | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "External Keypad > Send/read the RTTY setting (00=OFF, 01=ON)",
+  "page": 9
+ },
+ {
+  "code": "0131",
+  "cat": "Connectors | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "CI-V > Send/read the CI-V Transceive setting (00=OFF, 01=ON)",
+  "page": 9
+ },
+ {
+  "code": "0132",
+  "cat": "Connectors | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "CI-V > Send/read the CI-V USB Echo Back setting (00=OFF, 01=ON)",
+  "page": 9
+ },
+ {
+  "code": "0133",
+  "cat": "Connectors | |",
+  "mode": null,
+  "data": "00 ~ 03",
+  "desc": "USB (B) Function > Send/read the USB (B) Function setting ( 00=OFF, 01=RTTY Decode, 02=DV Data, 03=Weather)",
+  "page": 9
+ },
+ {
+  "code": "0134",
+  "cat": "Connectors | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "USB (B) Function > Send/read the GPS Out setting (00=OFF, 01=ON) L It is valid when “USB (B) Function” is set to “OFF” or “DV Data-”",
+  "page": 9
+ },
+ {
+  "code": "0135",
+  "cat": "Connectors | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the MIC Jack 8V Output setting (00=OFF, 01=ON)",
+  "page": 9
+ },
+ {
+  "code": "0136",
+  "cat": "Display | |",
+  "mode": null,
+  "data": "0000 ~ 0255",
+  "desc": "Send/read the LCD Backlight setting (0000=0% ~ 0255=100%)",
+  "page": 9
+ },
+ {
+  "code": "0137",
+  "cat": "Display | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the LCD Backlight Auto Adjust setting (00=OFF, 01=ON)",
+  "page": 9
+ },
+ {
+  "code": "0138",
+  "cat": "Display | |",
+  "mode": null,
+  "data": "00 ~ 06",
+  "desc": "Send/read the Screen Saver (Battery Pack) setting ( 00=OFF, 01=1min, 02=2min, 03=5min, 04=15min, 05=30min, 06=60min)",
+  "page": 9
+ },
+ {
+  "code": "0139",
+  "cat": "Display | |",
+  "mode": null,
+  "data": "00 ~ 06",
+  "desc": "Send/read the Screen Saver (DC 13-8 V) setting ( 00=OFF, 01=1min, 02=2min, 03=5min, 04=15min, 05=30min, 06=60min)",
+  "page": 9
+ },
+ {
+  "code": "0140",
+  "cat": "Display | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Screen OFF [POWER] Switch setting (00=OFF, 01=ON)",
+  "page": 9
+ },
+ {
+  "code": "0141",
+  "cat": "Display | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the RX LED setting (00=OFF, 01=ON)",
+  "page": 9
+ },
+ {
+  "code": "0142",
+  "cat": "Display | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Meter Peak Hold setting (00=OFF, 01=ON)",
+  "page": 9
+ },
+ {
+  "code": "0143",
+  "cat": "Display | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Memory Name setting (00=OFF, 01=ON)",
+  "page": 9
+ },
+ {
+  "code": "0144",
+  "cat": "Display | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Group Name Popup setting (00=OFF, 01=ON)",
+  "page": 9
+ },
+ {
+  "code": "0145",
+  "cat": "Display | |",
+  "mode": null,
+  "data": "00 ~ 03",
+  "desc": "Send/read the RX Call Sign Display setting ( 00=OFF, 01=Normal, 02=RX Hold, 03=Hold)",
+  "page": 10
+ },
+ {
+  "code": "0146",
+  "cat": "Display | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the RX Position Indicator setting (00=OFF, 01=ON)",
+  "page": 10
+ },
+ {
+  "code": "0147",
+  "cat": "Display | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the RX Position Display setting (00=OFF, 01=ON)",
+  "page": 10
+ },
+ {
+  "code": "0148",
+  "cat": "Display | |",
+  "mode": null,
+  "data": "00 ~ 04",
+  "desc": "Send/read the RX Position Display Timer setting ( 00=5sec, 01=10sec, 02=15sec, 03=30sec, 04=Hold)",
+  "page": 10
+ },
+ {
+  "code": "0149",
+  "cat": "Display | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Reply Position Display setting (00=OFF, 01=ON)",
+  "page": 10
+ },
+ {
+  "code": "0150",
+  "cat": "Display | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the RX Picture Indicator setting (00=OFF, 01=ON)",
+  "page": 10
+ },
+ {
+  "code": "0151",
+  "cat": "Display | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the DV RX Backlight setting (00=OFF, 01=ON)",
+  "page": 10
+ },
+ {
+  "code": "0152",
+  "cat": "Display | |",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Send/read the TX Call Sign Display setting ( 00=OFF, 01=Your Call Sign, 02=My Call Sign)",
+  "page": 10
+ },
+ {
+  "code": "0153",
+  "cat": "Display | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Scroll Speed setting (00=Slow, 01=Fast)",
+  "page": 10
+ },
+ {
+  "code": "0154",
+  "cat": "Display | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Opening Message setting (00=OFF, 01=ON)",
+  "page": 10
+ },
+ {
+  "code": "0155",
+  "cat": "Display | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Power ON Check setting (00=OFF, 01=ON)",
+  "page": 10
+ },
+ {
+  "code": "0156",
+  "cat": "Display | |",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Display Unit > Send/read the Latitude/Longitude setting (00=ddd°mm.mm′,01=ddd°mm′ss″, 02=ddd-dddd°)",
+  "page": 10
+ },
+ {
+  "code": "0157",
+  "cat": "Display | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Display Unit > Send/read the Altitude/Distance setting (00=m, 01=ft/mi)",
+  "page": 10
+ },
+ {
+  "code": "0158",
+  "cat": "Display | |",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Display Unit > Send/read the Speed setting (00=km/h, 01=mph, 02=knots)",
+  "page": 10
+ },
+ {
+  "code": "0159",
+  "cat": "Display | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Display Unit > Send/read the Temperature setting (00=°C, 01=°F)",
+  "page": 10
+ },
+ {
+  "code": "0160",
+  "cat": "Display | |",
+  "mode": null,
+  "data": "00 ~ 03",
+  "desc": "Display Unit > Send/read the Barometric setting (00=hPa, 01=mb, 02=mmHg, 03=inHg)",
+  "page": 10
+ },
+ {
+  "code": "0161",
+  "cat": "Display | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Display Unit > Send/read the Rainfall setting (00=mm, 01=inch)",
+  "page": 10
+ },
+ {
+  "code": "0162",
+  "cat": "Display | |",
+  "mode": null,
+  "data": "00 ~ 03",
+  "desc": "Display Unit > Send/read the Wind Speed setting (00=m/s, 01=km/h, 02=mph, 03=knots)",
+  "page": 10
+ },
+ {
+  "code": "0163",
+  "cat": "Display | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Display Language setting (00=English, 01=Japanese)",
+  "page": 10
+ },
+ {
+  "code": "0164",
+  "cat": "Display | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the System Language setting (00=English, 01=Japanese)",
+  "page": 10
+ },
+ {
+  "code": "0165",
+  "cat": "Time Set | |",
+  "mode": null,
+  "data": "20200101 ~ 20991231",
+  "desc": "Date/Time > Send/read the Date setting ( 20200101=2020/1/1~ 20991231=2099/12/31)",
+  "page": 10
+ },
+ {
+  "code": "0166",
+  "cat": "Time Set | |",
+  "mode": null,
+  "data": "0000 ~ 2359",
+  "desc": "Date/Time > Send/read the Time setting (0000=00:00 ~ 2359=23:59)",
+  "page": 10
+ },
+ {
+  "code": "0167",
+  "cat": "Time Set | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Date/Time > Send/read the NTP Function setting (00=OFF, 01=ON)",
+  "page": 10
+ },
+ {
+  "code": "0168",
+  "cat": "Time Set | |",
+  "mode": null,
+  "data": "Date/Time > Send/read the NTP Server Address setting (Up to 64 characters)",
+  "desc": "Date/Time > Send/read the NTP Server Address setting (Up to 64 characters)",
+  "page": 10
+ },
+ {
+  "code": "0169",
+  "cat": "Time Set | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Date/Time > Send/read the GPS Time Correct setting (00=OFF, 01=Auto)",
+  "page": 10
+ },
+ {
+  "code": "0170",
+  "cat": "Time Set | |",
+  "mode": null,
+  "data": "",
+  "desc": "Send/read the UTC Offset setting",
+  "page": 10
+ },
+ {
+  "code": "0171",
+  "cat": "SD Card | |",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Import/Export > CSV Format > Send/read the Separator/Decimal setting ( 00=Separator is “ , ” and Decimal is “ - ,” 01=Separator is “ ; ” and Decimal is “ - ,” 02=Separator is “ ; ” and Decimal is “ , ”)",
+  "page": 10
+ },
+ {
+  "code": "0172",
+  "cat": "SD Card | |",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Import/Export > CSV Format > Send/read the Date setting ( 00=“yyyy/mm/dd,” 01=“mm/dd/yyyy,” 02=“dd/mm/yyyy”)",
+  "page": 10
+ },
+ {
+  "code": "0173",
+  "cat": "SD Card | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Scope during Tx (CENTER Type) setting (00=OFF, 01=ON)",
+  "page": 10
+ },
+ {
+  "code": "0174",
+  "cat": "SD Card | |",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Send/read the Max Hold setting ( 00=OFF, 01=10s Hold, 02=ON)",
+  "page": 10
+ },
+ {
+  "code": "0175",
+  "cat": "SD Card | |",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Send/read the CENTER Type Display setting ( 00=Filter Center, 01=Carrier Point Center, 02=Carrier Point Center (Abs- Freq-))",
+  "page": 10
+ },
+ {
+  "code": "0176",
+  "cat": "SD Card | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Marker Position (FIX Type/SCROLL Type) setting (00=Filter Center, 01=Carrier Point)",
+  "page": 10
+ },
+ {
+  "code": "0177",
+  "cat": "SD Card | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the VBW setting (00=Narrow, 01=Wide)",
+  "page": 10
+ },
+ {
+  "code": "0178",
+  "cat": "SD Card | |",
+  "mode": null,
+  "data": "00 ~ 03",
+  "desc": "Send/read the Averaging setting (00=OFF, 01=2, 02=3, 03=4)",
+  "page": 10
+ },
+ {
+  "code": "0179",
+  "cat": "SD Card | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Waveform Type setting (00=Fill, 01=Fill+Line)",
+  "page": 10
+ },
+ {
+  "code": "0180",
+  "cat": "SD Card | |",
+  "mode": null,
+  "data": "",
+  "desc": "Send/read the Waveform Color (Current) setting",
+  "page": 10
+ },
+ {
+  "code": "0181",
+  "cat": "SD Card | |",
+  "mode": null,
+  "data": "",
+  "desc": "Send/read the Waveform Color (Line) setting",
+  "page": 10
+ },
+ {
+  "code": "0182",
+  "cat": "SD Card | |",
+  "mode": null,
+  "data": "",
+  "desc": "Send/read the Waveform Color (Max Hold) setting",
+  "page": 10
+ },
+ {
+  "code": "0183",
+  "cat": "SD Card | |",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Waterfall Display setting (00=OFF, 01=ON)",
+  "page": 10
+ },
+ {
+  "code": "0184",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Send/read the Waterfall Speed setting (00=Slow, 01=Mid, 02=Fast)",
+  "page": 11
+ },
+ {
+  "code": "0185",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Send/read the Waterfall Size (Expand Screen) setting (00=Small, 01=Mid, 02=Large)",
+  "page": 11
+ },
+ {
+  "code": "0186",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "00 ~ 07",
+  "desc": "Send/read the Waterfall Peak Color Level setting (00=Grid1 ~ 07=Grid8)",
+  "page": 11
+ },
+ {
+  "code": "0187",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Waterfall Marker Auto-hide setting (00=OFF, 01=ON)",
+  "page": 11
+ },
+ {
+  "code": "0188",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 0-03 - 1-60 > Send/read the No-1 setting",
+  "page": 11
+ },
+ {
+  "code": "0189",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 0-03 - 1-60 > Send/read the No-2 setting",
+  "page": 11
+ },
+ {
+  "code": "0190",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 0-03 - 1-60 > Send/read the No-3 setting",
+  "page": 11
+ },
+ {
+  "code": "0191",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 1-60 - 2-00 > Send/read the No-1 setting",
+  "page": 11
+ },
+ {
+  "code": "0192",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 1-60 - 2-00 > Send/read the No-2 setting",
+  "page": 11
+ },
+ {
+  "code": "0193",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 1-60 - 2-00 > Send/read the No-3 setting",
+  "page": 11
+ },
+ {
+  "code": "0194",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 2-00 - 6-00 > Send/read the No-1 setting",
+  "page": 11
+ },
+ {
+  "code": "0195",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 2-00 - 6-00 > Send/read the No-2 setting",
+  "page": 11
+ },
+ {
+  "code": "0196",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 2-00 - 6-00 > Send/read the No-3 setting",
+  "page": 11
+ },
+ {
+  "code": "0197",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 6-00 - 8-00 > Send/read the No-1 setting",
+  "page": 11
+ },
+ {
+  "code": "0198",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 6-00 - 8-00 > Send/read the No-2 setting",
+  "page": 11
+ },
+ {
+  "code": "0199",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 6-00 - 8-00 > Send/read the No-3 setting",
+  "page": 11
+ },
+ {
+  "code": "0200",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 8-00 - 11-00 > Send/read the No-1 setting",
+  "page": 11
+ },
+ {
+  "code": "0201",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 8-00 - 11-00 > Send/read the No-2 setting",
+  "page": 11
+ },
+ {
+  "code": "0202",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 8-00 - 11-00 > Send/read the No-3 setting",
+  "page": 11
+ },
+ {
+  "code": "0203",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 11-00 - 15-00 > Send/read the No-1 setting",
+  "page": 11
+ },
+ {
+  "code": "0204",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 11-00 - 15-00 > Send/read the No-2 setting",
+  "page": 11
+ },
+ {
+  "code": "0205",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 11-00 - 15-00 > Send/read the No-3 setting",
+  "page": 11
+ },
+ {
+  "code": "0206",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 15-00 - 20-00 > Send/read the No-1 setting",
+  "page": 11
+ },
+ {
+  "code": "0207",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 15-00 - 20-00 > Send/read the No-2 setting",
+  "page": 11
+ },
+ {
+  "code": "0208",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 15-00 - 20-00 > Send/read the No-3 setting",
+  "page": 11
+ },
+ {
+  "code": "0209",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 20-00 - 22-00 > Send/read the No-1 setting",
+  "page": 11
+ },
+ {
+  "code": "0210",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 20-00 - 22-00 > Send/read the No-2 setting",
+  "page": 11
+ },
+ {
+  "code": "0211",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 20-00 - 22-00 > Send/read the No-3 setting",
+  "page": 11
+ },
+ {
+  "code": "0212",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 22-00 - 26-00 > Send/read the No-1 setting",
+  "page": 11
+ },
+ {
+  "code": "0213",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 22-00 - 26-00 > Send/read the No-2 setting",
+  "page": 11
+ },
+ {
+  "code": "0214",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 22-00 - 26-00 > Send/read the No-3 setting",
+  "page": 11
+ },
+ {
+  "code": "0215",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 26-00 - 30-00 > Send/read the No-1 setting",
+  "page": 11
+ },
+ {
+  "code": "0216",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 26-00 - 30-00 > Send/read the No-2 setting",
+  "page": 11
+ },
+ {
+  "code": "0217",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 26-00 - 30-00 > Send/read the No-3 setting",
+  "page": 11
+ },
+ {
+  "code": "0218",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 30-00 - 45-00 > Send/read the No-1 setting",
+  "page": 11
+ },
+ {
+  "code": "0219",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 30-00 - 45-00 > Send/read the No-2 setting",
+  "page": 11
+ },
+ {
+  "code": "0220",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 30-00 - 45-00 > Send/read the No-3 setting",
+  "page": 11
+ },
+ {
+  "code": "0221",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 45-00 - 60-00 > Send/read the No-1 setting",
+  "page": 11
+ },
+ {
+  "code": "0222",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 45-00 - 60-00 > Send/read the No-2 setting",
+  "page": 11
+ },
+ {
+  "code": "0223",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 45-00 - 60-00 > Send/read the No-3 setting",
+  "page": 11
+ },
+ {
+  "code": "0224",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 60-00 - 74-80 > Send/read the No-1 setting",
+  "page": 11
+ },
+ {
+  "code": "0225",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 60-00 - 74-80 > Send/read the No-2 setting",
+  "page": 11
+ },
+ {
+  "code": "0226",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 60-00 - 74-80 > Send/read the No-3 setting",
+  "page": 11
+ },
+ {
+  "code": "0227",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 74-80 - 108-00 > Send/read the No-1 setting",
+  "page": 11
+ },
+ {
+  "code": "0228",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 74-80 - 108-00 > Send/read the No-2 setting",
+  "page": 11
+ },
+ {
+  "code": "0229",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 74-80 - 108-00 > Send/read the No-3 setting",
+  "page": 11
+ },
+ {
+  "code": "0230",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 108-00 - 137-00 > Send/read the No-1 setting",
+  "page": 11
+ },
+ {
+  "code": "0231",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 108-00 - 137-00 > Send/read the No-2 setting",
+  "page": 11
+ },
+ {
+  "code": "0232",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 108-00 - 137-00 > Send/read the No-3 setting",
+  "page": 11
+ },
+ {
+  "code": "0233",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 137-00 - 200-00 > Send/read the No-1 setting",
+  "page": 11
+ },
+ {
+  "code": "0234",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 137-00 - 200-00 > Send/read the No-2 setting",
+  "page": 11
+ },
+ {
+  "code": "0235",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 137-00 - 200-00 > Send/read the No-3 setting",
+  "page": 11
+ },
+ {
+  "code": "0236",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 400-00 - 470-00 > Send/read the No-1 setting",
+  "page": 11
+ },
+ {
+  "code": "0237",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 400-00 - 470-00 > Send/read the No-2 setting",
+  "page": 11
+ },
+ {
+  "code": "0238",
+  "cat": "1A* 05 SCOPE > SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "FIX Edges > 400-00 - 470-00 > Send/read the No-3 setting",
+  "page": 11
+ }
+]

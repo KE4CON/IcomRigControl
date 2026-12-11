@@ -1,0 +1,101 @@
+# One deterministic typing pass: two-tool-AGREED raw (code -> text) -> full catalog schema.
+# Reuses the 7300 catalog's GROUNDED pair option tables (HPF/LPF, TBW) for the family-identical
+# pairs, so pair values are never re-derived. Every emitted name is checked to appear in the raw.
+import sys, re, json
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+RAW, REF7300, OUT, MODEL, ADDR = sys.argv[1:6]
+ref = json.load(open(REF7300, encoding="utf-8"))
+refm = {it["item"]: it for it in ref["items"]}
+HPFLPF = refm["0001"]            # grounded HPF/LPF pair tables (options=HPF, optionsB=LPF)
+TBW    = refm["0014"]            # grounded TBW pair tables (options=higher, optionsB=lower)
+MODES = ["SSB-D","SSB","AM","FM","DV","WFM","CW","RTTY","D-STAR","PSK"]
+def clean(t):
+    t=re.sub(r"\bL(?=[A-Z][a-z])"," ",t); t=re.sub(r"(?<=\s)L(?=\s)"," ",t)  # caution glyph only, never LPF
+    for ch in "\u2212\u2013\u2014\uFFFD": t=t.replace(ch,"-")
+    return re.sub(r"\s+"," ",t).replace("- ","- ").strip()
+def opts_from(t):  # parse "(00=OFF, 01=ON, ...)" -> {"0":"OFF",...} (strip leading zeros of key)
+    m=re.search(r"\(([^)]*\d\d\s*=\s*[^)]*)\)", t)
+    if not m: return None
+    o={}
+    for k,v in re.findall(r"(\d\d)\s*=\s*([^,]+?)(?=,\s*\d\d\s*=|$)", m.group(1)):
+        o[str(int(k))]=clean(v).rstrip(". ")
+    return o or None
+def classify(code, cat, text, modefield=None):
+    t=clean(text); tl=t.lower()
+    ctx=clean(" ".join(x for x in (modefield, cat, t) if x))
+    category=(cat.split(">")[0].strip() if cat else None)
+    sub_from_cat=(cat.split(">",1)[1].strip() if (cat and ">" in cat) else None)
+    d={"item":code,"itemHi":"0x"+code[:2],"itemLo":"0x"+code[2:],"category":category,
+       "subpath":None,"name":None,"type":"other","range":None,"options":None,
+       "dataRaw":"","readOnly":False,"deferred":False,"civPage":None}
+    # subpath + mode from an "A > B > Send/read" path
+    mode=next((m for m in MODES if re.search(rf"\b{re.escape(m)}\b", ctx)), None)
+    rxtx=("RX" if re.search(r"\bRX\b",ctx) else ("TX" if re.search(r"\bTX\b",ctx) else None))
+    # data token
+    dm=re.search(r"(See p\.?\s*\d+\.?|0000\s*~\s*\d{4}|\d\d\s*~\s*\d\d|\d\d\s*/\s*\d\d)", t)
+    d["dataRaw"]=clean(dm.group(1)) if dm else ""
+    # core phrase after the last "Send/read"/"Sets or reads"
+    core=re.split(r"(?i)send/read|sets or reads|reads", t)[-1]
+    core=re.split(r"\(|~|See p", core)[0]   # cut trailing option/range/See-p text from the name
+    core=re.sub(r"(?i)\bthe\b","",core)
+    is_hpf = "HPF/LPF" in t.upper() or "HPF/PF" in t.upper()
+    is_tbw = "bandwidth" in tl or re.search(r"\bTBW\b",t)
+    if is_hpf:
+        d.update(type="pair", options=HPFLPF["options"], optionsB=HPFLPF["optionsB"],
+                 labelA="HPF", labelB="LPF")
+        setting="HPF/LPF"
+    elif is_tbw:
+        d.update(type="pair", options=TBW["options"], optionsB=TBW["optionsB"],
+                 labelA="Higher edge", labelB="Lower edge")
+        w=re.search(r"\b(wide|mid|narrow)\b", tl)
+        setting="TBW (%s)"%({"wide":"WIDE","mid":"MID","narrow":"NAR"}[w.group(1)]) if w else "TBW"
+    elif (ml:=re.match(r"\s*\d\d\s+\d\d\s*~\s*(\d\d)\s+(\d\d)\b", t)) and not is_hpf and not is_tbw:
+        d.update(type="level", range=[0, int(ml.group(1)+ml.group(2))]); setting=clean(core)
+    elif re.match(r"\s*\d\d\s*~\s*10\b", t) and re.search(r"00\s*=\s*-\s*5", t):
+        d.update(type="signed", range=[-5,5])
+        setting="Treble" if "treble" in tl else ("Bass" if "bass" in tl else clean(core))
+    elif re.match(r"\s*0000\s*~\s*0255\b", t):
+        d.update(type="level", range=[0,255]); setting=clean(core)
+    elif re.match(r"\s*\d\d\s*/\s*\d\d\b", t) and "~" not in d["dataRaw"]:
+        d.update(type="toggle", options=opts_from(t) or {"0":"OFF","1":"ON"}); setting=clean(core)
+    elif re.match(r"\s*\d\d\s*~\s*\d\d\b", t):
+        o=opts_from(t); hi=re.match(r"\s*\d\d\s*~\s*(\d\d)",t)
+        d.update(type="enum", range=[0,int(hi.group(1))] if hi else None, options=o); setting=clean(core)
+    elif re.match(r"\s*0000\s*~\s*\d{4}\b", t):
+        hi=re.match(r"\s*0000\s*~\s*(\d{4})",t); d.update(type="level", range=[0,int(hi.group(1))]); setting=clean(core)
+    elif re.search(r"See p\.?\s*\d", t):
+        d.update(type="deferred", deferred=True); setting=clean(core)
+    elif re.search(r"20\d\d\d\d\d\d\s*~\s*20\d\d\d\d\d\d", t) or re.search(r"\bDate\b", t):
+        d.update(type="date"); setting=clean(core)
+    elif re.search(r"UTC Offset", t, re.I):
+        d.update(type="utcoffset"); setting="UTC Offset"
+    elif re.search(r"\btime\b", t, re.I) and re.search(r"\d\d\s*:\s*\d\d|HHMM", t):
+        d.update(type="time"); setting=clean(core)
+    elif re.search(r"Up to \d+ cha|characters|Address setting", t, re.I):
+        d.update(type="text"); setting=clean(core)
+    else:
+        d.update(type="deferred", deferred=True); setting=clean(core)
+    # build name: Tone Control uses "{MODE} {RX/TX} {setting}"; else the setting phrase
+    setting=re.sub(r"(?i)\b(tone|level|setting|settings|for wide|for mid|for narrow|bandwidth)\b","",setting)
+    setting=re.sub(r"[()]","",setting); setting=clean(setting).strip(" -")
+    if is_hpf: setting="HPF/LPF"
+    if is_tbw: setting=("TBW (%s)"%({"wide":"WIDE","mid":"MID","narrow":"NAR"}[w.group(1)])) if (w:=re.search(r"\b(wide|mid|narrow)\b",tl)) else "TBW"
+    parts=[p for p in ([mode, setting] if is_tbw else [mode, rxtx if (mode and rxtx) else None, setting]) if p]
+    if mode and rxtx: d["subpath"]=rxtx
+    elif sub_from_cat: d["subpath"]=sub_from_cat
+    d["name"]=clean(" ".join(parts)) or setting or code
+    return d
+raw=json.load(open(RAW, encoding="utf-8"))
+items=[]
+for r in raw:
+    cat=re.sub(r"\s*\|\s*","",r.get("cat","")).strip() or None
+    cat=re.sub(r"^1A\*?\s*05\s*","",cat or "").strip() or None
+    text=(r.get("data","")+" "+r.get("desc","")) if "desc" in r else r.get("text","")
+    it=classify(r["code"], cat, text, r.get("mode"))
+    it["civPage"]=r.get("page")
+    items.append(it)
+cat={"model":MODEL,"civAddress":ADDR,"command":"1A 05","source":f"{MODEL} CI-V Reference (two-tool extraction + grounded pair tables)",
+     "note":"Regenerated 2026-12-10 via two independent PDF extractors (pdfplumber grid + PyMuPDF words) that agree on every item; pair option tables reuse the grounded IC-7300 catalog.",
+     "activeCount":sum(1 for i in items if not i["deferred"]),"totalCount":len(items),"items":items}
+json.dump(cat, open(OUT,"w",encoding="utf-8"), indent=1, ensure_ascii=False)
+print(f"{MODEL}: typed {len(items)} items, active {cat['activeCount']}, deferred {len(items)-cat['activeCount']}")

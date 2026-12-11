@@ -86,11 +86,23 @@ public class MeterDecoderTests
         Assert.Equal(1.0, result, precision: 1);
     }
 
+    // SWR curve: the four low points are grounded byte-identically on all three CI-V
+    // references (0=1.0, 48=1.5, 80=2.0, 120=3.0); the top anchor 240=6.0 is from Hamlib's
+    // measured cal table (the references publish nothing above SWR 3.0).
+    [Theory]
+    [InlineData(new byte[] { 0x00, 0x48 }, 1.5)]   // raw 48 = SWR 1.5 (grounded)
+    [InlineData(new byte[] { 0x00, 0x80 }, 2.0)]   // raw 80 = SWR 2.0 (grounded)
+    [InlineData(new byte[] { 0x01, 0x20 }, 3.0)]   // raw 120 = SWR 3.0 (grounded; tuner cutoff)
+    public void DecodeSwr_GroundedBreakpoints(byte[] data, double expected)
+        => Assert.Equal(expected, MeterDecoder.DecodeSwr(data), precision: 1);
+
     [Fact]
-    public void DecodeSwr_HighRaw_IsHighRatio()
+    public void DecodeSwr_HighRaw_IsHamlibGroundedSix()
     {
-        var result = MeterDecoder.DecodeSwr(new byte[] { 0x02, 0x40 });
-        Assert.True(result >= 9.0);
+        // raw 240 = SWR 6.0 per Hamlib's measured IC-7300/IC-705 cal table (NOT the old
+        // fabricated 10.0), and it clamps there above raw 240.
+        Assert.Equal(6.0, MeterDecoder.DecodeSwr(new byte[] { 0x02, 0x40 }), precision: 1);
+        Assert.Equal(6.0, MeterDecoder.DecodeSwr(new byte[] { 0x02, 0x55 }), precision: 1);
     }
 
     // Vd meter (15 15) is MODEL-SPECIFIC. IC-705 (battery): 0000=0 V, 0075=5 V, 0241=16 V.

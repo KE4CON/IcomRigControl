@@ -96,17 +96,23 @@ public static class MeterDecoder
     public static double DecodePercent(ReadOnlySpan<byte> data)
         => Math.Clamp(DecodeRawLevel(data) / 255.0 * 100.0, 0, 100);
 
-    /// SWR meter (15 12): 0-255 raw maps to the SWR ratio on Icom's non-linear curve,
-    /// identical on all three radios (raw 0=1.0, 48=1.5, 80=2.0, 120=3.0, 170=5.0,
-    /// 240=10.0+). Clamped to 10.0 for display at the high end.
+    /// SWR meter (15 12): 0-255 raw maps to the SWR ratio on Icom's non-linear curve.
+    /// The four low points are GROUNDED and byte-identical on all three CI-V references
+    /// (raw 0=SWR1.0, 48=1.5, 80=2.0, 120=3.0) — the references stop there and publish
+    /// NOTHING above SWR 3.0. The high anchor (raw 240=SWR6.0) is taken from Hamlib's
+    /// measured IC-7300/IC-705 SWR calibration table (rigs/icom/ic7300.c, ic705.c), the
+    /// only independent source that grounds the >3.0 region; an earlier guess of 240=10.0
+    /// (with a fabricated 170=5.0 point) over-read high SWR and is removed. Clamped to 6.0
+    /// for display at the top. (Operationally the 0-3.0 range is what matters — the radio's
+    /// own antenna tuner refuses to tune above SWR 3:1.)
     public static double DecodeSwr(ReadOnlySpan<byte> data)
     {
         int raw = DecodeRawLevel(data);
         if (raw <= 0) return 1.0;
-        if (raw >= 240) return 10.0;
+        if (raw >= 240) return 6.0;
         (int raw, double swr)[] points =
         {
-            (0, 1.0), (48, 1.5), (80, 2.0), (120, 3.0), (170, 5.0), (240, 10.0)
+            (0, 1.0), (48, 1.5), (80, 2.0), (120, 3.0), (240, 6.0)
         };
         for (int i = 0; i < points.Length - 1; i++)
         {
@@ -118,7 +124,7 @@ public static class MeterDecoder
                 return s0 + t * (s1 - s0);
             }
         }
-        return 10.0;
+        return 6.0;
     }
 
     /// Supply-voltage (Vd) meter (15 15), MODEL-SPECIFIC:

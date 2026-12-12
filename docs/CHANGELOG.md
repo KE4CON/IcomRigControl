@@ -20,6 +20,17 @@ settings file by itself, checks the copy, deletes the old file and leaves a note
 Your logs, recordings and other data stay in Documents → IcomRigControl. The Backup and Restore window now
 shows both folders and backs up both settings files; older backups still restore correctly.
 
+### The phone/tablet web remote now always needs an access token
+
+The web remote used to start with the Access token box empty; anyone on the same network who found the
+address could then watch and tune the radio (but not transmit). It now refuses to start without a token,
+so nobody can see or operate the radio without it. A new **New token** button next to the box makes a
+random token that is easy to type on a phone, such as `k7dm-x3qa-9fwe`. On the Raspberry Pi, `--webport`
+now needs `--webtoken`; without it the server prints an error with a suggested token and does not start.
+**If you used the web remote without a token, set one before your next session.** The rig server for
+WSJT-X and similar programs is unchanged: its protocol has no password, so it stays on this computer
+only unless you turn on network access yourself.
+
 ### The IC-7300MK2 is marked "not yet tested"
 
 The IC-7300MK2 works through the same commands as the IC-7300, but it has never been connected to a real

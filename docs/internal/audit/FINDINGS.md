@@ -80,8 +80,12 @@ in small pull requests, one topic each; items marked **(owner)** need Jim's deci
   signer only through `SIGN_SCRIPT` / `SIGNING_DIR` and skips unsigned otherwise. Git history keeps the old
   names (accepted, as for SDS Studio); none of them is a secret.
 - ☐ The draft-release job runs `if: always()`, so a draft is created even when a build failed. **(owner)**
-- ☐ Web remote can run with an empty token, bound to all interfaces (monitor and tune without a token; transmit
-  is blocked). P9: never run a remote-control server with an empty token. rigctld LAN mode has no token at all. **(owner — behavior change)**
+- ☑ Web remote can run with an empty token, bound to all interfaces (monitor and tune without a token; transmit
+  is blocked). P9: never run a remote-control server with an empty token. — Fixed (Jim, decision A): a token
+  is always required (window, headless, and the server itself). Tests: `Constructor_RefusesBlankToken`,
+  `RejectsWebSocket_WhenTokenIsMissing_AndIgnoresItsCommands`, `GenerateToken_IsThreeGroupsOfFourUnambiguousCharacters_AndVaries`.
+- ◐ rigctld LAN mode has no token at all. Accepted exception to P9, recorded in CLAUDE.md: the Hamlib protocol
+  cannot carry a password; loopback by default, LAN only by explicit opt-in with a warning.
 - ☑ Settings and secrets (QRZ password, Club Log key, MQTT password, remote tokens) are in `settings.json` under
   Documents, which OneDrive/iCloud can sync. Standard: the per-user app-data folder, secrets in a separate file.
   — Fixed (Jim, decision B): app-data folder, `[Secret]` properties in an owner-only secrets.json, one-time

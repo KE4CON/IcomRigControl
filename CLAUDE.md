@@ -762,6 +762,17 @@ Phase 13: Browser / phone / tablet remote client — IN PROGRESS (started 2026-0
   listen, and (over HTTPS) talk, from any phone/tablet browser.
   SECURITY: token in query; HTTP is plain (trusted LAN/VPN), HTTPS is self-signed (encrypts the link,
   untrusted issuer). Same posture as Phase 9's remote CI-V.
+  DECISION A (2026-12-12, Jim): the web remote ALWAYS requires a token (standard P9, fail closed).
+  WebRemoteServer's constructor throws on a blank token; the window refuses Start with an empty box and
+  offers "New token" (WebRemoteServer.GenerateToken: 3×4 characters, no 0/O/1/l/I, ~59 bits); the
+  headless --webport needs --webtoken (or --token) and otherwise prints a suggested token and exits.
+  Before this, a blank token meant "monitor and tune, no transmit". Tests: Constructor_RefusesBlankToken,
+  RejectsWebSocket_WhenTokenIsMissing_AndIgnoresItsCommands, GenerateToken_….
+  rigctld LAN mode — ACCEPTED EXCEPTION to P9 (same decision): the Hamlib NET rigctl protocol has no way
+  to send a password, and WSJT-X/N1MM/fldigi cannot send one, so the rig server cannot require a token.
+  It listens on 127.0.0.1 by default; LAN (--rigctldlan / the Rig Server window's LAN toggle) is an
+  explicit opt-in with a printed warning, for a trusted network or VPN only. Reopen if a client-side
+  authentication scheme for rigctld appears.
 Smart DX spot alerts — IMPLEMENTED 2026-08-15. Cross-references DX cluster spots against the operator's
   own QSO log: SpotNeedAnalyzer (Services) builds worked-call and worked-call+band sets from
   QsoLogger.Qsos; a spot for a station not worked ON THAT BAND is flagged (DxSpot.IsNew). DX Cluster
@@ -2158,7 +2169,7 @@ IcomRigControl specifics:
 - Do not reimplement ARRL's TQSL signing/certificate logic
 - Do not begin a UI redesign pass without first getting the user's input
 - Do not begin the Comprehensive User Manual project until the UI redesign question is resolved
-- Do not run a CivTcpServer with a blank/empty auth token
+- Do not run a CivTcpServer or the web remote (WebRemoteServer) with a blank/empty token
 - Do not attempt Remote Audio (Phase 12) as a casual addition to existing Phase 9/10 code
   — plan it as its own dedicated phase, see "RS-BA1 Comparison and Planned Additions" above
 ## Radio Addresses

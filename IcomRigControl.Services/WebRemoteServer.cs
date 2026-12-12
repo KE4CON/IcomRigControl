@@ -24,7 +24,7 @@ namespace IcomRigControl.Services;
 public sealed class WebRemoteServer : IAsyncDisposable
 {
     private readonly Transceiver _rig;
-    private readonly string? _token;
+    private readonly string _token;
     private readonly int _port;
     private readonly bool _useHttps;
     private X509Certificate2? _cert;
@@ -58,13 +58,19 @@ public sealed class WebRemoteServer : IAsyncDisposable
     /// <param name="captureFactory">Supplies an IAudioCapture for RX audio streaming
     /// (usually AudioDevices.CreateCapture). Null disables audio (control-only).</param>
     /// <param name="captureDevice">Optional capture device name (e.g. an ALSA device).</param>
+    /// <param name="token">The access token every browser must send. Required: a blank token
+    /// throws, so the web remote can never run open (KE4CON standard P9 — fail closed).</param>
     public WebRemoteServer(Transceiver rig, string? token, int port = 8080,
         Func<IAudioCapture>? captureFactory = null, string? captureDevice = null,
         Func<IAudioStreamOutput>? txOutputFactory = null, string? txDevice = null,
         bool useHttps = false)
     {
+        if (string.IsNullOrWhiteSpace(token))
+            throw new ArgumentException(
+                "The web remote needs an access token. Set one (or make one with New token) and start again.",
+                nameof(token));
         _rig = rig;
-        _token = string.IsNullOrWhiteSpace(token) ? null : token;
+        _token = token;
         _port = port;
         _captureFactory = captureFactory;
         _captureDevice = captureDevice;
@@ -210,21 +216,17 @@ public sealed class WebRemoteServer : IAsyncDisposable
             keepAliveInterval: TimeSpan.FromSeconds(30));
 
         // Token check happens after upgrade so the browser can prompt and reconnect.
-        // A configured-but-wrong token is rejected. `authed` is true only when a token
-        // is configured AND matched — TRANSMITTING (keying the radio) REQUIRES it, so a
-        // no-token (open) server can be monitored/tuned but can never be keyed by an
-        // unauthenticated client (or a drive-by web page). Compared in constant time.
-        bool authed = false;
-        if (_token is not null)
+        // A token is always configured (the constructor refuses a blank one), and a
+        // missing or wrong token is rejected before any state, audio or command is
+        // exchanged. Compared in constant time. `authed` stays as a second gate on
+        // transmitting (keying the radio).
+        if (!TokensEqual(QueryToken(path), _token))
         {
-            if (!TokensEqual(QueryToken(path), _token))
-            {
-                await SendTextAsync(ws, "{\"type\":\"unauthorized\"}", ct);
-                await ws.CloseAsync(WebSocketCloseStatus.PolicyViolation, "token", ct);
-                return;
-            }
-            authed = true;
+            await SendTextAsync(ws, "{\"type\":\"unauthorized\"}", ct);
+            await ws.CloseAsync(WebSocketCloseStatus.PolicyViolation, "token", ct);
+            return;
         }
+        const bool authed = true;
 
         // All sends (state, scope, RX audio, close reply) go through one gate — a
         // WebSocket allows only one outstanding send at a time. Both loops are local
@@ -535,6 +537,26 @@ public sealed class WebRemoteServer : IAsyncDisposable
     }
 
     // Constant-time token comparison (avoids a timing side channel).
+    // Letters and digits that cannot be mistaken for each other when read off a screen
+    // and typed on a phone (no 0/O, 1/l/I).
+    private const string TokenAlphabet = "abcdefghjkmnpqrstuvwxyz23456789";
+    private const int TokenGroupLength = 4;
+    private const int TokenGroups = 3;
+
+    /// <summary>Makes a random access token such as "k7dm-x3qa-9fwe": three groups of four
+    /// characters from a 31-character alphabet (about 59 bits), from a cryptographic random source.</summary>
+    public static string GenerateToken()
+    {
+        var sb = new StringBuilder(TokenGroups * (TokenGroupLength + 1));
+        for (int g = 0; g < TokenGroups; g++)
+        {
+            if (g > 0) sb.Append('-');
+            for (int i = 0; i < TokenGroupLength; i++)
+                sb.Append(TokenAlphabet[RandomNumberGenerator.GetInt32(TokenAlphabet.Length)]);
+        }
+        return sb.ToString();
+    }
+
     private static bool TokensEqual(string? a, string? b)
     {
         byte[] ba = Encoding.UTF8.GetBytes(a ?? "");

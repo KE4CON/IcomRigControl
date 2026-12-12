@@ -2139,6 +2139,43 @@ status panel; "Compose form" opens Pat's web GUI in the built-in browser pane); 
   in memory for the Band-DVR waterfall rewind; this extends it to save-to-file + replay-in-demo. Keep
   the synthetic generator as the always-available fallback. NOT scheduled — do during/after the
   hardware session when a real capture can be made; needs an explicit go.
+- V2/V3 FEATURE WISH-LIST (brainstormed + user-approved for recording 2026-12-11 — "I like all
+  of them"). All of these are future (v2/v3+), NOT scheduled, and need an explicit go before building;
+  each obeys the project's locked rules (testability: only claim what the real three Icoms can verify;
+  backup-of-record: AI/optional features never gate core logging; honesty labels on anything unconfirmed).
+  - SELECTABLE TTS VOICES (female + accents) for Voice Announcements — today it uses the one default
+    platform voice (computer-ish male). Add a Settings voice picker + "Test voice" preview + persisted
+    AppSettings.VoiceName; each SpeechServiceFactory platform impl selects by name. Mostly OS voices
+    already present: macOS `say -v` has many accents out of the box; Windows SAPI has David/Zira + accent
+    packs the user adds once; Pi espeak is robotic (piper = a better-but-new dependency). Enumerate what's
+    installed and offer it — don't hard-code a list; document the "depends on OS-installed voices" caveat.
+    See [[multi-voice-tts-request]]. (User's originating request for this whole list.)
+  - VOICE CONTROL (hands-free) — speech-in -> command parser -> radio action ("tune to 14.074", "log this
+    contact", "what's my SWR", "start the beacon"). Whisper is already a dep (transcription), so STT exists;
+    this adds a grammar/intent parser over the Transceiver + logger. Big for mobile/portable + accessibility,
+    and rare in rig-control software. Natural partner to the multi-voice item.
+  - AI "WHAT SHOULD I WORK NOW?" — fuse solar/propagation + live DX spots + the operator's own log needs
+    into a plain-English recommendation ("20m open to EU; you still need Luxembourg, spotted on 14.021").
+    Builds on SolarDataService + DX cluster + QsoLogger/AwardTracker already present.
+  - NATURAL-LANGUAGE LOGBOOK — ask the log in English ("how many states on 20m CW?", "did I work Japan
+    this year?"). Over this app's own log (+ HRD bridge). Needs an LLM (API key or local model), optional.
+  - AI DECODE CLEANUP — repair garbled CW/RTTY/PSK text with a model, clearly marked "assisted" and NEVER
+    overwriting the raw decode (honesty rule). Optional/offline-aware.
+  - POTA/SOTA ACTIVATION MODE — self-spot, quick-log, dupe/hunter alerts, end-of-activation upload. Huge
+    active community, perfect for the IC-705. (Already on the v1.0 wrap-up list [[v1-wrapup-plan]] — elevate.)
+  - EMCOMM "MISSION" DASHBOARD — one incident view tying together Winlink, ICS forms, net-control check-ins,
+    ICS-309, and a GO-KIT READINESS CHECK (audio device? serial? Pat? battery?). Consolidates the scattered
+    field tools; squarely the app's EMCOMM soul. (Winlink/forms/net-control/ICS-309/go-kit pieces exist.)
+  - BATTERY / POWER MANAGEMENT — runtime estimate, solar-in logging, low-power alerts (extends the 705
+    battery window [[ic705-battery]]).
+  - MULTI-OPERATOR / CLUB REMOTE — several people share one radio over the web remote with a request/queue
+    + permissions. Turns the flagship remote into something a whole club adopts.
+  - CHAT-BOT BRIDGE (Discord/Telegram) — spot alerts, "what's on the waterfall", remote status to a phone
+    without the app open. The PushNotifier/DX-cluster plumbing generalizes to this.
+  - PER-QSO AUDIO + SEARCHABLE TRANSCRIPTS — "who was that? rewind AND read it." Band DVR already records
+    per-QSO audio; add transcription (Whisper dep already present) + search.
+  - WATERFALL INTELLIGENCE — record->replay (the separate "record real scope -> replay in demo" item above),
+    plus mode auto-ID from the trace and an RFI / noise-hunting view.
 - (add other parked ideas here as they come up, with a one-line rationale.)
 ## NuGet Packages (list here BEFORE adding — see "What NOT to do")
 - Avalonia 12.x (UI), CommunityToolkit.Mvvm (MVVM).

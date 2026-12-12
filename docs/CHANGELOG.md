@@ -8,6 +8,50 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-12
 
+### Warning boxes back to the house colors; the docs check no longer leaves files changed
+
+The red "Warning" boxes in every guide had drifted to a darker red (`F5B7B1` / `B00020`) from the KE4CON
+house style ("Look B": pale red `FDECEA`, border `D9534F`, label `A32A2A`, as in the APRS-Command manuals).
+They are back to the house colors and every Word file is regenerated. Separately, `python docs/build_all.py
+--check` (the docs drift guard) used to leave every published Word file rewritten after it ran; it now puts
+back each file it touched. The guides' text is unchanged. The PDFs still show the old color until they are
+rebuilt with Word on Windows.
+
+### Package list complete, an unused package removed, and a security pin now tested
+
+CLAUDE.md now lists every package the app uses, with its version (System.IO.Ports and the test packages
+were missing). `Avalonia.Controls.DataGrid` was referenced but never used, so it is removed — one less
+download and nothing to break. A new test fails if the app ever loads a native SQLite older than 3.50.2,
+which would bring back security issue CVE-2025-6965. A stray empty file named `0` that was committed by
+accident is deleted. Nothing the user sees changed.
+
+### Every pull request is now built and tested on Windows, macOS and Linux
+
+The automatic checks used to build and test on Linux only. They now run on all three systems the app
+supports, build the whole solution (`IcomRigControl.slnx`), and fail if the compiler reports any new
+warning — the KE4CON Engineering Standard's quality gate. Nothing in the app changed.
+
+### CLAUDE.md no longer repeats the engineering standard
+
+About 220 lines of CLAUDE.md were general rules that now live in the KE4CON Engineering Standard
+(`standards/`): the Avalonia and .NET version decisions, the platform construction-site lesson, the
+C#/Avalonia coding rules, test-timing rules, paste/editor safety, most of "What NOT to do", the session
+checklist, and an older copy of the documentation standards. They are replaced by short pointers to the
+standard, so the two can never disagree. Every IcomRigControl-specific rule — and every rule stricter than
+the standard (local-only UDP, never-throwing lookups, TQSL signing, HRD schema checks, the CivTcpServer
+token, Remote Audio as its own phase) — stays word for word. Nothing in the app changed.
+
+### Adoption audit against the KE4CON Engineering Standard — findings ledger filled in
+
+The project was compared with every part of the engineering standard, and the gaps are now listed in
+`docs/internal/audit/FINDINGS.md` — one line each, with the items that need the owner's decision marked.
+The ledger's audit hooks are filled in (build and test commands, everything that parses outside input,
+every path that can key the transmitter), and the two audit sessions from 2026-08-15 moved into it from the
+old `AUDIT_METHODS.md`, which was a copy of the standard's audit methods and is deleted (the methods are in
+`standards/QA.md`). Two of those old entries were out of date and are corrected: the Po/ALC meter formulas
+and the scope span were fixed on 2026-12-08 and now only await confirmation on a real radio. Nothing in the
+app changed.
+
 ### Adopted the KE4CON Engineering Standard 1.2.2 — registration (Pass 1)
 
 This project now follows the KE4CON Engineering Standard: a copy is in `standards/`, CLAUDE.md imports its one-page summary, and a weekly check warns when the copy falls behind. Nothing in the project's code or documents changed. The adoption audit (comparing the project with every part of the standard and fixing the gaps) follows in later pull requests; its findings go in `docs/internal/audit/FINDINGS.md`.

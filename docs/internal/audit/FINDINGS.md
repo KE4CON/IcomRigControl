@@ -9,19 +9,19 @@ Status: ☑ fixed (name the regression test) · ◐ partial · ☐ open · ⏸ w
 
 | Hook | This project |
 |---|---|
-| **Languages / stack** | |
-| **Build command** | |
-| **Test command** | |
-| **Coverage command** | |
-| **Static analysis / lint** | |
-| **Run / launch the app** | |
-| **Input-parsing surfaces** (fuzz targets, M3) | |
-| **Reference oracle** (M2) | |
-| **Concurrency hot spots** (M5) | |
-| **Security-sensitive surfaces** (M6) | |
-| **Real-world side effects** (P8) | |
-| **Canonical spec / docs to check against** (M9) | |
-| **Known-latent list** | see CLAUDE.md "Unverified on hardware" |
+| **Languages / stack** | C# .NET 10 + Avalonia 12.1.0 — layers CivEngine (CI-V) → RigModel → Services → UI. Radios: IC-7300, IC-7300MK2, IC-705 (CLAUDE.md scope lock). |
+| **Build command** | `dotnet build IcomRigControl.slnx` (0 warnings, 2026-12-12, Linux) |
+| **Test command** | `dotnet test IcomRigControl.slnx` (1,639 passed, 0 skipped, 2026-12-12, Linux) |
+| **Coverage command** | `dotnet test IcomRigControl.slnx --collect:"XPlat Code Coverage"` (coverlet.collector) |
+| **Static analysis / lint** | SDK analyzers, `Nullable` enabled in every project. No warning gate in CI yet (see the adoption audit below). |
+| **Run / launch the app** | `dotnet run --project IcomRigControl.UI` (`--headless-server` for the Raspberry Pi) |
+| **Input-parsing surfaces** (fuzz targets, M3) | CivEngine: CivFrameParser, BcdCodec, ScopeDataDecoder, MeterDecoder, DStarRxDecoder, DPrsPositionCodec, AprsParser, Ax25Decoder, HdlcDeframer, WsprMessageUnpack. RigModel: CivNetworkProtocol, TcpCivTransport. Services: AdifReader, DxSpotParser, Ft8MessageParser, WsjtxMessages, ContactPacketParser, CtyDatabase, Ics205PdfReader/Ics205Importer, HrdSqliteBridge, RigctldProtocol, WebRemoteServer/WebSocketHandshake, SettingsService.Load, BackupService restore. |
+| **Reference oracle** (M2) | The Icom CI-V references for the IC-705, IC-7300MK2 and IC-7300 (CLAUDE.md "Key References") — CI-V encode/decode and meter formulas byte-for-byte; Hamlib meter tables (community). |
+| **Concurrency hot spots** (M5) | Transceiver poll and scope loops; SerialCivTransport/TcpCivTransport write gates; CivTcpServer; WebRemoteServer; RemoteAudioLink/JitterBuffer; QsoLogger write path; RadioInfoUdpBroadcaster; audio capture threads; Scheduler; SwrProtection. |
+| **Security-sensitive surfaces** (M6) | CivTcpServer, WebRemoteServer, RigctldServer, HomeAssistantMqttBridge (accepts PTT), PushNotifier, cloud-log clients (LoTW, Club Log, eQSL, QRZ, Cloudlog), secrets in settings.json. |
+| **Real-world side effects** (P8) | **Transmit** (PTT `1C 00`) through Transceiver, guarded by `TransmitInhibited`, from AprsBeaconService, AudioTransmitter, LiveRttyTransmitter, MacroRunner, SwrProtection, WebRemoteServer, RigctldServer, HomeAssistantMqttBridge, RemoteAudioViewModel; radio power on/off (CI-V 18); memory writes; HRD database writes; log uploads; Winlink send. Every transmit path is safety-critical. |
+| **Canonical spec / docs to check against** (M9) | Icom CI-V references; ADIF; APRS 1.0.1; ARRL contest rules; CLAUDE.md; the generated User Manual (`docs/user-manual/` → `docs/published/`). |
+| **Known-latent list** | Not yet a single list — pending real-hardware items are scattered through CLAUDE.md (see the adoption audit). |
 
 ---
 
@@ -31,21 +31,121 @@ Lessons from this project that may belong in the KE4CON Engineering Standard for
 (ADOPTION.md, "How the standard grows"). One line each: the rule or method, the evidence, and why it is
 general. Mark ☑ with the standard's version once promoted.
 
-- ☐ <rule or method> — evidence: <session / incident> — general because: <reason>.
+None yet.
 
 ---
 
 ## Sessions
 
-### YYYY-MM-DD — <Method(s), e.g. M1 Multi-Lens + M3 Fuzz> (<who / where / which hardware>)
-Scope: <what was covered — and any cap on it>.
-- ☑ <finding> — fixed in PR #N. Test: <TestClass.TestName>.
-- ☐ <finding> — open: <why deferred>.
-
----
-
-## Sessions
+### 2026-12-12 — Adoption audit: KE4CON Engineering Standard 1.2.2 (M0, M9 against the standard; read-only)
+Scope: the whole repository against every document in `standards/`. Build 0 warnings and 1,639 tests green
+(Linux only). Not covered: Windows/macOS runs, git history (shallow clone), a full M1 code audit. Fixes go
+in small pull requests, one topic each; items marked **(owner)** need Jim's decision.
+- ☑ Findings ledger: audit hooks filled in; the 2026-08-15 sessions moved here from the old
+  `AUDIT_METHODS.md` copy (deleted — the method catalog is now `standards/QA.md`); two stale statuses corrected.
+- ☐ CLAUDE.md repeats the standard in about 240 lines (Cross-Platform Lesson, Avalonia/.NET version
+  decisions, most Coding Standards and What-NOT-to-do bullets, Session Start Checklist, Documentation &
+  Installer Standards). Remove, keeping every rule that is stricter than the standard.
+- ☐ CLAUDE.md contradicts the standard: "the .pdf needs Word" (no LibreOffice fallback; there is no
+  `make_pdf.py`); its documentation rules are an older copy of `standards/DOCUMENTATION.md`.
+- ☑ CI builds and tests on Linux only, builds the csproj files rather than `IcomRigControl.slnx`, and does
+  not fail on a new warning — fixed: three-OS matrix on the solution, `-warnaserror` in CI (`.github/workflows/ci.yml`).
+- ☑ First Windows CI run (this PR): `NAudioPlayerTests.PlayAsync_WithValidSamples_CompletesWithoutThrowing`
+  failed — the runner has no audio output device (COMException 0x80070490 from GetDefaultAudioEndpoint).
+  Not an app bug: every PlayAsync caller catches or releases PTT in `finally`. Fixed in the tests: the
+  playback test needs a default output device, and new `PlayAsync_WithNoOutputDevice_FailsWithComException`
+  covers the no-device case (it is the one that runs on CI).
+- ☐ No package smoke-test job in CI.
+- ☑ `python docs/build_all.py --check` rewrites every published .docx and leaves them changed (the
+  standard's `templates/build_all.py` restores what a check touched). — Fixed: the check now puts back every
+  published file it changed.
+- ☑ Packages not listed in CLAUDE.md (P15): System.IO.Ports, AvaloniaUI.DiagnosticsSupport,
+  Avalonia.Controls.DataGrid, xunit, xunit.runner.visualstudio, Microsoft.NET.Test.Sdk, coverlet.collector;
+  some listed without versions. `Avalonia.Controls.DataGrid` is referenced but unused. — Fixed: all listed
+  with versions; DataGrid reference removed.
+- ☑ No test asserts the loaded native SQLite version (STACK-DOTNET). — Test: `NativeSqliteVersionTests`.
+- ☑ A stray empty file `0` was committed in #166. — Deleted.
+- ☑ House style: the Warning callout in `docs/docs_generators/style.py` (`F5B7B1·B00020·7A0012`) differs from
+  the model `style.py` (`FDECEA·D9534F·A32A2A`). The model wins. — Fixed; all .docx regenerated (PDFs: rebuild with Word).
+- ☐ No highlighting of acronym, symbol or reference-code definitions in the guides (DOCUMENTATION).
+- ☐ Gap numbering only in the User Manual; Installation, Programming and Digital Modes guides use 01–NN. **(owner: approve the Part layout)**
+- ☐ Hardware test checklist is a single `docs/internal/TESTING_CHECKLIST.md`, not per-OS PDFs in
+  `docs/published/` with ★ items tied to an Unverified list; missing from the CLAUDE.md manifest and `build_all.py`.
+- ☐ No "Verified on real hardware" / "Unverified on hardware" lists in CLAUDE.md (P5). **(owner: what has been confirmed on which radio, firmware and date)**
+- ☐ Changelog: most headings carry no PR number; no summary of history before 2026-12-03. Phase status lines lack dates/test counts.
+- ☐ Release notes in `release.yml` still say macOS ships unsigned until the Apple secrets are set — signing is set up (DISTRIBUTION.md).
+- ☐ Signing account, certificate profile and local signer folder are named in this public repository
+  (`release.yml` comments, `build/sign-windows.ps1`). DISTRIBUTION.md: keep them out of public repositories. **(owner)**
+- ☐ The draft-release job runs `if: always()`, so a draft is created even when a build failed. **(owner)**
+- ☐ Web remote can run with an empty token, bound to all interfaces (monitor and tune without a token; transmit
+  is blocked). P9: never run a remote-control server with an empty token. rigctld LAN mode has no token at all. **(owner — behavior change)**
+- ☐ Settings and secrets (QRZ password, Club Log key, MQTT password, remote tokens) are in `settings.json` under
+  Documents, which OneDrive/iCloud can sync. Standard: the per-user app-data folder, secrets in a separate file. **(owner — behavior change)**
+- ☐ IC-7300MK2 is claimed as supported but not owned yet (P3). Record it as an explicit decision. **(owner)**
+- ☐ CLAUDE.md is mostly feature history (~1,700 lines); WORKFLOW §8 moves history that no longer guides
+  decisions to the changelog or planning notes. **(owner)**
 
 ### 2026-12-12 — Registered under the standard 1.2.2 (Pass 1; tier: Full, provisional)
 Registration only: `standards/`, the CLAUDE.md import, this ledger, the changelog and the version check. Not covered: everything else.
-- ☐ Adoption audit (Pass 2): compare the project with each document in `standards/`, fill in the audit hooks above, record each gap here.
+- ☑ Adoption audit — done the same day (above).
+
+### 2026-08-15 (session 2) — M1 Multi-Lens audit of the new feature code
+
+Second pass, run after the large "light-years-ahead" feature drop (phone/tablet web
+remote, Band DVR, CW/RTTY decode + RTTY transmit, HF APRS station, DXCC award/spot
+alerts, propagation, push alerts, scheduler, clock/ID timer, SWR saver, grey-line).
+Five parallel lenses (concurrency, correctness, security, spec, UI/persistence);
+de-duplicated to the verified findings below. Suite: 452 tests green after fixes; every
+☑ has a dedicated regression test **where the Tests project can reach the code** (it
+references CivEngine/RigModel/Services but **not** UI, so UI-VM logic fixes are covered
+by pattern-conformance to the documented CLAUDE.md rules, noted per row).
+
+| Date | Method | Severity | File:line | Finding | Status |
+|---|---|---|---|---|---|
+| 08-15 | M1/M6 | CRITICAL | WebRemoteServer.cs | Remote transmit (PTT-on / TX toggle) was **not** gated on authentication — a client with the URL but no token could key the transmitter. Safety-critical (unidentified transmission). | ☑ transmit requires a configured token match (`authed`); `txAvailable` false without it; constant-time token compare (`FixedTimeEquals`); regression tests for allow/refuse |
+| 08-15 | M5 | HIGH | LiveRttyTransmitter.cs | NAudio stream output does **not** block (DiscardOnBufferOverflow), so the transmit loop spun as fast as the CPU allowed → runaway CPU and mistimed/garbled Baudot. | ☑ dedicated pump task paced to real time via `Task.Delay(chunkMs)`; pacing regression test |
+| 08-15 | M1 | HIGH | BandDvrViewModel.cs / BandDvrWindow.axaml | Record ToggleButton bound **both** `Command` and TwoWay `IsChecked`; the command re-set the property, so the toggle fought itself and never recorded (the documented CLAUDE.md ToggleButton hazard). | ☑ drive recording from `OnIsRecordingChanged`, command removed (pattern-conformance; Tests can't reference UI) |
+| 08-15 | M5/M6 | MEDIUM | WebRemoteServer.cs | No timeout on the TLS handshake / HTTP header read — a client that connected and stalled held the accept slot indefinitely. | ☑ 15 s linked-CTS timeout on `AuthenticateAsServerAsync` + header read |
+| 08-15 | M6 | MEDIUM | PushNotifier.cs | Control characters in the notification title flowed into the ntfy HTTP header → possible header injection / malformed request. | ☑ strip chars < 32 and 127 from the title |
+| 08-15 | M6 | LOW–MED | AprsReceiveViewModel.cs | Callsign interpolated into the aprs.fi URL without escaping. | ☑ `Uri.EscapeDataString` |
+| 08-15 | M1 | MEDIUM | DxccResolver.cs | Portable-callsign side-selection ternary was a no-op (both branches returned `before`), so "W1AW/KH6" resolved to United States instead of Hawaii; also a wrong blanket KG4 entry and duplicate EA8/KH2 keys. | ☑ `ChooseEntityPart` (location = shorter non-qualifier side); KG4-Guantanamo only for 2-char suffix; dup keys removed; Theory tests |
+| 08-15 | M2 | MEDIUM | BaudotCode.cs | CR and LF constants were swapped vs ITA2 (MSB-first CR=01000, LF=00010) → stray blank line / missing line break in decoded and transmitted RTTY. | ☑ corrected; regression test asserts the ITA2 patterns + newline encode order |
+| 08-15 | M9 | MEDIUM | AdifWriter.cs | ADIF field length used the char count, not the UTF-8 **byte** count, so an accented value (e.g. a name) declared the wrong length and corrupted the record on import. | ☑ `Encoding.UTF8.GetByteCount`; regression test with "José" → `<NAME:5>` |
+| 08-15 | M1/M6 | MEDIUM | SettingsService.cs | `N1mmDestinations` is `List<(string Ip,int Port)>`; ValueTuple exposes Ip/Port as **fields**, which System.Text.Json ignores by default → every saved destination round-tripped as ("", 0). | ☑ shared options with `IncludeFields=true` for both serialize + deserialize; test strengthened to assert Ip/Port survive |
+| 08-15 | M2 | LOW | GreyLine.cs | Rounding-based day number + a doubled longitude term risked a 1-day-off near the date line. | ☑ ported to the tested ActivationPlanner (own code) rounding-free mean-solar-noon; added the missing +0.5 JDN conversion; longitude regression test |
+| 08-15 | M5 | LOW | MainWindowViewModel.cs | `DisposeAsync` didn't dispose the app-lifetime `Scheduler`, `SwrProtection`, `ScopeRecorder`, `BandRecorder` (timers / Transceiver event subscriptions leaked on shutdown). | ☑ all four disposed before the Transceiver (pattern-conformance; Tests can't reference UI) |
+| 08-15 | M1 | LOW | BandDvrViewModel.cs | The window's one-shot audio player wasn't disposed when the window closed. | ☑ `IDisposable` + `Closed` handler disposes it (shared recorders untouched) |
+
+---
+
+### 2026-08-15 — Six-lens audit (M1 Multi-Lens + M2 Oracle) of the whole codebase
+
+Baseline 259 tests green → 283 tests green after fixes (+24 regression tests). Every ☑
+below has a dedicated regression test. Paste-corruption/completeness lens found the code
+**clean** (no truncation, duplication, or half-merged clones).
+
+| Date | Method | Severity | File:line | Finding | Status |
+|---|---|---|---|---|---|
+| 08-15 | M2 | CRITICAL | Transceiver.cs:345 / BcdCodec.cs:18 / SerialCivTransport.cs:88 | Echoed read-freq request (empty data) → `DecodeFrequency` IndexOutOfRange escapes read loop → all reception dies | ☑ echo filter (`From==controller`) + 5-byte length guard |
+| 08-15 | M1 | CRITICAL | MainWindowViewModel.cs:131 | Radio events mutate UI-bound props + `AxisLabels` ObservableCollection off the read thread → Avalonia invalid-thread crash | ☑ all four handlers marshaled via `Dispatcher.UIThread.Post` |
+| 08-15 | M1 | CRITICAL | AprsBeaconService.cs:49 | Beacon PTT key-up outside try/finally → a failure after key-up leaves transmitter stuck ON | ☑ key-up moved inside try |
+| 08-15 | M1 | HIGH | QsoLogger.cs:82 | QSO added to memory before durable file write → write failure leaves phantom in RAM only (backup-of-record violated) | ☑ write-through first, then add; whole op under lock |
+| 08-15 | M1/M5 | HIGH | QsoLogger.cs:82,98 | `_qsos` List + session file unsynchronized across UI + UDP threads → lost/corrupt QSO | ☑ `_logLock` around all list/file ops; `Qsos` returns snapshot |
+| 08-15 | M5 | HIGH | SerialCivTransport.cs:71 / TcpCivTransport.cs:77 | Poll, scope, and UI threads write the transport with no serialization → interleaved/corrupt frames or NetworkStream throw | ☑ per-transport `SemaphoreSlim` write gate |
+| 08-15 | M1/M5 | HIGH | AprsBeaconService.cs:31 | Manual + auto beacon can overlap and cross-key PTT (no re-entrancy guard) | ☑ non-blocking `SemaphoreSlim` gate; second beacon skipped |
+| 08-15 | M2 | HIGH | CivFrameParser.cs:29 | Preamble `0xFE` split across two reads is discarded → next frame lost | ☑ retain lone trailing `0xFE` |
+| 08-15 | M1 | MEDIUM | MainWindowViewModel.cs:235 | Beacon has no connected/real-radio guard (transmits in Demo mode) | ☑ `IsConnected` guard added |
+| 08-15 | M2 | MEDIUM | MeterDecoder.cs:27 | S-meter dBm anchor inverted (+54 dB); test locked in impossible positive dBm | ☑ true dBm (S9=−73), UI `+73` formula, tests corrected |
+| 08-15 | M5 | MEDIUM | RadioInfoUdpBroadcaster.cs:71 | `async void` enumerates `_destinations` during mutation → can throw into event dispatch | ☑ lock+snapshot; whole body wrapped |
+| 08-15 | M5 | MEDIUM | CivTcpServer.cs:99 | Concurrent NetworkStream writes to a client → silent CI-V data drop | ☑ per-connection write gate |
+| 08-15 | M1 | MEDIUM | SettingsWindow.axaml:96,109,115 | 3 toggles reuse `LoggingButtonTextConverter` → labels read "Start Logging" | ☑ 3 dedicated converters |
+| 08-15 | M1 | MEDIUM | SettingsWindow.axaml:96,109,115 | Same 3 toggles missing the three-selector style set | ☑ full style set added to each |
+| 08-15 | M1 | MEDIUM | QsoLoggerViewModel.cs:277 | LoTW ✓ column doesn't refresh after Check Confirmations (MultiBinding on collection ref) | ☑ `OnPropertyChanged(nameof(ConfirmedCallsigns))` |
+| 08-15 | M1 | MEDIUM | MainWindowViewModel.cs:235 | Beacon callsign only checked non-empty; placeholder/invalid could go on air (FCC ID) | ☑ `CallsignValidator` + guard + tests |
+| 08-15 | M5 | LOW | Transceiver.cs / transports | CancellationTokenSources cancelled but never disposed; loop tasks not awaited | ☑ dispose on stop; await tasks in DisposeAsync; transports dispose read CTS |
+| 08-15 | M1 | LOW | QsoLoggerViewModel.cs:120 | Lookup command trusts never-throw contract with no local guard | ☑ try/catch added |
+| 08-15 | M7 | LOW | AxisLabelPositionConverter.cs | Orphaned converter + unused `PixelFraction` field | ☑ deleted converter; removed field |
+| 08-15 | M1 | LOW | MemoryEditorViewModel.cs:54 | `memory_debug.log` debug writes shipping in a user path | ☑ removed |
+| 08-15 | M2/M5 | LOW | Transceiver.cs:20,347 | Pending freq/mode TCS can be completed by an unsolicited transceive frame during a memory read | ☐ **known limitation** — CI-V has no request/response correlation; echo filter removes the echo case; the remaining case needs the operator to turn the dial mid-bulk-read. Documented, not fixed (a wrong correlation scheme adds risk for negligible gain). |
+| 08-15 | M2 | MEDIUM | MeterDecoder.cs:39 (Po) / Transceiver.cs:373 (ALC) | Po/ALC meters use linear /255 instead of Icom 213/120 full-scale | ◐ **formulas fixed from the CI-V reference** (2026-12-08, meter-scaling-models, PR #111: Po 0/143=50%/213=100%, ALC full scale at raw 120; `DecodePower`/`DecodeAlc`). Was ⏸ deferred. Still to do: on-air confirmation on each real radio (CLAUDE.md, "meter scaling"). |
+| 08-15 | M2 | LOW–MED | CivFrameBuilder.cs:109 (span) / ScopeDataDecoder.cs:11 (waveform) | Scope span sent as a single made-up preset byte; waveform decode ignores the `27 00` header/sequence bytes | ◐ **span fixed** (2026-12-08, scope-span-sync, PR #110: `27 15` is a 6-byte field — pad byte + 5-byte BCD half-span, read from the IC-705 reference p.28 diagram; 19 tests). Was ⏸ deferred. Still to do: confirm on a real radio; the `27 00` waveform header/sequence bytes were not re-checked in this audit. |

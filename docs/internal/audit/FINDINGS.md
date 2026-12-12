@@ -48,8 +48,8 @@ in small pull requests, one topic each; items marked **(owner)** need Jim's deci
   Installer Standards). Remove, keeping every rule that is stricter than the standard.
 - ☐ CLAUDE.md contradicts the standard: "the .pdf needs Word" (no LibreOffice fallback; there is no
   `make_pdf.py`); its documentation rules are an older copy of `standards/DOCUMENTATION.md`.
-- ☐ CI builds and tests on Linux only, builds the csproj files rather than `IcomRigControl.slnx` (the "no
-  .sln" comment is stale), and does not fail on a new warning. Standard: Windows, macOS and Linux; zero warnings.
+- ☑ CI builds and tests on Linux only, builds the csproj files rather than `IcomRigControl.slnx`, and does
+  not fail on a new warning — fixed: three-OS matrix on the solution, `-warnaserror` in CI (`.github/workflows/ci.yml`).
 - ☐ No package smoke-test job in CI.
 - ☐ `python docs/build_all.py --check` rewrites every published .docx and leaves them changed (the
   standard's `templates/build_all.py` restores what a check touched).

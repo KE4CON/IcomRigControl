@@ -8,8 +8,13 @@ on:
 
 jobs:
   build-and-test:
-    name: Build and Test
-    runs-on: ubuntu-latest
+    name: Build and Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # KE4CON Engineering Standard (QA.md, "Every pull request"): green on Windows, macOS and Linux.
+        os: [ ubuntu-latest, windows-latest, macos-latest ]
 
     steps:
       - name: Checkout
@@ -20,20 +25,17 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
-      # This repo has no .sln; the UI project transitively references
-      # Services -> RigModel -> CivEngine, and the Tests project references
-      # CivEngine/RigModel/Services, so building the UI and running the tests
-      # together covers every project.
+      # IcomRigControl.slnx lists every project (CivEngine, RigModel, Services, UI, Tests).
       - name: Restore
-        run: |
-          dotnet restore IcomRigControl.UI/IcomRigControl.UI.csproj
-          dotnet restore IcomRigControl.Tests/IcomRigControl.Tests.csproj
+        run: dotnet restore IcomRigControl.slnx
 
-      - name: Build UI (all app layers)
-        run: dotnet build IcomRigControl.UI/IcomRigControl.UI.csproj -c Release --no-restore -v minimal
+      # -warnaserror here only (not in the project files, so local builds are not blocked): a new
+      # compiler warning fails the pull request — the standard's zero-warning gate.
+      - name: Build (zero warnings)
+        run: dotnet build IcomRigControl.slnx -c Release --no-restore -v minimal -warnaserror
 
       - name: Test
-        run: dotnet test IcomRigControl.Tests/IcomRigControl.Tests.csproj -c Release -v minimal
+        run: dotnet test IcomRigControl.slnx -c Release --no-build -v minimal
 
   docs-drift:
     name: Docs drift guard

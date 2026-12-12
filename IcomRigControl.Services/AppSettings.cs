@@ -3,9 +3,10 @@ namespace IcomRigControl.Services;
 /// <summary>
 /// All user-configurable settings for the external integrations built in
 /// Phase 8, the remote connection mode built in Phase 9, and the APRS
-/// beacon settings built in Phase 10. Serialized to a local JSON file by
-/// SettingsService — never committed to source control (see CLAUDE.md's
-/// credential-storage rule).
+/// beacon settings built in Phase 10. Saved by SettingsService in the per-user
+/// app-data folder (<see cref="AppPaths.SettingsFolder"/>) — never committed to source
+/// control. Properties marked <see cref="SecretAttribute"/> (passwords, API keys, tokens)
+/// are kept in a separate secrets.json, readable only by the user on macOS/Linux.
 /// </summary>
 public class AppSettings
 {
@@ -107,7 +108,7 @@ public class AppSettings
     public string SerialPortName { get; set; } = "";
     public string RemoteHost { get; set; } = "";
     public int RemotePort { get; set; } = 7300;
-    public string RemoteAuthToken { get; set; } = "";
+    [Secret] public string RemoteAuthToken { get; set; } = "";
 
     // ── Second radio (two-radio simultaneous, Wave 6c) ───────────────────
     // Off by default, so single-radio stations and every existing behavior are
@@ -121,14 +122,14 @@ public class AppSettings
     public string SecondRadioSerialPortName { get; set; } = "";
     public string SecondRadioRemoteHost { get; set; } = "";
     public int SecondRadioRemotePort { get; set; } = 7300;
-    public string SecondRadioRemoteAuthToken { get; set; } = "";
+    [Secret] public string SecondRadioRemoteAuthToken { get; set; } = "";
 
     // ── Web / phone-tablet remote (browser client) ───────────────────────
     // Serves a mobile web UI (tuning, meters, PTT, later scope + audio) that
     // any phone/tablet browser on the network can open. Token-gated; use over a
     // trusted LAN or VPN. Port 8080 is the conventional alternate-HTTP port.
     public int WebRemotePort { get; set; } = 8080;
-    public string WebRemoteToken { get; set; } = ""; // empty = no token required (LAN only)
+    [Secret] public string WebRemoteToken { get; set; } = "";
     // Serve the web remote over HTTPS (self-signed). Required for browser microphone
     // access, so "Hold to Talk" works from a phone over the LAN (not just localhost).
     public bool WebRemoteUseHttps { get; set; } = false;
@@ -157,7 +158,7 @@ public class AppSettings
     public string MqttBroker { get; set; } = "";       // broker host/IP (e.g. 192.168.1.10)
     public int MqttPort { get; set; } = 1883;
     public string MqttUsername { get; set; } = "";     // blank = anonymous
-    public string MqttPassword { get; set; } = "";     // settings.json is gitignored
+    [Secret] public string MqttPassword { get; set; } = "";
     public string MqttBaseTopic { get; set; } = "icomrigcontrol";
     public string MqttDiscoveryPrefix { get; set; } = "homeassistant";
     // Stable per-station id baked into unique_ids/topics so two stations on one broker
@@ -348,9 +349,9 @@ public class AppSettings
     // ── Phase 8c: Callsign lookup ────────────────────────────────────────
     public string CallsignLookupSource { get; set; } = "Callook"; // "Callook", "QRZ", or "HamQTH"
     public string QrzUsername { get; set; } = "";
-    public string QrzPassword { get; set; } = "";
+    [Secret] public string QrzPassword { get; set; } = "";
     public string HamQthUsername { get; set; } = "";
-    public string HamQthPassword { get; set; } = "";
+    [Secret] public string HamQthPassword { get; set; } = "";
 
     // ── Phase 8d: LoTW ────────────────────────────────────────────────────
     public string TqslExecutablePath { get; set; } = "";
@@ -371,39 +372,39 @@ public class AppSettings
 
     // ── Cloudlog / Wavelog web-logbook push ─────────────────────────────
     // Upload each QSO logged live here to a Cloudlog/Wavelog instance via its v1
-    // HTTP API. The API key is a secret — settings.json is gitignored, like the
+    // HTTP API. The API key is a secret — it is kept in secrets.json, like the
     // QRZ/HamQTH passwords. Station profile id is a number from the Cloudlog UI.
     public bool CloudlogEnabled { get; set; } = false;
     public string CloudlogUrl { get; set; } = "";
-    public string CloudlogApiKey { get; set; } = "";
+    [Secret] public string CloudlogApiKey { get; set; } = "";
     public string CloudlogStationProfileId { get; set; } = "";
 
     // ── Club Log real-time upload (DXCC / award tracking) ────────────────
     // Upload each QSO logged live here to Club Log via realtime.php. Password and
-    // API key are secrets — settings.json is gitignored, like the QRZ/HamQTH
+    // API key are secrets — they are kept in secrets.json, like the QRZ/HamQTH
     // passwords. Email is the registered Club Log account e-mail (not a callsign);
     // callsign is the station call the log is filed under (falls back to MyCallsign).
     public bool ClubLogEnabled { get; set; } = false;
     public string ClubLogEmail { get; set; } = "";
-    public string ClubLogPassword { get; set; } = "";
+    [Secret] public string ClubLogPassword { get; set; } = "";
     public string ClubLogCallsign { get; set; } = "";
-    public string ClubLogApiKey { get; set; } = "";
+    [Secret] public string ClubLogApiKey { get; set; } = "";
 
     // ── QRZ.com Logbook upload ───────────────────────────────────────────
     // Upload each QSO logged live here to the operator's QRZ.com logbook via its
     // Logbook API. The logbook ACCESS KEY is a per-logbook key found on the QRZ
     // website — DISTINCT from the QRZ XML-lookup subscription (QrzUsername/Password
-    // above). It's a secret, so it lives only in the gitignored settings.json.
+    // above). It's a secret, so it lives only in secrets.json ([Secret]).
     public bool QrzLogbookEnabled { get; set; } = false;
-    public string QrzLogbookApiKey { get; set; } = "";
+    [Secret] public string QrzLogbookApiKey { get; set; } = "";
 
     // ── eQSL.cc upload ───────────────────────────────────────────────────
     // Upload each QSO logged live here to the operator's eQSL.cc account via its
     // real-time ADIF interface. The username is the eQSL account callsign; the
-    // password is a secret, so it lives only in the gitignored settings.json.
+    // password is a secret, so it lives only in secrets.json ([Secret]).
     public bool EqslEnabled { get; set; } = false;
     public string EqslUsername { get; set; } = "";
-    public string EqslPassword { get; set; } = "";
+    [Secret] public string EqslPassword { get; set; } = "";
 
     // ── Voice announcements (accessibility / hands-free) ─────────────────
     /// Master switch for spoken announcements (off by default). The sub-flags choose

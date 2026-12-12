@@ -194,7 +194,8 @@ The real radio is the final word.
 - [ ] **SWR guard** — set a threshold; a high SWR while transmitting unkeys + inhibits TX. ✎
 - [ ] **Voice announcements** — freq/mode spoken after tuning; ID + SWR alerts spoken.
 - [ ] **Voice keyer** — record a message, Send transmits it (keys through TX-Inhibit + SWR guard).
-- [ ] **Backup & Restore** — create a backup ZIP; restore it (safe-merge / overwrite).
+- [ ] **Backup & Restore** — create a backup ZIP; restore it (safe-merge / overwrite). The window shows both the Data folder and the Settings folder; the ZIP holds settings.json and secrets.json.
+- [ ] **Settings move (first start after updating)** — with an old Documents\IcomRigControl\settings.json present, start the app: every setting and saved password is still there; the old file is gone and `settings-moved.txt` is in its place; `settings.json` and `secrets.json` are in %APPDATA%\IcomRigControl (Windows) or ~/Library/Application Support/IcomRigControl (Mac); settings.json has no passwords in it. On the Mac, `ls -l` shows secrets.json as `-rw-------`. ✎
 - [ ] **Band DVR** — monitor; replay last 30/60 s; record to file; recordings manager Play/Delete (delete asks to confirm).
 - [ ] **Waterfall rewind** — replay the buffered scope frames.
 - [ ] **ID timer** — the 10-minute FCC ID countdown + banner + Identified reset.

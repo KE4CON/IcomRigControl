@@ -1344,7 +1344,7 @@ The final chapter covers general troubleshooting, where your files live, and kee
 
 *A quick problem-to-fix table, where your files live, how to back them up, and keeping a Pi server running.*
 
-> **In a nutshell** — Most problems are one of three things: the radio's **CI-V menu** settings, the **port/model** picked in the app, or a **port number that doesn't match** between two programs. Your logs and recordings live under **Documents → IcomRigControl**; back up that whole folder. Keep the one file that holds passwords (`settings.json`) private.
+> **In a nutshell** — Most problems are one of three things: the radio's **CI-V menu** settings, the **port/model** picked in the app, or a **port number that doesn't match** between two programs. Your logs and recordings live under **Documents → IcomRigControl**; your settings live in a private settings folder (Windows `%APPDATA%\IcomRigControl`, Mac `~/Library/Application Support/IcomRigControl`, Linux `~/.config/IcomRigControl`). The Backup & Restore window saves both. Keep the file that holds passwords (`secrets.json`) private.
 
 
 ## Quick Troubleshooting Table
@@ -1369,11 +1369,10 @@ Find your symptom; the fix points to the chapter with the full steps.
 
 ## Where Your Files Live
 
-IcomRigControl keeps everything under one folder in your **Documents**: a folder named **IcomRigControl**. Inside it:
+IcomRigControl keeps your data under one folder in your **Documents**: a folder named **IcomRigControl**. Your settings are kept apart, in a private settings folder: on Windows type `%APPDATA%\IcomRigControl` into the File Explorer address bar and press Enter; on a Mac it is `~/Library/Application Support/IcomRigControl` (in Finder, choose Go → Go to Folder and type that); on Linux it is `~/.config/IcomRigControl`. It holds `settings.json` (your preferences) and `secrets.json` (your passwords and tokens). Inside the Documents folder:
 
 | What | Where (inside Documents\IcomRigControl) |
 | --- | --- |
-| Your settings (incl. passwords/tokens) | `settings.json` |
 | Your contact log | the log files IcomRigControl writes here |
 | Editable contest rules | `contests.json` (+ `contests.README.txt` explaining it) |
 | Band DVR recordings | `Recordings\` |
@@ -1383,16 +1382,16 @@ IcomRigControl keeps everything under one folder in your **Documents**: a folder
 | Voice-keyer recordings | `VoiceKeyer\` |
 | Satellite orbit data (TLEs), the DXCC country file, and speech-recognition models | `tle\`, `cty.dat`, `models\` |
 
-The table above is a representative list, not an exhaustive one — the app creates folders as you use features (for example a backup you make yourself). The safe rule is simple: **the whole `IcomRigControl` folder is the thing to keep**, so backing it up captures everything regardless of what's inside.
+The table above is a representative list, not an exhaustive one — the app creates folders as you use features (for example a backup you make yourself). The safe rule is simple: **the whole `IcomRigControl` folder, plus the settings folder, is what to keep** — or let the Backup & Restore window collect both for you.
 
-> **Your Documents may be in the cloud.** — On many Windows PCs, **Documents** is redirected into **OneDrive**, and on a Mac it may be in **iCloud Drive**. That is fine — but it means your logs and the settings file may be syncing to the cloud. If you don't want that (especially for the settings file, which holds passwords), move the IcomRigControl folder out of the synced location, or exclude it from syncing.
+> **Your Documents may be in the cloud.** — On many Windows PCs, **Documents** is redirected into **OneDrive**, and on a Mac it may be in **iCloud Drive**. That is fine — but it means your logs and recordings may be syncing to the cloud. Your settings and passwords are not in Documents, so they stay on this computer. Older versions kept `settings.json` in Documents; this version moves it to the settings folder the first time it starts and leaves a note, `settings-moved.txt`, in its place.
 
 
 ## Backing Up (and the One File with Secrets)
 
 - **The one-click way: use the built-in Backup & Restore window** (the **TOOLS & SETUP** menu → **Backup & Restore**). It writes a single ZIP file containing the categories you tick — settings, logs, reference data, decoded text, and (optionally) audio — and restores from one later. It warns you that a settings backup can include your saved passwords, so keep that ZIP private.
-- **Or by hand: copy the whole `Documents\IcomRigControl` folder** to another drive or backup. That captures your log, recordings, and settings in one step.
-- **`settings.json` contains secrets** — your QRZ/HamQTH passwords, the remote **auth token**, and the web-remote token. Treat it like a password file: don't post it, don't put it in a shared or public folder, and don't commit it to any code repository.
+- **Or by hand: copy the whole `Documents\IcomRigControl` folder and the settings folder** to another drive or backup. Together they hold your log, recordings, and settings.
+- **`secrets.json` contains secrets** — your QRZ/HamQTH passwords, the remote **auth token**, and the web-remote token. Treat it like a password file: don't post it, don't put it in a shared or public folder, and don't commit it to any code repository.
 - **Your contact log is the master record.** Everything else (HRD, LoTW, N1MM) is a bonus copy. As long as you have this folder backed up, your log is safe even if every other program is gone.
 
 

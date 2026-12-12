@@ -372,6 +372,18 @@ own rules:
 - LoTW signing MUST be delegated to ARRL's own TQSL tool via ITqslProcessRunner.
   COMPLETE — see Phase 8d.
 - Phase 9's remote CI-V protocol requires a non-empty auth token.
+- Settings and secrets — DECISION B (2026-12-12, Jim): settings.json and secrets.json live in the per-user
+  app-data folder (`AppPaths.SettingsFolder` = .NET ApplicationData + IcomRigControl: Windows
+  %APPDATA%\IcomRigControl, macOS ~/Library/Application Support/IcomRigControl, Linux
+  ~/.config/IcomRigControl — Microsoft Learn "GetFolderPath behavior on Unix"), not Documents (OneDrive/
+  iCloud sync). Every password/API key/token property in AppSettings carries `[Secret]`; SettingsService
+  writes those to secrets.json (owner-only 0600 on macOS/Linux) and the rest to settings.json — callers
+  still see one AppSettings. A NEW secret property MUST get `[Secret]` (test SecretNames_AreExactly… lists
+  them). At start-up App moves an old Documents/IcomRigControl/settings.json once (write, read back,
+  compare, then delete the old file and leave settings-moved.txt). A settings.json that still holds
+  secrets (older file or older backup) wins on Load and is split at once. Backups keep settings.json and
+  secrets.json at the ZIP root and restore them to the settings folder. Data (logs, recordings, decodes,
+  reference files) stays in Documents/IcomRigControl. Tests: SettingsSecretsTests.
 
 ## UI Design (redesign IN PROGRESS 2026-12-03 — theme system shipped)
 User indicated the current UI was not satisfying and wanted a real design pass. That pass

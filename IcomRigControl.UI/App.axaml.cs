@@ -22,11 +22,27 @@ public partial class App : Application
     {
         // Apply the saved theme (style / mode / accent) before any window is
         // created, so the first paint is already in the chosen look.
-        var docsFolder = System.IO.Path.Combine(
-            System.Environment.GetFolderPath(System.Environment.SpecialFolder.MyDocuments), "IcomRigControl");
+        var docsFolder = AppPaths.DataFolder;
+
+        // One-time move of settings (and the passwords in them) out of Documents, which
+        // OneDrive/iCloud can sync, into the per-user app-data folder. Never throws; what
+        // happened is written to settings-migration.log beside the settings.
+        string? moved = SettingsService.MoveFromOldFolder(docsFolder, AppPaths.SettingsFile);
+        if (moved is not null)
+        {
+            try
+            {
+                System.IO.Directory.CreateDirectory(AppPaths.SettingsFolder);
+                System.IO.File.AppendAllText(
+                    System.IO.Path.Combine(AppPaths.SettingsFolder, "settings-migration.log"),
+                    System.DateTime.Now + "  " + moved + System.Environment.NewLine);
+            }
+            catch { }
+        }
+
         try
         {
-            var settings = new SettingsService(System.IO.Path.Combine(docsFolder, "settings.json")).Load();
+            var settings = new SettingsService(AppPaths.SettingsFile).Load();
             ThemeManager.Apply(settings);
         }
         catch (System.Exception ex)
@@ -68,4 +84,4 @@ public partial class App : Application
 
         base.OnFrameworkInitializationCompleted();
     }
-}
+}

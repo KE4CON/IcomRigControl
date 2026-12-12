@@ -33,10 +33,14 @@ public partial class BackupRestoreViewModel : ViewModelBase
     /// <summary>The data folder being backed up, shown so the operator knows what's covered.</summary>
     public string DataFolder { get; }
 
-    public BackupRestoreViewModel(string dataFolder)
+    /// <summary>The folder holding settings.json and secrets.json (the app-data folder).</summary>
+    public string SettingsFolder { get; }
+
+    public BackupRestoreViewModel(string dataFolder, string settingsFolder)
     {
         DataFolder = dataFolder;
-        _service = new BackupService(dataFolder);
+        SettingsFolder = settingsFolder;
+        _service = new BackupService(dataFolder, settingsFolder);
     }
 
     /// <summary>A sensible default file name for the Save dialog.</summary>

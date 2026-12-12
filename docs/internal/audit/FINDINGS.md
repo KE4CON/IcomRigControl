@@ -50,6 +50,11 @@ in small pull requests, one topic each; items marked **(owner)** need Jim's deci
   `make_pdf.py`); its documentation rules are an older copy of `standards/DOCUMENTATION.md`.
 - ☑ CI builds and tests on Linux only, builds the csproj files rather than `IcomRigControl.slnx`, and does
   not fail on a new warning — fixed: three-OS matrix on the solution, `-warnaserror` in CI (`.github/workflows/ci.yml`).
+- ☑ First Windows CI run (this PR): `NAudioPlayerTests.PlayAsync_WithValidSamples_CompletesWithoutThrowing`
+  failed — the runner has no audio output device (COMException 0x80070490 from GetDefaultAudioEndpoint).
+  Not an app bug: every PlayAsync caller catches or releases PTT in `finally`. Fixed in the tests: the
+  playback test needs a default output device, and new `PlayAsync_WithNoOutputDevice_FailsWithComException`
+  covers the no-device case (it is the one that runs on CI).
 - ☐ No package smoke-test job in CI.
 - ☐ `python docs/build_all.py --check` rewrites every published .docx and leaves them changed (the
   standard's `templates/build_all.py` restores what a check touched).

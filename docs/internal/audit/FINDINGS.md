@@ -51,16 +51,17 @@ in small pull requests, one topic each; items marked **(owner)** need Jim's deci
 - ☑ CI builds and tests on Linux only, builds the csproj files rather than `IcomRigControl.slnx`, and does
   not fail on a new warning — fixed: three-OS matrix on the solution, `-warnaserror` in CI (`.github/workflows/ci.yml`).
 - ☐ No package smoke-test job in CI.
-- ☐ `python docs/build_all.py --check` rewrites every published .docx and leaves them changed (the
-  standard's `templates/build_all.py` restores what a check touched).
+- ☑ `python docs/build_all.py --check` rewrites every published .docx and leaves them changed (the
+  standard's `templates/build_all.py` restores what a check touched). — Fixed: the check now puts back every
+  published file it changed.
 - ☑ Packages not listed in CLAUDE.md (P15): System.IO.Ports, AvaloniaUI.DiagnosticsSupport,
   Avalonia.Controls.DataGrid, xunit, xunit.runner.visualstudio, Microsoft.NET.Test.Sdk, coverlet.collector;
   some listed without versions. `Avalonia.Controls.DataGrid` is referenced but unused. — Fixed: all listed
   with versions; DataGrid reference removed.
 - ☑ No test asserts the loaded native SQLite version (STACK-DOTNET). — Test: `NativeSqliteVersionTests`.
 - ☑ A stray empty file `0` was committed in #166. — Deleted.
-- ☐ House style: the Warning callout in `docs/docs_generators/style.py` (`F5B7B1·B00020·7A0012`) differs from
-  the model `style.py` (`FDECEA·D9534F·A32A2A`). The model wins.
+- ☑ House style: the Warning callout in `docs/docs_generators/style.py` (`F5B7B1·B00020·7A0012`) differs from
+  the model `style.py` (`FDECEA·D9534F·A32A2A`). The model wins. — Fixed; all .docx regenerated (PDFs: rebuild with Word).
 - ☐ No highlighting of acronym, symbol or reference-code definitions in the guides (DOCUMENTATION).
 - ☐ Gap numbering only in the User Manual; Installation, Programming and Digital Modes guides use 01–NN. **(owner: approve the Part layout)**
 - ☐ Hardware test checklist is a single `docs/internal/TESTING_CHECKLIST.md`, not per-OS PDFs in

@@ -69,9 +69,24 @@ def run_all(skip_pdf):
     print("\nAll documents built.")
 
 
+def _changed_published():
+    out = subprocess.run(["git", "status", "--porcelain", "--", "docs/published"],
+                         cwd=REPO, capture_output=True, text=True).stdout
+    return {line[3:] for line in out.splitlines() if line.strip()}
+
+
 def check_drift():
     # Rebuild the Markdown mirrors (no PDF), then ask git whether any changed.
-    run_all(skip_pdf=True)
+    # The rebuild also rewrites every .docx in docs/published/; a check must not leave files
+    # changed (KE4CON Engineering Standard, templates/build_all.py), so afterwards every
+    # published file that was clean before the check is put back.
+    clean_before = _changed_published()
+    try:
+        run_all(skip_pdf=True)
+    finally:
+        touched = sorted(_changed_published() - clean_before)
+        if touched:
+            subprocess.run(["git", "checkout", "--"] + touched, cwd=REPO)
     r = subprocess.run(
         ["git", "diff", "--exit-code", "--"] + GENERATED_MD,
         cwd=REPO,

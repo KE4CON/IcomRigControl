@@ -8,6 +8,15 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-12
 
+### Warning boxes back to the house colors; the docs check no longer leaves files changed
+
+The red "Warning" boxes in every guide had drifted to a darker red (`F5B7B1` / `B00020`) from the KE4CON
+house style ("Look B": pale red `FDECEA`, border `D9534F`, label `A32A2A`, as in the APRS-Command manuals).
+They are back to the house colors and every Word file is regenerated. Separately, `python docs/build_all.py
+--check` (the docs drift guard) used to leave every published Word file rewritten after it ran; it now puts
+back each file it touched. The guides' text is unchanged. The PDFs still show the old color until they are
+rebuilt with Word on Windows.
+
 ### Package list complete, an unused package removed, and a security pin now tested
 
 CLAUDE.md now lists every package the app uses, with its version (System.IO.Ports and the test packages

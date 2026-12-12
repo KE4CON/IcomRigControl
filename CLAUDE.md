@@ -119,6 +119,13 @@ and regenerate.
 | `docs/published/IcomRigControl_Changelog.docx` / `.pdf` | `docs/CHANGELOG.md` (hand-written diary — ITS the source) | `python docs/build_all.py` |
 | Web manual at https://ke4con.github.io/IcomRigControl/ (not committed; `docs/reader/` is git-ignored) | every `docs/<guide>/chapters/*.json` + `docs/CHANGELOG.md` | `.github/workflows/pages.yml` on every push to main (locally `python docs/build_reader.py`) |
 
+- **Guide pictures (standard 1.3.2):** every picture is a row in `docs/internal/screenshots/shotlist.json`
+  (AUTO / PHOTO; `docs/internal/SCREENSHOT_SHOTLIST.md` is generated from it). `python docs/screenshots/capture.py`
+  runs the in-app harness (`--capture-shots`, `IcomRigControl.UI/Capture/ShotCapture.cs`, demo mode) and copies
+  each window's PNG to every picture that shows it. LINUX ONLY (WSL works): HOME/XDG point at a throw-away
+  folder so no picture can contain the owner's logs or settings. The two labeled dashboard figures
+  (`annotate_dashboard.py`) are kept until their callout positions are re-measured. A PR that changes a window
+  re-runs capture.py; a new window gets a harness entry and a shot-list row.
 - **Web manual (standard 1.3.0/1.3.1):** `docs/build_reader.py` and `.github/workflows/pages.yml` are the
   standard's templates, UNCHANGED — update them by copying the new template, never by editing here. The
   main window's **HELP** menu (User Manual (online), What's new, About IcomRigControl) opens it;

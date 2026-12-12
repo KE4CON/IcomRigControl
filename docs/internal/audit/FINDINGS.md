@@ -37,6 +37,18 @@ None yet.
 
 ## Sessions
 
+### 2026-12-12 — Guide pictures made by the program (standard 1.3.2)
+- ☑ The harness (`--capture-shots`) existed, but nothing recorded which window became which guide picture, the
+  shot list had drifted from the chapters (the Digital Modes pictures were renamed), and on the owner's
+  computer the harness would read his real settings and logs. — New shot list from the chapters' own image
+  references (97 rows) with each picture matched to its harness window by image comparison (89 matched),
+  `docs/screenshots/capture.py` (Linux, isolated HOME/XDG), 89 pictures retaken (default theme, HELP menu).
+- ◐ The two labeled dashboard figures keep their older pictures: `annotate_dashboard.py`'s callout positions
+  were measured on an older layout and its label font is missing on Linux. Re-measure, then mark them scripted.
+- ☐ 6 PHOTO pictures are missing (UAC prompt, IC-7300 rear / IC-705 side USB photos, Device Manager, CI-V menu,
+  WSJT-X radio settings) — the owner's to take.
+- Not covered: Windows/macOS rendering; PDFs not rebuilt.
+
 ### 2026-12-12 — Web manual on the standard's template; HELP menu (standard 1.3.1)
 - ☑ The web reader had its own hard-coded guide list and older colors (`#14213d`/`#c8a84b`, not Look B), and
   no PDF downloads. — Replaced by the standard's `templates/build_reader.py` + `pages.yml`, unchanged.

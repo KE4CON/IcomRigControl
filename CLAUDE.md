@@ -6,7 +6,7 @@ Language: C# (.NET 10)
 UI Framework: Avalonia 12.x (cross-platform desktop — macOS, Windows, Linux, Raspberry Pi).
 See "Avalonia Version Decision" below before considering any version change.
 Target Radios: Icom IC-7300 (address 94h), IC-7300MK2 (address B6h), and IC-705 (address
-A4h) — all three IMPLEMENTED. IC-705 first pass done 2026-08-15 (freq/mode/PTT/meters/
+A4h) — all three IMPLEMENTED. The IC-7300MK2 is UNTESTED until Jim's own MK2 arrives (decision D below). IC-705 first pass done 2026-08-15 (freq/mode/PTT/meters/
 scope/logging); its meter-scaling shares the IC-7300 decoder and is pending byte-for-byte
 confirmation against the real IC-705. See "IC-705 Support Research" below.
 Connection: USB serial (local) or TCP/network mode (remote, Phase 9) — COMPLETE.
@@ -51,6 +51,12 @@ untested per-radio CI-V. The three supported radios have a large combined instal
 depth-on-three beats breadth-on-many here. These three radios also happen to be exactly
 the SDR-scope class, so the spectrum waterfall — the app's headline feature — applies to
 all of them. See docs/internal/reference/CAPABILITIES.md for the full inventory and the tier analysis behind this.
+DECISION D (2026-12-12, Jim): the IC-7300MK2 stays in scope, but it is marked "not yet tested on a real
+MK2" everywhere a user reads the radio list (README, Settings hint, User Manual welcome, Installation Guide
+nutshell) until Jim's own MK2 — on order — arrives and is tested (standard P3: only claim what you can
+test). The 7300-set-to-0xB6 trick above exercises the address only, not the radio. Reopen when the MK2 has
+been connected and run through the hardware checklist: then remove the "not yet tested" wording and record
+the session in docs/internal/audit/FINDINGS.md.
 ## Core Design Principle: Resilience / Backup-of-Record (EMCOMM discipline)
 IcomRigControl's own QsoLogger is the resilient backup of record for all logged QSOs,
 independent of whether HRD Logbook, N1MM, or any other external program is running,

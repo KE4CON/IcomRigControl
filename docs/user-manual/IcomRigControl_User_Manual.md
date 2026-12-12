@@ -31,7 +31,7 @@ IcomRigControl supports exactly three radios, by design — only radios that can
 | Radio | Notes |
 | --- | --- |
 | Icom IC-7300 | The most common of the three; the original SDR-scope HF radio. |
-| Icom IC-7300MK2 | Nearly identical to the IC-7300 for control purposes; it also offers two USB serial ports, handy when sharing with another program. |
+| Icom IC-7300MK2 | Nearly identical to the IC-7300 for control purposes; it also offers two USB serial ports, handy when sharing with another program. Not yet tested on a real IC-7300MK2: the author's radio has not arrived, so this model is untested until it does. |
 | Icom IC-705 | The portable QRP radio; controlled the same way over its USB cable. |
 
 All three share the same spectrum-scope hardware, so the headline waterfall display works on every one. If you own one of these, everything in this manual applies to you. Other Icom models are not supported.

@@ -88,7 +88,9 @@ in small pull requests, one topic each; items marked **(owner)** need Jim's deci
   cannot carry a password; loopback by default, LAN only by explicit opt-in with a warning.
 - ☐ Settings and secrets (QRZ password, Club Log key, MQTT password, remote tokens) are in `settings.json` under
   Documents, which OneDrive/iCloud can sync. Standard: the per-user app-data folder, secrets in a separate file. **(owner — behavior change)**
-- ☐ IC-7300MK2 is claimed as supported but not owned yet (P3). Record it as an explicit decision. **(owner)**
+- ☑ IC-7300MK2 is claimed as supported but not owned yet (P3). Record it as an explicit decision. — Done (Jim,
+  decision D): CLAUDE.md records it; README, the Settings hint, the User Manual welcome and the Installation
+  Guide nutshell say "not yet tested on a real MK2" until his MK2 arrives.
 - ☐ CLAUDE.md is mostly feature history (~1,700 lines); WORKFLOW §8 moves history that no longer guides
   decisions to the changelog or planning notes. **(owner)**
 

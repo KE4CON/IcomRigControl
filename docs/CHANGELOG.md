@@ -19,6 +19,13 @@ now needs `--webtoken`; without it the server prints an error with a suggested t
 WSJT-X and similar programs is unchanged: its protocol has no password, so it stays on this computer
 only unless you turn on network access yourself.
 
+### The IC-7300MK2 is marked "not yet tested"
+
+The IC-7300MK2 works through the same commands as the IC-7300, but it has never been connected to a real
+MK2, because the author's radio has not arrived yet. The README, the Radio Model hint in Settings, the User
+Manual's welcome chapter and the Installation Guide now say so plainly. Nothing else changed; the MK2 can
+still be chosen. The note comes off once the radio has been tested.
+
 ### Signing details removed from the public files
 
 The signing account name, certificate profile and the folder where the signing script lives on the

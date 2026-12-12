@@ -8,6 +8,12 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-12
 
+### Every pull request is now built and tested on Windows, macOS and Linux
+
+The automatic checks used to build and test on Linux only. They now run on all three systems the app
+supports, build the whole solution (`IcomRigControl.slnx`), and fail if the compiler reports any new
+warning — the KE4CON Engineering Standard's quality gate. Nothing in the app changed.
+
 ### CLAUDE.md no longer repeats the engineering standard
 
 About 220 lines of CLAUDE.md were general rules that now live in the KE4CON Engineering Standard

@@ -8,6 +8,26 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-11
 
+### Dashboard figures: numbered region callouts, and the waterfall now fills completely (PR #165)
+
+Two fixes to the dashboard screenshots after a read-through of the figures against the text:
+
+- **The waterfall no longer leaves a white band.** The demo spectrum scrolls in about one
+  row per frame, so a timed wait could never reliably fill a tall panel — every dashboard
+  figure showed an un-filled white strip beneath the waterfall. The screenshot harness now
+  pumps the waterfall completely full (a few hundred lightly-jittered copies of the live
+  demo waveform, so stable carriers read as the same vertical streaks the real scope draws)
+  before each capture. All **17** dashboard figures across the User Manual, Installation
+  Guide, and Digital Modes Guide were re-captured with the full waterfall.
+- **The guided-tour figures now carry the labels the text promised.** The User Manual's
+  "Main Dashboard" tour and the Installation Guide's "First Launch" figure describe each
+  region of the front panel, but the screenshots were plain captures. A new repeatable step
+  (`docs/tools/annotate_dashboard.py`) draws numbered callouts with leader lines onto the
+  dashboard, each keyed to a legend beneath the figure — 12 regions for the full tour, 6 for
+  the first-launch shot. The two captions were updated to match (and the tour caption's
+  stale "and the open drawer" clause, which a single on-screen capture can't show, was
+  dropped).
+
 ### Manual images: the web reader now shows the screenshots, and the D-STAR / GPS windows are populated (PR #164)
 
 Two fixes to the manual artwork:

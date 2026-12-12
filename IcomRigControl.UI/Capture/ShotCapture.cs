@@ -8,7 +8,9 @@ using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using IcomRigControl.UI.ViewModels;
+using IcomRigControl.UI.Views;
 
 namespace IcomRigControl.UI.Capture;
 
@@ -48,10 +50,12 @@ public static class ShotCapture
             Directory.CreateDirectory(outDir);
             var main = desktop.MainWindow!;
 
-            // Let the demo waterfall run a while so it fills the whole panel
-            // (no un-filled white block) before the dashboard is captured.
-            await Task.Delay(12000);
+            // Give the demo a moment to produce a real waveform and let the scope size
+            // its waterfall bitmap, then PUMP the waterfall completely full so there is no
+            // un-filled white band at the bottom when the dashboard is captured.
+            await Task.Delay(4000);
             Dispatcher.UIThread.RunJobs();
+            FillWaterfall(main, vm);
             await CaptureAsync(main, Path.Combine(outDir, "MainWindow.png"), log);
 
             // A second dashboard shot with Receive-Only engaged, for the figures
@@ -63,6 +67,7 @@ public static class ShotCapture
                 {
                     pi.SetValue(vm, true);
                     await Task.Delay(500); Dispatcher.UIThread.RunJobs();
+                    FillWaterfall(main, vm);
                     await CaptureAsync(main, Path.Combine(outDir, "MainWindow_Inhibited.png"), log);
                     pi.SetValue(vm, false);
                     await Task.Delay(200); Dispatcher.UIThread.RunJobs();
@@ -117,6 +122,33 @@ public static class ShotCapture
     /// "ready to receive" panels demo mode would otherwise leave. Any other window is
     /// left untouched. Dev-only (screenshot harness).
     /// </summary>
+    /// <summary>
+    /// Pump the dashboard's spectrum waterfall completely full before a capture, so the
+    /// bottom of the panel is never left as an un-filled white band (the demo only scrolls
+    /// in ~1 row per frame, so a timed wait can't reliably fill a tall panel). Pushes a few
+    /// hundred lightly-jittered copies of the current demo waveform — stable carriers read
+    /// as the same vertical streaks the live scope draws. Dev-only (screenshot harness).
+    /// </summary>
+    private static void FillWaterfall(Window main, MainWindowViewModel vm)
+    {
+        var scope = main.GetVisualDescendants().OfType<SpectrumScopeControl>().FirstOrDefault();
+        if (scope == null) return;
+        int[] baseWave = vm.Panel.Transceiver.LastWaveform;
+        if (baseWave.Length == 0) return;
+        var rnd = new Random(20261211);
+        for (int i = 0; i < 400; i++)
+        {
+            var row = new int[baseWave.Length];
+            for (int j = 0; j < row.Length; j++)
+            {
+                int v = baseWave[j] + rnd.Next(-8, 9);
+                row[j] = v < 0 ? 0 : (v > 255 ? 255 : v);
+            }
+            scope.PushSweep(row);
+        }
+        Dispatcher.UIThread.RunJobs();
+    }
+
     private static void SeedDemoData(Window win)
     {
         switch (win.DataContext)

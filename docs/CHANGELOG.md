@@ -8,6 +8,26 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-11
 
+### Manual images: the web reader now shows the screenshots, and the D-STAR / GPS windows are populated (PR #164)
+
+Two fixes to the manual artwork:
+
+- **The GitHub Pages web reader now embeds the screenshots.** The reader's generator
+  (`docs/build_reader.py`) had always turned a figure into the placeholder text
+  `[Figure: …]` rather than an actual picture, so the iPad/web reader at the Pages URL
+  showed empty figure boxes even after the screenshots were added to the guides. It now
+  inlines each screenshot as a de-duplicated base64 image (the one dashboard render is
+  reused across many figures, so it is stored once), keeping the reader a single
+  self-contained, offline file. A figure whose file is missing — the handful of hardware
+  and operating-system photos the operator supplies — still falls back to a labeled
+  placeholder. The Pages site rebuilds the reader from the source on every push to the
+  main branch, so the images appear automatically once this lands.
+- **The IC-705 D-STAR and GPS / D-PRS figures now show a worked example.** In demo mode
+  those two windows had no incoming traffic, so their "received" panels were blank in the
+  screenshots. The screenshot harness now seeds them with a realistic example — a heard
+  D-STAR call (W1AW) with its routing and message, and the radio's own GPS fix plus two
+  received D-PRS stations — so the User Manual figures show the windows doing their job.
+
 ### Installation Guide — currency pass: CAT sharing via the Rig Server, menu-bar wording, backup & files
 
 A staleness audit of the Installation Guide found several places that had fallen behind the app.

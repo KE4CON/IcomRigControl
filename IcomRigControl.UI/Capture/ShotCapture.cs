@@ -54,6 +54,22 @@ public static class ShotCapture
             Dispatcher.UIThread.RunJobs();
             await CaptureAsync(main, Path.Combine(outDir, "MainWindow.png"), log);
 
+            // A second dashboard shot with Receive-Only engaged, for the figures
+            // that show the red TX-inhibit banner (transmitting-safely, coexistence).
+            try
+            {
+                var pi = vm.GetType().GetProperty("TransmitInhibited");
+                if (pi?.CanWrite == true)
+                {
+                    pi.SetValue(vm, true);
+                    await Task.Delay(500); Dispatcher.UIThread.RunJobs();
+                    await CaptureAsync(main, Path.Combine(outDir, "MainWindow_Inhibited.png"), log);
+                    pi.SetValue(vm, false);
+                    await Task.Delay(200); Dispatcher.UIThread.RunJobs();
+                }
+            }
+            catch (Exception ex) { log.AppendLine("inhibited shot: " + ex.Message); }
+
             foreach (var cmdName in Commands)
             {
                 try
@@ -71,6 +87,8 @@ public static class ShotCapture
                         continue;
                     }
                     var key = cmdName.StartsWith("Open") ? cmdName.Substring(4) : cmdName;
+                    SeedDemoData(win);
+                    await Task.Delay(300); Dispatcher.UIThread.RunJobs();
                     await CaptureAsync(win, Path.Combine(outDir, key + ".png"), log);
                     win.Close();
                     await Task.Delay(150);
@@ -90,6 +108,55 @@ public static class ShotCapture
         {
             try { File.WriteAllText(Path.Combine(outDir, "_log.txt"), log.ToString()); } catch { }
             desktop.Shutdown();
+        }
+    }
+
+    /// <summary>
+    /// Populate the two IC-705 receive windows (D-STAR, GPS/D-PRS) with a realistic
+    /// worked example, so their figures show live received data instead of the empty
+    /// "ready to receive" panels demo mode would otherwise leave. Any other window is
+    /// left untouched. Dev-only (screenshot harness).
+    /// </summary>
+    private static void SeedDemoData(Window win)
+    {
+        switch (win.DataContext)
+        {
+            case DStarViewModel dv:
+                dv.MyCall = "KE4CON";
+                dv.MyNote = "705";
+                dv.UrCall = "CQCQCQ";
+                dv.Rpt1 = "";
+                dv.Rpt2 = "";
+                dv.TxMessage = "KE4CON mobile - Illinois";
+                dv.RxCaller = "W1AW  (ARRL HQ)";
+                dv.RxCalled = "CQCQCQ";
+                dv.RxRepeaters = "W1AW  B / W1AW  G";
+                dv.RxMessage = "Testing D-STAR from HQ 73";
+                dv.Status = "Heard W1AW at 14:32:07.";
+                // Grow the window so the whole Received (DV) block is in the shot, not cut off.
+                win.SizeToContent = SizeToContent.Manual;
+                win.MaxHeight = double.PositiveInfinity;
+                win.Height = 900;
+                break;
+            case GpsDPrsViewModel gv:
+                gv.HasMyFix = true;
+                gv.MyPosition = "41.85000°N, 87.65000°W";
+                gv.MyDetails = "180 m (591 ft)   ·   270°   ·   5.0 km/h   ·   2026-12-11 21:32:04Z";
+                gv.MyGrid = "Grid: EN61";
+                gv.Status = "Own GPS fix read at 14:32:04.";
+                gv.Stations.Insert(0, new DPrsStationRow("W9XYZ-9")
+                {
+                    LastHeard = "14:31:12", Symbol = "/>",
+                    Position = "41.88000°N, 87.63000°W",
+                    Details = "200 m (656 ft)   ·   90°   ·   45.0 km/h",
+                });
+                gv.Stations.Insert(0, new DPrsStationRow("KC9ABC-7")
+                {
+                    LastHeard = "14:33:40", Symbol = "/[",
+                    Position = "42.05000°N, 88.01000°W",
+                    Details = "260 m (853 ft)   ·   0°",
+                });
+                break;
         }
     }
 

@@ -1,6 +1,6 @@
 # IcomRigControl
 
-Free, open-source control software for the Icom IC-7300, IC-7300MK2, and IC-705 —
+Free, open-source control software for the Icom IC-7300, IC-7300MK2 (not yet tested on a real MK2), and IC-705 —
 CI-V rig control, spectrum scope/waterfall, QSO logging, digital modes, remote/network
 operation, and a phone/tablet web remote. Built with .NET 10 and Avalonia (Windows,
 macOS, Linux, and Raspberry Pi). By Jim, KE4CON.

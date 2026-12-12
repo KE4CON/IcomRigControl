@@ -5,6 +5,9 @@ CI-V rig control, spectrum scope/waterfall, QSO logging, digital modes, remote/n
 operation, and a phone/tablet web remote. Built with .NET 10 and Avalonia (Windows,
 macOS, Linux, and Raspberry Pi). By Jim, KE4CON.
 
+📖 **Manuals:** read every guide online at **https://ke4con.github.io/IcomRigControl/** — always the current
+version, searchable, with PDFs to download. In the program: **HELP → User Manual (online)**.
+
 ## License
 
 IcomRigControl is released under the **GNU General Public License v3.0 or later

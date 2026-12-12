@@ -134,7 +134,7 @@ At the very top, two banners appear only when they are relevant — most of the 
 
 ## The Menu Bar
 
-Across the top of the window is the **menu bar** — the doorways to every feature that opens in its own window. The features are sorted into five labeled menus so you can find things by what they do. Click a menu to drop it down, then click an item to open that feature in a **non-modal** window, meaning the dashboard stays visible and working beside it, so your meters, the waterfall, and the Receive-Only banner are always in view while you use another feature.
+Across the top of the window is the **menu bar** — the doorways to every feature that opens in its own window. The features are sorted into five labeled menus so you can find things by what they do, followed by a sixth, **HELP**, at the right end. Click a menu to drop it down, then click an item to open that feature in a **non-modal** window, meaning the dashboard stays visible and working beside it, so your meters, the waterfall, and the Receive-Only banner are always in view while you use another feature.
 
 Here is every item, by menu, and the chapter that covers it. Two of them — **D-STAR** and **GPS / D-PRS** — appear in the **DECODE & KEYER** menu only when the selected radio is an IC-705, because they use that radio's hardware.
 
@@ -174,6 +174,11 @@ Here is every item, by menu, and the chapter that covers it. Two of them — **D
 | TOOLS & SETUP | HF APRS | The HF APRS receive/message station |
 | TOOLS & SETUP | Backup & Restore | Save and restore your settings and logs |
 | TOOLS & SETUP | Settings | All program settings (including the theme) |
+| HELP | User Manual (online) | Every IcomRigControl guide in your web browser — always the newest version, searchable, with a PDF button beside each guide for printing |
+| HELP | What's new | The Change Log in your web browser: what changed, newest first |
+| HELP | About IcomRigControl | A small window with the version, copyright and license, and buttons for the manual, the license and the source code |
+
+> **The manual is on the web.** — **HELP → User Manual (online)** opens **ke4con.github.io/IcomRigControl** in your web browser. It needs an internet connection; nothing else in IcomRigControl does. Once opened, your browser can usually show it again offline, and on a phone or tablet you can add it to the home screen.
 
 > **You can open several at once.** — Because each feature opens in its own window and the dashboard keeps running, you can have, say, the DX Cluster, the QSO Logger, and the Band DVR all open together and arrange them around your screen however suits you. If a feature window slips behind the dashboard, bring it back with your system's window switcher, or close and reopen it from its menu item.
 

@@ -117,6 +117,13 @@ and regenerate.
 | `docs/published/IcomRigControl_Installation_Guide.docx` / `.pdf` + `docs/installation-guide/IcomRigControl_Installation_Guide.md` | `docs/installation-guide/chapters/*.json` | `python docs/build_all.py` |
 | `docs/published/IcomRigControl_Digital_Modes_Guide.docx` / `.pdf` + `docs/digital-modes-guide/IcomRigControl_Digital_Modes_Guide.md` | `docs/digital-modes-guide/chapters/*.json` | `python docs/build_all.py` |
 | `docs/published/IcomRigControl_Changelog.docx` / `.pdf` | `docs/CHANGELOG.md` (hand-written diary — ITS the source) | `python docs/build_all.py` |
+| Web manual at https://ke4con.github.io/IcomRigControl/ (not committed; `docs/reader/` is git-ignored) | every `docs/<guide>/chapters/*.json` + `docs/CHANGELOG.md` | `.github/workflows/pages.yml` on every push to main (locally `python docs/build_reader.py`) |
+
+- **Web manual (standard 1.3.0/1.3.1):** `docs/build_reader.py` and `.github/workflows/pages.yml` are the
+  standard's templates, UNCHANGED — update them by copying the new template, never by editing here. The
+  main window's **HELP** menu (User Manual (online), What's new, About IcomRigControl) opens it;
+  addresses live in `AppInfo` (Services); `HelpMenuTests` fails the build if the menu, its order or the
+  addresses change.
 
 - **One regen command:** `python docs/build_all.py` rebuilds all five (`.md` + `.docx`, plus `.pdf`
   on Windows with Microsoft Word). Needs `python-docx` installed.

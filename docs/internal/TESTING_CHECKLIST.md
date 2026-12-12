@@ -194,6 +194,7 @@ The real radio is the final word.
 - [ ] **SWR guard** — set a threshold; a high SWR while transmitting unkeys + inhibits TX. ✎
 - [ ] **Voice announcements** — freq/mode spoken after tuning; ID + SWR alerts spoken.
 - [ ] **Voice keyer** — record a message, Send transmits it (keys through TX-Inhibit + SWR guard).
+- [ ] **HELP menu** — HELP → User Manual (online) opens ke4con.github.io/IcomRigControl with every guide and the Change Log, each with a PDF button; HELP → What's new opens the Change Log section; HELP → About IcomRigControl shows the version, copyright and GPL notice, and its three buttons open the manual, the license and the source page.
 - [ ] **Backup & Restore** — create a backup ZIP; restore it (safe-merge / overwrite). The window shows both the Data folder and the Settings folder; the ZIP holds settings.json and secrets.json.
 - [ ] **Settings move (first start after updating)** — with an old Documents\IcomRigControl\settings.json present, start the app: every setting and saved password is still there; the old file is gone and `settings-moved.txt` is in its place; `settings.json` and `secrets.json` are in %APPDATA%\IcomRigControl (Windows) or ~/Library/Application Support/IcomRigControl (Mac); settings.json has no passwords in it. On the Mac, `ls -l` shows secrets.json as `-rw-------`. ✎
 - [ ] **Band DVR** — monitor; replay last 30/60 s; record to file; recordings manager Play/Delete (delete asks to confirm).

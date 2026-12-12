@@ -8,6 +8,15 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-12
 
+### New HELP menu; the web manual gets the house look and PDF downloads
+
+A **HELP** menu now sits at the right end of the menu bar. **User Manual (online)** opens every
+IcomRigControl guide at **https://ke4con.github.io/IcomRigControl/** — always the newest version, searchable,
+readable on a phone or tablet. **What's new** opens this Change Log there, and **About IcomRigControl** shows
+the version, copyright and license. The web manual itself now uses the same navy-and-gold look as the
+printed guides and has a **PDF** button beside each guide for anyone who wants to print. Also: the
+engineering standard copy is updated to 1.3.1.
+
 ### CLAUDE.md trimmed to the rules; the build history has its own file
 
 CLAUDE.md, the instructions file the AI assistant reads at the start of every session, had grown to about

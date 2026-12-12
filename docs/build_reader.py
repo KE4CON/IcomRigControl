@@ -1,21 +1,29 @@
 #!/usr/bin/env python3
 """
-Build the IcomRigControl Manuals web reader — one offline, searchable page that bundles
-EVERY guide (User Manual, Programming Guide, Installation Guide, Digital Modes Guide, and
-the Change Log) from the same single source of truth as the published docs: the per-chapter
-JSON under docs/<guide>/chapters/*.json (+ docs/CHANGELOG.md).
+KE4CON Engineering Standard template — the Manuals web reader (DOCUMENTATION.md, "Manuals on the web").
 
-It is generated, never hand-edited — edit the chapter JSON and rebuild. The output is a
-self-contained index.html (all content + CSS + JS inlined, no network needed) plus a tiny
-PWA wrapper (manifest + service worker + icon) so that, served over HTTPS (GitHub Pages),
-an iPad can "Add to Home Screen" and open it full-screen, offline, and always current.
+Builds ONE offline, searchable page that bundles every guide in this repository from the same single
+source of truth as the published Word/PDF files: the per-chapter JSON under docs/<guide>/chapters/*.json,
+plus docs/CHANGELOG.md. Copy this file to docs/build_reader.py — nothing in it is project-specific:
+
+  * Guides are FOUND, not listed: every docs/<folder>/chapters/ with JSON chapters is a guide. Order:
+    Installation Guide, User Manual, Programming Guide, then any other guides alphabetically, Change Log
+    last. A guide's title comes from its folder name ("digital-modes-guide" -> "Digital Modes Guide").
+  * The project name comes from docs/published/<Project>_User_Manual.* (else the repository folder name).
+  * Optional docs/reader.json overrides either: {"project": "My App", "titles": {"folder": "Title"}}.
+  * A guide whose PDF exists in docs/published/ gets a "PDF" download link (PDFs stay optional).
+  * House style "Look B" (navy #1F3A5F, gold #D9A521, Segoe UI) — the same values as the Word guides.
+
+The output is a self-contained index.html (content, CSS, JS and figures inlined) plus a small PWA wrapper
+(manifest, service worker, icon) so a phone or tablet can add it to the home screen and read offline.
 
 Run:
-    python docs/build_reader.py            # writes docs/reader/{index.html,...}
-    python docs/build_reader.py --out DIR  # write to a different directory
+    python docs/build_reader.py            # writes docs/reader/
+    python docs/build_reader.py --out DIR  # write somewhere else
 
-The reader is a BUILD OUTPUT (docs/reader/ is git-ignored). CI builds it fresh and deploys
-it to GitHub Pages; nothing about it is committed, so it can never drift from the source.
+docs/reader/ is a BUILD OUTPUT: git-ignore it. CI (templates/pages.yml) builds it fresh on every push to
+main and deploys it to GitHub Pages, so the web manual is always current and can never drift.
+Pure Python standard library — no pip installs.
 """
 import os
 import re
@@ -25,6 +33,7 @@ import json
 import html
 import base64
 import hashlib
+import shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -33,13 +42,57 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # tiny script so the reader stays a single self-contained, offline file. { sha1hex: b64png }.
 IMG_MAP = {}
 
-# (folder under docs/, human title, short tag for ids)
-GUIDES = [
-    ("user-manual", "User Manual", "um"),
-    ("programming-guide", "Programming Guide", "pg"),
-    ("installation-guide", "Installation Guide", "ig"),
-    ("digital-modes-guide", "Digital Modes Guide", "dm"),
-]
+CORE_ORDER = ["installation-guide", "user-manual", "programming-guide"]
+
+
+def _config():
+    path = os.path.join(HERE, "reader.json")
+    if os.path.isfile(path):
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    return {}
+
+
+CONFIG = _config()
+
+
+def _title_from_folder(folder):
+    return " ".join(w.capitalize() for w in re.split(r"[-_]+", folder) if w)
+
+
+def discover_guides():
+    """[(folder, title, tag)] for every docs/<folder>/chapters/*.json, in house order."""
+    folders = sorted(d for d in os.listdir(HERE)
+                     if glob.glob(os.path.join(HERE, d, "chapters", "*.json")))
+    folders.sort(key=lambda d: (CORE_ORDER.index(d) if d in CORE_ORDER else len(CORE_ORDER), d))
+    titles = CONFIG.get("titles", {})
+    return [(d, titles.get(d, _title_from_folder(d)), f"g{i + 1}") for i, d in enumerate(folders)]
+
+
+def project_name():
+    if CONFIG.get("project"):
+        return CONFIG["project"]
+    for path in glob.glob(os.path.join(HERE, "published", "*_User_Manual.*")):
+        return os.path.basename(path).split("_User_Manual")[0]
+    return os.path.basename(os.path.dirname(HERE))
+
+
+def _norm(s):
+    return re.sub(r"[^a-z0-9]", "", s.lower())
+
+
+def find_pdf(title):
+    """The guide's PDF in docs/published/, matched by title ("User Manual" -> *_User_Manual.pdf)."""
+    want = _norm(title)
+    for path in sorted(glob.glob(os.path.join(HERE, "published", "*.pdf"))):
+        if _norm(os.path.splitext(os.path.basename(path))[0]).endswith(want):
+            return path
+    return None
+
+
+GUIDES = discover_guides()
+PROJECT = project_name()
+PDFS = {}   # tag -> source path of that guide's PDF (copied to <out>/pdf/ by main)
 
 
 # ───────────────────────── inline markdown → HTML ─────────────────────────
@@ -209,6 +262,9 @@ def build():
             search.append({"id": cid, "guide": title, "title": f"{number}. {ctitle}",
                            "text": _plain(ctitle) + " " + text})
         guides.append({"slug": folder, "title": title, "tag": tag, "chapters": items})
+        pdf = find_pdf(title)
+        if pdf:
+            PDFS[tag] = pdf
 
     # Change Log as a final guide with a single section.
     cl_html, cl_text = render_changelog()
@@ -217,12 +273,21 @@ def build():
                        "chapters": [{"id": "cl-1", "number": 1, "title": "Change Log",
                                      "html": '<h1>Change Log</h1>' + cl_html}]})
         search.append({"id": "cl-1", "guide": "Change Log", "title": "Change Log", "text": cl_text})
+        pdf = find_pdf("Changelog") or find_pdf("Change Log")
+        if pdf:
+            PDFS["cl"] = pdf
 
     nav = []
     content = []
     for g in guides:
-        nav.append(f'<div class="nav-guide"><button class="nav-guide-h" data-guide="{g["tag"]}">'
-                   f'{html.escape(g["title"])}</button><ul class="nav-list" data-guide="{g["tag"]}">')
+        pdf_link = ""
+        if g["tag"] in PDFS:
+            name = os.path.basename(PDFS[g["tag"]])
+            pdf_link = (f'<a class="nav-pdf" href="pdf/{html.escape(name, quote=True)}" download '
+                        f'title="Download the printable PDF of the {html.escape(g["title"])}">PDF</a>')
+        nav.append(f'<div class="nav-guide"><div class="nav-guide-row"><button class="nav-guide-h" '
+                   f'data-guide="{g["tag"]}">{html.escape(g["title"])}</button>{pdf_link}</div>'
+                   f'<ul class="nav-list" data-guide="{g["tag"]}">')
         for c in g["chapters"]:
             nav.append(f'<li><a href="#{c["id"]}">{c["number"]}. {html.escape(c["title"])}</a></li>')
         nav.append("</ul></div>")
@@ -236,6 +301,7 @@ def build():
     search_json = json.dumps(search, ensure_ascii=False)
 
     page = (_TEMPLATE
+            .replace("__PROJECT__", html.escape(PROJECT))
             .replace("/*NAV*/", "\n".join(nav))
             .replace("/*CONTENT*/", "\n".join(content))
             .replace("/*SEARCH_DATA*/", search_json)
@@ -267,38 +333,38 @@ _TEMPLATE = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>IcomRigControl Manuals</title>
+<title>__PROJECT__ Manuals</title>
 <link rel="manifest" href="manifest.webmanifest">
 <!-- Deliberately NOT apple-mobile-web-app-capable: launching the home-screen icon inside a
      standalone web app gives iOS no Share/Print button, so printing is impossible there. Opening
      in Safari keeps the Share -> Print button available. Reading and offline still work. -->
-<meta name="apple-mobile-web-app-title" content="IcomRigControl">
-<meta name="theme-color" content="#14213d">
+<meta name="apple-mobile-web-app-title" content="__PROJECT__">
+<meta name="theme-color" content="#1F3A5F">
 <link rel="apple-touch-icon" href="icon.svg">
 <link rel="icon" href="icon.svg">
 <style>
 :root{
-  --navy:#14213d; --gold:#c8a84b; --bg:#ffffff; --fg:#1a1f2b;
-  --muted:#5a6473; --line:#e2e6ec; --side:#f5f7fa; --accent:#1f4e79; --code:#f0f2f5;
-  --callout:#f7f4e9; --calloutline:#c8a84b;
+  --navy:#1F3A5F; --gold:#D9A521; --bg:#ffffff; --fg:#222B38;
+  --muted:#64748B; --line:#e2e6ec; --side:#EAF0F6; --accent:#2E6DA4; --code:#f0f2f5;
+  --callout:#f7f4e9; --calloutline:#D9A521;
 }
 @media (prefers-color-scheme: dark){
   :root{ --bg:#14181f; --fg:#e6e9ee; --muted:#9aa4b2; --line:#2a313c; --side:#1b212b;
-         --accent:#7fb0e0; --code:#1e242e; --callout:#232017; --calloutline:#c8a84b; }
+         --accent:#7fb0e0; --code:#1e242e; --callout:#232017; --calloutline:#D9A521; }
 }
-html[data-theme="light"]{ --bg:#ffffff; --fg:#1a1f2b; --muted:#5a6473; --line:#e2e6ec; --side:#f5f7fa; --accent:#1f4e79; --code:#f0f2f5; --callout:#f7f4e9; }
+html[data-theme="light"]{ --bg:#ffffff; --fg:#222B38; --muted:#64748B; --line:#e2e6ec; --side:#EAF0F6; --accent:#2E6DA4; --code:#f0f2f5; --callout:#f7f4e9; }
 html[data-theme="dark"]{ --bg:#14181f; --fg:#e6e9ee; --muted:#9aa4b2; --line:#2a313c; --side:#1b212b; --accent:#7fb0e0; --code:#1e242e; --callout:#232017; }
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+body{margin:0;font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
      color:var(--fg);background:var(--bg);line-height:1.55;font-size:17px}
 header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;align-items:center;
        gap:12px;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top))}
 header .title{font-weight:700;font-size:17px;color:#fff;white-space:nowrap}
 header .title b{color:var(--gold)}
-#search{flex:1;min-width:0;padding:9px 12px;border-radius:8px;border:1px solid #2d3a57;background:#0f1830;
+#search{flex:1;min-width:0;padding:9px 12px;border-radius:8px;border:1px solid #2E4A70;background:#17314F;
         color:#fff;font-size:16px}
 #search::placeholder{color:#9fb0cf}
-header button.icon{background:#24324f;color:#fff;border:0;border-radius:8px;padding:9px 12px;font-size:15px;cursor:pointer}
+header button.icon{background:#2A4A72;color:#fff;border:0;border-radius:8px;padding:9px 12px;font-size:15px;cursor:pointer}
 #menuBtn{display:none}
 .layout{display:flex;align-items:flex-start}
 #sidebar{width:320px;flex:0 0 320px;background:var(--side);border-right:1px solid var(--line);
@@ -310,7 +376,7 @@ header button.icon{background:#24324f;color:#fff;border:0;border-radius:8px;padd
 .nav-list li a{display:block;padding:5px 16px 5px 24px;color:var(--fg);text-decoration:none;font-size:14.5px;
                border-left:3px solid transparent}
 .nav-list li a:hover{background:rgba(127,127,127,.12)}
-.nav-list li a.active{border-left-color:var(--gold);background:rgba(200,168,75,.14);font-weight:600}
+.nav-list li a.active{border-left-color:var(--gold);background:rgba(217,165,33,.14);font-weight:600}
 main{flex:1;min-width:0;max-width:860px;margin:0 auto;padding:24px 28px 120px}
 .chapter{scroll-margin-top:70px;border-bottom:1px solid var(--line);padding-bottom:30px;margin-bottom:10px}
 .chapter-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
@@ -331,11 +397,23 @@ pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow:auto}
 pre code{background:none;padding:0}
 table{border-collapse:collapse;width:100%;margin:.8em 0;font-size:15px}
 th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
-th{background:rgba(200,168,75,.16)}
+th{background:rgba(217,165,33,.16)}
 .callout{background:var(--callout);border-left:4px solid var(--calloutline);border-radius:0 8px 8px 0;
          padding:10px 14px;margin:.8em 0}
 .callout-label{font-weight:700;color:var(--accent)}
-.callout-important{border-left-color:#c0392b}.callout-warning{border-left-color:#d08700}
+/* Look B callouts — the same fill / border / label colors as the Word guides (style.py). */
+.callout-note{background:#E7F0FA;border-left-color:#2E6DA4}.callout-note .callout-label{color:#1F3A5F}
+.callout-tip{background:#E8F5E9;border-left-color:#43A047}.callout-tip .callout-label{color:#2E7D32}
+.callout-important{background:#FFF4CC;border-left-color:#E0A800}.callout-important .callout-label{color:#8A6D00}
+.callout-warning{background:#FDECEA;border-left-color:#D9534F}.callout-warning .callout-label{color:#A32A2A}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .callout-note,html:not([data-theme="light"]) .callout-tip,
+  html:not([data-theme="light"]) .callout-important,html:not([data-theme="light"]) .callout-warning{background:var(--callout)}
+  html:not([data-theme="light"]) .callout .callout-label{color:var(--accent)}}
+html[data-theme="dark"] .callout{background:var(--callout)}html[data-theme="dark"] .callout .callout-label{color:var(--accent)}
+.nav-guide-row{display:flex;align-items:center;justify-content:space-between;padding-right:12px}
+.nav-pdf{font-size:12px;font-weight:600;color:var(--accent);text-decoration:none;border:1px solid var(--line);
+         border-radius:6px;padding:2px 7px;white-space:nowrap}
+.nav-pdf:hover{border-color:var(--accent)}
 .figure{background:var(--side);border:1px dashed var(--line);border-radius:8px;padding:14px;color:var(--muted);
         font-style:italic;margin:.8em 0;font-size:14.5px}
 figure{margin:.8em 0}figure img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
@@ -389,7 +467,7 @@ body.single-print .chapter.print-target{display:block}
 <body>
 <header>
   <button class="icon" id="menuBtn" aria-label="Menu" onclick="toggleNav()">&#9776;</button>
-  <span class="title">Icom<b>RigControl</b> Manuals</span>
+  <span class="title">__PROJECT__ <b>Manuals</b></span>
   <input id="search" type="search" placeholder="Search all guides&#8230;" autocomplete="off" spellcheck="false">
   <button class="icon" id="themeBtn" aria-label="Theme" onclick="toggleTheme()">&#9728;</button>
 </header>
@@ -412,9 +490,9 @@ function toggleTheme(){
   const cur=h.getAttribute('data-theme')|| (matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
   const next=cur==='dark'?'light':'dark';
   h.setAttribute('data-theme',next);
-  try{localStorage.setItem('irc-theme',next)}catch(e){}
+  try{localStorage.setItem('manuals-theme',next)}catch(e){}
 }
-(function(){try{const t=localStorage.getItem('irc-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();
+(function(){try{const t=localStorage.getItem('manuals-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();
 // ----- mobile nav -----
 function toggleNav(force){
   const s=document.getElementById('sidebar'),b=document.getElementById('backdrop');
@@ -532,15 +610,15 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
 """
 
 _MANIFEST = """{
-  "name": "IcomRigControl Manuals",
-  "short_name": "IRC Manuals",
-  "description": "All IcomRigControl guides in one offline, searchable reader.",
+  "name": "__PROJECT__ Manuals",
+  "short_name": "__PROJECT__",
+  "description": "All __PROJECT__ guides in one offline, searchable reader.",
   "start_url": ".",
   "scope": ".",
   "display": "browser",
   "orientation": "any",
-  "background_color": "#14213d",
-  "theme_color": "#14213d",
+  "background_color": "#1F3A5F",
+  "theme_color": "#1F3A5F",
   "icons": [
     { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
@@ -549,22 +627,22 @@ _MANIFEST = """{
 
 # Simple, dependency-free navy+gold "book + signal" icon.
 _ICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="96" fill="#14213d"/>
-<rect x="150" y="120" width="220" height="272" rx="14" fill="#f5f7fa"/>
-<rect x="150" y="120" width="34" height="272" rx="14" fill="#c8a84b"/>
-<rect x="208" y="168" width="130" height="16" rx="8" fill="#14213d"/>
-<rect x="208" y="206" width="130" height="12" rx="6" fill="#5a6473"/>
-<rect x="208" y="236" width="104" height="12" rx="6" fill="#5a6473"/>
-<rect x="208" y="266" width="130" height="12" rx="6" fill="#5a6473"/>
-<g fill="none" stroke="#c8a84b" stroke-width="13" stroke-linecap="round">
+<rect width="512" height="512" rx="96" fill="#1F3A5F"/>
+<rect x="150" y="120" width="220" height="272" rx="14" fill="#EAF0F6"/>
+<rect x="150" y="120" width="34" height="272" rx="14" fill="#D9A521"/>
+<rect x="208" y="168" width="130" height="16" rx="8" fill="#1F3A5F"/>
+<rect x="208" y="206" width="130" height="12" rx="6" fill="#64748B"/>
+<rect x="208" y="236" width="104" height="12" rx="6" fill="#64748B"/>
+<rect x="208" y="266" width="130" height="12" rx="6" fill="#64748B"/>
+<g fill="none" stroke="#D9A521" stroke-width="13" stroke-linecap="round">
 <path d="M300 300 q28 28 0 56"/><path d="M324 282 q52 46 0 92"/>
 </g>
-<circle cx="292" cy="328" r="11" fill="#c8a84b"/>
+<circle cx="292" cy="328" r="11" fill="#D9A521"/>
 </svg>
 """
 
-_SW = """// Offline cache for the IcomRigControl Manuals reader.
-const CACHE='irc-manuals-v1';
+_SW = """// Offline cache for the __PROJECT__ Manuals reader.
+const CACHE='__SLUG__-manuals-v1';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',e=>{self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).catch(()=>{}));});
@@ -589,13 +667,18 @@ def main():
     with open(os.path.join(out, "index.html"), "w", encoding="utf-8", newline="\n") as f:
         f.write(page)
     with open(os.path.join(out, "manifest.webmanifest"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(_MANIFEST)
+        f.write(_MANIFEST.replace("__PROJECT__", PROJECT))
     with open(os.path.join(out, "icon.svg"), "w", encoding="utf-8", newline="\n") as f:
         f.write(_ICON)
     with open(os.path.join(out, "service-worker.js"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(_SW)
+        f.write(_SW.replace("__PROJECT__", PROJECT).replace("__SLUG__", re.sub(r"[^a-z0-9]+", "-", PROJECT.lower())))
+    if PDFS:
+        os.makedirs(os.path.join(out, "pdf"), exist_ok=True)
+        for src_pdf in PDFS.values():
+            shutil.copyfile(src_pdf, os.path.join(out, "pdf", os.path.basename(src_pdf)))
     size = os.path.getsize(os.path.join(out, "index.html"))
-    print(f"OK — reader written to {out}  (index.html {size//1024} KB)")
+    print(f"OK — {PROJECT} reader written to {out}  (index.html {size//1024} KB, "
+          f"{len(GUIDES)} guides, {len(PDFS)} PDF download(s))")
 
 
 if __name__ == "__main__":

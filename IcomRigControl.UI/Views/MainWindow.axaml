@@ -157,6 +157,18 @@
                               IsVisible="{Binding IsIc705}"/>
                     <MenuItem Header="Settings" Command="{Binding OpenSettingsCommand}"/>
                 </MenuItem>
+                <!-- HELP (KE4CON Engineering Standard 1.3.1: every program has a visible Help menu with User
+                     Manual (online), What's new and About, in that order). HelpMenuTests fails the build
+                     if it or its entries go missing. -->
+                <MenuItem x:Name="HelpMenu" Header="HELP">
+                    <MenuItem Header="User Manual (online)" Command="{Binding OpenManualCommand}"
+                              ToolTip.Tip="Opens every IcomRigControl guide in your web browser: always the current version, searchable, with PDFs to download."/>
+                    <MenuItem Header="What's new" Command="{Binding OpenWhatsNewCommand}"
+                              ToolTip.Tip="Opens the Change Log in your web browser."/>
+                    <Separator/>
+                    <MenuItem Header="About IcomRigControl" Command="{Binding OpenAboutCommand}"
+                              ToolTip.Tip="Version, copyright and license."/>
+                </MenuItem>
             </Menu>
             </Border>
 

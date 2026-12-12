@@ -8,6 +8,16 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-12
 
+### CLAUDE.md no longer repeats the engineering standard
+
+About 220 lines of CLAUDE.md were general rules that now live in the KE4CON Engineering Standard
+(`standards/`): the Avalonia and .NET version decisions, the platform construction-site lesson, the
+C#/Avalonia coding rules, test-timing rules, paste/editor safety, most of "What NOT to do", the session
+checklist, and an older copy of the documentation standards. They are replaced by short pointers to the
+standard, so the two can never disagree. Every IcomRigControl-specific rule — and every rule stricter than
+the standard (local-only UDP, never-throwing lookups, TQSL signing, HRD schema checks, the CivTcpServer
+token, Remote Audio as its own phase) — stays word for word. Nothing in the app changed.
+
 ### Adoption audit against the KE4CON Engineering Standard — findings ledger filled in
 
 The project was compared with every part of the engineering standard, and the gaps are now listed in

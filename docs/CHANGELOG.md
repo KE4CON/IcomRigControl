@@ -8,6 +8,15 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-12
 
+### CLAUDE.md trimmed to the rules; the build history has its own file
+
+CLAUDE.md, the instructions file the AI assistant reads at the start of every session, had grown to about
+2,200 lines, most of it the story of how each feature was built. That story moved, word for word, to
+`docs/internal/planning/BUILD_HISTORY.md`; the Version 2 list and parked ideas moved to
+`docs/internal/planning/BACKLOG.md`. CLAUDE.md is now about 600 lines: a one-line status for every feature,
+the rules that still apply, what still needs testing on real radios, and the decisions made today. Nothing
+in the program changed.
+
 ### Settings and passwords move out of Documents
 
 Your settings used to be in **Documents → IcomRigControl\settings.json**, passwords included. Documents is

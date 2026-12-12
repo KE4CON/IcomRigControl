@@ -8,6 +8,14 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-12
 
+### Package list complete, an unused package removed, and a security pin now tested
+
+CLAUDE.md now lists every package the app uses, with its version (System.IO.Ports and the test packages
+were missing). `Avalonia.Controls.DataGrid` was referenced but never used, so it is removed — one less
+download and nothing to break. A new test fails if the app ever loads a native SQLite older than 3.50.2,
+which would bring back security issue CVE-2025-6965. A stray empty file named `0` that was committed by
+accident is deleted. Nothing the user sees changed.
+
 ### Every pull request is now built and tested on Windows, macOS and Linux
 
 The automatic checks used to build and test on Linux only. They now run on all three systems the app

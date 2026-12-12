@@ -53,11 +53,12 @@ in small pull requests, one topic each; items marked **(owner)** need Jim's deci
 - ☐ No package smoke-test job in CI.
 - ☐ `python docs/build_all.py --check` rewrites every published .docx and leaves them changed (the
   standard's `templates/build_all.py` restores what a check touched).
-- ☐ Packages not listed in CLAUDE.md (P15): System.IO.Ports, AvaloniaUI.DiagnosticsSupport,
+- ☑ Packages not listed in CLAUDE.md (P15): System.IO.Ports, AvaloniaUI.DiagnosticsSupport,
   Avalonia.Controls.DataGrid, xunit, xunit.runner.visualstudio, Microsoft.NET.Test.Sdk, coverlet.collector;
-  some listed without versions. `Avalonia.Controls.DataGrid` is referenced but unused.
-- ☐ No test asserts the loaded native SQLite version (STACK-DOTNET).
-- ☐ A stray empty file `0` was committed in #166.
+  some listed without versions. `Avalonia.Controls.DataGrid` is referenced but unused. — Fixed: all listed
+  with versions; DataGrid reference removed.
+- ☑ No test asserts the loaded native SQLite version (STACK-DOTNET). — Test: `NativeSqliteVersionTests`.
+- ☑ A stray empty file `0` was committed in #166. — Deleted.
 - ☐ House style: the Warning callout in `docs/docs_generators/style.py` (`F5B7B1·B00020·7A0012`) differs from
   the model `style.py` (`FDECEA·D9534F·A32A2A`). The model wins.
 - ☐ No highlighting of acronym, symbol or reference-code definitions in the guides (DOCUMENTATION).

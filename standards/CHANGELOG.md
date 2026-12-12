@@ -5,6 +5,45 @@ why, and the pull request.
 
 ---
 
+## 1.3.1 — 2026-12-12
+
+### A visible Help menu in every program, with a test so it is never forgotten (patch — rule clarified)
+
+- **DOCUMENTATION.md ("Manuals on the web"), ESSENTIALS, QA.md:** 1.3.0 asked for "Help → User Manual
+  (online)" without saying where or what else. Now every program with a window has a visible **Help** menu
+  (or a **Help ▾** button when there is no menu bar) with three entries in a fixed order — User Manual
+  (online), What's new, About — the addresses as named constants, a private project pointing at its local
+  manual instead, and a **Help menu test** in every program that fails the build if any of it goes missing
+  (QA.md). The release checklist opens Help → User Manual and What's new. First done in SDS Studio
+  (2026-12-12, its PR #9), at the owner's request that it be automatic "so that we don't forget it".
+
+## 1.3.0 — 2026-12-12
+
+### Manuals on the web; one PR at a time; settings folders per OS (minor — new rules and templates)
+
+- **Manuals on the web** (DOCUMENTATION.md, new section; ESSENTIALS; WORKFLOW §5 manifest row): the guides
+  run to hundreds of pages, so every project whose manuals are public also publishes them as one
+  always-current web page on GitHub Pages, readable on a computer, phone or tablet, with the PDFs as an
+  optional download. New templates: `templates/build_reader.py` (generalized from IcomRigControl's reader,
+  which has run on Pages since 2026-12; it now finds every guide by itself — projects differ in how many
+  guides they have — orders Installation, User Manual, Programming, other guides alphabetically, Change Log
+  last, links each guide's PDF, and uses Look B) and `templates/pages.yml`. Checked on SDS Studio (3 guides,
+  3 PDFs) and IcomRigControl (4 guides + Change Log, 5 PDFs), on desktop and phone widths. Programs with
+  published manuals get Help → User Manual (online). Private-code projects with public manuals publish
+  through a shared public manuals repository; private projects publish nothing.
+- **One open PR per repository at a time; merge commits only; branches deleted automatically** (WORKFLOW §3,
+  ESSENTIALS): four PRs opened together in IcomRigControl each conflicted as the previous one merged (the
+  changelog, its Word file and the regenerated guides). The merge button had also drifted to "Squash" —
+  GitHub remembers the last method used — so repositories now allow merge commits only, set for every
+  repository with one PowerShell line (in WORKFLOW §3).
+- **App-data folder per operating system** (STACK-DOTNET.md): `SpecialFolder.ApplicationData` is
+  `~/Library/Application Support` on macOS, not `~/.config` (Microsoft Learn; found while moving
+  IcomRigControl's settings, 2026-12-12). Plus owner-only `secrets.json` and the move-from-an-old-location
+  pattern.
+- **Project register** (ADOPTION.md): SDS Studio, AI-Server, HSEEP-Exercise-Planner and the new
+  Kestrel-Transceiver are public; Kestrel-Archive (private) keeps the original history; EMS-Guidelines keeps
+  private code with public manuals; IcomRigControl's adoption audit fixes are recorded.
+
 ## 1.2.2 — 2026-12-12
 
 ### Every project registered under the standard (patch — no rule changed)

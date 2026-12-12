@@ -37,6 +37,13 @@ None yet.
 
 ## Sessions
 
+### 2026-12-12 — Web manual on the standard's template; HELP menu (standard 1.3.1)
+- ☑ The web reader had its own hard-coded guide list and older colors (`#14213d`/`#c8a84b`, not Look B), and
+  no PDF downloads. — Replaced by the standard's `templates/build_reader.py` + `pages.yml`, unchanged.
+- ☑ No Help menu and no About window (standard 1.3.1). — HELP menu (User Manual (online), What's new,
+  About IcomRigControl) + `AboutWindow`; addresses in `AppInfo`. Test: `HelpMenuTests` (4). The menu was not
+  clicked in a running app here — see the test checklist.
+
 ### 2026-12-12 — Adoption audit: KE4CON Engineering Standard 1.2.2 (M0, M9 against the standard; read-only)
 Scope: the whole repository against every document in `standards/`. Build 0 warnings and 1,639 tests green
 (Linux only). Not covered: Windows/macOS runs, git history (shallow clone), a full M1 code audit. Fixes go

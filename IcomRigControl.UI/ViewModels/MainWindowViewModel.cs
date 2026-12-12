@@ -112,6 +112,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
         // Settings and secrets live in the app-data folder (moved there from Documents at
         // start-up by App.OnFrameworkInitializationCompleted).
         _settingsService = new SettingsService(AppPaths.SettingsFile);
+        HelpLinks.Failed += message => Dispatcher.UIThread.Post(() => { if (Panel is not null) Panel.StatusMessage = message; });
         var settings = _settingsService.Load();
 
         // Full DXCC coverage: if a cty.dat country file was imported before, reload it
@@ -1098,6 +1099,19 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
         };
         loggerWindow.Show();
     }
+
+    // ── HELP menu (KE4CON Engineering Standard 1.3.1) ──
+    /// <summary>HELP → User Manual (online): the always-current web manual in the browser.</summary>
+    [RelayCommand]
+    private void OpenManual() => HelpLinks.Open(AppInfo.ManualUrl);
+
+    /// <summary>HELP → What's new: the Change Log section of the web manual.</summary>
+    [RelayCommand]
+    private void OpenWhatsNew() => HelpLinks.Open(AppInfo.WhatsNewUrl);
+
+    /// <summary>HELP → About IcomRigControl: version, copyright and license.</summary>
+    [RelayCommand]
+    private void OpenAbout() => new Views.AboutWindow().Show();
 
     [RelayCommand]
     private void OpenSettings()

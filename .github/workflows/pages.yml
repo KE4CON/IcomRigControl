@@ -1,17 +1,16 @@
-# Publishes the Manuals web reader to GitHub Pages.
+# KE4CON Engineering Standard template — publishes the Manuals web reader to GitHub Pages
+# (DOCUMENTATION.md, "Manuals on the web"). Copy to .github/workflows/pages.yml, with
+# templates/build_reader.py copied to docs/build_reader.py, and git-ignore docs/reader/.
 #
-# The reader (docs/reader/) is generated FRESH from the single source of truth — the
-# per-chapter JSON under docs/<guide>/chapters/*.json plus docs/CHANGELOG.md — on every push
-# to main, so the page an iPad loads is always the current manual. Nothing about the reader is
-# committed to the repo; it is a pure build output, so it can never drift from the source.
+# The reader is generated FRESH from the single source of truth — every docs/<guide>/chapters/*.json
+# plus docs/CHANGELOG.md, and the PDFs in docs/published/ as optional downloads — on every push to
+# main, so the page a phone or tablet loads is always the current manual. Nothing about the reader is
+# committed; it is a pure build output, so it can never drift from the source.
 #
-# ONE-TIME OWNER STEP (cannot be done from code): in the repo on github.com, open
+# ONE-TIME OWNER STEP (cannot be done from code): in the repository on github.com, open
 # Settings -> Pages and set "Source" to "GitHub Actions". After that, every push to main
-# redeploys automatically. The live URL is https://<owner>.github.io/<repo>/.
-#
-# PORTABLE: this workflow + docs/build_reader.py are self-contained (pure Python stdlib, no
-# pip installs). To reuse in another project, copy both files; the generator finds whatever
-# docs/<guide>/chapters/*.json guides exist.
+# redeploys automatically. The live address is https://<owner>.github.io/<repo>/.
+# PUBLIC REPOSITORIES ONLY — a private project's manuals are not published (see DOCUMENTATION.md).
 
 name: Deploy Manuals reader to Pages
 

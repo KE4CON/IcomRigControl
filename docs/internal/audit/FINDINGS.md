@@ -77,8 +77,12 @@ in small pull requests, one topic each; items marked **(owner)** need Jim's deci
 - ☐ Signing account, certificate profile and local signer folder are named in this public repository
   (`release.yml` comments, `build/sign-windows.ps1`). DISTRIBUTION.md: keep them out of public repositories. **(owner)**
 - ☐ The draft-release job runs `if: always()`, so a draft is created even when a build failed. **(owner)**
-- ☐ Web remote can run with an empty token, bound to all interfaces (monitor and tune without a token; transmit
-  is blocked). P9: never run a remote-control server with an empty token. rigctld LAN mode has no token at all. **(owner — behavior change)**
+- ☑ Web remote can run with an empty token, bound to all interfaces (monitor and tune without a token; transmit
+  is blocked). P9: never run a remote-control server with an empty token. — Fixed (Jim, decision A): a token
+  is always required (window, headless, and the server itself). Tests: `Constructor_RefusesBlankToken`,
+  `RejectsWebSocket_WhenTokenIsMissing_AndIgnoresItsCommands`, `GenerateToken_IsThreeGroupsOfFourUnambiguousCharacters_AndVaries`.
+- ◐ rigctld LAN mode has no token at all. Accepted exception to P9, recorded in CLAUDE.md: the Hamlib protocol
+  cannot carry a password; loopback by default, LAN only by explicit opt-in with a warning.
 - ☐ Settings and secrets (QRZ password, Club Log key, MQTT password, remote tokens) are in `settings.json` under
   Documents, which OneDrive/iCloud can sync. Standard: the per-user app-data folder, secrets in a separate file. **(owner — behavior change)**
 - ☐ IC-7300MK2 is claimed as supported but not owned yet (P3). Record it as an explicit decision. **(owner)**

@@ -18,9 +18,11 @@
             <StackPanel Orientation="Horizontal" Spacing="8">
                 <TextBlock Text="Port:" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center"/>
                 <TextBox Text="{Binding Port}" Width="80" IsEnabled="{Binding !IsRunning}"/>
-                <TextBlock Text="Access token (optional):" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                <TextBlock Text="Access token:" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center" Margin="10,0,0,0"/>
                 <TextBox Text="{Binding Token}" Width="150" IsEnabled="{Binding !IsRunning}"
-                         PlaceholderText="leave blank = none"/>
+                         PlaceholderText="required"/>
+                <Button Content="New token" Command="{Binding NewTokenCommand}" IsEnabled="{Binding !IsRunning}"
+                        ToolTip.Tip="Makes a random token that is easy to type on a phone."/>
             </StackPanel>
             <ToggleButton IsChecked="{Binding UseHttps}" Content="Use HTTPS (needed to Talk from a phone)"
                           IsEnabled="{Binding !IsRunning}" HorizontalAlignment="Left"
@@ -80,7 +82,7 @@
                 </ItemsControl>
                 <TextBlock Text="Keep this window open while operating remotely — closing it stops the server."
                            Foreground="{DynamicResource ThemeSubtext}" FontSize="11" TextWrapping="Wrap" Margin="0,6,0,0"/>
-                <TextBlock Text="Security: this is an unencrypted (HTTP) link. Use it only on a network you trust or over a VPN, and set an access token."
+                <TextBlock Text="Security: this is an unencrypted (HTTP) link. Use it only on a network you trust or over a VPN. The access token is always required."
                            Foreground="{DynamicResource ThemeAccentText}" FontSize="11" TextWrapping="Wrap"/>
             </StackPanel>
         </Border>

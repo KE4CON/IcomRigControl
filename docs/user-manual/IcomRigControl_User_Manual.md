@@ -6469,7 +6469,7 @@ The next chapter covers the phone/tablet web remote — operating the radio from
 
 *Operate the radio from any phone or tablet browser — nothing to install, just open a web page.*
 
-> **In a nutshell** — The web remote turns IcomRigControl into a little web server, so any phone or tablet on the same network can control the radio from its browser with **nothing to install**. Open the **Phone / Tablet** window, pick a **port**, optionally set an **access token**, and click **Start**. The window shows you a web address like http://192.168.1.50:8080 — open it on your phone and you get live frequency, mode, meters, a waterfall you can tap to tune, live receive audio, and (over HTTPS) push-to-talk. It's beyond what RS-BA1 offers, which needs its own app on the client.
+> **In a nutshell** — The web remote turns IcomRigControl into a little web server, so any phone or tablet on the same network can control the radio from its browser with **nothing to install**. Open the **Phone / Tablet** window, pick a **port**, set an **access token** (or click **New token** to have one made for you), and click **Start**. The window shows you a web address like http://192.168.1.50:8080 — open it on your phone and you get live frequency, mode, meters, a waterfall you can tap to tune, live receive audio, and (over HTTPS) push-to-talk. It's beyond what RS-BA1 offers, which needs its own app on the client.
 
 
 ## What the Web Remote Is
@@ -6498,7 +6498,7 @@ On the dashboard, click **Phone / Tablet**. A window titled **Phone / Tablet Rem
 | Setting | What it does |
 | --- | --- |
 | Port | The network port the web page is served on (the default is 8080). Your phone's URL will end in this number. Change it only if 8080 is in use. |
-| Access token (optional) | A password-like code that must be present in the URL to connect. Leave blank for none; set one to keep others on your network from controlling the radio. |
+| Access token | A password-like code the phone or tablet must give before it can see or control anything. **Required** — the server will not start with the box empty. Click **New token** next to the box to make a random one that is easy to type on a phone (three groups of four letters and numbers, like k7dm-x3qa-9fwe). |
 | Use HTTPS | Serves the page encrypted, with a self-signed certificate. Required for the phone's microphone (push-to-talk). Browsers show a one-time security warning you accept. |
 
 The port, token, and HTTPS choice can only be changed while the server is stopped — set them first, then Start.
@@ -6506,7 +6506,7 @@ The port, token, and HTTPS choice can only be changed while the server is stoppe
 
 ## Starting the Server
 
-1. Set the **Port** (8080 is fine for most people), and a **token** if you want access control.
+1. Set the **Port** (8080 is fine for most people), and an **access token** — type one, or click **New token**. If the box is empty, Start shows 'Set an access token first (or click New token).' and does nothing else.
 2. Decide on **Use HTTPS** — leave it off for listen-and-control only; turn it on if you want to talk from the phone (see below).
 3. Click **Start**. The status line confirms the server is running, and the list of URLs fills in.
 4. Leave this window open — closing it stops the server.
@@ -6550,7 +6550,7 @@ With HTTPS on, the server makes its own security certificate (a 'self-signed' on
 
 The web remote gives real control of your transmitter, so treat access to it seriously:
 
-- **Set an access token.** Without one, anyone who can reach the address on your network can operate the radio. The token is a simple shared secret in the URL — use a non-obvious one.
+- **Keep the access token private.** The program always requires one, so a stranger who finds the address cannot operate the radio without it. The token is a simple shared secret in the URL — use a non-obvious one, or let **New token** make one.
 - **Plain HTTP is unencrypted.** The window's own note warns of this: use HTTP only on a network you trust, or over a VPN. HTTPS encrypts the link (though with a self-signed certificate, so the browser flags the issuer).
 - **Don't expose it to the open internet** without a VPN or other protection. For remote-from-afar use, a VPN into your home network is the safe way — then open the LAN address as if you were home.
 
@@ -6559,7 +6559,7 @@ The web remote gives real control of your transmitter, so treat access to it ser
 
 ## Running It on the Headless Pi
 
-For an always-available web remote, run it from the headless server on the Raspberry Pi at the radio, instead of from the desktop window. Start the headless server with a web port (`--webport <port>`), optionally a web token (`--webtoken <token>`), and `--webhttps` for HTTPS. The Pi then serves the same phone page continuously, with no desktop app running and nothing to keep open.
+For an always-available web remote, run it from the headless server on the Raspberry Pi at the radio, instead of from the desktop window. Start the headless server with a web port (`--webport <port>`), a web token (`--webtoken <token>`, required — without it the server prints an error with a suggested token and does not start), and `--webhttps` for HTTPS. The Pi then serves the same phone page continuously, with no desktop app running and nothing to keep open.
 
 > **On the Pi, web mode owns the radio's serial port.** — When the Pi serves the web remote, that mode polls and therefore owns the radio's CI-V serial port — so on one Pi you run either the web remote (--webport) or the raw remote-control relay (--tcpport), not both on the same radio at once. Pick the one you need. (Running both would require a future CI-V multiplexer.)
 

@@ -26,13 +26,17 @@ public static class HeadlessServer
         bool webMode = !string.IsNullOrWhiteSpace(GetArgValue(args, "--webport"));
         bool rigMode = !string.IsNullOrWhiteSpace(GetArgValue(args, "--rigctldport"));
 
-        // Raw-relay mode needs --tcpport + --token; web mode (--webport) and rig-server
-        // mode (--rigctldport) do not.
-        if (string.IsNullOrWhiteSpace(serialPort) ||
+        // Raw-relay mode needs --tcpport + --token; web mode (--webport) needs a token
+        // (--webtoken, or --token) — it never runs open (KE4CON standard P9, fail closed);
+        // rig-server mode (--rigctldport) has no token (the Hamlib protocol has none).
+        bool webTokenMissing = webMode && string.IsNullOrWhiteSpace(GetArgValue(args, "--webtoken") ?? authToken);
+        if (webTokenMissing)
+            Console.WriteLine($"ERROR: the web remote needs an access token. Add --webtoken <token>, for example --webtoken {WebRemoteServer.GenerateToken()}");
+        if (string.IsNullOrWhiteSpace(serialPort) || webTokenMissing ||
             (!webMode && !rigMode && (string.IsNullOrWhiteSpace(tcpPortStr) || string.IsNullOrWhiteSpace(authToken))))
         {
             Console.WriteLine("Usage (raw CI-V relay): IcomRigControl.UI --headless-server --port <comport> --tcpport <port> --token <authtoken> [--model IC7300|IC7300MK2|IC705] [--audioport <udpport> [--audiocapture <alsadev>] [--audioout <alsadev>]]");
-            Console.WriteLine("Usage (phone/tablet web UI): IcomRigControl.UI --headless-server --port <comport> --webport <port> [--webtoken <token>] [--model IC7300|IC7300MK2|IC705]");
+            Console.WriteLine("Usage (phone/tablet web UI): IcomRigControl.UI --headless-server --port <comport> --webport <port> --webtoken <token> [--model IC7300|IC7300MK2|IC705]");
             Console.WriteLine("Usage (Hamlib rig server for WSJT-X/N1MM/etc): IcomRigControl.UI --headless-server --port <comport> --rigctldport <port> [--rigctldlan] [--model IC7300|IC7300MK2|IC705]");
             Console.WriteLine("Example: IcomRigControl.UI --headless-server --port /dev/ttyUSB0 --tcpport 7300 --token mysecret123");
             Console.WriteLine("Web example: IcomRigControl.UI --headless-server --port /dev/ttyUSB0 --webport 8080 --webtoken mysecret123");
@@ -104,7 +108,7 @@ public static class HeadlessServer
                 txOutputFactory: AudioDevices.CreateStreamOutput, txDevice: webTxDevice,
                 useHttps: webHttps);
             webServer.Start();
-            Console.WriteLine($"  Web remote on {webServer.Scheme}://<this-Pi-IP>:{webPort} (token {(string.IsNullOrWhiteSpace(webToken) ? "none" : "set")}{(webHttps ? ", HTTPS self-signed" : "")}).");
+            Console.WriteLine($"  Web remote on {webServer.Scheme}://<this-Pi-IP>:{webPort} (token set{(webHttps ? ", HTTPS self-signed" : "")}).");
             foreach (string url in WebRemoteServer.GetLanUrls(webPort, webServer.Scheme))
                 Console.WriteLine($"    {url}");
             Console.WriteLine("  (Web mode owns the serial port; the raw CI-V TCP relay is not started.)");

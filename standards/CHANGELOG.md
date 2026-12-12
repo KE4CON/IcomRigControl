@@ -5,6 +5,19 @@ why, and the pull request.
 
 ---
 
+## 1.3.2 — 2026-12-12
+
+### Guide pictures: a shot list, one command that retakes them, and retake-with-the-change (patch)
+
+- **DOCUMENTATION.md ("Screenshots"), STACK-DOTNET.md, QA.md, ESSENTIALS:** pictures go stale when a window
+  changes and nobody remembers which. Every picture is now a row in `docs/internal/screenshots/shotlist.json`
+  (AUTO = the program on fixture data, made by a command; LIVE = needs real hardware; PHOTO = hardware or
+  another program's window); one command, `python docs/screenshots/capture.py`, retakes every AUTO picture
+  from the real program; a PR that changes a window retakes its pictures in the same PR; missing pictures
+  show the house placeholder and are listed by the docs check, never blocking. STACK-DOTNET says how for
+  Avalonia (a developer-only `--screenshot` switch, `RenderTargetBitmap`, Xvfb on Linux). Owner request,
+  2026-12-12, after finding that one project's guide pictures were hand-kept and already out of date.
+
 ## 1.3.1 — 2026-12-12
 
 ### A visible Help menu in every program, with a test so it is never forgotten (patch — rule clarified)

@@ -117,6 +117,14 @@ def build_reader():
         sys.exit(1)
 
 
+def screenshot_report():
+    """Missing and owner (PHOTO/LIVE) pictures — information, never a failure (KE4CON Engineering Standard
+    1.3.2, "Screenshots"). Retake the AUTO pictures with docs/screenshots/capture.py (Linux)."""
+    print()
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "screenshots",
+                                                  "capture.py"), "--report"])
+
+
 def main():
     args = set(sys.argv[1:])
     if "--check" in args:
@@ -124,6 +132,7 @@ def main():
     else:
         run_all(skip_pdf="--no-pdf" in args)
         build_reader()
+    screenshot_report()
 
 
 if __name__ == "__main__":

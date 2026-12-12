@@ -8,6 +8,16 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-12
 
+### Manual pictures retaken from the program
+
+89 pictures in the manuals were retaken straight from IcomRigControl, so they show it as it is today —
+including the new HELP menu — in the default color theme a new user sees. A new command,
+`python docs/screenshots/capture.py`, retakes them whenever a window changes, in demo mode and cut off from
+your own logs and settings (it runs on Linux, including WSL on Windows). A list of every picture says which
+ones the command makes and which ones need a photo of the radio or another program; the two labeled
+dashboard figures keep their earlier versions until their labels are re-measured. Also: the engineering
+standard copy is updated to 1.3.2.
+
 ### New HELP menu; the web manual gets the house look and PDF downloads
 
 A **HELP** menu now sits at the right end of the menu bar. **User Manual (online)** opens every

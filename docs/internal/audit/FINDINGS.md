@@ -74,8 +74,11 @@ in small pull requests, one topic each; items marked **(owner)** need Jim's deci
 - ☐ No "Verified on real hardware" / "Unverified on hardware" lists in CLAUDE.md (P5). **(owner: what has been confirmed on which radio, firmware and date)**
 - ☐ Changelog: most headings carry no PR number; no summary of history before 2026-12-03. Phase status lines lack dates/test counts.
 - ☐ Release notes in `release.yml` still say macOS ships unsigned until the Apple secrets are set — signing is set up (DISTRIBUTION.md).
-- ☐ Signing account, certificate profile and local signer folder are named in this public repository
-  (`release.yml` comments, `build/sign-windows.ps1`). DISTRIBUTION.md: keep them out of public repositories. **(owner)**
+- ☑ Signing account, certificate profile and local signer folder are named in this public repository
+  (`release.yml` comments, `build/sign-windows.ps1`). DISTRIBUTION.md: keep them out of public repositories.
+  — Fixed (Jim, decision C): removed from the current files and the Programming Guide; the shim now finds the
+  signer only through `SIGN_SCRIPT` / `SIGNING_DIR` and skips unsigned otherwise. Git history keeps the old
+  names (accepted, as for SDS Studio); none of them is a secret.
 - ☐ The draft-release job runs `if: always()`, so a draft is created even when a build failed. **(owner)**
 - ☐ Web remote can run with an empty token, bound to all interfaces (monitor and tune without a token; transmit
   is blocked). P9: never run a remote-control server with an empty token. rigctld LAN mode has no token at all. **(owner — behavior change)**

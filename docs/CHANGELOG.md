@@ -20,6 +20,15 @@ settings file by itself, checks the copy, deletes the old file and leaves a note
 Your logs, recordings and other data stay in Documents → IcomRigControl. The Backup and Restore window now
 shows both folders and backs up both settings files; older backups still restore correctly.
 
+### Signing details removed from the public files
+
+The signing account name, certificate profile and the folder where the signing script lives on the
+owner's computer were written in comments in `release.yml` and `build/sign-windows.ps1`, and in the
+Programming Guide. None is a secret, but the KE4CON Engineering Standard keeps them out of public
+repositories. They are gone. Local signing now finds the shared signing script only through the
+`SIGN_SCRIPT` (or `SIGNING_DIR`) environment variable; without it, the build warns and produces an
+unsigned program, as before. Releases built on GitHub are signed exactly as before.
+
 ### Warning boxes back to the house colors; the docs check no longer leaves files changed
 
 The red "Warning" boxes in every guide had drifted to a darker red (`F5B7B1` / `B00020`) from the KE4CON

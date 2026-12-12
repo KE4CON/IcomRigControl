@@ -175,12 +175,12 @@
     {"callout": {"kind": "note", "label": "They all persist together safely.", "text": "All of these are saved to the same configuration and survive restarts. Because the Settings window loads-then-modifies (rather than rebuilding from scratch), opening and saving Settings never wipes a value you set in one of these other windows."}},
 
     {"h1": "Where Settings Are Stored"},
-    {"p": "All settings are kept in a single file, **settings.json**, in **Documents → IcomRigControl**. You normally never touch it — the app reads and writes it — but knowing where it is helps for backups (see the Files, Folders & Backups chapter). If the file is missing or damaged, the program simply falls back to sensible defaults rather than failing, so a lost settings file costs you your preferences, not the ability to run."},
+    {"p": "Settings are kept in two files in a private settings folder — on Windows **%APPDATA%\\IcomRigControl**, on a Mac **~/Library/Application Support/IcomRigControl** (Finder → Go → Go to Folder), on Linux **~/.config/IcomRigControl**: **settings.json** for your preferences, and **secrets.json** for your passwords, API keys and access tokens. They are not in Documents, which OneDrive or iCloud Drive may copy to the cloud. You normally never touch them — the app reads and writes them — but knowing where it is helps for backups (see the Files, Folders & Backups chapter). If settings.json is missing or damaged, the program simply falls back to sensible defaults rather than failing, so a lost settings file costs you your preferences, not the ability to run."},
 
     {"h1": "Troubleshooting"},
     {"bullets": [
       "**\"I changed the radio model but nothing happened.\"** The radio model takes effect after restarting the program — its note says so. Restart IcomRigControl.",
-      "**\"My settings reset to defaults.\"** The settings file may have been deleted or corrupted (the app falls back to defaults in that case). Re-enter them and Save; keep a backup copy of settings.json if you've invested a lot of configuration.",
+      "**\"My settings reset to defaults.\"** The settings file may have been deleted or corrupted (the app falls back to defaults in that case). Re-enter them and Save; use the Backup and Restore window to keep a copy if you've invested a lot of configuration.",
       "**\"I can't see the Serial Port in the list.\"** Plug the radio in, then click Refresh. If it still doesn't appear, the USB driver may not be installed (see the Installation Guide).",
       "**\"The Save button didn't seem to do anything.\"** Watch the status line under the button — it confirms the save. All sections save at once from that one button.",
       "**\"A password shows as asterisks — did it save?\"** Yes; password fields are masked on screen but stored. Re-type it if you're unsure and Save again.",

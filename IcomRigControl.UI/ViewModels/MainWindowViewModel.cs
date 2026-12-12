@@ -106,11 +106,12 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
 
     public MainWindowViewModel()
     {
-        var docsFolder = System.IO.Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "IcomRigControl");
+        var docsFolder = AppPaths.DataFolder;
         _dataFolder = docsFolder;
 
-        _settingsService = new SettingsService(System.IO.Path.Combine(docsFolder, "settings.json"));
+        // Settings and secrets live in the app-data folder (moved there from Documents at
+        // start-up by App.OnFrameworkInitializationCompleted).
+        _settingsService = new SettingsService(AppPaths.SettingsFile);
         var settings = _settingsService.Load();
 
         // Full DXCC coverage: if a cty.dat country file was imported before, reload it
@@ -682,7 +683,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     [RelayCommand]
     private void OpenBackupRestore()
     {
-        var vm = new BackupRestoreViewModel(_dataFolder);
+        var vm = new BackupRestoreViewModel(_dataFolder, AppPaths.SettingsFolder);
         new Views.BackupRestoreWindow { DataContext = vm }.Show();
     }
 
@@ -1174,4 +1175,4 @@ public record WaterfallAxisLabelViewModel(string Text);
 
 /// A selectable spectrum-scope span: the full display width in Hz plus a display
 /// label (e.g. 50000 -> "50 kHz").
-public record ScopeSpanOption(long Hz, string Label);
+public record ScopeSpanOption(long Hz, string Label);

@@ -87,7 +87,7 @@
                 <TextBlock Margin="0,6,0,0" Foreground="{DynamicResource ThemeAccentText}" TextWrapping="Wrap" FontSize="12"
                            Text="Transmit safety: if Receive-Only (TX Inhibit) is on, or the SWR guard trips, Home Assistant turning the Transmit switch ON is refused — the switch snaps back to OFF. The same protections as the main window."/>
                 <TextBlock Margin="0,6,0,0" Foreground="{DynamicResource ThemeSubtext}" TextWrapping="Wrap" FontSize="11"
-                           Text="Your broker password is saved on this computer in settings.json (not shared in the project). Use a broker on your own trusted network."/>
+                           Text="Your broker password is saved on this computer in secrets.json, which only you can read (not shared in the project). Use a broker on your own trusted network."/>
             </StackPanel>
         </Border>
 

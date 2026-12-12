@@ -39,8 +39,12 @@
 
             <TextBlock Grid.Row="0" Text="Backup and Restore"
                        Foreground="{DynamicResource ThemeAccentText}" FontSize="16" FontWeight="Bold"/>
-            <TextBlock Grid.Row="1" Text="{Binding DataFolder, StringFormat='Data folder: {0}'}"
-                       Foreground="{DynamicResource ThemeSubtext}" FontSize="11" TextWrapping="Wrap" Margin="0,2,0,12"/>
+            <StackPanel Grid.Row="1" Margin="0,2,0,12">
+                <TextBlock Text="{Binding DataFolder, StringFormat='Data folder: {0}'}"
+                           Foreground="{DynamicResource ThemeSubtext}" FontSize="11" TextWrapping="Wrap"/>
+                <TextBlock Text="{Binding SettingsFolder, StringFormat='Settings folder: {0}'}"
+                           Foreground="{DynamicResource ThemeSubtext}" FontSize="11" TextWrapping="Wrap"/>
+            </StackPanel>
 
             <!-- What to include -->
             <Border Grid.Row="2" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12" Margin="0,0,0,12">
@@ -48,7 +52,7 @@
                     <TextBlock Text="What to include" Foreground="{DynamicResource ThemeAccentText}" FontWeight="Bold" Margin="0,0,0,6"/>
                     <WrapPanel>
                         <ToggleButton Content="Settings" IsChecked="{Binding IncludeSettings}"
-                                      ToolTip.Tip="settings.json — all your preferences. May contain saved passwords/tokens."/>
+                                      ToolTip.Tip="settings.json (all your preferences) and secrets.json (your saved passwords and tokens)."/>
                         <ToggleButton Content="QSO logs + CSVs" IsChecked="{Binding IncludeLogs}"
                                       ToolTip.Tip="The Logs folder: your ADIF contact logs, activity CSVs, and exports. The most important data to keep."/>
                         <ToggleButton Content="Reference files" IsChecked="{Binding IncludeReference}"

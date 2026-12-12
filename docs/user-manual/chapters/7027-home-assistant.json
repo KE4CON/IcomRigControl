@@ -254,7 +254,7 @@
       }
     },
     {
-      "p": "Your broker password is saved on this computer in the program's settings file (settings.json), which is kept out of the project's shared code. Even so, treat it like any other password and use a broker only on a trusted network."
+      "p": "Your broker password is saved on this computer in the program's secrets file (secrets.json, in the private settings folder), which is kept out of the project's shared code and out of Documents. Even so, treat it like any other password and use a broker only on a trusted network."
     },
     {
       "h1": "Running It On A Raspberry Pi"

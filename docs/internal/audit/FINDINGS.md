@@ -79,8 +79,11 @@ in small pull requests, one topic each; items marked **(owner)** need Jim's deci
 - ☐ The draft-release job runs `if: always()`, so a draft is created even when a build failed. **(owner)**
 - ☐ Web remote can run with an empty token, bound to all interfaces (monitor and tune without a token; transmit
   is blocked). P9: never run a remote-control server with an empty token. rigctld LAN mode has no token at all. **(owner — behavior change)**
-- ☐ Settings and secrets (QRZ password, Club Log key, MQTT password, remote tokens) are in `settings.json` under
-  Documents, which OneDrive/iCloud can sync. Standard: the per-user app-data folder, secrets in a separate file. **(owner — behavior change)**
+- ☑ Settings and secrets (QRZ password, Club Log key, MQTT password, remote tokens) are in `settings.json` under
+  Documents, which OneDrive/iCloud can sync. Standard: the per-user app-data folder, secrets in a separate file.
+  — Fixed (Jim, decision B): app-data folder, `[Secret]` properties in an owner-only secrets.json, one-time
+  move with read-back check, backups route both files. Tests: `SettingsSecretsTests` (9). Not yet run on a
+  real Windows or Mac profile (see the test checklist).
 - ☐ IC-7300MK2 is claimed as supported but not owned yet (P3). Record it as an explicit decision. **(owner)**
 - ☐ CLAUDE.md is mostly feature history (~1,700 lines); WORKFLOW §8 moves history that no longer guides
   decisions to the changelog or planning notes. **(owner)**

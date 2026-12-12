@@ -8,6 +8,18 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-12
 
+### Settings and passwords move out of Documents
+
+Your settings used to be in **Documents → IcomRigControl\settings.json**, passwords included. Documents is
+often copied to the cloud by OneDrive or iCloud Drive, so your QRZ, Club Log, eQSL and other passwords could
+end up there. Settings now live in a private settings folder: on Windows **%APPDATA%\IcomRigControl**, on a
+Mac **~/Library/Application Support/IcomRigControl**, on Linux **~/.config/IcomRigControl**. Passwords, API
+keys and access tokens are kept in their own file, **secrets.json**, which on a Mac or Linux only your user
+account can read. **You do not need to do anything:** the first time this version starts it moves your old
+settings file by itself, checks the copy, deletes the old file and leaves a note called settings-moved.txt.
+Your logs, recordings and other data stay in Documents → IcomRigControl. The Backup and Restore window now
+shows both folders and backs up both settings files; older backups still restore correctly.
+
 ### Warning boxes back to the house colors; the docs check no longer leaves files changed
 
 The red "Warning" boxes in every guide had drifted to a darker red (`F5B7B1` / `B00020`) from the KE4CON

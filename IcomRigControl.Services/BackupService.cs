@@ -15,9 +15,10 @@ public enum BackupCategory
 {
     None = 0,
 
-    /// <summary>settings.json. NOTE: this file can contain saved passwords/tokens
-    /// (QRZ/HamQTH, the remote auth token, etc.), so a backup that includes Settings
-    /// should be treated as sensitive — don't post it publicly.</summary>
+    /// <summary>settings.json and secrets.json (from the settings folder). NOTE: secrets.json
+    /// holds saved passwords/tokens (QRZ/HamQTH, the remote auth token, etc.), and a
+    /// settings.json from an older version held them too, so a backup that includes
+    /// Settings should be treated as sensitive — don't post it publicly.</summary>
     Settings = 1,
 
     /// <summary>The Logs folder: your ADIF QSO logs, the activity CSVs, and ADIF exports.
@@ -72,21 +73,31 @@ public class BackupService
     private const string ManifestEntryName = "icomrigcontrol-backup.json";
 
     private readonly string _root;
+    private readonly string _settingsRoot;
 
     /// <param name="rootFolder">The IcomRigControl data folder — normally
     /// Documents/IcomRigControl. Backups capture paths relative to this folder and
     /// restores extract back into it.</param>
-    public BackupService(string rootFolder)
+    /// <param name="settingsFolder">Where settings.json and secrets.json live (the app-data
+    /// folder, <see cref="AppPaths.SettingsFolder"/>). They sit at the top of the ZIP, as
+    /// settings.json always has, so older backups restore into the right place. Null =
+    /// the data folder (how versions before the move kept them).</param>
+    public BackupService(string rootFolder, string? settingsFolder = null)
     {
         _root = rootFolder;
+        _settingsRoot = settingsFolder ?? rootFolder;
     }
+
+    // The folder a category's files are read from and restored to.
+    private string RootFor(BackupCategory category) =>
+        category == BackupCategory.Settings ? _settingsRoot : _root;
 
     // The relative files/folders that make up each category, under the data root.
     // A trailing '/' marks a folder (captured recursively); anything else is a single file.
     private static readonly IReadOnlyDictionary<BackupCategory, string[]> CategoryEntries =
         new Dictionary<BackupCategory, string[]>
         {
-            [BackupCategory.Settings] = new[] { "settings.json" },
+            [BackupCategory.Settings] = new[] { AppPaths.SettingsFileName, AppPaths.SecretsFileName },
             [BackupCategory.Logs] = new[] { "Logs/" },
             [BackupCategory.ReferenceData] = new[] { "contests.json", "cty.dat", "MASTER.SCP", "tle/" },
             [BackupCategory.Decoded] = new[] { "Decoded/" },
@@ -98,7 +109,7 @@ public class BackupService
     public static IReadOnlyList<(BackupCategory Category, string Label, bool OnByDefault)> AllCategories { get; } =
         new[]
         {
-            (BackupCategory.Settings, "Settings (settings.json — may contain saved passwords)", true),
+            (BackupCategory.Settings, "Settings (settings.json, and secrets.json with your saved passwords)", true),
             (BackupCategory.Logs, "QSO logs and activity CSVs (the Logs folder)", true),
             (BackupCategory.ReferenceData, "Reference files (contest list, DXCC file, SCP, TLEs)", true),
             (BackupCategory.Decoded, "Saved decode text (the Decoded folder)", true),
@@ -135,24 +146,25 @@ public class BackupService
                 {
                     if ((categories & category) == 0) continue;
 
+                    var root = RootFor(category);
                     foreach (var relEntry in CategoryEntries[category])
                     {
                         if (relEntry.EndsWith('/'))
                         {
                             var dirRel = relEntry.TrimEnd('/');
-                            var dirFull = Path.Combine(_root, dirRel);
+                            var dirFull = Path.Combine(root, dirRel);
                             if (!Directory.Exists(dirFull)) continue;
 
                             foreach (var file in Directory.EnumerateFiles(dirFull, "*", SearchOption.AllDirectories))
                             {
-                                var rel = ToEntryName(Path.GetRelativePath(_root, file));
+                                var rel = ToEntryName(Path.GetRelativePath(root, file));
                                 if (TryAddFile(zip, file, rel, warnings, ref totalBytes))
                                     fileCount++;
                             }
                         }
                         else
                         {
-                            var fileFull = Path.Combine(_root, relEntry);
+                            var fileFull = Path.Combine(root, relEntry);
                             if (!File.Exists(fileFull)) continue;
                             if (TryAddFile(zip, fileFull, ToEntryName(relEntry), warnings, ref totalBytes))
                                 fileCount++;
@@ -193,7 +205,6 @@ public class BackupService
                 return new BackupResult(false, 0, 0, warnings, "The backup file does not exist.");
 
             Directory.CreateDirectory(_root);
-            var rootFull = Path.GetFullPath(_root);
 
             using var zip = ZipFile.OpenRead(sourceZipPath);
             foreach (var entry in zip.Entries)
@@ -210,8 +221,11 @@ public class BackupService
                 }
                 if ((categories & category) == 0) continue;
 
-                // Zip-slip guard: never let a crafted entry write outside the data root.
-                var targetFull = Path.GetFullPath(Path.Combine(_root, entry.FullName));
+                // Zip-slip guard: never let a crafted entry write outside its root.
+                var root = RootFor(category);
+                Directory.CreateDirectory(root);
+                var rootFull = Path.GetFullPath(root);
+                var targetFull = Path.GetFullPath(Path.Combine(root, entry.FullName));
                 if (!targetFull.StartsWith(rootFull, StringComparison.OrdinalIgnoreCase))
                 {
                     warnings.Add($"Skipped an unsafe path in the backup: {entry.FullName}");
@@ -305,7 +319,8 @@ public class BackupService
         var p = entryPath.Replace('\\', '/');
         var top = p.Contains('/') ? p[..p.IndexOf('/')] : p;
 
-        if (top.Equals("settings.json", StringComparison.OrdinalIgnoreCase)) return BackupCategory.Settings;
+        if (top.Equals(AppPaths.SettingsFileName, StringComparison.OrdinalIgnoreCase)
+            || top.Equals(AppPaths.SecretsFileName, StringComparison.OrdinalIgnoreCase)) return BackupCategory.Settings;
         if (top.Equals("Logs", StringComparison.OrdinalIgnoreCase)) return BackupCategory.Logs;
         if (top.Equals("Decoded", StringComparison.OrdinalIgnoreCase)) return BackupCategory.Decoded;
         if (top.Equals("Recordings", StringComparison.OrdinalIgnoreCase)

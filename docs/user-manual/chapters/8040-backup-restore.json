@@ -77,7 +77,7 @@
         "rows": [
           [
             "Settings",
-            "The settings.json file — every preference you have set (callsign, theme, ports, toggles, and saved logins).",
+            "settings.json and secrets.json from the settings folder — every preference you have set (callsign, theme, ports, toggles) and your saved logins.",
             "Yes"
           ],
           [
@@ -128,7 +128,7 @@
       "callout": {
         "kind": "warning",
         "label": "A Settings backup can contain saved passwords.",
-        "text": "If **Settings** is included, the backup holds your settings.json exactly as it is stored on your PC — and that can include saved logins such as your QRZ or HamQTH password and the remote-access token. That is perfectly fine for a backup you keep on your own USB stick or drive. But treat the ZIP file as sensitive: do not post a Settings backup on a forum, and do not email it to a stranger. If you need to share a backup, turn **Settings** off first so only your logs and files go along."
+        "text": "If **Settings** is included, the backup holds your settings.json and secrets.json exactly as they are stored on your PC — and secrets.json holds saved logins such as your QRZ or HamQTH password and the remote-access token. That is perfectly fine for a backup you keep on your own USB stick or drive. But treat the ZIP file as sensitive: do not post a Settings backup on a forum, and do not email it to a stranger. If you need to share a backup, turn **Settings** off first so only your logs and files go along."
       }
     },
     {

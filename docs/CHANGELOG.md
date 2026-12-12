@@ -8,6 +8,17 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-12
 
+### Adoption audit against the KE4CON Engineering Standard — findings ledger filled in
+
+The project was compared with every part of the engineering standard, and the gaps are now listed in
+`docs/internal/audit/FINDINGS.md` — one line each, with the items that need the owner's decision marked.
+The ledger's audit hooks are filled in (build and test commands, everything that parses outside input,
+every path that can key the transmitter), and the two audit sessions from 2026-08-15 moved into it from the
+old `AUDIT_METHODS.md`, which was a copy of the standard's audit methods and is deleted (the methods are in
+`standards/QA.md`). Two of those old entries were out of date and are corrected: the Po/ALC meter formulas
+and the scope span were fixed on 2026-12-08 and now only await confirmation on a real radio. Nothing in the
+app changed.
+
 ### Adopted the KE4CON Engineering Standard 1.2.2 — registration (Pass 1)
 
 This project now follows the KE4CON Engineering Standard: a copy is in `standards/`, CLAUDE.md imports its one-page summary, and a weekly check warns when the copy falls behind. Nothing in the project's code or documents changed. The adoption audit (comparing the project with every part of the standard and fixing the gaps) follows in later pull requests; its findings go in `docs/internal/audit/FINDINGS.md`.

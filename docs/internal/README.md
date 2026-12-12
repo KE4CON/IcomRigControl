@@ -3,8 +3,8 @@
 Engineering and project-maintenance docs that **end users don't need to see**. None
 of this ships to users; it supports developing, testing, and releasing the app.
 
-- `audit/` — `AUDIT_METHODS.md` (the portable 12-method audit catalog) and its
-  Findings Ledger.
+- `audit/` — `FINDINGS.md`, the findings ledger. The audit methods (M0–M12) are in
+  `standards/QA.md` (KE4CON Engineering Standard).
 - `reference/` — reference material used while building the app: the Icom CI-V
   reference PDFs, and `CAPABILITIES.md` (the full radio/feature inventory and the
   tier analysis behind the three-radio scope decision).

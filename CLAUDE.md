@@ -286,40 +286,11 @@ walk through every window in the running app together, capture real screenshots,
 every instruction against live behavior, and fold in every known quirk as troubleshooting
 entries. The generated User Manual (from the `docs/user-manual/chapters/*.json` pipeline — see
 "Generated Artifacts / Source-of-Truth Manifest") is the current, functional reference meanwhile.
-## Cross-Platform Lesson: Platform-Specific Services Must Be Selected at EVERY
-## Construction Site, Not Just One (learned the hard way, Phase 10 macOS session)
-When a service has multiple platform-specific implementations behind a shared interface
-(e.g. IAudioPlayer: NAudioPlayer for Windows, MacAudioPlayer for macOS), EVERY place in
-the codebase that constructs that service must use the platform-aware selection, not just
-the first place it was introduced. CONFIRMED REAL BUG: SettingsViewModel had a hardcoded
-`new NAudioPlayer()` separate from MainWindowViewModel's correctly-fixed version, crashing
-the entire app with an unhandled PlatformNotSupportedException the moment a macOS user
-clicked Settings. NOT caught by the test suite (NAudioPlayerTests correctly skips on
-non-Windows) — only surfaced by actually running the live app on macOS. LESSON: when
-introducing a new platform-specific interface implementation, grep the whole codebase for
-the OLD concrete type's name to find every construction site, and don't consider the
-migration done until you've run the actual app on the non-default platform and clicked
-through every window that might touch it.
-## Avalonia Version Decision (researched and decided — do not revisit without new evidence)
-This project stays on Avalonia 12.x. Researched and decided after the third confirmed UI
-rendering bug (CheckBox, following the DataGrid and WaterfallControl Image repaint bugs).
-Findings: the "control invisible until interaction" symptom is a real, filed upstream
-Avalonia issue (AvaloniaUI/Avalonia#20726), explicitly reported as new to the 12.x line.
-DECISION: stay on 12.x. Working, tested fixes exist for all known rendering bugs.
-Revisit only if a new, genuinely unexplainable rendering bug appears.
-## .NET Version Decision (researched and decided 2026-12-02 — do not revisit without new evidence)
-This project stays on .NET 10 (LTS) for now; the next planned move is straight to .NET 12
-(LTS, expected Nov 2027), skipping .NET 11. Researched against Microsoft's support policy and
-the .NET 11 release (shipped 2026-11-10). FINDINGS: .NET 11 is an STS release whose support
-ends Nov 14, 2028 — the SAME month .NET 10 LTS support ends (24-month STS policy), so moving to
-11 buys newer features (C# 15, etc.) but NO longer support runway. DECISION: remain on .NET 10
-LTS; it is current and supported to ~Nov 2028. A framework bump is not free here (retarget all
-projects net10.0->netX.0, re-run the full test suite, re-verify the Avalonia 12 rendering
-workarounds, bump CI `release.yml`/`ci.yml` which pin `10.0.x`, and re-test packaging on all four
-platforms), for little gain today. BEFORE any future bump: confirm Avalonia 12.x officially
-supports the target .NET, then do it on a branch that retargets + passes all tests + updates CI
-and the installer scripts. Revisit only if a specific .NET 11 / C# 15 feature or a dependency
-starts requiring it, or when .NET 12 LTS is out and we plan the LTS->LTS jump.
+## Version decisions and the construction-site lesson — in the standard
+Avalonia 12.x and .NET 10 LTS (next: .NET 12 LTS, skipping 11) are DECIDED in `standards/STACK-DOTNET.md`
+("Version decisions"), with their findings and revisit triggers. The rule "grep every construction site of a
+platform-specific service, then run the real app on the other platform" is there too; it was learned here
+(Phase 10 macOS: a second `new NAudioPlayer()` in SettingsViewModel crashed Settings on macOS).
 ## Architecture Layers (never mix concerns across layers)
 Layer 1 — CivEngine: Raw CI-V framing, serial port I/O, BCD encode/decode, plus Phase 10's
 AX.25/APRS/AFSK protocol layer. No UI, no radio model.
@@ -366,67 +337,21 @@ and regenerate.
   with Word via `python docs/build_all.py` and commit the refreshed `docs/published/*` alongside the
   source change.
 ## Coding Standards
-- C# 12 features are fine (.NET 10 target)
-- async/await everywhere I/O is involved — no blocking calls on the UI thread
-- CancellationToken passed through all async paths
-- Events fired on the UI thread via Dispatcher.UIThread.InvokeAsync
-- Nullable reference types enabled — no suppression without a comment explaining why
-- Records for immutable data
+General C#/.NET/Avalonia rules (async + cancellation, UI-thread events, nullable, records, ItemsControl over
+DataGrid, never CheckBox, UniformGrid, MultiBinding, the ToggleButton rules, platform construction sites,
+MyDocuments is cloud-redirected, InvalidateVisual, WinExe + AttachConsole, the SQLitePCLRaw CVE pin) are in
+`standards/STACK-DOTNET.md`; test reliability (the `SerialIo` collection, generous timeouts or polling,
+inject a reply only after the request is seen) in `standards/QA.md`; paste and editor safety on Windows and
+macOS, and checking both ends of a large write, in `standards/WORKFLOW.md` §7 and PRINCIPLES P11; never
+throwing into the polling loop in P6; no copyrighted product photos in P16; secrets in P9. IcomRigControl's
+own rules:
 - No magic numbers — all CI-V command bytes defined as named constants in CivCommands.cs
 - All serial port access goes through ICivTransport interface to allow mocking in tests
-- For DataGrid-style tabular UI: prefer ItemsControl + DataTemplate over Avalonia.Controls.DataGrid.
-- AVOID Avalonia's CheckBox control — CONFIRMED BUG. Use a ToggleButton instead.
-- FOR EVENLY-SPACED ITEMS ACROSS A CONTAINER'S WIDTH: use ItemsControl + UniformGrid
-  (Rows="1"), NOT Canvas + IValueConverter.
-- FOR PER-ROW LOOKUPS AGAINST A VIEWMODEL-LEVEL COLLECTION: use IMultiValueConverter with
-  a MultiBinding, not a single-value IValueConverter.
-- FOR TOGGLEBUTTON BOUND TO BOTH IsChecked AND Command: set IsChecked's binding Mode to
-  OneWay when the Command's handler itself sets the underlying property.
-- EACH NEW ToggleButton NEEDS ITS OWN DEDICATED TEXT CONVERTER, not a reused one.
-- EVERY ToggleButton NEEDS THE FULL THREE-SELECTOR STYLE SET (:checked, :pointerover,
-  :checked:pointerover), copied completely each time.
-- WHEN A SERVICE HAS MULTIPLE PLATFORM-SPECIFIC IMPLEMENTATIONS, grep for every
-  construction site of the old/single implementation before considering a platform port
-  done — see the Cross-Platform Lesson section above.
-- REAL-SOCKET/BACKGROUND-TASK TESTS SHOULD USE GENEROUS TIMEOUTS OR POLLING, NOT TIGHT
-  FIXED DELAYS. Confirmed: TcpCivTransportTests.RadioDataReceived_IsRelayedToClientAs...
-  flaked once under full-suite system load with a 2-second fixed wait across a five-hop
-  async relay chain (radio transport -> CivTcpServer -> network -> TcpCivTransport read
-  loop). Fixed with a 10-second timeout plus a clear failure message, and a polling loop
-  for a sibling test with a shorter chain. Verified stable across multiple consecutive
-  full-suite runs after the fix. When a test relays through more than one background
-  task/real socket, prefer generous timeouts with clear failure messages, or polling,
-  over a single tight fixed delay.
-  FLAKY-TEST HARDENING 2026-12-05 (the real fix for the recurring CI false-failures): even
-  with generous timeouts, the timing/socket tests kept flaking on CI because xUnit runs test
-  collections IN PARALLEL — while one waited, the other ~900 tests saturated the CI runner's
-  CPU and starved the timing-sensitive work (seen as TcpCivTransportTests.RadioDataReceived…
-  timing out even at 30s, and TransceiverMemoryTests.ReadMemoryChannel… dropping an injected
-  reply). FIX: a single non-parallel xUnit collection "SerialIo"
-  ([CollectionDefinition(..., DisableParallelization = true)] in SerialIoCollection.cs) that
-  every real-socket / background-reader / wall-clock-timing test class is tagged into
-  ([Collection("SerialIo")]) — they run sequentially and NOT concurrently with the parallel
-  unit-test pool, so the timing work gets the machine to itself (same technique as the older
-  "DxccGlobal" collection, which exists for a different reason — a process-wide static).
-  ALSO made the TransceiverMemory read test's reply injection race-free: instead of a fixed
-  Task.Delay guess that the read had reached its await, it polls WrittenFrames until the
-  request frame (0x03/0x04) is actually written, THEN injects. RULE: a new test that binds a
-  real socket, runs a background reader/relay loop, or asserts on something a timer/background
-  task produces MUST be tagged [Collection("SerialIo")]; and inject simulated replies only
-  after confirming the code under test is actually awaiting them (poll for the written request
-  frame), never after a bare fixed delay. Verified: 933 green across three consecutive local
-  full-suite runs after the change.
-- Environment.SpecialFolder.MyDocuments resolves to a cloud-sync-redirected Documents
-  path (OneDrive on Windows, potentially iCloud Drive on macOS) — always verify actual
-  file output location when debugging file I/O, on either platform.
 - Network-calling services must never throw back to the Transceiver's event dispatch —
   catch and record errors internally, never crash the polling loop.
 - Neither IC-7300 nor IC-7300MK2 has a built-in TNC or APRS engine. APRS is built as
   software AFSK/AX.25 packet audio. COMPLETE on BOTH Windows (NAudio/WASAPI) and macOS
   (afplay via Process.Start) — see Phase 10.
-- Custom-drawn UI controls sometimes need an explicit InvalidateVisual() call on the
-  specific child element, not just the parent UserControl.
-- Never reproduce copyrighted product photography as an asset in this project.
 - HRD Logbook's SQLite schema is reverse-engineered — HrdSqliteBridge is defensive and
   purely a bonus layer. COMPLETE — see Phase 8e. SCHEMA CHANGES ACROSS HRD VERSIONS: the
   v6.9/6.10 Logbook rewrite renamed the contacts table TABLE_HRD_CONTACTS_V01 -> _V07,
@@ -440,40 +365,8 @@ and regenerate.
 - ICallsignLookupSource implementations must NEVER throw. COMPLETE — see Phase 8c.
 - LoTW signing MUST be delegated to ARRL's own TQSL tool via ITqslProcessRunner.
   COMPLETE — see Phase 8d.
-- Microsoft.Data.Sqlite transitively pulls a vulnerable native SQLite build via
-  SQLitePCLRaw.lib.e_sqlite3 2.1.11 (CVE-2025-6965). Pin SQLitePCLRaw.lib.e_sqlite3 to
-  3.50.3+ in every project referencing Microsoft.Data.Sqlite.
-- Never store QRZ/HamQTH credentials, Phase 9's RemoteAuthToken, or any other secrets in
-  AppSettings' backing JSON file within source control — settings.json is in .gitignore.
-- LARGE CODE BLOCKS FROM CLAUDE CAN GET COPIED INCOMPLETE IF THE COPY BUTTON IS CLICKED
-  BEFORE THE BLOCK HAS FULLY SCROLLED INTO VIEW. CONFIRMED FIX: scroll to the bottom
-  before clicking Copy.
-- ON WINDOWS: if a full-file replacement doesn't verifiably land on the first attempt,
-  switch to File -> New File -> Save As rather than re-pasting into the same tab.
-- ON MACOS: VS Code's Select All (Cmd+A) + Delete has been observed to NOT reliably clear
-  editor content on this machine. Use terminal-based file writes instead: `cat > path 
-  'EOF' ... EOF` for full-file writes, or `sed -i '' 's/old/new/'` for precise
-  substitutions (note the empty '' after -i is required on macOS's BSD sed). ALSO
-  CONFIRMED: even large heredoc pastes can silently fail to complete if not fully
-  scrolled before copying — same root cause as the general large-paste issue, just
-  showing up in a terminal heredoc instead of a VS Code paste. If a heredoc appears stuck
-  waiting for more input (prompt shows `>` instead of returning), press Ctrl+C, verify
-  nothing partial was written, and retry with a SMALLER chunk, not the same large one.
-- WHEN VERIFYING WHETHER A LARGE FILE ACTUALLY WROTE COMPLETELY, don't just check a
-  keyword count — check the file's line count/size against a reasonable independent
-  estimate AND spot-check both the very beginning and the very end of the file. CONFIRMED
-  REAL BUG (not a session artifact — found ALREADY BROKEN ON GITHUB): UserManual.md had
-  been silently truncated to 86 lines, missing its entire first half (title through most
-  of section 9), for an unknown prior period, undetected because verification checks had
-  only ever grepped for specific keywords deep in the file, never checked total line
-  count or the actual first line. Full rewrite was required. Always sanity-check total
-  size/line count against expectation, not just "does this one phrase exist somewhere."
-- WHEN PASTING A CODE SNIPPET, VERIFY IT LANDED IN THE INTENDED FILE. Check with
-  `findstr` (Windows) or `grep` (macOS/Linux) if a build error shows syntax from the
-  wrong file type.
 - Phase 9's remote CI-V protocol requires a non-empty auth token.
-- Avalonia UI projects built with OutputType=WinExe (Windows) will silently swallow
-  Console.WriteLine output — fix via AttachConsole(ATTACH_PARENT_PROCESS) P/Invoke.
+
 ## UI Design (redesign IN PROGRESS 2026-12-03 — theme system shipped)
 User indicated the current UI was not satisfying and wanted a real design pass. That pass
 is now UNDERWAY and substantially shipped (all merged to main 2026-12-03):
@@ -2225,50 +2118,24 @@ status panel; "Compose form" opens Pat's web GUI in the built-in browser pane); 
   restores on net10.0). Used by HomeAssistantMqttBridge to publish the radio's state + accept
   mode/PTT commands over MQTT. Added 2026-12-08.
 ## What NOT to do
-- Do not implement features out of phase order without explicit instruction
-- Do not add NuGet packages without listing them here first
+The standard's general rules apply (phase order, list packages first, no Thread.Sleep, no silent
+exceptions, no secrets in source control, verify large pastes, CheckBox/ToggleButton/converter rules,
+platform construction sites, test timing, docs regenerated with the phase — ESSENTIALS and STACK-DOTNET).
+IcomRigControl specifics:
 - Do not put CI-V logic in ViewModels
 - Do not put UI code in CivEngine or RigModel
-- Do not use Thread.Sleep — use Task.Delay with CancellationToken
-- Do not swallow exceptions silently — log and surface them
 - Do not hardcode radio addresses — read from config
-- Do not store credentials/tokens in plain text in source-controlled files
 - Do not write to HRD Logbook's SQLite database without defensive schema checks
 - Do not broadcast N1MM/WSJT-X/HRD UDP traffic to anything other than 127.0.0.1 or an
   explicitly user-configured LAN address
 - Do not make any external integration a dependency that could prevent a QSO from being
   recorded in IcomRigControl's own local log
-- Do not mark a phase COMPLETE without also updating the relevant `docs/<doc>/chapters/*.json`
-  (or `docs/CHANGELOG.md`) and regenerating the published docs (`python docs/build_all.py`) in the
-  same commit. Never hand-edit the generated docs, and never recreate the retired root `UserManual.md`
+- Never recreate the retired root `UserManual.md`
 - Do not let any ICallsignLookupSource implementation throw an exception under any condition
 - Do not reimplement ARRL's TQSL signing/certificate logic
-- Do not remove the SQLitePCLRaw.lib.e_sqlite3 version pin without confirming the CVE is
-  resolved upstream first
-- Do not trust a large paste without verifying it landed correctly — check size/line
-  count against expectation, not just a keyword search, and check both the start and end
-  of the file
-- Do not rely on manual VS Code editing for file changes on macOS — use terminal
-  heredoc/sed instead
-- Do not assume a prior session's file set is intact — run `dotnet build` at the start
-  of any session
-- Do not use Avalonia's CheckBox control — use ToggleButton instead
-- Do not use Canvas + IValueConverter for evenly-spaced item layout
-- Do not use a single-value IValueConverter to check a row against a ViewModel-level
-  collection — use IMultiValueConverter + MultiBinding instead
-- Do not bind a ToggleButton's IsChecked TwoWay when its Command also drives the same property
-- Do not reuse another feature's button-text converter for a new toggle
-- Do not write a ToggleButton's style block with only some of the three required selectors
-- Do not introduce a new platform-specific service implementation without grepping the
-  whole codebase for every construction site of the old one
-- Do not use a single tight fixed delay for a test that relays through more than one
-  background task or real socket — use a generous timeout with a clear failure message,
-  or polling
 - Do not begin a UI redesign pass without first getting the user's input
 - Do not begin the Comprehensive User Manual project until the UI redesign question is resolved
-- Do not downgrade Avalonia to 11.x without new evidence
 - Do not run a CivTcpServer with a blank/empty auth token
-- Do not assume Console.WriteLine output is visible in a WinExe-built app without AttachConsole
 - Do not attempt Remote Audio (Phase 12) as a casual addition to existing Phase 9/10 code
   — plan it as its own dedicated phase, see "RS-BA1 Comparison and Planned Additions" above
 ## Radio Addresses
@@ -2311,31 +2178,10 @@ IC-705: 0xA4 (controller default: 0xE0) — implemented (first pass); meter scal
 - RS-BA1 (Icom's own remote control software): see comparison above — not a codebase we
   interact with, but a useful feature-parity reference point.
 ## Session Start Checklist
-1. Read this file
-2. Run `dotnet build` before making any changes to confirm the prior session's file set
-   is genuinely intact
-3. Confirm which Phase is active
-4. Check that the layer being touched matches the Phase
-5. Do not refactor other layers unless the current Phase explicitly requires it
-6. When completing a phase this session, update the relevant `docs/<doc>/chapters/*.json`
-   (or `docs/CHANGELOG.md`) AND regenerate the published docs with `python docs/build_all.py`
-   in the same commit — the legacy root `UserManual.md` is retired; never recreate it
-7. On Windows: scroll to bottom before copying large blocks; switch to File -> New File
-   -> Save As if a same-tab paste doesn't verifiably take. On macOS: use terminal
-   heredoc/sed for file writes, in SMALL chunks (large heredocs can also fail to paste
-   completely) — see Coding Standards.
-8. Never use CheckBox in new UI work — use ToggleButton
-9. For evenly-spaced item layout, use ItemsControl + UniformGrid, not Canvas + converter
-10. For per-row lookups against a ViewModel collection, use IMultiValueConverter + MultiBinding
-11. For any new ToggleButton: dedicated text converter, IsChecked Mode=OneWay if a
-    Command also drives the property, and the complete three-selector style set
-12. Do not start the Comprehensive User Manual project until the UI redesign question is resolved
-13. When adding or modifying a platform-specific service, grep the whole codebase for
-    every construction site of the type being replaced
-14. When verifying a large file wrote correctly, check size/line count against
-    expectation and spot-check both the start and end — not just a keyword search
-15. For tests relaying through multiple background tasks/real sockets, use generous
-    timeouts with clear failure messages, or polling — not a single tight fixed delay
+The standard's checklist applies (`standards/WORKFLOW.md` §1 and the .NET additions in
+`standards/STACK-DOTNET.md`): read this file, build AND test, confirm the phase and layer, check open
+PRs/branches. IcomRigControl addition: do not start the Comprehensive User Manual project until the UI
+redesign question is resolved.
 ## Deployment Targets
 Headless CI-V server (Phase 9): Raspberry Pi 4 or 5, 2GB minimum, 4GB comfortable —
 runnable via `IcomRigControl.UI --headless-server`.
@@ -2351,46 +2197,7 @@ Raspberry Pi OS (Linux ARM64): Pi 5, 8GB
 ---
 
 ## Documentation & Installer Standards
-
-These apply to **every** user-facing document (installation guide, user manual, programming guide, README) and **every** installer / setup script in this repo. Locked house standards.
-
-### Audience & voice
-- Assume a **lazy, non-technical reader**: does the least effort, won't read ahead, copy-pastes literally.
-- **Plain, simple, layman's language**; short sentences. Detailed but easy to follow.
-- **Spell out every step and click**; name the exact button/menu/field label. Say **what the reader will see** after each action.
-- **Front-load a short "In a nutshell" / "Quick version" summary** at the top of each document and each chapter, so a skimmer still succeeds.
-- **Define every acronym in full on first use** — e.g. "Application Programming Interface (API)" — then use the short form.
-- **Never use a placeholder a reader might type literally** (e.g. `SERVER-IP`). Tell them to substitute their real value and give a concrete example.
-- **Anticipate common errors** and say exactly what to do about each.
-- **Length is not a concern — thoroughness is.** Never trade completeness for brevity.
-- **American English spelling** (color, center, meters).
-
-### User manuals — depth standard (the APRS-Command User Manual is the benchmark)
-- Roughly **1,500–1,800 words and ~33 content blocks per chapter**.
-- **Name every UI element exactly**; **tabulate every field / column / option** with a plain-language "what it means".
-- Use sub-sections for variations/edge cases; **end every feature chapter with a Troubleshooting section** (symptom → fix).
-- Include dedicated **reference chapters**: Troubleshooting & FAQ, Glossary, Keyboard Shortcuts, Menu/Navigation Reference (and Licenses & Credits where relevant).
-- **Ground every step in the real application UI / source** — read the actual screens; never guess a label.
-
-### Installation guides — standard (the OpenTrack Installation Guide is the model)
-- Lead with a short **"In a nutshell"** summary of the whole install (download → run → answer prompts → done).
-- **Spell out every click**, name exact buttons/menus, and say **what the reader will see** after each step.
-- **Automate first:** the primary path is a **one-command setup script** with **interactive prompts** (Enter accepts each default); keep by-hand steps only as a clearly-marked fallback.
-- Never use a literal placeholder (e.g. `SERVER-IP`) in a step — tell the reader to use their real value with a concrete example (`http://192.168.1.50:5035`).
-- Remove tricks that cause failures (e.g. "drag the folder into the window" instead of typing a path); use the real folder/file names.
-- Cover **every operating system** the product supports (e.g. Windows and macOS), each spelled out.
-- End with a **Troubleshooting** section (symptom → fix) and a backups / keeping-it-running note where relevant.
-
-### Programming guides — standard (the APRS-Command / OpenTrack Programming Guide is the model)
-- A developer / maintainer book that explains **how AND why** the code works — plain enough for a curious non-programmer to follow, deep enough for a maintainer.
-- Every section answers **What it does → Why it was built this way → How it works**.
-- **Define jargon inline** with a "Jargon, in plain words" callout; open each chapter with a "What This Is / What It Is For" and a one-sentence-version callout; close with "Why It Matters / Design Takeaways" and a **maintainer's rule** callout.
-- **Ground every claim in the real source** — read the actual files and quote exact code excerpts; never invent class names, methods, or paths.
-- Built on the same per-chapter-JSON pipeline (Markdown is the living source of truth). No screenshots — it is a code book.
-
-### Installers / setup
-- **Automate as much as possible**: a **one-command setup script** with **interactive prompts** whose defaults are accepted by pressing **Enter**. The fewer chances to fail installing, the better.
-
-### House doc pipeline
-- Navy + gold python-docx house style (`style.py`). **Markdown is the living source of truth**; the styled `.docx` / PDF is generated from **per-chapter JSON** (`chapters/*.json` + a `build.py`) — the same pipeline as the APRS-Command manual and the OpenTrack guides.
-- Each project ships three core documents: **Installation Guide, User Manual, Programming Guide.**
+`standards/DOCUMENTATION.md` applies to every user-facing document and installer here: audience and voice,
+the depth of each guide (the APRS-Command User Manual is the benchmark; the OpenTrack Installation and
+Programming Guides are the models), one-command setup scripts, the house visual style ("Look B") and the
+per-chapter JSON pipeline. This project's documents are listed in the manifest above.

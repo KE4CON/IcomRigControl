@@ -2093,7 +2093,10 @@ status panel; "Compose form" opens Pat's web GUI in the built-in browser pane); 
     plus mode auto-ID from the trace and an RFI / noise-hunting view.
 - (add other parked ideas here as they come up, with a one-line rationale.)
 ## NuGet Packages (list here BEFORE adding — see "What NOT to do")
-- Avalonia 12.x (UI), CommunityToolkit.Mvvm (MVVM).
+- Avalonia 12.1.0 (UI: Avalonia, Avalonia.Desktop, Avalonia.Themes.Fluent, Avalonia.Fonts.Inter),
+  CommunityToolkit.Mvvm 8.4.1 (MVVM). AvaloniaUI.DiagnosticsSupport 2.2.3 (UI, Debug builds only).
+  Avalonia.Controls.DataGrid was referenced but never used — removed 2026-12-12 (STACK-DOTNET: no DataGrid).
+- System.IO.Ports 10.0.9 (CivEngine) — USB serial to the radio.
 - Avalonia.Controls.ColorPicker 12.1.0 (UI) — the ColorView color wheel used in
   Settings for the optional custom Light-mode background color. Part of Avalonia
   itself (same version pin), so no new third-party dependency. Added 2026-12-03.
@@ -2117,6 +2120,8 @@ status panel; "Compose form" opens Pat's web GUI in the built-in browser pane); 
   No native dependency, so it runs on Windows, macOS, Linux, AND the Raspberry Pi/ARM64 (confirmed
   restores on net10.0). Used by HomeAssistantMqttBridge to publish the radio's state + accept
   mode/PTT commands over MQTT. Added 2026-12-08.
+- Tests: xunit 2.9.3, xunit.runner.visualstudio 3.1.4, Microsoft.NET.Test.Sdk 17.14.1, coverlet.collector
+  6.0.4; Microsoft.Data.Sqlite + the SQLitePCLRaw pin as above (NativeSqliteVersionTests guards the pin).
 ## What NOT to do
 The standard's general rules apply (phase order, list packages first, no Thread.Sleep, no silent
 exceptions, no secrets in source control, verify large pastes, CheckBox/ToggleButton/converter rules,

@@ -23,8 +23,15 @@ import sys
 import glob
 import json
 import html
+import base64
+import hashlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+# Screenshot/figure images encountered while rendering, de-duplicated by content hash
+# (the same window render is reused across many figures). Inlined as base64 data URIs via a
+# tiny script so the reader stays a single self-contained, offline file. { sha1hex: b64png }.
+IMG_MAP = {}
 
 # (folder under docs/, human title, short tag for ids)
 GUIDES = [
@@ -68,7 +75,7 @@ def _plain(text):
 
 # ───────────────────────── block rendering ─────────────────────────
 
-def render_blocks(blocks):
+def render_blocks(blocks, folder=None):
     out = []
     text_acc = []
     for blk in blocks:
@@ -99,13 +106,24 @@ def render_blocks(blocks):
         elif "screenshot" in blk:
             out.append(f'<div class="figure">[Figure: {_inline(blk["screenshot"])}]</div>')
         elif "image" in blk:
-            # Image blocks are screenshot placeholders whose files aren't bundled with the
-            # reader (the real screenshots are captured later), so render a caption placeholder
-            # rather than an <img> that 404s. If a project actually ships the file next to the
-            # reader, swap this to emit an <img>.
+            # Image blocks carry a real screenshot path (relative to the guide folder). If the
+            # file exists, inline it as a de-duplicated base64 data URI (via IMG_MAP + a tiny
+            # script) so the reader stays one self-contained, offline file. If the file is
+            # missing (e.g. a hardware photo the operator supplies later), fall back to a
+            # labeled caption placeholder rather than an <img> that 404s.
             img = blk["image"] if isinstance(blk["image"], dict) else {}
             cap = _inline(img.get("caption") or img.get("path") or "screenshot")
-            out.append(f'<div class="figure">[Figure: {cap}]</div>')
+            path = img.get("path") or ""
+            fpath = os.path.join(HERE, folder, path) if (folder and path) else None
+            if fpath and os.path.isfile(fpath):
+                data = open(fpath, "rb").read()
+                key = hashlib.sha1(data).hexdigest()
+                if key not in IMG_MAP:
+                    IMG_MAP[key] = base64.b64encode(data).decode("ascii")
+                out.append(f'<figure class="figure shot"><img data-k="{key}" alt="{cap}" '
+                           f'loading="lazy"><figcaption>{cap}</figcaption></figure>')
+            else:
+                out.append(f'<div class="figure">[Figure: {cap}]</div>')
         elif "code" in blk:
             code = blk["code"]
             code = "\n".join(code) if isinstance(code, list) else str(code)
@@ -181,7 +199,7 @@ def build():
         items = []
         for number, (_order, ch) in enumerate(chs, 1):
             cid = f"{tag}-{number}"
-            body, text = render_blocks(ch.get("blocks", []))
+            body, text = render_blocks(ch.get("blocks", []), folder)
             ctitle = ch.get("title", "Untitled")
             sub = ch.get("subtitle")
             head = f'<h1>{number}. {_inline(ctitle)}</h1>'
@@ -223,6 +241,21 @@ def build():
             .replace("/*SEARCH_DATA*/", search_json)
             .replace("/*COUNTS*/", f"{sum(len(g['chapters']) for g in guides)} chapters across "
                                    f"{len(guides)} guides"))
+
+    # Inline the (de-duplicated) figure images as base64 data URIs via one small script, so the
+    # reader stays a single self-contained, offline file. Built after rendering, when IMG_MAP is
+    # complete; harmless no-op when there are no images.
+    if IMG_MAP:
+        img_js = ("<script>(function(){var IMG=" + json.dumps(IMG_MAP) + ";"
+                  "document.querySelectorAll('img[data-k]').forEach(function(i){"
+                  "var d=IMG[i.getAttribute('data-k')];"
+                  "if(d){i.src='data:image/png;base64,'+d;}});})();</script>")
+        img_css = ("<style>.shot{margin:1.2em 0;text-align:center}"
+                   ".shot img{max-width:100%;height:auto;border:1px solid var(--line,#ccc);"
+                   "border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.12)}"
+                   ".shot figcaption{font-size:.85em;color:var(--muted,#666);margin-top:.5em;"
+                   "font-style:italic}</style>")
+        page = page.replace("</head>", img_css + "</head>").replace("</body>", img_js + "</body>")
     return page
 
 

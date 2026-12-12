@@ -8,6 +8,33 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-12
 
+### Every pull request is now built and tested on Windows, macOS and Linux
+
+The automatic checks used to build and test on Linux only. They now run on all three systems the app
+supports, build the whole solution (`IcomRigControl.slnx`), and fail if the compiler reports any new
+warning — the KE4CON Engineering Standard's quality gate. Nothing in the app changed.
+
+### CLAUDE.md no longer repeats the engineering standard
+
+About 220 lines of CLAUDE.md were general rules that now live in the KE4CON Engineering Standard
+(`standards/`): the Avalonia and .NET version decisions, the platform construction-site lesson, the
+C#/Avalonia coding rules, test-timing rules, paste/editor safety, most of "What NOT to do", the session
+checklist, and an older copy of the documentation standards. They are replaced by short pointers to the
+standard, so the two can never disagree. Every IcomRigControl-specific rule — and every rule stricter than
+the standard (local-only UDP, never-throwing lookups, TQSL signing, HRD schema checks, the CivTcpServer
+token, Remote Audio as its own phase) — stays word for word. Nothing in the app changed.
+
+### Adoption audit against the KE4CON Engineering Standard — findings ledger filled in
+
+The project was compared with every part of the engineering standard, and the gaps are now listed in
+`docs/internal/audit/FINDINGS.md` — one line each, with the items that need the owner's decision marked.
+The ledger's audit hooks are filled in (build and test commands, everything that parses outside input,
+every path that can key the transmitter), and the two audit sessions from 2026-08-15 moved into it from the
+old `AUDIT_METHODS.md`, which was a copy of the standard's audit methods and is deleted (the methods are in
+`standards/QA.md`). Two of those old entries were out of date and are corrected: the Po/ALC meter formulas
+and the scope span were fixed on 2026-12-08 and now only await confirmation on a real radio. Nothing in the
+app changed.
+
 ### Adopted the KE4CON Engineering Standard 1.2.2 — registration (Pass 1)
 
 This project now follows the KE4CON Engineering Standard: a copy is in `standards/`, CLAUDE.md imports its one-page summary, and a weekly check warns when the copy falls behind. Nothing in the project's code or documents changed. The adoption audit (comparing the project with every part of the standard and fixing the gaps) follows in later pull requests; its findings go in `docs/internal/audit/FINDINGS.md`.

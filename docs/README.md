@@ -44,7 +44,7 @@ docs/
                             this is the easy-to-open copy.
 
   internal/                 Engineering docs end users don't need to see.
-    audit/                    AUDIT_METHODS.md and audit findings ledgers.
+    audit/                    FINDINGS.md, the findings ledger (audit methods: standards/QA.md).
     reference/                CI-V reference PDFs, the CAPABILITIES inventory.
     TESTING_CHECKLIST.md      The manual test checklist.
 ```

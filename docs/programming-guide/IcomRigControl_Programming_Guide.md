@@ -2924,14 +2924,13 @@ For local builds the same philosophy appears in `build/sign-windows.ps1`, and it
 ```
 $signScript = $env:SIGN_SCRIPT
 if (-not $signScript -and $env:SIGNING_DIR) { $signScript = Join-Path $env:SIGNING_DIR "sign.ps1" }
-if (-not $signScript) { $signScript = "C:\Dev\Signing and Distribution\azure\sign.ps1" }
-if (-not (Test-Path $signScript)) {
+if (-not $signScript -or -not (Test-Path $signScript)) {
     Write-Warning "Central signer not found ... SKIPPING signing. Output will be UNSIGNED."
     exit 0
 }
 ```
 
-The shim resolves the central signer through an environment-variable chain with a sensible default, and if it cannot find it, it *warns and exits zero* — unsigned, never failed. The central signer in turn gates on `az login`, skipping cleanly when the developer is not authenticated. So a local packaging run produces a signed build if you are logged in and an unsigned one if you are not, with no change to the command. No per-repo signing config, no secrets in the tree, one publisher identity for every app — the repo-level file is just a forwarder.
+The shim resolves the central signer through two environment variables (`SIGN_SCRIPT`, then `SIGNING_DIR`) — no default path is written in the repository, because where the signer lives is private to the owner's computer — and if it cannot find it, it *warns and exits zero* — unsigned, never failed. The central signer in turn gates on `az login`, skipping cleanly when the developer is not authenticated. So a local packaging run produces a signed build if you are logged in and an unsigned one if you are not, with no change to the command. No per-repo signing config, no secrets in the tree, one publisher identity for every app — the repo-level file is just a forwarder.
 
 
 ## macOS Notarization in the Cloud

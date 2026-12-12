@@ -20,6 +20,13 @@ settings file by itself, checks the copy, deletes the old file and leaves a note
 Your logs, recordings and other data stay in Documents → IcomRigControl. The Backup and Restore window now
 shows both folders and backs up both settings files; older backups still restore correctly.
 
+### The IC-7300MK2 is marked "not yet tested"
+
+The IC-7300MK2 works through the same commands as the IC-7300, but it has never been connected to a real
+MK2, because the author's radio has not arrived yet. The README, the Radio Model hint in Settings, the User
+Manual's welcome chapter and the Installation Guide now say so plainly. Nothing else changed; the MK2 can
+still be chosen. The note comes off once the radio has been tested.
+
 ### Signing details removed from the public files
 
 The signing account name, certificate profile and the folder where the signing script lives on the

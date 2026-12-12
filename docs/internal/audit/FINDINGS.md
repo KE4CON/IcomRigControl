@@ -87,7 +87,9 @@ in small pull requests, one topic each; items marked **(owner)** need Jim's deci
   — Fixed (Jim, decision B): app-data folder, `[Secret]` properties in an owner-only secrets.json, one-time
   move with read-back check, backups route both files. Tests: `SettingsSecretsTests` (9). Not yet run on a
   real Windows or Mac profile (see the test checklist).
-- ☐ IC-7300MK2 is claimed as supported but not owned yet (P3). Record it as an explicit decision. **(owner)**
+- ☑ IC-7300MK2 is claimed as supported but not owned yet (P3). Record it as an explicit decision. — Done (Jim,
+  decision D): CLAUDE.md records it; README, the Settings hint, the User Manual welcome and the Installation
+  Guide nutshell say "not yet tested on a real MK2" until his MK2 arrives.
 - ☐ CLAUDE.md is mostly feature history (~1,700 lines); WORKFLOW §8 moves history that no longer guides
   decisions to the changelog or planning notes. **(owner)**
 

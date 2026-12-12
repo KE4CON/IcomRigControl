@@ -26,7 +26,7 @@
       "widths": [2.1, 1.6, 2.8],
       "rows": [
         ["Icom IC-7300", "`0x94` (the factory default)", "The most common of the three."],
-        ["Icom IC-7300MK2", "`0xB6` (the factory default)", "Differs from the IC-7300 essentially only in this address."],
+        ["Icom IC-7300MK2", "`0xB6` (the factory default)", "Differs from the IC-7300 essentially only in this address. Not yet tested on a real IC-7300MK2: the author's radio has not arrived, so this model is untested until it does."],
         ["Icom IC-705", "`0xA4` (the factory default)", "The portable model; connects the same way."]
       ]
     }},

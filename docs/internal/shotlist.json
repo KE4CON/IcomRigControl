@@ -1,0 +1,778 @@
+[
+ {
+  "guide": "installation-guide",
+  "chapter": "01-in-a-nutshell",
+  "fig": 1,
+  "file": "images/01-in-a-nutshell_01.png",
+  "bucket": "AUTO",
+  "caption": "The main dashboard with the red 'TRANSMIT INHIBITED — RECEIVE ONLY' banner across the top, and the Receive-Only toggle button that controls it"
+ },
+ {
+  "guide": "installation-guide",
+  "chapter": "02-installing",
+  "fig": 1,
+  "file": "images/02-installing_01.png",
+  "bucket": "PHOTO/OS",
+  "caption": "Side by side: the signed User Account Control prompt showing the verified publisher, and the unsigned 'Windows protected your PC' prompt with the More info / Run anyway buttons"
+ },
+ {
+  "guide": "installation-guide",
+  "chapter": "03-usb-connection",
+  "fig": 1,
+  "file": "images/03-usb-connection_01.png",
+  "bucket": "PHOTO/OS",
+  "caption": "The rear panel of the IC-7300 / IC-7300MK2 (the [USB] socket is in the same place on both): the square [USB] type-B socket with the USB-B cable plugged in."
+ },
+ {
+  "guide": "installation-guide",
+  "chapter": "03-usb-connection",
+  "fig": 2,
+  "file": "images/03-usb-connection_02.png",
+  "bucket": "PHOTO/OS",
+  "caption": "The left side of the IC-705 with the rubber port cover open: the micro-USB [USB] socket with a micro-USB cable plugged in."
+ },
+ {
+  "guide": "installation-guide",
+  "chapter": "03-usb-connection",
+  "fig": 3,
+  "file": "images/03-usb-connection_03.png",
+  "bucket": "PHOTO/OS",
+  "caption": "Windows Device Manager with 'Ports (COM & LPT)' expanded, showing 'Silicon Labs CP210x USB to UART Bridge (COM3)' highlighted"
+ },
+ {
+  "guide": "installation-guide",
+  "chapter": "04-radio-civ-menu",
+  "fig": 1,
+  "file": "images/04-radio-civ-menu_01.png",
+  "bucket": "PHOTO/OS",
+  "caption": "The IC-7300 touchscreen showing the CI-V settings list under Menu → SET → Connectors → CI-V, with the items named in the steps visible"
+ },
+ {
+  "guide": "installation-guide",
+  "chapter": "05-first-launch",
+  "fig": 1,
+  "file": "images/05-first-launch_01.png",
+  "bucket": "AUTO",
+  "caption": "The IcomRigControl main dashboard as it first opens in Demo mode, with the frequency readout, meters, waterfall area, and the button strip labeled"
+ },
+ {
+  "guide": "installation-guide",
+  "chapter": "05-first-launch",
+  "fig": 2,
+  "file": "images/05-first-launch_02.png",
+  "bucket": "AUTO",
+  "caption": "The Settings window open, scrolled to the top, with the 'Radio Connection' section and its Radio Model, Connection Mode, and Serial Port controls visible"
+ },
+ {
+  "guide": "installation-guide",
+  "chapter": "05-first-launch",
+  "fig": 3,
+  "file": "images/05-first-launch_03.png",
+  "bucket": "AUTO",
+  "caption": "The dashboard connected to a real radio: the frequency readout showing an on-air frequency, the mode indicator, and a moving S-meter"
+ },
+ {
+  "guide": "installation-guide",
+  "chapter": "06-remote-network",
+  "fig": 1,
+  "file": "images/06-remote-network_01.png",
+  "bucket": "AUTO",
+  "caption": "The Settings window Radio Connection section in Remote mode, with Connection Mode = Remote, Remote Host, Remote Port 7300, and a masked Remote Auth Token filled in"
+ },
+ {
+  "guide": "installation-guide",
+  "chapter": "07-web-remote",
+  "fig": 1,
+  "file": "images/07-web-remote_01.png",
+  "bucket": "AUTO",
+  "caption": "The 'Phone / Tablet Remote' window after Start: Port 8080, an access token filled in, Use HTTPS toggled on, and a list of https:// addresses to open on a phone"
+ },
+ {
+  "guide": "installation-guide",
+  "chapter": "08-remote-audio",
+  "fig": 1,
+  "file": "images/08-remote-audio_01.png",
+  "bucket": "AUTO",
+  "caption": "The Remote Audio window with Server host, Audio UDP port 7301, a Microphone selected, the Connect button, and a 'Connected … Listening.' status"
+ },
+ {
+  "guide": "installation-guide",
+  "chapter": "09-hrd-logbook",
+  "fig": 1,
+  "file": "images/09-hrd-logbook_01.png",
+  "bucket": "AUTO",
+  "caption": "The Settings window Ham Radio Deluxe section: the 'HRD Logbook database path' box filled with a real path and the toggle reading 'HRD Bridge: ON'"
+ },
+ {
+  "guide": "installation-guide",
+  "chapter": "10-n1mm-wsjtx",
+  "fig": 1,
+  "file": "images/10-n1mm-wsjtx_01.png",
+  "bucket": "AUTO",
+  "caption": "The Settings window N1MM / WSJT-X Integration section with 'N1MM Receive: ON' and the Listen Port showing 12070"
+ },
+ {
+  "guide": "installation-guide",
+  "chapter": "11-lotw-tqsl",
+  "fig": 1,
+  "file": "images/11-lotw-tqsl_01.png",
+  "bucket": "AUTO",
+  "caption": "The Settings window Logbook of the World section with the full TQSL executable path filled into the box"
+ },
+ {
+  "guide": "installation-guide",
+  "chapter": "12-callsign-lookup",
+  "fig": 1,
+  "file": "images/12-callsign-lookup_01.png",
+  "bucket": "AUTO",
+  "caption": "The Settings window Callsign Lookup section with the Lookup Source dropdown and the QRZ/HamQTH username and (masked) password boxes"
+ },
+ {
+  "guide": "installation-guide",
+  "chapter": "12-callsign-lookup",
+  "fig": 2,
+  "file": "images/12-callsign-lookup_02.png",
+  "bucket": "AUTO",
+  "caption": "The QSO Logger window with a callsign typed in, the 'Lookup' button beside it, the 'Found via …' status text, and the Name and Grid Square boxes filled in"
+ },
+ {
+  "guide": "installation-guide",
+  "chapter": "13-coexistence",
+  "fig": 1,
+  "file": "images/13-coexistence_01.png",
+  "bucket": "AUTO",
+  "caption": "The dashboard with Receive-Only on: the red 'TRANSMIT INHIBITED — RECEIVE ONLY' banner across the top and the toggle that controls it"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "1010-welcome",
+  "fig": 1,
+  "file": "images/1010-welcome_01.png",
+  "bucket": "AUTO",
+  "caption": "The main dashboard at first launch (Demo mode): the transceiver-style front panel with the radio-model badge and big frequency readout at the top, the rotary tuning dial, the large spectrum waterfall, the meter strip, and the grouped tool buttons (LOGGING, DECODE & KEYER, DX & PROPAGATION, REMOTE, TOOLS & SETUP) across the top"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "1020-dashboard-tour",
+  "fig": 1,
+  "file": "images/1020-dashboard-tour_01.png",
+  "bucket": "AUTO",
+  "caption": "The full front-panel dashboard with each region labeled from top to bottom: the warning-banner area, the menu bar with the clock chip at its right, the VFO head (radio-model badge, big frequency readout, mode, the round tuning dial, the frequency-entry box, and the PTT/Power/Receive-Only buttons), the large spectrum waterfall, the six-meter strip, the Radio Controls drawer toggle, and the open drawer"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "2010-scope-waterfall",
+  "fig": 1,
+  "file": "images/2010-scope-waterfall_01.png",
+  "bucket": "AUTO",
+  "caption": "The spectrum scope panel: the blue frequency-label strip across the top and the waterfall below it, with several signals showing as bright vertical streaks against the dark background"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "2020-meters-swr",
+  "fig": 1,
+  "file": "images/2020-meters-swr_01.png",
+  "bucket": "AUTO",
+  "caption": "The meters panel showing the six readings in a 2-by-3 grid of large green numbers: S-Meter, Power, SWR, ALC, Supply Voltage, and Current Draw"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "2020-meters-swr",
+  "fig": 2,
+  "file": "images/2020-meters-swr_02.png",
+  "bucket": "AUTO",
+  "caption": "The Settings window SWR protection row: the 'Auto-inhibit TX above' toggle on, a number box set to 3.0, and the ':1 SWR' label beside it"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "2025-rx-audio",
+  "fig": 1,
+  "file": "images/2025-rx-audio_01.png",
+  "bucket": "AUTO",
+  "caption": "The RX Audio window: the Start/Stop/Flatten buttons and input picker across the top, the three tone sliders (Low, Mid, High) in the middle, and the Notch section with its on/Auto toggles and frequency box below"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "2030-transmitting-safely",
+  "fig": 1,
+  "file": "images/2030-transmitting-safely_01.png",
+  "bucket": "AUTO",
+  "caption": "The dashboard transmit row: the PTT indicator lamp and 'PTT:' label, then the Toggle PTT, Power On, Power Off buttons, and the Receive-Only toggle"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "2030-transmitting-safely",
+  "fig": 2,
+  "file": "images/2030-transmitting-safely_02.png",
+  "bucket": "AUTO",
+  "caption": "The red 'TRANSMIT INHIBITED — RECEIVE ONLY' banner across the top of the dashboard, with the Receive-Only toggle reading 'RX ONLY (transmit blocked)'"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "2030-transmitting-safely",
+  "fig": 3,
+  "file": "images/2030-transmitting-safely_03.png",
+  "bucket": "AUTO",
+  "caption": "The Power On and Power Off buttons in the transmit row, with the tooltip explaining Power On wakes the radio from CI-V standby"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "2040-memory-channels",
+  "fig": 1,
+  "file": "images/2040-memory-channels_01.png",
+  "bucket": "AUTO",
+  "caption": "The Memory Channel Editor window: the Read All Channels / Write All Channels / Add Channel / Cancel buttons across the top, the progress line, and the channel table with Ch, Frequency (Hz), Mode, and Name columns"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "2040-memory-channels",
+  "fig": 2,
+  "file": "images/2040-memory-channels_02.png",
+  "bucket": "AUTO",
+  "caption": "The Memory Channel Editor after an ICS-205 import: the table filled with channels showing RX Freq, TX Freq (amber), Mode, and Tone (amber) columns, and the import-report panel beneath listing the count and any notes"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "2050-clock-id-timer",
+  "fig": 1,
+  "file": "images/2050-clock-id-timer_01.png",
+  "bucket": "AUTO",
+  "caption": "The dashboard clock row: the green local day/date/time and blue UTC time together on their readable panel, the ⟳ time-check button and its status, and on the right the ID countdown and the 'ID timer' toggle"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "2050-clock-id-timer",
+  "fig": 2,
+  "file": "images/2050-clock-id-timer_02.png",
+  "bucket": "AUTO",
+  "caption": "The orange 'IDENTIFY YOUR STATION — 10-minute FCC ID is due' banner with the Identified button"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "3010-qso-logger",
+  "fig": 1,
+  "file": "images/3010-qso-logger_01.png",
+  "bucket": "AUTO",
+  "caption": "The QSO Logger window: the entry form at the top (Callsign, Lookup, RST fields, Name, Grid, State, Notes, Log QSO), the Logbook of the World buttons, and the logged-contacts table below"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "3020-callsign-lookup",
+  "fig": 1,
+  "file": "images/3020-callsign-lookup_01.png",
+  "bucket": "AUTO",
+  "caption": "The QSO Logger's Callsign box with the Lookup button beside it and the lookup status line, with Name and Grid filled in after a successful lookup"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "3030-awards",
+  "fig": 1,
+  "file": "images/3030-awards_01.png",
+  "bucket": "AUTO",
+  "caption": "The Awards window: three tiles (DXCC entities, US states, grid squares) across the top, the DXCC and WAS goal lines below, a Refresh button, and the worked-entities list"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "3035-grid-map",
+  "fig": 1,
+  "file": "images/3035-grid-map_01.png",
+  "bucket": "AUTO",
+  "caption": "The Grid Map window: the VUCC progress line and legend across the top, the world map filling the middle with green worked-grid boxes and a red diamond at the operator's location, and the status line below"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "3040-analytics",
+  "fig": 1,
+  "file": "images/3040-analytics_01.png",
+  "bucket": "AUTO",
+  "caption": "The Logbook Analytics window: the Logbook Analytics header with a one-line summary and date range, a Refresh button, a row of stat tiles (QSOs, entities, states, grids, calls), the yellow busiest-hour line, the Operating records panel, and the stacked bar charts for QSOs by year, Active hours (UTC), QSOs by day of week (UTC), QSOs by month (UTC), Bands, Modes, DXCC entities over time (cumulative), and Top entities."
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "3050-lotw",
+  "fig": 1,
+  "file": "images/3050-lotw_01.png",
+  "bucket": "AUTO",
+  "caption": "The QSO Logger's Logbook of the World section: the Upload Log and Check Confirmations buttons with the LoTW status line, and the LoTW column in the contacts table"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "4010-cw-keyer",
+  "fig": 1,
+  "file": "images/4010-cw-keyer_01.png",
+  "bucket": "AUTO",
+  "caption": "The Keyer Memories window: the CW Keyer section with memory slots M1-M8 (each a text box and a Send button), Save Messages and Stop CW, and below it the Voice TX Memory section with T1-T8 buttons and Stop Voice"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "4020-cw-decode",
+  "fig": 1,
+  "file": "images/4020-cw-decode_01.png",
+  "bucket": "AUTO",
+  "caption": "The CW Decode window: Start/Stop/Clear/Save controls, the Pitch (Hz) box and WPM readout, the Zero Beat and CW Auto buttons with the Filter box, the Reverse toggle, and the scrolling decoded text"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "4030-cw-trainer",
+  "fig": 1,
+  "file": "images/4030-cw-trainer_01.png",
+  "bucket": "AUTO",
+  "caption": "The CW Trainer (LICW method) window: the Lesson and Mode drop-downs with the Characters so far line, the Character WPM / Effective WPM / Pitch (Hz) / Groups / Group length controls, the Type what you hear box, and the Play, Play again, Reveal & check, and Practice my misses buttons."
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "4040-cw-send-trainer",
+  "fig": 1,
+  "file": "images/4040-cw-send-trainer_01.png",
+  "bucket": "AUTO",
+  "caption": "The CW Send Trainer window: the Lesson and Input drop-downs with the 'Characters so far' line, the Character WPM / Pitch (Hz) / Characters per target boxes, the gold 'Send this' target, the blue KEY pad, the result area, and the New target / Hear it again / Check my sending / Start over buttons"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "4050-rtty-decode",
+  "fig": 1,
+  "file": "images/4050-rtty-decode_01.png",
+  "bucket": "AUTO",
+  "caption": "The RTTY Decode window: Start/Stop/Clear/Save, the Reverse toggle and Auto button, the profile line, the scrolling decoded text, and the send box with Send and the Live TX toggle"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "4060-psk31",
+  "fig": 1,
+  "file": "images/4060-psk31_01.png",
+  "bucket": "AUTO",
+  "caption": "The PSK31 Decode window: the top row with Start, Stop, Clear and Save buttons, the Mode picker and Center (Hz) box with the green tuning hint; the large black scrolling decoded-text area; and the bottom row with the type-to-transmit box, the Send button, and the Calibrate Drive button."
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "4070-mt63",
+  "fig": 1,
+  "file": "images/4070-mt63_01.png",
+  "bucket": "AUTO",
+  "caption": "The MT63 Transmit window: the Bandwidth and Interleave pickers and the Clear and Calibrate Drive… buttons across the top, the scrolling sent-text area, and the type box with its Send button along the bottom."
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "4070-mt63",
+  "fig": 2,
+  "file": "images/4070-mt63_02.png",
+  "bucket": "AUTO",
+  "caption": "The MT63 Receive window: the Start, Stop, Clear, and Save… buttons and the Bandwidth and Interleave pickers across the top, the large scrolling decoded-text area, and the LOCKED indicator, tuning hint, and status line along the bottom."
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "4080-feldhell",
+  "fig": 1,
+  "file": "images/4080-feldhell_01.png",
+  "bucket": "AUTO",
+  "caption": "The Feld-Hell Transmit window: the Tone (Hz) box, the Clear and Calibrate Drive buttons, the echoed sent-text panel, the type box with the Send button, and the green status line."
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "4080-feldhell",
+  "fig": 2,
+  "file": "images/4080-feldhell_02.png",
+  "bucket": "AUTO",
+  "caption": "The Feld-Hell Receive window: the Start, Stop, and Clear buttons, the Center (Hz) box, the green \"Signal present / No signal\" hint, and the light strip where the dot-raster text scrolls."
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "4090-sstv",
+  "fig": 1,
+  "file": "images/4090-sstv_01.png",
+  "bucket": "AUTO",
+  "caption": "The SSTV Transmit window: the Mode drop-down, the Choose Image… and Calibrate Drive… buttons, the large preview area showing the letterboxed picture, the Send Image button, and the green status line at the bottom."
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "4090-sstv",
+  "fig": 2,
+  "file": "images/4090-sstv_02.png",
+  "bucket": "AUTO",
+  "caption": "The SSTV Receive window: the Start and Stop buttons, the green Mode readout, the blue progress readout, the large picture area filling in from the top, and the Save Image… button."
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "4100-wspr",
+  "fig": 1,
+  "file": "images/4100-wspr_01.png",
+  "bucket": "AUTO",
+  "caption": "The WSPR Transmit window: the Callsign and Grid (4) boxes, the Power dropdown, the Tone (Hz) box and the Start on even minute toggle, the Beacon message preview, and the Transmit, Cancel, and Calibrate Drive buttons with the status line below."
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "4105-wspr-receive",
+  "fig": 1,
+  "file": "images/4105-wspr-receive_01.png",
+  "bucket": "AUTO",
+  "caption": "The WSPR Receive window: the Start, Stop, Clear, and Open wsprnet.org buttons and the Audio tone (Hz) box across the top; the spot list with its UTC, Call, Grid, Power, SNR, Freq, and Map columns; and the status line at the bottom."
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "5010-dx-cluster",
+  "fig": 1,
+  "file": "images/5010-dx-cluster_01.png",
+  "bucket": "AUTO",
+  "caption": "The DX Cluster window: the Host/Port/Login call connection row with Connect, the ★ New only filter and new count, the 'Report a spot' row, and the spots table with UTC/kHz/DX/Comment/Spotter columns and Tune buttons"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "5030-propagation",
+  "fig": 1,
+  "file": "images/5030-propagation_01.png",
+  "bucket": "AUTO",
+  "caption": "The Propagation window: the SFI, Sunspots, A index, and K index tiles across the top; the Live band forecast section with its DX-grid box, Forecast button, and color-coded per-band chips; the Next 24 hours (UTC) outlook grid with its legend; the modeled band-conditions list; the 'What this is' note pointing to ActivationPlanner; and the Refresh button with its status line"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "5040-grey-line",
+  "fig": 1,
+  "file": "images/5040-grey-line_01.png",
+  "bucket": "AUTO",
+  "caption": "The Grey Line window: your location, the Sunrise and Sunset times, the gold live-status line (grey line now, or next in …), and the low-band DX note"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "5060-ncdxf-beacon-monitor",
+  "fig": 1,
+  "file": "images/5060-ncdxf-beacon-monitor_01.png",
+  "bucket": "AUTO",
+  "caption": "The NCDXF Beacon Monitor window: the “Transmitting now” banner with its “Next in” countdown, the 20m/17m/15m/12m/10m band buttons, the color legend (strong/fair/weak/none), the 18-row beacon table with its #, Call, Location, Region and Best signal (session) columns, and the Stop tuning, Reset signals and 🗺 World map buttons along the bottom."
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "5070-satellite",
+  "fig": 1,
+  "file": "images/5070-satellite_01.png",
+  "bucket": "AUTO",
+  "caption": "The Satellite Tracking window: the satellite drop-down with Update elements, Import TLE and World map buttons, the location and element-status lines, the green sky-status line, the circular sky plot on the left, the Az/El/Range/Downlink/Uplink readout and the next-passes table on the right, and the Doppler auto-tune toggle along the bottom."
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "6010-hf-aprs-station",
+  "fig": 1,
+  "file": "images/6010-hf-aprs-station_01.png",
+  "bucket": "AUTO",
+  "caption": "The HF APRS window: the Start Receive / Stop buttons with the frequency reminder, the station list (Heard / Station / Position / Info-Comment columns with an aprs.fi button per row), the Messages panel with the To/Message boxes, Send, and Auto-ACK, and the green status line at the bottom"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "6020-aprs-beacon",
+  "fig": 1,
+  "file": "images/6020-aprs-beacon_01.png",
+  "bucket": "AUTO",
+  "caption": "The dashboard APRS beacon row: the blue status text, the Send Beacon button, and the Auto Beacon: ON/OFF toggle"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "6030-dstar",
+  "fig": 1,
+  "file": "images/6030-dstar_01.png",
+  "bucket": "AUTO",
+  "caption": "The D-STAR (DV) — IC-705 window: the Switch radio to DV mode button at top, the MY call sign box with its note box and Set MY Call button, the TX routing call signs area with UR/RPT1/RPT2 and the Set TX Calls and Simplex CQ buttons, the TX message box with Set Message, and the Received (DV) panel with Caller/Called/Repeaters/Message, Read last RX, and the Auto RX toggle"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "6040-gps-dprs",
+  "fig": 1,
+  "file": "images/6040-gps-dprs_01.png",
+  "bucket": "AUTO",
+  "caption": "The GPS / D-PRS window: the My GPS position box with Read my GPS and Show on map buttons; the Received D-PRS stations list with Read last and Auto RX; and the Transmit — D-PRS beacon setup section with GPS source, GPS TX Mode, identity, and manual position controls."
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "6050-ic705-battery",
+  "fig": 1,
+  "file": "images/6050-ic705-battery_01.png",
+  "bucket": "AUTO",
+  "caption": "The IC-705 Battery / Power window: a Power source box showing \"External power supply\" or \"Battery pack\" with a Refresh button; a large live Supply voltage reading; and a Low-battery warning level box with a volts spinner."
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "7010-rig-server",
+  "fig": 1,
+  "file": "images/7010-rig-server_01.png",
+  "bucket": "AUTO",
+  "caption": "The Rig Server (Hamlib / rigctl) window: the Port box (4532), the Allow other computers on my network toggle, the Start and Stop buttons with the Connected programs count, the address list panel, and the status line."
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "7020-companion-programs",
+  "fig": 1,
+  "file": "images/7020-companion-programs_01.png",
+  "bucket": "AUTO",
+  "caption": "The Companion Programs window: a header with the “Rig address to enter” (for example 127.0.0.1:4532) and the “Advanced: CAT port sharing (com0com)…” button at the top, then one card per program, each with a Program file box, a Re-detect button, a Launch button, the per-program note, and a status line."
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "7025-winlink",
+  "fig": 1,
+  "file": "images/7025-winlink_01.png",
+  "bucket": "AUTO",
+  "caption": "The Winlink window: the transport picker with its Check button and readiness line, the Pactor modem port and baud boxes, the Pat program path box, the Start / Stop / Open Winlink buttons, and the session-status panel with the connection dot."
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "7027-home-assistant",
+  "fig": 1,
+  "file": "images/7027-home-assistant_01.png",
+  "bucket": "AUTO",
+  "caption": "The Home Assistant (MQTT) window: the broker address and port boxes, username and password, station name, base topic and discovery prefix, the Connect and Disconnect buttons, the 'what shows up in Home Assistant' panel, and the status line."
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "7030-band-dvr",
+  "fig": 1,
+  "file": "images/7030-band-dvr_01.png",
+  "bucket": "AUTO",
+  "caption": "The Band DVR window: Start Monitor / Stop, the Replay last 30s / 60s / waterfall buttons, the embedded replay waterfall strip, the Record to file toggle, and the recordings manager list (audio clips and transcripts) with per-file Open/Del buttons"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "7040-remote-audio",
+  "fig": 1,
+  "file": "images/7040-remote-audio_01.png",
+  "bucket": "AUTO",
+  "caption": "The Remote Audio window: the Server host box, Audio UDP port, the Microphone dropdown, Connect / Disconnect buttons, the large Transmit (push to talk) button, and the green status line"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "7050-web-remote",
+  "fig": 1,
+  "file": "images/7050-web-remote_01.png",
+  "bucket": "AUTO",
+  "caption": "The Phone / Tablet Remote window: the Port box, the Access token box, the Use HTTPS toggle, Start / Stop, the list of URLs shown in green, and the security note"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "8010-scheduler",
+  "fig": 1,
+  "file": "images/8010-scheduler_01.png",
+  "bucket": "AUTO",
+  "caption": "The Scheduler window: the HH:mm time box, the action dropdown, the parameter box, and the Add button across the top; the task list below showing Time (UTC) / Action / Parameter with a Del button per row; the status line at the bottom"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "8015-set-radio-clock",
+  "fig": 1,
+  "file": "images/8015-set-radio-clock_01.png",
+  "bucket": "AUTO",
+  "caption": "The Set Radio Clock window: the 'Time from:' dropdown showing the time-source choices, the 'Set clock now' button, the 'Set automatically when the radio connects' toggle beside it, and the status box below"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "8017-radio-menu",
+  "fig": 1,
+  "file": "images/8017-radio-menu_01.png",
+  "bucket": "AUTO",
+  "caption": "The Radio Menu window: a black screen with white lettering, the radio model name and a short explanation at the top, a 'Re-read from radio' button and a status line, and below them a list of collapsed group headings (Tone Control/TBW, Function, Connectors, Display, and so on) each with a small arrow and a count; one group is tapped open to show its settings as plain-named rows with a switch, dropdown, or slider"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "8020-operating-profiles",
+  "fig": 1,
+  "file": "images/8020-operating-profiles_01.png",
+  "bucket": "AUTO",
+  "caption": "The Operating Profiles window: the Add a profile form with Name, Frequency (MHz), Mode, Filter, and Note fields and the Add profile / Save current radio setup / Add starter FT8 presets buttons, above the scrolling profile list where each row shows the name, a one-line summary, and Apply and Delete buttons, with the green status line at the bottom."
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "8025-macros",
+  "fig": 1,
+  "file": "images/8025-macros_01.png",
+  "bucket": "AUTO",
+  "caption": "The Macros & Scripts window: the saved-macro list and Add macro button on the left; on the right the Name box, the function-key picker, the script editor, the Save / Run / Stop / Insert example / Delete buttons, the run log, and the status line."
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "8030-alerts",
+  "fig": 1,
+  "file": "images/8030-alerts_01.png",
+  "bucket": "AUTO",
+  "caption": "The Alerts window: the Add a rule form (Name box, the When metric and comparison drop-downs, threshold box, the On-screen / Phone / Voice notify toggles, Cooldown (s) box, Message box, and the Add rule and Add starter rules buttons), the scrolling rule list with each row's Enable/Disable and Delete buttons, and the Alerts fired this session log at the bottom."
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "8040-backup-restore",
+  "fig": 1,
+  "file": "images/8040-backup-restore_01.png",
+  "bucket": "AUTO",
+  "caption": "The Backup and Restore window: the Data folder line at the top, the What to include box with the Settings, QSO logs + CSVs, Reference files, Decoded text, and Recorded audio (large) toggles, the Create Backup… button, the Overwrite my current files toggle with the Restore from Backup… button, and the green status line at the bottom."
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "8050-voice-keyer",
+  "fig": 1,
+  "file": "images/8050-voice-keyer_01.png",
+  "bucket": "AUTO",
+  "caption": "The Voice Keyer window: the microphone picker at the top, the 'New message name' box with its Add message button, and the list of messages — each with its name, a recorded/not-recorded note, and Record, Send, and Delete buttons"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "8060-ft8-traffic",
+  "fig": 1,
+  "file": "images/8060-ft8-traffic_01.png",
+  "bucket": "AUTO",
+  "caption": "The FT8 Traffic window: the UDP port box, the optional multicast box, Start/Stop/Clear buttons and the ★ CQ-only toggle across the top; a blue context line showing WSJT-X's frequency and mode; and the decode table below with a highlighted CQ row"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "8070-bandmap",
+  "fig": 1,
+  "file": "images/8070-bandmap_01.png",
+  "bucket": "AUTO",
+  "caption": "The Band Map window: the cluster Host/Port/Login row with Connect, Disconnect and Clear across the top; a 'Follow radio' toggle, a Band picker and the gold VFO readout on the next line; and the frequency-ordered spot list below, with one row highlighted green as the nearest to the dial"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "8080-ics-forms",
+  "fig": 1,
+  "file": "images/8080-ics-forms_01.png",
+  "bucket": "AUTO",
+  "caption": "The ICS Forms window: on the left, the Form picker at the top, then the header fields (Incident/Task Name, Radio Operator, and for the ICS 214 also ICS Position and Home Agency), the 'Limit to an operational period' toggle, and a 'Build / Refresh' button; on the right, the monospaced Preview of the chosen form with 'Save as Text…' and 'Save as CSV…' buttons and a green status line beneath"
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "8090-net-control",
+  "fig": 1,
+  "file": "images/8090-net-control_01.png",
+  "bucket": "AUTO",
+  "caption": "The Net Control window: the net-name and NCO-call row with Save/Start buttons and a collapsible scripts panel at the top; a 'Take a check-in' form (Call, Name, Location, Priority, Traffic, Comment, Add); the roster of check-in rows below, each with a colored priority badge and Mark-called / Log-QSO / Remove buttons; and the running tally with the Save-report buttons at the bottom."
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "8100-radiogram",
+  "fig": 1,
+  "file": "images/8100-radiogram_01.png",
+  "bucket": "AUTO",
+  "caption": "The Radiogram window: on the left, a compose form (Number, Precedence, Station, Handling, Place, Date, Time; a To box; a Text box with a live Check count; a Signature box; TEST / ARL / Received toggles; Save to log) above a scrolling message log; on the right, a monospace Preview pane showing the formatted radiogram."
+ },
+ {
+  "guide": "user-manual",
+  "chapter": "8110-go-kit-banks",
+  "fig": 1,
+  "file": "images/8110-go-kit-banks_01.png",
+  "bucket": "AUTO",
+  "caption": "The Go-Kit Banks window: on the left, a list of banks with a channel count under each, an 'Add' box, and Delete bank / Import bank buttons; on the right, the selected bank's name and notes with Export buttons, an 'Add a channel' form (Name, Frequency, Mode, PL Hz, Note), and the channel list with Apply and Delete on each row."
+ },
+ {
+  "guide": "digital-modes-guide",
+  "chapter": "02-setup",
+  "fig": 1,
+  "file": "images/02-setup_01.png",
+  "bucket": "AUTO",
+  "caption": "The DECODE & KEYER menu open in the menu bar — CW Decode, Keyer, RTTY Decode, PSK31 Decode, the MT63 / Feld-Hell / SSTV Transmit and Receive windows, and WSPR Transmit and Receive — with the REMOTE menu holding the Rig Server and Companion Programs."
+ },
+ {
+  "guide": "digital-modes-guide",
+  "chapter": "02-setup",
+  "fig": 2,
+  "file": "images/02-setup_02.png",
+  "bucket": "AUTO",
+  "caption": "The dashboard meter switched to ALC during a test transmission, showing ALC barely moving — the target for a clean digital signal. (The red Receive-Only / TX-Inhibit banner is also visible across the dashboard when that switch is on.)"
+ },
+ {
+  "guide": "digital-modes-guide",
+  "chapter": "03-cw",
+  "fig": 1,
+  "file": "images/03-cw_01.png",
+  "bucket": "AUTO",
+  "caption": "The CW Decode window: the Start/Stop/Clear/Save controls, the Pitch (Hz) box and WPM readout, the Zero Beat and CW Auto buttons with the Filter box, the Reverse toggle, and the scrolling decoded text area."
+ },
+ {
+  "guide": "digital-modes-guide",
+  "chapter": "03-cw",
+  "fig": 2,
+  "file": "images/03-cw_02.png",
+  "bucket": "AUTO",
+  "caption": "The Keyer Memories window: the CW message memories M1–M8 with their text boxes and Send buttons, the Save Messages and Stop CW buttons, and the voice-memory T1–T8 buttons."
+ },
+ {
+  "guide": "digital-modes-guide",
+  "chapter": "04-rtty",
+  "fig": 1,
+  "file": "images/04-rtty_01.png",
+  "bucket": "AUTO",
+  "caption": "The RTTY Decode window: Start/Stop/Clear/Save controls, the Reverse and Auto buttons, the profile label, the scrolling decoded text, and the transmit box with Send and Live TX."
+ },
+ {
+  "guide": "digital-modes-guide",
+  "chapter": "05-psk",
+  "fig": 1,
+  "file": "images/05-psk_01.png",
+  "bucket": "AUTO",
+  "caption": "The PSK31 Decode window: the Start/Stop/Clear/Save controls, the Mode picker and Center (Hz) box, the green tuning hint, the scrolling decoded text, and the transmit box with Send."
+ },
+ {
+  "guide": "digital-modes-guide",
+  "chapter": "06-mt63",
+  "fig": 1,
+  "file": "images/06-mt63_01.png",
+  "bucket": "AUTO",
+  "caption": "The MT63 Transmit window: the Bandwidth and Interleave pickers, the sent-text log, and the type-to-transmit box with Send."
+ },
+ {
+  "guide": "digital-modes-guide",
+  "chapter": "06-mt63",
+  "fig": 2,
+  "file": "images/06-mt63_02.png",
+  "bucket": "AUTO",
+  "caption": "The MT63 Receive window: the Start / Stop / Clear / Save… buttons and the Bandwidth and Interleave pickers, the scrolling decoded-text area, and the LOCKED indicator with its tuning hint."
+ },
+ {
+  "guide": "digital-modes-guide",
+  "chapter": "07-feldhell",
+  "fig": 1,
+  "file": "images/07-feldhell_01.png",
+  "bucket": "AUTO",
+  "caption": "The Feld-Hell Transmit window: the single Tone (Hz) box, the sent-text log, and the type-to-transmit box with Send."
+ },
+ {
+  "guide": "digital-modes-guide",
+  "chapter": "07-feldhell",
+  "fig": 2,
+  "file": "images/07-feldhell_02.png",
+  "bucket": "AUTO",
+  "caption": "The Feld-Hell Receive window: the Start / Stop / Clear buttons, the Center (Hz) box, the 'Signal present' hint, and the light strip where the dot-raster text scrolls by."
+ },
+ {
+  "guide": "digital-modes-guide",
+  "chapter": "08-sstv",
+  "fig": 1,
+  "file": "images/08-sstv_01.png",
+  "bucket": "AUTO",
+  "caption": "The SSTV Transmit window: the Mode dropdown, Choose Image… and Calibrate Drive… buttons, the central image preview, the Send Image button, and the status line."
+ },
+ {
+  "guide": "digital-modes-guide",
+  "chapter": "08-sstv",
+  "fig": 2,
+  "file": "images/08-sstv_02.png",
+  "bucket": "AUTO",
+  "caption": "The SSTV Receive window: the Start / Stop buttons, the green Mode readout, the blue Progress readout, the picture area filling in from the top, and the Save Image… button."
+ },
+ {
+  "guide": "digital-modes-guide",
+  "chapter": "09-ft8-rig-server",
+  "fig": 1,
+  "file": "images/09-ft8-rig-server_01.png",
+  "bucket": "AUTO",
+  "caption": "The 'Rig Server (Hamlib / rigctl)' window: the Port box (4532), the 'Allow other computers on my network' toggle, Start/Stop, the connected-programs count, the address list to copy, and the status line."
+ },
+ {
+  "guide": "digital-modes-guide",
+  "chapter": "09-ft8-rig-server",
+  "fig": 2,
+  "file": "images/09-ft8-rig-server_02.png",
+  "bucket": "AUTO",
+  "caption": "WSJT-X's Settings → Radio tab set for IcomRigControl: Rig = 'Hamlib NET rigctl', Network Server = 127.0.0.1:4532, PTT Method = CAT, with Test CAT showing green."
+ },
+ {
+  "guide": "digital-modes-guide",
+  "chapter": "09-ft8-rig-server",
+  "fig": 3,
+  "file": "images/09-ft8-rig-server_03.png",
+  "bucket": "AUTO",
+  "caption": "The Companion Programs window: the rig address to enter at the top, and one card per program (WSJT-X, N1MM+, HRD) with its Program file box, Re-detect and Launch buttons, and — on the WSJT-X card — the 'Point WSJT-X at IcomRigControl' button."
+ }
+]

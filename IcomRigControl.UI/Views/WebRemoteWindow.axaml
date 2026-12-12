@@ -8,17 +8,17 @@
         x:DataType="vm:WebRemoteViewModel"
         Title="Phone / Tablet Remote"
         Width="560" Height="480"
-        Background="#1a1a1a">
+        Background="{DynamicResource ThemeBg}">
 
     <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="16">
 
         <StackPanel Grid.Row="0" Spacing="8" Margin="0,0,0,10">
             <TextBlock Text="Control this radio from a phone or tablet browser on the same network."
-                       Foreground="#88ccff" TextWrapping="Wrap"/>
+                       Foreground="{DynamicResource ThemeAccentText}" TextWrapping="Wrap"/>
             <StackPanel Orientation="Horizontal" Spacing="8">
-                <TextBlock Text="Port:" Foreground="Gray" VerticalAlignment="Center"/>
+                <TextBlock Text="Port:" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center"/>
                 <TextBox Text="{Binding Port}" Width="80" IsEnabled="{Binding !IsRunning}"/>
-                <TextBlock Text="Access token (optional):" Foreground="Gray" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                <TextBlock Text="Access token (optional):" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center" Margin="10,0,0,0"/>
                 <TextBox Text="{Binding Token}" Width="150" IsEnabled="{Binding !IsRunning}"
                          PlaceholderText="leave blank = none"/>
             </StackPanel>
@@ -27,20 +27,20 @@
                           ToolTip.Tip="Serves over HTTPS with a self-signed certificate. Browsers show a one-time security warning you accept. Required for microphone access from a phone.">
                 <ToggleButton.Styles>
                     <Style Selector="ToggleButton">
-                        <Setter Property="Background" Value="#2a2a2a"/>
-                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="Background" Value="{DynamicResource ThemeButton}"/>
+                        <Setter Property="Foreground" Value="{DynamicResource ThemeButtonText}"/>
                         <Setter Property="Padding" Value="10,6"/>
                     </Style>
                     <Style Selector="ToggleButton:checked /template/ ContentPresenter">
-                        <Setter Property="Background" Value="#00ff88"/>
-                        <Setter Property="TextBlock.Foreground" Value="Black"/>
+                        <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                        <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                     </Style>
                     <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
-                        <Setter Property="Background" Value="#3a3a3a"/>
+                        <Setter Property="Background" Value="{DynamicResource ThemeButton}"/>
                     </Style>
                     <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
-                        <Setter Property="Background" Value="#33ffa2"/>
-                        <Setter Property="TextBlock.Foreground" Value="Black"/>
+                        <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                        <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                     </Style>
                 </ToggleButton.Styles>
             </ToggleButton>
@@ -48,44 +48,44 @@
 
         <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" Margin="0,0,0,10">
             <Button Content="Start" Command="{Binding StartCommand}" IsEnabled="{Binding !IsRunning}"
-                    Background="#2a2a2a" Foreground="White" Padding="14,6">
+                    Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="14,6">
                 <Button.Styles>
                     <Style Selector="Button:pointerover /template/ ContentPresenter">
-                        <Setter Property="Background" Value="#00ff88"/>
-                        <Setter Property="TextBlock.Foreground" Value="Black"/>
+                        <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                        <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                     </Style>
                 </Button.Styles>
             </Button>
             <Button Content="Stop" Command="{Binding StopCommand}" IsEnabled="{Binding IsRunning}"
-                    Background="#5a2a2a" Foreground="White" Padding="14,6">
+                    Background="{DynamicResource ThemeDanger}" Foreground="{DynamicResource ThemeText}" Padding="14,6">
                 <Button.Styles>
                     <Style Selector="Button:pointerover /template/ ContentPresenter">
-                        <Setter Property="Background" Value="Red"/>
-                        <Setter Property="TextBlock.Foreground" Value="White"/>
+                        <Setter Property="Background" Value="{DynamicResource ThemeDanger}"/>
+                        <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnDanger}"/>
                     </Style>
                 </Button.Styles>
             </Button>
         </StackPanel>
 
-        <Border Grid.Row="2" Background="#0d0d0d" CornerRadius="6" Padding="12">
+        <Border Grid.Row="2" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12">
             <StackPanel Spacing="6">
-                <TextBlock Text="Open one of these on your phone/tablet:" Foreground="#88ccff" FontWeight="Bold"/>
+                <TextBlock Text="Open one of these on your phone/tablet:" Foreground="{DynamicResource ThemeAccentText}" FontWeight="Bold"/>
                 <ItemsControl ItemsSource="{Binding Urls}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding}" Foreground="#00ff88" FontFamily="Courier New"
+                            <TextBlock Text="{Binding}" Foreground="{DynamicResource ThemeSuccess}" FontFamily="Courier New"
                                        FontSize="16" Padding="0,3"/>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
                 <TextBlock Text="Keep this window open while operating remotely — closing it stops the server."
-                           Foreground="Gray" FontSize="11" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                           Foreground="{DynamicResource ThemeSubtext}" FontSize="11" TextWrapping="Wrap" Margin="0,6,0,0"/>
                 <TextBlock Text="Security: this is an unencrypted (HTTP) link. Use it only on a network you trust or over a VPN, and set an access token."
-                           Foreground="#d4a017" FontSize="11" TextWrapping="Wrap"/>
+                           Foreground="{DynamicResource ThemeAccentText}" FontSize="11" TextWrapping="Wrap"/>
             </StackPanel>
         </Border>
 
-        <TextBlock Grid.Row="3" Text="{Binding Status}" Foreground="#00ff88" FontSize="12"
+        <TextBlock Grid.Row="3" Text="{Binding Status}" Foreground="{DynamicResource ThemeSuccess}" FontSize="12"
                    TextWrapping="Wrap" Margin="0,10,0,0"/>
     </Grid>
 </Window>

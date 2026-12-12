@@ -9,38 +9,38 @@
         x:DataType="vm:GridMapViewModel"
         Title="Worked Grid Squares (VUCC)"
         Width="860" Height="640"
-        Background="#1a1a1a">
+        Background="{DynamicResource ThemeBg}">
 
     <Grid RowDefinitions="Auto,*,Auto,Auto" Margin="12">
 
         <!-- Header: count, VUCC line, legend, refresh. -->
         <StackPanel Grid.Row="0" Margin="0,0,0,8">
             <TextBlock Text="Worked Grid Squares — VUCC Map"
-                       Foreground="#88ccff" FontSize="16" FontWeight="Bold"/>
-            <TextBlock Text="{Binding VuccStatus}" Foreground="#ffcc00" FontWeight="Bold"
+                       Foreground="{DynamicResource ThemeAccentText}" FontSize="16" FontWeight="Bold"/>
+            <TextBlock Text="{Binding VuccStatus}" Foreground="{DynamicResource ThemeAccentText}" FontWeight="Bold"
                        FontSize="13" Margin="0,4,0,0"/>
             <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
-                <TextBlock Text="■ worked grid square" Foreground="#00ff88" FontSize="11" Margin="0,0,16,0"/>
-                <TextBlock Text="◆ your station" Foreground="#ff5555" FontSize="11" Margin="0,0,16,0"/>
+                <TextBlock Text="■ worked grid square" Foreground="{DynamicResource ThemeSuccess}" FontSize="11" Margin="0,0,16,0"/>
+                <TextBlock Text="◆ your station" Foreground="{DynamicResource ThemeDanger}" FontSize="11" Margin="0,0,16,0"/>
                 <Button Content="Refresh" Command="{Binding RefreshCommand}"
-                        Background="#2a2a2a" Foreground="White" Padding="12,4"/>
+                        Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="12,4"/>
             </StackPanel>
         </StackPanel>
 
         <!-- The map is the hero. -->
-        <Border Grid.Row="1" Background="#0d0d0d" CornerRadius="6" Padding="2">
+        <Border Grid.Row="1" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="2">
             <views:GridMapControl Cells="{Binding Cells}"
                                   ObserverPoint="{Binding ObserverPoint}"/>
         </Border>
 
-        <TextBlock Grid.Row="2" Text="{Binding Status}" Foreground="#aaa"
+        <TextBlock Grid.Row="2" Text="{Binding Status}" Foreground="{DynamicResource ThemeSubtext}"
                    FontSize="12" Margin="2,8,0,0" TextWrapping="Wrap"/>
 
         <!-- Plain-language explanation, right on the map (also in the User Manual). -->
         <Expander Grid.Row="3" Header="What this map shows (click to open)"
                   IsExpanded="True" Margin="0,8,0,0">
             <ScrollViewer MaxHeight="170" VerticalScrollBarVisibility="Auto">
-                <TextBlock Foreground="#cfd6dd" FontSize="12.5" TextWrapping="Wrap" Margin="4,4,8,4"
+                <TextBlock Foreground="{DynamicResource ThemeSubtext}" FontSize="12.5" TextWrapping="Wrap" Margin="4,4,8,4"
                            xml:space="preserve">Every green rectangle is a Maidenhead "grid square" you have worked — one of the 2°-wide by 1°-tall boxes the world is divided into (for example FN31, the box over the New York area). The app reads them straight from your log: this program's own QSO log, plus your Ham Radio Deluxe logbook if you've turned the HRD bridge on in Settings. The red diamond is your own station, placed from the latitude and longitude in Settings.
 
 This is a progress picture for VUCC — the VHF/UHF Century Club award, which you earn by confirming grid squares on a band (100 grids on 6 and 2 meters, 50 on 70 cm and higher). The headline number at the top counts the unique grids in your log across all bands and compares it to the 100-grid milestone. VUCC itself is counted per band and needs confirmed contacts, so treat this as your working view, not an official tally.

@@ -8,27 +8,27 @@
         x:DataType="vm:WsprTransmitViewModel"
         Title="WSPR Transmit"
         Width="560" Height="440"
-        Background="#1a1a1a">
+        Background="{DynamicResource ThemeBg}">
 
     <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,*,Auto" Margin="16" ColumnDefinitions="Auto,*">
 
         <TextBlock Grid.Row="0" Grid.ColumnSpan="2"
                    Text="WSPR beacon — reports your signal to weak-signal monitors worldwide."
-                   Foreground="#9fb6d0" FontSize="13" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                   Foreground="{DynamicResource ThemeSubtext}" FontSize="13" TextWrapping="Wrap" Margin="0,0,0,12"/>
 
-        <TextBlock Grid.Row="1" Grid.Column="0" Text="Callsign" Foreground="Gray"
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Callsign" Foreground="{DynamicResource ThemeSubtext}"
                    VerticalAlignment="Center" Margin="0,0,10,8"/>
         <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Callsign}" Margin="0,0,0,8"
                  IsEnabled="{Binding !IsBusy}"
                  PlaceholderText="e.g. K1ABC (plain call, no slash)"/>
 
-        <TextBlock Grid.Row="2" Grid.Column="0" Text="Grid (4)" Foreground="Gray"
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="Grid (4)" Foreground="{DynamicResource ThemeSubtext}"
                    VerticalAlignment="Center" Margin="0,0,10,8"/>
         <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Grid}" Margin="0,0,0,8"
                  IsEnabled="{Binding !IsBusy}" MaxLength="4"
                  PlaceholderText="4-character Maidenhead grid, e.g. FN42"/>
 
-        <TextBlock Grid.Row="3" Grid.Column="0" Text="Power" Foreground="Gray"
+        <TextBlock Grid.Row="3" Grid.Column="0" Text="Power" Foreground="{DynamicResource ThemeSubtext}"
                    VerticalAlignment="Center" Margin="0,0,10,8"/>
         <ComboBox Grid.Row="3" Grid.Column="1" ItemsSource="{Binding PowerChoices}"
                   SelectedIndex="{Binding PowerChoiceIndex}" Margin="0,0,0,8"
@@ -36,7 +36,7 @@
                   ToolTip.Tip="The power you are actually transmitting, in dBm. Report it honestly — WSPR maps depend on it. 37 dBm = 5 W."/>
 
         <StackPanel Grid.Row="4" Grid.Column="1" Orientation="Horizontal" Spacing="8" Margin="0,0,0,8">
-            <TextBlock Text="Tone (Hz)" Foreground="Gray" VerticalAlignment="Center"/>
+            <TextBlock Text="Tone (Hz)" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center"/>
             <NumericUpDown Value="{Binding BaseToneHz}" Minimum="1400" Maximum="1600" Increment="10"
                            Width="120" IsEnabled="{Binding !IsBusy}"
                            ToolTip.Tip="Audio tone of WSPR symbol 0 inside USB. 1500 Hz is standard (centers the signal in the 1400–1600 Hz WSPR passband)."/>
@@ -45,14 +45,14 @@
                           ToolTip.Tip="WSPR transmissions start 1 second into an even UTC minute. Leave this on; turn it off only for a test."/>
         </StackPanel>
 
-        <Border Grid.Row="5" Grid.ColumnSpan="2" Background="#0d0d0d" CornerRadius="6" Padding="10"
+        <Border Grid.Row="5" Grid.ColumnSpan="2" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="10"
                 Margin="0,4,0,0" VerticalAlignment="Top">
             <StackPanel Spacing="6">
-                <TextBlock Text="Beacon message" Foreground="Gray" FontSize="11"/>
-                <TextBlock Text="{Binding MessagePreview}" Foreground="#e0e0e0"
+                <TextBlock Text="Beacon message" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
+                <TextBlock Text="{Binding MessagePreview}" Foreground="{DynamicResource ThemeText}"
                            FontFamily="Courier New" FontSize="18" TextWrapping="Wrap"/>
                 <TextBlock Text="One beacon takes about 1 minute 51 seconds."
-                           Foreground="#6a7a8a" FontSize="11"/>
+                           Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
             </StackPanel>
         </Border>
 
@@ -60,21 +60,21 @@
             <StackPanel Orientation="Horizontal" Spacing="8">
                 <Button Content="Transmit" Command="{Binding TransmitCommand}"
                         IsEnabled="{Binding !IsBusy}"
-                        Background="#243b5a" Foreground="White" Padding="16,6" FontWeight="Bold">
+                        Background="{DynamicResource ThemeAccent}" Foreground="{DynamicResource ThemeText}" Padding="16,6" FontWeight="Bold">
                     <Button.Styles>
                         <Style Selector="Button:pointerover /template/ ContentPresenter">
-                            <Setter Property="Background" Value="#3a6ea5"/>
+                            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
                         </Style>
                     </Button.Styles>
                 </Button>
                 <Button Content="Cancel" Command="{Binding CancelCommand}"
                         IsEnabled="{Binding IsBusy}"
-                        Background="#5a2424" Foreground="White" Padding="16,6"/>
+                        Background="{DynamicResource ThemeDanger}" Foreground="{DynamicResource ThemeText}" Padding="16,6"/>
                 <Button Content="Calibrate Drive…" Command="{Binding OpenDriveCalibrationCommand}"
-                        Background="#2a2a2a" Foreground="White" Padding="12,6"
+                        Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="12,6"
                         ToolTip.Tip="Auto-set the transmit audio drive so the radio's ALC reads clean. Keys the radio with a test tone — use a dummy load."/>
             </StackPanel>
-            <TextBlock Text="{Binding Status}" Foreground="#00ff88" FontSize="12" TextWrapping="Wrap"/>
+            <TextBlock Text="{Binding Status}" Foreground="{DynamicResource ThemeSuccess}" FontSize="12" TextWrapping="Wrap"/>
         </StackPanel>
     </Grid>
 </Window>

@@ -9,21 +9,21 @@
         x:Name="Root"
         Title="Companion Programs"
         Width="640" Height="620"
-        Background="#1a1a1a">
+        Background="{DynamicResource ThemeBg}">
 
     <Grid RowDefinitions="Auto,*" Margin="16">
 
-        <Border Grid.Row="0" Background="#0d2a1a" CornerRadius="6" Padding="12" Margin="0,0,0,12">
+        <Border Grid.Row="0" Background="{DynamicResource ThemeSuccessPanel}" CornerRadius="6" Padding="12" Margin="0,0,0,12">
             <StackPanel Spacing="6">
-                <TextBlock Text="{Binding Header}" Foreground="#88ccff" TextWrapping="Wrap"/>
+                <TextBlock Text="{Binding Header}" Foreground="{DynamicResource ThemeAccentText}" TextWrapping="Wrap"/>
                 <StackPanel Orientation="Horizontal" Spacing="8">
-                    <TextBlock Text="Rig address to enter:" Foreground="Gray" VerticalAlignment="Center"/>
-                    <SelectableTextBlock Text="{Binding RigServerAddress}" Foreground="#00ff88"
+                    <TextBlock Text="Rig address to enter:" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center"/>
+                    <SelectableTextBlock Text="{Binding RigServerAddress}" Foreground="{DynamicResource ThemeSuccess}"
                                          FontFamily="Courier New" FontSize="16" VerticalAlignment="Center"/>
                 </StackPanel>
                 <Button Content="Advanced: CAT port sharing (com0com)&#x2026;"
                         Command="{Binding OpenCom0comHelperCommand}"
-                        Background="#2a2a2a" Foreground="White" Padding="12,4" HorizontalAlignment="Left">
+                        Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="12,4" HorizontalAlignment="Left">
                     <ToolTip.Tip>
                         <TextBlock Text="For serial-only programs (mainly HRD Rig Control / DM780 / Satellite) that cannot use the Rig Server. Windows only."
                                    TextWrapping="Wrap" MaxWidth="320"/>
@@ -36,60 +36,60 @@
             <ItemsControl ItemsSource="{Binding Programs}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="vm:CompanionProgramRow">
-                        <Border Background="#0d0d0d" CornerRadius="6" Padding="12" Margin="0,0,0,10">
+                        <Border Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12" Margin="0,0,0,10">
                             <StackPanel Spacing="8">
-                                <TextBlock Text="{Binding DisplayName}" Foreground="White"
+                                <TextBlock Text="{Binding DisplayName}" Foreground="{DynamicResource ThemeText}"
                                            FontWeight="Bold" FontSize="16"/>
 
                                 <StackPanel Orientation="Horizontal" Spacing="8">
-                                    <TextBlock Text="Program file:" Foreground="Gray" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Program file:" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center"/>
                                     <TextBox Text="{Binding Path}" Width="340"
                                              PlaceholderText="auto-detected, or paste the full path"/>
                                     <Button Content="Re-detect"
                                             Command="{Binding #Root.((vm:CompanionLauncherViewModel)DataContext).DetectCommand}"
                                             CommandParameter="{Binding}"
-                                            Background="#2a2a2a" Foreground="White" Padding="10,4"/>
+                                            Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="10,4"/>
                                 </StackPanel>
 
                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                     <Button Content="Launch"
                                             Command="{Binding #Root.((vm:CompanionLauncherViewModel)DataContext).LaunchCommand}"
                                             CommandParameter="{Binding}"
-                                            Background="#2a2a2a" Foreground="White" Padding="14,6">
+                                            Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="14,6">
                                         <Button.Styles>
                                             <Style Selector="Button:pointerover /template/ ContentPresenter">
-                                                <Setter Property="Background" Value="#00ff88"/>
-                                                <Setter Property="TextBlock.Foreground" Value="Black"/>
+                                                <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                                                <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                                             </Style>
                                         </Button.Styles>
                                     </Button>
                                     <Button Content="Point WSJT-X at IcomRigControl"
                                             IsVisible="{Binding CanAutoConfigure}"
                                             Command="{Binding #Root.((vm:CompanionLauncherViewModel)DataContext).PointWsjtxAtRigServerCommand}"
-                                            Background="#2a3a5a" Foreground="White" Padding="14,6">
+                                            Background="{DynamicResource ThemeAccent}" Foreground="{DynamicResource ThemeText}" Padding="14,6">
                                         <Button.Styles>
                                             <Style Selector="Button:pointerover /template/ ContentPresenter">
-                                                <Setter Property="Background" Value="#88ccff"/>
-                                                <Setter Property="TextBlock.Foreground" Value="Black"/>
+                                                <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                                                <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                                             </Style>
                                         </Button.Styles>
                                     </Button>
                                     <Button Content="Point Pat at IcomRigControl"
                                             IsVisible="{Binding CanConfigurePat}"
                                             Command="{Binding #Root.((vm:CompanionLauncherViewModel)DataContext).PointPatAtRigServerCommand}"
-                                            Background="#2a3a5a" Foreground="White" Padding="14,6">
+                                            Background="{DynamicResource ThemeAccent}" Foreground="{DynamicResource ThemeText}" Padding="14,6">
                                         <Button.Styles>
                                             <Style Selector="Button:pointerover /template/ ContentPresenter">
-                                                <Setter Property="Background" Value="#88ccff"/>
-                                                <Setter Property="TextBlock.Foreground" Value="Black"/>
+                                                <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                                                <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                                             </Style>
                                         </Button.Styles>
                                     </Button>
                                 </StackPanel>
 
-                                <TextBlock Text="{Binding Instructions}" Foreground="#b0b0b0"
+                                <TextBlock Text="{Binding Instructions}" Foreground="{DynamicResource ThemeSubtext}"
                                            TextWrapping="Wrap" FontSize="12"/>
-                                <TextBlock Text="{Binding Status}" Foreground="#00ff88"
+                                <TextBlock Text="{Binding Status}" Foreground="{DynamicResource ThemeSuccess}"
                                            TextWrapping="Wrap" FontSize="12"/>
                             </StackPanel>
                         </Border>

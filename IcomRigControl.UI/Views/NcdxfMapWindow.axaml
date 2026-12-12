@@ -9,40 +9,40 @@
         x:DataType="vm:NcdxfBeaconMonitorViewModel"
         Title="NCDXF Beacon Propagation Map"
         Width="860" Height="640"
-        Background="#1a1a1a">
+        Background="{DynamicResource ThemeBg}">
 
     <Grid RowDefinitions="Auto,*,Auto,Auto" Margin="12">
 
         <!-- Header: title, legend, what's on the air now. -->
         <StackPanel Grid.Row="0" Margin="0,0,0,8">
             <TextBlock Text="NCDXF / IARU International Beacon Project — Propagation Map"
-                       Foreground="#88ccff" FontSize="16" FontWeight="Bold"/>
+                       Foreground="{DynamicResource ThemeAccentText}" FontSize="16" FontWeight="Bold"/>
             <TextBlock Text="{Binding NowText, StringFormat='On the air now: {0}'}"
-                       Foreground="#ddd" FontSize="12" Margin="0,4,0,0"/>
+                       Foreground="{DynamicResource ThemeText}" FontSize="12" Margin="0,4,0,0"/>
             <WrapPanel Orientation="Horizontal" Margin="0,6,0,0">
-                <TextBlock Text="● strong" Foreground="#00ff88" FontSize="11" Margin="0,0,16,0"/>
-                <TextBlock Text="● fair" Foreground="#ffcc33" FontSize="11" Margin="0,0,16,0"/>
-                <TextBlock Text="● weak" Foreground="#ff6655" FontSize="11" Margin="0,0,16,0"/>
-                <TextBlock Text="● not heard yet" Foreground="#888888" FontSize="11" Margin="0,0,16,0"/>
-                <TextBlock Text="◯ transmitting now" Foreground="#ffffff" FontSize="11" Margin="0,0,16,0"/>
-                <TextBlock Text="◆ your station" Foreground="#ff5555" FontSize="11"/>
+                <TextBlock Text="● strong" Foreground="{DynamicResource ThemeSuccess}" FontSize="11" Margin="0,0,16,0"/>
+                <TextBlock Text="● fair" Foreground="{DynamicResource ThemeAccentText}" FontSize="11" Margin="0,0,16,0"/>
+                <TextBlock Text="● weak" Foreground="{DynamicResource ThemeDanger}" FontSize="11" Margin="0,0,16,0"/>
+                <TextBlock Text="● not heard yet" Foreground="{DynamicResource ThemeSubtext}" FontSize="11" Margin="0,0,16,0"/>
+                <TextBlock Text="◯ transmitting now" Foreground="{DynamicResource ThemeText}" FontSize="11" Margin="0,0,16,0"/>
+                <TextBlock Text="◆ your station" Foreground="{DynamicResource ThemeDanger}" FontSize="11"/>
             </WrapPanel>
         </StackPanel>
 
         <!-- The map is the hero. -->
-        <Border Grid.Row="1" Background="#0d0d0d" CornerRadius="6" Padding="2">
+        <Border Grid.Row="1" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="2">
             <views:NcdxfMapControl Beacons="{Binding Beacons}"
                                    ObserverPoint="{Binding ObserverPoint}"/>
         </Border>
 
-        <TextBlock Grid.Row="2" Text="{Binding Status}" Foreground="#aaa"
+        <TextBlock Grid.Row="2" Text="{Binding Status}" Foreground="{DynamicResource ThemeSubtext}"
                    FontSize="12" Margin="2,8,0,0" TextWrapping="Wrap"/>
 
         <!-- Plain-language explanation, right on the map (also in the User Manual). -->
         <Expander Grid.Row="3" Header="What this map shows (click to open)"
                   IsExpanded="True" Margin="0,8,0,0">
             <ScrollViewer MaxHeight="190" VerticalScrollBarVisibility="Auto">
-                <TextBlock Foreground="#cfd6dd" FontSize="12.5" TextWrapping="Wrap" Margin="4,4,8,4"
+                <TextBlock Foreground="{DynamicResource ThemeSubtext}" FontSize="12.5" TextWrapping="Wrap" Margin="4,4,8,4"
                            xml:space="preserve">This is a map of the world with the 18 NCDXF/IARU beacon stations marked where they actually sit on the globe. These 18 beacons take turns transmitting on the same five frequencies in a strict, clock-driven rotation: each one sends for 10 seconds, then the next takes over, and every beacon comes back around every 3 minutes. Because that schedule is fixed and tied to the clock, the app always knows exactly which beacon is on the air at this instant.
 
 The dot lit up with a white ring and a callsign is the beacon transmitting right now on the band you are tuned to. Watch it — every 10 seconds the ring jumps to the next beacon, so it travels around the map as the rotation steps through all 18 stations.

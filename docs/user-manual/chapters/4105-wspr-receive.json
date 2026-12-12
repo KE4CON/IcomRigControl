@@ -63,9 +63,7 @@
     {
       "p": "The window is non-modal, so the main dashboard — the meters, the waterfall, and the tuning controls — stays visible beside it. Tune the radio to the right WSPR frequency on the dashboard, then come back to this window and click **Start**."
     },
-    {
-      "screenshot": "The WSPR Receive window: the Start, Stop, Clear, and Open wsprnet.org buttons and the Audio tone (Hz) box across the top; the spot list with its UTC, Call, Grid, Power, SNR, Freq, and Map columns; and the status line at the bottom."
-    },
+    {"image": {"path": "images/4105-wspr-receive_01.png", "caption": "The WSPR Receive window: the Start, Stop, Clear, and Open wsprnet.org buttons and the Audio tone (Hz) box across the top; the spot list with its UTC, Call, Grid, Power, SNR, Freq, and Map columns; and the status line at the bottom."}},
     {
       "h1": "The Controls"
     },

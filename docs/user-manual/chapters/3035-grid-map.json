@@ -55,9 +55,7 @@
     {
       "p": "In the menu bar at the top of the main window, click **Logging**, then **Grid Map (VUCC)**. A window titled **Worked Grid Squares (VUCC)** opens. At the top is the title, a gold VUCC progress line, a small legend, and a **Refresh** button. Below that, filling most of the window, is the world map. A status line sits under the map, and a **\"What this map shows\"** panel at the very bottom explains it in plain language right where you're looking."
     },
-    {
-      "screenshot": "The Grid Map window: the VUCC progress line and legend across the top, the world map filling the middle with green worked-grid boxes and a red diamond at the operator's location, and the status line below"
-    },
+    {"image": {"path": "images/3035-grid-map_01.png", "caption": "The Grid Map window: the VUCC progress line and legend across the top, the world map filling the middle with green worked-grid boxes and a red diamond at the operator's location, and the status line below"}},
     {
       "h1": "What's on the Map"
     },

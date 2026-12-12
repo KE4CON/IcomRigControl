@@ -39,7 +39,7 @@
 
     {"h1": "Opening the Band Map"},
     {"p": "On the dashboard, open the **DX & PROPAGATION** menu and click **Band Map**. A window titled **Band Map** opens and stays open beside the dashboard, so your meters and waterfall remain in view."},
-    {"screenshot": "The Band Map window: the cluster Host/Port/Login row with Connect, Disconnect and Clear across the top; a 'Follow radio' toggle, a Band picker and the gold VFO readout on the next line; and the frequency-ordered spot list below, with one row highlighted green as the nearest to the dial"},
+    {"image": {"path": "images/8070-bandmap_01.png", "caption": "The Band Map window: the cluster Host/Port/Login row with Connect, Disconnect and Clear across the top; a 'Follow radio' toggle, a Band picker and the gold VFO readout on the next line; and the frequency-ordered spot list below, with one row highlighted green as the nearest to the dial"}},
 
     {"h1": "Connecting to a Cluster"},
     {"p": "The Band Map shares the **same cluster login you already set** in the DX Cluster window, so the **Host**, **Port**, and **Login call** boxes are pre-filled. If you've never used the DX Cluster window, fill them in here — the values are saved and shared between the two windows."},

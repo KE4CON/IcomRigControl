@@ -82,9 +82,7 @@
     {
       "p": "On the main dashboard, in the **DECODE & KEYER** menu, click **MT63 Transmit**. A window titled **MT63 Transmit** opens. It is non-modal, so the main dashboard — meters, the transmit indicator, the Push-To-Talk (PTT) controls, and the red TX-Inhibit banner if it is on — stays visible beside it."
     },
-    {
-      "screenshot": "The MT63 Transmit window: the Bandwidth and Interleave pickers and the Clear and Calibrate Drive… buttons across the top, the scrolling sent-text area, and the type box with its Send button along the bottom."
-    },
+    {"image": {"path": "images/4070-mt63_01.png", "caption": "The MT63 Transmit window: the Bandwidth and Interleave pickers and the Clear and Calibrate Drive… buttons across the top, the scrolling sent-text area, and the type box with its Send button along the bottom."}},
     {
       "steps": [
         "Put the radio in **USB** (Upper Sideband). MT63 is operated on USB on every band. Tune so the net's MT63 signal sits in your receiver's passband (its low edge near about 1500 Hz audio is typical).",
@@ -163,9 +161,7 @@
     {
       "p": "On the main dashboard, in the **DECODE & KEYER** menu, click **MT63 Receive**. A window titled **MT63 Receive** opens, also non-modal, so you can keep tuning the radio on the dashboard while the receive window listens. Receiving never transmits, so it is always safe to leave running."
     },
-    {
-      "screenshot": "The MT63 Receive window: the Start, Stop, Clear, and Save… buttons and the Bandwidth and Interleave pickers across the top, the large scrolling decoded-text area, and the LOCKED indicator, tuning hint, and status line along the bottom."
-    },
+    {"image": {"path": "images/4070-mt63_02.png", "caption": "The MT63 Receive window: the Start, Stop, Clear, and Save… buttons and the Bandwidth and Interleave pickers across the top, the large scrolling decoded-text area, and the LOCKED indicator, tuning hint, and status line along the bottom."}},
     {
       "p": "MT63 carries no \"push to start\" marker, so the receiver has to find the signal on its own — where its grid of tones sits in time, and how many hertz off your tuning is — before it can decode. There is nothing to click at exactly the right moment: just set the two pickers, tune close, click **Start**, and leave it. When it has found the signal it is **locked**, and text begins to appear."
     },

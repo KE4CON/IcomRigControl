@@ -55,9 +55,7 @@
     {
       "p": "From the menu bar at the top of the main window, click **Tools & Setup**, then **Set Radio Clock**. A window titled **Set Radio Clock** opens. It has a short explanation, a **Time from:** dropdown, a **Set clock now** button, a **Set automatically when the radio connects** toggle, and a status box along the bottom that tells you what happened."
     },
-    {
-      "screenshot": "The Set Radio Clock window: the 'Time from:' dropdown showing the time-source choices, the 'Set clock now' button, the 'Set automatically when the radio connects' toggle beside it, and the status box below"
-    },
+    {"image": {"path": "images/8015-set-radio-clock_01.png", "caption": "The Set Radio Clock window: the 'Time from:' dropdown showing the time-source choices, the 'Set clock now' button, the 'Set automatically when the radio connects' toggle beside it, and the status box below"}},
     {
       "h1": "Choosing Where the Time Comes From"
     },

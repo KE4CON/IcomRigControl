@@ -54,9 +54,7 @@
     {
       "p": "Make sure the program is set to the IC-705. Open **Settings**, choose the IC-705 as the radio model (this takes effect on restart), and confirm the model badge at the top of the main window reads **IC-705**. Then click **GPS / D-PRS** in the **DECODE & KEYER** menu. A window titled **GPS / D-PRS — IC-705** opens. It is non-modal, so it stays open beside your main dashboard."
     },
-    {
-      "screenshot": "The GPS / D-PRS window: the My GPS position box with Read my GPS and Show on map buttons; the Received D-PRS stations list with Read last and Auto RX; and the Transmit — D-PRS beacon setup section with GPS source, GPS TX Mode, identity, and manual position controls."
-    },
+    {"image": {"path": "images/6040-gps-dprs_01.png", "caption": "The GPS / D-PRS window: the My GPS position box with Read my GPS and Show on map buttons; the Received D-PRS stations list with Read last and Auto RX; and the Transmit — D-PRS beacon setup section with GPS source, GPS TX Mode, identity, and manual position controls."}},
     {
       "p": "From top to bottom the window has three stacked sections: **My GPS position**, **Received D-PRS stations**, and **Transmit — D-PRS beacon setup**. A status line under the station list reports what just happened, and a separate status line at the bottom of the transmit section reports the result of each transmit-setup action."
     },

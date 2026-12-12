@@ -26,7 +26,7 @@
       "Turn on the **Use HTTPS (needed to Talk from a phone)** toggle if you want to use the microphone from the phone (almost always yes).",
       "Click **Start**. The window then lists one or more addresses under **Open one of these on your phone/tablet:**."
     ]},
-    {"screenshot": "The 'Phone / Tablet Remote' window after Start: Port 8080, an access token filled in, Use HTTPS toggled on, and a list of https:// addresses to open on a phone"},
+    {"image": {"path": "images/07-web-remote_01.png", "caption": "The 'Phone / Tablet Remote' window after Start: Port 8080, an access token filled in, Use HTTPS toggled on, and a list of https:// addresses to open on a phone"}},
     {"callout": {"kind": "important", "label": "Keep this window open.", "text": "The window itself is the server. As its own note says, 'Keep this window open while operating remotely — closing it stops the server.' Minimize it if you like, but do not close it while using the phone."}},
 
     {"h1": "The Port and Access Token"},

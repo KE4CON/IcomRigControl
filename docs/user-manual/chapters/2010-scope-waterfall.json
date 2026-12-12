@@ -21,7 +21,7 @@
     {"h1": "What the Scope Shows"},
     {"p": "The **spectrum scope** is the headline feature of these radios, and IcomRigControl shows it full-size. It is a real-time view of a slice of the band around your frequency: instead of hunting blindly with the dial, you can *see* where the signals are and go straight to them. The display has two parts stacked together — a thin strip of frequency labels along the top, and a tall **waterfall** beneath it."},
     {"p": "The label just above it reads **Spectrum Scope (click to tune)**, which is also the one thing to remember about it: whatever you see, you can click to reach."},
-    {"screenshot": "The spectrum scope panel: the blue frequency-label strip across the top and the waterfall below it, with several signals showing as bright vertical streaks against the dark background"},
+    {"image": {"path": "images/2010-scope-waterfall_01.png", "caption": "The spectrum scope panel: the blue frequency-label strip across the top and the waterfall below it, with several signals showing as bright vertical streaks against the dark background"}},
 
     {"h1": "The Frequency Axis"},
     {"p": "Across the top of the scope is a row of blue numbers, evenly spaced. These are the frequencies the scope is currently showing, from the low end on the left to the high end on the right, with your center frequency in the middle. They tell you, at a glance, what part of the band you're looking at — so when you see a streak sitting under a particular number, you know roughly where it is before you even click."},

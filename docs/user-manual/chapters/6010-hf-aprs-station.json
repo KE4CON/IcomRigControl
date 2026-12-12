@@ -46,7 +46,7 @@
 
     {"h1": "Opening the Window"},
     {"p": "On the dashboard, click **HF APRS**. A window titled **HF APRS** opens. Across the top are the **Start Receive** and **Stop** buttons with a frequency reminder; the large middle area is the live **station list**; below that is the **Messages** panel; and a status line runs along the bottom."},
-    {"screenshot": "The HF APRS window: the Start Receive / Stop buttons with the frequency reminder, the station list (Heard / Station / Position / Info-Comment columns with an aprs.fi button per row), the Messages panel with the To/Message boxes, Send, and Auto-ACK, and the green status line at the bottom"},
+    {"image": {"path": "images/6010-hf-aprs-station_01.png", "caption": "The HF APRS window: the Start Receive / Stop buttons with the frequency reminder, the station list (Heard / Station / Position / Info-Comment columns with an aprs.fi button per row), the Messages panel with the To/Message boxes, Send, and Auto-ACK, and the green status line at the bottom"}},
 
     {"h1": "Starting and Stopping Receive"},
     {"steps": [

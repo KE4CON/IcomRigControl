@@ -35,7 +35,7 @@
 
     {"h1": "Opening the FT8 Traffic Monitor"},
     {"p": "On the dashboard, open the **DX & PROPAGATION** menu and click **FT8 Traffic**. A window titled **FT8 Traffic** opens. It stays open beside the dashboard, so you can watch your own meters and waterfall while the list fills in."},
-    {"screenshot": "The FT8 Traffic window: the UDP port box, the optional multicast box, Start/Stop/Clear buttons and the ★ CQ-only toggle across the top; a blue context line showing WSJT-X's frequency and mode; and the decode table below with a highlighted CQ row"},
+    {"image": {"path": "images/8060-ft8-traffic_01.png", "caption": "The FT8 Traffic window: the UDP port box, the optional multicast box, Start/Stop/Clear buttons and the ★ CQ-only toggle across the top; a blue context line showing WSJT-X's frequency and mode; and the decode table below with a highlighted CQ row"}},
 
     {"h1": "A Tour of the Window"},
     {"p": "The window has a row of controls at the top, a context line, the decode list, and a status line at the bottom. Here is every control:"},

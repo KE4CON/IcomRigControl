@@ -67,9 +67,7 @@
     {
       "p": "Rather than opening and setting up each program by hand, the dashboard gathers it all in one place. On the menu bar, find the **REMOTE** menu and click **Companion Programs**. A window titled **Companion Programs** opens. It finds your station software on your computer, launches it, and — for WSJT-X — writes its settings to point at IcomRigControl automatically."
     },
-    {
-      "screenshot": "The Companion Programs window: a header with the “Rig address to enter” (for example 127.0.0.1:4532) and the “Advanced: CAT port sharing (com0com)…” button at the top, then one card per program, each with a Program file box, a Re-detect button, a Launch button, the per-program note, and a status line."
-    },
+    {"image": {"path": "images/7020-companion-programs_01.png", "caption": "The Companion Programs window: a header with the “Rig address to enter” (for example 127.0.0.1:4532) and the “Advanced: CAT port sharing (com0com)…” button at the top, then one card per program, each with a Program file box, a Re-detect button, a Launch button, the per-program note, and a status line."}},
     {
       "p": "At the very top the window shows the exact **Rig address to enter** in any program (for example `127.0.0.1:4532`), with a reminder to start the Rig Server first (**REMOTE → Rig Server**). Beside it is the **Advanced: CAT port sharing (com0com)…** button, which opens the serial-splitter helper described later. Below that is one card per program, each with the same set of controls:"
     },

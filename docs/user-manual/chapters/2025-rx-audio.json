@@ -32,7 +32,7 @@
       "Choose **RX Audio EQ / Notch**.",
       "A window titled **RX Audio — EQ & Notch** opens. It stays open alongside the main dashboard, so your meters, waterfall, and controls remain visible."
     ]},
-    {"screenshot": "The RX Audio window: the Start/Stop/Flatten buttons and input picker across the top, the three tone sliders (Low, Mid, High) in the middle, and the Notch section with its on/Auto toggles and frequency box below"},
+    {"image": {"path": "images/2025-rx-audio_01.png", "caption": "The RX Audio window: the Start/Stop/Flatten buttons and input picker across the top, the three tone sliders (Low, Mid, High) in the middle, and the Notch section with its on/Auto toggles and frequency box below"}},
 
     {"h1": "Choosing the Radio's Audio as the Input"},
     {"p": "Before you start, tell the window where the radio's received audio is coming in. This is the same USB sound device the digital-mode decoders use — when the radio is connected by its single Universal Serial Bus (USB) cable, that cable carries the audio as well as the control signals."},

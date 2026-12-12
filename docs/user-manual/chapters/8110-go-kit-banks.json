@@ -40,7 +40,7 @@
 
     {"h1": "Opening the Window"},
     {"p": "On the dashboard, open the **TOOLS & SETUP** menu and click **Go-Kit Banks**. A window titled **Go-Kit Banks** opens and stays open beside the dashboard. The list of banks is on the left; the selected bank's channels and controls are on the right."},
-    {"screenshot": "The Go-Kit Banks window: on the left, a list of banks with a channel count under each, an 'Add' box, and Delete bank / Import bank buttons; on the right, the selected bank's name and notes with Export buttons, an 'Add a channel' form (Name, Frequency, Mode, PL Hz, Note), and the channel list with Apply and Delete on each row."},
+    {"image": {"path": "images/8110-go-kit-banks_01.png", "caption": "The Go-Kit Banks window: on the left, a list of banks with a channel count under each, an 'Add' box, and Delete bank / Import bank buttons; on the right, the selected bank's name and notes with Export buttons, an 'Add a channel' form (Name, Frequency, Mode, PL Hz, Note), and the channel list with Apply and Delete on each row."}},
 
     {"h1": "Creating a Bank"},
     {"p": "In the box at the bottom-left, type a name for the deployment — for example 'County ARES', 'SKYWARN Net', or 'Field Day 2026' — and click **Add**. The new bank appears in the list and is selected, ready for you to add channels. If you leave the name blank it's called 'New Bank'; a duplicate name gets a '(2)' added so each bank is distinct."},

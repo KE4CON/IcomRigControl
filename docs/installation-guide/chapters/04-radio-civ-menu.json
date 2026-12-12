@@ -26,7 +26,7 @@
       "Scroll down and touch **Connectors**.",
       "Touch **CI-V**. You are now looking at the list of CI-V settings you will adjust below."
     ]},
-    {"screenshot": "The IC-7300 touchscreen showing the CI-V settings list under Menu → SET → Connectors → CI-V, with the items named in the steps visible"},
+    {"image": {"path": "images/04-radio-civ-menu_01.png", "caption": "The IC-7300 touchscreen showing the CI-V settings list under Menu → SET → Connectors → CI-V, with the items named in the steps visible"}},
     {"callout": {"kind": "tip", "label": "How to change a value on the IC-7300 screen.", "text": "Touch the setting's name, then turn the main dial (or touch the up/down arrows) to change its value. Touching **EXIT** backs out one level and keeps your change. There is no separate 'Save' button — the setting is kept as soon as you change it."}},
 
     {"h1": "The Settings to Check, One by One"},

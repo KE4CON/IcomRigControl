@@ -25,7 +25,7 @@
 
     {"h1": "Where You Use It"},
     {"p": "Lookup lives in the **QSO Logger** (its own chapter covers the full logging workflow). Next to the **Callsign** box there is a **Lookup** button and a small status line. You type a callsign, click **Lookup**, and the result fills the logger's **Name** and **Grid** fields; the status line beside the button reports what happened ('found', 'not found', and so on)."},
-    {"screenshot": "The QSO Logger's Callsign box with the Lookup button beside it and the lookup status line, with Name and Grid filled in after a successful lookup"},
+    {"image": {"path": "images/3020-callsign-lookup_01.png", "caption": "The QSO Logger's Callsign box with the Lookup button beside it and the lookup status line, with Name and Grid filled in after a successful lookup"}},
 
     {"h1": "What It Fills In"},
     {"p": "A successful lookup typically fills:"},

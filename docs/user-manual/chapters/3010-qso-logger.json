@@ -38,7 +38,7 @@
 
     {"h1": "Opening the Logger"},
     {"p": "On the dashboard, click the **QSO Logger** button. A window titled **QSO Logger** opens. It stays open alongside the dashboard, so you can watch your meters and the waterfall while you log. It has three parts, top to bottom: the **entry form** (where you enter a contact), the **logged-contacts table** (everything you've logged this session), and a **count** of how many you've logged."},
-    {"screenshot": "The QSO Logger window: the entry form at the top (Callsign, Lookup, RST fields, Name, Grid, State, Notes, Log QSO), the Logbook of the World buttons, and the logged-contacts table below"},
+    {"image": {"path": "images/3010-qso-logger_01.png", "caption": "The QSO Logger window: the entry form at the top (Callsign, Lookup, RST fields, Name, Grid, State, Notes, Log QSO), the Logbook of the World buttons, and the logged-contacts table below"}},
 
     {"h1": "A Tour of the Entry Form"},
     {"p": "The entry form is a row of boxes you fill in for the station you're working. Each box shows a faint hint of what goes in it. Here is every field and what to put in it:"},

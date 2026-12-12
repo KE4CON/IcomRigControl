@@ -9,21 +9,21 @@
         x:DataType="vm:CwTrainerViewModel"
         Title="CW Trainer (LICW method)"
         Width="680" Height="700"
-        Background="#1a1a1a">
+        Background="{DynamicResource ThemeBg}">
 
     <Grid RowDefinitions="Auto,Auto,Auto,*,Auto,Auto" Margin="16">
 
         <StackPanel Grid.Row="0" Spacing="4" Margin="0,0,0,12">
-            <TextBlock Text="CW Trainer" Foreground="White" FontWeight="Bold" FontSize="20"/>
-            <TextBlock Foreground="#b0b0b0" TextWrapping="Wrap" FontSize="12"
+            <TextBlock Text="CW Trainer" Foreground="{DynamicResource ThemeText}" FontWeight="Bold" FontSize="20"/>
+            <TextBlock Foreground="{DynamicResource ThemeSubtext}" TextWrapping="Wrap" FontSize="12"
                        Text="Learn Morse by SOUND, the Long Island CW Club way. Press Play, listen, and type what you hear — the dots and dashes are never shown. Characters are introduced a few at a time in the LICW order, sent at a fast character speed with slower spacing (Farnsworth) so you learn each letter's rhythm, not count beeps."/>
         </StackPanel>
 
         <!-- Lesson + mode -->
-        <Border Grid.Row="1" Background="#0d0d0d" CornerRadius="6" Padding="12" Margin="0,0,0,10">
+        <Border Grid.Row="1" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12" Margin="0,0,0,10">
             <StackPanel Spacing="8">
                 <StackPanel Orientation="Horizontal" Spacing="8">
-                    <TextBlock Text="Lesson" Foreground="Gray" Width="70" VerticalAlignment="Center"/>
+                    <TextBlock Text="Lesson" Foreground="{DynamicResource ThemeSubtext}" Width="70" VerticalAlignment="Center"/>
                     <ComboBox ItemsSource="{Binding Lessons}" SelectedItem="{Binding SelectedLesson}" Width="260">
                         <ComboBox.ItemTemplate>
                             <DataTemplate x:DataType="s:CwLesson">
@@ -31,51 +31,51 @@
                             </DataTemplate>
                         </ComboBox.ItemTemplate>
                     </ComboBox>
-                    <TextBlock Text="Mode" Foreground="Gray" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                    <TextBlock Text="Mode" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center" Margin="12,0,0,0"/>
                     <ComboBox ItemsSource="{Binding Modes}" SelectedItem="{Binding SelectedMode}" Width="170"/>
                 </StackPanel>
-                <TextBlock Text="{Binding LessonCharsLabel}" Foreground="#88ccff" FontFamily="Courier New" FontSize="13"/>
+                <TextBlock Text="{Binding LessonCharsLabel}" Foreground="{DynamicResource ThemeAccentText}" FontFamily="Courier New" FontSize="13"/>
             </StackPanel>
         </Border>
 
         <!-- Speed + shape -->
-        <Border Grid.Row="2" Background="#0d0d0d" CornerRadius="6" Padding="12" Margin="0,0,0,10">
+        <Border Grid.Row="2" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12" Margin="0,0,0,10">
             <WrapPanel>
                 <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,6">
-                    <TextBlock Text="Character WPM" Foreground="Gray" VerticalAlignment="Center"/>
+                    <TextBlock Text="Character WPM" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center"/>
                     <NumericUpDown Value="{Binding CharacterWpm}" Minimum="10" Maximum="40" Increment="1" Width="110"/>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,6">
-                    <TextBlock Text="Effective WPM" Foreground="Gray" VerticalAlignment="Center"/>
+                    <TextBlock Text="Effective WPM" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center"/>
                     <NumericUpDown Value="{Binding EffectiveWpm}" Minimum="3" Maximum="40" Increment="1" Width="110"/>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,6">
-                    <TextBlock Text="Pitch (Hz)" Foreground="Gray" VerticalAlignment="Center"/>
+                    <TextBlock Text="Pitch (Hz)" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center"/>
                     <NumericUpDown Value="{Binding PitchHz}" Minimum="300" Maximum="1000" Increment="25" Width="110"/>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,6">
-                    <TextBlock Text="Groups" Foreground="Gray" VerticalAlignment="Center"/>
+                    <TextBlock Text="Groups" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center"/>
                     <NumericUpDown Value="{Binding GroupCount}" Minimum="1" Maximum="20" Increment="1" Width="100"/>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,0,16,6">
-                    <TextBlock Text="Group length" Foreground="Gray" VerticalAlignment="Center"/>
+                    <TextBlock Text="Group length" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center"/>
                     <NumericUpDown Value="{Binding GroupLength}" Minimum="1" Maximum="10" Increment="1" Width="100"/>
                 </StackPanel>
             </WrapPanel>
         </Border>
 
         <!-- Copy area -->
-        <Border Grid.Row="3" Background="#0d0d0d" CornerRadius="6" Padding="12">
+        <Border Grid.Row="3" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12">
             <Grid RowDefinitions="Auto,*,Auto,Auto">
-                <TextBlock Grid.Row="0" Text="Type what you hear:" Foreground="Gray" FontSize="12" Margin="0,0,0,4"/>
+                <TextBlock Grid.Row="0" Text="Type what you hear:" Foreground="{DynamicResource ThemeSubtext}" FontSize="12" Margin="0,0,0,4"/>
                 <TextBox Grid.Row="1" Text="{Binding Typed}" AcceptsReturn="False" TextWrapping="Wrap"
                          FontFamily="Courier New" FontSize="18" VerticalAlignment="Stretch"/>
                 <StackPanel Grid.Row="2" IsVisible="{Binding Revealed}" Margin="0,10,0,0" Spacing="2">
-                    <TextBlock Text="Sent:" Foreground="Gray" FontSize="12"/>
-                    <TextBlock Text="{Binding RevealedText}" Foreground="#00ff88" FontFamily="Courier New" FontSize="18" TextWrapping="Wrap"/>
-                    <TextBlock Text="Your copy, checked:" Foreground="Gray" FontSize="12" Margin="0,6,0,0"/>
-                    <TextBlock Text="{Binding Diff}" Foreground="#f0c060" FontFamily="Courier New" FontSize="16" TextWrapping="Wrap"/>
-                    <TextBlock Text="{Binding ScoreLine}" Foreground="White" FontWeight="Bold" FontSize="15" Margin="0,6,0,0"/>
+                    <TextBlock Text="Sent:" Foreground="{DynamicResource ThemeSubtext}" FontSize="12"/>
+                    <TextBlock Text="{Binding RevealedText}" Foreground="{DynamicResource ThemeSuccess}" FontFamily="Courier New" FontSize="18" TextWrapping="Wrap"/>
+                    <TextBlock Text="Your copy, checked:" Foreground="{DynamicResource ThemeSubtext}" FontSize="12" Margin="0,6,0,0"/>
+                    <TextBlock Text="{Binding Diff}" Foreground="{DynamicResource ThemeAccentText}" FontFamily="Courier New" FontSize="16" TextWrapping="Wrap"/>
+                    <TextBlock Text="{Binding ScoreLine}" Foreground="{DynamicResource ThemeText}" FontWeight="Bold" FontSize="15" Margin="0,6,0,0"/>
                 </StackPanel>
             </Grid>
         </Border>
@@ -83,19 +83,19 @@
         <!-- Buttons -->
         <StackPanel Grid.Row="4" Orientation="Horizontal" Spacing="8" Margin="0,12,0,0">
             <Button Content="▶ Play" Command="{Binding PlayNewCommand}" IsEnabled="{Binding !IsPlaying}"
-                    Background="#1a3a1a" Foreground="#b0ffb0" Padding="18,8" FontWeight="Bold"/>
+                    Background="{DynamicResource ThemeSuccessPanel}" Foreground="{DynamicResource ThemeSuccess}" Padding="18,8" FontWeight="Bold"/>
             <Button Content="↻ Play again" Command="{Binding PlayAgainCommand}" IsEnabled="{Binding !IsPlaying}"
-                    Background="#2a2a2a" Foreground="White" Padding="14,8"/>
+                    Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="14,8"/>
             <Button Content="Reveal &amp; check" Command="{Binding RevealCommand}" IsEnabled="{Binding HasSession}"
-                    Background="#2a3a5a" Foreground="White" Padding="14,8"/>
+                    Background="{DynamicResource ThemeAccent}" Foreground="{DynamicResource ThemeText}" Padding="14,8"/>
             <Button Content="Practice my misses" Command="{Binding PracticeMissesCommand}" IsEnabled="{Binding Revealed}"
-                    Background="#2a2a2a" Foreground="White" Padding="14,8"/>
+                    Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="14,8"/>
         </StackPanel>
 
         <!-- Status + LICW tip -->
         <StackPanel Grid.Row="5" Spacing="4" Margin="0,10,0,0">
-            <TextBlock Text="{Binding Status}" Foreground="#00ff88" TextWrapping="Wrap" FontSize="12"/>
-            <TextBlock Foreground="#808080" TextWrapping="Wrap" FontSize="11"
+            <TextBlock Text="{Binding Status}" Foreground="{DynamicResource ThemeSuccess}" TextWrapping="Wrap" FontSize="12"/>
+            <TextBlock Foreground="{DynamicResource ThemeSubtext}" TextWrapping="Wrap" FontSize="11"
                        Text="LICW tips: don't look at dot/dash charts — learn each character as a sound. Aim for 90% copy before adding the next lesson. When you move on to sending, LICW suggests starting on a straight key to build your timing before a paddle."/>
         </StackPanel>
     </Grid>

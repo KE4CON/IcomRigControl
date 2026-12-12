@@ -28,7 +28,7 @@
 
     {"h1": "Opening the Window"},
     {"p": "On the dashboard, click **Propagation**. A window titled **Propagation** opens, headed **Band conditions & solar data**. At the top are four big solar-number tiles; below them a list of bands with their conditions; and at the bottom a **Refresh** button and a status line."},
-    {"screenshot": "The Propagation window: the SFI, Sunspots, A index, and K index tiles across the top; the Live band forecast section with its DX-grid box, Forecast button, and color-coded per-band chips; the Next 24 hours (UTC) outlook grid with its legend; the modeled band-conditions list; the 'What this is' note pointing to ActivationPlanner; and the Refresh button with its status line"},
+    {"image": {"path": "images/5030-propagation_01.png", "caption": "The Propagation window: the SFI, Sunspots, A index, and K index tiles across the top; the Live band forecast section with its DX-grid box, Forecast button, and color-coded per-band chips; the Next 24 hours (UTC) outlook grid with its legend; the modeled band-conditions list; the 'What this is' note pointing to ActivationPlanner; and the Refresh button with its status line"}},
 
     {"h1": "The Four Solar Numbers"},
     {"table": {

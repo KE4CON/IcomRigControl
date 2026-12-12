@@ -8,7 +8,7 @@
         x:DataType="vm:NcdxfBeaconMonitorViewModel"
         Title="NCDXF Beacon Monitor"
         Width="620" Height="640"
-        Background="#1a1a1a">
+        Background="{DynamicResource ThemeBg}">
 
     <Window.Resources>
         <vm:BeaconRowBackgroundConverter x:Key="RowBg"/>
@@ -17,20 +17,20 @@
     <Grid RowDefinitions="Auto,Auto,Auto,Auto,*,Auto" Margin="16">
 
         <TextBlock Grid.Row="0" Text="NCDXF / IARU International Beacon Project"
-                   Foreground="#88ccff" FontSize="16" FontWeight="Bold" Margin="0,0,0,4"/>
+                   Foreground="{DynamicResource ThemeAccentText}" FontSize="16" FontWeight="Bold" Margin="0,0,0,4"/>
         <TextBlock Grid.Row="1" Text="18 beacons share 5 frequencies on a 3-minute cycle. Tune a band to hear who's propagating."
-                   Foreground="Gray" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                   Foreground="{DynamicResource ThemeSubtext}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,10"/>
 
         <!-- Live "now" banner + countdown -->
-        <Border Grid.Row="2" Background="#0d0d0d" CornerRadius="6" Padding="10" Margin="0,0,0,10">
+        <Border Grid.Row="2" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="10" Margin="0,0,0,10">
             <Grid ColumnDefinitions="*,Auto">
                 <StackPanel Grid.Column="0">
-                    <TextBlock Text="Transmitting now" Foreground="Gray" FontSize="11"/>
-                    <TextBlock Text="{Binding NowText}" Foreground="#00ff88" FontSize="18" FontWeight="Bold"/>
+                    <TextBlock Text="Transmitting now" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
+                    <TextBlock Text="{Binding NowText}" Foreground="{DynamicResource ThemeSuccess}" FontSize="18" FontWeight="Bold"/>
                 </StackPanel>
                 <StackPanel Grid.Column="1" HorizontalAlignment="Right">
-                    <TextBlock Text="Next in" Foreground="Gray" FontSize="11" HorizontalAlignment="Right"/>
-                    <TextBlock Text="{Binding Countdown, StringFormat='{}{0}s'}" Foreground="#88ccff"
+                    <TextBlock Text="Next in" Foreground="{DynamicResource ThemeSubtext}" FontSize="11" HorizontalAlignment="Right"/>
+                    <TextBlock Text="{Binding Countdown, StringFormat='{}{0}s'}" Foreground="{DynamicResource ThemeAccentText}"
                                FontSize="18" FontWeight="Bold" HorizontalAlignment="Right"/>
                 </StackPanel>
             </Grid>
@@ -47,7 +47,7 @@
                 <DataTemplate>
                     <Button Content="{Binding Label}" Margin="3,0"
                             HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
-                            Background="#2a2a2a" Foreground="White" Padding="8,8"
+                            Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="8,8"
                             Command="{Binding $parent[ItemsControl].((vm:NcdxfBeaconMonitorViewModel)DataContext).TuneBandCommand}"
                             CommandParameter="{Binding}"/>
                 </DataTemplate>
@@ -55,21 +55,21 @@
         </ItemsControl>
 
         <!-- Beacon table -->
-        <Border Grid.Row="4" Background="#0d0d0d" CornerRadius="6" Padding="6">
+        <Border Grid.Row="4" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="6">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="12" Margin="2,0,2,6">
-                    <TextBlock Text="Signal:" Foreground="Gray" FontSize="11"/>
-                    <TextBlock Text="● strong" Foreground="#00ff88" FontSize="11"/>
-                    <TextBlock Text="● fair" Foreground="#ffcc33" FontSize="11"/>
-                    <TextBlock Text="● weak" Foreground="#ff6655" FontSize="11"/>
-                    <TextBlock Text="● none" Foreground="Gray" FontSize="11"/>
+                    <TextBlock Text="Signal:" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
+                    <TextBlock Text="● strong" Foreground="{DynamicResource ThemeSuccess}" FontSize="11"/>
+                    <TextBlock Text="● fair" Foreground="{DynamicResource ThemeAccentText}" FontSize="11"/>
+                    <TextBlock Text="● weak" Foreground="{DynamicResource ThemeDanger}" FontSize="11"/>
+                    <TextBlock Text="● none" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                 </StackPanel>
                 <Grid DockPanel.Dock="Top" ColumnDefinitions="36,80,140,110,*" Margin="2,0,2,4">
-                    <TextBlock Grid.Column="0" Text="#" Foreground="Gray" FontSize="11"/>
-                    <TextBlock Grid.Column="1" Text="Call" Foreground="Gray" FontSize="11"/>
-                    <TextBlock Grid.Column="2" Text="Location" Foreground="Gray" FontSize="11"/>
-                    <TextBlock Grid.Column="3" Text="Region" Foreground="Gray" FontSize="11"/>
-                    <TextBlock Grid.Column="4" Text="Best signal (session)" Foreground="Gray" FontSize="11"/>
+                    <TextBlock Grid.Column="0" Text="#" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
+                    <TextBlock Grid.Column="1" Text="Call" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
+                    <TextBlock Grid.Column="2" Text="Location" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
+                    <TextBlock Grid.Column="3" Text="Region" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
+                    <TextBlock Grid.Column="4" Text="Best signal (session)" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                 </Grid>
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <ItemsControl ItemsSource="{Binding Beacons}">
@@ -79,14 +79,14 @@
                                         CornerRadius="3" Margin="0,1">
                                     <Grid ColumnDefinitions="36,80,140,110,*" Margin="2,3">
                                         <TextBlock Grid.Column="0" Text="{Binding Slot, StringFormat='{}{0}'}"
-                                                   Foreground="Gray" FontFamily="Courier New"/>
+                                                   Foreground="{DynamicResource ThemeSubtext}" FontFamily="Courier New"/>
                                         <TextBlock Grid.Column="1" Text="{Binding Callsign}"
-                                                   Foreground="#e0e0e0" FontWeight="Bold" FontFamily="Courier New"/>
-                                        <TextBlock Grid.Column="2" Text="{Binding Location}" Foreground="#e0e0e0"/>
-                                        <TextBlock Grid.Column="3" Text="{Binding Region}" Foreground="Gray"/>
+                                                   Foreground="{DynamicResource ThemeText}" FontWeight="Bold" FontFamily="Courier New"/>
+                                        <TextBlock Grid.Column="2" Text="{Binding Location}" Foreground="{DynamicResource ThemeText}"/>
+                                        <TextBlock Grid.Column="3" Text="{Binding Region}" Foreground="{DynamicResource ThemeSubtext}"/>
                                         <StackPanel Grid.Column="4" Orientation="Horizontal" Spacing="8">
                                             <TextBlock Text="{Binding BestSignal}" Foreground="{Binding SignalColor}" FontWeight="Bold"/>
-                                            <TextBlock Text="{Binding LastHeard}" Foreground="Gray" FontSize="11"
+                                            <TextBlock Text="{Binding LastHeard}" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"
                                                        VerticalAlignment="Center"/>
                                         </StackPanel>
                                     </Grid>
@@ -100,12 +100,12 @@
 
         <StackPanel Grid.Row="5" Orientation="Horizontal" Spacing="10" Margin="0,10,0,0">
             <Button Content="Stop tuning" Command="{Binding StopTuningCommand}"
-                    Background="#2a2a2a" Foreground="White" Padding="12,6"/>
+                    Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="12,6"/>
             <Button Content="Reset signals" Command="{Binding ResetSignalsCommand}"
-                    Background="#2a2a2a" Foreground="White" Padding="12,6"/>
+                    Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="12,6"/>
             <Button Content="🗺 World map" Command="{Binding OpenMapCommand}"
-                    Background="#2a4a6a" Foreground="White" Padding="12,6"/>
-            <TextBlock Text="{Binding TunedBandLabel}" Foreground="#88ccff" FontSize="12"
+                    Background="{DynamicResource ThemeAccent}" Foreground="{DynamicResource ThemeText}" Padding="12,6"/>
+            <TextBlock Text="{Binding TunedBandLabel}" Foreground="{DynamicResource ThemeAccentText}" FontSize="12"
                        VerticalAlignment="Center"/>
         </StackPanel>
     </Grid>

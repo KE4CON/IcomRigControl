@@ -25,7 +25,7 @@
 
     {"h1": "Opening the Window"},
     {"p": "On the dashboard, click **DX Cluster**. A window titled **DX Cluster** opens. Along the top are the connection controls; below them a 'report a spot' row; then the live spots table; and a spot count at the bottom. It stays open beside the dashboard so you can watch the waterfall and your meters while spots roll in."},
-    {"screenshot": "The DX Cluster window: the Host/Port/Login call connection row with Connect, the ★ New only filter and new count, the 'Report a spot' row, and the spots table with UTC/kHz/DX/Comment/Spotter columns and Tune buttons"},
+    {"image": {"path": "images/5010-dx-cluster_01.png", "caption": "The DX Cluster window: the Host/Port/Login call connection row with Connect, the ★ New only filter and new count, the 'Report a spot' row, and the spots table with UTC/kHz/DX/Comment/Spotter columns and Tune buttons"}},
 
     {"h1": "Connecting to a Cluster"},
     {"steps": [

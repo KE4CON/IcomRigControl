@@ -9,37 +9,37 @@
         x:DataType="vm:PropagationViewModel"
         Title="Propagation"
         Width="520" Height="720"
-        Background="#1a1a1a">
+        Background="{DynamicResource ThemeBg}">
 
     <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="16">
 
-        <TextBlock Grid.Row="0" Text="Band conditions &amp; solar data" Foreground="#88ccff"
+        <TextBlock Grid.Row="0" Text="Band conditions &amp; solar data" Foreground="{DynamicResource ThemeAccentText}"
                    FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
 
         <!-- Live solar numbers (fixed at top) -->
         <Grid Grid.Row="1" ColumnDefinitions="*,*,*,*" Margin="0,0,0,12">
-            <Border Grid.Column="0" Background="#0d0d0d" CornerRadius="6" Padding="8" Margin="0,0,3,0">
+            <Border Grid.Column="0" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="8" Margin="0,0,3,0">
                 <StackPanel>
-                    <TextBlock Text="{Binding SolarFlux}" Foreground="#00ff88" FontSize="22" FontWeight="Bold"/>
-                    <TextBlock Text="SFI" Foreground="Gray" FontSize="11"/>
+                    <TextBlock Text="{Binding SolarFlux}" Foreground="{DynamicResource ThemeSuccess}" FontSize="22" FontWeight="Bold"/>
+                    <TextBlock Text="SFI" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                 </StackPanel>
             </Border>
-            <Border Grid.Column="1" Background="#0d0d0d" CornerRadius="6" Padding="8" Margin="3,0,3,0">
+            <Border Grid.Column="1" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="8" Margin="3,0,3,0">
                 <StackPanel>
-                    <TextBlock Text="{Binding Sunspots}" Foreground="#00ff88" FontSize="22" FontWeight="Bold"/>
-                    <TextBlock Text="Sunspots" Foreground="Gray" FontSize="11"/>
+                    <TextBlock Text="{Binding Sunspots}" Foreground="{DynamicResource ThemeSuccess}" FontSize="22" FontWeight="Bold"/>
+                    <TextBlock Text="Sunspots" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                 </StackPanel>
             </Border>
-            <Border Grid.Column="2" Background="#0d0d0d" CornerRadius="6" Padding="8" Margin="3,0,3,0">
+            <Border Grid.Column="2" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="8" Margin="3,0,3,0">
                 <StackPanel>
-                    <TextBlock Text="{Binding AIndex}" Foreground="#88ccff" FontSize="22" FontWeight="Bold"/>
-                    <TextBlock Text="A index" Foreground="Gray" FontSize="11"/>
+                    <TextBlock Text="{Binding AIndex}" Foreground="{DynamicResource ThemeAccentText}" FontSize="22" FontWeight="Bold"/>
+                    <TextBlock Text="A index" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                 </StackPanel>
             </Border>
-            <Border Grid.Column="3" Background="#0d0d0d" CornerRadius="6" Padding="8" Margin="3,0,0,0">
+            <Border Grid.Column="3" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="8" Margin="3,0,0,0">
                 <StackPanel>
-                    <TextBlock Text="{Binding KIndex}" Foreground="#88ccff" FontSize="22" FontWeight="Bold"/>
-                    <TextBlock Text="K index" Foreground="Gray" FontSize="11"/>
+                    <TextBlock Text="{Binding KIndex}" Foreground="{DynamicResource ThemeAccentText}" FontSize="22" FontWeight="Bold"/>
+                    <TextBlock Text="K index" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                 </StackPanel>
             </Border>
         </Grid>
@@ -49,31 +49,31 @@
 
                 <!-- LIVE "right now" forecast -->
                 <StackPanel Spacing="6">
-                    <TextBlock Text="Live band forecast — right now" Foreground="#88ccff" FontWeight="Bold" FontSize="13"/>
-                    <TextBlock Foreground="Gray" FontSize="11" TextWrapping="Wrap"
+                    <TextBlock Text="Live band forecast — right now" Foreground="{DynamicResource ThemeAccentText}" FontWeight="Bold" FontSize="13"/>
+                    <TextBlock Foreground="{DynamicResource ThemeSubtext}" FontSize="11" TextWrapping="Wrap"
                                Text="A live estimate from today's solar numbers for your location — or a DX station's grid. For a forward, statistical plan of a path on a future date, use the companion ActivationPlanner (real VOACAP)."/>
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <TextBox Text="{Binding TargetGrid}" Width="230"
                                  PlaceholderText="DX grid (e.g. IO91) — optional"/>
                         <Button Content="Forecast" Command="{Binding ForecastCommand}"
-                                Background="#2a2a2a" Foreground="White" Padding="12,6"/>
+                                Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="12,6"/>
                     </StackPanel>
-                    <TextBlock Text="{Binding ObserverLabel}" Foreground="#cfcfcf" FontSize="11" TextWrapping="Wrap"/>
-                    <TextBlock Text="{Binding ForecastSummary}" Foreground="#ffcc00" FontSize="12" TextWrapping="Wrap"/>
+                    <TextBlock Text="{Binding ObserverLabel}" Foreground="{DynamicResource ThemeText}" FontSize="11" TextWrapping="Wrap"/>
+                    <TextBlock Text="{Binding ForecastSummary}" Foreground="{DynamicResource ThemeAccentText}" FontSize="12" TextWrapping="Wrap"/>
 
                     <!-- Now-ratings: one chip per band -->
                     <ItemsControl ItemsSource="{Binding NowBands}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="svc:BandForecast">
                                 <Grid ColumnDefinitions="54,70,*" Margin="0,1">
-                                    <TextBlock Grid.Column="0" Text="{Binding Band}" Foreground="#e0e0e0"
+                                    <TextBlock Grid.Column="0" Text="{Binding Band}" Foreground="{DynamicResource ThemeText}"
                                                FontFamily="Courier New" VerticalAlignment="Center"/>
                                     <Border Grid.Column="1" CornerRadius="3" Padding="4,2" Margin="0,0,6,0"
                                             HorizontalAlignment="Left"
                                             Background="{Binding Opening, Converter={x:Static vm:BandOpeningBrushConverter.Instance}}">
                                         <TextBlock Text="{Binding Opening}" Foreground="Black" FontSize="11" FontWeight="Bold"/>
                                     </Border>
-                                    <TextBlock Grid.Column="2" Text="{Binding Reason}" Foreground="Gray"
+                                    <TextBlock Grid.Column="2" Text="{Binding Reason}" Foreground="{DynamicResource ThemeSubtext}"
                                                FontSize="11" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
                                 </Grid>
                             </DataTemplate>
@@ -83,14 +83,14 @@
 
                 <!-- 24-hour outlook grid -->
                 <StackPanel Spacing="4">
-                    <TextBlock Text="Next 24 hours (UTC)" Foreground="#88ccff" FontWeight="Bold" FontSize="13"/>
-                    <TextBlock Foreground="Gray" FontSize="10" TextWrapping="Wrap"
+                    <TextBlock Text="Next 24 hours (UTC)" Foreground="{DynamicResource ThemeAccentText}" FontWeight="Bold" FontSize="13"/>
+                    <TextBlock Foreground="{DynamicResource ThemeSubtext}" FontSize="10" TextWrapping="Wrap"
                                Text="Each row is a band; each cell is one hour, left = now. Only day/night changes across the row — today's solar flux and K-index are held steady (we can't forecast tomorrow's sun weather; that's what ActivationPlanner's VOACAP is for)."/>
                     <ItemsControl ItemsSource="{Binding OutlookRows}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="vm:OutlookRow">
                                 <Grid ColumnDefinitions="54,*" Margin="0,1">
-                                    <TextBlock Grid.Column="0" Text="{Binding Band}" Foreground="#e0e0e0"
+                                    <TextBlock Grid.Column="0" Text="{Binding Band}" Foreground="{DynamicResource ThemeText}"
                                                FontFamily="Courier New" FontSize="11" VerticalAlignment="Center"/>
                                     <ItemsControl Grid.Column="1" ItemsSource="{Binding Cells}" Height="16">
                                         <ItemsControl.ItemsPanel>
@@ -110,35 +110,35 @@
                     </ItemsControl>
                     <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,2,0,0">
                         <StackPanel Orientation="Horizontal" Spacing="4">
-                            <Border Width="12" Height="12" CornerRadius="2" Background="#00cc70"/>
-                            <TextBlock Text="Good" Foreground="Gray" FontSize="10"/>
+                            <Border Width="12" Height="12" CornerRadius="2" Background="{DynamicResource ThemeSuccess}"/>
+                            <TextBlock Text="Good" Foreground="{DynamicResource ThemeSubtext}" FontSize="10"/>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Spacing="4">
-                            <Border Width="12" Height="12" CornerRadius="2" Background="#ddaa33"/>
-                            <TextBlock Text="Fair" Foreground="Gray" FontSize="10"/>
+                            <Border Width="12" Height="12" CornerRadius="2" Background="{DynamicResource ThemeWarning}"/>
+                            <TextBlock Text="Fair" Foreground="{DynamicResource ThemeSubtext}" FontSize="10"/>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Spacing="4">
-                            <Border Width="12" Height="12" CornerRadius="2" Background="#cc6633"/>
-                            <TextBlock Text="Poor" Foreground="Gray" FontSize="10"/>
+                            <Border Width="12" Height="12" CornerRadius="2" Background="{DynamicResource ThemeWarning}"/>
+                            <TextBlock Text="Poor" Foreground="{DynamicResource ThemeSubtext}" FontSize="10"/>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Spacing="4">
-                            <Border Width="12" Height="12" CornerRadius="2" Background="#3a3a3a"/>
-                            <TextBlock Text="Closed" Foreground="Gray" FontSize="10"/>
+                            <Border Width="12" Height="12" CornerRadius="2" Background="{DynamicResource ThemeButton}"/>
+                            <TextBlock Text="Closed" Foreground="{DynamicResource ThemeSubtext}" FontSize="10"/>
                         </StackPanel>
                     </StackPanel>
                 </StackPanel>
 
                 <!-- hamqsl modeled band conditions (the original view) -->
                 <StackPanel Spacing="4">
-                    <TextBlock Text="Modeled band conditions (hamqsl.com)" Foreground="#88ccff" FontWeight="Bold" FontSize="13"/>
-                    <Border Background="#0d0d0d" CornerRadius="6" Padding="10">
+                    <TextBlock Text="Modeled band conditions (hamqsl.com)" Foreground="{DynamicResource ThemeAccentText}" FontWeight="Bold" FontSize="13"/>
+                    <Border Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="10">
                         <ItemsControl ItemsSource="{Binding Bands}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <Grid ColumnDefinitions="120,70,*" Margin="0,0,0,2" Background="#141414">
-                                        <TextBlock Grid.Column="0" Text="{Binding Band}" Foreground="#e0e0e0" Padding="6,5" FontFamily="Courier New"/>
-                                        <TextBlock Grid.Column="1" Text="{Binding TimeOfDay}" Foreground="Gray" Padding="4,5"/>
-                                        <TextBlock Grid.Column="2" Text="{Binding Condition}" Foreground="#00ff88" FontWeight="Bold" Padding="6,5"/>
+                                    <Grid ColumnDefinitions="120,70,*" Margin="0,0,0,2" Background="{DynamicResource ThemePanel}">
+                                        <TextBlock Grid.Column="0" Text="{Binding Band}" Foreground="{DynamicResource ThemeText}" Padding="6,5" FontFamily="Courier New"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding TimeOfDay}" Foreground="{DynamicResource ThemeSubtext}" Padding="4,5"/>
+                                        <TextBlock Grid.Column="2" Text="{Binding Condition}" Foreground="{DynamicResource ThemeSuccess}" FontWeight="Bold" Padding="6,5"/>
                                     </Grid>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
@@ -147,12 +147,12 @@
                 </StackPanel>
 
                 <!-- Honest scope + companion pointer -->
-                <Border Background="#0d0d0d" CornerRadius="6" Padding="10">
+                <Border Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="10">
                     <StackPanel Spacing="4">
-                        <TextBlock Text="What this is (and isn't)" Foreground="#88ccff" FontWeight="Bold" FontSize="12"/>
-                        <TextBlock Foreground="#cfcfcf" FontSize="11" TextWrapping="Wrap"
+                        <TextBlock Text="What this is (and isn't)" Foreground="{DynamicResource ThemeAccentText}" FontWeight="Bold" FontSize="12"/>
+                        <TextBlock Foreground="{DynamicResource ThemeText}" FontSize="11" TextWrapping="Wrap"
                                    Text="This forecaster answers &quot;what can I work right now?&quot; from today's real solar numbers. It is an estimate — a transparent rule of thumb, not a physics model: no exact MUF, no signal strength. For a forward-looking, statistical plan of a specific path on a future date and time, use the companion ActivationPlanner, which runs the real VOACAP engine. The two tools pair up: IcomRigControl for now, ActivationPlanner for planning ahead."/>
-                        <TextBlock Foreground="Gray" FontSize="10" TextWrapping="Wrap"
+                        <TextBlock Foreground="{DynamicResource ThemeSubtext}" FontSize="10" TextWrapping="Wrap"
                                    Text="ActivationPlanner (KE4CON), free and open source: github.com/KE4CON/ActivationPlanner"/>
                     </StackPanel>
                 </Border>
@@ -162,8 +162,8 @@
 
         <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="10" Margin="0,10,0,0">
             <Button Content="Refresh" Command="{Binding RefreshCommand}"
-                    Background="#2a2a2a" Foreground="White" Padding="12,6"/>
-            <TextBlock Text="{Binding Status}" Foreground="Gray" FontSize="11" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                    Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="12,6"/>
+            <TextBlock Text="{Binding Status}" Foreground="{DynamicResource ThemeSubtext}" FontSize="11" VerticalAlignment="Center" TextWrapping="Wrap"/>
         </StackPanel>
     </Grid>
 </Window>

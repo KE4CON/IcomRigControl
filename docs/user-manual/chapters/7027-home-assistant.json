@@ -62,9 +62,7 @@
     {
       "p": "On the main dashboard, open the **REMOTE** menu and click **Home Assistant (MQTT)**. A window titled **Home Assistant (MQTT)** opens. At the top is a short explanation. Below that is a settings panel with the broker address, port, username, password, station name, base topic, and discovery prefix. Under the settings are the **Connect** and **Disconnect** buttons and a green **● Connected** indicator. A panel lists exactly what will appear in Home Assistant, and a green status line runs along the bottom."
     },
-    {
-      "screenshot": "The Home Assistant (MQTT) window: the broker address and port boxes, username and password, station name, base topic and discovery prefix, the Connect and Disconnect buttons, the 'what shows up in Home Assistant' panel, and the status line."
-    },
+    {"image": {"path": "images/7027-home-assistant_01.png", "caption": "The Home Assistant (MQTT) window: the broker address and port boxes, username and password, station name, base topic and discovery prefix, the Connect and Disconnect buttons, the 'what shows up in Home Assistant' panel, and the status line."}},
     {
       "h1": "The Settings, One By One"
     },

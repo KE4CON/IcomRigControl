@@ -220,9 +220,7 @@
     {
       "p": "On the main dashboard, find the **DX & PROPAGATION** menu and click **Beacons**. A window titled **NCDXF Beacon Monitor** opens. It is non-modal — it stays open beside your main dashboard, so your meters, PTT indicator, and TX-Inhibit banner all stay visible while you watch the beacons."
     },
-    {
-      "screenshot": "The NCDXF Beacon Monitor window: the “Transmitting now” banner with its “Next in” countdown, the 20m/17m/15m/12m/10m band buttons, the color legend (strong/fair/weak/none), the 18-row beacon table with its #, Call, Location, Region and Best signal (session) columns, and the Stop tuning, Reset signals and 🗺 World map buttons along the bottom."
-    },
+    {"image": {"path": "images/5060-ncdxf-beacon-monitor_01.png", "caption": "The NCDXF Beacon Monitor window: the “Transmitting now” banner with its “Next in” countdown, the 20m/17m/15m/12m/10m band buttons, the color legend (strong/fair/weak/none), the 18-row beacon table with its #, Call, Location, Region and Best signal (session) columns, and the Stop tuning, Reset signals and 🗺 World map buttons along the bottom."}},
     {
       "p": "At the very top the window shows the heading **NCDXF / IARU International Beacon Project** and a one-line reminder: “18 beacons share 5 frequencies on a 3-minute cycle. Tune a band to hear who's propagating.”"
     },

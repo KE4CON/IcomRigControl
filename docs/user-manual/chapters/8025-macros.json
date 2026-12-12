@@ -67,9 +67,7 @@
         "**On the right** is the editor for whichever macro is selected: a **Name** box, an optional function-**Key** picker, a large typing area for the macro's lines, a row of buttons (**Save**, **Run**, **Stop**, **Insert example**, **Delete**), a **run log** that shows what happened as a macro runs, and a status line at the very bottom."
       ]
     },
-    {
-      "screenshot": "The Macros & Scripts window: the saved-macro list and Add macro button on the left; on the right the Name box, the function-key picker, the script editor, the Save / Run / Stop / Insert example / Delete buttons, the run log, and the status line."
-    },
+    {"image": {"path": "images/8025-macros_01.png", "caption": "The Macros & Scripts window: the saved-macro list and Add macro button on the left; on the right the Name box, the function-key picker, the script editor, the Save / Run / Stop / Insert example / Delete buttons, the run log, and the status line."}},
     {
       "h1": "Your First Macro, Step By Step"
     },

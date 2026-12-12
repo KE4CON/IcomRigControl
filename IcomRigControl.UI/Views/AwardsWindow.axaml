@@ -8,71 +8,71 @@
         x:DataType="vm:AwardsViewModel"
         Title="Awards"
         Width="440" Height="560"
-        Background="#1a1a1a">
+        Background="{DynamicResource ThemeBg}">
 
     <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" Margin="16">
 
         <StackPanel Grid.Row="0" Spacing="6" Margin="0,0,0,12">
-            <TextBlock Text="Award progress" Foreground="#88ccff" FontSize="16" FontWeight="Bold"/>
+            <TextBlock Text="Award progress" Foreground="{DynamicResource ThemeAccentText}" FontSize="16" FontWeight="Bold"/>
             <Grid ColumnDefinitions="*,*,*">
-                <Border Grid.Column="0" Background="#0d0d0d" CornerRadius="6" Padding="12" Margin="0,0,3,0">
+                <Border Grid.Column="0" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12" Margin="0,0,3,0">
                     <StackPanel>
-                        <TextBlock Text="{Binding EntityCount}" Foreground="#00ff88" FontSize="28" FontWeight="Bold"/>
-                        <TextBlock Text="DXCC entities" Foreground="Gray" FontSize="11"/>
+                        <TextBlock Text="{Binding EntityCount}" Foreground="{DynamicResource ThemeSuccess}" FontSize="28" FontWeight="Bold"/>
+                        <TextBlock Text="DXCC entities" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                     </StackPanel>
                 </Border>
-                <Border Grid.Column="1" Background="#0d0d0d" CornerRadius="6" Padding="12" Margin="3,0,3,0">
+                <Border Grid.Column="1" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12" Margin="3,0,3,0">
                     <StackPanel>
-                        <TextBlock Text="{Binding StateCount}" Foreground="#00ff88" FontSize="28" FontWeight="Bold"/>
-                        <TextBlock Text="US states" Foreground="Gray" FontSize="11"/>
+                        <TextBlock Text="{Binding StateCount}" Foreground="{DynamicResource ThemeSuccess}" FontSize="28" FontWeight="Bold"/>
+                        <TextBlock Text="US states" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                     </StackPanel>
                 </Border>
-                <Border Grid.Column="2" Background="#0d0d0d" CornerRadius="6" Padding="12" Margin="3,0,0,0">
+                <Border Grid.Column="2" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12" Margin="3,0,0,0">
                     <StackPanel>
-                        <TextBlock Text="{Binding GridCount}" Foreground="#00ff88" FontSize="28" FontWeight="Bold"/>
-                        <TextBlock Text="grid squares" Foreground="Gray" FontSize="11"/>
+                        <TextBlock Text="{Binding GridCount}" Foreground="{DynamicResource ThemeSuccess}" FontSize="28" FontWeight="Bold"/>
+                        <TextBlock Text="grid squares" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                     </StackPanel>
                 </Border>
             </Grid>
-            <TextBlock Text="{Binding DxccStatus}" Foreground="#ffcc00" FontWeight="Bold"/>
-            <TextBlock Text="{Binding WasStatus}" Foreground="#ffcc00" FontWeight="Bold"/>
+            <TextBlock Text="{Binding DxccStatus}" Foreground="{DynamicResource ThemeAccentText}" FontWeight="Bold"/>
+            <TextBlock Text="{Binding WasStatus}" Foreground="{DynamicResource ThemeAccentText}" FontWeight="Bold"/>
         </StackPanel>
 
         <Button Grid.Row="1" Content="Refresh" Command="{Binding RefreshCommand}"
-                HorizontalAlignment="Left" Background="#2a2a2a" Foreground="White" Padding="12,6" Margin="0,0,0,8"/>
+                HorizontalAlignment="Left" Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="12,6" Margin="0,0,0,8"/>
 
         <!-- DXCC country file (cty.dat): upgrade from the built-in ~150-entity list to
              full, exact DXCC by importing or downloading AD1C's cty.dat. -->
-        <Border Grid.Row="2" Background="#0d0d0d" CornerRadius="6" Padding="10" Margin="0,0,0,8">
+        <Border Grid.Row="2" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="10" Margin="0,0,0,8">
             <StackPanel Spacing="6">
-                <TextBlock Text="DXCC country file (cty.dat)" Foreground="#88ccff" FontWeight="Bold" FontSize="13"/>
-                <TextBlock Text="{Binding CtyStatus}" Foreground="#cfcfcf" FontSize="11" TextWrapping="Wrap"/>
+                <TextBlock Text="DXCC country file (cty.dat)" Foreground="{DynamicResource ThemeAccentText}" FontWeight="Bold" FontSize="13"/>
+                <TextBlock Text="{Binding CtyStatus}" Foreground="{DynamicResource ThemeText}" FontSize="11" TextWrapping="Wrap"/>
                 <StackPanel Orientation="Horizontal" Spacing="8">
                     <Button Content="Import cty.dat…" Click="OnImportCtyClick"
                             IsEnabled="{Binding !CtyBusy}"
-                            Background="#2a2a2a" Foreground="White" Padding="12,6"
+                            Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="12,6"
                             ToolTip.Tip="Load a cty.dat file you downloaded from country-files.com or N1MM."/>
                     <Button Content="Download latest" Command="{Binding DownloadCtyCommand}"
                             IsEnabled="{Binding !CtyBusy}"
-                            Background="#243b5a" Foreground="White" Padding="12,6"
+                            Background="{DynamicResource ThemeAccent}" Foreground="{DynamicResource ThemeText}" Padding="12,6"
                             ToolTip.Tip="Try to fetch the latest cty.dat automatically. If the host blocks it, download by hand and use Import."/>
                 </StackPanel>
             </StackPanel>
         </Border>
 
-        <Border Grid.Row="3" Background="#0d0d0d" CornerRadius="6" Padding="10">
+        <Border Grid.Row="3" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="10">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <ItemsControl ItemsSource="{Binding Entities}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding}" Foreground="#e0e0e0" Padding="2,3"/>
+                            <TextBlock Text="{Binding}" Foreground="{DynamicResource ThemeText}" Padding="2,3"/>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
             </ScrollViewer>
         </Border>
 
-        <TextBlock Grid.Row="4" Text="{Binding Status}" Foreground="Gray" FontSize="11"
+        <TextBlock Grid.Row="4" Text="{Binding Status}" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"
                    TextWrapping="Wrap" Margin="0,10,0,0"/>
     </Grid>
 </Window>

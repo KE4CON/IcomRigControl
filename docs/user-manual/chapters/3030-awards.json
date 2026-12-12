@@ -46,9 +46,7 @@
     {
       "p": "On the dashboard, click **Awards**. A window titled **Awards** opens, headed **Award progress**. At the top are three big number tiles, below them two goal lines, then a **Refresh** button and a scrolling list of the entities you've worked, with a status line at the bottom."
     },
-    {
-      "screenshot": "The Awards window: three tiles (DXCC entities, US states, grid squares) across the top, the DXCC and WAS goal lines below, a Refresh button, and the worked-entities list"
-    },
+    {"image": {"path": "images/3030-awards_01.png", "caption": "The Awards window: three tiles (DXCC entities, US states, grid squares) across the top, the DXCC and WAS goal lines below, a Refresh button, and the worked-entities list"}},
     {
       "h1": "The Three Progress Tiles"
     },

@@ -78,13 +78,13 @@
             <Setter Property="Margin" Value="-4,-1"/>
         </Style>
         <Style Selector="Border.swrTile.swrWarn">
-            <Setter Property="Background" Value="#FFB300"/>
+            <Setter Property="Background" Value="{DynamicResource ThemeButton}"/>
         </Style>
         <Style Selector="Border.swrTile.swrWarn TextBlock.swrValue">
-            <Setter Property="Foreground" Value="#1A1A1A"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeText}"/>
         </Style>
         <Style Selector="Border.swrTile.swrDanger">
-            <Setter Property="Background" Value="#D32F2F"/>
+            <Setter Property="Background" Value="{DynamicResource ThemeButton}"/>
             <Style.Animations>
                 <Animation Duration="0:0:0.6" IterationCount="INFINITE" PlaybackDirection="Alternate">
                     <KeyFrame Cue="0%"><Setter Property="Opacity" Value="1.0"/></KeyFrame>
@@ -93,10 +93,10 @@
             </Style.Animations>
         </Style>
         <Style Selector="Border.swrTile.swrDanger TextBlock.swrValue">
-            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeText}"/>
         </Style>
         <Style Selector="Border.swrTile.swrDanger TextBlock.swrLabel">
-            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeText}"/>
         </Style>
     </UserControl.Styles>
 
@@ -140,7 +140,7 @@
                     <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding ShowSplitFrequency}"
                                 ToolTip.Tip="Split is on — you transmit on this frequency (the unselected VFO) and receive on the large one above.">
                         <Border Background="{DynamicResource ThemeDanger}" CornerRadius="3" Padding="6,1" VerticalAlignment="Center">
-                            <TextBlock Text="TX" Foreground="White" FontSize="12" FontWeight="Bold"/>
+                            <TextBlock Text="TX" Foreground="{DynamicResource ThemeText}" FontSize="12" FontWeight="Bold"/>
                         </Border>
                         <TextBlock Text="{Binding SplitFrequencyDisplay}"
                                    FontSize="28" FontWeight="Bold"
@@ -363,7 +363,7 @@
                             <Button.Styles>
                                 <Style Selector="Button:pointerover /template/ ContentPresenter">
                                     <Setter Property="Background" Value="{DynamicResource ThemeDanger}"/>
-                                    <Setter Property="TextBlock.Foreground" Value="White"/>
+                                    <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeButtonText}"/>
                                 </Style>
                             </Button.Styles>
                         </Button>
@@ -375,7 +375,7 @@
                             <Button.Styles>
                                 <Style Selector="Button:pointerover /template/ ContentPresenter">
                                     <Setter Property="Background" Value="{DynamicResource ThemeDanger}"/>
-                                    <Setter Property="TextBlock.Foreground" Value="White"/>
+                                    <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeButtonText}"/>
                                 </Style>
                             </Button.Styles>
                         </Button>
@@ -387,13 +387,13 @@
                                       ToolTip.Tip="Receive-only: blocks ALL transmit (beacon, PTT, CW, voice, remote-audio TX). Use it when another program (e.g. APRS-Command) owns transmit.">
                             <ToggleButton.Styles>
                                 <Style Selector="ToggleButton:checked /template/ ContentPresenter">
-                                    <Setter Property="Background" Value="{DynamicResource ThemeDanger}"/><Setter Property="TextBlock.Foreground" Value="White"/>
+                                    <Setter Property="Background" Value="{DynamicResource ThemeDanger}"/><Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
                                 </Style>
                                 <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
                                     <Setter Property="Background" Value="{DynamicResource ThemeButtonBorder}"/><Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeText}"/>
                                 </Style>
                                 <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
-                                    <Setter Property="Background" Value="#aa0000"/><Setter Property="TextBlock.Foreground" Value="White"/>
+                                    <Setter Property="Background" Value="{DynamicResource ThemeDanger}"/><Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnDanger}"/>
                                 </Style>
                             </ToggleButton.Styles>
                         </ToggleButton>

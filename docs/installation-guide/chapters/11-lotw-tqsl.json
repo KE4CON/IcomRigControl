@@ -47,7 +47,7 @@
       "Type or paste the full path to the TQSL program — for example `C:\\Program Files (x86)\\TrustedQSL\\tqsl.exe`. The box shows this exact example as a hint.",
       "Click **Save Settings**."
     ]},
-    {"screenshot": "The Settings window Logbook of the World section with the full TQSL executable path filled into the box"},
+    {"image": {"path": "images/11-lotw-tqsl_01.png", "caption": "The Settings window Logbook of the World section with the full TQSL executable path filled into the box"}},
 
     {"h1": "How Signing and Uploading Work"},
     {"p": "Once the path is set, when you upload from IcomRigControl it writes your contacts to a standard log file, hands that file to TQSL to **sign** (producing a signed `.tq8` file), and TQSL sends it to LoTW. You can also fetch your confirmations back. All of the cryptographic signing is TQSL's doing; IcomRigControl just starts it with the right file."},

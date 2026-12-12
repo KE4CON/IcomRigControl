@@ -114,10 +114,20 @@ public static class ThemeManager
         r["ThemeAccentText"]   = Brush(accentText);
         r["ThemeOnAccent"]     = Brush(OnAccent(accent));
 
-        // Semantic colors stay constant across themes so their meaning never
-        // changes: the TX-inhibit banner is always red, the ID-due banner amber.
+        // Semantic colors keep their MEANING across every theme (red = bad/stop,
+        // green = good/active, amber = attention), but their exact shade is
+        // light/dark-aware so text stays legible on the current page. The strong
+        // fills (Danger/Warning) are constant — they read on both modes with
+        // on-color text; the tinted PANEL backgrounds flip light/dark so dark
+        // callouts don't punch holes in a light theme.
         r["ThemeDanger"]  = Brush("#cc0000");
         r["ThemeWarning"] = Brush("#d97706");
+        r["ThemeSuccess"] = Brush(dark ? "#2ee88a" : "#0f7a3b"); // green text/value
+        r["ThemeOnDanger"] = Brush("#ffffff");                    // text on a Danger fill
+        r["ThemeDangerPanel"]  = Brush(dark ? "#2a1413" : "#f4dcda");
+        r["ThemeSuccessPanel"] = Brush(dark ? "#122218" : "#dcefe1");
+        r["ThemeWarningPanel"] = Brush(dark ? "#2a2110" : "#f4e9d2");
+        r["ThemeAccentPanel"]  = Brush(dark ? "#16233a" : "#e8edf6"); // subtle info/accent tint
 
         r["ThemeRadius"]        = new CornerRadius(p.Radius);
         r["ThemeButtonRadius"]  = new CornerRadius(Math.Max(0, p.Radius - 3));

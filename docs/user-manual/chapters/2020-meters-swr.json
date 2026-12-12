@@ -30,7 +30,7 @@
         ["Current Draw", "e.g. '2.0A'", "The current the radio is drawing, in amperes."]
       ]
     }},
-    {"screenshot": "The meters panel showing the six readings in a 2-by-3 grid of large green numbers: S-Meter, Power, SWR, ALC, Supply Voltage, and Current Draw"},
+    {"image": {"path": "images/2020-meters-swr_01.png", "caption": "The meters panel showing the six readings in a 2-by-3 grid of large green numbers: S-Meter, Power, SWR, ALC, Supply Voltage, and Current Draw"}},
 
     {"h1": "S-Meter (Receive)"},
     {"p": "The **S-Meter** (signal-strength meter) shows how strong the station you're currently receiving is. Hams read it in 'S-units', where S9 is a strong signal and values like 'S9+20' mean 20 decibels stronger than S9. It only reads while receiving, and it responds to whatever you're tuned to — so it falls to the noise floor on a quiet frequency and jumps up when a signal arrives. It's the meter you watch most in day-to-day listening, and it pairs naturally with the waterfall: a bright streak there shows as a high S-meter reading here when you tune to it."},
@@ -71,7 +71,7 @@
       "Set the number beside it — the SWR limit — to your chosen threshold. The default is **3.0**, read as '3.0:1 SWR'.",
       "Click **Save Settings**."
     ]},
-    {"screenshot": "The Settings window SWR protection row: the 'Auto-inhibit TX above' toggle on, a number box set to 3.0, and the ':1 SWR' label beside it"},
+    {"image": {"path": "images/2020-meters-swr_02.png", "caption": "The Settings window SWR protection row: the 'Auto-inhibit TX above' toggle on, a number box set to 3.0, and the ':1 SWR' label beside it"}},
     {"callout": {"kind": "note", "label": "Choosing a threshold.", "text": "3.0 is a sensible, forgiving default. Set it lower (say 2.0) to be more protective, or a little higher if you knowingly run an antenna that sits above 2:1. The guard only acts while you're actually transmitting and the SWR meets or exceeds your limit."}},
 
     {"h1": "What Happens When It Trips"},

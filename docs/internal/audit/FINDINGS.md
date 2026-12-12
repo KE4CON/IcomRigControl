@@ -94,8 +94,11 @@ in small pull requests, one topic each; items marked **(owner)** need Jim's deci
 - ☑ IC-7300MK2 is claimed as supported but not owned yet (P3). Record it as an explicit decision. — Done (Jim,
   decision D): CLAUDE.md records it; README, the Settings hint, the User Manual welcome and the Installation
   Guide nutshell say "not yet tested on a real MK2" until his MK2 arrives.
-- ☐ CLAUDE.md is mostly feature history (~1,700 lines); WORKFLOW §8 moves history that no longer guides
-  decisions to the changelog or planning notes. **(owner)**
+- ☑ CLAUDE.md is mostly feature history (~1,700 lines); WORKFLOW §8 moves history that no longer guides
+  decisions to the changelog or planning notes. — Done (Jim, decision E): moved verbatim to
+  `docs/internal/planning/BUILD_HISTORY.md` and `BACKLOG.md` (a line-count check confirmed no line was
+  dropped); CLAUDE.md went from 2,237 to 600 lines and keeps a status headline per entry, the rules still in
+  force, the hardware still to confirm, and decision records A–E.
 
 ### 2026-12-12 — Registered under the standard 1.2.2 (Pass 1; tier: Full, provisional)
 Registration only: `standards/`, the CLAUDE.md import, this ledger, the changelog and the version check. Not covered: everything else.

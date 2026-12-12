@@ -39,9 +39,7 @@
     {
       "p": "On the dashboard, click **Scheduler**. A window titled **Scheduler** opens, headed **'Scheduled station actions (UTC, once per day)'**. Along the top is the row for adding a task (time, action, parameter, Add); the middle is the list of current tasks; and a status line runs along the bottom."
     },
-    {
-      "screenshot": "The Scheduler window: the HH:mm time box, the action dropdown, the parameter box, and the Add button across the top; the task list below showing Time (UTC) / Action / Parameter with a Del button per row; the status line at the bottom"
-    },
+    {"image": {"path": "images/8010-scheduler_01.png", "caption": "The Scheduler window: the HH:mm time box, the action dropdown, the parameter box, and the Add button across the top; the task list below showing Time (UTC) / Action / Parameter with a Del button per row; the status line at the bottom"}},
     {
       "h1": "How a Scheduled Task Works"
     },

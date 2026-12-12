@@ -29,7 +29,7 @@
 
     {"h1": "Opening the Window"},
     {"p": "On the dashboard, click **Phone / Tablet**. A window titled **Phone / Tablet Remote** opens, headed **'Control this radio from a phone or tablet browser on the same network.'** It has the port/token/HTTPS settings, Start and Stop buttons, the list of web addresses to open, and a status line."},
-    {"screenshot": "The Phone / Tablet Remote window: the Port box, the Access token box, the Use HTTPS toggle, Start / Stop, the list of URLs shown in green, and the security note"},
+    {"image": {"path": "images/7050-web-remote_01.png", "caption": "The Phone / Tablet Remote window: the Port box, the Access token box, the Use HTTPS toggle, Start / Stop, the list of URLs shown in green, and the security note"}},
 
     {"h1": "The Settings — Port, Token, HTTPS"},
     {"table": {

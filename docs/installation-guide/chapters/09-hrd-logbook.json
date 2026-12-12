@@ -41,7 +41,7 @@
       "Click the **HRD Bridge** toggle so it reads **HRD Bridge: ON**.",
       "Scroll down and click **Save Settings**."
     ]},
-    {"screenshot": "The Settings window Ham Radio Deluxe section: the 'HRD Logbook database path' box filled with a real path and the toggle reading 'HRD Bridge: ON'"},
+    {"image": {"path": "images/09-hrd-logbook_01.png", "caption": "The Settings window Ham Radio Deluxe section: the 'HRD Logbook database path' box filled with a real path and the toggle reading 'HRD Bridge: ON'"}},
     {"callout": {"kind": "note", "label": "What the toggle says.", "text": "The toggle plainly reads **HRD Bridge: ON** or **HRD Bridge: OFF** so you always know its state at a glance."}},
 
     {"h1": "What You'll See Once It's Working"},

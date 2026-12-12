@@ -176,9 +176,7 @@
         ]
       }
     },
-    {
-      "screenshot": "The dashboard APRS beacon row: the blue status text, the Send Beacon button, and the Auto Beacon: ON/OFF toggle"
-    },
+    {"image": {"path": "images/6020-aprs-beacon_01.png", "caption": "The dashboard APRS beacon row: the blue status text, the Send Beacon button, and the Auto Beacon: ON/OFF toggle"}},
     {
       "h1": "Sending One Beacon by Hand"
     },

@@ -25,7 +25,7 @@
 
     {"h1": "Opening the Voice Keyer"},
     {"p": "On the dashboard, find the **DECODE & KEYER** menu and click **Voice Keyer**. A window titled **Voice Keyer** opens. It stays open alongside the dashboard, so you can watch your meters, the transmit indicator, and the waterfall while you send."},
-    {"screenshot": "The Voice Keyer window: the microphone picker at the top, the 'New message name' box with its Add message button, and the list of messages — each with its name, a recorded/not-recorded note, and Record, Send, and Delete buttons"},
+    {"image": {"path": "images/8050-voice-keyer_01.png", "caption": "The Voice Keyer window: the microphone picker at the top, the 'New message name' box with its Add message button, and the list of messages — each with its name, a recorded/not-recorded note, and Record, Send, and Delete buttons"}},
 
     {"h1": "Set the Radio First"},
     {"p": "The voice keyer sends your recording the same way your microphone does — as transmit audio — so the radio has to be ready for voice:"},

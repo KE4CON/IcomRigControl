@@ -52,9 +52,7 @@
     {
       "p": "On the main dashboard, in the **DECODE & KEYER** menu, click **Feld-Hell Transmit**. A window titled **Feld-Hell Transmit** opens. It is non-modal, so the main dashboard — the meters, the transmit indicator, the **PTT (Push-To-Talk)** controls, and the red TX-Inhibit banner if it is on — stays visible beside it. Across the top are the **Tone** box with its **Hz** label, a **Clear** button, and a **Calibrate Drive…** button. The large dark panel below echoes what you have sent. At the bottom is the type box and the **Send** button, with a green status line underneath."
     },
-    {
-      "screenshot": "The Feld-Hell Transmit window: the Tone (Hz) box, the Clear and Calibrate Drive buttons, the echoed sent-text panel, the type box with the Send button, and the green status line."
-    },
+    {"image": {"path": "images/4080-feldhell_01.png", "caption": "The Feld-Hell Transmit window: the Tone (Hz) box, the Clear and Calibrate Drive buttons, the echoed sent-text panel, the type box with the Send button, and the green status line."}},
     {
       "h1": "Transmit: The Controls"
     },
@@ -132,9 +130,7 @@
     {
       "p": "On the main dashboard, in the **DECODE & KEYER** menu, click **Feld-Hell Receive**. A window titled **Feld-Hell Receive** opens. It is non-modal, so the dashboard — the meters, the waterfall, and the tuning controls you need to find the signal — stays visible beside it, and you can tune the radio while the receive window keeps listening. Receiving never transmits, so it is always safe to leave running. Across the top are the **Start**, **Stop**, and **Clear** buttons, the **Center (Hz)** box, and a green signal hint. The large light panel below is the strip the picture scrolls across."
     },
-    {
-      "screenshot": "The Feld-Hell Receive window: the Start, Stop, and Clear buttons, the Center (Hz) box, the green \"Signal present / No signal\" hint, and the light strip where the dot-raster text scrolls."
-    },
+    {"image": {"path": "images/4080-feldhell_02.png", "caption": "The Feld-Hell Receive window: the Start, Stop, and Clear buttons, the Center (Hz) box, the green \"Signal present / No signal\" hint, and the light strip where the dot-raster text scrolls."}},
     {
       "h1": "Receive: The Controls"
     },

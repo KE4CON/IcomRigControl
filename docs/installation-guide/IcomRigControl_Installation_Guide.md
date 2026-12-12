@@ -72,7 +72,7 @@ IcomRigControl can key your transmitter. That is a real radio putting a real sig
 
 Two things keep you safe while you learn. First, **the app does not transmit on its own** — it only listens and controls until you deliberately press a transmit control. Second, there is a master **Receive-Only** switch on the main screen. When it is on, a red banner reads **TRANSMIT INHIBITED — RECEIVE ONLY**, and nothing — not PTT, not a beacon, not the keyer, not the remote — can key the radio. Turn it on while you set everything up.
 
-> _[Figure: The main dashboard with the red 'TRANSMIT INHIBITED — RECEIVE ONLY' banner across the top, and the Receive-Only toggle button that controls it]_
+![The main dashboard with the red 'TRANSMIT INHIBITED — RECEIVE ONLY' banner across the top, and the Receive-Only toggle button that controls it](images/01-in-a-nutshell_01.png)
 
 
 ## How to Use This Guide
@@ -156,7 +156,7 @@ Most downloads come in two forms, and you only need one:
 4. The setup window opens. Click **Next** through the Welcome and License pages, leave the install folder at its default (`C:\Program Files\IcomRigControl`), and click **Install**.
 5. When it finishes, click **Finish**. You now have an **IcomRigControl** shortcut on your Desktop and in the Start menu.
 
-> _[Figure: Side by side: the signed User Account Control prompt showing the verified publisher, and the unsigned 'Windows protected your PC' prompt with the More info / Run anyway buttons]_
+![Side by side: the signed User Account Control prompt showing the verified publisher, and the unsigned 'Windows protected your PC' prompt with the More info / Run anyway buttons](images/02-installing_01.png)
 
 To remove it later: **Settings → Apps → IcomRigControl → Uninstall**, or use the Uninstall shortcut in the Start-menu folder.
 
@@ -315,7 +315,7 @@ The IC-7300, IC-7300MK2, and IC-705 all use a common **Silicon Labs CP210x** USB
 3. Expand **Ports (COM & LPT)**. If you see **Silicon Labs CP210x USB to UART Bridge (COM#)**, the driver is installed and you are done — note the `COM#` number.
 4. If instead the radio appears under **Other devices** with a yellow warning triangle, the driver is missing. Download the **Silicon Labs CP210x VCP driver** (Icom links to it on the radio's download page), run it, then unplug and replug the radio.
 
-> _[Figure: Windows Device Manager with 'Ports (COM & LPT)' expanded, showing 'Silicon Labs CP210x USB to UART Bridge (COM3)' highlighted]_
+![Windows Device Manager with 'Ports (COM & LPT)' expanded, showing 'Silicon Labs CP210x USB to UART Bridge (COM3)' highlighted](images/03-usb-connection_01.png)
 
 > **macOS and Linux usually need no driver.** — Recent versions of macOS and Linux already include the CP210x driver, so the serial port appears on its own when you plug the radio in. If it does not on an older macOS, install Silicon Labs' macOS VCP driver.
 
@@ -403,7 +403,7 @@ The USB cable is only half the connection. The radio also has to be told to list
 3. Scroll down and touch **Connectors**.
 4. Touch **CI-V**. You are now looking at the list of CI-V settings you will adjust below.
 
-> _[Figure: The IC-7300 touchscreen showing the CI-V settings list under Menu → SET → Connectors → CI-V, with the items named in the steps visible]_
+![The IC-7300 touchscreen showing the CI-V settings list under Menu → SET → Connectors → CI-V, with the items named in the steps visible](images/04-radio-civ-menu_01.png)
 
 > **How to change a value on the IC-7300 screen.** — Touch the setting's name, then turn the main dial (or touch the up/down arrows) to change its value. Touching **EXIT** backs out one level and keeps your change. There is no separate 'Save' button — the setting is kept as soon as you change it.
 
@@ -508,7 +508,7 @@ The radio is now ready to answer. The next chapter opens the app, points it at y
 
 Start IcomRigControl the normal way — the Desktop or Start-menu shortcut on Windows, the app in your Applications folder on macOS, or the application-menu entry on Linux and the Raspberry Pi. The main window opens as a transceiver-style front panel: a large frequency readout and tuning dial, a spectrum waterfall taking up most of the window, meters, transmit controls, and a collapsible panel of radio controls. Across the very top is a **menu bar** — **LOGGING**, **DECODE & KEYER**, **DX & PROPAGATION**, **REMOTE**, and **TOOLS & SETUP** — and every other feature opens from one of those menus.
 
-> _[Figure: The IcomRigControl main dashboard as it first opens in Demo mode, with the frequency readout, meters, waterfall area, and the button strip labeled]_
+![The IcomRigControl main dashboard as it first opens in Demo mode, with the frequency readout, meters, waterfall area, and the button strip labeled](images/05-first-launch_01.png)
 
 
 ## Trying It in Demo Mode
@@ -523,7 +523,7 @@ Out of the box, IcomRigControl starts in **Demo** mode. Demo needs no radio and 
 1. In the menu bar, open the **TOOLS & SETUP** menu and choose **Settings**.
 2. The **Settings** window opens. The very first section at the top is **Radio Connection** — that is the only section you need for now.
 
-> _[Figure: The Settings window open, scrolled to the top, with the 'Radio Connection' section and its Radio Model, Connection Mode, and Serial Port controls visible]_
+![The Settings window open, scrolled to the top, with the 'Radio Connection' section and its Radio Model, Connection Mode, and Serial Port controls visible](images/05-first-launch_02.png)
 
 
 ## The Radio Connection Settings
@@ -576,7 +576,7 @@ When the app reopens, it connects to the radio automatically — there is no sep
 - **The meters move** when a signal comes in.
 - **The status shows Connected.** If something is wrong, it shows **Connection failed** instead — see Troubleshooting below.
 
-> _[Figure: The dashboard connected to a real radio: the frequency readout showing an on-air frequency, the mode indicator, and a moving S-meter]_
+![The dashboard connected to a real radio: the frequency readout showing an on-air frequency, the mode indicator, and a moving S-meter](images/05-first-launch_03.png)
 
 > **A quick two-way test.** — Type a nearby frequency into the frequency box and click **Set Freq**. The radio should jump to it. If the radio follows both your dial (radio → app) and your Set Freq (app → radio), control is working in both directions and you are fully connected.
 
@@ -671,7 +671,7 @@ On the computer you operate from, open IcomRigControl and go to **Settings** (th
 4. In **Remote Auth Token**, type the exact same secret you gave the server's `--token` — for example `mysecret123`. (It shows as dots for privacy.)
 5. Click **Save Settings**, then **close and reopen IcomRigControl** so it connects in Remote mode.
 
-> _[Figure: The Settings window Radio Connection section in Remote mode, with Connection Mode = Remote, Remote Host, Remote Port 7300, and a masked Remote Auth Token filled in]_
+![The Settings window Radio Connection section in Remote mode, with Connection Mode = Remote, Remote Host, Remote Port 7300, and a masked Remote Auth Token filled in](images/06-remote-network_01.png)
 
 > **Use a concrete address, not a placeholder.** — Type the server's real address — for example `192.168.1.50` or `raspberrypi.local`. Do not type the word 'hostname' literally. To find a Raspberry Pi's address, run `hostname -I` on the Pi.
 
@@ -722,7 +722,7 @@ The web remote turns IcomRigControl into a tiny web server that serves a control
 4. Turn on the **Use HTTPS (needed to Talk from a phone)** toggle if you want to use the microphone from the phone (almost always yes).
 5. Click **Start**. The window then lists one or more addresses under **Open one of these on your phone/tablet:**.
 
-> _[Figure: The 'Phone / Tablet Remote' window after Start: Port 8080, an access token filled in, Use HTTPS toggled on, and a list of https:// addresses to open on a phone]_
+![The 'Phone / Tablet Remote' window after Start: Port 8080, an access token filled in, Use HTTPS toggled on, and a list of https:// addresses to open on a phone](images/07-web-remote_01.png)
 
 > **Keep this window open.** — The window itself is the server. As its own note says, 'Keep this window open while operating remotely — closing it stops the server.' Minimize it if you like, but do not close it while using the phone.
 
@@ -869,7 +869,7 @@ On your operating computer (the one already set to **Remote** mode from the netw
 3. In **Microphone (for transmit)**, pick the microphone you will talk into (for transmitting). You can leave it for now if you only want to listen.
 4. Click **Connect**. The status reads **Connected … Listening.** and you should hear the radio.
 
-> _[Figure: The Remote Audio window with Server host, Audio UDP port 7301, a Microphone selected, the Connect button, and a 'Connected … Listening.' status]_
+![The Remote Audio window with Server host, Audio UDP port 7301, a Microphone selected, the Connect button, and a 'Connected … Listening.' status](images/08-remote-audio_01.png)
 
 
 ## Listening
@@ -946,7 +946,7 @@ IcomRigControl needs the full path to HRD Logbook's database **file**. On curren
 3. Click the **HRD Bridge** toggle so it reads **HRD Bridge: ON**.
 4. Scroll down and click **Save Settings**.
 
-> _[Figure: The Settings window Ham Radio Deluxe section: the 'HRD Logbook database path' box filled with a real path and the toggle reading 'HRD Bridge: ON']_
+![The Settings window Ham Radio Deluxe section: the 'HRD Logbook database path' box filled with a real path and the toggle reading 'HRD Bridge: ON'](images/09-hrd-logbook_01.png)
 
 > **What the toggle says.** — The toggle plainly reads **HRD Bridge: ON** or **HRD Bridge: OFF** so you always know its state at a glance.
 
@@ -1001,7 +1001,7 @@ Most people only need **Flow 1** (so contacts logged in a contest program or in 
 3. Look at the **Listen Port** box. The default is **`12070`**. You can leave it, or change it — just remember the number; you will enter the same one in the other program.
 4. Click **Save Settings**.
 
-> _[Figure: The Settings window N1MM / WSJT-X Integration section with 'N1MM Receive: ON' and the Listen Port showing 12070]_
+![The Settings window N1MM / WSJT-X Integration section with 'N1MM Receive: ON' and the Listen Port showing 12070](images/10-n1mm-wsjtx_01.png)
 
 IcomRigControl is now listening on that port for 'contact' messages. Next, tell N1MM or WSJT-X to send them there.
 
@@ -1102,7 +1102,7 @@ IcomRigControl needs the full path to the TQSL **program file**. The usual locat
 3. Type or paste the full path to the TQSL program — for example `C:\Program Files (x86)\TrustedQSL\tqsl.exe`. The box shows this exact example as a hint.
 4. Click **Save Settings**.
 
-> _[Figure: The Settings window Logbook of the World section with the full TQSL executable path filled into the box]_
+![The Settings window Logbook of the World section with the full TQSL executable path filled into the box](images/11-lotw-tqsl_01.png)
 
 
 ## How Signing and Uploading Work
@@ -1175,7 +1175,7 @@ QRZ.com offers the most complete worldwide data, but automatic look-ups through 
 3. Fill in the username and password boxes for the source you picked (Callook needs none). Passwords show as dots.
 4. Click **Save Settings**.
 
-> _[Figure: The Settings window Callsign Lookup section with the Lookup Source dropdown and the QRZ/HamQTH username and (masked) password boxes]_
+![The Settings window Callsign Lookup section with the Lookup Source dropdown and the QRZ/HamQTH username and (masked) password boxes](images/12-callsign-lookup_01.png)
 
 > **Your passwords stay on your computer.** — These credentials are saved only in IcomRigControl's own settings file on your computer, which is kept out of any shared/source-controlled location. They are used solely to sign in to the lookup service you chose.
 
@@ -1189,7 +1189,7 @@ Once a source is set in Settings, using it during a contact takes one click:
 3. Watch the small status line beside the button. On success it reads **Found via <source>** (for example 'Found via HamQTH'), and the **Name** and **Grid Square** boxes fill in automatically.
 4. Check or correct the filled-in details, finish the rest of the contact, and log it as usual.
 
-> _[Figure: The QSO Logger window with a callsign typed in, the 'Lookup' button beside it, the 'Found via …' status text, and the Name and Grid Square boxes filled in]_
+![The QSO Logger window with a callsign typed in, the 'Lookup' button beside it, the 'Found via …' status text, and the Name and Grid Square boxes filled in](images/12-callsign-lookup_02.png)
 
 > **It only fills what's empty-or-better — and only when you ask.** — The lookup runs when you click **Lookup**, not automatically as you type, so it never surprises you or makes a web request on every keystroke. It fills the **Name** and **Grid Square** fields from the result; anything the service doesn't return is simply left as you had it.
 
@@ -1247,7 +1247,7 @@ IcomRigControl has a master **Receive-Only** switch (also called TX-Inhibit) on 
 3. Now only the other program can key the radio; IcomRigControl will watch, tune, and log but never transmit, so the two can't cross-key.
 4. When you want IcomRigControl to transmit again, turn Receive-Only off (and make sure the other program isn't also about to transmit).
 
-> _[Figure: The dashboard with Receive-Only on: the red 'TRANSMIT INHIBITED — RECEIVE ONLY' banner across the top and the toggle that controls it]_
+![The dashboard with Receive-Only on: the red 'TRANSMIT INHIBITED — RECEIVE ONLY' banner across the top and the toggle that controls it](images/13-coexistence_01.png)
 
 > **Why this is the clean solution.** — The Receive-Only switch is completely self-contained — it knows nothing about the other program. That's the point: it's a coupling-free way to guarantee IcomRigControl stays off the air, no matter what the other program is doing. The setting is remembered between sessions.
 

@@ -52,9 +52,7 @@
     {
       "p": "On the menu bar across the top of the dashboard, find the **TOOLS & SETUP** menu and click **Alerts**. A window titled **Alerts** opens. It has four parts, top to bottom: a short explanation, an **Add a rule** form, your list of rules, and an **Alerts fired this session** log that fills in as rules trigger. A green status line sits at the very bottom and reports what just happened."
     },
-    {
-      "screenshot": "The Alerts window: the Add a rule form (Name box, the When metric and comparison drop-downs, threshold box, the On-screen / Phone / Voice notify toggles, Cooldown (s) box, Message box, and the Add rule and Add starter rules buttons), the scrolling rule list with each row's Enable/Disable and Delete buttons, and the Alerts fired this session log at the bottom."
-    },
+    {"image": {"path": "images/8030-alerts_01.png", "caption": "The Alerts window: the Add a rule form (Name box, the When metric and comparison drop-downs, threshold box, the On-screen / Phone / Voice notify toggles, Cooldown (s) box, Message box, and the Add rule and Add starter rules buttons), the scrolling rule list with each row's Enable/Disable and Delete buttons, and the Alerts fired this session log at the bottom."}},
     {
       "p": "The window is non-modal — leave it open beside the dashboard, or close it; your rules keep working either way."
     },

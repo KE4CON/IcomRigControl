@@ -4,7 +4,7 @@
   "chapter": "01-in-a-nutshell",
   "fig": 1,
   "file": "images/01-in-a-nutshell_01.png",
-  "bucket": "LIVE",
+  "bucket": "AUTO",
   "caption": "The main dashboard with the red 'TRANSMIT INHIBITED — RECEIVE ONLY' banner across the top, and the Receive-Only toggle button that controls it"
  },
  {
@@ -52,7 +52,7 @@
   "chapter": "05-first-launch",
   "fig": 1,
   "file": "images/05-first-launch_01.png",
-  "bucket": "LIVE",
+  "bucket": "AUTO",
   "caption": "The IcomRigControl main dashboard as it first opens in Demo mode, with the frequency readout, meters, waterfall area, and the button strip labeled"
  },
  {
@@ -68,7 +68,7 @@
   "chapter": "05-first-launch",
   "fig": 3,
   "file": "images/05-first-launch_03.png",
-  "bucket": "LIVE",
+  "bucket": "AUTO",
   "caption": "The dashboard connected to a real radio: the frequency readout showing an on-air frequency, the mode indicator, and a moving S-meter"
  },
  {
@@ -148,7 +148,7 @@
   "chapter": "1010-welcome",
   "fig": 1,
   "file": "images/1010-welcome_01.png",
-  "bucket": "LIVE",
+  "bucket": "AUTO",
   "caption": "The main dashboard at first launch (Demo mode): the transceiver-style front panel with the radio-model badge and big frequency readout at the top, the rotary tuning dial, the large spectrum waterfall, the meter strip, and the grouped tool buttons (LOGGING, DECODE & KEYER, DX & PROPAGATION, REMOTE, TOOLS & SETUP) across the top"
  },
  {
@@ -156,7 +156,7 @@
   "chapter": "1020-dashboard-tour",
   "fig": 1,
   "file": "images/1020-dashboard-tour_01.png",
-  "bucket": "LIVE",
+  "bucket": "AUTO",
   "caption": "The full front-panel dashboard with each region labeled from top to bottom: the warning-banner area, the menu bar with the clock chip at its right, the VFO head (radio-model badge, big frequency readout, mode, the round tuning dial, the frequency-entry box, and the PTT/Power/Receive-Only buttons), the large spectrum waterfall, the six-meter strip, the Radio Controls drawer toggle, and the open drawer"
  },
  {
@@ -164,7 +164,7 @@
   "chapter": "2010-scope-waterfall",
   "fig": 1,
   "file": "images/2010-scope-waterfall_01.png",
-  "bucket": "LIVE",
+  "bucket": "AUTO",
   "caption": "The spectrum scope panel: the blue frequency-label strip across the top and the waterfall below it, with several signals showing as bright vertical streaks against the dark background"
  },
  {
@@ -172,7 +172,7 @@
   "chapter": "2020-meters-swr",
   "fig": 1,
   "file": "images/2020-meters-swr_01.png",
-  "bucket": "LIVE",
+  "bucket": "AUTO",
   "caption": "The meters panel showing the six readings in a 2-by-3 grid of large green numbers: S-Meter, Power, SWR, ALC, Supply Voltage, and Current Draw"
  },
  {
@@ -468,7 +468,7 @@
   "chapter": "6030-dstar",
   "fig": 1,
   "file": "images/6030-dstar_01.png",
-  "bucket": "LIVE",
+  "bucket": "AUTO",
   "caption": "The D-STAR (DV) — IC-705 window: the Switch radio to DV mode button at top, the MY call sign box with its note box and Set MY Call button, the TX routing call signs area with UR/RPT1/RPT2 and the Set TX Calls and Simplex CQ buttons, the TX message box with Set Message, and the Received (DV) panel with Caller/Called/Repeaters/Message, Read last RX, and the Auto RX toggle"
  },
  {
@@ -476,7 +476,7 @@
   "chapter": "6040-gps-dprs",
   "fig": 1,
   "file": "images/6040-gps-dprs_01.png",
-  "bucket": "LIVE",
+  "bucket": "AUTO",
   "caption": "The GPS / D-PRS window: the My GPS position box with Read my GPS and Show on map buttons; the Received D-PRS stations list with Read last and Auto RX; and the Transmit — D-PRS beacon setup section with GPS source, GPS TX Mode, identity, and manual position controls."
  },
  {

@@ -62,9 +62,7 @@
     {
       "p": "On the main dashboard, find the menu bar across the top. In the **LOGGING** menu, click **Analytics**. A window titled **Logbook Analytics** opens. You do not need to be connected to a radio."
     },
-    {
-      "screenshot": "The Logbook Analytics window: the Logbook Analytics header with a one-line summary and date range, a Refresh button, a row of stat tiles (QSOs, entities, states, grids, calls), the yellow busiest-hour line, the Operating records panel, and the stacked bar charts for QSOs by year, Active hours (UTC), QSOs by day of week (UTC), QSOs by month (UTC), Bands, Modes, DXCC entities over time (cumulative), and Top entities."
-    },
+    {"image": {"path": "images/3040-analytics_01.png", "caption": "The Logbook Analytics window: the Logbook Analytics header with a one-line summary and date range, a Refresh button, a row of stat tiles (QSOs, entities, states, grids, calls), the yellow busiest-hour line, the Operating records panel, and the stacked bar charts for QSOs by year, Active hours (UTC), QSOs by day of week (UTC), QSOs by month (UTC), Bands, Modes, DXCC entities over time (cumulative), and Top entities."}},
     {
       "h1": "The Header And Date Range"
     },

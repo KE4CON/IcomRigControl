@@ -66,9 +66,7 @@
     {
       "p": "Make sure the program is set to the IC-705. Open **Settings**, choose the IC-705 as the radio model (this takes effect on restart), and confirm the model badge at the top of the main window reads **IC-705**. Then click **IC-705 Battery** in the **TOOLS & SETUP** menu. A window titled **IC-705 Battery / Power** opens. It is non-modal, so it stays open beside your main dashboard while you operate."
     },
-    {
-      "screenshot": "The IC-705 Battery / Power window: a Power source box showing \"External power supply\" or \"Battery pack\" with a Refresh button; a large live Supply voltage reading; and a Low-battery warning level box with a volts spinner."
-    },
+    {"image": {"path": "images/6050-ic705-battery_01.png", "caption": "The IC-705 Battery / Power window: a Power source box showing \"External power supply\" or \"Battery pack\" with a Refresh button; a large live Supply voltage reading; and a Low-battery warning level box with a volts spinner."}},
     {
       "p": "From top to bottom the window has three boxes: **Power source**, **Supply voltage (live)**, and **Low-battery warning level**. A status line underneath reports what just happened, and a short note at the very bottom explains why there is no percentage or hours figure."
     },

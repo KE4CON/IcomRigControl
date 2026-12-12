@@ -39,7 +39,7 @@
 
     {"h1": "Opening the Window"},
     {"p": "On the dashboard, open the **LOGGING** menu and click **ICS Forms (EMCOMM)**. A window titled **ICS Forms (EMCOMM)** opens. It stays open beside the dashboard, so you can keep operating while you fill it in. The controls are on the left; a live **Preview** of the finished form fills the right."},
-    {"screenshot": "The ICS Forms window: on the left, the Form picker at the top, then the header fields (Incident/Task Name, Radio Operator, and for the ICS 214 also ICS Position and Home Agency), the 'Limit to an operational period' toggle, and a 'Build / Refresh' button; on the right, the monospaced Preview of the chosen form with 'Save as Text…' and 'Save as CSV…' buttons and a green status line beneath"},
+    {"image": {"path": "images/8080-ics-forms_01.png", "caption": "The ICS Forms window: on the left, the Form picker at the top, then the header fields (Incident/Task Name, Radio Operator, and for the ICS 214 also ICS Position and Home Agency), the 'Limit to an operational period' toggle, and a 'Build / Refresh' button; on the right, the monospaced Preview of the chosen form with 'Save as Text…' and 'Save as CSV…' buttons and a green status line beneath"}},
 
     {"h1": "A Tour of the Window"},
     {"table": {

@@ -24,7 +24,7 @@
 
     {"h1": "Opening the Window"},
     {"p": "On the dashboard, click **Grey Line**. A window titled **Grey Line**, headed **Grey-line DX timing**, opens. It shows your location, your sunrise and sunset times, a live status line, a low-band note, and a **Refresh** button."},
-    {"screenshot": "The Grey Line window: your location, the Sunrise and Sunset times, the gold live-status line (grey line now, or next in …), and the low-band DX note"},
+    {"image": {"path": "images/5040-grey-line_01.png", "caption": "The Grey Line window: your location, the Sunrise and Sunset times, the gold live-status line (grey line now, or next in …), and the low-band DX note"}},
 
     {"h1": "Your Location"},
     {"p": "At the top the window shows **'Your location: …'** — the latitude and longitude it's using to compute your sunrise and sunset. These come from the position you set in Settings (the same latitude and longitude used for the APRS beacon). Sunrise and sunset are location-specific, so the times are only right if your location is set correctly."},

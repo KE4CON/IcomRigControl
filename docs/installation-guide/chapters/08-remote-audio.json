@@ -42,7 +42,7 @@
       "In **Microphone (for transmit)**, pick the microphone you will talk into (for transmitting). You can leave it for now if you only want to listen.",
       "Click **Connect**. The status reads **Connected … Listening.** and you should hear the radio."
     ]},
-    {"screenshot": "The Remote Audio window with Server host, Audio UDP port 7301, a Microphone selected, the Connect button, and a 'Connected … Listening.' status"},
+    {"image": {"path": "images/08-remote-audio_01.png", "caption": "The Remote Audio window with Server host, Audio UDP port 7301, a Microphone selected, the Connect button, and a 'Connected … Listening.' status"}},
 
     {"h1": "Listening"},
     {"p": "As soon as you connect, the received audio plays on your computer — the window's own note says 'RX audio always plays.' There is nothing else to switch on to listen. A short delay (latency) is normal; it is the price of sending audio across a network."},

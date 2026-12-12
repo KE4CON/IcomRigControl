@@ -60,9 +60,7 @@
     {
       "p": "On the main dashboard, open the **REMOTE** menu and click **Winlink**. A window titled **Winlink (radio email & forms)** opens. At the top is a short plain-language summary. Below it is a panel where you choose how to carry the traffic and see whether it is ready, then a row for the **Pat** program path and the **Start**, **Stop**, and **Open Winlink** buttons, and at the bottom a live session status with a coloured dot and (when it matters) a sound-card warning."
     },
-    {
-      "screenshot": "The Winlink window: the transport picker with its Check button and readiness line, the Pactor modem port and baud boxes, the Pat program path box, the Start / Stop / Open Winlink buttons, and the session-status panel with the connection dot."
-    },
+    {"image": {"path": "images/7025-winlink_01.png", "caption": "The Winlink window: the transport picker with its Check button and readiness line, the Pactor modem port and baud boxes, the Pat program path box, the Start / Stop / Open Winlink buttons, and the session-status panel with the connection dot."}},
     {
       "h1": "Choosing How To Carry The Traffic"
     },

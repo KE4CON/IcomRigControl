@@ -27,7 +27,7 @@
 
     {"h1": "Opening the Window"},
     {"p": "On the dashboard, click **Band DVR**. A window titled **Band DVR** opens, headed with the reminder **'Record and rewind the radio. Monitor keeps the last 60 seconds ready to replay.'** It has monitor controls, replay buttons, an embedded waterfall for replay, a record-to-file toggle, a recordings manager, and a status line."},
-    {"screenshot": "The Band DVR window: Start Monitor / Stop, the Replay last 30s / 60s / waterfall buttons, the embedded replay waterfall strip, the Record to file toggle, and the recordings manager list (audio clips and transcripts) with per-file Open/Del buttons"},
+    {"image": {"path": "images/7030-band-dvr_01.png", "caption": "The Band DVR window: Start Monitor / Stop, the Replay last 30s / 60s / waterfall buttons, the embedded replay waterfall strip, the Record to file toggle, and the recordings manager list (audio clips and transcripts) with per-file Open/Del buttons"}},
 
     {"h1": "Start and Stop Monitoring"},
     {"p": "Monitoring is the on-switch for everything the DVR does — it's what feeds the rolling buffer and makes replay and per-QSO clips possible."},

@@ -34,7 +34,7 @@
       "Now only the other program can key the radio; IcomRigControl will watch, tune, and log but never transmit, so the two can't cross-key.",
       "When you want IcomRigControl to transmit again, turn Receive-Only off (and make sure the other program isn't also about to transmit)."
     ]},
-    {"screenshot": "The dashboard with Receive-Only on: the red 'TRANSMIT INHIBITED — RECEIVE ONLY' banner across the top and the toggle that controls it"},
+    {"image": {"path": "images/13-coexistence_01.png", "caption": "The dashboard with Receive-Only on: the red 'TRANSMIT INHIBITED — RECEIVE ONLY' banner across the top and the toggle that controls it"}},
     {"callout": {"kind": "note", "label": "Why this is the clean solution.", "text": "The Receive-Only switch is completely self-contained — it knows nothing about the other program. That's the point: it's a coupling-free way to guarantee IcomRigControl stays off the air, no matter what the other program is doing. The setting is remembered between sessions."}},
 
     {"h1": "Problem 2 — Sharing the One Serial Port"},

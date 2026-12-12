@@ -19,7 +19,7 @@
 
     {"h1": "Starting the App for the First Time"},
     {"p": "Start IcomRigControl the normal way — the Desktop or Start-menu shortcut on Windows, the app in your Applications folder on macOS, or the application-menu entry on Linux and the Raspberry Pi. The main window opens as a transceiver-style front panel: a large frequency readout and tuning dial, a spectrum waterfall taking up most of the window, meters, transmit controls, and a collapsible panel of radio controls. Across the very top is a **menu bar** — **LOGGING**, **DECODE & KEYER**, **DX & PROPAGATION**, **REMOTE**, and **TOOLS & SETUP** — and every other feature opens from one of those menus."},
-    {"screenshot": "The IcomRigControl main dashboard as it first opens in Demo mode, with the frequency readout, meters, waterfall area, and the button strip labeled"},
+    {"image": {"path": "images/05-first-launch_01.png", "caption": "The IcomRigControl main dashboard as it first opens in Demo mode, with the frequency readout, meters, waterfall area, and the button strip labeled"}},
 
     {"h1": "Trying It in Demo Mode"},
     {"p": "Out of the box, IcomRigControl starts in **Demo** mode. Demo needs no radio and no cable — it makes up a frequency, meters, and a moving waterfall so you can click around safely and learn where things are. Nothing in Demo mode touches a real radio or puts anything on the air."},
@@ -30,7 +30,7 @@
       "In the menu bar, open the **TOOLS & SETUP** menu and choose **Settings**.",
       "The **Settings** window opens. The very first section at the top is **Radio Connection** — that is the only section you need for now."
     ]},
-    {"screenshot": "The Settings window open, scrolled to the top, with the 'Radio Connection' section and its Radio Model, Connection Mode, and Serial Port controls visible"},
+    {"image": {"path": "images/05-first-launch_02.png", "caption": "The Settings window open, scrolled to the top, with the 'Radio Connection' section and its Radio Model, Connection Mode, and Serial Port controls visible"}},
 
     {"h1": "The Radio Connection Settings"},
     {"p": "This section has three controls that matter for connecting, in this order: **Radio Model**, **Connection Mode**, and **Serial Port**. Set them top to bottom."},
@@ -74,7 +74,7 @@
       "**The meters move** when a signal comes in.",
       "**The status shows Connected.** If something is wrong, it shows **Connection failed** instead — see Troubleshooting below."
     ]},
-    {"screenshot": "The dashboard connected to a real radio: the frequency readout showing an on-air frequency, the mode indicator, and a moving S-meter"},
+    {"image": {"path": "images/05-first-launch_03.png", "caption": "The dashboard connected to a real radio: the frequency readout showing an on-air frequency, the mode indicator, and a moving S-meter"}},
     {"callout": {"kind": "tip", "label": "A quick two-way test.", "text": "Type a nearby frequency into the frequency box and click **Set Freq**. The radio should jump to it. If the radio follows both your dial (radio → app) and your Set Freq (app → radio), control is working in both directions and you are fully connected."}},
 
     {"h1": "Changing How the App Looks (Optional)"},

@@ -33,7 +33,7 @@
 
     {"h1": "Where the Controls Are"},
     {"p": "The LoTW controls live in the **QSO Logger** window, in a section headed **Logbook of the World**. There are two buttons — **Upload Log** and **Check Confirmations** — and a status line that reports progress. The logger's contacts table also has a **LoTW** column where confirmations are marked."},
-    {"screenshot": "The QSO Logger's Logbook of the World section: the Upload Log and Check Confirmations buttons with the LoTW status line, and the LoTW column in the contacts table"},
+    {"image": {"path": "images/3050-lotw_01.png", "caption": "The QSO Logger's Logbook of the World section: the Upload Log and Check Confirmations buttons with the LoTW status line, and the LoTW column in the contacts table"}},
 
     {"h1": "Uploading Your Log"},
     {"p": "**Upload Log** sends your contacts to LoTW for matching:"},

@@ -19,7 +19,7 @@
 
     {"h1": "The Clock Row"},
     {"p": "Across the top of the dashboard, just below any warning banners, is the clock row. On the left it shows the time (local and UTC) with a time-check button; on the right it shows the identification timer and its on/off toggle. Both are always visible while you operate."},
-    {"screenshot": "The dashboard clock row: the green local day/date/time and blue UTC time together on their readable panel, the ⟳ time-check button and its status, and on the right the ID countdown and the 'ID timer' toggle"},
+    {"image": {"path": "images/2050-clock-id-timer_01.png", "caption": "The dashboard clock row: the green local day/date/time and blue UTC time together on their readable panel, the ⟳ time-check button and its status, and on the right the ID countdown and the 'ID timer' toggle"}},
 
     {"h1": "Local Time and UTC"},
     {"p": "Two clocks tick once a second:"},
@@ -75,7 +75,7 @@
       "When the orange banner appears, **give your callsign on the air** (by voice, CW, or however you're operating).",
       "Click **Identified**. The banner clears and the countdown restarts for another ten minutes."
     ]},
-    {"screenshot": "The orange 'IDENTIFY YOUR STATION — 10-minute FCC ID is due' banner with the Identified button"},
+    {"image": {"path": "images/2050-clock-id-timer_02.png", "caption": "The orange 'IDENTIFY YOUR STATION — 10-minute FCC ID is due' banner with the Identified button"}},
     {"callout": {"kind": "important", "label": "The banner stays until you acknowledge it.", "text": "The reminder latches on when it's due — it won't quietly disappear. It stays until you click **Identified**, so a glance at the dashboard always tells you whether you still owe an identification. Clicking Identified is your 'done, restart the clock' step; it does not transmit your call for you."}},
 
     {"h1": "Why This Matters"},

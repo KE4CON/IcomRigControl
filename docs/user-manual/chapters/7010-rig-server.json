@@ -41,9 +41,7 @@
     {
       "p": "On the main dashboard, find the **REMOTE** menu and click **Rig Server**. A window titled **Rig Server (Hamlib / rigctl)** opens. At the top is a one-line summary and a short explanation, then the **Port** box and the **Allow other computers on my network (not just this PC)** toggle. Below those are the **Start** and **Stop** buttons and a **Connected programs** count. A dark panel in the middle lists the exact address(es) to type into the other program, and a green status line runs along the bottom."
     },
-    {
-      "screenshot": "The Rig Server (Hamlib / rigctl) window: the Port box (4532), the Allow other computers on my network toggle, the Start and Stop buttons with the Connected programs count, the address list panel, and the status line."
-    },
+    {"image": {"path": "images/7010-rig-server_01.png", "caption": "The Rig Server (Hamlib / rigctl) window: the Port box (4532), the Allow other computers on my network toggle, the Start and Stop buttons with the Connected programs count, the address list panel, and the status line."}},
     {
       "h1": "The Controls, One By One"
     },

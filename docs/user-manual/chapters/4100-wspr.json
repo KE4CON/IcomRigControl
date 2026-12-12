@@ -64,9 +64,7 @@
     {
       "p": "The window is non-modal, so the main dashboard — the meters, the waterfall, and the tuning controls you need to get on the right frequency — stays visible beside it. You can tune the radio on the dashboard while the WSPR window is open."
     },
-    {
-      "screenshot": "The WSPR Transmit window: the Callsign and Grid (4) boxes, the Power dropdown, the Tone (Hz) box and the Start on even minute toggle, the Beacon message preview, and the Transmit, Cancel, and Calibrate Drive buttons with the status line below."
-    },
+    {"image": {"path": "images/4100-wspr_01.png", "caption": "The WSPR Transmit window: the Callsign and Grid (4) boxes, the Power dropdown, the Tone (Hz) box and the Start on even minute toggle, the Beacon message preview, and the Transmit, Cancel, and Calibrate Drive buttons with the status line below."}},
     {
       "h1": "The Controls"
     },

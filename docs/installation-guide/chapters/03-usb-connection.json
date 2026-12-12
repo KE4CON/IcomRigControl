@@ -57,7 +57,7 @@
       "Expand **Ports (COM & LPT)**. If you see **Silicon Labs CP210x USB to UART Bridge (COM#)**, the driver is installed and you are done — note the `COM#` number.",
       "If instead the radio appears under **Other devices** with a yellow warning triangle, the driver is missing. Download the **Silicon Labs CP210x VCP driver** (Icom links to it on the radio's download page), run it, then unplug and replug the radio."
     ]},
-    {"screenshot": "Windows Device Manager with 'Ports (COM & LPT)' expanded, showing 'Silicon Labs CP210x USB to UART Bridge (COM3)' highlighted"},
+    {"image": {"path": "images/03-usb-connection_01.png", "caption": "Windows Device Manager with 'Ports (COM & LPT)' expanded, showing 'Silicon Labs CP210x USB to UART Bridge (COM3)' highlighted"}},
     {"callout": {"kind": "note", "label": "macOS and Linux usually need no driver.", "text": "Recent versions of macOS and Linux already include the CP210x driver, so the serial port appears on its own when you plug the radio in. If it does not on an older macOS, install Silicon Labs' macOS VCP driver."}},
 
     {"h1": "Finding the Port on Windows"},

@@ -64,7 +64,7 @@
       "The setup window opens. Click **Next** through the Welcome and License pages, leave the install folder at its default (`C:\\Program Files\\IcomRigControl`), and click **Install**.",
       "When it finishes, click **Finish**. You now have an **IcomRigControl** shortcut on your Desktop and in the Start menu."
     ]},
-    {"screenshot": "Side by side: the signed User Account Control prompt showing the verified publisher, and the unsigned 'Windows protected your PC' prompt with the More info / Run anyway buttons"},
+    {"image": {"path": "images/02-installing_01.png", "caption": "Side by side: the signed User Account Control prompt showing the verified publisher, and the unsigned 'Windows protected your PC' prompt with the More info / Run anyway buttons"}},
     {"p": "To remove it later: **Settings → Apps → IcomRigControl → Uninstall**, or use the Uninstall shortcut in the Start-menu folder."},
     {"h2": "Portable (no installation)"},
     {"steps": [

@@ -38,7 +38,7 @@
       "Look at the **Listen Port** box. The default is **`12070`**. You can leave it, or change it — just remember the number; you will enter the same one in the other program.",
       "Click **Save Settings**."
     ]},
-    {"screenshot": "The Settings window N1MM / WSJT-X Integration section with 'N1MM Receive: ON' and the Listen Port showing 12070"},
+    {"image": {"path": "images/10-n1mm-wsjtx_01.png", "caption": "The Settings window N1MM / WSJT-X Integration section with 'N1MM Receive: ON' and the Listen Port showing 12070"}},
     {"p": "IcomRigControl is now listening on that port for 'contact' messages. Next, tell N1MM or WSJT-X to send them there."},
 
     {"h1": "Setting the Matching Port in N1MM Logger+"},

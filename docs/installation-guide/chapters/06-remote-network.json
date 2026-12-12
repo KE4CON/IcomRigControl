@@ -61,7 +61,7 @@
       "In **Remote Auth Token**, type the exact same secret you gave the server's `--token` — for example `mysecret123`. (It shows as dots for privacy.)",
       "Click **Save Settings**, then **close and reopen IcomRigControl** so it connects in Remote mode."
     ]},
-    {"screenshot": "The Settings window Radio Connection section in Remote mode, with Connection Mode = Remote, Remote Host, Remote Port 7300, and a masked Remote Auth Token filled in"},
+    {"image": {"path": "images/06-remote-network_01.png", "caption": "The Settings window Radio Connection section in Remote mode, with Connection Mode = Remote, Remote Host, Remote Port 7300, and a masked Remote Auth Token filled in"}},
     {"callout": {"kind": "important", "label": "Use a concrete address, not a placeholder.", "text": "Type the server's real address — for example `192.168.1.50` or `raspberrypi.local`. Do not type the word 'hostname' literally. To find a Raspberry Pi's address, run `hostname -I` on the Pi."}},
 
     {"h1": "Confirming the Link"},

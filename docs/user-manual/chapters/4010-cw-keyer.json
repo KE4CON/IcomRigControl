@@ -33,7 +33,7 @@
 
     {"h1": "Opening the Keyer"},
     {"p": "On the dashboard, click **Keyer**. A window titled **Keyer Memories** opens. Its note at the top reminds you of the essentials: CW macros are sent as Morse via the radio (it must be in a CW mode), voice memories must have been recorded on the radio first, and each CW message is capped at 30 characters. The window has two sections — **CW Keyer** and **Voice TX Memory** — and a status line."},
-    {"screenshot": "The Keyer Memories window: the CW Keyer section with memory slots M1-M8 (each a text box and a Send button), Save Messages and Stop CW, and below it the Voice TX Memory section with T1-T8 buttons and Stop Voice"},
+    {"image": {"path": "images/4010-cw-keyer_01.png", "caption": "The Keyer Memories window: the CW Keyer section with memory slots M1-M8 (each a text box and a Send button), Save Messages and Stop CW, and below it the Voice TX Memory section with T1-T8 buttons and Stop Voice"}},
 
     {"h1": "A Tour of the Window"},
     {"p": "The window is split into the two kinds of memory:"},

@@ -18,7 +18,7 @@
 
     {"h1": "The Transmit Row"},
     {"p": "One panel on the dashboard gathers everything that can put you on the air, plus powering the radio. From left to right it has: a round **indicator lamp** with a **PTT:** label, the **Toggle PTT** button, **Power On**, **Power Off**, and the **Receive-Only** toggle. This chapter covers each, and the safety discipline that ties them together."},
-    {"screenshot": "The dashboard transmit row: the PTT indicator lamp and 'PTT:' label, then the Toggle PTT, Power On, Power Off buttons, and the Receive-Only toggle"},
+    {"image": {"path": "images/2030-transmitting-safely_01.png", "caption": "The dashboard transmit row: the PTT indicator lamp and 'PTT:' label, then the Toggle PTT, Power On, Power Off buttons, and the Receive-Only toggle"}},
 
     {"h1": "The PTT Indicator and Toggle PTT"},
     {"p": "**PTT** stands for **push-to-talk** — keying the transmitter so it goes on the air. The round lamp and the **PTT:** label show your current state at a glance: dark/again when receiving, lit when the transmitter is keyed."},
@@ -32,7 +32,7 @@
       "To lock out all transmit: click the toggle so it reads **RX ONLY (transmit blocked)** and the red banner appears.",
       "To allow transmitting again: click it so it reads **TX Inhibit: OFF** and the red banner disappears."
     ]},
-    {"screenshot": "The red 'TRANSMIT INHIBITED — RECEIVE ONLY' banner across the top of the dashboard, with the Receive-Only toggle reading 'RX ONLY (transmit blocked)'"},
+    {"image": {"path": "images/2030-transmitting-safely_02.png", "caption": "The red 'TRANSMIT INHIBITED — RECEIVE ONLY' banner across the top of the dashboard, with the Receive-Only toggle reading 'RX ONLY (transmit blocked)'"}},
     {"callout": {"kind": "important", "label": "Your setting is remembered.", "text": "Receive-Only stays as you left it between sessions. If you closed the program with it on, it comes back on — a deliberate safety choice. If you ever find you 'can't transmit,' this is the first thing to check (see Troubleshooting)."}},
 
     {"h1": "What Receive-Only Blocks (and Doesn't)"},
@@ -55,7 +55,7 @@
       "**Power Off** turns the radio off (it sends the radio's power-off command). This always works while you are connected.",
       "**Power On** wakes the radio back up. Because the radio has to be listening to hear the wake-up, Power On only works when the radio is in a low-power **standby** — not when it is fully switched off (see the limits below)."
     ]},
-    {"screenshot": "The Power On and Power Off buttons in the transmit row, with the tooltip explaining Power On wakes the radio from CI-V standby"},
+    {"image": {"path": "images/2030-transmitting-safely_03.png", "caption": "The Power On and Power Off buttons in the transmit row, with the tooltip explaining Power On wakes the radio from CI-V standby"}},
 
     {"h1": "The Limits of Remote Power"},
     {"callout": {"kind": "important", "label": "Power On can only wake a radio that's in standby.", "text": "Powering the radio ON over the link works only if the radio was left in a low-power standby with its control brain still awake. It cannot power on a radio that is fully switched off at the front panel, unplugged, or whose USB connection has dropped. This is the same limitation Icom's own remote software has — it's physics, not a shortcoming of IcomRigControl."}},

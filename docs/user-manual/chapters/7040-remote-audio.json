@@ -50,7 +50,7 @@
 
     {"h1": "Opening the Client Window"},
     {"p": "On your computer, click **Remote Audio** on the dashboard. A window titled **Remote Audio** opens, with a short explanation at the top, the connection fields, a large **Transmit** button, and a status line. The opening note reminds you: receive audio always plays, and the microphone streams only while Transmit is held."},
-    {"screenshot": "The Remote Audio window: the Server host box, Audio UDP port, the Microphone dropdown, Connect / Disconnect buttons, the large Transmit (push to talk) button, and the green status line"},
+    {"image": {"path": "images/7040-remote-audio_01.png", "caption": "The Remote Audio window: the Server host box, Audio UDP port, the Microphone dropdown, Connect / Disconnect buttons, the large Transmit (push to talk) button, and the green status line"}},
 
     {"h1": "The Connection Fields"},
     {"table": {

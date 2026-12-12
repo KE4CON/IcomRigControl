@@ -29,7 +29,7 @@
 
     {"h1": "Opening the Window"},
     {"p": "On the dashboard, open the **LOGGING** menu and click **Radiogram / NTS (EMCOMM)**. A window titled **Radiogram (NTS)** opens and stays open beside the dashboard. On the left you compose and see your message log; on the right a live **Preview** shows the finished radiogram."},
-    {"screenshot": "The Radiogram window: on the left, a compose form (Number, Precedence, Station, Handling, Place, Date, Time; a To box; a Text box with a live Check count; a Signature box; TEST / ARL / Received toggles; Save to log) above a scrolling message log; on the right, a monospace Preview pane showing the formatted radiogram."},
+    {"image": {"path": "images/8100-radiogram_01.png", "caption": "The Radiogram window: on the left, a compose form (Number, Precedence, Station, Handling, Place, Date, Time; a To box; a Text box with a live Check count; a Signature box; TEST / ARL / Received toggles; Save to log) above a scrolling message log; on the right, a monospace Preview pane showing the formatted radiogram."}},
 
     {"h1": "The Parts of a Radiogram"},
     {"p": "A radiogram has four parts. Reading a finished one top to bottom:"},

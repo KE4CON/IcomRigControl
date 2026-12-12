@@ -58,7 +58,7 @@
       "Fill in the username and password boxes for the source you picked (Callook needs none). Passwords show as dots.",
       "Click **Save Settings**."
     ]},
-    {"screenshot": "The Settings window Callsign Lookup section with the Lookup Source dropdown and the QRZ/HamQTH username and (masked) password boxes"},
+    {"image": {"path": "images/12-callsign-lookup_01.png", "caption": "The Settings window Callsign Lookup section with the Lookup Source dropdown and the QRZ/HamQTH username and (masked) password boxes"}},
     {"callout": {"kind": "important", "label": "Your passwords stay on your computer.", "text": "These credentials are saved only in IcomRigControl's own settings file on your computer, which is kept out of any shared/source-controlled location. They are used solely to sign in to the lookup service you chose."}},
 
     {"h1": "Using It in the Logger"},
@@ -69,7 +69,7 @@
       "Watch the small status line beside the button. On success it reads **Found via <source>** (for example 'Found via HamQTH'), and the **Name** and **Grid Square** boxes fill in automatically.",
       "Check or correct the filled-in details, finish the rest of the contact, and log it as usual."
     ]},
-    {"screenshot": "The QSO Logger window with a callsign typed in, the 'Lookup' button beside it, the 'Found via …' status text, and the Name and Grid Square boxes filled in"},
+    {"image": {"path": "images/12-callsign-lookup_02.png", "caption": "The QSO Logger window with a callsign typed in, the 'Lookup' button beside it, the 'Found via …' status text, and the Name and Grid Square boxes filled in"}},
     {"callout": {"kind": "note", "label": "It only fills what's empty-or-better — and only when you ask.", "text": "The lookup runs when you click **Lookup**, not automatically as you type, so it never surprises you or makes a web request on every keystroke. It fills the **Name** and **Grid Square** fields from the result; anything the service doesn't return is simply left as you had it."}},
 
     {"h1": "What the Status Line Tells You"},

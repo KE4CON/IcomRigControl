@@ -166,6 +166,7 @@ The real radio is the final word.
 - [ ] **CI-V network** — client in Remote mode → Pi/host server; remote freq/mode control works (Phase 9).
 - [ ] **Rig Server (rigctld :4532)** — point WSJT-X / N1MM / fldigi at "Hamlib NET rigctl" host:port; they control the radio through IcomRigControl. Keying refused when Receive-Only is on. ✎
 - [ ] **Web remote (phone/tablet)** — open `http(s)://IP:port/?token=…` on a phone; live freq/mode/meters; tap-to-tune on the waterfall; Listen plays RX audio; (HTTPS) Hold-to-Talk keys + sends mic. ✎
+- [ ] **Web remote needs a token** — empty the Access token box and click Start: status says "Set an access token first (or click New token)" and nothing starts; New token fills the box; on the Pi, `--webport 8080` without `--webtoken` prints an error with a suggested token and exits. ✎
 - [ ] **Remote Audio (Phase 12) — the big one** — Pi server `--audioport`; client Remote Audio window: hear RX (Opus — note dropouts/robotic = jitter buffer; lag = latency); push-to-talk keys + sends mic (watch ALC/Po); disconnect always un-keys; note round-trip latency. ✎
 - [ ] **Remote Power ON/OFF** — set the radio's "Power OFF Setting (for Remote Control)" to **Standby/Shutdown** first; then Power Off → standby, Power On → wakes.
 

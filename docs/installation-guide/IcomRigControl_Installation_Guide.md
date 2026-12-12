@@ -718,7 +718,7 @@ The web remote turns IcomRigControl into a tiny web server that serves a control
 
 1. On the computer connected to the radio, open the **REMOTE** menu in the menu bar and choose **Phone / Tablet**. A window titled **Phone / Tablet Remote** opens.
 2. In the **Port:** box, leave the default **`8080`** unless that port is in use.
-3. In **Access token (optional):**, type a secret word (strongly recommended — see below). The box hints `leave blank = none`.
+3. In **Access token:**, type a secret word, or click **New token** to have one made for you. A token is required: the box hints `required`, and Start will not run with it empty.
 4. Turn on the **Use HTTPS (needed to Talk from a phone)** toggle if you want to use the microphone from the phone (almost always yes).
 5. Click **Start**. The window then lists one or more addresses under **Open one of these on your phone/tablet:**.
 
@@ -734,9 +734,9 @@ Two settings control access:
 | Setting | What it does | Recommendation |
 | --- | --- | --- |
 | Port | The network port the page is served on. | Leave at `8080` unless it clashes. |
-| Access token | A secret the phone must enter before it can control anything. | **Set one.** Without a token the phone gets monitoring/tuning only — transmit is disabled on purpose. |
+| Access token | A secret the phone must enter before it can see or control anything. | **Required.** Type one, or click **New token**. |
 
-> **No token means no transmit — by design.** — If you leave the token blank, the page runs in a safe, look-and-tune-only mode: the window's status even says 'No token set — monitoring/tuning only; transmit is disabled until you set a token.' To key the radio from the phone, you must set a token. This stops anyone who merely finds the address from transmitting on your license.
+> **No token, no web remote — by design.** — The web remote will not start without an access token. If the box is empty, the status line says 'Set an access token first (or click New token).' This stops anyone who merely finds the address on your network from seeing or operating your radio, or transmitting on your license.
 
 
 ## Opening It on Your Phone
@@ -801,7 +801,7 @@ icomrigcontrol --headless-server --port /dev/ttyUSB0 --webport 8080 --webtoken m
 | Option | Meaning |
 | --- | --- |
 | `--webport` | The port to serve the phone page on (e.g. `8080`). Its presence selects web mode. |
-| `--webtoken` | The access token the phone must enter. Strongly recommended. |
+| `--webtoken` | The access token the phone must enter. Required — without it the server prints an error (with a suggested random token) and does not start. |
 | `--webhttps` | Serve over self-signed HTTPS, so Hold-to-Talk (the mic) works on a phone. |
 
 > **Web mode takes over the serial port.** — As noted in the previous chapter, a headless server does the web UI (`--webport`) **or** the raw relay (`--tcpport`), not both at once, because each needs the radio's single serial port. If you want the IcomRigControl desktop client instead of a phone browser, use `--tcpport` (previous chapter).
@@ -809,14 +809,14 @@ icomrigcontrol --headless-server --port /dev/ttyUSB0 --webport 8080 --webtoken m
 
 ## A Word on Security
 
-The token is in the web address behind the scenes, so treat these links as sensitive. Plain **HTTP** is unencrypted — the window warns: 'Use it only on a network you trust or over a VPN, and set an access token.' **HTTPS** encrypts the link but uses a self-signed certificate (your browser trusts it only after you accept the warning). Over the open internet, use a **VPN** rather than exposing the port to the world.
+The token is in the web address behind the scenes, so treat these links as sensitive. Plain **HTTP** is unencrypted — the window warns: 'Use it only on a network you trust or over a VPN. The access token is always required.' **HTTPS** encrypts the link but uses a self-signed certificate (your browser trusts it only after you accept the warning). Over the open internet, use a **VPN** rather than exposing the port to the world.
 
 
 ## Troubleshooting
 
 - **"The phone can't open the address."** Confirm the phone is on the same Wi-Fi, that the server window is still open (or the headless server still running), and that you typed the exact address it listed, including the `:8080` port. Some networks block device-to-device traffic ('client isolation' / guest Wi-Fi) — use your main network.
-- **"Hold to Talk is greyed out or says the mic is blocked."** You are on a plain `http://` link. Turn on **Use HTTPS** (or add `--webhttps`), reopen the `https://` address, and accept the certificate warning. A token must also be set.
-- **"It only lets me look and tune, not transmit."** No token is set. Set an **Access token**, restart the server, and enter the token on the phone.
+- **"Hold to Talk is greyed out or says the mic is blocked."** You are on a plain `http://` link. Turn on **Use HTTPS** (or add `--webhttps`), reopen the `https://` address, and accept the certificate warning.
+- **"Start does nothing and says to set an access token."** The token box is empty. Type a token or click **New token**, then click **Start**. On the Raspberry Pi, add `--webtoken <token>` to the command.
 - **"The browser keeps warning about the certificate."** That is normal for a self-signed certificate; accept it once per device. It does not mean the link is insecure — it is still encrypted.
 - **"The address list is empty / shows <this computer's IP>."** The server couldn't detect a LAN address. Find the computer's IP yourself (`ipconfig` on Windows, `hostname -I` on the Pi) and open `https://<that-ip>:8080`.
 

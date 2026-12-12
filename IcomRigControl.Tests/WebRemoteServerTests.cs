@@ -40,7 +40,7 @@ public class WebRemoteServerTests
     {
         var rig = new Transceiver(new FakeCivTransport(), RadioModel.IC7300);
         int port = FreePort();
-        var server = new WebRemoteServer(rig, token: null, port);
+        var server = new WebRemoteServer(rig, token: "secret", port);
         server.Start();
         try
         {
@@ -52,7 +52,7 @@ public class WebRemoteServerTests
             // WebSocket: we get a live state message.
             using var ws = new ClientWebSocket();
             using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10));
-            await ws.ConnectAsync(new Uri($"ws://127.0.0.1:{port}/ws"), cts.Token);
+            await ws.ConnectAsync(new Uri($"ws://127.0.0.1:{port}/ws?token=secret"), cts.Token);
 
             string first = await ReceiveTextAsync(ws, cts.Token);
             Assert.Contains("\"type\":\"state\"", first);
@@ -79,13 +79,13 @@ public class WebRemoteServerTests
         var rig = new Transceiver(new FakeCivTransport(), RadioModel.IC7300);
         int port = FreePort();
         var capture = new PushCapture();
-        var server = new WebRemoteServer(rig, token: null, port, captureFactory: () => capture);
+        var server = new WebRemoteServer(rig, token: "secret", port, captureFactory: () => capture);
         server.Start();
         try
         {
             using var ws = new ClientWebSocket();
             using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10));
-            await ws.ConnectAsync(new Uri($"ws://127.0.0.1:{port}/ws"), cts.Token);
+            await ws.ConnectAsync(new Uri($"ws://127.0.0.1:{port}/ws?token=secret"), cts.Token);
 
             await SendTextAsync(ws, "{\"cmd\":\"audio\",\"on\":true}", cts.Token);
 
@@ -173,7 +173,7 @@ public class WebRemoteServerTests
     {
         var rig = new Transceiver(new FakeCivTransport(), RadioModel.IC7300);
         int port = FreePort();
-        var server = new WebRemoteServer(rig, token: null, port, useHttps: true);
+        var server = new WebRemoteServer(rig, token: "secret", port, useHttps: true);
         server.Start();
         Assert.Equal("https", server.Scheme);
         try
@@ -191,7 +191,7 @@ public class WebRemoteServerTests
             using var ws = new ClientWebSocket();
             ws.Options.RemoteCertificateValidationCallback = (_, _, _, _) => true;
             using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10));
-            await ws.ConnectAsync(new Uri($"wss://127.0.0.1:{port}/ws"), cts.Token);
+            await ws.ConnectAsync(new Uri($"wss://127.0.0.1:{port}/ws?token=secret"), cts.Token);
             string first = await ReceiveTextAsync(ws, cts.Token);
             Assert.Contains("\"type\":\"state\"", first);
             await ws.CloseAsync(WebSocketCloseStatus.NormalClosure, "done", cts.Token);
@@ -202,37 +202,65 @@ public class WebRemoteServerTests
         }
     }
 
-    [Fact]
-    public async Task NoToken_MonitoringWorks_ButTransmitIsRefused()
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("   ")]
+    public void Constructor_RefusesBlankToken(string? token)
     {
-        // Audit CRITICAL fix: an open (no-token) server must never key the radio.
+        // Fail closed (KE4CON standard P9, owner decision A 2026-12-12): the web remote
+        // can never run without an access token.
+        var rig = new Transceiver(new FakeCivTransport(), RadioModel.IC7300);
+        Assert.Throws<ArgumentException>(() => new WebRemoteServer(rig, token, FreePort()));
+    }
+
+    [Fact]
+    public async Task RejectsWebSocket_WhenTokenIsMissing_AndIgnoresItsCommands()
+    {
         var rig = new Transceiver(new FakeCivTransport(), RadioModel.IC7300);
         int port = FreePort();
-        var server = new WebRemoteServer(rig, token: null, port,
+        var server = new WebRemoteServer(rig, token: "secret", port,
             txOutputFactory: () => new RecordingStreamOutput());
         server.Start();
         try
         {
+            long before = rig.FrequencyHz;
             using var ws = new ClientWebSocket();
             using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(10));
             await ws.ConnectAsync(new Uri($"ws://127.0.0.1:{port}/ws"), cts.Token);
 
-            // Tuning (monitoring) still works without a token.
-            await SendTextAsync(ws, "{\"cmd\":\"freq\",\"hz\":14074000}", cts.Token);
-            var deadline = DateTime.UtcNow.AddSeconds(5);
-            while (rig.FrequencyHz != 14_074_000 && DateTime.UtcNow < deadline) await Task.Delay(25, cts.Token);
-            Assert.Equal(14_074_000, rig.FrequencyHz);
+            string msg = await ReceiveTextAsync(ws, cts.Token);
+            Assert.Contains("unauthorized", msg);
+            Assert.DoesNotContain("\"type\":\"state\"", msg);
 
-            // But keying is refused: PTT-on and TX-toggle must NOT key the radio.
-            await SendTextAsync(ws, "{\"cmd\":\"ptt\",\"on\":true}", cts.Token);
-            await SendTextAsync(ws, "{\"cmd\":\"tx\",\"on\":true}", cts.Token);
-            await Task.Delay(700, cts.Token);
-            Assert.False(rig.PttActive, "an unauthenticated (no-token) client must not be able to key the transmitter");
+            // Whatever it sends now is never acted on: the server has closed the session.
+            try
+            {
+                await SendTextAsync(ws, "{\"cmd\":\"freq\",\"hz\":14074000}", cts.Token);
+                await SendTextAsync(ws, "{\"cmd\":\"ptt\",\"on\":true}", cts.Token);
+            }
+            catch (WebSocketException) { /* already closed — also fine */ }
+            await Task.Delay(500, cts.Token);
+            Assert.Equal(before, rig.FrequencyHz);
+            Assert.False(rig.PttActive, "a client without the token must never key the transmitter");
         }
         finally
         {
             await server.DisposeAsync();
         }
+    }
+
+    [Fact]
+    public void GenerateToken_IsThreeGroupsOfFourUnambiguousCharacters_AndVaries()
+    {
+        var seen = new System.Collections.Generic.HashSet<string>();
+        for (int i = 0; i < 50; i++)
+        {
+            string t = WebRemoteServer.GenerateToken();
+            Assert.Matches("^[a-hj-km-np-z2-9]{4}-[a-hj-km-np-z2-9]{4}-[a-hj-km-np-z2-9]{4}$", t);
+            seen.Add(t);
+        }
+        Assert.Equal(50, seen.Count);
     }
 
     [Fact]

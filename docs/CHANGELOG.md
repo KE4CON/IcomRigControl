@@ -8,6 +8,13 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-12
 
+### The IC-7300MK2 is marked "not yet tested"
+
+The IC-7300MK2 works through the same commands as the IC-7300, but it has never been connected to a real
+MK2, because the author's radio has not arrived yet. The README, the Radio Model hint in Settings, the User
+Manual's welcome chapter and the Installation Guide now say so plainly. Nothing else changed; the MK2 can
+still be chosen. The note comes off once the radio has been tested.
+
 ### Warning boxes back to the house colors; the docs check no longer leaves files changed
 
 The red "Warning" boxes in every guide had drifted to a darker red (`F5B7B1` / `B00020`) from the KE4CON

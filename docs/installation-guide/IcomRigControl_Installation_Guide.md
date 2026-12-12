@@ -31,7 +31,7 @@ IcomRigControl supports exactly three radios, and only these three. This is on p
 | Radio | Its CI-V address | Notes |
 | --- | --- | --- |
 | Icom IC-7300 | `0x94` (the factory default) | The most common of the three. |
-| Icom IC-7300MK2 | `0xB6` (the factory default) | Differs from the IC-7300 essentially only in this address. |
+| Icom IC-7300MK2 | `0xB6` (the factory default) | Differs from the IC-7300 essentially only in this address. Not yet tested on a real IC-7300MK2: the author's radio has not arrived, so this model is untested until it does. |
 | Icom IC-705 | `0xA4` (the factory default) | The portable model; connects the same way. |
 
 > **What is a CI-V address?** — Every Icom radio answers to a number, like a name tag, so the computer knows it is talking to the right rig. The three radios above ship with different numbers. You will confirm this number in two places — on the radio's menu and in the app — and they must match. The app already knows the right default for each model, so in most cases you just pick your model and you are done.

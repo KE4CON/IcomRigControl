@@ -358,4 +358,21 @@ cty.dat IMPORT for full/exact DXCC — IMPLEMENTED 2026-12-04 (promoted off this
     per-QSO audio; add transcription (Whisper dep already present) + search.
   - WATERFALL INTELLIGENCE — record->replay (the separate "record real scope -> replay in demo" item above),
     plus mode auto-ID from the trace and an RFI / noise-hunting view.
+- OPEN PACTOR-4 / hfmodem (W9SSJ) — CONSIDERED AND DECLINED 2026-12-12 (user: "we're not going to do it...
+  Park. It's a no — I just wanted your opinion"). hfmodem (hfmodem.ssj.lol, github.com/sstjohn/hfmodem) is
+  an **AGPL-3.0-only** Python/Rust SOFTWARE HF modem: Winlink over PACTOR-1/3, VARA, ARDOP, plus experimental
+  PACTOR-4 monitor, MIL-STD/STANAG, ALE, Robust Packet. NOT integrable here, four blockers any one of which is
+  fatal: (1) AGPL-3.0-only copyleft would relicense our GPLv3 app (Pat, which we already bundle for Winlink, is
+  MIT — clean); (2) Python+Rust can't run in-process in .NET and its operator console is macOS/Linux-only; (3)
+  experimental prerelease, author's own words "for developers only" / "this keys a transmitter", tested on a
+  Yaesu FTDX10, NOT on any Icom (fails our testability/honesty rule); (4) redundant for the user — he runs
+  Winlink on real SCS Pactor HARDWARE modems [[winlink-pactor-hardware]] and we already ship Pat. The ONLY
+  legitimate seam: hfmodem drives its rig via Hamlib and we already ARE a Hamlib NET rigctld server, so it
+  could point at IcomRigControl as its radio (coexistence, NOT integration) — not worth wiring up given the
+  maturity + Mac/Linux-console limits. WATCH ITEM only: its CC BY 4.0 open PACTOR-4 protocol description
+  (hfmodem.ssj.lol/pactor-4/) publishes real waveform constants, but PACTOR is an SCS product and the CC BY
+  grant covers ONLY the author's copyright — no patent or trademark grant — so a clean-room C# reimplementation
+  would be a huge, legally-fraught effort we could not honestly ship without a real PACTOR-4-capable rig to
+  verify against. Revisit ONLY as an optional rigctld client, or if the PACTOR-4 patent/trademark picture
+  clearly opens. Needs an explicit go.
 - (add other parked ideas here as they come up, with a one-line rationale.)

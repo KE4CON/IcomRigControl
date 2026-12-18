@@ -6,6 +6,10 @@ in, so it can always be traced back in the git history.
 
 ---
 
+## 2026-12-18
+
+- **Engineering Standard 1.4.1 (PR #182).** Updated the shared rules from 1.3.2. Before proposing a change, check prior decisions, corrections and commitments. Explain what changed and keep the approved choice until the owner agrees to a replacement.
+
 ## 2026-12-12
 
 ### Manual pictures retaken from the program

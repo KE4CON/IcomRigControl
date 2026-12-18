@@ -37,6 +37,10 @@ None yet.
 
 ## Sessions
 
+### 2026-12-14 — Engineering Standard 1.4.1 (sync branch)
+
+Compared the 1.3.2 copy at `8c131f4` with the shared standard. Checked the 12 generated files against `sync_standard.py` output from Engineering-Standards commit `5cca288`. This check covers the standards files only. Application behavior was outside its scope.
+
 ### 2026-12-12 — Guide pictures made by the program (standard 1.3.2)
 - ☑ The harness (`--capture-shots`) existed, but nothing recorded which window became which guide picture, the
   shot list had drifted from the chapters (the Digital Modes pictures were renamed), and on the owner's

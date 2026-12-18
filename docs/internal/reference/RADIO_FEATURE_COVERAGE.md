@@ -1,6 +1,6 @@
 # Radio Feature-Coverage Matrix (the "Big-Screen Duplicate" audit)
 
-**Status:** v1 — 2026-12-09. Living document; update as gaps are closed.
+**Status:** v1 — 2026-12-10 (reconciled after PRs #143–149). Living document; update as gaps are closed.
 **Owner directive (North Star, 2026-12-08):** *"I want our software to be the big-screen
 duplicate of what we can see on the smaller radio screen."* Every feature a user can reach
 on the rig's own screen/menus should have a place in IcomRigControl — **per radio**, so a
@@ -60,7 +60,7 @@ as "covered."
 | VFO A/B select, A=B equalize, A/B exchange | Y | Y | Y | 07 (00/01/A0/B0) | VFO row in the VFO head (A / B / A=B / A⇄B) | DONE |
 | Split on/off | Y | Y | Y | 0F | Split toggle | DONE |
 | Duplex DUP−/DUP+ (FM) | Y | Y | Y | 0F 10/11/12 | DUP row in the VFO head (Simplex / DUP− / DUP+) | DONE |
-| Quick split | Y | Y | Y | (local combo) | — | GAP (minor) |
+| Quick split | Y | Y | Y | 0F + 25 01 | Split toggle + a direct **TX-frequency entry box** (writes 25 01 to the unselected VFO, reads back) in the VFO head | DONE (covers the capability; a one-touch copy-and-split combo key is a minor local convenience, not replicated) |
 | RIT frequency + on/off | Y | Y | Y | 21 00 / 21 01 | RIT bar in the VFO head (offset ± / Clear + RIT toggle) | DONE |
 | ΔTX (TX offset) + on/off | Y | Y | Y | 21 02 | ΔTX toggle in the VFO head RIT bar (shared offset) | DONE |
 | Band-aware band buttons | Y | Y | Y | 00 | band buttons (radio-aware) | DONE |
@@ -153,11 +153,11 @@ as "covered."
 
 | Feature | 7 | M | 5 | On CI-V? | In app | Status |
 | --- | :-: | :-: | :-: | --- | --- | --- |
-| Memory channels (read/write/edit, 1-99) | Y | Y | Y | 08 / 1A 00 | Memory bulk editor + ICS-205 import | DONE |
+| Memory channels (read/write/edit, 1-99) | Y | Y | Y | 08 / 1A 00 | Memory editor: Read-all-from-radio + ICS-205 import + write-back (RX freq + mode); channel fields are shown **read-only** (no in-grid editing) | PARTIAL — read / import / write work, but a channel's freq/mode/name/tone **cannot be hand-edited in the grid** (read-only TextBlocks over an immutable `MemoryChannel` record); the "Add Channel" button makes a blank row with no way to fill it. Same class as the fixed split-TX bug → **GAP** |
 | Memory tone + split write | Y | Y | Y | 1B/0F/25 | memory editor (pending HW confirm) | DONE |
 | Memory groups / names | Y | Y | Y | 08 (group) | partial in editor | PARTIAL |
 | Select-memory flag (SEL1-3) | Y | Y | Y | 08 B1/B2 | — | GAP (minor) |
-| **Scan** (programmed / memory / fine / select / mode) | Y | Y | Y | **0E / 0C / 0D** | SCAN row (Scan=0E 01 start, Stop=0E 00) in the VFO head — universal start/stop | DONE (core); ∂F/fine/select/mode types = follow-up |
+| **Scan** (programmed / memory / fine / select / mode) | Y | Y | Y | **0E / 0C / 0D** | SCAN row (Scan=0E 01 start, Stop=0E 00) + ∂F-scan span picker in the VFO head | DONE (core + ∂F span); fine/select-memory/mode-select scan **types** = follow-up |
 | F-scan span | Y | Y | Y | **0E Ax** | ∂F scan control in the SCAN row (span ±5 kHz … ±1 MHz picker + ∂F Scan button; 0E Ax then 0E 03) | DONE |
 | User band edges | Y | Y | Y | 1A 05 | — | **GAP** |
 
@@ -246,6 +246,53 @@ as "covered."
 | Clone (CS-xxx) to/from PC | Y | Y | Y | local/SD | — (our Backup/Restore for app data) | LOCAL |
 | Firmware version / MAC / voltage info | Y | Y | Y | 19 / 1A 05 | address verify; voltage via meter | PARTIAL |
 | Firmware update | Y | Y | Y | local/SD | — | LOCAL |
+
+---
+
+## Reconciliation audit — 2026-12-10 (after #143–149 + a docs-and-code wiring audit)
+
+Since the 2026-12-09 reconcile, PRs #143–149 closed the remaining high-value operating-control
+gaps: **Duplex −/+** (#143), **∂F-scan span** (#144), **DTCS code + polarity** (#145), **RX
+HPF/LPF + SSB TX bandwidth edges for the IC-7300** (#146), the **VFO-head layout + split
+two-frequency display** (#147), the **selectable scope background + one combined scope control**
+(#148), and a **direct split transmit-frequency entry box** (#149) — which also fixed a real
+"shown but not settable" bug: the split TX frequency was displayed with no way to enter it.
+
+**A full docs + code wiring audit was then run** — main-panel bindings vs. `RadioPanelViewModel`;
+every `CivFrameBuilder` `Set*`/action method vs. its `Transceiver` wrapper; every `Transceiver`
+setter vs. a reachable control; and a sweep of the Radio Menu, Memory editor, D-STAR, GPS/D-PRS,
+Set-Clock and Keyer windows. Result:
+
+- **Core chain fully wired.** Every builder `Set*`/action method is surfaced through a `Transceiver`
+  method, and every `Transceiver` setter reaches a control. Avalonia compiled bindings (`x:DataType`)
+  already fail the build on any unresolved binding path, so broken bindings are structurally ruled
+  out. No other "settable value shown with no input" case exists on the main panel or in five of the
+  six feature windows (the only input-less readouts — meters, the passband graphic, received-data
+  panels, decoded text, clocks, version/voltage — are correctly read-only).
+- **One real gap found — the Memory Channel Editor** (see the Memory row above): its grid shows
+  RX/TX freq, mode, tone and name read-only with no input control, yet offers an "Add Channel"
+  button; channels can only be populated by Read-all or ICS-205 import, not hand-typed. Same class
+  as the split-TX bug. Root cause: `MemoryChannel` is an immutable positional record.
+- **Minor dead code (not user-facing; optional cleanup):** `ToggleControlsExpanded()` is unused
+  (the drawer toggles via the `ControlsExpanded` property directly); builder methods
+  `ReadScopeFixedEdges`, `ReadFixedEdgeNumber`, `ReadPtt` have no callers (dead read-backs — their
+  setters work); `SwitchToMemoryMode` / `ReadMemoryContent` are tested-only `1A 00` fallbacks.
+
+**Genuine remaining build gaps (CI-V-settable, not local, after #143–149), ranked:**
+1. **Memory Channel Editor — in-grid editing** (make freq/mode/name/tone hand-editable) and finish
+   the split/tone WRITE to the radio (currently RX freq + mode only). *The audit's one real wiring gap.*
+2. **MK2 + 705 RX HPF/LPF + SSB TX bandwidth (TBW) edge "pair" items** — #146 grounded & activated
+   these for the IC-7300 only; ground the MK2/705 item numbers byte-for-byte and un-defer them.
+3. **User band edges** (`1A 05`); **tuner select / auto-tune-on-band** (`1A 05 0365`).
+4. **Scan types beyond start/stop + ∂F**: fine, select-memory, mode-select (`0E`/`0C`/`0D`).
+5. **Memory groups / names + SEL-memory flags** (`08`) — part of the memory-editor work above.
+6. **Firmware / version read** (`19`) — read-only info.
+7. **IC-705:** GPS memory / GPS alarm (`1A 05`); Repeater list / DR screen (on-radio list, low CI-V value).
+
+Everything the 2026-12-09 backlog below listed as a high/medium-value gap is now **DONE** (RIT/ΔTX,
+VFO A/B, tuner, scan core, scope set-from-app incl. Fixed edges, DTCS, filter shape / notch width,
+band-stacking, the `1A 05` Radio Menu, passband graphic, duplex, ∂F-scan). The numbered backlog in
+the 2026-12-09 section is kept below for history; the list above supersedes it.
 
 ---
 

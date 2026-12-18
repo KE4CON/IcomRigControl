@@ -37,6 +37,24 @@ None yet.
 
 ## Sessions
 
+### 2026-12-18 — Icom network protocol, grounding for the network connection (decision F, part 1)
+
+Read the protocol from wfview (gitlab.com/eliggett/wfview, `include/packettypes.h`,
+`src/radio/icomudp{base,handler,civdata,audio}.cpp`) and kappanhang (github.com/nonoo/kappanhang,
+`controlstream.go`, `streamcommon.go`, `pkt0.go`, `pkt7.go`, `serialstream.go`, `passcode.go`), field by field.
+- ☑ Passcode table: identical in both for codes 32–126 (checked by a script). — `IcomLanPacketsTests.Passcode_MatchesBothCommunitySources`
+- ☑ Header, control, ping, login, token, stream-request, status, capabilities and CI-V data layouts agree; our
+  token builder reproduces kappanhang's captured PC packet byte for byte except the 0x24 field below; the
+  captured IC-705 replies (login, token, capabilities, stream, status) parse. — `IcomLanPacketsTests` (25)
+- ☑ The whole login → CI-V → close sequence against a fake radio on loopback, including a resend request,
+  a wrong password, a refused stream, no radio, and the radio ending the session. — `IcomLanTransportTests` (9)
+- ☐ Sources disagree: CI-V open magic (wfview 0x04, kappanhang 0x05; we send 0x04) and token 0x24
+  (wfview 07 98, kappanhang 00 00; we send 07 98). Settle on the real radios.
+- ☐ kappanhang's packets write the session ids high byte first and wfview's low byte first; both work for
+  their users, so the radio treats them as opaque. Confirm on the real radios.
+- Not covered: any real radio; audio (handshake only, packets discarded); the Settings choice (part 2);
+  Windows/macOS sockets (Linux only, though the code uses only .NET's cross-platform UdpClient).
+
 ### 2026-12-14 — Engineering Standard 1.4.1 (sync branch)
 
 Compared the 1.3.2 copy at `8c131f4` with the shared standard. Checked the 12 generated files against `sync_standard.py` output from Engineering-Standards commit `5cca288`. This check covers the standards files only. Application behavior was outside its scope.

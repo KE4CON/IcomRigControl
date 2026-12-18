@@ -9,7 +9,8 @@ Target Radios: Icom IC-7300 (address 94h), IC-7300MK2 (address B6h), and IC-705 
 A4h) — all three IMPLEMENTED. The IC-7300MK2 is UNTESTED until Jim's own MK2 arrives (decision D below). IC-705 first pass done 2026-08-15 (freq/mode/PTT/meters/
 scope/logging); its meter-scaling shares the IC-7300 decoder and is pending byte-for-byte
 confirmation against the real IC-705. See "IC-705 Support Research" in docs/internal/planning/BUILD_HISTORY.md.
-Connection: USB serial (local) or TCP/network mode (remote, Phase 9) — COMPLETE.
+Connection: USB serial (local) or TCP/network mode (remote, Phase 9) — COMPLETE. Icom's own network
+protocol (RS-BA1-style, the IC-7300MK2's RJ45 and the IC-705's Wi-Fi) — IN PROGRESS, decision F.
 ## KE4CON Engineering Standard (applies to this project)
 This project follows the **KE4CON Engineering Standard** — the copy in `standards/` (version in
 `standards/VERSION`; source: github.com/KE4CON/Engineering-Standards). It is part of these
@@ -472,6 +473,11 @@ Each is stated in full in its BUILD_HISTORY.md entry; this list exists so none i
 - IC-7300MK2: everything — not yet owned (decision D).
 - Remote CI-V (Phase 9): a real network link to a real radio. Remote audio: latency tuning on real hardware.
 - Rig Server: a real WSJT-X / N1MM connection (whether the client wants "RPRT 0" after dump_state; split).
+- Icom network connection (decision F): the whole login → CI-V sequence on a real IC-7300MK2 (Ethernet) and
+  IC-705 (Wi-Fi). Two bytes where the community sources disagree: the CI-V "open" magic (wfview 0x04,
+  kappanhang 0x05 — we send 0x04) and the token packet's 0x24 field (wfview 07 98, kappanhang 00 00 — we
+  send 07 98). Also: the order the session ids are written (opaque to the radio in both sources), and that
+  CI-V power-on (18 01) works over the network with the radio in standby.
 - PSK31: real off-air signals.
 A full Verified / Unverified list (standard P5) is still to be written with the owner — see the findings
 ledger.
@@ -498,6 +504,16 @@ ledger.
   keeps the status headlines, the rules still in force, the hardware still to confirm and the decisions.
   Reopen only if an agent repeatedly misses a rule that lives only in the history — then lift that rule
   here, don't move the history back.
+- **F (2026-12-18, Jim) — connect to the radio over its own network port, as RS-BA1 does.** Jim now owns the
+  IC-7300MK2 and wants its RJ45 port (and the IC-705's Wi-Fi) usable, matching RS-BA1, while USB and the
+  Phase 9 Remote mode stay fully available. Icom has never published the protocol, so (standard P2) every
+  layout comes from two independent community sources that must agree — wfview (GPL-3.0, Jim's choice of
+  reference; credited in the User Manual) and kappanhang (MIT) — and every disagreement is listed under
+  "Waiting on real hardware". Order (P1): (1) engine — CivEngine/IcomLan, IcomLanTransport : ICivTransport,
+  no user surface; (2) a "Network (Icom LAN)" connection choice in Settings, password as a [Secret], guides;
+  (3) network audio into the existing audio features; (4) hardware session on both radios. The original
+  IC-7300 has no network port. Reopen if Icom publishes the protocol or a real radio contradicts a source.
+
 ## NuGet Packages (list here BEFORE adding — see "What NOT to do")
 - Avalonia 12.1.0 (UI: Avalonia, Avalonia.Desktop, Avalonia.Themes.Fluent, Avalonia.Fonts.Inter),
   CommunityToolkit.Mvvm 8.4.1 (MVVM). AvaloniaUI.DiagnosticsSupport 2.2.3 (UI, Debug builds only).
@@ -558,7 +574,9 @@ IC-705: 0xA4 (controller default: 0xE0) — implemented (first pass); meter scal
 - IC-7300MK2 CI-V Reference Guide: icomuk.co.uk/files/icom/PDF/productAdditionalFile/IC-7300MK2_ENG_CI-V_0.pdf
 - IC-705 CI-V Reference: icomeurope.com/wp-content/uploads/2020/08/IC-705_ENG_CI-V_1_20200721.pdf
 - RS-BA1 Version 2 product/compatibility page: icomamerica.com/lineup/options/RS-BA1_Version2/
-- wfview source: github.com/wf-group/wfview
+- wfview source: gitlab.com/eliggett/wfview (GPL-3.0; Icom network protocol reference — include/packettypes.h,
+  src/radio/icomudp*.cpp)
+- kappanhang source: github.com/nonoo/kappanhang (MIT; second, independent Icom network protocol source)
 - ADIF spec: adif.org
 - QRZ.com XML API: xml.qrz.com, spec at qrz.com/docs/xml/current_spec.html
 - HamQTH XML API: hamqth.com/developers.php

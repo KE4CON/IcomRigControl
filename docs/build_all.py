@@ -12,14 +12,14 @@ This is the ONE command to rebuild the docs. Each document is generated — neve
     Digital Modes Guide      docs/digital-modes-guide/chapters/*.json docs/digital-modes-guide/build.py
     Change Log               docs/CHANGELOG.md (hand-written diary)   docs/changelog/build.py
 
-Each builder writes, into docs/published/, a .docx and (on Windows with Microsoft Word) a .pdf.
+Each builder writes, into docs/published/, a .docx and (with Microsoft Word on Windows or macOS) a .pdf.
 The four JSON-sourced guides ALSO write a deterministic Markdown mirror next to their build.py
 (docs/<doc>/IcomRigControl_*.md). That Markdown is the drift-guard intermediate: it is pure text,
 rebuilds identically on any platform, and is what CI diffs. The .docx/.pdf are byte-non-deterministic
 (and the .pdf needs Word), so they are NOT drift-checked — they are locally-built release artifacts.
 
 Usage:
-    python docs/build_all.py            # rebuild everything (incl. PDF on Windows+Word)
+    python docs/build_all.py            # rebuild everything (incl. PDF with Word on Windows or macOS)
     python docs/build_all.py --no-pdf   # rebuild .md + .docx only (skip Word/PDF)
     python docs/build_all.py --check    # rebuild .md (+.docx), then FAIL if any committed
                                         #   generated Markdown differs from the fresh rebuild.

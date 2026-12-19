@@ -8,7 +8,7 @@ the shared renderer (h1/h2/p/steps/bullets/callout/screenshot/code/table). This 
 document with screenshot placeholders, so real screenshots can be dropped in later.
 
 Run:  python build.py    -> writes ../published/IcomRigControl_Digital_Modes_Guide.docx (+ .pdf on
-                            Windows with Word) and ./IcomRigControl_Digital_Modes_Guide.md
+                            Windows or macOS with Word) and ./IcomRigControl_Digital_Modes_Guide.md
 Env:  DMG_OUT        overrides the .docx path (used when Word has the file locked).
       DMG_DOCX_ONLY=1  skips the PDF export (just regenerate the .docx).
 """
@@ -18,7 +18,6 @@ import glob
 import json
 import re
 import datetime
-import subprocess
 
 HERE = os.path.dirname(__file__)
 sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "docs_generators")))
@@ -132,29 +131,11 @@ def build_docx(chapters):
 
 
 def export_pdf(docx_path):
-    """Export the .docx to PDF via Word COM (Windows only). No-op elsewhere.
-    Same approach as the change-log builder."""
-    if sys.platform != "win32":
-        print("PDF export skipped (not Windows); .docx is ready to convert with Word/LibreOffice.")
-        return
-    ps = (
-        "$w = New-Object -ComObject Word.Application; $w.Visible=$false; "
-        "try { $d = $w.Documents.Open('%s',$false,$true); "
-        "$d.ExportAsFixedFormat('%s',17); $d.Close($false); "
-        "if (Test-Path '%s') { 'PDF OK' } else { 'PDF FAILED' } } "
-        "finally { $w.Quit() }"
-    ) % (docx_path.replace("'", "''"), PDF_OUT.replace("'", "''"), PDF_OUT.replace("'", "''"))
-    try:
-        out = subprocess.run(["pwsh", "-NoProfile", "-Command", ps],
-                             capture_output=True, text=True, timeout=180)
-        if out.returncode != 0:
-            out = subprocess.run(["powershell", "-NoProfile", "-Command", ps],
-                                 capture_output=True, text=True, timeout=180)
-        print((out.stdout or out.stderr).strip() or "(no output from Word)")
-        if "PDF OK" in (out.stdout or ""):
-            print("wrote", PDF_OUT)
-    except Exception as e:  # Word not installed, etc. — the .docx is still the deliverable.
-        print("PDF export failed (%s); the .docx was still written." % e)
+    """Export the .docx to PDF with Microsoft Word (Windows or macOS; see
+    docs_generators/word_pdf.py). Skipped elsewhere. GitHub runners have no Word, so
+    the PDF is a locally-built release artifact — only the .md is drift-checked."""
+    from word_pdf import export_pdf as word_export_pdf
+    word_export_pdf(docx_path, PDF_OUT)
 
 
 def main():

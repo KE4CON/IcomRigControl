@@ -6,13 +6,13 @@
     "What the transport is",
     "The interface",
     "Why it is an interface",
-    "The four implementations",
+    "The five implementations",
     "The serial transport",
     "The write gate",
     "The receive model"
   ],
   "blocks": [
-    {"callout": {"kind": "note", "label": "What this is / What it's for", "text": "Every byte to or from the radio passes through one tiny interface, `ICivTransport`. This chapter explains that interface, the four things that implement it (real serial, network, demo, and test fake), and the two details of the real serial version that matter most: how it serializes concurrent writers and how it delivers received bytes."}},
+    {"callout": {"kind": "note", "label": "What this is / What it's for", "text": "Every byte to or from the radio passes through one tiny interface, `ICivTransport`. This chapter explains that interface, the five things that implement it (real serial, two kinds of network link, demo, and test fake), and the two details of the real serial version that matter most: how it serializes concurrent writers and how it delivers received bytes."}},
     {"callout": {"kind": "tip", "label": "In one sentence", "text": "`ICivTransport` abstracts 'the connection to the radio' down to open, close, write, and a data-received event, so nothing above it depends on `System.IO.Ports` — and a fake transport can stand in for the radio in every test."}},
 
     {"h1": "What the Transport Is"},
@@ -28,19 +28,20 @@
     {"p": "A radio connection could have been a concrete class that opens a serial port directly. Making it an interface buys two things the project depends on heavily. First, **independence from the physical layer**: the radio might be reached over USB serial today and over a TCP network link tomorrow (Phase 9's remote mode), and neither CivEngine nor the Transceiver needs to know which — they hold an `ICivTransport` and call `WriteAsync`. Second, and more important, **testability**: because the seam is an interface, a test supplies a fake transport that records what was written and plays back canned replies, and the entire stack above — frame building, the Transceiver's read loop, the Services — runs exactly as it would against a real radio, at full speed, with nothing plugged in."},
     {"callout": {"kind": "important", "label": "Why it matters", "text": "This one seam is why the project can carry hundreds of tests. Every test of the Transceiver, the loggers, the APRS beacon, and the network relay runs against a fake transport. Without the interface, testing any of that would require a radio on the bench and a human watching it. The seam converts 'manually verify on hardware' into 'assert the exact bytes in a unit test.'"}},
 
-    {"h1": "The Four Implementations"},
-    {"p": "Four classes implement `ICivTransport`, each for a different context:"},
+    {"h1": "The Five Implementations"},
+    {"p": "Five classes implement `ICivTransport`, each for a different context:"},
     {"table": {
       "headers": ["Implementation", "Project", "Role"],
       "widths": [1.8, 1.6, 3.1],
       "rows": [
         ["SerialCivTransport", "CivEngine", "The real thing: a USB/serial CI-V connection via System.IO.Ports."],
         ["TcpCivTransport", "RigModel", "The Phase 9 network client — the radio reached over a TCP link instead of a local cable (its own chapter covers the protocol)."],
+        ["IcomLanTransport", "CivEngine", "Network mode — the radio's own Ethernet (IC-7300MK2) or Wi-Fi (IC-705) port, spoken to in Icom's RS-BA1 network protocol with no computer at the radio. Chapter 8 covers it."],
         ["DemoCivTransport", "UI/Demo", "A canned-data stand-in used to demonstrate and screenshot the app with no radio."],
         ["FakeCivTransport", "Tests", "The test double: records written frames and lets a test inject incoming bytes."]
       ]
     }},
-    {"p": "That the network client is just another transport is the quiet payoff of the design: remote operation did not require reworking the command layer, only a new implementation of this one interface. Everything above `ICivTransport` is identical whether the radio is on the desk or across the internet."},
+    {"p": "That each network client is just another transport is the quiet payoff of the design: remote operation did not require reworking the command layer, only a new implementation of this one interface. Everything above `ICivTransport` is identical whether the radio is on the desk or across the internet."},
 
     {"h1": "The Serial Transport"},
     {"p": "`SerialCivTransport` wraps `System.IO.Ports.SerialPort`. Opening configures the port to CI-V's defaults and starts a background read loop:"},

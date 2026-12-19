@@ -155,6 +155,8 @@ To transmit a digital mode, IcomRigControl makes the mode's tones and plays them
 
 > **Pick the radio, not your computer speakers.** — If **Audio Output Device** is left on your computer's ordinary speakers, then when you click Send the tones will come out of your **desk speakers** and the radio will transmit silence. The far end hears nothing, and you hear a burst of warble from your PC. Make sure Audio Output Device is the **radio's** USB audio, not the computer's speakers or headphones.
 
+> **Connected over the network instead of USB?** — If your IC-7300MK2 (Ethernet) or IC-705 (Wi-Fi) is connected in **Network** mode, there is no USB sound device. Leave **Audio Input Device** and **Audio Output Device** on their defaults, or pick **Radio over the network (Network mode)** in each; the radio's sound then travels over the network connection. On the radio, open **MENU → SET → Connectors → MOD Input** and set **DATA MOD** to **LAN** (IC-7300MK2) or **WLAN** (IC-705) for the data (-D) modes. If you transmit in plain USB (not USB-D), set **DATA OFF MOD** the same way. Set it back to USB when you return to the cable. The User Manual's *Operating Over the Network* chapter has the full steps. Network audio has not yet been tried on a real radio.
+
 
 ## Step 5 — Set Your Transmit Drive So ALC Barely Moves
 

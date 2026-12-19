@@ -9313,6 +9313,11 @@ The program implements several open amateur-radio standards, with thanks to the 
 - **ARRL contest and award rules** — ARRL Field Day and RTTY Roundup contest support follows the official ARRL rules; DXCC and WAS follow ARRL award definitions.
 - **RFC 6455 (WebSocket)** — used by the phone/tablet web remote.
 
+One protocol the program uses is NOT published by its maker: Icom's network remote protocol, the one RS-BA1 uses to reach a radio's own network port (the IC-7300MK2's Ethernet jack, the IC-705's Wi-Fi). Icom has never released a description of it. What IcomRigControl knows about it comes from two open-source projects that worked it out by careful study, and every detail was checked against both:
+
+- **wfview** — the open-source remote-control program for Icom radios, by Elliott Liggett (W6EL), Phil Taylor (M0VSE) and the wfview contributors (gitlab.com/eliggett/wfview). GPL-3.0, the same license as IcomRigControl. Its source was the main reference for the network connection.
+- **kappanhang** — an open-source IC-705 network client by Norbert Varga (HA2NON) and Akos Marton (ES1AKOS) (github.com/nonoo/kappanhang). MIT. It was the second, independent source, and its recorded radio traffic is used in IcomRigControl's own tests.
+
 
 ## Thanks
 

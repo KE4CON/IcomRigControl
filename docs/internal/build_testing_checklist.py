@@ -38,11 +38,57 @@ NOTE_BG = colors.HexColor("#FBFCFE")
 INTRO_BG = colors.HexColor("#F3F6FB")
 GREY = colors.HexColor("#5A6678")
 
-F = "Fonts"
-pdfmetrics.registerFont(TTFont("Body", r"C:/Windows/Fonts/arial.ttf"))
-pdfmetrics.registerFont(TTFont("Body-B", r"C:/Windows/Fonts/arialbd.ttf"))
-pdfmetrics.registerFont(TTFont("Body-I", r"C:/Windows/Fonts/ariali.ttf"))
-pdfmetrics.registerFont(TTFont("Sym", r"C:/Windows/Fonts/seguisym.ttf"))
+# Fonts: Arial (or a metric twin) on Windows, macOS and Linux. Looked up in this order:
+# a folder named by CHECKLIST_FONT_DIR (holding the Windows file names), then each
+# system's usual place. Tested on Linux (Liberation Sans + DejaVu Sans).
+BALLOT_BOX = 0x2610
+_FONT_DIR = os.environ.get("CHECKLIST_FONT_DIR", "")
+_WIN = os.path.join(os.environ.get("WINDIR", r"C:\Windows"), "Fonts")
+_MAC = "/System/Library/Fonts"
+_MAC_SUP = "/System/Library/Fonts/Supplemental"
+_LIB = "/usr/share/fonts/truetype/liberation"
+_DEJAVU = "/usr/share/fonts/truetype/dejavu"
+FONT_CANDIDATES = {
+    "Body": ["arial.ttf", os.path.join(_MAC_SUP, "Arial.ttf"), os.path.join(_LIB, "LiberationSans-Regular.ttf"),
+             os.path.join(_DEJAVU, "DejaVuSans.ttf")],
+    "Body-B": ["arialbd.ttf", os.path.join(_MAC_SUP, "Arial Bold.ttf"), os.path.join(_LIB, "LiberationSans-Bold.ttf"),
+               os.path.join(_DEJAVU, "DejaVuSans-Bold.ttf")],
+    "Body-I": ["ariali.ttf", os.path.join(_MAC_SUP, "Arial Italic.ttf"), os.path.join(_LIB, "LiberationSans-Italic.ttf"),
+               os.path.join(_DEJAVU, "DejaVuSans-Oblique.ttf")],
+    # Needs the ballot box (U+2610); checked below.
+    "Sym": ["seguisym.ttf", os.path.join(_MAC, "Apple Symbols.ttf"), os.path.join(_MAC_SUP, "Arial Unicode.ttf"),
+            os.path.join(_DEJAVU, "DejaVuSans.ttf")],
+}
+
+
+def _paths(name):
+    """Windows file names are tried in CHECKLIST_FONT_DIR and the Windows font folder."""
+    if os.path.isabs(name):
+        return [name]
+    return [os.path.join(d, name) for d in (_FONT_DIR, _WIN) if d]
+
+
+def _register(role, need_char=None):
+    for candidate in FONT_CANDIDATES[role]:
+        for path in _paths(candidate):
+            if not os.path.isfile(path):
+                continue
+            try:
+                font = TTFont(role, path)
+            except Exception:
+                continue  # unreadable or a collection reportlab can't open
+            if need_char is not None and need_char not in font.face.charToGlyph:
+                continue
+            pdfmetrics.registerFont(font)
+            return path
+    return None
+
+
+for _role in ("Body", "Body-B", "Body-I"):
+    if _register(_role) is None:
+        sys.exit(f"No font found for {_role}. Set CHECKLIST_FONT_DIR to a folder with arial.ttf, "
+                 "arialbd.ttf and ariali.ttf.")
+HAVE_SYM = _register("Sym", need_char=BALLOT_BOX) is not None
 
 st_item = ParagraphStyle("item", fontName="Body", fontSize=9.3, leading=12,
                          alignment=TA_LEFT, textColor=colors.black)
@@ -189,7 +235,8 @@ def build():
         else:
             flow.append(Paragraph(inline(blk), st_intro))
 
-    box = '<font name="Sym" size="13">\u2610</font>'  # ballot box
+    box = ('<font name="Sym" size="13">\u2610</font>' if HAVE_SYM  # ballot box
+           else '<font name="Body" size="11">[&nbsp;&nbsp;]</font>')
 
     for sec in sections:
         chunk = [Paragraph(sec["head"], st_sec)]

@@ -81,7 +81,7 @@ public partial class RxAudioViewModel : ViewModelBase, IAsyncDisposable
         {
             Persist();
             var s = _settingsService.Load();
-            string? inDev = string.IsNullOrWhiteSpace(SelectedCaptureDevice) ? null : SelectedCaptureDevice;
+            string? inDev = AudioDevices.RadioAudioDevice(s, SelectedCaptureDevice);
             string? outDev = string.IsNullOrWhiteSpace(s.RxEqOutputDevice) ? null : s.RxEqOutputDevice;
 
             _service = new RxAudioProcessorService(AudioDevices.CreateCapture(), AudioDevices.CreateStreamOutput());

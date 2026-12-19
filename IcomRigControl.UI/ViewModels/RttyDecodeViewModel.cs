@@ -96,8 +96,7 @@ public partial class RttyDecodeViewModel : ViewModelBase, IAsyncDisposable
             settings.RttyReverse = Reverse;
             _settingsService.Save(settings);
 
-            string? device = string.IsNullOrWhiteSpace(settings.RemoteAudioCaptureDevice)
-                ? null : settings.RemoteAudioCaptureDevice;
+            string? device = AudioDevices.RadioAudioDevice(settings, settings.RemoteAudioCaptureDevice);
 
             _service = new RttyDecodeService(AudioDevices.CreateCapture(), RttyProfile.Hf45Baud, reverse: Reverse);
             _service.TextDecoded += OnTextDecoded;

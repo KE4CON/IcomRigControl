@@ -42,8 +42,7 @@ public partial class SstvReceiveViewModel : ViewModelBase, IAsyncDisposable
         try
         {
             var settings = _settingsService.Load();
-            string? device = string.IsNullOrWhiteSpace(settings.RemoteAudioCaptureDevice)
-                ? null : settings.RemoteAudioCaptureDevice;
+            string? device = AudioDevices.RadioAudioDevice(settings, settings.RemoteAudioCaptureDevice);
 
             _service = new SstvReceiveService(AudioDevices.CreateCapture());
             _service.VisDetected += OnVisDetected;

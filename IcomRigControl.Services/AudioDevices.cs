@@ -16,7 +16,27 @@ public static class AudioDevices
         return new LinuxAudioPlayer(); // Linux / Raspberry Pi
     }
 
-    public static IAudioCapture CreateCapture()
+    /// The computer's inputs, plus the radio's network audio in Network mode
+    /// (see <see cref="NetworkRadioAudio"/>).
+    public static IAudioCapture CreateCapture() =>
+        new RoutedAudioCapture(CreateLocalCapture(),
+            new NetworkAudioCapture(NetworkRadioAudio.Shared), NetworkRadioAudio.Shared);
+
+    /// <summary>
+    /// The input a feature that listens to the RADIO should use. A device the user chose
+    /// wins; with none chosen, Network mode means the radio's network audio and any other
+    /// mode means the computer's default input. A saved choice of the network audio is
+    /// ignored outside Network mode (there is no network audio then).
+    /// </summary>
+    public static string? RadioAudioDevice(AppSettings settings, string? chosen)
+    {
+        bool network = settings.ConnectionMode == "Network";
+        if (string.IsNullOrWhiteSpace(chosen)) return network ? NetworkRadioAudio.DeviceName : null;
+        if (chosen == NetworkRadioAudio.DeviceName && !network) return null;
+        return chosen;
+    }
+
+    private static IAudioCapture CreateLocalCapture()
     {
         if (OperatingSystem.IsWindows()) return new NAudioCapture();
         if (OperatingSystem.IsLinux()) return new LinuxAudioCapture(); // incl. Raspberry Pi

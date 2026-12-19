@@ -148,7 +148,7 @@
                 <TextBox Text="{Binding IcomLanUser}" PlaceholderText="The Network User1 ID set on the radio"/>
                 <TextBlock Text="Network Password" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                 <TextBox Text="{Binding IcomLanPassword}" PasswordChar="*"/>
-                <TextBlock Text="The radio's own network login (Network User1), not your Wi-Fi password. Only one program can be connected to the radio's network port at a time, so close RS-BA1 or wfview first. Network audio is not carried yet; radio control, meters and the scope are. Not yet tested on a real radio."
+                <TextBlock Text="The radio's own network login (Network User1), not your Wi-Fi password. Only one program can be connected to the radio's network port at a time, so close RS-BA1 or wfview first. Radio control, meters, the scope and the radio's receive audio come over the network; transmit audio does not yet (use USB for that). Not yet tested on a real radio."
                            Foreground="{DynamicResource ThemeSubtext}" FontSize="10" TextWrapping="Wrap"/>
 
                 <TextBlock Text="Remote Host (Remote mode)" Foreground="{DynamicResource ThemeSubtext}" FontSize="11" Margin="0,8,0,0"/>

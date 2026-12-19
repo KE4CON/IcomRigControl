@@ -59,8 +59,7 @@ public partial class Mt63ReceiveViewModel : ViewModelBase, IAsyncDisposable
             settings.Mt63LongInterleave = LongInterleave;
             _settingsService.Save(settings);
 
-            string? device = string.IsNullOrWhiteSpace(settings.RemoteAudioCaptureDevice)
-                ? null : settings.RemoteAudioCaptureDevice;
+            string? device = AudioDevices.RadioAudioDevice(settings, settings.RemoteAudioCaptureDevice);
 
             _service = new Mt63ReceiveService(AudioDevices.CreateCapture(), BuildProfile());
             _service.TextDecoded += OnTextDecoded;

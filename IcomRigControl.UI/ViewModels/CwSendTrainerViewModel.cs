@@ -244,7 +244,7 @@ public partial class CwSendTrainerViewModel : ViewModelBase, IAsyncDisposable
         try
         {
             var s = _settings.Load();
-            string? device = string.IsNullOrWhiteSpace(s.RemoteAudioCaptureDevice) ? null : s.RemoteAudioCaptureDevice;
+            string? device = AudioDevices.RadioAudioDevice(s, s.RemoteAudioCaptureDevice);
             _soundService = new CwSendTrainerService(AudioDevices.CreateCapture(), PitchHz, SampleRate);
             _soundService.AttemptFinished += OnAttemptFinished;
             _soundService.Start(device);

@@ -215,6 +215,12 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
             Dispatcher.UIThread.Post(() => Panel.StatusMessage = message);
         _lanTransport.ConnectionLost += (_, why) =>
             Dispatcher.UIThread.Post(() => Panel.StatusMessage = "Network connection lost: " + why);
+
+        // The radio's receive audio comes over the same connection; offer it to every
+        // feature that listens to the radio (decoders, Band DVR, RX Audio, web remote).
+        var lan = _lanTransport;
+        NetworkRadioAudio.Shared.IsOffered = true;
+        lan.AudioReceived += (_, samples) => NetworkRadioAudio.Shared.Publish(samples, lan.AudioSampleRateHz);
     }
 
     /// Network mode: the radio says which CI-V address it uses. If that is not the
@@ -835,7 +841,11 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
                     await _transceiver.PowerOffAsync();
                     break;
                 case "RecordStart":
-                    if (!_bandRecorder.IsCapturing) _bandRecorder.Start();
+                    if (!_bandRecorder.IsCapturing)
+                    {
+                        var rec = _settingsService.Load();
+                        _bandRecorder.Start(AudioDevices.RadioAudioDevice(rec, rec.RemoteAudioCaptureDevice));
+                    }
                     _bandRecorder.StartRecording(BandRecorder.RecordingsDir);
                     break;
                 case "RecordStop":

@@ -289,6 +289,12 @@ public class CivFrameBuilder
     public byte[] ReadUnselectedVfoFrequency() =>
         Build(CivCommands.UnselVfoFreq, CivCommands.VfoUnselected);
 
+    /// Read the selected VFO's mode, data-mode flag and filter: 26 00 (no data).
+    /// The reply is 26 00 &lt;mode&gt; &lt;data 00/01&gt; &lt;filter 01-03&gt; — the same
+    /// field order SetModeWithData writes.
+    public byte[] ReadSelectedModeWithData() =>
+        Build(CivCommands.UnselVfoMode, CivCommands.VfoSelected);
+
     // ── Levels (command 14) and functions (command 16) ──────────────────────
     // Generic get/set over the verified command-14 level table and command-16
     // function table (see CivCommands). Transceiver wraps these with named

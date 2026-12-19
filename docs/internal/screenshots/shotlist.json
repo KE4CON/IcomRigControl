@@ -307,6 +307,14 @@
   },
   {
    "guide": "user-manual",
+   "file": "images/2022-antenna-tuning_01.png",
+   "used_by": "2022-antenna-tuning.json",
+   "shows": "The Antenna Tuning (SWR) window after a sweep: the big SWR reading and colored bar with the gold best-SWR line, the SWR-over-time graph, the SWR-against-frequency graph with a sharp dip marked at 14.074 MHz, and the tune carrier and sweep controls.",
+   "kind": "AUTO",
+   "source": "AntennaTune.png"
+  },
+  {
+   "guide": "user-manual",
    "file": "images/2025-rx-audio_01.png",
    "used_by": "2025-rx-audio.json",
    "shows": "The RX Audio window: the Start/Stop/Flatten buttons and input picker across the top, the three tone sliders (Low, Mid, High) in the middle, and the Notch section with its on/Auto toggles and frequency box below",

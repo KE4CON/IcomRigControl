@@ -30,9 +30,18 @@ public sealed class SwrProtection : IDisposable
     public static bool ShouldTrip(bool enabled, bool transmitting, double swr, double threshold) =>
         enabled && transmitting && threshold > 0 && swr >= threshold;
 
+    /// Same decision, aware of the Tune window's capped low-power tune carrier / SWR
+    /// sweep: while one is keyed (tuneCarrierActive) the guard does NOT unkey on high
+    /// SWR — an antenna being tuned is expected to be far off resonance, and the
+    /// carrier is held to a low power cap. The tune controller enforces that cap
+    /// itself (it unkeys if the power reading rises above it) and its own time limit.
+    public static bool ShouldTrip(bool enabled, bool transmitting, double swr, double threshold, bool tuneCarrierActive) =>
+        !tuneCarrierActive && ShouldTrip(enabled, transmitting, swr, threshold);
+
     private void OnMeter(object? sender, MeterSnapshot m)
     {
-        if (!ShouldTrip(Enabled, _rig.PttActive, m.SwrRatio, Threshold)) return;
+        if (!ShouldTrip(Enabled, _rig.PttActive, m.SwrRatio, Threshold,
+                _rig.TuneCarrierPowerCapPercent is not null)) return;
         _ = _rig.SetPttAsync(false);      // unkey immediately
         _rig.TransmitInhibited = true;    // block further TX until the op clears it
         Tripped?.Invoke(m.SwrRatio);

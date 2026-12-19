@@ -143,6 +143,8 @@
                 </MenuItem>
 
                 <MenuItem Header="TOOLS &amp; SETUP">
+                    <MenuItem Header="Antenna Tuning (SWR)" Command="{Binding OpenAntennaTuneCommand}"
+                              ToolTip.Tip="Fast SWR readings, a best-SWR marker, SWR graphs, a tuning tone, a low-power tune carrier and an SWR sweep."/>
                     <MenuItem Header="Band DVR" Command="{Binding OpenBandDvrCommand}"/>
                     <MenuItem Header="Profiles" Command="{Binding OpenOperatingProfilesCommand}"/>
                     <MenuItem Header="Macros &amp; Scripts" Command="{Binding OpenMacrosCommand}"/>
@@ -198,6 +200,10 @@
                         Background="{DynamicResource ThemeAccent}" Foreground="{DynamicResource ThemeOnAccent}"
                         Padding="12,5" FontWeight="Bold" VerticalAlignment="Center"
                         ToolTip.Tip="Start an antenna-tuning cycle (emits brief RF to match the antenna). Blocked when Receive-Only is on."/>
+                <Button Content="📈 SWR" Command="{Binding OpenAntennaTuneCommand}"
+                        Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}"
+                        Padding="12,5" FontWeight="Bold" VerticalAlignment="Center"
+                        ToolTip.Tip="Open Antenna Tuning (SWR): fast SWR while you tune a screwdriver or loop antenna, with graphs, a best-SWR marker, a tone and an SWR sweep."/>
             </StackPanel>
             <StackPanel Grid.Column="1" Spacing="4" HorizontalAlignment="Right">
                 <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right">

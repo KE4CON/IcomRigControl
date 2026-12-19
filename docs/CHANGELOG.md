@@ -8,7 +8,7 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-19
 
-- **Network connection to the radio, part 2: the Settings choice (PR #TBD).** Settings → Radio Connection now has a fourth choice, **Network**, next to Demo, Serial (USB) and Remote. Type the radio's address on your network, the network user name and password you set on the radio, and restart: IcomRigControl logs in to the IC-7300MK2's Ethernet jack or the IC-705's Wi-Fi and controls the radio as it does over USB. The password is kept with your other secrets, never in settings.json. The radio's audio does not come over the network yet (that is part 3), and this has not yet been tried on a real radio. The User Manual (Getting Connected, Operating Over the Network, Settings Reference) and the Installation Guide explain the setup on both radios.
+- **Network connection to the radio, part 2: the Settings choice (PR #184).** Settings → Radio Connection now has a fourth choice, **Network**, next to Demo, Serial (USB) and Remote. Type the radio's address on your network, the network user name and password you set on the radio, and restart: IcomRigControl logs in to the IC-7300MK2's Ethernet jack or the IC-705's Wi-Fi and controls the radio as it does over USB. The password is kept with your other secrets, never in settings.json. The radio's audio does not come over the network yet (that is part 3), and this has not yet been tried on a real radio. The User Manual (Getting Connected, Operating Over the Network, Settings Reference) and the Installation Guide explain the setup on both radios.
 
 ## 2026-12-18
 

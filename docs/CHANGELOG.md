@@ -6,6 +6,10 @@ in, so it can always be traced back in the git history.
 
 ---
 
+## 2026-12-19
+
+- **Network connection to the radio, part 2: the Settings choice (PR #184).** Settings → Radio Connection now has a fourth choice, **Network**, next to Demo, Serial (USB) and Remote. Type the radio's address on your network, the network user name and password you set on the radio, and restart: IcomRigControl logs in to the IC-7300MK2's Ethernet jack or the IC-705's Wi-Fi and controls the radio as it does over USB. The password is kept with your other secrets, never in settings.json. The radio's audio does not come over the network yet (that is part 3), and this has not yet been tried on a real radio. The User Manual (Getting Connected, Operating Over the Network, Settings Reference) and the Installation Guide explain the setup on both radios.
+
 ## 2026-12-18
 
 - **Network connection to the radio, part 1: the engine (PR #183).** IcomRigControl can now speak Icom's own network protocol, the one RS-BA1 uses to reach a radio's built-in network port with no computer at the radio: the IC-7300MK2's Ethernet jack and the IC-705's Wi-Fi. This first part logs in to the radio with its network user name and password, keeps the session alive, and carries radio-control (CI-V) commands both ways, so frequency, mode, meters, the scope and logging can work over the network exactly as they do over USB. There is nothing to click yet: the next part adds a "Network (Icom LAN)" choice in Settings, and the part after that carries the radio's audio. USB and the existing Remote mode are unchanged. Icom has never published this protocol, so it was worked out from two open-source programs, wfview (GPL-3.0) and kappanhang (MIT), and checked against both; they are credited in the User Manual's Licenses & Credits chapter. It has not yet been tried on a real radio.

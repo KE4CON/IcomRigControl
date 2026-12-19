@@ -4,7 +4,7 @@
   "subtitle": "Running a full IcomRigControl against a radio that lives on another computer — the remote CI-V control link.",
   "in_this_chapter": [
     "What this is",
-    "The three connection modes",
+    "The four connection modes",
     "Server and client",
     "Setting up the server at the radio",
     "The headless server command",
@@ -14,16 +14,17 @@
     "What works remotely",
     "Security and the network",
     "The headless Pi as a station appliance",
+    "Network mode: the radio's own network port",
     "Troubleshooting"
   ],
   "blocks": [
-    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "IcomRigControl can control a radio that's attached to a different computer. The computer at the radio runs the **headless server** (`--headless-server`), which shares the radio over the network; your computer sets **Connection Mode** to **Remote** in Settings, enters the server's **host**, **port**, and **auth token**, and then operates as if the radio were local. This is the control (CI-V) link; pair it with remote audio (an earlier chapter) to also hear and talk. It's ideal for a Raspberry Pi sitting silently at the radio."}},
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "IcomRigControl can control a radio that's attached to a different computer. The computer at the radio runs the **headless server** (`--headless-server`), which shares the radio over the network; your computer sets **Connection Mode** to **Remote** in Settings, enters the server's **host**, **port**, and **auth token**, and then operates as if the radio were local. This is the control (CI-V) link; pair it with remote audio (an earlier chapter) to also hear and talk. It's ideal for a Raspberry Pi sitting silently at the radio. An IC-7300MK2 or IC-705 can skip the computer at the radio entirely: **Network** mode logs in to the radio's own Ethernet or Wi-Fi port (see the section near the end)."}},
 
     {"h1": "What This Is"},
     {"p": "Normally IcomRigControl talks to a radio plugged into the same computer over USB. Network mode lets the radio and the controlling computer be different machines: a small computer at the radio shares it over the network, and your computer — anywhere on that network — runs the full IcomRigControl UI against it. Everything you'd do locally (tune, change mode, read meters, watch the waterfall, log contacts) works over the link."},
     {"p": "The classic use is a station you don't want to sit beside: a radio in a shack, attic, or remote site with a good antenna, controlled from your comfortable operating position or from away. The computer at the radio can be a tiny, fanless Raspberry Pi with no screen attached."},
 
-    {"h1": "The Three Connection Modes"},
+    {"h1": "The Four Connection Modes"},
     {"p": "In Settings, under **Radio Connection**, the **Connection Mode** dropdown chooses how IcomRigControl reaches a radio:"},
     {"table": {
       "headers": ["Mode", "Meaning"],
@@ -31,10 +32,11 @@
       "rows": [
         ["Demo", "No hardware at all — a simulated radio for trying the app, learning the UI, or developing. Nothing is transmitted."],
         ["Serial", "A radio plugged into this computer over USB (the normal local setup)."],
-        ["Remote", "Connect over the network (TCP) to a computer sharing a radio — the subject of this chapter."]
+        ["Network", "Log in directly to the radio's own network port — the IC-7300MK2's Ethernet jack or the IC-705's Wi-Fi — with no computer at the radio. See *Network Mode* near the end of this chapter."],
+        ["Remote", "Connect over the network (TCP) to a computer sharing a radio — the main subject of this chapter."]
       ]
     }},
-    {"p": "The Settings note states it plainly: 'Demo: no hardware needed. Serial: local USB radio. Remote: connect to a server over TCP (e.g. a Pi running --headless-server, possibly over 44Net/AMPRNet).'"},
+    {"p": "The Settings note states it plainly: 'Demo: no hardware needed. Serial: local USB radio. Network: the radio's own network port, the way RS-BA1 connects (IC-7300MK2 Ethernet jack, IC-705 Wi-Fi; the original IC-7300 has none). Remote: connect to a CivTcpServer over TCP (e.g. a Pi running --headless-server, possibly over 44Net/AMPRNet). Takes effect after an app restart.'"},
 
     {"h1": "Server and Client"},
     {"p": "As with remote audio, there are two ends:"},
@@ -116,6 +118,35 @@
     {"p": "The intended deployment is a Raspberry Pi (a Pi 4 or 5, 2 GB minimum) sitting at the radio, running the headless server on boot — a silent, screenless appliance that simply shares the radio. You never touch it directly; you operate from your own computer. The same Pi can serve the control link, the audio stream, or the phone web remote (control + audio together, or the web remote alone, per the earlier note about the serial port). It sips power and makes no noise, which is why it's the recommended server."},
     {"callout": {"kind": "tip", "label": "The Installation Guide has the full Pi setup.", "text": "Setting the Pi up as an always-on server — installing the program, finding the serial port, and starting the headless server automatically at boot — is covered step by step in the Installation Guide. This chapter focuses on what the feature does and how to connect to it; the Guide covers getting the Pi itself ready."}},
 
+    {"h1": "Network Mode: The Radio's Own Network Port"},
+    {"p": "The IC-7300MK2 and the IC-705 can be reached over the network **with no computer at the radio at all**. The IC-7300MK2 has an Ethernet jack on its back panel (labeled LAN — a Local Area Network socket, the RJ45 kind that a home router uses); the IC-705 has built-in Wi-Fi. Icom's own remote program, RS-BA1, uses this port. IcomRigControl's **Network** connection mode logs in to the same port the same way, so you can run the full program on any computer on your home network and control the radio directly. (The original IC-7300 has no network port; use Serial, or Remote with a small computer at the radio.)"},
+    {"callout": {"kind": "important", "label": "What works in this version — and what is still being tested.", "text": "Network mode carries radio control (CI-V, Icom's radio-control language): frequency, mode, the meters, the scope and waterfall, logging, and the radio-control drawer. It does **not** carry the radio's audio yet, so the decoders, the Band DVR, and remote audio still need the USB cable (or the radio's speaker) for sound; network audio is coming in a later version. Network mode has **not yet been tried on a real radio**. It was built from two open-source programs that already talk to these radios (see Licenses & Credits), but until it has been tested, treat it as a trial and keep USB as your backup."}},
+    {"h2": "Step 1 — Get the radio on your network"},
+    {"bullets": [
+      "**IC-7300MK2:** plug an Ethernet cable from the radio's **LAN** jack (back panel) into your home router or network switch. Then press **MENU**, touch **SET**, and open **Network** — its settings are described on page 59 of the IC-7300MK2 Basic Manual.",
+      "**IC-705:** turn on its Wi-Fi and join your home network: press **MENU**, touch **SET**, then **WLAN Set**, and turn **WLAN** ON (IC-705 Advanced Manual, chapter 11, Wireless LAN operation). Then connect it to your Wi-Fi access point as that chapter describes."
+    ]},
+    {"h2": "Step 2 — Turn on network control and make a login"},
+    {"p": "The radio only answers a remote program after you allow it and give it a user name and password. These are the radio's own login — **not** your Wi-Fi password."},
+    {"bullets": [
+      "**IC-705:** MENU → SET → **WLAN Set** → **Remote Settings**. Set **Network Control** to **ON**. Under **Network User1**, enter an **ID** (the user name, up to 16 characters) and a **Password** (8 to 16 characters). Leave the three ports at their defaults: **Control Port 50001**, **Serial Port 50002**, **Audio Port 50003**. Network Control and the ports say *Valid after Restart*: turn the radio off and on again.",
+      "**IC-7300MK2:** MENU → SET → **Network**. Enter **Network User 1 ID** and **Network User 1 Password** (the password must be at least 8 characters), and turn on network control as described on page 59 of the Basic Manual. Leave the ports at their defaults.",
+      "**Write down the radio's IP address** (its network address, four numbers such as 192.168.1.50). The radio shows it in the same network settings. Your router can also show it, and it is a good idea to ask the router to always give the radio the same address."
+    ]},
+    {"h2": "Step 3 — Set IcomRigControl to Network"},
+    {"steps": [
+      "Open **Settings**. Under **Radio Connection**, set **Radio Model** to your radio (**IC7300MK2** or **IC705**).",
+      "Set **Connection Mode** to **Network**.",
+      "In **Radio Address (Network mode)**, type the radio's IP address, for example `192.168.1.50`.",
+      "Leave **Control Port** at **50001** unless you changed it on the radio.",
+      "In **Network User Name** and **Network Password**, type the ID and password you set on the radio in Step 2, exactly as you entered them (capital and small letters matter).",
+      "Click **Save**, then **close IcomRigControl and open it again** — the connection mode only takes effect on restart.",
+      "Watch the status line under the frequency. You will see it log in, name the radio it found (for example *Logged in to IC-7300MK2*), and then *Connected*. The frequency readout then shows the radio's real frequency."
+    ]},
+    {"callout": {"kind": "note", "label": "Your password is kept apart from your other settings.", "text": "Like every password in IcomRigControl, the network password is saved in a separate secrets file in your user folder, readable only by you, never in the ordinary settings file."}},
+    {"callout": {"kind": "warning", "label": "One program at a time.", "text": "The radio's network port serves one program at a time. Close RS-BA1, wfview, or any other remote program before connecting with IcomRigControl, or the radio will refuse the connection. If a program was just closed, the radio can take a minute to free the port."}},
+    {"p": "You do not have to choose one way forever. USB (Serial mode) keeps working exactly as before; switch Connection Mode back to Serial and restart whenever you want the cable instead."},
+
     {"h1": "Troubleshooting"},
     {"bullets": [
       "**\"The client won't connect.\"** Check Remote Host, Remote Port, and Auth Token all exactly match the running server, that the server is actually running, and that the network path (and any firewall/router) allows the control port through.",
@@ -124,6 +155,11 @@
       "**\"It works on the LAN but not remotely.\"** Don't expose the port to the bare internet. Use a VPN into your network, then connect to the LAN address. Over 44Net, use the 44.x.x.x address directly.",
       "**\"Can I run the web remote and this at the same time on one Pi?\"** Not on the same radio — web mode and the raw control relay each want to own the serial port. Choose one per radio. Control + audio together is fine (audio is a separate link).",
       "**\"The headless server prints nothing on Windows.\"** It attaches to the launching terminal's console; run it from a command prompt so you can see its messages. On a Pi/Linux this is automatic.",
+      "**\"Network mode: the radio did not answer.\"** Check the Radio Address is the radio's current IP address, that the computer and the radio are on the same network, that Network Control is ON on the radio (the IC-705 needs the radio turned off and on after changing it), and that Control Port matches the radio (normally 50001). A firewall on this computer can also block the reply; allow IcomRigControl when your system asks.",
+      "**\"Network mode: the radio rejected the user name or password.\"** Retype the radio's Network User1 ID and password in Settings exactly as set on the radio — capitals matter, and this is the radio's login, not your Wi-Fi password.",
+      "**\"Network mode: the radio refused the connection.\"** Another program (RS-BA1, wfview) is connected, or one just disconnected. Close it, wait a minute, and restart IcomRigControl. If it persists, turn the radio off and on.",
+      "**\"Network mode: the status line says the radio uses a different CI-V address.\"** The Radio Model in Settings does not match the radio on the network (or the radio's CI-V Address menu was changed). Pick the matching Radio Model and restart.",
+      "**\"Network mode connects, but there is no sound.\"** Expected in this version: network audio is not carried yet. Use the USB cable or the radio's speaker for audio.",
       "**\"Which port should I use?\"** Any free port both ends agree on; 7300 is a sensible default for the control link. Just make the client's Remote Port match the server's --tcpport."
     ]},
     {"p": "The next chapter covers the station scheduler — having the radio carry out timed actions automatically, which pairs naturally with an unattended remote station."}

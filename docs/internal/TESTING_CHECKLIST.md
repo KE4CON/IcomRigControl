@@ -168,6 +168,12 @@ The real radio is the final word.
 - [ ] **Web remote (phone/tablet)** — open `http(s)://IP:port/?token=…` on a phone; live freq/mode/meters; tap-to-tune on the waterfall; Listen plays RX audio; (HTTPS) Hold-to-Talk keys + sends mic. ✎
 - [ ] **Web remote needs a token** — empty the Access token box and click Start: status says "Set an access token first (or click New token)" and nothing starts; New token fills the box; on the Pi, `--webport 8080` without `--webtoken` prints an error with a suggested token and exits. ✎
 - [ ] **Remote Audio (Phase 12) — the big one** — Pi server `--audioport`; client Remote Audio window: hear RX (Opus — note dropouts/robotic = jitter buffer; lag = latency); push-to-talk keys + sends mic (watch ALC/Po); disconnect always un-keys; note round-trip latency. ✎
+- [ ] **Network mode (Icom LAN) — IC-7300MK2 over Ethernet** — on the radio set SET > Network user ID/password; in Settings choose **Network**, fill Radio Address / User Name / Password, restart. Status shows the radio's name; frequency, mode, meters and the scope work as over USB. ✎ **[MK2]**
+- [ ] **Network mode — IC-705 over Wi-Fi** — SET > WLAN Set > Remote Settings (Network Control ON, User1 ID/password); same checks as above. ✎ **[705]**
+- [ ] **Network mode — wrong password** — the status line says the radio rejected the login; nothing hangs. ✎
+- [ ] **Network mode — radio busy** — with RS-BA1 or wfview already connected, IcomRigControl reports the radio refused the connection. ✎
+- [ ] **Network mode — model mismatch** — pick a different radio model in Settings than the one on the network: a CI-V address warning appears. ✎
+- [ ] **Network mode — record the open magic and token 0x24 bytes that work** (we send 0x04 and 07 98; kappanhang uses 0x05 and 00 00) in FINDINGS.md. ✎
 - [ ] **Remote Power ON/OFF** — set the radio's "Power OFF Setting (for Remote Control)" to **Standby/Shutdown** first; then Power Off → standby, Power On → wakes.
 
 ## 16. Winlink (Pat bundled)

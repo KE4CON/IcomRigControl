@@ -548,7 +548,7 @@ The helper line under the dropdown reminds you which CI-V address each model use
 
 ## Choosing Serial Mode and Your Port
 
-Next, set **Connection Mode**. Click its dropdown and choose **`Serial`** — that means 'a radio connected to this computer by USB cable.' (The other choices are **`Demo`**, the no-hardware simulator you just tried, and **`Remote`**, for connecting to a radio over the network, which has its own chapter.)
+Next, set **Connection Mode**. Click its dropdown and choose **`Serial`** — that means 'a radio connected to this computer by USB cable.' (The other choices are **`Demo`**, the no-hardware simulator you just tried; **`Network`**, for reaching an IC-7300MK2 or IC-705 through its own Ethernet or Wi-Fi port, explained in the User Manual's *Operating Over the Network* chapter; and **`Remote`**, for connecting to a radio over the network through another computer, which has its own chapter. Start with Serial: it is the tested way in.)
 
 Now set the **Serial Port (Serial mode)** box to the port you wrote down in the USB chapter:
 

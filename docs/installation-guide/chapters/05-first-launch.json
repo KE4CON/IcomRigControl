@@ -50,7 +50,7 @@
     {"callout": {"kind": "note", "label": "Why the names have no hyphen.", "text": "The list shows `IC7300` rather than `IC-7300`. That is just the internal spelling; it is the same radio. Match it to yours: `IC7300` for a 7300, `IC7300MK2` for the MK2, `IC705` for the 705."}},
 
     {"h1": "Choosing Serial Mode and Your Port"},
-    {"p": "Next, set **Connection Mode**. Click its dropdown and choose **`Serial`** — that means 'a radio connected to this computer by USB cable.' (The other choices are **`Demo`**, the no-hardware simulator you just tried, and **`Remote`**, for connecting to a radio over the network, which has its own chapter.)"},
+    {"p": "Next, set **Connection Mode**. Click its dropdown and choose **`Serial`** — that means 'a radio connected to this computer by USB cable.' (The other choices are **`Demo`**, the no-hardware simulator you just tried; **`Network`**, for reaching an IC-7300MK2 or IC-705 through its own Ethernet or Wi-Fi port, explained in the User Manual's *Operating Over the Network* chapter; and **`Remote`**, for connecting to a radio over the network through another computer, which has its own chapter. Start with Serial: it is the tested way in.)"},
     {"p": "Now set the **Serial Port (Serial mode)** box to the port you wrote down in the USB chapter:"},
     {"steps": [
       "Click the **Refresh** button next to the Serial Port box. This asks the computer for the list of ports available right now.",

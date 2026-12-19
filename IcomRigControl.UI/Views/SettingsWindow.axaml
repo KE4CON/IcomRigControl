@@ -127,7 +127,7 @@
                 <ComboBox ItemsSource="{Binding AvailableConnectionModes}"
                           SelectedItem="{Binding ConnectionMode}"
                           HorizontalAlignment="Stretch"/>
-                <TextBlock Text="Demo: no hardware needed. Serial: local USB radio. Remote: connect to a CivTcpServer over TCP (e.g. a Pi running --headless-server, possibly over 44Net/AMPRNet)."
+                <TextBlock Text="Demo: no hardware needed. Serial: local USB radio. Network: the radio's own network port, the way RS-BA1 connects (IC-7300MK2 Ethernet jack, IC-705 Wi-Fi; the original IC-7300 has none). Remote: connect to a CivTcpServer over TCP (e.g. a Pi running --headless-server, possibly over 44Net/AMPRNet). Takes effect after an app restart."
                            Foreground="{DynamicResource ThemeSubtext}" FontSize="10" TextWrapping="Wrap"/>
 
                 <TextBlock Text="Serial Port (Serial mode)" Foreground="{DynamicResource ThemeSubtext}" FontSize="11" Margin="0,8,0,0"/>
@@ -139,6 +139,17 @@
                     <Button Grid.Column="1" Content="Refresh" Command="{Binding RefreshPortsCommand}"
                             Margin="6,0,0,0"/>
                 </Grid>
+
+                <TextBlock Text="Radio Address (Network mode)" Foreground="{DynamicResource ThemeSubtext}" FontSize="11" Margin="0,8,0,0"/>
+                <TextBox Text="{Binding IcomLanHost}" PlaceholderText="The radio's IP address, e.g. 192.168.1.50"/>
+                <TextBlock Text="Control Port" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
+                <NumericUpDown Value="{Binding IcomLanControlPort}" Minimum="1" Maximum="65535"/>
+                <TextBlock Text="Network User Name" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
+                <TextBox Text="{Binding IcomLanUser}" PlaceholderText="The Network User1 ID set on the radio"/>
+                <TextBlock Text="Network Password" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
+                <TextBox Text="{Binding IcomLanPassword}" PasswordChar="*"/>
+                <TextBlock Text="The radio's own network login (Network User1), not your Wi-Fi password. Only one program can be connected to the radio's network port at a time, so close RS-BA1 or wfview first. Network audio is not carried yet; radio control, meters and the scope are. Not yet tested on a real radio."
+                           Foreground="{DynamicResource ThemeSubtext}" FontSize="10" TextWrapping="Wrap"/>
 
                 <TextBlock Text="Remote Host (Remote mode)" Foreground="{DynamicResource ThemeSubtext}" FontSize="11" Margin="0,8,0,0"/>
                 <TextBox Text="{Binding RemoteHost}" PlaceholderText="44.xx.xx.xx or hostname"/>

@@ -3,8 +3,8 @@
   "title": "Getting Connected",
   "subtitle": "Making sure IcomRigControl is really talking to your radio — or exploring safely in Demo mode.",
   "in_this_chapter": [
-    "The three connection modes",
-    "Serial and Remote in detail",
+    "The four connection modes",
+    "Serial, Network and Remote in detail",
     "Exploring in Demo mode",
     "How to tell you're connected",
     "A two-way control test",
@@ -14,16 +14,17 @@
     "Troubleshooting"
   ],
   "blocks": [
-    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "IcomRigControl connects one of three ways, chosen in Settings: **Demo** (no radio, a safe simulator), **Serial** (a radio on this computer's USB), or **Remote** (a radio on another computer over the network). You'll know it's working when the big frequency readout shows your radio's real frequency and follows the dial. First-time cabling and setup are in the Installation Guide; this chapter is about confirming the connection and finding your way around it."}},
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "IcomRigControl connects one of four ways, chosen in Settings: **Demo** (no radio, a safe simulator), **Serial** (a radio on this computer's USB), **Network** (straight to the radio's own network port — the IC-7300MK2's Ethernet jack or the IC-705's Wi-Fi), or **Remote** (a radio on another computer over the network). You'll know it's working when the big frequency readout shows your radio's real frequency and follows the dial. First-time cabling and setup are in the Installation Guide; this chapter is about confirming the connection and finding your way around it."}},
 
-    {"h1": "The Three Connection Modes"},
-    {"p": "How IcomRigControl reaches the radio is set once, in **Settings → Radio Connection**, by the **Connection Mode** dropdown. There are three choices:"},
+    {"h1": "The Four Connection Modes"},
+    {"p": "How IcomRigControl reaches the radio is set once, in **Settings → Radio Connection**, by the **Connection Mode** dropdown. There are four choices:"},
     {"table": {
       "headers": ["Mode", "What it means", "When to use it"],
       "widths": [1.1, 2.9, 2.5],
       "rows": [
         ["Demo", "A built-in simulator — no radio, no cable.", "Learning the program; following this manual before your radio is set up."],
         ["Serial", "A radio connected to this computer by USB cable.", "The normal case: your radio is plugged into this computer."],
+        ["Network", "The radio's own network port, reached directly — no computer at the radio. The IC-7300MK2 uses its Ethernet (RJ45) jack; the IC-705 uses its Wi-Fi.", "An IC-7300MK2 or IC-705 on your home network, the way Icom's RS-BA1 program connects. (The original IC-7300 has no network port.)"],
         ["Remote", "A radio on another computer, reached over the network.", "Operating a radio that lives elsewhere (e.g. a Raspberry Pi at the antenna)."]
       ]
     }},
@@ -31,9 +32,12 @@
 
     {"h2": "Serial mode — a radio on this computer"},
     {"p": "**Serial** is the everyday case: your radio is plugged into this computer with a USB cable. In this mode you also tell IcomRigControl which **Serial Port** the radio appears on (a name like `COM3` on Windows or `/dev/tty.usbserial-XXXX` on a Mac) and which **Radio Model** you have (IC-7300, IC-7300MK2, or IC-705). The program then opens that port at startup and controls the radio directly. This is the mode to use whenever the radio and the computer are in the same place."},
+    {"h2": "Network mode — straight to the radio's own network port"},
+    {"p": "**Network** talks to the radio over its *own* network connection, with no computer at the radio at all. The IC-7300MK2 has an Ethernet jack (an RJ45 socket, the same kind of plug as a home router uses) on its back panel, and the IC-705 has built-in Wi-Fi. In this mode you give IcomRigControl the radio's **network address** (its IP address, such as 192.168.1.50) and the **network user name and password you set on the radio itself**. This is the same kind of connection Icom's own RS-BA1 remote program makes. The chapter *Operating Over the Network* walks through it step by step."},
+    {"callout": {"kind": "important", "label": "Network mode carries radio control today, not audio yet.", "text": "In this version, Network mode carries everything you control and see — frequency, mode, meters, the scope, logging — but not the radio's sound. Keep the USB cable connected (or listen to the radio's speaker) for the audio features until a later version adds network audio. Network mode has not yet been tried on a real radio, so treat it as a first trial."}},
     {"h2": "Remote mode — a radio somewhere else"},
     {"p": "**Remote** is for operating a radio that lives on a *different* computer — classically a small Raspberry Pi sitting at the antenna, which you reach over your home network or a Virtual Private Network (VPN). In this mode you give IcomRigControl the server's **Remote Host** (its address), **Remote Port**, and a shared **Remote Auth Token** (a password), instead of a serial port. Everything you do then travels over the network to the radio. Setting up the server end is covered in the Installation Guide; once it's running, Remote mode operates exactly like a local radio, just with a little network delay."},
-    {"callout": {"kind": "note", "label": "Demo needs nothing; Serial needs a port; Remote needs an address.", "text": "The three modes differ only in *what* IcomRigControl opens at startup: Demo opens nothing (it simulates), Serial opens a COM/tty port, and Remote opens a network connection. Everything above that — the dashboard, logging, the scope, the decoders — is identical."}},
+    {"callout": {"kind": "note", "label": "Demo needs nothing; Serial needs a port; Network and Remote need an address.", "text": "The four modes differ only in *what* IcomRigControl opens at startup: Demo opens nothing (it simulates), Serial opens a COM/tty port, Network logs in to the radio's own network port, and Remote opens a network connection to another computer. Everything above that — the dashboard, logging, the scope, the decoders — is identical."}},
 
     {"h1": "Exploring in Demo Mode"},
     {"p": "Out of the box, IcomRigControl is in **Demo** mode. It invents a frequency, meters, and a moving waterfall so you can click through every window and learn the layout with no radio attached. Nothing in Demo mode touches real hardware or transmits. It is the ideal companion while you read this manual."},
@@ -89,6 +93,7 @@
       "**\"The status line says Connection failed.\"** The program can't reach the radio. Confirm the right **Serial Port** and **Radio Model** are chosen, the radio is on, and (for a real radio) its CI-V settings match — see the Installation Guide.",
       "**\"I changed the radio model but nothing changed.\"** Close and reopen the program; the model only takes effect on restart.",
       "**\"It connected yesterday but not today.\"** On Windows a different USB socket can change the port name; reopen Settings, re-pick the port, Save, and restart. Using the same socket each time keeps it stable.",
+      "**\"Network mode says the radio did not answer.\"** Check the radio's address, that the radio's network control setting is on (on the IC-705 it only takes effect after the radio is turned off and on), and that no other program — RS-BA1 or wfview — is already connected to it. See *Operating Over the Network*.",
       "**\"Everything reads zero on a remote radio.\"** Confirm the remote server is running and the host, port, and token match — see the Installation Guide's network chapter.",
       "**\"The frequency connects but the mode is wrong or won't change.\"** Confirm you picked the correct **Radio Model** — a mismatched model can misread the radio. Restart after changing it.",
       "**\"On Linux/macOS it says permission denied opening the port.\"** Your user isn't allowed to open serial ports yet. Add yourself to the `dialout` group (Linux) and log out and back in — the Installation Guide's USB chapter has the exact command.",

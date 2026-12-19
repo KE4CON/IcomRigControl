@@ -28,7 +28,7 @@ public class SettingsSecretsTests
         {
             "RemoteAuthToken", "SecondRadioRemoteAuthToken", "WebRemoteToken", "MqttPassword",
             "QrzPassword", "HamQthPassword", "CloudlogApiKey", "ClubLogPassword", "ClubLogApiKey",
-            "QrzLogbookApiKey", "EqslPassword",
+            "QrzLogbookApiKey", "EqslPassword", "IcomLanPassword",
         };
         Assert.Equal(expected.OrderBy(n => n), SettingsService.SecretNames.OrderBy(n => n));
     }
@@ -59,6 +59,41 @@ public class SettingsSecretsTests
             Assert.Equal("qrz-pass", loaded.QrzPassword);
             Assert.Equal("k7dm-x3qa-9fwe", loaded.WebRemoteToken);
         });
+    }
+
+    [Fact]
+    public void NetworkMode_RadioLoginPasswordGoesToSecrets_AddressAndUserStayInSettings()
+    {
+        InTempDir(dir =>
+        {
+            var service = new SettingsService(Path.Combine(dir, "settings.json"));
+            service.Save(new AppSettings
+            {
+                ConnectionMode = "Network", IcomLanHost = "192.168.1.50", IcomLanControlPort = 50011,
+                IcomLanUser = "ke4con", IcomLanPassword = "radio-pass-123",
+            });
+
+            string settingsText = File.ReadAllText(Path.Combine(dir, "settings.json"));
+            Assert.Contains("192.168.1.50", settingsText);
+            Assert.Contains("ke4con", settingsText);
+            Assert.DoesNotContain("radio-pass-123", settingsText);
+            Assert.Contains("radio-pass-123", File.ReadAllText(service.SecretsPath));
+
+            var loaded = service.Load();
+            Assert.Equal("Network", loaded.ConnectionMode);
+            Assert.Equal(50011, loaded.IcomLanControlPort);
+            Assert.Equal("radio-pass-123", loaded.IcomLanPassword);
+        });
+    }
+
+    [Fact]
+    public void NetworkMode_Defaults_AreTheRadiosDefaultControlPortAndEmptyLogin()
+    {
+        var s = new AppSettings();
+        Assert.Equal(50001, s.IcomLanControlPort);   // IC-705 Advanced Manual: Control Port (UDP) default
+        Assert.Equal("", s.IcomLanHost);
+        Assert.Equal("", s.IcomLanUser);
+        Assert.Equal("", s.IcomLanPassword);
     }
 
     [Fact]

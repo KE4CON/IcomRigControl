@@ -44,8 +44,12 @@
       "widths": [1.8, 4.7],
       "rows": [
         ["Radio Model", "IC-7300, IC-7300MK2, or IC-705 — picks the correct CI-V address (0x94, 0xB6, 0xA4). Takes effect after an app restart."],
-        ["Connection Mode", "Demo (no hardware), Serial (local USB radio), or Remote (connect over the network to a headless server)."],
+        ["Connection Mode", "Demo (no hardware), Serial (local USB radio), Network (the radio's own Ethernet or Wi-Fi port — IC-7300MK2 or IC-705), or Remote (connect over the network to a headless server). Takes effect after an app restart."],
         ["Serial Port", "For Serial mode: the radio's port. Pick from the list or type it (COM3 on Windows, /dev/tty.usbserial-… on macOS/Linux). Refresh re-scans."],
+        ["Radio Address (Network mode)", "For Network mode: the radio's own IP address, e.g. 192.168.1.50 (shown in the radio's network settings)."],
+        ["Control Port", "For Network mode: the radio's control port, 50001 unless you changed it on the radio."],
+        ["Network User Name", "For Network mode: the radio's Network User1 ID, exactly as set on the radio."],
+        ["Network Password", "For Network mode: the radio's Network User1 password, shown masked and kept in the private secrets file. Not your Wi-Fi password."],
         ["Remote Host", "For Remote mode: the server's address — an IP (e.g. 192.168.1.50), a hostname, or a 44.x.x.x (44Net) address."],
         ["Remote Port", "For Remote mode: the server's control port (e.g. 7300). Must match the server."],
         ["Remote Auth Token", "For Remote mode: the shared secret, shown masked. Must match the server's token exactly."]

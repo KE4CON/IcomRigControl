@@ -207,6 +207,9 @@ public class Transceiver : IAsyncDisposable
     /// label a per-radio panel and lets RadioManager tell the two radios apart.
     public RadioModel Model { get; }
 
+    /// The CI-V address this Transceiver talks to (from <see cref="Model"/>).
+    public byte RadioAddress => _radioAddress;
+
     public Transceiver(ICivTransport transport, RadioModel model)
     {
         _transport = transport;

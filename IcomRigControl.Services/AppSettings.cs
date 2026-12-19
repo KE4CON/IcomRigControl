@@ -110,6 +110,17 @@ public class AppSettings
     public int RemotePort { get; set; } = 7300;
     [Secret] public string RemoteAuthToken { get; set; } = "";
 
+    // ── Network (Icom LAN): the radio's own network port (decision F) ────
+    // "Network" connection mode: reach an IC-7300MK2 (Ethernet jack) or IC-705
+    // (Wi-Fi) directly with Icom's network protocol, the one RS-BA1 uses, with no
+    // computer at the radio. The user name and password are the radio's own
+    // "Network User1" entries (MENU › SET › Network). 50001 is the radio's default
+    // control port. The original IC-7300 has no network port.
+    public string IcomLanHost { get; set; } = "";
+    public int IcomLanControlPort { get; set; } = 50001;
+    public string IcomLanUser { get; set; } = "";
+    [Secret] public string IcomLanPassword { get; set; } = "";
+
     // ── Second radio (two-radio simultaneous, Wave 6c) ───────────────────
     // Off by default, so single-radio stations and every existing behavior are
     // completely unchanged. When enabled, a second Transceiver is connected and

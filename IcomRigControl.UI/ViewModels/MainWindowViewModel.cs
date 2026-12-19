@@ -8,6 +8,7 @@ using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using IcomRigControl.CivEngine;
+using IcomRigControl.CivEngine.IcomLan;
 using IcomRigControl.RigModel;
 using IcomRigControl.Services;
 using IcomRigControl.UI.Demo;
@@ -134,6 +135,12 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
                 new SerialCivTransport(settings.SerialPortName),
             "Remote" when !string.IsNullOrWhiteSpace(settings.RemoteHost) =>
                 new TcpCivTransport(settings.RemoteHost, settings.RemotePort, settings.RemoteAuthToken),
+            // Network (Icom LAN, decision F): the radio's own Ethernet / Wi-Fi port,
+            // Icom's RS-BA1 protocol, no computer at the radio.
+            "Network" when !string.IsNullOrWhiteSpace(settings.IcomLanHost)
+                        && !string.IsNullOrEmpty(settings.IcomLanUser) =>
+                _lanTransport = new IcomLanTransport(settings.IcomLanHost, settings.IcomLanUser,
+                    settings.IcomLanPassword, settings.IcomLanControlPort),
             _ => new DemoCivTransport()
         };
 
@@ -192,7 +199,34 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
         _transmitInhibited = settings.TransmitInhibited;
         _radios.UserTransmitInhibited = settings.TransmitInhibited;
 
+        WireNetworkStatus();
         _ = ConnectAndMaybeSetClockAsync();
+    }
+
+    /// Set only in Network (Icom LAN) mode, so its progress and problems can be shown.
+    private IcomLanTransport? _lanTransport;
+
+    /// Network mode: show the connection's own progress and problems (login, radio
+    /// found, link lost) on the panel status line. They arrive on network threads.
+    private void WireNetworkStatus()
+    {
+        if (_lanTransport == null) return;
+        _lanTransport.StatusChanged += (_, message) =>
+            Dispatcher.UIThread.Post(() => Panel.StatusMessage = message);
+        _lanTransport.ConnectionLost += (_, why) =>
+            Dispatcher.UIThread.Post(() => Panel.StatusMessage = "Network connection lost: " + why);
+    }
+
+    /// Network mode: the radio says which CI-V address it uses. If that is not the
+    /// address of the model chosen in Settings, commands would go unanswered, so say so.
+    private void CheckNetworkRadioAddress()
+    {
+        if (_lanTransport?.RadioCivAddress is not byte reported) return;
+        if (reported == _transceiver.RadioAddress) return;
+        Panel.StatusMessage =
+            $"The radio on the network ({_lanTransport.RadioName}) uses CI-V address {reported:X2}h, " +
+            $"but Settings is set for a radio at {_transceiver.RadioAddress:X2}h. " +
+            "Pick the matching Radio Model in Settings, or check the radio's CI-V Address menu.";
     }
 
     /// Connect the radio, then — if the operator enabled "set clock automatically when the
@@ -202,6 +236,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     private async Task ConnectAndMaybeSetClockAsync()
     {
         await Panel.ConnectAsync();
+        CheckNetworkRadioAddress();
 
         var settings = _settingsService.Load();
         if (!settings.ClockAutoSetOnConnect || !_transceiver.IsConnected) return;
@@ -496,6 +531,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
             var activeIntegrations = new List<string>();
             if (settings.ConnectionMode == "Remote") activeIntegrations.Add($"Remote radio ({settings.RemoteHost}:{settings.RemotePort})");
             if (settings.ConnectionMode == "Serial") activeIntegrations.Add($"Serial radio ({settings.SerialPortName})");
+            if (settings.ConnectionMode == "Network") activeIntegrations.Add($"Network radio ({settings.IcomLanHost}, Icom LAN)");
             if (settings.N1mmSendEnabled) activeIntegrations.Add("N1MM send");
             if (settings.N1mmReceiveEnabled) activeIntegrations.Add("N1MM receive");
             if (settings.ContactBroadcastEnabled) activeIntegrations.Add("QSO broadcast");
@@ -1189,4 +1225,4 @@ public record WaterfallAxisLabelViewModel(string Text);
 
 /// A selectable spectrum-scope span: the full display width in Hz plus a display
 /// label (e.g. 50000 -> "50 kHz").
-public record ScopeSpanOption(long Hz, string Label);
+public record ScopeSpanOption(long Hz, string Label);

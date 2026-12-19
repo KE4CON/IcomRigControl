@@ -85,7 +85,7 @@ public partial class SettingsViewModel : ViewModelBase
     [ObservableProperty]
     private string _connectionMode = "Demo";
 
-    public List<string> AvailableConnectionModes { get; } = new() { "Demo", "Serial", "Remote" };
+    public List<string> AvailableConnectionModes { get; } = new() { "Demo", "Serial", "Network", "Remote" };
 
     [ObservableProperty]
     private string _serialPortName = "";
@@ -109,6 +109,19 @@ public partial class SettingsViewModel : ViewModelBase
 
     [ObservableProperty]
     private string _remoteAuthToken = "";
+
+    // Network (Icom LAN) mode — the radio's own Ethernet / Wi-Fi port.
+    [ObservableProperty]
+    private string _icomLanHost = "";
+
+    [ObservableProperty]
+    private int _icomLanControlPort = 50001;
+
+    [ObservableProperty]
+    private string _icomLanUser = "";
+
+    [ObservableProperty]
+    private string _icomLanPassword = "";
 
     // ── SWR protection (rig-saver) ───────────────────────────────────────
     [ObservableProperty]
@@ -292,6 +305,10 @@ public partial class SettingsViewModel : ViewModelBase
         RemoteHost = settings.RemoteHost;
         RemotePort = settings.RemotePort;
         RemoteAuthToken = settings.RemoteAuthToken;
+        IcomLanHost = settings.IcomLanHost;
+        IcomLanControlPort = settings.IcomLanControlPort;
+        IcomLanUser = settings.IcomLanUser;
+        IcomLanPassword = settings.IcomLanPassword;
         SwrGuardEnabled = settings.SwrGuardEnabled;
         SwrGuardThreshold = settings.SwrGuardThreshold;
         VoiceAnnounceFrequency = settings.VoiceAnnounceFrequency;
@@ -383,6 +400,10 @@ public partial class SettingsViewModel : ViewModelBase
             settings.RemoteHost = RemoteHost;
             settings.RemotePort = RemotePort;
             settings.RemoteAuthToken = RemoteAuthToken;
+            settings.IcomLanHost = IcomLanHost.Trim();
+            settings.IcomLanControlPort = IcomLanControlPort;
+            settings.IcomLanUser = IcomLanUser;
+            settings.IcomLanPassword = IcomLanPassword;
 
             settings.AprsCallsign = AprsCallsign;
             settings.AprsSsid = AprsSsid;

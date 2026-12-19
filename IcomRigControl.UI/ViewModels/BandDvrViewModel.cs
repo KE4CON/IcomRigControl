@@ -65,8 +65,8 @@ public partial class BandDvrViewModel : ViewModelBase, IDisposable
         if (_recorder.IsCapturing) { IsMonitoring = true; return; }
         try
         {
-            string? device = _settingsService.Load().RemoteAudioCaptureDevice;
-            _recorder.Start(string.IsNullOrWhiteSpace(device) ? null : device);
+            var settings = _settingsService.Load();
+            _recorder.Start(AudioDevices.RadioAudioDevice(settings, settings.RemoteAudioCaptureDevice));
             IsMonitoring = true;
             Status = "Monitoring. Replay the last minute, record, and per-QSO audio are all live.";
         }

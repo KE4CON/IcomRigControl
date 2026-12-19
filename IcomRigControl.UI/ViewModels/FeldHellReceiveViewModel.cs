@@ -57,8 +57,7 @@ public partial class FeldHellReceiveViewModel : ViewModelBase, IAsyncDisposable
             var settings = _settingsService.Load();
             settings.FeldHellCenterHz = CenterHz;           // load-then-modify: preserve other fields
             _settingsService.Save(settings);
-            string? device = string.IsNullOrWhiteSpace(settings.RemoteAudioCaptureDevice)
-                ? null : settings.RemoteAudioCaptureDevice;
+            string? device = AudioDevices.RadioAudioDevice(settings, settings.RemoteAudioCaptureDevice);
 
             _columns.Clear();
             _accum.Clear();

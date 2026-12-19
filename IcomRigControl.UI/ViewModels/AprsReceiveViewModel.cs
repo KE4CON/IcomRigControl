@@ -57,10 +57,11 @@ public partial class AprsReceiveViewModel : ViewModelBase, IAsyncDisposable
         if (_rxService is not null) return;
         try
         {
-            string? device = _settingsService.Load().RemoteAudioCaptureDevice;
+            var settings = _settingsService.Load();
+            string? device = AudioDevices.RadioAudioDevice(settings, settings.RemoteAudioCaptureDevice);
             _rxService = new AprsReceiveService(AudioDevices.CreateCapture(), AfskProfile.Hf300Baud);
             _rxService.PacketReceived += OnPacketReceived;
-            _rxService.Start(string.IsNullOrWhiteSpace(device) ? null : device);
+            _rxService.Start(device);
             IsReceiving = true;
             Status = "Receiving HF APRS. Decoded stations appear below.";
         }

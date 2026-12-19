@@ -340,6 +340,33 @@ public static class IcomLanPackets
         public bool BadCredentials => Error == ErrorBadCredentials;
     }
 
+    // Audio data packet (community: wfview audio_packet in packettypes.h + icomudpaudio.cpp;
+    // kappanhang audiostream.go — both agree). A 0x18-byte header (the usual 16 bytes,
+    // then ident u16 @0x10, send-seq u16 @0x12, unused u16 @0x14, data length u16 BE @0x16),
+    // then the samples from 0x18. wfview takes any packet of type != retransmit and at
+    // least 0x20 bytes; kappanhang (48 kHz PCM) sees only 0x244 and 0x56C sizes.
+    public const int AudioHeaderSize = 0x18;
+    private const int AudioMinPacket = 0x20;
+
+    /// <summary>
+    /// Reads the samples of one receive-audio packet sent with codec 0x04 (16-bit PCM,
+    /// one channel). Both sources treat those samples as little-endian signed 16-bit
+    /// (wfview toQAudioFormat: LittleEndian; kappanhang: pulse SAMPLE_S16LE). Returns
+    /// false for anything that is not an audio data packet.
+    /// </summary>
+    public static bool TryParseAudioPcm16(ReadOnlySpan<byte> p, out short[] samples)
+    {
+        samples = Array.Empty<short>();
+        if (p.Length < AudioMinPacket || !TryReadHeader(p, out var h)) return false;
+        if (h.Type == TypeRetransmit) return false;
+        var data = p[AudioHeaderSize..];
+        int count = data.Length / 2;
+        samples = new short[count];
+        for (int i = 0; i < count; i++)
+            samples[i] = BinaryPrimitives.ReadInt16LittleEndian(data.Slice(i * 2, 2));
+        return true;
+    }
+
     public static bool TryParseLoginResponse(ReadOnlySpan<byte> p, out LoginResponse r)
     {
         r = default;
@@ -437,9 +464,9 @@ public static class IcomLanPackets
     }
 }
 
-/// What audio the stream request asks the radio for. In this first step the
-/// transport asks for receive audio only (16-bit PCM) and discards it; the
-/// network-audio step will consume it.
+/// What audio the stream request asks the radio for. The transport asks for receive
+/// audio only (16-bit PCM, 48 kHz, codec 0x04 — the rate and codec both community
+/// sources use); transmit audio is not built yet.
 public sealed record StreamAudioRequest(
     bool RxEnable = true,
     bool TxEnable = false,

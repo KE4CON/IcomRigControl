@@ -89,8 +89,7 @@ public partial class PskDecodeViewModel : ViewModelBase, IAsyncDisposable
             settings.PskQpsk = IsQpsk(SelectedSpeed);
             _settingsService.Save(settings);
 
-            string? device = string.IsNullOrWhiteSpace(settings.RemoteAudioCaptureDevice)
-                ? null : settings.RemoteAudioCaptureDevice;
+            string? device = AudioDevices.RadioAudioDevice(settings, settings.RemoteAudioCaptureDevice);
 
             _service = new PskDecodeService(AudioDevices.CreateCapture(), BuildProfile());
             _service.TextDecoded += OnTextDecoded;

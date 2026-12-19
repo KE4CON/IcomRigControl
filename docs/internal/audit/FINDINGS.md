@@ -37,6 +37,24 @@ None yet.
 
 ## Sessions
 
+### 2026-12-19 — Receive audio over the Icom network connection (decision F, part 3a)
+
+Read the audio packet from wfview (`include/packettypes.h` audio_packet, `src/radio/icomudpaudio.cpp`
+dataReceived, `include/audioconverter.h` toQAudioFormat, `src/radio/icomudphandler.cpp`) and kappanhang
+(`audiostream.go`, `audio-linux.go`, `controlstream.go`).
+- ☑ Packet layout agrees: 16-byte header, ident @0x10, send-seq @0x12, data length (big-endian) @0x16,
+  samples from 0x18 (wfview `r.mid(0x18)`, kappanhang `r[24:]`). wfview takes any non-retransmit packet of
+  0x20+ bytes; kappanhang sees only 0x244/0x56C at 48 kHz. — `IcomLanPacketsTests.Audio_*` (4)
+- ☑ Codec 0x04 = 16-bit PCM mono, little-endian (wfview toQAudioFormat LittleEndian; kappanhang
+  SAMPLE_S16LE), 48 kHz in both. — `IcomLanPacketsTests.Audio_ByteOrder_IsLittleEndian`
+- ☑ Audio reaches the program as samples; a resent duplicate is passed on once.
+  — `IcomLanTransportTests.ReceiveAudio_*` (2)
+- ☑ 48 kHz is converted to each feature's rate without false tones (63-tap low-pass before decimation),
+  with no seams between blocks; the network audio is an input in every list in Network mode and the
+  default for radio-listening features there. — `NetworkRadioAudioTests` (15)
+- ☐ Not covered: a real radio; audio level and latency; packet loss on Wi-Fi (kappanhang counts lost
+  packets, we just play what arrives); transmit audio (part 3b); the headless server in Network mode.
+
 ### 2026-12-18 — Icom network protocol, grounding for the network connection (decision F, part 1)
 
 Read the protocol from wfview (gitlab.com/eliggett/wfview, `include/packettypes.h`,

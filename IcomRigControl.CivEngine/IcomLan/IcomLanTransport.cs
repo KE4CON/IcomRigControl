@@ -21,8 +21,8 @@ namespace IcomRigControl.CivEngine.IcomLan;
 ///  4. Ask it to open the CI-V and audio streams toward our two local ports;
 ///     it answers with its own CI-V and audio ports (normally 50002 / 50003).
 ///  5. CI-V stream: handshake, "open", then CI-V frames each way.
-///  6. Audio stream: handshake only, for now. Its packets are discarded until the
-///     network-audio step consumes them.
+///  6. Audio stream: receive audio (16-bit PCM, 48 kHz) raised as AudioReceived.
+///     Sending audio to the radio (transmit) is not built yet.
 ///
 /// Nothing on the background loops throws: problems arrive on
 /// <see cref="StatusChanged"/> and, if the link is gone, <see cref="ConnectionLost"/>.
@@ -67,8 +67,12 @@ public sealed class IcomLanTransport : ICivTransport
     public event EventHandler<string>? StatusChanged;
     /// The network link is gone (radio closed it, stopped answering, or refused the token).
     public event EventHandler<string>? ConnectionLost;
-    /// Raw audio-stream packets (header included). Unused until the network-audio step.
+    /// Raw audio-stream packets (header included).
     public event EventHandler<byte[]>? AudioPacketReceived;
+    /// Receive audio from the radio: 16-bit mono samples at <see cref="AudioSampleRateHz"/>.
+    public event EventHandler<short[]>? AudioReceived;
+    /// The receive-audio sample rate asked of the radio (48 kHz unless changed).
+    public int AudioSampleRateHz => _audio.RxSampleRate;
 
     /// What the radio reported about itself after login.
     public string? RadioName { get; private set; }
@@ -88,6 +92,14 @@ public sealed class IcomLanTransport : ICivTransport
         _controlPort = controlPort;
         _computerName = computerName.Length > ComputerNameMaxLength ? computerName[..ComputerNameMaxLength] : computerName;
         _audio = audio ?? new StreamAudioRequest();
+    }
+
+    private void OnAudioPacket(object? sender, byte[] p)
+    {
+        AudioPacketReceived?.Invoke(this, p);
+        if (AudioReceived == null || _audio.RxCodec != CodecPcm16Mono) return;
+        if (TryParseAudioPcm16(p, out var samples) && samples.Length > 0)
+            AudioReceived.Invoke(this, samples);
     }
 
     public async Task OpenAsync(CancellationToken ct = default)
@@ -158,8 +170,8 @@ public sealed class IcomLanTransport : ICivTransport
         await _civ.ConnectAsync(radioIp, status.CivPort, StepTimeout, ct);
         await SendCivOpenAsync();
 
-        // 6. Audio stream (handshake only for now). A failure here must not cost the CI-V link.
-        _audioStream.PacketReceived += (_, p) => AudioPacketReceived?.Invoke(this, p);
+        // 6. Audio stream. A failure here must not cost the CI-V link.
+        _audioStream.PacketReceived += OnAudioPacket;
         _audioStream.Error += OnStreamError;
         try
         {

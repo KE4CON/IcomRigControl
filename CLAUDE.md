@@ -10,7 +10,8 @@ A4h) — all three IMPLEMENTED. The IC-7300MK2 is UNTESTED until Jim's own MK2 a
 scope/logging); its meter-scaling shares the IC-7300 decoder and is pending byte-for-byte
 confirmation against the real IC-705. See "IC-705 Support Research" in docs/internal/planning/BUILD_HISTORY.md.
 Connection: USB serial (local) or TCP/network mode (remote, Phase 9) — COMPLETE. Icom's own network
-protocol (RS-BA1-style, the IC-7300MK2's RJ45 and the IC-705's Wi-Fi) — IN PROGRESS, decision F.
+protocol (RS-BA1-style, the IC-7300MK2's RJ45 and the IC-705's Wi-Fi) — IN PROGRESS, decision F: engine
+(#183), Settings choice (#184) and receive audio (part 3a) built; transmit audio (3b) and the hardware session next.
 ## KE4CON Engineering Standard (applies to this project)
 This project follows the **KE4CON Engineering Standard** — the copy in `standards/` (version in
 `standards/VERSION`; source: github.com/KE4CON/Engineering-Standards). It is part of these
@@ -477,7 +478,8 @@ Each is stated in full in its BUILD_HISTORY.md entry; this list exists so none i
   IC-705 (Wi-Fi). Two bytes where the community sources disagree: the CI-V "open" magic (wfview 0x04,
   kappanhang 0x05 — we send 0x04) and the token packet's 0x24 field (wfview 07 98, kappanhang 00 00 — we
   send 07 98). Also: the order the session ids are written (opaque to the radio in both sources), and that
-  CI-V power-on (18 01) works over the network with the radio in standby.
+  CI-V power-on (18 01) works over the network with the radio in standby. Receive audio (part 3a): that the
+  radios send 48 kHz 16-bit PCM (codec 0x04) when asked, its level, and how it holds up on Wi-Fi.
 - PSK31: real off-air signals.
 A full Verified / Unverified list (standard P5) is still to be written with the owner — see the findings
 ledger.

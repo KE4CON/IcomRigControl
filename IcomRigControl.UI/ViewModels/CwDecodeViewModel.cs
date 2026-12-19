@@ -55,8 +55,7 @@ public partial class CwDecodeViewModel : ViewModelBase, IAsyncDisposable
             settings.CwAutoFilterNumber = CwAutoFilterNumber;
             _settingsService.Save(settings);
 
-            string? device = string.IsNullOrWhiteSpace(settings.RemoteAudioCaptureDevice)
-                ? null : settings.RemoteAudioCaptureDevice;
+            string? device = AudioDevices.RadioAudioDevice(settings, settings.RemoteAudioCaptureDevice);
 
             _service = new CwDecodeService(AudioDevices.CreateCapture(), PitchHz);
             _service.TextDecoded += OnTextDecoded;

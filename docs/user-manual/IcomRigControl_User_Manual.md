@@ -451,7 +451,7 @@ How IcomRigControl reaches the radio is set once, in **Settings → Radio Connec
 
 **Network** talks to the radio over its *own* network connection, with no computer at the radio at all. The IC-7300MK2 has an Ethernet jack (an RJ45 socket, the same kind of plug as a home router uses) on its back panel, and the IC-705 has built-in Wi-Fi. In this mode you give IcomRigControl the radio's **network address** (its IP address, such as 192.168.1.50) and the **network user name and password you set on the radio itself**. This is the same kind of connection Icom's own RS-BA1 remote program makes. The chapter *Operating Over the Network* walks through it step by step.
 
-> **Network mode carries radio control today, not audio yet.** — In this version, Network mode carries everything you control and see — frequency, mode, meters, the scope, logging — but not the radio's sound. Keep the USB cable connected (or listen to the radio's speaker) for the audio features until a later version adds network audio. Network mode has not yet been tried on a real radio, so treat it as a first trial.
+> **Network mode carries control and receive audio today, not transmit audio yet.** — In this version, Network mode carries everything you control and see — frequency, mode, meters, the scope, logging — and the radio's receive audio, so the decoders, the Band DVR and the RX Audio window can listen to the radio over the network. Your microphone and the digital-mode transmitters do not go over the network yet: keep the USB cable for transmit audio until a later version adds it. Network mode has not yet been tried on a real radio, so treat it as a first trial.
 
 
 ### Remote mode — a radio somewhere else
@@ -1095,6 +1095,7 @@ Before you start, tell the window where the radio's received audio is coming in.
 1. Find the **Radio audio input** dropdown near the top.
 2. If you have more than one input device, pick the one that is your radio's audio (its name usually includes the radio's name or 'USB Audio CODEC').
 3. If you only have one input, you can leave it on **System default input** and it will work.
+4. If the radio is connected in **Network** mode (the IC-7300MK2's Ethernet jack or the IC-705's Wi-Fi), there is no USB sound device: leave the input on the default, or pick **Radio over the network (Network mode)**. The radio's receive audio then comes over the network connection.
 
 Then click **Start**. The status line at the bottom changes to say it is listening, and you should hear the radio's receive audio from your computer, now shaped by whatever the sliders and notch are set to. Click **Stop** to end the monitor.
 
@@ -6710,7 +6711,7 @@ The next chapter covers operating over the network with the remote CI-V control 
 
 *Running a full IcomRigControl against a radio that lives on another computer — the remote CI-V control link.*
 
-> **In a nutshell** — IcomRigControl can control a radio that's attached to a different computer. The computer at the radio runs the **headless server** (`--headless-server`), which shares the radio over the network; your computer sets **Connection Mode** to **Remote** in Settings, enters the server's **host**, **port**, and **auth token**, and then operates as if the radio were local. This is the control (CI-V) link; pair it with remote audio (an earlier chapter) to also hear and talk. It's ideal for a Raspberry Pi sitting silently at the radio. An IC-7300MK2 or IC-705 can skip the computer at the radio entirely: **Network** mode logs in to the radio's own Ethernet or Wi-Fi port (see the section near the end).
+> **In a nutshell** — IcomRigControl can control a radio that's attached to a different computer. The computer at the radio runs the **headless server** (`--headless-server`), which shares the radio over the network; your computer sets **Connection Mode** to **Remote** in Settings, enters the server's **host**, **port**, and **auth token**, and then operates as if the radio were local. This is the control (CI-V) link; pair it with remote audio (an earlier chapter) to also hear and talk. It's ideal for a Raspberry Pi sitting silently at the radio. An IC-7300MK2 or IC-705 can skip the computer at the radio entirely: **Network** mode logs in to the radio's own Ethernet or Wi-Fi port, and carries its control and receive audio (see the section near the end).
 
 
 ## What This Is
@@ -6833,7 +6834,7 @@ The intended deployment is a Raspberry Pi (a Pi 4 or 5, 2 GB minimum) sitting at
 
 The IC-7300MK2 and the IC-705 can be reached over the network **with no computer at the radio at all**. The IC-7300MK2 has an Ethernet jack on its back panel (labeled LAN — a Local Area Network socket, the RJ45 kind that a home router uses); the IC-705 has built-in Wi-Fi. Icom's own remote program, RS-BA1, uses this port. IcomRigControl's **Network** connection mode logs in to the same port the same way, so you can run the full program on any computer on your home network and control the radio directly. (The original IC-7300 has no network port; use Serial, or Remote with a small computer at the radio.)
 
-> **What works in this version — and what is still being tested.** — Network mode carries radio control (CI-V, Icom's radio-control language): frequency, mode, the meters, the scope and waterfall, logging, and the radio-control drawer. It does **not** carry the radio's audio yet, so the decoders, the Band DVR, and remote audio still need the USB cable (or the radio's speaker) for sound; network audio is coming in a later version. Network mode has **not yet been tried on a real radio**. It was built from two open-source programs that already talk to these radios (see Licenses & Credits), but until it has been tested, treat it as a trial and keep USB as your backup.
+> **What works in this version — and what is still being tested.** — Network mode carries radio control (CI-V, Icom's radio-control language): frequency, mode, the meters, the scope and waterfall, logging, and the radio-control drawer. It also carries the radio's **receive audio** (what you hear): the decoders, the Band DVR, the RX Audio window and the phone web remote can listen to the radio over the network, with no USB cable. **Transmit audio** (your microphone to the radio) is not carried yet, so voice and the digital-mode transmitters still need the USB cable for now; that comes in a later version. Network mode has **not yet been tried on a real radio**. It was built from two open-source programs that already talk to these radios (see Licenses & Credits), but until it has been tested, treat it as a trial and keep USB as your backup.
 
 
 ### Step 1 — Get the radio on your network
@@ -6865,6 +6866,17 @@ The radio only answers a remote program after you allow it and give it a user na
 
 > **One program at a time.** — The radio's network port serves one program at a time. Close RS-BA1, wfview, or any other remote program before connecting with IcomRigControl, or the radio will refuse the connection. If a program was just closed, the radio can take a minute to free the port.
 
+
+### Step 4 — Hear the radio over the network
+
+While IcomRigControl is in Network mode, every audio-input list in the program offers one extra input, **Radio over the network (Network mode)**. It is the radio's receive audio, arriving over the same connection. You do not have to pick it: any feature that listens to the radio uses it automatically in Network mode, as long as you have not chosen a different input for that feature.
+
+1. To **listen on your computer's speakers**, open **RX Audio EQ / Notch** from the **DECODE & KEYER** menu. Leave the input at its default (or pick **Radio over the network (Network mode)**) and click **Start**. You hear the radio through your computer; the tone sliders and notch work as usual.
+2. To **decode**, open any decoder (CW, RTTY, PSK31, MT63, Feld Hell, SSTV, WSPR, HF APRS) and click its start button. It listens to the radio over the network.
+3. The **Band DVR**, per-QSO audio clips, and **Listen** on the phone web remote work the same way.
+
+> **If you chose a USB audio input before.** — If you earlier picked the radio's USB audio device (for example *USB Audio CODEC*) as the input in the Remote Audio window, the features keep using that device, because a choice you made always wins. Set that input back to **Default**, or pick **Radio over the network (Network mode)**, to use the network audio instead.
+
 You do not have to choose one way forever. USB (Serial mode) keeps working exactly as before; switch Connection Mode back to Serial and restart whenever you want the cable instead.
 
 
@@ -6880,7 +6892,9 @@ You do not have to choose one way forever. USB (Serial mode) keeps working exact
 - **"Network mode: the radio rejected the user name or password."** Retype the radio's Network User1 ID and password in Settings exactly as set on the radio — capitals matter, and this is the radio's login, not your Wi-Fi password.
 - **"Network mode: the radio refused the connection."** Another program (RS-BA1, wfview) is connected, or one just disconnected. Close it, wait a minute, and restart IcomRigControl. If it persists, turn the radio off and on.
 - **"Network mode: the status line says the radio uses a different CI-V address."** The Radio Model in Settings does not match the radio on the network (or the radio's CI-V Address menu was changed). Pick the matching Radio Model and restart.
-- **"Network mode connects, but there is no sound."** Expected in this version: network audio is not carried yet. Use the USB cable or the radio's speaker for audio.
+- **"Network mode connects, but a decoder hears nothing."** Check that the decoder's input is the default or **Radio over the network (Network mode)**, not a USB audio device you chose earlier (see the note under Step 4). The radio sends its audio only while IcomRigControl is connected, so check the status line says *Connected* first. To hear it yourself, start the RX Audio window.
+- **"Network mode: the sound is choppy."** The radio sends its audio uncompressed, about 0.8 megabits per second (Mbps). A wired connection handles that easily; on Wi-Fi (the IC-705), move the radio or the computer closer to the access point.
+- **"Network mode: I can't transmit voice or digital modes."** Expected in this version: transmit audio does not go over the network yet. The radio's controls, including keying, work; for the sound you send, use the USB cable for now.
 - **"Which port should I use?"** Any free port both ends agree on; 7300 is a sensible default for the control link. Just make the client's Remote Port match the server's --tcpport.
 
 The next chapter covers the station scheduler — having the radio carry out timed actions automatically, which pairs naturally with an unattended remote station.

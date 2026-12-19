@@ -135,6 +135,45 @@ public class IcomLanTransportTests
     }
 
     [Fact]
+    public async Task ReceiveAudio_ArrivesAsSamples_AtTheRequestedRate()
+    {
+        await using var radio = new FakeIcomRadio("admin", "secret");
+        var transport = new IcomLanTransport("127.0.0.1", "admin", "secret", radio.ControlPort);
+        var got = new ConcurrentQueue<short[]>();
+        transport.AudioReceived += (_, s) => got.Enqueue(s);
+        await transport.OpenAsync();
+
+        var block = new short[] { 0, 1000, -1000, short.MaxValue, short.MinValue, 7 };
+        await radio.SendAudioAsync(1, block);
+        await radio.SendAudioAsync(2, block);
+
+        Assert.True(await radio.WaitForAsync(() => got.Count >= 2));
+        Assert.Equal(block, got.ToArray()[0]);
+        Assert.Equal(48000, transport.AudioSampleRateHz);
+        await transport.CloseAsync();
+    }
+
+    [Fact]
+    public async Task ReceiveAudio_ADuplicatePacket_IsPassedOnOnce()
+    {
+        await using var radio = new FakeIcomRadio("admin", "secret");
+        var transport = new IcomLanTransport("127.0.0.1", "admin", "secret", radio.ControlPort);
+        int count = 0;
+        transport.AudioReceived += (_, _) => Interlocked.Increment(ref count);
+        await transport.OpenAsync();
+
+        var block = new short[] { 1, 2, 3, 4, 5, 6 };
+        await radio.SendAudioAsync(5, block);
+        await radio.SendAudioAsync(5, block); // a resent copy
+        await radio.SendAudioAsync(6, block);
+
+        Assert.True(await radio.WaitForAsync(() => Volatile.Read(ref count) >= 2));
+        await Task.Delay(300);
+        Assert.Equal(2, Volatile.Read(ref count));
+        await transport.CloseAsync();
+    }
+
+    [Fact]
     public void Constructor_RequiresAddressAndUser()
     {
         Assert.Throws<ArgumentException>(() => new IcomLanTransport("", "admin", "pw"));
@@ -150,8 +189,8 @@ public class IcomLanTransportTests
         private readonly UdpClient _audio = new(new IPEndPoint(IPAddress.Loopback, 0));
         private readonly CancellationTokenSource _cts = new();
         private readonly List<Task> _loops = new();
-        private IPEndPoint? _controlClient, _civClient;
-        private uint _controlClientId, _civClientId;
+        private IPEndPoint? _controlClient, _civClient, _audioClient;
+        private uint _controlClientId, _civClientId, _audioClientId;
         private const uint RadioId = 0x7B7BB2E6;
         private const uint Token = 0xDE3B8212;
         private int _sendSeq = 1;
@@ -173,7 +212,12 @@ public class IcomLanTransportTests
             _password = password;
             _loops.Add(Task.Run(() => LoopAsync(_control, OnControlAsync)));
             _loops.Add(Task.Run(() => LoopAsync(_civ, OnCivAsync)));
-            _loops.Add(Task.Run(() => LoopAsync(_audio, (p, from) => HandshakeAsync(_audio, p, from))));
+            _loops.Add(Task.Run(() => LoopAsync(_audio, (p, from) =>
+            {
+                _audioClient = from;
+                if (TryReadHeader(p, out var h)) _audioClientId = h.SentId;
+                return HandshakeAsync(_audio, p, from);
+            })));
         }
 
         public async Task<bool> WaitForAsync(Func<bool> condition)
@@ -308,6 +352,22 @@ public class IcomLanTransportTests
 
         public async Task RequestCivResendAsync(ushort seq) =>
             await _civ.SendAsync(BuildControl(TypeRetransmit, seq, RadioId, _civClientId), _civClient!);
+
+        /// One receive-audio packet shaped like kappanhang's captured ones: the 16-byte
+        /// header, ident 0x0080, send-seq, unused, data length (big-endian), then
+        /// little-endian 16-bit samples.
+        public async Task SendAudioAsync(ushort seq, short[] samples)
+        {
+            var p = BuildControl(TypeIdle, seq, RadioId, _audioClientId);
+            Array.Resize(ref p, AudioHeaderSize + samples.Length * 2);
+            BinaryPrimitives.WriteUInt32LittleEndian(p, (uint)p.Length);
+            p[0x10] = 0x80;
+            BinaryPrimitives.WriteUInt16BigEndian(p.AsSpan(0x12), seq);
+            BinaryPrimitives.WriteUInt16BigEndian(p.AsSpan(0x16), (ushort)(samples.Length * 2));
+            for (int i = 0; i < samples.Length; i++)
+                BinaryPrimitives.WriteInt16LittleEndian(p.AsSpan(AudioHeaderSize + i * 2), samples[i]);
+            await _audio.SendAsync(p, _audioClient!);
+        }
 
         public async Task SendDisconnectStatusAsync()
         {

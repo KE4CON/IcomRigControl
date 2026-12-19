@@ -62,8 +62,7 @@ public partial class WsprReceiveViewModel : ViewModelBase, IAsyncDisposable
             settings.WsprBaseToneHz = BaseToneHz;
             _settingsService.Save(settings);
 
-            string? device = string.IsNullOrWhiteSpace(settings.RemoteAudioCaptureDevice)
-                ? null : settings.RemoteAudioCaptureDevice;
+            string? device = AudioDevices.RadioAudioDevice(settings, settings.RemoteAudioCaptureDevice);
 
             _service = new WsprReceiveService(AudioDevices.CreateCapture(), new WsprProfile(BaseToneHz));
             _service.SpotDecoded += OnSpot;

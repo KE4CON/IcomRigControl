@@ -24,8 +24,11 @@ public class AudioDevicesTests
         Assert.NotNull(capture);
         Assert.False(capture.IsCapturing);
 
-        if (OperatingSystem.IsWindows()) Assert.IsType<NAudioCapture>(capture);
-        else if (OperatingSystem.IsLinux()) Assert.IsType<LinuxAudioCapture>(capture);
-        else Assert.IsType<MacAudioCapture>(capture);
+        // The computer's input sits inside the router that also offers the radio's
+        // network audio (Network mode); the platform choice must still be right.
+        var local = Assert.IsType<RoutedAudioCapture>(capture).Local;
+        if (OperatingSystem.IsWindows()) Assert.IsType<NAudioCapture>(local);
+        else if (OperatingSystem.IsLinux()) Assert.IsType<LinuxAudioCapture>(local);
+        else Assert.IsType<MacAudioCapture>(local);
     }
 }

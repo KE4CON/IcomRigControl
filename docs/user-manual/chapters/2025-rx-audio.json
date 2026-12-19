@@ -39,7 +39,8 @@
     {"steps": [
       "Find the **Radio audio input** dropdown near the top.",
       "If you have more than one input device, pick the one that is your radio's audio (its name usually includes the radio's name or 'USB Audio CODEC').",
-      "If you only have one input, you can leave it on **System default input** and it will work."
+      "If you only have one input, you can leave it on **System default input** and it will work.",
+      "If the radio is connected in **Network** mode (the IC-7300MK2's Ethernet jack or the IC-705's Wi-Fi), there is no USB sound device: leave the input on the default, or pick **Radio over the network (Network mode)**. The radio's receive audio then comes over the network connection."
     ]},
     {"p": "Then click **Start**. The status line at the bottom changes to say it is listening, and you should hear the radio's receive audio from your computer, now shaped by whatever the sliders and notch are set to. Click **Stop** to end the monitor."},
     {"callout": {"kind": "note", "label": "You can only choose the input before Start.", "text": "The input dropdown is locked while the monitor is running, so you can't accidentally yank the audio out from under it. Click **Stop**, change the input, then **Start** again if you need to switch devices."}},

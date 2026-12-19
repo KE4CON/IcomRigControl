@@ -312,4 +312,56 @@ public class IcomLanPacketsTests
         Assert.True(c.Busy);
         Assert.Equal("icom-pc", c.Computer);
     }
+
+    // ---- Receive audio (codec 0x04, 16-bit PCM mono) ----
+    // kappanhang's audiostream.go handleRead accepts exactly these two packet starts:
+    // 6c 05 00 00 00 00 (0x56C = 1388 bytes) and 44 02 00 00 00 00 (0x244 = 580 bytes),
+    // and takes the samples from byte 24 (0x18) — the same offset wfview's
+    // icomudpaudio.cpp uses (r.mid(0x18)).
+    private static byte[] AudioPacket(int totalLength, ushort seq, Func<int, short> sample)
+    {
+        var p = new byte[totalLength];
+        BinaryPrimitives.WriteUInt32LittleEndian(p, (uint)totalLength);
+        BinaryPrimitives.WriteUInt16LittleEndian(p.AsSpan(6), seq);
+        p[0x10] = 0x80; // ident, as kappanhang sends it
+        BinaryPrimitives.WriteUInt16BigEndian(p.AsSpan(0x16), (ushort)(totalLength - 0x18));
+        for (int i = 0; i < (totalLength - 0x18) / 2; i++)
+            BinaryPrimitives.WriteInt16LittleEndian(p.AsSpan(0x18 + i * 2), sample(i));
+        return p;
+    }
+
+    [Theory]
+    [InlineData(0x244, new byte[] { 0x44, 0x02, 0x00, 0x00, 0x00, 0x00 })]
+    [InlineData(0x56C, new byte[] { 0x6C, 0x05, 0x00, 0x00, 0x00, 0x00 })]
+    public void Audio_KappanhangPacketSizes_ParseToLittleEndianSamples(int length, byte[] start)
+    {
+        var p = AudioPacket(length, 9, i => (short)(i * 37 - 5000));
+        Assert.Equal(start, p[..6]);
+
+        Assert.True(TryParseAudioPcm16(p, out var samples));
+        Assert.Equal((length - 0x18) / 2, samples.Length);
+        Assert.Equal(-5000, samples[0]);
+        Assert.Equal((short)(5 * 37 - 5000), samples[5]);
+    }
+
+    [Fact]
+    public void Audio_ByteOrder_IsLittleEndian()
+    {
+        var p = AudioPacket(0x20, 1, _ => 0);
+        p[0x18] = 0x34; p[0x19] = 0x12; // 0x1234 little-endian
+        p[0x1A] = 0xFF; p[0x1B] = 0x7F; // 32767
+        p[0x1C] = 0x00; p[0x1D] = 0x80; // -32768
+        Assert.True(TryParseAudioPcm16(p, out var s));
+        Assert.Equal(new short[] { 0x1234, short.MaxValue, short.MinValue, 0 }, s);
+    }
+
+    [Fact]
+    public void Audio_RejectsControlPingAndRetransmitPackets()
+    {
+        Assert.False(TryParseAudioPcm16(BuildControl(TypeIdle, 3, 1, 2), out _));      // 16 bytes
+        Assert.False(TryParseAudioPcm16(AudioPacket(0x1F, 1, _ => 0)[..0x1F], out _)); // under wfview's 0x20
+        var resend = AudioPacket(0x40, 1, _ => 0);
+        BinaryPrimitives.WriteUInt16LittleEndian(resend.AsSpan(4), TypeRetransmit);
+        Assert.False(TryParseAudioPcm16(resend, out _));
+    }
 }

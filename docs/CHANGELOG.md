@@ -6,7 +6,11 @@ in, so it can always be traced back in the git history.
 
 ---
 
-## 2026-12-19 — Emergency operations\n\n- Sync KE4CON 1.5.0 and share P17 between Claude and Codex. Operator trials remain open.\n\n## 2026-12-19
+## 2026-12-19 — Emergency operations
+
+- Sync KE4CON 1.5.0 and share P17 between Claude and Codex. Operator trials remain open.
+
+## 2026-12-19
 
 - **Network connection to the radio, part 3b: transmit audio over the network (PR #188).** In Network mode the sound IcomRigControl transmits now goes to the IC-7300MK2 or IC-705 over the same connection: RTTY, PSK31, MT63, Feld Hell, SSTV, WSPR, the HF APRS beacon, the voice keyer, auto-drive, and Talk on the phone web remote. Settings' audio output list offers "Radio over the network (Network mode)", used automatically unless you chose another output. The audio is sent at real-time pace, and the radio is un-keyed only after its last sound has played. Keying is unchanged and still honors Receive-Only. On the radio, set MENU > SET > Connectors > MOD Input > DATA MOD to LAN (IC-7300MK2) or WLAN (IC-705); the User Manual's Operating Over the Network chapter has the details. Also: the phone web remote's Talk now uses the transmit-audio output the digital modes use, instead of always the computer's default output. Not yet tried on a real radio.
 - **The printable hardware test checklist builds on a Mac or Linux too (PR #187).** `docs/internal/TESTING_CHECKLIST.pdf` is rebuilt with the Network-mode checks added this week. Its builder (`python docs/internal/build_testing_checklist.py`) used to need Windows' Arial font; it now also finds Arial on macOS and a look-alike on Linux.

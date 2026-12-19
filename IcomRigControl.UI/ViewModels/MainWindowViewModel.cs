@@ -1225,4 +1225,4 @@ public record WaterfallAxisLabelViewModel(string Text);
 
 /// A selectable spectrum-scope span: the full display width in Hz plus a display
 /// label (e.g. 50000 -> "50 kHz").
-public record ScopeSpanOption(long Hz, string Label);
+public record ScopeSpanOption(long Hz, string Label);

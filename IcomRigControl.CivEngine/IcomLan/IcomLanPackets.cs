@@ -348,6 +348,33 @@ public static class IcomLanPackets
     public const int AudioHeaderSize = 0x18;
     private const int AudioMinPacket = 0x20;
 
+    // Transmit audio (community: wfview icomUdpAudio::receiveAudioData; kappanhang
+    // audiostream.go sendPart1/sendPart2 — both agree): the same 0x18-byte header,
+    // ident 0x0080 (bytes 80 00), send-seq big-endian @0x12, data length big-endian
+    // @0x16, then at most 1364 bytes of samples per packet. A 20 ms frame at 48 kHz
+    // (1920 bytes) goes as 1364 + 556, exactly kappanhang's two packet sizes.
+    public const int TxAudioMaxBytes = 1364;
+    private const ushort TxAudioIdent = 0x0080;
+    private const int OffAudioIdent = 0x10;
+    private const int OffAudioSendSeq = 0x12;
+    private const int OffAudioDataLen = 0x16;
+
+    /// One transmit-audio packet carrying little-endian 16-bit samples (codec 0x04).
+    /// The header sequence number is stamped when the stream sends it.
+    public static byte[] BuildTxAudio(uint myId, uint remoteId, ushort sendSeq, ReadOnlySpan<short> samples)
+    {
+        int bytes = samples.Length * 2;
+        if (bytes == 0 || bytes > TxAudioMaxBytes)
+            throw new ArgumentOutOfRangeException(nameof(samples), $"1 to {TxAudioMaxBytes / 2} samples per packet.");
+        var p = NewPacket(AudioHeaderSize + bytes, TypeIdle, 0, myId, remoteId);
+        BinaryPrimitives.WriteUInt16LittleEndian(p.AsSpan(OffAudioIdent), TxAudioIdent);
+        BinaryPrimitives.WriteUInt16BigEndian(p.AsSpan(OffAudioSendSeq), sendSeq);
+        BinaryPrimitives.WriteUInt16BigEndian(p.AsSpan(OffAudioDataLen), (ushort)bytes);
+        for (int i = 0; i < samples.Length; i++)
+            BinaryPrimitives.WriteInt16LittleEndian(p.AsSpan(AudioHeaderSize + i * 2), samples[i]);
+        return p;
+    }
+
     /// <summary>
     /// Reads the samples of one receive-audio packet sent with codec 0x04 (16-bit PCM,
     /// one channel). Both sources treat those samples as little-endian signed 16-bit
@@ -464,12 +491,13 @@ public static class IcomLanPackets
     }
 }
 
-/// What audio the stream request asks the radio for. The transport asks for receive
-/// audio only (16-bit PCM, 48 kHz, codec 0x04 — the rate and codec both community
-/// sources use); transmit audio is not built yet.
+/// What audio the stream request asks the radio for: receive and transmit, both 16-bit
+/// PCM at 48 kHz (codec 0x04) — what both community sources ask for (kappanhang sends
+/// 01 01 04 04 and 48000 twice; wfview's default). TxBufferMs is the radio's transmit
+/// buffer: wfview's default 150 ms (kappanhang uses 300 ms).
 public sealed record StreamAudioRequest(
     bool RxEnable = true,
-    bool TxEnable = false,
+    bool TxEnable = true,
     byte RxCodec = IcomLanPackets.CodecPcm16Mono,
     byte TxCodec = IcomLanPackets.CodecPcm16Mono,
     int RxSampleRate = 48000,

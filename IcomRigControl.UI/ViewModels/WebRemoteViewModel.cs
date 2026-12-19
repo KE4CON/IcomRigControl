@@ -67,6 +67,7 @@ public partial class WebRemoteViewModel : ViewModelBase, IAsyncDisposable
                 captureFactory: AudioDevices.CreateCapture,        // phone can listen to RX audio
                 captureDevice: AudioDevices.RadioAudioDevice(s, s.RemoteAudioCaptureDevice),
                 txOutputFactory: AudioDevices.CreateStreamOutput,  // phone can transmit (mic -> radio)
+                txDevice: AudioDevices.RadioAudioDevice(s, s.AudioOutputDeviceName),
                 useHttps: UseHttps);
             _server.Start();
 

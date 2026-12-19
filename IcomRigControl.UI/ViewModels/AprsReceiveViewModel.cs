@@ -133,7 +133,7 @@ public partial class AprsReceiveViewModel : ViewModelBase, IAsyncDisposable
         if (!CallsignValidator.IsPlausibleAmateurCallsign(settings.AprsCallsign)) return;
         try
         {
-            string? device = string.IsNullOrWhiteSpace(settings.AudioOutputDeviceName) ? null : settings.AudioOutputDeviceName;
+            string? device = AudioDevices.RadioAudioDevice(settings, settings.AudioOutputDeviceName);
             await _beaconService.SendMessageAsync(
                 settings.AprsCallsign, settings.AprsSsid,
                 toCall, $"ack{messageNumber}", messageNumber: null,
@@ -180,7 +180,7 @@ public partial class AprsReceiveViewModel : ViewModelBase, IAsyncDisposable
         }
         try
         {
-            string? device = string.IsNullOrWhiteSpace(settings.AudioOutputDeviceName) ? null : settings.AudioOutputDeviceName;
+            string? device = AudioDevices.RadioAudioDevice(settings, settings.AudioOutputDeviceName);
             bool sent = await _beaconService.SendMessageAsync(
                 settings.AprsCallsign, settings.AprsSsid,
                 MessageToCall, MessageText, messageNumber: null,

@@ -221,6 +221,15 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
         var lan = _lanTransport;
         NetworkRadioAudio.Shared.IsOffered = true;
         lan.AudioReceived += (_, samples) => NetworkRadioAudio.Shared.Publish(samples, lan.AudioSampleRateHz);
+
+        // Transmit audio (APRS, digital modes, voice keyer, web remote Talk) goes back the
+        // same way. Keying stays with the Transceiver's guarded PTT; this only carries sound.
+        NetworkRadioAudio.Shared.Transmitter = new NetworkTransmitEndpoint(
+            lan.TxAudioSampleRateHz, lan.TxAudioBufferMs,
+            Enqueue: samples => lan.EnqueueTxAudio(samples),
+            Clear: lan.ClearTxAudio,
+            QueuedSamples: () => lan.TxAudioQueuedSamples,
+            WaitSentAsync: ct => lan.WaitForTxAudioSentAsync(ct));
     }
 
     /// Network mode: the radio says which CI-V address it uses. If that is not the
@@ -340,9 +349,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
                 ? freqModeSuffix
                 : $"{_currentSettings.AprsComment} {freqModeSuffix}";
 
-            string? deviceName = string.IsNullOrWhiteSpace(_currentSettings.AudioOutputDeviceName)
-                ? null
-                : _currentSettings.AudioOutputDeviceName;
+            string? deviceName = AudioDevices.RadioAudioDevice(_currentSettings, _currentSettings.AudioOutputDeviceName);
 
             await _aprsBeaconService.SendBeaconAsync(
                 callsign: _currentSettings.AprsCallsign,

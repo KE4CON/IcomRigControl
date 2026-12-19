@@ -74,8 +74,7 @@ public partial class Mt63TransmitViewModel : ViewModelBase
             settings.Mt63LongInterleave = LongInterleave;
             _settingsService.Save(settings);
 
-            string? device = string.IsNullOrWhiteSpace(settings.AudioOutputDeviceName)
-                ? null : settings.AudioOutputDeviceName;
+            string? device = AudioDevices.RadioAudioDevice(settings, settings.AudioOutputDeviceName);
             _transmitter.Gain = settings.TxDriveGain; // apply the auto-drive/ALC calibration
 
             float[] audio = Mt63Transmit.TextToAudio(text, BuildProfile(), 44100, out _);

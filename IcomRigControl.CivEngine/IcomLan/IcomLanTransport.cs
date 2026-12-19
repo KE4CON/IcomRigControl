@@ -21,8 +21,8 @@ namespace IcomRigControl.CivEngine.IcomLan;
 ///  4. Ask it to open the CI-V and audio streams toward our two local ports;
 ///     it answers with its own CI-V and audio ports (normally 50002 / 50003).
 ///  5. CI-V stream: handshake, "open", then CI-V frames each way.
-///  6. Audio stream: receive audio (16-bit PCM, 48 kHz) raised as AudioReceived.
-///     Sending audio to the radio (transmit) is not built yet.
+///  6. Audio stream: receive audio (16-bit PCM, 48 kHz) raised as AudioReceived;
+///     transmit audio queued with EnqueueTxAudio and sent in real time, 20 ms a frame.
 ///
 /// Nothing on the background loops throws: problems arrive on
 /// <see cref="StatusChanged"/> and, if the link is gone, <see cref="ConnectionLost"/>.
@@ -73,6 +73,120 @@ public sealed class IcomLanTransport : ICivTransport
     public event EventHandler<short[]>? AudioReceived;
     /// The receive-audio sample rate asked of the radio (48 kHz unless changed).
     public int AudioSampleRateHz => _audio.RxSampleRate;
+    /// The transmit-audio sample rate the radio expects from us.
+    public int TxAudioSampleRateHz => _audio.TxSampleRate;
+    /// How much audio the radio buffers before it plays our transmit audio.
+    public int TxAudioBufferMs => _audio.TxBufferMs;
+
+    // ---- Transmit audio: a queue drained at real-time pace ----
+    private static readonly TimeSpan TxFrame = TimeSpan.FromMilliseconds(20);
+    private static readonly TimeSpan TxTick = TimeSpan.FromMilliseconds(5);
+    private const int TxMaxCatchUpFrames = 5;
+    // Send this many frames at once when sound starts, so small timer jitter on this
+    // computer never empties the radio's buffer (60 ms, well inside its 150 ms).
+    private const int TxPrefillFrames = 3;
+    private readonly object _txLock = new();
+    private readonly Queue<short> _txQueue = new();
+    private TaskCompletionSource _txDrained = NewDrained(completed: true);
+    private ushort _txAudioSeq;
+    private Task? _txTask;
+
+    private static TaskCompletionSource NewDrained(bool completed)
+    {
+        var t = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        if (completed) t.SetResult();
+        return t;
+    }
+
+    /// Samples waiting to go to the radio.
+    public int TxAudioQueuedSamples { get { lock (_txLock) return _txQueue.Count; } }
+
+    /// Queues transmit audio (16-bit mono at <see cref="TxAudioSampleRateHz"/>). It goes to
+    /// the radio at real-time pace. The caller keys and un-keys the radio; this only
+    /// carries the sound. Nothing is sent while the transport is closed.
+    public void EnqueueTxAudio(ReadOnlySpan<short> samples)
+    {
+        if (samples.IsEmpty || !_audio.TxEnable) return;
+        lock (_txLock)
+        {
+            if (!IsOpen) return;
+            foreach (short s in samples) _txQueue.Enqueue(s);
+            if (_txDrained.Task.IsCompleted) _txDrained = NewDrained(completed: false);
+        }
+    }
+
+    /// Drops any transmit audio not yet sent.
+    public void ClearTxAudio()
+    {
+        lock (_txLock)
+        {
+            _txQueue.Clear();
+            _txDrained.TrySetResult();
+        }
+    }
+
+    /// Completes once every queued transmit sample has been sent (or dropped).
+    public Task WaitForTxAudioSentAsync(CancellationToken ct = default)
+    {
+        Task t;
+        lock (_txLock) t = _txDrained.Task;
+        return t.WaitAsync(ct);
+    }
+
+    private async Task TxLoopAsync(CancellationToken ct)
+    {
+        int frameSamples = _audio.TxSampleRate * (int)TxFrame.TotalMilliseconds / 1000;
+        int maxPerPacket = TxAudioMaxBytes / 2;
+        var clock = new System.Diagnostics.Stopwatch();
+        long framesSent = 0;
+        using var timer = new PeriodicTimer(TxTick);
+        try
+        {
+            while (await timer.WaitForNextTickAsync(ct))
+            {
+                if (TxAudioQueuedSamples == 0)
+                {
+                    clock.Reset(); // idle: the next sound starts a fresh timeline
+                    framesSent = 0;
+                    lock (_txLock) _txDrained.TrySetResult();
+                    continue;
+                }
+                if (!clock.IsRunning) clock.Start();
+
+                long due = (long)(clock.Elapsed / TxFrame) + TxPrefillFrames - framesSent;
+                for (int f = 0; f < Math.Min(due, TxMaxCatchUpFrames); f++)
+                {
+                    short[] frame;
+                    lock (_txLock)
+                    {
+                        int n = Math.Min(frameSamples, _txQueue.Count);
+                        if (n == 0) break;
+                        frame = new short[n];
+                        for (int i = 0; i < n; i++) frame[i] = _txQueue.Dequeue();
+                    }
+                    framesSent++;
+                    var stream = _audioStream;
+                    if (stream is not { IsReady: true }) continue; // no audio link: drop, keep time
+                    for (int off = 0; off < frame.Length; off += maxPerPacket)
+                    {
+                        int len = Math.Min(maxPerPacket, frame.Length - off);
+                        await stream.SendTrackedAsync(BuildTxAudio(stream.MyId, stream.RemoteId, _txAudioSeq++,
+                            frame.AsSpan(off, len)));
+                    }
+                }
+                if (due > TxMaxCatchUpFrames) framesSent += due - TxMaxCatchUpFrames; // fell behind: skip ahead, don't burst
+            }
+        }
+        catch (OperationCanceledException) { }
+        catch (Exception ex)
+        {
+            Report("Network transmit audio stopped: " + ex.Message);
+        }
+        finally
+        {
+            ClearTxAudio();
+        }
+    }
 
     /// What the radio reported about itself after login.
     public string? RadioName { get; private set; }
@@ -185,6 +299,7 @@ public sealed class IcomLanTransport : ICivTransport
         IsOpen = true;
         _lastCivData = DateTime.UtcNow;
         _backgroundTask = Task.Run(() => BackgroundLoopAsync(_cts.Token));
+        if (_audio.TxEnable) _txTask = Task.Run(() => TxLoopAsync(_cts.Token));
         Report($"Connected to {radio.Name} over the network.");
     }
 
@@ -332,6 +447,12 @@ public sealed class IcomLanTransport : ICivTransport
             try { await _backgroundTask; } catch (OperationCanceledException) { }
             _backgroundTask = null;
         }
+        if (_txTask != null)
+        {
+            try { await _txTask; } catch (OperationCanceledException) { }
+            _txTask = null;
+        }
+        ClearTxAudio();
 
         if (sendGoodbye)
         {

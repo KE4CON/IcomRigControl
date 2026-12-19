@@ -128,8 +128,7 @@ public partial class WsprTransmitViewModel : ViewModelBase, IDisposable
         settings.WsprAlignToEvenMinute = AlignToEvenMinute;
         _settingsService.Save(settings);
 
-        string? device = string.IsNullOrWhiteSpace(settings.AudioOutputDeviceName)
-            ? null : settings.AudioOutputDeviceName;
+        string? device = AudioDevices.RadioAudioDevice(settings, settings.AudioOutputDeviceName);
         _transmitter.Gain = settings.TxDriveGain;
 
         const int sampleRate = 44100;

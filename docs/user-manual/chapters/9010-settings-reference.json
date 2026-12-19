@@ -107,7 +107,7 @@
         ["Comment", "Optional free text sent with your position."],
         ["Latitude", "Decimal degrees; negative for the Southern Hemisphere."],
         ["Longitude", "Decimal degrees; negative for the Western Hemisphere."],
-        ["Audio Output Device", "The sound device wired to the radio (its USB audio, or a soundcard on the mic/data port) — used for all AFSK transmit (beacon, APRS messages, RTTY)."],
+        ["Audio Output Device", "The sound device wired to the radio (its USB audio, or a soundcard on the mic/data port) — used for all AFSK transmit (beacon, APRS messages, RTTY). In Network mode the list also offers **Radio over the network (Network mode)**, and leaving this on the system default uses it."],
         ["Auto-Beacon Interval", "Minutes between automatic beacons; 0 means manual only."]
       ]
     }},

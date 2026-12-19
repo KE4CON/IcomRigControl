@@ -63,7 +63,7 @@ public partial class AutoDriveViewModel : ViewModelBase
         try
         {
             var settings = _settingsService.Load();
-            string? device = string.IsNullOrWhiteSpace(settings.AudioOutputDeviceName) ? null : settings.AudioOutputDeviceName;
+            string? device = AudioDevices.RadioAudioDevice(settings, settings.AudioOutputDeviceName);
 
             var baseProbe = AutoDriveCalibrator.CreateToneAlcProbe(
                 _transceiver, _transmitter, sampleRateHz: 48000, toneHz: 1500, toneSeconds: 1.2, audioDeviceName: device);

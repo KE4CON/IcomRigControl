@@ -203,11 +203,51 @@ public class IcomLanPacketsTests
     public void StreamRequest_ReceiveOnly_ZeroesTheTransmitFields()
     {
         Assert.True(TryParseCapabilities(Ic705Capabilities, out var radios));
-        var p = BuildStreamRequest(1, 2, 0, 0, 0, radios[0], "u", new StreamAudioRequest(), 1, 2);
+        var p = BuildStreamRequest(1, 2, 0, 0, 0, radios[0], "u", new StreamAudioRequest(TxEnable: false), 1, 2);
         Assert.Equal(1, p[0x70]);
         Assert.Equal(0, p[0x71]);
         Assert.Equal(0, p[0x73]);
         Assert.Equal(0u, BinaryPrimitives.ReadUInt32BigEndian(p.AsSpan(0x78)));
+    }
+
+    [Fact]
+    public void StreamRequest_Default_AsksForBothDirections_LikeKappanhang()
+    {
+        Assert.True(TryParseCapabilities(Ic705Capabilities, out var radios));
+        var p = BuildStreamRequest(1, 2, 0, 0, 0, radios[0], "u", new StreamAudioRequest(), 1, 2);
+        Assert.Equal(new byte[] { 0x01, 0x01, 0x04, 0x04 }, p[0x70..0x74]);
+        Assert.Equal(48000u, BinaryPrimitives.ReadUInt32BigEndian(p.AsSpan(0x74)));
+        Assert.Equal(48000u, BinaryPrimitives.ReadUInt32BigEndian(p.AsSpan(0x78)));
+    }
+
+    // ── Transmit audio ────────────────────────────────────────────────────
+    // kappanhang audiostream.go sendPart1: 6c 05 00 00 00 00 00 00 <sentId> <rcvdId>
+    // 80 00 <seq hi> <seq lo> 00 00 <len hi> <len lo> + 1364 bytes; sendPart2 the same with
+    // 44 02 and 556 bytes. wfview receiveAudioData: ident 0x0080, sendseq and datalen
+    // big-endian, chunks of at most 1364 bytes.
+    [Theory]
+    [InlineData(682, new byte[] { 0x6c, 0x05, 0x00, 0x00, 0x00, 0x00 })]
+    [InlineData(278, new byte[] { 0x44, 0x02, 0x00, 0x00, 0x00, 0x00 })]
+    public void TxAudio_MatchesKappanhangsTwoPacketShapes(int samples, byte[] start)
+    {
+        var pcm = Enumerable.Range(0, samples).Select(i => (short)(i * 11 - 3000)).ToArray();
+        var p = BuildTxAudio(0x11223344, 0x55667788, sendSeq: 0x0102, pcm);
+
+        Assert.Equal(start, p[..6]);
+        Assert.Equal(new byte[] { 0x80, 0x00, 0x01, 0x02, 0x00, 0x00 }, p[0x10..0x16]);
+        Assert.Equal(samples * 2, BinaryPrimitives.ReadUInt16BigEndian(p.AsSpan(0x16)));
+        Assert.Equal(0x11223344u, BinaryPrimitives.ReadUInt32LittleEndian(p.AsSpan(0x08)));
+        Assert.Equal(0x55667788u, BinaryPrimitives.ReadUInt32LittleEndian(p.AsSpan(0x0C)));
+        // The samples read back through the receive parser unchanged (little-endian both ways).
+        Assert.True(TryParseAudioPcm16(p, out var back));
+        Assert.Equal(pcm, back);
+    }
+
+    [Fact]
+    public void TxAudio_RefusesMoreThan1364BytesOrNothing()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => BuildTxAudio(1, 2, 0, new short[683]));
+        Assert.Throws<ArgumentOutOfRangeException>(() => BuildTxAudio(1, 2, 0, Array.Empty<short>()));
     }
 
     // ── CI-V stream ───────────────────────────────────────────────────────

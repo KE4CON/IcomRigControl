@@ -12,9 +12,22 @@ public class AudioDevicesTests
         var player = AudioDevices.CreatePlayer();
         Assert.NotNull(player);
 
-        if (OperatingSystem.IsWindows()) Assert.IsType<NAudioPlayer>(player);
-        else if (OperatingSystem.IsMacOS()) Assert.IsType<MacAudioPlayer>(player);
-        else Assert.IsType<LinuxAudioPlayer>(player);
+        // The computer's output sits inside the router that also offers the radio's
+        // network transmit audio (Network mode); the platform choice must still be right.
+        var local = Assert.IsType<RoutedAudioPlayer>(player).Local;
+        if (OperatingSystem.IsWindows()) Assert.IsType<NAudioPlayer>(local);
+        else if (OperatingSystem.IsMacOS()) Assert.IsType<MacAudioPlayer>(local);
+        else Assert.IsType<LinuxAudioPlayer>(local);
+    }
+
+    [Fact]
+    public void CreateStreamOutput_ReturnsThePlatformStreamOutput()
+    {
+        var output = AudioDevices.CreateStreamOutput();
+        var local = Assert.IsType<RoutedAudioStreamOutput>(output).Local;
+        if (OperatingSystem.IsWindows()) Assert.IsType<NAudioStreamOutput>(local);
+        else if (OperatingSystem.IsLinux()) Assert.IsType<LinuxStreamOutput>(local);
+        else Assert.IsType<MacStreamOutput>(local);
     }
 
     [Fact]

@@ -185,6 +185,7 @@ The real radio is the final word.
 - [ ] **Network mode — radio busy** — with RS-BA1 or wfview already connected, IcomRigControl reports the radio refused the connection. ✎
 - [ ] **Network mode — model mismatch** — pick a different radio model in Settings than the one on the network: a CI-V address warning appears. ✎
 - [ ] **Network mode — receive audio** — RX Audio window with the default input: you hear the radio; CW and RTTY decoders decode over the network; Band DVR replays. Note any choppiness on the 705's Wi-Fi. ✎
+- [ ] **Network mode — transmit audio** — radio MOD Input DATA MOD = LAN (MK2) / WLAN (705); into a dummy load: send an RTTY or PSK line and a voice-keyer message (DATA OFF MOD = LAN/WLAN for voice). Clean audio, ALC sensible (set LAN/WLAN MOD Level), PTT drops after the last sound, not before. Note the delay key → sound. ✎
 - [ ] **Network mode — record the open magic and token 0x24 bytes that work** (we send 0x04 and 07 98; kappanhang uses 0x05 and 00 00) in FINDINGS.md. ✎
 - [ ] **Remote Power ON/OFF** — set the radio's "Power OFF Setting (for Remote Control)" to **Standby/Shutdown** first; then Power Off → standby, Power On → wakes.
 

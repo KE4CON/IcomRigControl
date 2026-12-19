@@ -157,8 +157,7 @@ public partial class VoiceKeyerViewModel : ObservableObject, IDisposable
         if (row.IsRecording) { Status = "Stop recording before sending."; return; }
 
         var settings = _settingsService.Load();
-        string? device = string.IsNullOrWhiteSpace(settings.AudioOutputDeviceName)
-            ? null : settings.AudioOutputDeviceName;
+        string? device = AudioDevices.RadioAudioDevice(settings, settings.AudioOutputDeviceName);
 
         Status = $"Transmitting “{row.Name}”…";
         var result = await _keyer.SendAsync(row.ToMessage(), settings.TxDriveGain, device);

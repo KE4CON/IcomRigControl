@@ -99,8 +99,7 @@ public partial class SstvTransmitViewModel : ViewModelBase
         try
         {
             var settings = _settingsService.Load();
-            string? device = string.IsNullOrWhiteSpace(settings.AudioOutputDeviceName)
-                ? null : settings.AudioOutputDeviceName;
+            string? device = AudioDevices.RadioAudioDevice(settings, settings.AudioOutputDeviceName);
             _transmitter.Gain = settings.TxDriveGain; // apply the auto-drive/ALC calibration
 
             // Re-load at send time so the sent image always matches the current mode exactly.

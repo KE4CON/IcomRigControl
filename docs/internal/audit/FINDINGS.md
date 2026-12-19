@@ -37,6 +37,24 @@ None yet.
 
 ## Sessions
 
+### 2026-12-19 — Transmit audio over the Icom network connection (decision F, part 3b)
+
+Read the transmit packet from wfview (`icomUdpAudio::receiveAudioData`) and kappanhang (`audiostream.go`
+sendPart1/sendPart2, `controlstream.go` stream request, `txseqbuf.go`); the radio settings from the
+IC-7300MK2 CI-V Reference (1A 05 00 83 LAN MOD Level; 00 84/00 85 DATA OFF MOD / DATA MOD, 05 = LAN) with the
+MK2 Basic Manual p.23 (SET > Connectors > MOD Input > DATA MOD), and the IC-705 CI-V reference (0117 WLAN MOD
+Level; 0118/0119, 03 = WLAN) with the IC-705 Advanced Manual p.6-4 (SET > Connectors > MOD Input).
+- ☑ Packet layout agrees: ident 0x0080, send-seq big-endian @0x12, data length big-endian @0x16, at most 1364
+  bytes per packet; a 20 ms frame at 48 kHz goes as kappanhang's 0x56C + 0x244 packets.
+  — `IcomLanPacketsTests.TxAudio_*` (3)
+- ☑ Both sources ask for both directions by default (01 01 04 04, 48000 twice); now we do too.
+  — `IcomLanPacketsTests.StreamRequest_Default_AsksForBothDirections_LikeKappanhang`
+- ☑ Sent at real-time pace (60 ms up front, then 20 ms frames), every sample in order, sequence counting
+  up; Clear drops the rest; nothing queued while closed. — `IcomLanTransportTests.TransmitAudio_*` (3)
+- ☑ Clips return only after sending plus the radio's buffer (so un-key follows the last sound); Stop drops the
+  rest; live streams drop rather than lag over 2 s; routing by device name. — `NetworkTransmitAudioTests` (7)
+- ☐ Not covered: a real radio; key-to-sound delay; whether 150 ms of radio buffer is enough on Wi-Fi.
+
 ### 2026-12-19 — SWR meter for antenna tuning (screwdriver antenna, Chameleon F-Loop)
 
 Jim asked how well the SWR meter tracks SWR while he tunes a screwdriver antenna and a magnetic loop. Read the
@@ -55,6 +73,7 @@ meter path in the code (`Transceiver.PollOnceAsync`, `MeterDecoder.DecodeSwr`, `
   the no-carrier check catches a silent mode. Checklist §3a.
 - ☐ `26 00` mode read on the IC-7300 (the app already writes `26 00` for the FT8 preset); falls back to `04`.
 - Not covered: any real radio or antenna; the tone on macOS/Windows players (Linux build only); network timing.
+
 ### 2026-12-19 — Receive audio over the Icom network connection (decision F, part 3a)
 
 Read the audio packet from wfview (`include/packettypes.h` audio_packet, `src/radio/icomudpaudio.cpp`

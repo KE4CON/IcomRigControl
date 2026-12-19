@@ -126,7 +126,7 @@ public partial class PskDecodeViewModel : ViewModelBase, IAsyncDisposable
         try
         {
             var settings = _settingsService.Load();
-            string? device = string.IsNullOrWhiteSpace(settings.AudioOutputDeviceName) ? null : settings.AudioOutputDeviceName;
+            string? device = AudioDevices.RadioAudioDevice(settings, settings.AudioOutputDeviceName);
             _transmitter.Gain = settings.TxDriveGain; // apply the auto-drive/ALC calibration
 
             float[] audio = PskModulator.Modulate(text, BuildProfile());

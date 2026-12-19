@@ -194,3 +194,162 @@ public class NetworkRadioAudioTests
         Assert.Equal(expected, AudioDevices.RadioAudioDevice(settings, chosen));
     }
 }
+
+/// <summary>
+/// Transmit audio over the network connection: the player that clips go through, the
+/// live stream output, and the routing between them and the computer's own outputs.
+/// The connection itself is faked by a <see cref="NetworkTransmitEndpoint"/>.
+/// </summary>
+public class NetworkTransmitAudioTests
+{
+    private sealed class FakeLink
+    {
+        public readonly List<short> Sent = new();
+        public int Clears;
+        public TaskCompletionSource Drained = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        public bool AutoDrain = true;
+
+        public NetworkTransmitEndpoint Endpoint(int radioBufferMs = 0) => new(
+            48000, radioBufferMs,
+            Enqueue: s => { lock (Sent) Sent.AddRange(s); },
+            Clear: () => { Clears++; Drained.TrySetResult(); },
+            QueuedSamples: () => AutoDrain ? 0 : Sent.Count,
+            WaitSentAsync: ct => AutoDrain ? Task.CompletedTask : Drained.Task.WaitAsync(ct));
+    }
+
+    [Fact]
+    public async Task Player_SendsTheClip_ConvertedTo48kHz16Bit()
+    {
+        var link = new FakeLink();
+        var source = new NetworkRadioAudio { Transmitter = link.Endpoint() };
+        var player = new NetworkAudioPlayer(source);
+
+        var clip = new float[12000]; // 1 s at 12 kHz
+        for (int i = 0; i < clip.Length; i++) clip[i] = (float)(0.5 * Math.Sin(2 * Math.PI * 1000 * i / 12000.0));
+        clip[0] = 2f; // over full scale: clipped, not wrapped
+        await player.PlayAsync(clip, 12000);
+
+        Assert.InRange(link.Sent.Count, 47990, 48010);
+        Assert.True(link.Sent.Max() <= short.MaxValue && link.Sent.Skip(200).Max() is > 15000 and < 17000);
+        Assert.False(player.IsPlaying);
+    }
+
+    [Fact]
+    public async Task Player_WaitsUntilSentAndTheRadioHasPlayedIt()
+    {
+        var link = new FakeLink { AutoDrain = false };
+        var source = new NetworkRadioAudio { Transmitter = link.Endpoint(radioBufferMs: 150) };
+        var player = new NetworkAudioPlayer(source);
+
+        var play = player.PlayAsync(new float[4800], 48000);
+        await Task.Delay(100);
+        Assert.False(play.IsCompleted);          // still sending: the caller must not un-key yet
+        Assert.True(player.IsPlaying);
+
+        var drainedAt = DateTime.UtcNow;
+        link.Drained.SetResult();
+        await play.WaitAsync(TimeSpan.FromSeconds(5));
+        Assert.True(DateTime.UtcNow - drainedAt >= TimeSpan.FromMilliseconds(130)); // + the radio's buffer
+    }
+
+    [Fact]
+    public async Task Player_Stop_DropsTheRestAndReturns()
+    {
+        var link = new FakeLink { AutoDrain = false };
+        var source = new NetworkRadioAudio { Transmitter = link.Endpoint(radioBufferMs: 150) };
+        var player = new NetworkAudioPlayer(source);
+
+        var play = player.PlayAsync(new float[48000 * 10], 48000);
+        await Task.Delay(50);
+        player.Stop();
+        await play.WaitAsync(TimeSpan.FromSeconds(2));
+        Assert.True(link.Clears >= 1);
+        Assert.False(player.IsPlaying);
+    }
+
+    [Fact]
+    public async Task Player_NotConnected_SaysSo()
+    {
+        var player = new NetworkAudioPlayer(new NetworkRadioAudio());
+        var ex = await Assert.ThrowsAsync<InvalidOperationException>(() => player.PlayAsync(new float[10], 48000));
+        Assert.Contains("not connected over the network", ex.Message);
+    }
+
+    [Fact]
+    public void StreamOutput_Resamples_AndDropsRatherThanFallFarBehind()
+    {
+        var link = new FakeLink { AutoDrain = false };
+        var source = new NetworkRadioAudio { Transmitter = link.Endpoint() };
+        var output = new NetworkAudioStreamOutput(source);
+
+        output.Start(8000);
+        output.Write(new short[800]);            // 100 ms at 8 kHz
+        Assert.InRange(link.Sent.Count, 4790, 4810);
+
+        for (int i = 0; i < 40; i++) output.Write(new short[800]); // 4 s more, nothing drained
+        Assert.True(output.DroppedFrames > 0);
+        Assert.InRange(link.Sent.Count, 96000, 96000 + 4810);   // capped near 2 s of backlog
+
+        output.Stop();
+        Assert.Equal(1, link.Clears);
+    }
+
+    private sealed class FakeLocalPlayer : IAudioPlayer
+    {
+        public string? PlayedOn = "(not played)";
+        public bool IsPlaying => false;
+        public Task PlayAsync(float[] samples, int sampleRateHz, string? deviceName = null) { PlayedOn = deviceName; return Task.CompletedTask; }
+        public void Stop() { }
+        public List<string> GetAvailableDevices() => new() { "USB Audio CODEC" };
+    }
+
+    [Fact]
+    public async Task RoutedPlayer_SendsToTheRadioOverTheNetwork_OnlyByName()
+    {
+        var link = new FakeLink();
+        var source = new NetworkRadioAudio { Transmitter = link.Endpoint() };
+        var local = new FakeLocalPlayer();
+        var routed = new RoutedAudioPlayer(local, new NetworkAudioPlayer(source), source);
+
+        Assert.Equal(new[] { "USB Audio CODEC" }, routed.GetAvailableDevices());
+        source.IsOffered = true;
+        Assert.Equal(new[] { NetworkRadioAudio.DeviceName, "USB Audio CODEC" }, routed.GetAvailableDevices());
+
+        await routed.PlayAsync(new float[480], 48000, NetworkRadioAudio.DeviceName);
+        Assert.Equal(480, link.Sent.Count);
+        Assert.Equal("(not played)", local.PlayedOn);
+
+        await routed.PlayAsync(new float[480], 48000, "USB Audio CODEC");
+        Assert.Equal("USB Audio CODEC", local.PlayedOn);
+        Assert.Equal(480, link.Sent.Count);
+    }
+
+    private sealed class FakeLocalStream : IAudioStreamOutput
+    {
+        public string? StartedOn = "(not started)";
+        public int Frames;
+        public void Start(int sampleRateHz, string? deviceName = null) => StartedOn = deviceName;
+        public void Write(short[] pcmFrame) => Frames++;
+        public void Stop() { }
+    }
+
+    [Fact]
+    public void RoutedStream_PicksByName()
+    {
+        var link = new FakeLink();
+        var source = new NetworkRadioAudio { Transmitter = link.Endpoint() };
+        var local = new FakeLocalStream();
+        var routed = new RoutedAudioStreamOutput(local, new NetworkAudioStreamOutput(source));
+
+        routed.Start(48000, NetworkRadioAudio.DeviceName);
+        routed.Write(new short[960]);
+        routed.Stop();
+        Assert.Equal(960, link.Sent.Count);
+        Assert.Equal(0, local.Frames);
+
+        routed.Start(48000, "Speakers");
+        routed.Write(new short[960]);
+        Assert.Equal("Speakers", local.StartedOn);
+        Assert.Equal(1, local.Frames);
+    }
+}

@@ -62,8 +62,7 @@ public partial class FeldHellTransmitViewModel : ViewModelBase
             settings.FeldHellCenterHz = CenterHz;
             _settingsService.Save(settings);
 
-            string? device = string.IsNullOrWhiteSpace(settings.AudioOutputDeviceName)
-                ? null : settings.AudioOutputDeviceName;
+            string? device = AudioDevices.RadioAudioDevice(settings, settings.AudioOutputDeviceName);
             _transmitter.Gain = settings.TxDriveGain; // apply the auto-drive/ALC calibration
 
             var mod = new FeldHellModulator(new FeldHellProfile(CenterHz));

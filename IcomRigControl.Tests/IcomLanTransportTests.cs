@@ -174,6 +174,61 @@ public class IcomLanTransportTests
     }
 
     [Fact]
+    public async Task TransmitAudio_GoesOutIn20msFrames_AtRealTimePace()
+    {
+        await using var radio = new FakeIcomRadio("admin", "secret");
+        var transport = new IcomLanTransport("127.0.0.1", "admin", "secret", radio.ControlPort);
+        await transport.OpenAsync();
+
+        var oneSecond = Enumerable.Range(0, 48000).Select(i => (short)(i % 1000)).ToArray();
+        var started = DateTime.UtcNow;
+        transport.EnqueueTxAudio(oneSecond);
+        await transport.WaitForTxAudioSentAsync().WaitAsync(TimeSpan.FromSeconds(10));
+        var took = DateTime.UtcNow - started;
+
+        Assert.True(await radio.WaitForAsync(() => radio.AudioFromClient.Count >= 100));
+        var packets = radio.AudioFromClient.Select(a => a.Packet).ToArray();
+        // 50 frames of 960 samples, each as 1364 + 556 bytes (kappanhang's sizes).
+        Assert.Equal(100, packets.Length);
+        Assert.All(packets, p => Assert.Contains(p.Length, new[] { 0x18 + 1364, 0x18 + 556 }));
+        // Send-seq counts up by one per packet, big-endian.
+        var seqs = packets.Select(p => BinaryPrimitives.ReadUInt16BigEndian(p.AsSpan(0x12))).ToArray();
+        Assert.Equal(Enumerable.Range(seqs[0], 100).Select(i => (ushort)i), seqs);
+        // Every sample arrives, in order.
+        var all = packets.SelectMany(p => { Assert.True(TryParseAudioPcm16(p, out var s)); return s; }).ToArray();
+        Assert.Equal(oneSecond, all);
+        // Paced, not dumped: one second of sound takes most of a second (60 ms are sent up front).
+        Assert.InRange(took, TimeSpan.FromMilliseconds(850), TimeSpan.FromSeconds(3));
+        await transport.CloseAsync();
+    }
+
+    [Fact]
+    public async Task TransmitAudio_Clear_DropsWhatIsNotSentYet()
+    {
+        await using var radio = new FakeIcomRadio("admin", "secret");
+        var transport = new IcomLanTransport("127.0.0.1", "admin", "secret", radio.ControlPort);
+        await transport.OpenAsync();
+
+        transport.EnqueueTxAudio(new short[48000 * 5]);
+        Assert.True(await radio.WaitForAsync(() => !radio.AudioFromClient.IsEmpty));
+        transport.ClearTxAudio();
+        await transport.WaitForTxAudioSentAsync().WaitAsync(TimeSpan.FromSeconds(2));
+        Assert.Equal(0, transport.TxAudioQueuedSamples);
+        await Task.Delay(300);
+        Assert.True(radio.AudioFromClient.Count < 40, $"{radio.AudioFromClient.Count} packets sent after clearing");
+        await transport.CloseAsync();
+    }
+
+    [Fact]
+    public void TransmitAudio_WhileClosed_IsIgnored()
+    {
+        var transport = new IcomLanTransport("10.0.0.5", "admin", "pw");
+        transport.EnqueueTxAudio(new short[960]);
+        Assert.Equal(0, transport.TxAudioQueuedSamples);
+        Assert.True(transport.WaitForTxAudioSentAsync().IsCompleted);
+    }
+
+    [Fact]
     public void Constructor_RequiresAddressAndUser()
     {
         Assert.Throws<ArgumentException>(() => new IcomLanTransport("", "admin", "pw"));
@@ -202,6 +257,7 @@ public class IcomLanTransportTests
         public ConcurrentQueue<byte> TokenTypes { get; } = new();
         public ConcurrentQueue<byte[]> CivFromClient { get; } = new();
         public ConcurrentQueue<byte[]> CivPackets { get; } = new();
+        public ConcurrentQueue<(DateTime At, byte[] Packet)> AudioFromClient { get; } = new();
         public byte? CivOpenMagic { get; private set; }
         private int _disconnects;
         public int DisconnectsSeen => _disconnects;
@@ -212,11 +268,13 @@ public class IcomLanTransportTests
             _password = password;
             _loops.Add(Task.Run(() => LoopAsync(_control, OnControlAsync)));
             _loops.Add(Task.Run(() => LoopAsync(_civ, OnCivAsync)));
-            _loops.Add(Task.Run(() => LoopAsync(_audio, (p, from) =>
+            _loops.Add(Task.Run(() => LoopAsync(_audio, async (p, from) =>
             {
                 _audioClient = from;
                 if (TryReadHeader(p, out var h)) _audioClientId = h.SentId;
-                return HandshakeAsync(_audio, p, from);
+                if (await HandshakeAsync(_audio, p, from)) return;
+                if (p.Length > AudioHeaderSize && h.Type == TypeIdle && !IsPing(p, out _, out _))
+                    AudioFromClient.Enqueue((DateTime.UtcNow, p));
             })));
         }
 

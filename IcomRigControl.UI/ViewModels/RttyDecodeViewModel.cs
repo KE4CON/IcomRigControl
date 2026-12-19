@@ -61,7 +61,8 @@ public partial class RttyDecodeViewModel : ViewModelBase, IAsyncDisposable
     {
         if (on)
         {
-            string? device = _settingsService.Load().AudioOutputDeviceName is { Length: > 0 } d ? d : null;
+            var txSettings = _settingsService.Load();
+            string? device = AudioDevices.RadioAudioDevice(txSettings, txSettings.AudioOutputDeviceName);
             bool started = await _liveTransmitter.StartAsync(device);
             if (!started) { LiveTx = false; Status = "Can't transmit — TX is inhibited."; return; }
             _sentLen = SendText.Length;
@@ -144,7 +145,7 @@ public partial class RttyDecodeViewModel : ViewModelBase, IAsyncDisposable
         try
         {
             var settings = _settingsService.Load();
-            string? device = string.IsNullOrWhiteSpace(settings.AudioOutputDeviceName) ? null : settings.AudioOutputDeviceName;
+            string? device = AudioDevices.RadioAudioDevice(settings, settings.AudioOutputDeviceName);
             _transmitter.Gain = settings.TxDriveGain; // apply the auto-drive/ALC calibration
 
             // "\r\n" idle diddle + message; RttyProfile defaults to 45.45 baud / 170 Hz.

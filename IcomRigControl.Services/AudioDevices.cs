@@ -9,7 +9,12 @@ namespace IcomRigControl.Services;
 /// </summary>
 public static class AudioDevices
 {
-    public static IAudioPlayer CreatePlayer()
+    /// The computer's outputs, plus the radio's network transmit audio in Network mode.
+    public static IAudioPlayer CreatePlayer() =>
+        new RoutedAudioPlayer(CreateLocalPlayer(),
+            new NetworkAudioPlayer(NetworkRadioAudio.Shared), NetworkRadioAudio.Shared);
+
+    private static IAudioPlayer CreateLocalPlayer()
     {
         if (OperatingSystem.IsWindows()) return new NAudioPlayer();
         if (OperatingSystem.IsMacOS()) return new MacAudioPlayer();
@@ -23,9 +28,10 @@ public static class AudioDevices
             new NetworkAudioCapture(NetworkRadioAudio.Shared), NetworkRadioAudio.Shared);
 
     /// <summary>
-    /// The input a feature that listens to the RADIO should use. A device the user chose
-    /// wins; with none chosen, Network mode means the radio's network audio and any other
-    /// mode means the computer's default input. A saved choice of the network audio is
+    /// The audio device a feature that listens to or talks to the RADIO should use (the
+    /// radio-audio input, or the transmit-audio output). A device the user chose wins;
+    /// with none chosen, Network mode means the radio's network audio and any other mode
+    /// means the computer's default device. A saved choice of the network audio is
     /// ignored outside Network mode (there is no network audio then).
     /// </summary>
     public static string? RadioAudioDevice(AppSettings settings, string? chosen)
@@ -43,7 +49,11 @@ public static class AudioDevices
         return new MacAudioCapture(); // macOS (SoX `rec`)
     }
 
-    public static IAudioStreamOutput CreateStreamOutput()
+    /// The computer's outputs, plus the radio's network transmit audio in Network mode.
+    public static IAudioStreamOutput CreateStreamOutput() =>
+        new RoutedAudioStreamOutput(CreateLocalStreamOutput(), new NetworkAudioStreamOutput(NetworkRadioAudio.Shared));
+
+    private static IAudioStreamOutput CreateLocalStreamOutput()
     {
         if (OperatingSystem.IsWindows()) return new NAudioStreamOutput();
         if (OperatingSystem.IsLinux()) return new LinuxStreamOutput(); // incl. Raspberry Pi

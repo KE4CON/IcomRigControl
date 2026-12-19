@@ -1,0 +1,117 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:IcomRigControl.UI.ViewModels"
+        xmlns:views="using:IcomRigControl.UI.Views"
+        mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="760"
+        x:Class="IcomRigControl.UI.Views.AntennaTuneWindow"
+        x:DataType="vm:AntennaTuneViewModel"
+        Title="Antenna Tuning (SWR)"
+        Width="960" Height="780" MinWidth="640" MinHeight="560"
+        Background="{DynamicResource ThemeBg}">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*,*,Auto,Auto,Auto" Margin="14">
+
+        <!-- Title + live readout -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,6">
+            <StackPanel Spacing="2">
+                <TextBlock Text="Antenna Tuning (SWR)" Foreground="{DynamicResource ThemeText}" FontSize="18" FontWeight="Bold"/>
+                <TextBlock Text="{Binding FrequencyText}" Foreground="{DynamicResource ThemeSubtext}" FontSize="12"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
+                <StackPanel>
+                    <TextBlock Text="SWR" Foreground="{DynamicResource ThemeMuted}" FontSize="11"/>
+                    <TextBlock Text="{Binding SwrText}" Foreground="{DynamicResource ThemeAccentText}" FontSize="34" FontWeight="Bold"
+                               FontFamily="{DynamicResource ThemeFreqFont}"/>
+                </StackPanel>
+                <TextBlock Text="{Binding PowerText}" Foreground="{DynamicResource ThemeSubtext}" FontSize="13" VerticalAlignment="Bottom" Margin="0,0,0,6"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Big bar with best marker -->
+        <Border Grid.Row="1" CornerRadius="6" ClipToBounds="True" Height="46" Margin="0,0,0,6"
+                ToolTip.Tip="SWR right now. Green below 1.5:1, yellow-green to 2:1, amber to 3:1, red above. The gold line is the best SWR so far.">
+            <views:SwrBarControl Swr="{Binding CurrentSwr}" Best="{Binding BestSwr}" Live="{Binding IsLive}"/>
+        </Border>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto,Auto" Margin="0,0,0,6">
+            <TextBlock Text="{Binding BestText}" Foreground="{DynamicResource ThemeSuccess}" FontWeight="Bold" VerticalAlignment="Center"/>
+            <Button Grid.Column="1" Content="{Binding ToneButtonText}" Command="{Binding ToggleToneCommand}" Margin="8,0,0,0"
+                    Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="12,5"
+                    ToolTip.Tip="A beep through the computer's speakers whose pitch rises as SWR falls — tune by ear. It plays only while the radio is putting out RF."/>
+            <Button Grid.Column="2" Content="Reset" Command="{Binding ResetTracesCommand}" Margin="8,0,0,0"
+                    Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="12,5"
+                    ToolTip.Tip="Clear both graphs and start the best-SWR marker over."/>
+        </Grid>
+
+        <!-- SWR over time -->
+        <Grid Grid.Row="3" RowDefinitions="Auto,*" Margin="0,0,0,6">
+            <TextBlock Text="SWR over the last 30 seconds — watch the dip as the motor or capacitor moves"
+                       Foreground="{DynamicResource ThemeSubtext}" FontSize="12" Margin="0,0,0,3"/>
+            <Border Grid.Row="1" CornerRadius="6" ClipToBounds="True" MinHeight="120">
+                <views:SwrChartControl Model="{Binding TimeChart}"/>
+            </Border>
+        </Grid>
+
+        <!-- SWR against frequency -->
+        <Grid Grid.Row="4" RowDefinitions="Auto,*" Margin="0,0,0,6">
+            <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,3">
+                <TextBlock Text="SWR against frequency (like an antenna analyzer) — from a sweep, or from readings at each frequency you key on"
+                           Foreground="{DynamicResource ThemeSubtext}" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                <Button Grid.Column="1" Content="Tune to lowest SWR" Command="{Binding TuneToLowestCommand}" IsEnabled="{Binding !IsTransmitting}"
+                        Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="10,3" Margin="8,0,0,0"
+                        ToolTip.Tip="Move the radio's dial (receive only) to the lowest point on this graph."/>
+            </Grid>
+            <Border Grid.Row="1" CornerRadius="6" ClipToBounds="True" MinHeight="120">
+                <views:SwrChartControl Model="{Binding FrequencyChart}"/>
+            </Border>
+        </Grid>
+
+        <!-- Transmit controls -->
+        <Border Grid.Row="5" Background="{DynamicResource ThemeWarningPanel}" BorderBrush="{DynamicResource ThemeWarning}" BorderThickness="1"
+                CornerRadius="6" Padding="10" Margin="0,0,0,6">
+            <StackPanel Spacing="8">
+                <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource ThemeAccentText}" FontSize="12"
+                           Text="⚠ These buttons transmit. The power is lowered to the limit you set first, and everything is put back afterward. Listen first so the frequency is clear, and make sure the mode is allowed where you transmit."/>
+                <WrapPanel Orientation="Horizontal">
+                    <TextBlock Text="Power" Foreground="{DynamicResource ThemeText}" VerticalAlignment="Center" Margin="0,0,6,6"/>
+                    <NumericUpDown Value="{Binding CarrierPowerPercent}" Minimum="1" Maximum="25" Increment="1" FormatString="0" Width="110" Margin="0,0,4,6"
+                                   ToolTip.Tip="Tune power, as a percentage of the radio's full power (1 to 25%). 10% is 10 W on an IC-7300 and 1 W on an IC-705."/>
+                    <TextBlock Text="%" Foreground="{DynamicResource ThemeText}" VerticalAlignment="Center" Margin="0,0,14,6"/>
+                    <TextBlock Text="Carrier mode" Foreground="{DynamicResource ThemeText}" VerticalAlignment="Center" Margin="0,0,6,6"/>
+                    <ComboBox ItemsSource="{Binding CarrierModes}" SelectedItem="{Binding SelectedCarrierMode}" Width="90" Margin="0,0,14,6"
+                              ToolTip.Tip="The mode the radio is switched to for the carrier. RTTY sends a steady tone with nothing to modulate it; try AM or FM if RTTY shows no power."/>
+                    <TextBlock Text="Unkey after" Foreground="{DynamicResource ThemeText}" VerticalAlignment="Center" Margin="0,0,6,6"/>
+                    <NumericUpDown Value="{Binding CarrierSeconds}" Minimum="1" Maximum="30" Increment="1" FormatString="0" Width="100" Margin="0,0,4,6"/>
+                    <TextBlock Text="s" Foreground="{DynamicResource ThemeText}" VerticalAlignment="Center" Margin="0,0,14,6"/>
+                    <Button Content="Key tune carrier" Command="{Binding StartCarrierCommand}" IsEnabled="{Binding !IsTransmitting}"
+                            Background="{DynamicResource ThemeAccent}" Foreground="{DynamicResource ThemeOnAccent}" FontWeight="Bold" Padding="14,6" Margin="0,0,8,6"
+                            ToolTip.Tip="Send a steady low-power carrier so you can watch SWR while you tune. Unkeys by itself at the time limit."/>
+                    <Button Content="■ Stop (Esc)" Command="{Binding StopTransmitCommand}"
+                            Background="{DynamicResource ThemeDanger}" Foreground="{DynamicResource ThemeOnDanger}" FontWeight="Bold" Padding="14,6" Margin="0,0,0,6"
+                            ToolTip.Tip="Unkey now. The Esc key does the same."/>
+                </WrapPanel>
+                <WrapPanel Orientation="Horizontal">
+                    <TextBlock Text="Sweep from" Foreground="{DynamicResource ThemeText}" VerticalAlignment="Center" Margin="0,0,6,6"/>
+                    <NumericUpDown Value="{Binding SweepStartKHz}" Minimum="1800" Maximum="450000" Increment="1" FormatString="0.0" Width="140" Margin="0,0,4,6"/>
+                    <TextBlock Text="to" Foreground="{DynamicResource ThemeText}" VerticalAlignment="Center" Margin="4,0,6,6"/>
+                    <NumericUpDown Value="{Binding SweepStopKHz}" Minimum="1800" Maximum="450000" Increment="1" FormatString="0.0" Width="140" Margin="0,0,4,6"/>
+                    <TextBlock Text="kHz in" Foreground="{DynamicResource ThemeText}" VerticalAlignment="Center" Margin="0,0,6,6"/>
+                    <NumericUpDown Value="{Binding SweepSteps}" Minimum="3" Maximum="41" Increment="1" FormatString="0" Width="100" Margin="0,0,4,6"/>
+                    <TextBlock Text="steps" Foreground="{DynamicResource ThemeText}" VerticalAlignment="Center" Margin="0,0,14,6"/>
+                    <Button Content="Around the dial" Command="{Binding UseDialRangeCommand}" IsEnabled="{Binding !IsTransmitting}"
+                            Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="10,6" Margin="0,0,8,6"
+                            ToolTip.Tip="Set the sweep to 50 kHz either side of the dial frequency, kept inside the band."/>
+                    <Button Content="Run SWR sweep" Command="{Binding StartSweepCommand}" IsEnabled="{Binding !IsTransmitting}"
+                            Background="{DynamicResource ThemeAccent}" Foreground="{DynamicResource ThemeOnAccent}" FontWeight="Bold" Padding="14,6" Margin="0,0,0,6"
+                            ToolTip.Tip="Step across the range, keying briefly at each step to measure SWR, then return to your frequency. Up to 41 steps, about a third of a second on the air each."/>
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+
+        <TextBlock Grid.Row="6" Text="{Binding ResonanceText}" Foreground="{DynamicResource ThemeSuccess}" FontWeight="Bold" Margin="0,0,0,4"
+                   IsVisible="{Binding ResonanceText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+        <TextBlock Grid.Row="7" Text="{Binding Status}" Foreground="{DynamicResource ThemeText}" FontSize="12" TextWrapping="Wrap"/>
+    </Grid>
+</Window>

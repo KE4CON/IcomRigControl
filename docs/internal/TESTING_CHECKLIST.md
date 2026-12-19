@@ -54,6 +54,17 @@ meter that looks wrong, write the **raw count vs. what it should be** so we can 
 - [ ] **[7300]/[MK2] Vd / Id** — supply ≈ 13.8 V reads correctly (not ~10 V); drain current in the 0–25 A range. ✎
 - [ ] **COMP meter** — if shown, moves with speech compression.
 
+### 3a. Antenna Tuning (SWR) window — do into a DUMMY LOAD first, then a real antenna
+
+- [ ] **Fast readings** — open TOOLS & SETUP → Antenna Tuning (SWR); key the radio yourself at low power. The SWR number updates about 10 times a second and the main window's SWR tile follows with no visible lag. Close the window: the main window's six meters come back. ✎ *readings per second:*
+- [ ] **Tune carrier mode** — Key tune carrier at 10% in **RTTY**: does the radio put out a steady carrier (power meter shows RF)? Repeat in **AM** and **FM**. Note which modes give a carrier. **[705]** **[7300]** **[MK2]** ✎ *RTTY / AM / FM:*
+- [ ] **Put back** — start from USB-D (FT8 preset) at 100 W: after the carrier and after a sweep, the radio is back in USB-D, same filter, same power, same frequency.
+- [ ] **Safety** — the carrier unkeys at its time limit; Esc and Stop unkey at once; with Receive-Only on, nothing keys; turning the power knob up during the carrier unkeys it (over-power). ✎
+- [ ] **Sweep** — 21 steps ±50 kHz around a resonant antenna: the dip lands where an analyzer (or the radio's own meter) says. Each step is a short key-up. ✎ *dip at:*
+- [ ] **Screwdriver antenna** — tune with the tone on; the dip is easy to find and the best-SWR marker matches the radio's meter. ✎
+- [ ] **Magnetic loop (Chameleon F-Loop)** — tune the capacitor slowly; the narrow dip shows on the bar and the time graph; a ±20 kHz sweep shows its width. ✎
+- [ ] **Network** — repeat Fast readings over the IC-7300MK2's Ethernet and the IC-705's Wi-Fi. ✎ *readings per second:*
+
 ## 4. Spectrum scope & waterfall
 
 - [ ] **Waterfall runs** — the scope streams and the waterfall scrolls; it's the hero of the window.

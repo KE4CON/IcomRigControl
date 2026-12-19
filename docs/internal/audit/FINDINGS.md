@@ -37,6 +37,25 @@ None yet.
 
 ## Sessions
 
+### 2026-12-19 — SWR meter for antenna tuning (screwdriver antenna, Chameleon F-Loop)
+
+Jim asked how well the SWR meter tracks SWR while he tunes a screwdriver antenna and a magnetic loop. Read the
+meter path in the code (`Transceiver.PollOnceAsync`, `MeterDecoder.DecodeSwr`, `RadioPanelViewModel`).
+- ☑ The meter snapshot was built right after the read requests were written, before any reply, so every
+  reading on screen was one poll (0.5 s) old. The poll now waits (bounded) for the cycle's last reply. —
+  `SwrTransceiverTests.MeterSnapshot_CarriesThisCyclesSwr_NotThePreviousOnes`
+- ☑ The poll was fixed at 2 readings a second with no faster mode. The Antenna Tuning window switches it to
+  Po + SWR every 100 ms and puts the normal poll back on close. — `SwrTransceiverTests.TunePolling_*` (3)
+- ☑ The SWR guard would unkey a tune carrier on an antenna still being tuned. While the window's capped
+  carrier or sweep is keyed it does not; the controller enforces the power cap itself. —
+  `SwrGuardTuneTests`, `TuneCarrierControllerTests.Carrier_Unkeys_WhenPowerRisesAboveTheCap`
+- ☑ Tune carrier and sweep: power lowered before keying, Receive-Only honored, band limits, no-carrier and
+  no-reply checks, time limit, Stop, and mode/data/filter/power/frequency put back. — `TuneCarrierControllerTests` (10)
+- ☐ Which modes give a steady carrier on a CI-V PTT (RTTY default, AM, FM) — not confirmed on hardware;
+  the no-carrier check catches a silent mode. Checklist §3a.
+- ☐ `26 00` mode read on the IC-7300 (the app already writes `26 00` for the FT8 preset); falls back to `04`.
+- Not covered: any real radio or antenna; the tone on macOS/Windows players (Linux build only); network timing.
+
 ### 2026-12-18 — Icom network protocol, grounding for the network connection (decision F, part 1)
 
 Read the protocol from wfview (gitlab.com/eliggett/wfview, `include/packettypes.h`,

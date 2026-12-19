@@ -5,6 +5,17 @@ Every audit and test session, newest first, and what happened to each finding.
 
 Status: ☑ fixed (name the regression test) · ◐ partial · ☐ open · ⏸ won't-fix (give the reason).
 
+## Adoption audit — KE4CON Engineering Standard v1.5.0 (2026-12-19)
+
+Reviewed 67acbb28f7 against Engineering-Standards 6dca62e482 (Full). Confirmed the Claude import, version workflow, Git attributes, ignore file and change log. The applicable standard documents matched upstream. This review covers repository setup. Product behavior remains unverified.
+
+- ☐ Principles and audit trail. Record an independent source, relevant decision and observed result for the scenario below.
+- ☐ Documentation. Run the existing rebuild and drift check. Check recovery steps against the current guide.
+- ☐ QA and workflow. Confirm all three platform jobs on this revision.
+- ☐ Distribution. Verify release evidence for applicable targets, including signing where required. Record any inapplicable gates with reasons.
+- ☐ .NET. Check framework and package pins, cancellation and UI dispatch against STACK-DOTNET.md for applicable code.
+- ☐ P17. Disconnect the radio while reading a profile. Restore the connection and verify the displayed frequency against the radio without transmitting. Record first use, repeat use and recovery by supported platform, including elapsed time, errors, prompts and help needed.
+
 ## Audit hooks — fill in once, keep current
 
 | Hook | This project |

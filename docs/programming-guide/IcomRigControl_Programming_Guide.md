@@ -356,7 +356,7 @@ The exact-bytes theory is the one that catches a layout mistake, because its exp
 
 *The one small interface that stands between the whole program and the physical radio — and is the reason the entire stack can be tested with no hardware attached.*
 
-> **What this is / What it's for** — Every byte to or from the radio passes through one tiny interface, `ICivTransport`. This chapter explains that interface, the four things that implement it (real serial, network, demo, and test fake), and the two details of the real serial version that matter most: how it serializes concurrent writers and how it delivers received bytes.
+> **What this is / What it's for** — Every byte to or from the radio passes through one tiny interface, `ICivTransport`. This chapter explains that interface, the five things that implement it (real serial, two kinds of network link, demo, and test fake), and the two details of the real serial version that matter most: how it serializes concurrent writers and how it delivers received bytes.
 
 > **In one sentence** — `ICivTransport` abstracts 'the connection to the radio' down to open, close, write, and a data-received event, so nothing above it depends on `System.IO.Ports` — and a fake transport can stand in for the radio in every test.
 
@@ -395,18 +395,19 @@ A radio connection could have been a concrete class that opens a serial port dir
 > **Why it matters** — This one seam is why the project can carry hundreds of tests. Every test of the Transceiver, the loggers, the APRS beacon, and the network relay runs against a fake transport. Without the interface, testing any of that would require a radio on the bench and a human watching it. The seam converts 'manually verify on hardware' into 'assert the exact bytes in a unit test.'
 
 
-## The Four Implementations
+## The Five Implementations
 
-Four classes implement `ICivTransport`, each for a different context:
+Five classes implement `ICivTransport`, each for a different context:
 
 | Implementation | Project | Role |
 | --- | --- | --- |
 | SerialCivTransport | CivEngine | The real thing: a USB/serial CI-V connection via System.IO.Ports. |
 | TcpCivTransport | RigModel | The Phase 9 network client — the radio reached over a TCP link instead of a local cable (its own chapter covers the protocol). |
+| IcomLanTransport | CivEngine | Network mode — the radio's own Ethernet (IC-7300MK2) or Wi-Fi (IC-705) port, spoken to in Icom's RS-BA1 network protocol with no computer at the radio. Chapter 8 covers it. |
 | DemoCivTransport | UI/Demo | A canned-data stand-in used to demonstrate and screenshot the app with no radio. |
 | FakeCivTransport | Tests | The test double: records written frames and lets a test inject incoming bytes. |
 
-That the network client is just another transport is the quiet payoff of the design: remote operation did not require reworking the command layer, only a new implementation of this one interface. Everything above `ICivTransport` is identical whether the radio is on the desk or across the internet.
+That each network client is just another transport is the quiet payoff of the design: remote operation did not require reworking the command layer, only a new implementation of this one interface. Everything above `ICivTransport` is identical whether the radio is on the desk or across the internet.
 
 
 ## The Serial Transport
@@ -994,6 +995,41 @@ Both the server and the client transport carry a write-gate semaphore, for the s
 That comment is a small masterpiece of why-not-just-what: it names the trigger (a scope sweep's burst), the mechanism (overlapping writes throw), and the invisible consequence (a silently dropped chunk of CI-V data). It is the same bug class as the serial write gate in Chapter 4 — independent writers corrupting or losing a stream — recognized again in a new place and fixed the same way.
 
 
+## Network Mode: Icom's Own Protocol (Decision F)
+
+Everything above is IcomRigControl talking to another copy of IcomRigControl. **Network mode** is different: there is no computer at the radio at all. The IC-7300MK2 (through its RJ45 Ethernet port) and the IC-705 (through its Wi-Fi) run a small server inside the radio, the same one Icom's own RS-BA1 Version 2 software uses. `IcomLanTransport` (CivEngine, folder `IcomLan`) speaks that protocol, so the radio is reached directly. The original IC-7300 has no network port and stays on USB or the Remote mode above.
+
+> **Never guess: two community sources** — Icom has never published this protocol. Every packet layout in `IcomLanPackets` comes from two independent reverse-engineering projects that must agree: **wfview** (GPL-3.0, the same license as this program, and the reference Jim chose; credited in the User Manual) and **kappanhang** (MIT). Every constant is commented with its source. Where the two disagree (the CI-V 'open' byte, one field of the token packet), the code follows wfview and the disagreement is listed in CLAUDE.md under 'Waiting on real hardware'. None of this has yet been tried on a real radio.
+
+The radio uses three UDP conversations ('streams'), each on its own port:
+
+| Stream | Radio port | Carries |
+| --- | --- | --- |
+| Control | 50001 | Login with the radio's Network User name and password, the session token (renewed every 60 s), the radio's description of itself, and the request to open the other two streams. |
+| CI-V | 50002 (the radio says) | Ordinary CI-V frames, each wrapped in a small packet. Exactly the bytes the serial cable would carry. |
+| Audio | 50003 (the radio says) | Receive audio from the radio and transmit audio to it: 16-bit PCM, mono, 48 kHz (codec 0x04), 20 ms per frame. |
+
+Each stream needs the same housekeeping, so it lives once, in `IcomLanStream`: the 'are you there / I am here / are you ready' handshake, a sequence number on every tracked packet kept in a buffer so the radio can ask for a resend, an idle packet every 100 ms when nothing else went out, a ping every 500 ms, and resend requests for anything of the radio's that went missing. A stream that hears nothing from the radio for 15 s reports it on its `Error` event. `IcomLanTransport.OpenAsync` then runs the sequence in order: control stream and login, confirm the token, read the radio's capabilities, bind our CI-V and audio ports, open the CI-V stream, then the audio stream. A failure on the audio stream is reported but never costs the CI-V link.
+
+```
+public async Task WriteAsync(byte[] data, CancellationToken ct = default)
+{
+    if (!IsOpen || _civ == null)
+        throw new InvalidOperationException("Transport is not open.");
+    await _writeGate.WaitAsync(ct);
+    try
+    {
+        await _civ.SendTrackedAsync(BuildCivData(_civ.MyId, _civ.RemoteId, _civSeq++, data));
+    }
+    finally { _writeGate.Release(); }
+}
+```
+
+That is the whole of `WriteAsync`: one CI-V frame in, one wrapped packet out, behind a write gate just like the serial and TCP transports. Upstream, `Transceiver` cannot tell the difference, which is why every feature (meters, scope, PTT, the Rig Server) works in Network mode without a line of change. The user name and password are obscured on the wire by a fixed substitution table (`IcomLanPasscode`). That is obfuscation, not encryption, so Network mode belongs on a home network or a VPN, the same rule as the Remote mode. The password is stored as a `[Secret]` setting (`IcomLanPassword`), so it lands in secrets.json, never settings.json.
+
+Background loops never throw into the caller. Trouble arrives on `StatusChanged` (shown on the main window) and, if the link is gone, `ConnectionLost`. `MainWindowViewModel` is the one place that builds the transport (`ConnectionMode == "Network"`), and it hands the transport's audio to the Services layer as described in Chapter 9.
+
+
 ## What This Is Not
 
 One clarification saves a future maintainer confusion. `CivTcpServer` relays *raw CI-V bytes* to another IcomRigControl client — it is a proprietary auth-plus-relay link, not a general rig-control server. Programs like WSJT-X or N1MM, which speak the Hamlib network protocol, cannot use it. A Hamlib-compatible server (so third-party software could use IcomRigControl as its radio) is a separate, deliberately deferred idea on the version-2 list; it would sit alongside this, not replace it. Phase 9 is specifically about operating IcomRigControl's own radio from another copy of IcomRigControl, over a network.
@@ -1100,22 +1136,22 @@ The Linux/Pi capture matters most of all, because the headless Raspberry Pi at t
 With three interfaces and three platforms each, there are nine concrete classes — and the rule that makes this safe is that *callers name none of them*. Exactly one place in the program chooses, the `AudioDevices` factory, and its three methods are the whole decision:
 
 ```
-public static IAudioPlayer CreatePlayer()
+public static IAudioPlayer CreatePlayer() =>
+    new RoutedAudioPlayer(CreateLocalPlayer(),
+        new NetworkAudioPlayer(NetworkRadioAudio.Shared), NetworkRadioAudio.Shared);
+
+private static IAudioPlayer CreateLocalPlayer()
 {
     if (OperatingSystem.IsWindows()) return new NAudioPlayer();
     if (OperatingSystem.IsMacOS()) return new MacAudioPlayer();
     return new LinuxAudioPlayer(); // Linux / Raspberry Pi
 }
 
-public static IAudioCapture CreateCapture()
-{
-    if (OperatingSystem.IsWindows()) return new NAudioCapture();
-    if (OperatingSystem.IsLinux()) return new LinuxAudioCapture(); // incl. Raspberry Pi
-    return new MacAudioCapture(); // macOS (SoX `rec`)
-}
+// CreateCapture() and CreateStreamOutput() follow the same shape:
+// a Routed... wrapper around the platform class and its network twin.
 ```
 
-Every construction site in the app and in the headless Pi server calls `AudioDevices.CreatePlayer()` / `CreateCapture()` / `CreateStreamOutput()` and gets back an interface. The `OperatingSystem.Is...` checks live here and nowhere else, so adding or fixing a platform is a one-file change, and no caller can accidentally hardcode the wrong one — in principle. The reason this is stated so firmly is that once, a caller did.
+Every construction site in the app and in the headless Pi server calls `AudioDevices.CreatePlayer()` / `CreateCapture()` / `CreateStreamOutput()` and gets back an interface. The `OperatingSystem.Is...` checks live here and nowhere else, so adding or fixing a platform is a one-file change, and no caller can accidentally hardcode the wrong one — in principle. The reason this is stated so firmly is that once, a caller did. Since Network mode arrived, each factory method returns a small **router** around the platform class (see 'Network Mode: the Radio as an Audio Device' below); the `OperatingSystem.Is...` checks still live only here, in the private `CreateLocal...` methods.
 
 
 ## The Cross-Platform Bug That Taught the Rule
@@ -1125,6 +1161,25 @@ The factory's own comment records the incident that justifies its existence: 'a 
 > **Why it matters** — The test suite did not catch it — `NAudioPlayerTests` correctly skips on non-Windows, so nothing failed in CI. It only surfaced by running the real app on a Mac and clicking the one window that happened to build audio a second way. That is the signature of a platform-selection bug: invisible on the development platform, invisible to tests that skip off-platform, fatal the moment a second construction site is reached on the other OS.
 
 Two rules came out of it, both now in CLAUDE.md and both enforced by the factory. First: **there is exactly one place that chooses a platform implementation.** Second, the operational corollary: when you introduce a new platform-specific implementation, grep the whole codebase for the old concrete type's name to find every construction site, and do not consider the port done until you have run the real app on the non-default platform and clicked through every window that might touch it. A green test suite is not evidence here; a running Mac is.
+
+
+## Network Mode: the Radio as an Audio Device
+
+In Network mode (Chapter 8) there is no USB sound card: the radio's receive audio and transmit audio travel inside the network connection. Rather than teach every decoder and every transmit window about the network, the program makes the network look like **one more audio device**, named `Radio over the network (Network mode)` (`NetworkRadioAudio.DeviceName`). Every feature keeps calling the same three interfaces.
+
+| Class (Services) | Role |
+| --- | --- |
+| NetworkRadioAudio | The meeting point. `MainWindowViewModel` attaches the live `IcomLanTransport`'s audio to `NetworkRadioAudio.Shared`; `IsOffered` is true only in Network mode, so the device appears in the lists only then. |
+| NetworkAudioCapture | `IAudioCapture` fed by the transport's received 48 kHz PCM, resampled to the rate the feature asked for (`StreamingResampler`). |
+| NetworkAudioPlayer | `IAudioPlayer` for transmit clips: converts to 16-bit, resamples to 48 kHz, queues on the transport, and returns only after the last sample is sent plus the radio's buffer time, so the caller's un-key follows the sound. `Stop` drops what is not yet sent. |
+| NetworkAudioStreamOutput | `IAudioStreamOutput` for live transmit audio (phone Talk). Drops a frame rather than lag more than 2 s behind. |
+| RoutedAudioCapture / RoutedAudioPlayer / RoutedAudioStreamOutput | What the factory returns: picks the network class when the device name is the network device, otherwise the platform class, and adds the network device to `GetAvailableDevices` while it is offered. |
+
+Which device a radio-facing feature uses is decided in one helper, `AudioDevices.RadioAudioDevice(settings, chosen)`: a device the user chose wins; with none chosen, Network mode means the network device and any other mode means the computer's default; a saved choice of the network device is ignored outside Network mode. Every decoder and transmit window goes through it, so a user who switches between USB and Network never has to change their audio settings.
+
+On the wire, transmit audio goes out from `IcomLanTransport`'s own paced loop: three 20 ms frames up front, then one frame per 20 ms against a stopwatch, each 1,920-byte frame split into the 1,364 + 556-byte packets both community sources show. The radio is asked to hold 150 ms of it (wfview's default). Whether that is enough on Wi-Fi is on the hardware list.
+
+> **The radio must be told** — The radio only transmits network audio when its own MENU → SET → Connectors → MOD Input setting says so: DATA MOD = LAN (IC-7300MK2) or WLAN (IC-705), and DATA OFF MOD too for voice. That is an operator setting, documented in the User Manual and the Digital Modes Guide; the program does not change it.
 
 
 ## Reframing: FrameAccumulator
@@ -1799,6 +1854,25 @@ public static bool ShouldTrip(bool enabled, bool transmitting, double swr, doubl
 ```
 
 Every condition is a guard against a false trip: it only fires when the feature is enabled, when the radio is actually transmitting (a high SWR reading while receiving is meaningless and must be ignored), when the threshold is a sane positive number, and when SWR has reached it. Pulling this into a pure function means the four-way decision is unit-tested directly — the same split-the-pure-logic-out pattern as the CW and RTTY decoders in Chapter 7 — while the event wiring around it stays trivially thin. A rig-saver that tripped spuriously would be worse than none (it would abort legitimate transmissions), so the exactness of this condition is itself a safety feature.
+
+
+## The Antenna Tuning Carrier: a Capped Second Path
+
+The Antenna Tuning (SWR) window can transmit on purpose: a low-power **tune carrier** while you adjust a screwdriver antenna or a magnetic loop, and an analyzer-style **sweep** that keys briefly at each step, reads SWR, and un-keys. Both go through one class, `TuneCarrierController` (Services), and nowhere else. It keys only through `SetPttAsync`, so Receive-Only still wins, and it puts strict limits on itself:
+
+| Limit | Value | Where |
+| --- | --- | --- |
+| Read and restore the radio's mode, data mode, filter and power (refuse to start if they can't be read) | always, in a finally | TuneCarrierController |
+| Power cap while keyed | 1–25 % (default 10 %) | MinPowerPercent / MaxPowerPercent |
+| Un-key if the power reading rises above the cap by more than | 15 points | OverPowerMarginPercent |
+| Longest carrier | 30 s (default 10 s) | MaxKeySeconds |
+| Sweep size | 3–41 steps, at least 500 Hz apart | SwrSweepPlanner |
+| Where it may transmit | inside a ham band, 5 kHz in from either edge, never on 60 m | SwrSweepPlanner |
+| No RF on the power meter after keying | un-key (NoCarrier) | TuneCarrierController |
+
+One interaction with the rig-saver needs care. An antenna that is still being tuned has a high SWR, which is exactly what `SwrProtection` trips on. While the controller's carrier is keyed it sets `Transceiver.TuneCarrierPowerCapPercent`; the SWR guard then does not trip on SWR, and the controller watches power instead and un-keys on over-power. The moment the carrier ends, the property is cleared and every other transmit path keeps the normal guard. The window also asks `Transceiver.BeginTunePolling` for fast Po + SWR readings (every 100 ms) and puts the normal poll back when it closes.
+
+> **Not yet hardware-confirmed** — Which radio modes give a steady carrier on a CI-V PTT (RTTY is the default; AM and FM are offered) is not yet confirmed on the real radios. The no-carrier check catches a mode that stays silent. Tests: `TuneCarrierControllerTests`, `SwrGuardTuneTests`, `SwrTransceiverTests`.
 
 
 ## Coexistence Without Coupling

@@ -31,11 +31,22 @@ Lessons from this project that may belong in the KE4CON Engineering Standard for
 (ADOPTION.md, "How the standard grows"). One line each: the rule or method, the evidence, and why it is
 general. Mark ☑ with the standard's version once promoted.
 
-None yet.
+- ☐ Guide PDFs can be made with Word for Mac, not only Windows Word (`docs/docs_generators/word_pdf.py`, 2026-12-19: Word's own `saveAs` with the PDF format through `osascript -l JavaScript`). ESSENTIALS/WORKFLOW/DOCUMENTATION still say "PDFs on Windows with Word" and "final files are built on Windows"; worth generalizing once a Mac build is confirmed.
 
 ---
 
 ## Sessions
+
+### 2026-12-19 — Guide coverage check after decision F parts 1–3b and the Antenna Tuning window
+
+Jim asked whether every guide covers this week's work. Checked each guide's generated Markdown on main.
+- ☑ User Manual: Network choice, receive and transmit audio, MOD Input LAN/WLAN, Antenna Tuning — already covered.
+- ☑ Programming Guide had none of it: added Network mode (ch. 8), five transports (ch. 4), network audio routing
+  (ch. 9), the tune carrier's limits (ch. 14). Facts read from `IcomLanTransport`, `IcomLanStream`,
+  `IcomLanPasscode`, `AudioDevices`, `NetworkRadioAudio`, `TuneCarrierController`, `SwrSweepPlanner`.
+- ☑ Digital Modes Guide setup said "transmit audio from USB" only: added the Network-mode note.
+- ☑ Guide PDFs were from 2026-12-10/11 and could only be built on Windows: `word_pdf.py` adds Word for Mac.
+- ☐ The Mac PDF path has not yet been run on a Mac (no Mac or Word in this session); Jim's Mac is the test.
 
 ### 2026-12-19 — Transmit audio over the Icom network connection (decision F, part 3b)
 

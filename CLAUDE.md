@@ -135,14 +135,15 @@ and regenerate.
   addresses change.
 
 - **One regen command:** `python docs/build_all.py` rebuilds all five (`.md` + `.docx`, plus `.pdf`
-  on Windows with Microsoft Word). Needs `python-docx` installed.
+  with Microsoft Word on Windows or macOS — shared `docs/docs_generators/word_pdf.py`, 2026-12-19). Needs
+  `python-docx` installed.
 - **Drift guard (CI):** `python docs/build_all.py --check` rebuilds the deterministic Markdown mirrors
   and FAILS if any committed mirror differs from a fresh build. It runs in `.github/workflows/ci.yml`
   (the `docs-drift` job). The four JSON-pipeline guides have generated `.md` mirrors that ARE
   drift-checked; the changelog's source IS its `.md`, so it has no separate mirror.
 - **PDFs/.docx are NOT drift-checked** — they are byte-non-deterministic and the `.pdf` needs Word
-  (GitHub runners have none). They are locally-built release artifacts: build them on a Windows machine
-  with Word via `python docs/build_all.py` and commit the refreshed `docs/published/*` alongside the
+  (GitHub runners have none). They are locally-built release artifacts: build them on a Windows or Mac
+  computer with Word via `python docs/build_all.py` and commit the refreshed `docs/published/*` alongside the
   source change.
 ## Coding Standards
 General C#/.NET/Avalonia rules (async + cancellation, UI-thread events, nullable, records, ItemsControl over

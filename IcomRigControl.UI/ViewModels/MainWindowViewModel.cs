@@ -1089,6 +1089,21 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
         sstvWindow.Show();
     }
 
+    private Views.AntennaTuneWindow? _antennaTuneWindow;
+
+    /// The Antenna Tuning (SWR) window — one at a time, since it owns the fast SWR poll.
+    [RelayCommand]
+    private void OpenAntennaTune()
+    {
+        if (_antennaTuneWindow is not null) { _antennaTuneWindow.Activate(); return; }
+        // A separate player for the tuning tone (computer speakers), made through the
+        // platform factory like every other player.
+        var vm = new AntennaTuneViewModel(_transceiver, AudioDevices.CreatePlayer());
+        _antennaTuneWindow = new Views.AntennaTuneWindow { DataContext = vm };
+        _antennaTuneWindow.Closed += (_, _) => _antennaTuneWindow = null;
+        _antennaTuneWindow.Show();
+    }
+
     [RelayCommand]
     private void OpenAutoDrive()
     {

@@ -1459,3 +1459,20 @@ status panel; "Compose form" opens Pat's web GUI in the built-in browser pane); 
   comes bundled; the Pat-path box is pre-filled," with the Homebrew one-liner as the Mac fallback (callout,
   field description, startup step, and troubleshooting row). Docs-only + the one shell script; no code,
   no new NuGet. [[winlink-integration]]
+
+**Owner-requested after the halt**
+- ANTENNA TUNING (SWR) WINDOW — IMPLEMENTED 2026-12-19. Jim asked how well the SWR meter tracks SWR while he
+  tunes a motorized screwdriver antenna and a Chameleon F-Loop (very narrow dip), then approved a tuning panel
+  and asked for a RigExpert-style SWR graph. FINDINGS: the meter poll was a fixed 500 ms for all six meters, and
+  `PollOnceAsync` built the MeterSnapshot straight after WRITING the requests, so every displayed reading was one
+  poll old (0.5-1 s lag) — fixed for every meter by waiting (bounded: min(interval, 300 ms)) for the cycle's last
+  reply. ENGINE (RigModel): `StartPolling(interval, MeterPollSet)`, `BeginTunePolling` (Po+SWR, restores the
+  previous poll unless something restarted it), `SwrMeasured` event per SWR reply, `ReadSwrNowAsync`,
+  `QueryLevelAsync`, `QueryModeStateAsync` (26 00 mode+data+filter, falling back to 04) + `RestoreModeStateAsync`,
+  `TuneCarrierPowerCapPercent`; `CivFrameBuilder.ReadSelectedModeWithData` (26 00). SERVICES: `SwrTuneSession`
+  (pure: best point, 30 s trace, 100 Hz-binned frequency curve), `SwrTone` (pitch 1000 Hz at 1:1 down to 250 Hz
+  at 6:1), `SwrSweepPlanner` (band/edge/60 m/step limits), `TuneCarrierController` (carrier + sweep with the
+  safety list in CLAUDE.md), `SwrProtection.ShouldTrip(..., tuneCarrierActive)`. UI: `AntennaTuneWindow` +
+  `AntennaTuneViewModel`, `SwrChartControl` / `SwrBarControl` (log SWR scale 1-6), TOOLS & SETUP menu item and a
+  📈 SWR button; one window at a time (it owns the fast poll). HONEST GATE: carrier modes on CI-V PTT unconfirmed
+  on hardware (RTTY default; no-carrier check unkeys). 50 tests (SwrTuneTests.cs). User Manual ch.2022.

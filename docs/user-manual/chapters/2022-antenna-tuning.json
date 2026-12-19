@@ -1,0 +1,222 @@
+{
+  "order": 2022,
+  "title": "Tuning an Antenna with the SWR Window",
+  "subtitle": "Fast SWR readings, graphs and a tone for tuning a screwdriver antenna or a magnetic loop.",
+  "in_this_chapter": [
+    "What the Antenna Tuning window is for",
+    "Opening it",
+    "Reading the window",
+    "Tuning a screwdriver antenna",
+    "Tuning a magnetic loop",
+    "The tune carrier",
+    "The SWR sweep (like an antenna analyzer)",
+    "Safety limits",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "In a nutshell",
+        "text": "Open **TOOLS & SETUP → Antenna Tuning (SWR)** (or the **📈 SWR** button). While the window is open, the program reads **SWR (Standing Wave Ratio)** about ten times a second. It shows a big colored bar, the best SWR so far, a graph of SWR over the last 30 seconds, and a graph of SWR against frequency like an antenna analyzer draws. **Tone** beeps higher as SWR falls, so you can tune by ear. **Key tune carrier** sends a low-power carrier that switches itself off. **Run SWR sweep** steps across a range of frequencies and draws the antenna's dip. Afterward, your frequency, mode and power go back to how they were."
+      }
+    },
+    {
+      "h1": "What the Antenna Tuning Window Is For"
+    },
+    {
+      "p": "**SWR (Standing Wave Ratio)** tells you how well your transmitter's power gets into the antenna. 1.0:1 is a perfect match. Some antennas are tuned by moving something while you watch SWR. A **screwdriver antenna** has a motor that slides a coil up and down. A **magnetic loop**, such as the Chameleon F-Loop, has a tuning capacitor with a very narrow, sharp dip. The main window's SWR meter updates only about twice a second, which is too slow for this, because you can turn straight past the dip before the number changes. The Antenna Tuning window is built for the job."
+    },
+    {
+      "bullets": [
+        "**Fast readings.** While the window is open, the program asks the radio only for power and SWR, about ten times a second. Each reading appears the moment the radio answers.",
+        "**A best-SWR marker.** The program remembers the lowest SWR it saw, and where and when it saw it. A gold line marks it on the bar and the graphs, so you can see the dip even if you went past it.",
+        "**Two graphs.** One shows SWR over the last 30 seconds, so you can see the curve as the motor or capacitor moves. The other shows SWR against frequency, like the screen of a handheld antenna analyzer.",
+        "**A tone.** A beep through your computer's speakers whose pitch rises as SWR falls. You can keep your eyes on the antenna.",
+        "**A tune carrier and an SWR sweep.** These transmit at low power, with limits, and put everything back afterward. Both are explained below."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "The radio only measures SWR while it transmits.",
+        "text": "On receive there's nothing to measure, so the window shows **receiving (no RF)** and the graphs wait. You need a carrier going out: use **Key tune carrier**, or key the radio yourself at low power. The window takes readings whichever way you key, as long as the radio's power meter shows RF."
+      }
+    },
+    {
+      "h1": "Opening the Window"
+    },
+    {
+      "steps": [
+        "Connect to the radio as usual.",
+        "Click **TOOLS & SETUP** in the menu bar, then **Antenna Tuning (SWR)**. Or click the **📈 SWR** button on the line under the menu bar, next to **📡 Tune**.",
+        "The window opens, and the main window's meters switch to fast power and SWR readings. When you close the Antenna Tuning window, the normal meter readings come back by themselves."
+      ]
+    },
+    {
+      "image": {
+        "path": "images/2022-antenna-tuning_01.png",
+        "caption": "The Antenna Tuning (SWR) window after a sweep. At the top are the big SWR reading and the colored bar with the gold best-SWR line. Below them are the SWR-over-time graph and the SWR-against-frequency graph, which shows a sharp dip at 14.074 MHz. At the bottom are the tune carrier and sweep controls."
+      }
+    },
+    {
+      "h1": "Reading the Window"
+    },
+    {
+      "table": {
+        "headers": [
+          "Part",
+          "What it shows"
+        ],
+        "widths": [
+          1.8,
+          4.7
+        ],
+        "rows": [
+          [
+            "Big SWR number",
+            "The latest reading, to two decimal places, for example `1.12:1`. Above 6:1 it shows `6.0+:1`, because that's the top of the radio's meter."
+          ],
+          [
+            "Power",
+            "The radio's power output as a percentage of its full power. **receiving (no RF)** means there's nothing to measure."
+          ],
+          [
+            "Colored bar",
+            "SWR right now: green below 1.5:1, yellow-green up to 2:1, amber up to 3:1, red above. The gold line marks the best SWR so far."
+          ],
+          [
+            "Best",
+            "The lowest SWR seen, with its frequency and the time. **Reset** clears it."
+          ],
+          [
+            "SWR over time",
+            "The last 30 seconds of readings, newest on the right, with the best point marked."
+          ],
+          [
+            "SWR against frequency",
+            "One point per frequency you've measured. A sweep fills it all at once. The lowest point is labeled with its SWR and frequency."
+          ],
+          [
+            "Tune to lowest SWR",
+            "Moves the radio's dial to the lowest point on the frequency graph. This only tunes the radio; it doesn't transmit."
+          ]
+        ]
+      }
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "The graph scale.",
+        "text": "Both graphs and the bar use a stretched scale, so 1.0 to 2.0 takes up most of the height. That's the part you care about while tuning. The shaded green band at the bottom is below 1.5:1."
+      }
+    },
+    {
+      "h1": "Tuning a Screwdriver Antenna"
+    },
+    {
+      "steps": [
+        "Set the radio to the frequency you want to use. Listen first to make sure nobody is using it.",
+        "Open **Antenna Tuning (SWR)**, then click **Tone** so it reads **🔊 Tone: on** (optional, but handy in a vehicle).",
+        "Set **Power** to 10% or less, then click **Key tune carrier**. The window shows the carrier is on and counts toward its time limit.",
+        "Run the antenna's motor. Watch the bar, or listen: the beep gets higher as SWR comes down. When it's as high and as green as it goes, stop the motor.",
+        "If you overshoot, look at the **SWR over time** graph. The gold marker shows where the dip was. Run the motor back a little.",
+        "Click **■ Stop (Esc)**, or press **Esc**, when you're done. The carrier also switches itself off at the time limit."
+      ]
+    },
+    {
+      "h1": "Tuning a Magnetic Loop (Such as the Chameleon F-Loop)"
+    },
+    {
+      "p": "A magnetic loop's dip is very narrow, often only a few kilohertz wide, so it's easy to turn past. Get close on receive first, then use the window to finish."
+    },
+    {
+      "steps": [
+        "Tune the radio to your frequency. With the radio receiving, turn the loop's capacitor until the background noise peaks. That puts you near the dip without transmitting.",
+        "Open **Antenna Tuning (SWR)**, set **Power** low (5–10%), and click **Key tune carrier**.",
+        "Turn the capacitor slowly and watch the bar and the gold best-SWR line. If you pass the dip, the line stays where it was, so turn back toward it.",
+        "When you're done, press **Esc**. To see how wide the loop's dip is, run an **SWR sweep** a short distance either side of your frequency (for example ±20 kHz in 21 steps)."
+      ]
+    },
+    {
+      "h1": "The Tune Carrier"
+    },
+    {
+      "p": "**Key tune carrier** sends a steady carrier so the radio has something to measure. When you click it, the program does these things in order:"
+    },
+    {
+      "steps": [
+        "Reads and remembers your radio's current mode (including data mode, such as **USB-D** for FT8), filter and power setting. If the radio doesn't answer, it doesn't transmit.",
+        "Lowers the power to the **Power** setting (1–25% of full power; 10% is 10 watts on an IC-7300 and 1 watt on an IC-705), then switches to the **Carrier mode** (RTTY by default, or AM or FM).",
+        "Keys the radio, then checks the power meter. If no power comes out in that mode, it unkeys and tells you to try another mode.",
+        "Unkeys at the **Unkey after** time (30 seconds at most), when you click **■ Stop (Esc)**, or when you press **Esc**, whichever comes first.",
+        "Puts your power, mode and filter back."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "Not yet tested on a real radio.",
+        "text": "Which modes give a steady carrier when the program keys the radio still has to be checked on a real IC-7300, IC-7300MK2 and IC-705. RTTY is the default because nothing can modulate it. If the window says no power came out, choose **AM** or **FM** and try again."
+      }
+    },
+    {
+      "h1": "The SWR Sweep (Like an Antenna Analyzer)"
+    },
+    {
+      "p": "A handheld antenna analyzer, such as a RigExpert, draws SWR across a range of frequencies so you can see where the antenna is resonant. **Run SWR sweep** does the same with your radio. It steps across the range you set. At each step it keys for about a quarter of a second, reads SWR, and unkeys before moving on. Then it returns to your original frequency."
+    },
+    {
+      "steps": [
+        "Click **Around the dial** to fill in 50 kHz either side of your frequency, or type the **from** and **to** frequencies in kilohertz.",
+        "Choose the number of **steps** (3 to 41). More steps give a finer curve but more time on the air: about a third of a second per step.",
+        "Check that the range is clear, then click **Run SWR sweep**. The frequency graph fills in point by point.",
+        "When it finishes, the lowest point is labeled, and the line under the graphs gives its SWR and frequency. Click **Tune to lowest SWR** to move the dial there."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "Reading the curve.",
+        "text": "If the dip is off to one side, your antenna is resonant somewhere else. On a screwdriver antenna, move the coil and sweep again. If the curve is flat and high everywhere, look for a bad connection or the wrong band. A loop's dip is narrow, so use a short range (±20 kHz) to see it clearly."
+      }
+    },
+    {
+      "h1": "Safety Limits"
+    },
+    {
+      "bullets": [
+        "**Receive-Only is respected.** With Receive-Only (TX inhibit) on, nothing in this window transmits.",
+        "**Power cap.** The power is lowered to at most 25% before keying. If the power reading rises well above your setting (for example, if someone turns the power knob up), the carrier unkeys.",
+        "**Time limits.** The tune carrier unkeys after at most 30 seconds. A sweep is at most 41 short key-ups.",
+        "**Band limits.** It only transmits inside a ham band the radio covers (US allocations), at least 5 kHz from the band edges, and never on 60 meters, which is channelized. It doesn't know your license class or the band's mode sub-bands, so choose a frequency and mode you're allowed to use, just as you would with the radio's own **TUNE** button.",
+        "**The SWR guard.** While this window's capped tune carrier or sweep is keyed, the SWR guard (Settings) doesn't unkey on high SWR. An antenna that's being tuned is expected to be far off, and the power is held low. The guard works as usual for everything else.",
+        "**Everything put back.** Power, mode, filter and data mode, plus the frequency after a sweep, go back afterward, even if you stop early. If that fails (for example, the cable was pulled), the window says so. Then check the radio's power and mode by hand."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "USB or network.",
+        "text": "The fast readings work the same over the USB cable and over the radio's own network connection. On Wi-Fi (the IC-705) the readings can arrive a little less evenly than on a cable."
+      }
+    },
+    {
+      "h1": "Troubleshooting"
+    },
+    {
+      "bullets": [
+        "**\"The window says 'receiving (no RF)' and the graphs are empty.\"** The radio isn't transmitting. Click **Key tune carrier**, or key the radio yourself at low power.",
+        "**\"It says the radio keyed but showed no power.\"** That carrier mode doesn't put out a steady carrier on your radio. Choose **AM** or **FM** in **Carrier mode** and try again.",
+        "**\"It says 'Not keyed — that frequency is outside the ham bands…'.\"** You're outside a ham band, within 5 kHz of a band edge, or on 60 meters. Tune inside the band and try again.",
+        "**\"It says the radio didn't answer.\"** The program couldn't read the radio's power or mode, so it didn't transmit, because it couldn't have put them back. Check the connection and try again.",
+        "**\"I can't hear the tone.\"** The tone only plays while the radio is putting out RF, and it plays through your computer's default speakers. Check the computer's volume and output device.",
+        "**\"The SWR guard tripped while I was tuning with the radio's own PTT.\"** The guard is only relaxed for this window's tune carrier and sweep. Use **Key tune carrier**, or turn the guard off in Settings while you tune.",
+        "**\"The main window's meters look different while this window is open.\"** They're on fast power and SWR readings only. Close the Antenna Tuning window and the normal meters come back."
+      ]
+    },
+    {
+      "p": "The next chapter stays on the receive side: shaping the audio you hear with a software equalizer and silencing a tuning whistle with a notch, all without touching the radio."
+    }
+  ]
+}

@@ -35,6 +35,15 @@ public class Transceiver : IAsyncDisposable
     private CancellationTokenSource? _pollCts;
     private Task? _pollTask;
 
+    // Meter-cycle completion: set when the reply to the LAST meter read of a poll
+    // cycle arrives, so the published MeterSnapshot carries THIS cycle's readings.
+    // (Before 2026-12-19 the snapshot was built straight after the requests were
+    // written, before any reply — so every reading on screen was one poll old.)
+    private TaskCompletionSource<bool>? _meterCycle;
+    private byte _meterCycleLastSub = CivCommands.MeterId;
+    private TaskCompletionSource<SwrReading>? _pendingSwr;
+    private TaskCompletionSource<OperatingModeState>? _pendingModeState;
+
     private TaskCompletionSource<long>? _pendingFreqResponse;
     private TaskCompletionSource<string>? _pendingModeResponse;
 
@@ -198,6 +207,23 @@ public class Transceiver : IAsyncDisposable
     public event EventHandler<PowerSource>? PowerSourceChanged;
 
     public event EventHandler<MeterSnapshot>? MeterUpdated;
+
+    /// Raised for every SWR meter reply (15 12) the moment it arrives — from the
+    /// background poll, the fast tune poll, or <see cref="ReadSwrNowAsync"/>.
+    public event EventHandler<SwrReading>? SwrMeasured;
+
+    /// The interval and meter set of the running background poll (meaningful
+    /// while <see cref="IsPolling"/>).
+    public TimeSpan PollInterval { get; private set; }
+    public MeterPollSet PollSet { get; private set; } = MeterPollSet.All;
+    public bool IsPolling => _pollCts is not null;
+
+    /// Set (to the tune power cap, in percent) while the Tune window's low-power
+    /// tune carrier or SWR sweep has the radio keyed; null otherwise. The SWR guard
+    /// reads it: during a capped low-power tune the guard does not unkey on high SWR
+    /// (an antenna that is being tuned is expected to be far off), and the tune
+    /// controller itself unkeys if the power reading rises above the cap.
+    public double? TuneCarrierPowerCapPercent { get; set; }
     public event EventHandler<long>? FrequencyChanged;
     public event EventHandler<string>? ModeChanged;
     public event EventHandler<bool>? PttChanged;
@@ -899,12 +925,133 @@ public class Transceiver : IAsyncDisposable
         _ => "UNKNOWN"
     };
 
-    /// Start a background loop that polls all meters at the given interval.
-    public void StartPolling(TimeSpan interval)
+    /// Start a background loop that polls the meters at the given interval —
+    /// all six by default, or just Po + SWR (<see cref="MeterPollSet.Tune"/>).
+    public void StartPolling(TimeSpan interval, MeterPollSet set = MeterPollSet.All)
     {
         StopPolling();
+        PollInterval = interval;
+        PollSet = set;
         _pollCts = new CancellationTokenSource();
-        _pollTask = Task.Run(() => PollLoopAsync(interval, _pollCts.Token));
+        var token = _pollCts.Token;
+        _pollTask = Task.Run(() => PollLoopAsync(interval, set, token));
+    }
+
+    /// Switch the background poll to the fast Po + SWR set at the given interval
+    /// (the Tune window uses 100 ms — about ten SWR readings a second). Disposing
+    /// the result puts the previous poll back (or stops polling if none was
+    /// running) — unless something else restarted the poll meanwhile (for example
+    /// a reconnect), in which case it is left alone.
+    public IDisposable BeginTunePolling(TimeSpan interval)
+    {
+        bool wasPolling = IsPolling;
+        var previousInterval = PollInterval;
+        var previousSet = PollSet;
+        StartPolling(interval, MeterPollSet.Tune);
+        var mine = _pollCts;
+        return new RestoreAction(() =>
+        {
+            if (!ReferenceEquals(_pollCts, mine)) return; // someone else owns the poll now
+            if (wasPolling) StartPolling(previousInterval, previousSet);
+            else StopPolling();
+        });
+    }
+
+    private sealed class RestoreAction(Action restore) : IDisposable
+    {
+        private Action? _restore = restore;
+        public void Dispose() => Interlocked.Exchange(ref _restore, null)?.Invoke();
+    }
+
+    /// Ask the radio for Po and SWR right now and wait for the SWR reply. Returns
+    /// null if no reply arrives within the timeout. Used by the SWR sweep, which
+    /// needs a reading taken AFTER it keys at each step.
+    public async Task<SwrReading?> ReadSwrNowAsync(int timeoutMs = 500, CancellationToken ct = default)
+    {
+        var tcs = new TaskCompletionSource<SwrReading>(TaskCreationOptions.RunContinuationsAsynchronously);
+        _pendingSwr = tcs;
+        try
+        {
+            await _transport.WriteAsync(_builder.ReadPower(), ct);
+            await _transport.WriteAsync(_builder.ReadSwr(), ct);
+            var (ok, reading) = await WaitWithTimeout(tcs.Task, timeoutMs, ct);
+            return ok ? reading : null;
+        }
+        finally
+        {
+            Interlocked.CompareExchange(ref _pendingSwr, null, tcs);
+        }
+    }
+
+    /// Read a level (14 xx) and wait for the reply. Returns the raw 0-255 value,
+    /// or null if the radio did not answer within the timeout.
+    public async Task<int?> QueryLevelAsync(byte sub, int timeoutMs = 500, CancellationToken ct = default)
+    {
+        var tcs = new TaskCompletionSource<int>(TaskCreationOptions.RunContinuationsAsynchronously);
+        void OnLevel(object? _, (byte Sub, int Raw) e)
+        {
+            if (e.Sub == sub) tcs.TrySetResult(e.Raw);
+        }
+        LevelChanged += OnLevel;
+        try
+        {
+            await ReadLevelAsync(sub, ct);
+            var (ok, raw) = await WaitWithTimeout(tcs.Task, timeoutMs, ct);
+            return ok ? raw : null;
+        }
+        finally
+        {
+            LevelChanged -= OnLevel;
+        }
+    }
+
+    /// Read the selected VFO's mode, data-mode flag and filter (CI-V 26 00 — the
+    /// same command <see cref="SetFt8ModeAsync"/> writes). If the radio does not
+    /// answer 26 00, falls back to the plain mode read (04), reporting DataMode
+    /// false and filter 1. Returns null if neither answers.
+    public async Task<OperatingModeState?> QueryModeStateAsync(int timeoutMs = 500, CancellationToken ct = default)
+    {
+        var tcs = new TaskCompletionSource<OperatingModeState>(TaskCreationOptions.RunContinuationsAsynchronously);
+        _pendingModeState = tcs;
+        try
+        {
+            await _transport.WriteAsync(_builder.ReadSelectedModeWithData(), ct);
+            var (ok, state) = await WaitWithTimeout(tcs.Task, timeoutMs, ct);
+            if (ok) return state;
+        }
+        finally
+        {
+            Interlocked.CompareExchange(ref _pendingModeState, null, tcs);
+        }
+
+        var modeTcs = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
+        _pendingModeResponse = modeTcs;
+        try
+        {
+            await _transport.WriteAsync(_builder.ReadMode(), ct);
+            var (modeOk, mode) = await WaitWithTimeout(modeTcs.Task, timeoutMs, ct);
+            return modeOk ? new OperatingModeState(StringToModeCode(mode), false, 0x01, false) : null;
+        }
+        finally
+        {
+            Interlocked.CompareExchange(ref _pendingModeResponse, null, modeTcs);
+        }
+    }
+
+    /// Put back a mode captured by <see cref="QueryModeStateAsync"/>: through 26 00
+    /// (mode + data + filter) when that is how it was read, else the plain mode set.
+    public async Task RestoreModeStateAsync(OperatingModeState state, CancellationToken ct = default)
+    {
+        if (state.FromCommand26)
+        {
+            await _transport.WriteAsync(_builder.SetModeWithData(state.ModeCode, state.DataMode, state.Filter), ct);
+            Mode = ModeCodeToString(state.ModeCode) + (state.DataMode ? "-D" : "");
+            ModeChanged?.Invoke(this, Mode);
+        }
+        else
+        {
+            await SetModeAsync(ModeCodeToString(state.ModeCode), ct);
+        }
     }
 
     public void StopPolling()
@@ -926,13 +1073,13 @@ public class Transceiver : IAsyncDisposable
         await _transport.WriteAsync(_builder.ReadMode(), ct);
     }
 
-    private async Task PollLoopAsync(TimeSpan interval, CancellationToken ct)
+    private async Task PollLoopAsync(TimeSpan interval, MeterPollSet set, CancellationToken ct)
     {
         while (!ct.IsCancellationRequested)
         {
             try
             {
-                await PollOnceAsync(ct);
+                await PollOnceAsync(interval, set, ct);
             }
             catch (OperationCanceledException)
             {
@@ -954,17 +1101,38 @@ public class Transceiver : IAsyncDisposable
         }
     }
 
-    private async Task PollOnceAsync(CancellationToken ct)
+    private async Task PollOnceAsync(TimeSpan interval, MeterPollSet set, CancellationToken ct)
     {
-        await _transport.WriteAsync(_builder.ReadSMeter(), ct);
-        await _transport.WriteAsync(_builder.ReadPower(), ct);
-        await _transport.WriteAsync(_builder.ReadSwr(), ct);
-        await _transport.WriteAsync(_builder.ReadAlc(), ct);
-        await _transport.WriteAsync(_builder.ReadVoltage(), ct);
-        await _transport.WriteAsync(_builder.ReadCurrent(), ct);
-        // While split is on, keep the transmit (unselected) VFO frequency live for the
-        // split readout. Costs one extra frame per poll only during split operation.
-        if (SplitOn) await _transport.WriteAsync(_builder.ReadUnselectedVfoFrequency(), ct);
+        var cycle = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        _meterCycleLastSub = set == MeterPollSet.Tune ? CivCommands.MeterSwr : CivCommands.MeterId;
+        _meterCycle = cycle;
+
+        if (set == MeterPollSet.Tune)
+        {
+            // Fast tune poll: Po first so it is fresh when the SWR reply arrives.
+            await _transport.WriteAsync(_builder.ReadPower(), ct);
+            await _transport.WriteAsync(_builder.ReadSwr(), ct);
+        }
+        else
+        {
+            await _transport.WriteAsync(_builder.ReadSMeter(), ct);
+            await _transport.WriteAsync(_builder.ReadPower(), ct);
+            await _transport.WriteAsync(_builder.ReadSwr(), ct);
+            await _transport.WriteAsync(_builder.ReadAlc(), ct);
+            await _transport.WriteAsync(_builder.ReadVoltage(), ct);
+            await _transport.WriteAsync(_builder.ReadCurrent(), ct);
+            // While split is on, keep the transmit (unselected) VFO frequency live for the
+            // split readout. Costs one extra frame per poll only during split operation.
+            if (SplitOn) await _transport.WriteAsync(_builder.ReadUnselectedVfoFrequency(), ct);
+        }
+
+        // Wait (briefly) for the cycle's last meter reply so the snapshot carries
+        // THIS cycle's values, not the previous one's. Bounded so a radio that
+        // stops answering never stalls the loop; a late reply still lands in the
+        // properties and shows on the next cycle, as before.
+        int waitMs = (int)Math.Clamp(interval.TotalMilliseconds, 50, 300);
+        await WaitWithTimeout(cycle.Task, waitMs, ct);
+        Interlocked.CompareExchange(ref _meterCycle, null, cycle);
 
         var snapshot = new MeterSnapshot(
             DateTimeOffset.UtcNow,
@@ -1216,8 +1384,14 @@ public class Transceiver : IAsyncDisposable
                 break;
 
             case CivCommands.ReadMeter when frame.SubCommand == CivCommands.MeterSwr:
+            {
                 SwrRatio = MeterDecoder.DecodeSwr(frame.Data);
+                var reading = new SwrReading(DateTimeOffset.UtcNow, FrequencyHz, SwrRatio, RfPowerPercent, PttActive);
+                SwrMeasured?.Invoke(this, reading);
+                _pendingSwr?.TrySetResult(reading);
+                if (_meterCycleLastSub == CivCommands.MeterSwr) _meterCycle?.TrySetResult(true);
                 break;
+            }
 
             case CivCommands.ReadMeter when frame.SubCommand == CivCommands.MeterAlc:
                 AlcLevel = MeterDecoder.DecodeAlc(frame.Data);
@@ -1229,6 +1403,15 @@ public class Transceiver : IAsyncDisposable
 
             case CivCommands.ReadMeter when frame.SubCommand == CivCommands.MeterId:
                 CurrentDraw = MeterDecoder.DecodeCurrent(frame.Data, _meterProfile);
+                if (_meterCycleLastSub == CivCommands.MeterId) _meterCycle?.TrySetResult(true);
+                break;
+
+            // Selected-VFO mode + data + filter reply: 26 00 <mode> <data> <filter>.
+            // 0x26 is not in the parser's sub-command set, so the 00 selector is Data[0].
+            case CivCommands.UnselVfoMode
+                 when frame.Data.Length >= 4 && frame.Data[0] == CivCommands.VfoSelected:
+                _pendingModeState?.TrySetResult(
+                    new OperatingModeState(frame.Data[1], frame.Data[2] == 0x01, frame.Data[3], true));
                 break;
 
             case CivCommands.MemorySetMenu when frame.SubCommand == CivCommands.PowerSourceSub:

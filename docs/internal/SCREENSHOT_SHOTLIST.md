@@ -51,6 +51,7 @@
 | user-manual | `images/2010-scope-waterfall_01.png` | MainWindow.png | 2010-scope-waterfall.json |
 | user-manual | `images/2020-meters-swr_01.png` | MainWindow.png | 2020-meters-swr.json |
 | user-manual | `images/2020-meters-swr_02.png` | MainWindow.png | 2020-meters-swr.json |
+| user-manual | `images/2022-antenna-tuning_01.png` | AntennaTune.png | 2022-antenna-tuning.json |
 | user-manual | `images/2025-rx-audio_01.png` | RxAudio.png | 2025-rx-audio.json |
 | user-manual | `images/2030-transmitting-safely_01.png` | MainWindow_Inhibited.png | 2030-transmitting-safely.json |
 | user-manual | `images/2030-transmitting-safely_02.png` | MainWindow_Inhibited.png | 2030-transmitting-safely.json |

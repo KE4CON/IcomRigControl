@@ -941,10 +941,124 @@ The Supply Voltage and Current Draw readings are most useful when you're running
 - **"Supply voltage sags a lot on transmit."** Your power supply or DC wiring may be undersized for the current the radio draws at full power — check the Current Draw reading against your supply's rating.
 - **"The S-meter seems stuck."** It follows what you're tuned to; on a dead-quiet frequency it rests at the noise floor. Tune to a known signal (or watch the waterfall) to confirm it responds.
 
-The next chapter stays on the receive side: shaping the audio you hear with a software equalizer and silencing a tuning whistle with a notch — all without touching the radio.
+The next chapter is about tuning an antenna: fast SWR readings, graphs and a tone for a screwdriver antenna or a magnetic loop, in the Antenna Tuning (SWR) window.
 
 
-# 7. RX Audio — Equalizer and Notch
+# 7. Tuning an Antenna with the SWR Window
+
+*Fast SWR readings, graphs and a tone for tuning a screwdriver antenna or a magnetic loop.*
+
+> **In a nutshell** — Open **TOOLS & SETUP → Antenna Tuning (SWR)** (or the **📈 SWR** button). While the window is open, the program reads **SWR (Standing Wave Ratio)** about ten times a second. It shows a big colored bar, the best SWR so far, a graph of SWR over the last 30 seconds, and a graph of SWR against frequency like an antenna analyzer draws. **Tone** beeps higher as SWR falls, so you can tune by ear. **Key tune carrier** sends a low-power carrier that switches itself off. **Run SWR sweep** steps across a range of frequencies and draws the antenna's dip. Afterward, your frequency, mode and power go back to how they were.
+
+
+## What the Antenna Tuning Window Is For
+
+**SWR (Standing Wave Ratio)** tells you how well your transmitter's power gets into the antenna. 1.0:1 is a perfect match. Some antennas are tuned by moving something while you watch SWR. A **screwdriver antenna** has a motor that slides a coil up and down. A **magnetic loop**, such as the Chameleon F-Loop, has a tuning capacitor with a very narrow, sharp dip. The main window's SWR meter updates only about twice a second, which is too slow for this, because you can turn straight past the dip before the number changes. The Antenna Tuning window is built for the job.
+
+- **Fast readings.** While the window is open, the program asks the radio only for power and SWR, about ten times a second. Each reading appears the moment the radio answers.
+- **A best-SWR marker.** The program remembers the lowest SWR it saw, and where and when it saw it. A gold line marks it on the bar and the graphs, so you can see the dip even if you went past it.
+- **Two graphs.** One shows SWR over the last 30 seconds, so you can see the curve as the motor or capacitor moves. The other shows SWR against frequency, like the screen of a handheld antenna analyzer.
+- **A tone.** A beep through your computer's speakers whose pitch rises as SWR falls. You can keep your eyes on the antenna.
+- **A tune carrier and an SWR sweep.** These transmit at low power, with limits, and put everything back afterward. Both are explained below.
+
+> **The radio only measures SWR while it transmits.** — On receive there's nothing to measure, so the window shows **receiving (no RF)** and the graphs wait. You need a carrier going out: use **Key tune carrier**, or key the radio yourself at low power. The window takes readings whichever way you key, as long as the radio's power meter shows RF.
+
+
+## Opening the Window
+
+1. Connect to the radio as usual.
+2. Click **TOOLS & SETUP** in the menu bar, then **Antenna Tuning (SWR)**. Or click the **📈 SWR** button on the line under the menu bar, next to **📡 Tune**.
+3. The window opens, and the main window's meters switch to fast power and SWR readings. When you close the Antenna Tuning window, the normal meter readings come back by themselves.
+
+![The Antenna Tuning (SWR) window after a sweep. At the top are the big SWR reading and the colored bar with the gold best-SWR line. Below them are the SWR-over-time graph and the SWR-against-frequency graph, which shows a sharp dip at 14.074 MHz. At the bottom are the tune carrier and sweep controls.](images/2022-antenna-tuning_01.png)
+
+
+## Reading the Window
+
+| Part | What it shows |
+| --- | --- |
+| Big SWR number | The latest reading, to two decimal places, for example `1.12:1`. Above 6:1 it shows `6.0+:1`, because that's the top of the radio's meter. |
+| Power | The radio's power output as a percentage of its full power. **receiving (no RF)** means there's nothing to measure. |
+| Colored bar | SWR right now: green below 1.5:1, yellow-green up to 2:1, amber up to 3:1, red above. The gold line marks the best SWR so far. |
+| Best | The lowest SWR seen, with its frequency and the time. **Reset** clears it. |
+| SWR over time | The last 30 seconds of readings, newest on the right, with the best point marked. |
+| SWR against frequency | One point per frequency you've measured. A sweep fills it all at once. The lowest point is labeled with its SWR and frequency. |
+| Tune to lowest SWR | Moves the radio's dial to the lowest point on the frequency graph. This only tunes the radio; it doesn't transmit. |
+
+> **The graph scale.** — Both graphs and the bar use a stretched scale, so 1.0 to 2.0 takes up most of the height. That's the part you care about while tuning. The shaded green band at the bottom is below 1.5:1.
+
+
+## Tuning a Screwdriver Antenna
+
+1. Set the radio to the frequency you want to use. Listen first to make sure nobody is using it.
+2. Open **Antenna Tuning (SWR)**, then click **Tone** so it reads **🔊 Tone: on** (optional, but handy in a vehicle).
+3. Set **Power** to 10% or less, then click **Key tune carrier**. The window shows the carrier is on and counts toward its time limit.
+4. Run the antenna's motor. Watch the bar, or listen: the beep gets higher as SWR comes down. When it's as high and as green as it goes, stop the motor.
+5. If you overshoot, look at the **SWR over time** graph. The gold marker shows where the dip was. Run the motor back a little.
+6. Click **■ Stop (Esc)**, or press **Esc**, when you're done. The carrier also switches itself off at the time limit.
+
+
+## Tuning a Magnetic Loop (Such as the Chameleon F-Loop)
+
+A magnetic loop's dip is very narrow, often only a few kilohertz wide, so it's easy to turn past. Get close on receive first, then use the window to finish.
+
+1. Tune the radio to your frequency. With the radio receiving, turn the loop's capacitor until the background noise peaks. That puts you near the dip without transmitting.
+2. Open **Antenna Tuning (SWR)**, set **Power** low (5–10%), and click **Key tune carrier**.
+3. Turn the capacitor slowly and watch the bar and the gold best-SWR line. If you pass the dip, the line stays where it was, so turn back toward it.
+4. When you're done, press **Esc**. To see how wide the loop's dip is, run an **SWR sweep** a short distance either side of your frequency (for example ±20 kHz in 21 steps).
+
+
+## The Tune Carrier
+
+**Key tune carrier** sends a steady carrier so the radio has something to measure. When you click it, the program does these things in order:
+
+1. Reads and remembers your radio's current mode (including data mode, such as **USB-D** for FT8), filter and power setting. If the radio doesn't answer, it doesn't transmit.
+2. Lowers the power to the **Power** setting (1–25% of full power; 10% is 10 watts on an IC-7300 and 1 watt on an IC-705), then switches to the **Carrier mode** (RTTY by default, or AM or FM).
+3. Keys the radio, then checks the power meter. If no power comes out in that mode, it unkeys and tells you to try another mode.
+4. Unkeys at the **Unkey after** time (30 seconds at most), when you click **■ Stop (Esc)**, or when you press **Esc**, whichever comes first.
+5. Puts your power, mode and filter back.
+
+> **Not yet tested on a real radio.** — Which modes give a steady carrier when the program keys the radio still has to be checked on a real IC-7300, IC-7300MK2 and IC-705. RTTY is the default because nothing can modulate it. If the window says no power came out, choose **AM** or **FM** and try again.
+
+
+## The SWR Sweep (Like an Antenna Analyzer)
+
+A handheld antenna analyzer, such as a RigExpert, draws SWR across a range of frequencies so you can see where the antenna is resonant. **Run SWR sweep** does the same with your radio. It steps across the range you set. At each step it keys for about a quarter of a second, reads SWR, and unkeys before moving on. Then it returns to your original frequency.
+
+1. Click **Around the dial** to fill in 50 kHz either side of your frequency, or type the **from** and **to** frequencies in kilohertz.
+2. Choose the number of **steps** (3 to 41). More steps give a finer curve but more time on the air: about a third of a second per step.
+3. Check that the range is clear, then click **Run SWR sweep**. The frequency graph fills in point by point.
+4. When it finishes, the lowest point is labeled, and the line under the graphs gives its SWR and frequency. Click **Tune to lowest SWR** to move the dial there.
+
+> **Reading the curve.** — If the dip is off to one side, your antenna is resonant somewhere else. On a screwdriver antenna, move the coil and sweep again. If the curve is flat and high everywhere, look for a bad connection or the wrong band. A loop's dip is narrow, so use a short range (±20 kHz) to see it clearly.
+
+
+## Safety Limits
+
+- **Receive-Only is respected.** With Receive-Only (TX inhibit) on, nothing in this window transmits.
+- **Power cap.** The power is lowered to at most 25% before keying. If the power reading rises well above your setting (for example, if someone turns the power knob up), the carrier unkeys.
+- **Time limits.** The tune carrier unkeys after at most 30 seconds. A sweep is at most 41 short key-ups.
+- **Band limits.** It only transmits inside a ham band the radio covers (US allocations), at least 5 kHz from the band edges, and never on 60 meters, which is channelized. It doesn't know your license class or the band's mode sub-bands, so choose a frequency and mode you're allowed to use, just as you would with the radio's own **TUNE** button.
+- **The SWR guard.** While this window's capped tune carrier or sweep is keyed, the SWR guard (Settings) doesn't unkey on high SWR. An antenna that's being tuned is expected to be far off, and the power is held low. The guard works as usual for everything else.
+- **Everything put back.** Power, mode, filter and data mode, plus the frequency after a sweep, go back afterward, even if you stop early. If that fails (for example, the cable was pulled), the window says so. Then check the radio's power and mode by hand.
+
+> **USB or network.** — The fast readings work the same over the USB cable and over the radio's own network connection. On Wi-Fi (the IC-705) the readings can arrive a little less evenly than on a cable.
+
+
+## Troubleshooting
+
+- **"The window says 'receiving (no RF)' and the graphs are empty."** The radio isn't transmitting. Click **Key tune carrier**, or key the radio yourself at low power.
+- **"It says the radio keyed but showed no power."** That carrier mode doesn't put out a steady carrier on your radio. Choose **AM** or **FM** in **Carrier mode** and try again.
+- **"It says 'Not keyed — that frequency is outside the ham bands…'."** You're outside a ham band, within 5 kHz of a band edge, or on 60 meters. Tune inside the band and try again.
+- **"It says the radio didn't answer."** The program couldn't read the radio's power or mode, so it didn't transmit, because it couldn't have put them back. Check the connection and try again.
+- **"I can't hear the tone."** The tone only plays while the radio is putting out RF, and it plays through your computer's default speakers. Check the computer's volume and output device.
+- **"The SWR guard tripped while I was tuning with the radio's own PTT."** The guard is only relaxed for this window's tune carrier and sweep. Use **Key tune carrier**, or turn the guard off in Settings while you tune.
+- **"The main window's meters look different while this window is open."** They're on fast power and SWR readings only. Close the Antenna Tuning window and the normal meters come back.
+
+The next chapter stays on the receive side: shaping the audio you hear with a software equalizer and silencing a tuning whistle with a notch, all without touching the radio.
+
+
+# 8. RX Audio — Equalizer and Notch
 
 *Shape the receive audio to your ears and silence a tuning whistle, all in software.*
 
@@ -1058,7 +1172,7 @@ For the curious: the tone shaping and the notch are done with **digital signal p
 The next chapter covers transmitting itself — push-to-talk, powering the radio on and off remotely, and the master Receive-Only switch that all of this safety depends on.
 
 
-# 8. Transmitting Safely — PTT, Power, and Receive-Only
+# 9. Transmitting Safely — PTT, Power, and Receive-Only
 
 *Keying the transmitter, powering the radio on and off, and the master switch that blocks all transmit.*
 
@@ -1167,7 +1281,7 @@ It's worth knowing all the ways IcomRigControl can key the radio, because every 
 The next chapter covers Memory Channels — reading, editing, and writing your radio's stored memory channels in bulk.
 
 
-# 9. Memory Channels — The Bulk Editor
+# 10. Memory Channels — The Bulk Editor
 
 *Read your radio's stored channels onto the computer, edit them all at once, and write them back.*
 
@@ -1334,7 +1448,7 @@ Because the editor lets you work the whole list at once, it's easy to keep a tid
 The next chapter covers the station clock and the 10-minute FCC identification timer that keeps your operating legal.
 
 
-# 10. The Station Clock & FCC 10-Minute ID Timer
+# 11. The Station Clock & FCC 10-Minute ID Timer
 
 *Local and UTC time, a one-click internet time check, and a reminder to identify your station.*
 
@@ -1440,7 +1554,7 @@ In the United States, FCC rule §97.119 requires you to transmit your station id
 That completes the everyday operating controls. The next part of the manual moves into logging — starting with the QSO Logger, where your contacts are recorded.
 
 
-# 11. The QSO Logger
+# 12. The QSO Logger
 
 *Recording every contact you make — the fields, automatic look-ups, contest mode, per-contact audio and transcripts, and exporting.*
 
@@ -1698,7 +1812,7 @@ Your contacts are saved on your own computer, under your **Documents** folder in
 The next chapter covers setting up callsign look-ups — Callook, HamQTH, and QRZ — so the Lookup button can fill in names and grids for you.
 
 
-# 12. Callsign Lookup
+# 13. Callsign Lookup
 
 *Filling in a station's name, grid, and location automatically from an online directory.*
 
@@ -1824,7 +1938,7 @@ Look-ups never get in the way of logging. If lookup is turned off, you have no i
 The next chapter covers the Awards window — tracking your DXCC entities, grid squares, and Worked All States progress.
 
 
-# 13. Awards Tracking
+# 14. Awards Tracking
 
 *See your progress toward DXCC, Worked All States, and grid-square totals — from your own log and HRD.*
 
@@ -1936,7 +2050,7 @@ The **Refresh** button recounts everything from the current log(s). Click it aft
 The next chapter covers the Grid Map — a world map of every grid square you've worked, and your progress toward VUCC.
 
 
-# 14. Grid Map (VUCC)
+# 15. Grid Map (VUCC)
 
 *A world map of every Maidenhead grid square you've worked — your grid coverage, and progress toward VUCC, at a glance.*
 
@@ -2036,7 +2150,7 @@ If you also run FT8 with WSJT-X, you may use a companion program like **GridTrac
 The next chapter covers Logbook Analytics — statistics and charts drawn from your own contact log.
 
 
-# 15. Logbook Analytics
+# 16. Logbook Analytics
 
 *A dashboard of totals and simple charts drawn from your own station log.*
 
@@ -2190,7 +2304,7 @@ The tiles tell you the size and variety of your station's history; the Operating
 See the QSO Logger chapter for how contacts get into the log, and the Awards chapter for DXCC, Worked All States, and grid-square award tracking that also draws on your Ham Radio Deluxe history.
 
 
-# 16. Logbook of the World (LoTW)
+# 17. Logbook of the World (LoTW)
 
 *Signing and uploading your contacts to ARRL's confirmation system, and seeing which are confirmed.*
 
@@ -2292,7 +2406,7 @@ Because the matching happens on ARRL's servers, nothing about it touches your ra
 The next chapter covers the other logging integrations — Ham Radio Deluxe, N1MM Logger+, and WSJT-X.
 
 
-# 17. Ham Radio Deluxe, N1MM & WSJT-X
+# 18. Ham Radio Deluxe, N1MM & WSJT-X
 
 *Sharing your log with other popular programs — reading HRD, and exchanging contacts over the network.*
 
@@ -2399,7 +2513,7 @@ This chapter is about what the integrations do once they're running. The step-by
 That covers Ham Radio Deluxe, N1MM+, and WSJT-X. The next chapter is for anyone who does not run Ham Radio Deluxe — it shows the other logging programs that work with IcomRigControl, on every operating system, through two open standards.
 
 
-# 18. Using Other Logging Programs
+# 19. Using Other Logging Programs
 
 *You don't have to use Ham Radio Deluxe — IcomRigControl works with almost any logger, on any operating system, through two open standards.*
 
@@ -2600,7 +2714,7 @@ You need two things: your eQSL.cc **username** (this is simply your callsign —
 That completes the logging and external-program chapters. The next chapter opens the digital-modes section, starting with the CW Keyer — sending Morse and voice memories from the program.
 
 
-# 19. The CW Keyer
+# 20. The CW Keyer
 
 *Sending Morse-code messages and voice memories at the click of a button, using the radio's own keyer.*
 
@@ -2719,7 +2833,7 @@ Because the radio sends the Morse at your set speed, everything above comes out 
 The next chapter covers decoding CW you receive — reading Morse on the screen, and the Zero Beat and CW Auto tuning aids.
 
 
-# 20. CW Decode & Zero Beat
+# 21. CW Decode & Zero Beat
 
 *Reading Morse code on the screen, and letting the program tune you exactly onto a signal.*
 
@@ -2814,7 +2928,7 @@ Decoded letters scroll through the main text area as they're copied. Use **Clear
 The next chapter covers the CW Trainer — learning to copy Morse code by sound.
 
 
-# 21. CW Trainer (Learn Morse by Sound)
+# 22. CW Trainer (Learn Morse by Sound)
 
 *A sound-first Morse code copy trainer that plays characters, lets you type what you hear, and scores your copy — the Long Island CW Club way.*
 
@@ -2945,7 +3059,7 @@ The CW Trainer is a focused learning aid, and it is worth being clear about what
 The next chapter covers the CW Send Trainer, which turns things around: it gives you a target, plays its rhythm, and then grades *your* keying by reading it back with the same CW reader the app uses on real signals.
 
 
-# 22. CW Send Trainer (Practice Sending, Graded Strictly)
+# 23. CW Send Trainer (Practice Sending, Graded Strictly)
 
 *Key a Morse target back by hand and have the program's own code reader tell you honestly what it heard.*
 
@@ -3075,7 +3189,7 @@ This is a focused practice tool, and a few things are worth knowing up front so 
 The next chapter covers RTTY — decoding radioteletype and transmitting it from the keyboard.
 
 
-# 23. RTTY Decode & Transmit
+# 24. RTTY Decode & Transmit
 
 *Reading radioteletype, auto-measuring a signal's shift and speed, and typing RTTY on the air.*
 
@@ -3185,7 +3299,7 @@ There are two ways to transmit, for two styles of operating:
 The next chapter covers PSK31 — a narrow, keyboard-to-keyboard digital mode you can decode and transmit right in the program.
 
 
-# 24. PSK31 Digital Mode (Decode and Transmit)
+# 25. PSK31 Digital Mode (Decode and Transmit)
 
 *Reading and sending the popular keyboard-to-keyboard PSK31 chat mode straight off the radio's sound card, with no extra software.*
 
@@ -3314,7 +3428,7 @@ PSK31 decode is a genuine help, but it is not magic. Knowing where it falls shor
 The next chapter covers MT63 — the rugged, wide, 64-tone text mode used for emergency traffic nets.
 
 
-# 25. MT63 Digital Mode (Transmit and Receive)
+# 26. MT63 Digital Mode (Transmit and Receive)
 
 *Sending and reading the rugged 64-tone EMCOMM text mode, straight through the radio's USB sound card with no extra software.*
 
@@ -3447,7 +3561,7 @@ The three bandwidths, each in Short or Long interleave, are the standard MT63 se
 The next chapter covers Feld-Hell — another rugged mode, this one painting letters as a dot picture rather than decoding them as text.
 
 
-# 26. Feld-Hell Digital Mode (Transmit and Receive)
+# 27. Feld-Hell Digital Mode (Transmit and Receive)
 
 *Sending and reading Hellschreiber, the old-fashioned "fuzzy" mode that paints letters as a picture you read by eye.*
 
@@ -3571,7 +3685,7 @@ If you want to keep what you saw, use your operating system's screenshot feature
 That completes Feld-Hell in both directions. Open the Transmit and Receive windows side by side on a Feld-Hell frequency to both send and read a contact.
 
 
-# 27. SSTV Image Mode (Transmit and Receive)
+# 28. SSTV Image Mode (Transmit and Receive)
 
 *Sending still pictures over the air as sound, and receiving incoming pictures that build on the screen line by line.*
 
@@ -3697,7 +3811,7 @@ The **SSTV Receive** window listens to the radio's receive audio, detects the mo
 The next chapter covers WSPR — a tiny beacon mode that reports how far your signal is reaching.
 
 
-# 28. WSPR Transmit (Beacon Your Signal Worldwide)
+# 29. WSPR Transmit (Beacon Your Signal Worldwide)
 
 *Send a tiny beacon and let listening stations all over the world report back where your signal landed and how strong it was.*
 
@@ -3831,7 +3945,7 @@ WSPR reports go to a public website, not back into the app. To see who heard you
 WSPR rounds out the in-app digital modes with a mode built for the quietest signals of all — one you can leave running at a watt and watch reach the other side of the world.
 
 
-# 29. WSPR Receive (See Who You're Hearing)
+# 30. WSPR Receive (See Who You're Hearing)
 
 *Listen on a WSPR frequency and let the app decode the tiny beacons other stations are sending — their callsign, grid, power, and how strong they reached you.*
 
@@ -3957,7 +4071,7 @@ The spots in this window are what *your* station heard. To compare with the rest
 With receive added, IcomRigControl now does both halves of WSPR — beacon your own signal and watch the world's tiniest beacons arrive on your screen — the quietest conversation in all of radio, carried on a fraction of a watt.
 
 
-# 30. Saving & Printing Decoded Text
+# 31. Saving & Printing Decoded Text
 
 *Keeping a copy of the CW and RTTY you've decoded — and getting it onto paper.*
 
@@ -4079,7 +4193,7 @@ Because every Save makes a new, timestamped file, the Decoded folder gradually f
 That completes Part IV. The next part moves into chasing DX — the DX Cluster, spot alerts, propagation, grey-line timing, and push alerts.
 
 
-# 31. The DX Cluster
+# 32. The DX Cluster
 
 *A live feed of who's on the air where — with one-click tuning, 'new one!' highlighting, and spot posting.*
 
@@ -4203,7 +4317,7 @@ The spots table fills up over a session. **Clear** empties it to start fresh —
 The next chapter goes deeper into the 'new one!' detection — how IcomRigControl decides what's new, and the phone alerts it can send when one appears.
 
 
-# 32. Smart DX Spot Alerts & "New One!" Detection
+# 33. Smart DX Spot Alerts & "New One!" Detection
 
 *How IcomRigControl decides a spot is worth chasing — and tells you the moment one appears.*
 
@@ -4308,7 +4422,7 @@ One subtlety worth understanding: DXCC is counted per entity overall, but many o
 The next chapter covers the Propagation window — the solar and band-condition data that tells you which bands are likely open.
 
 
-# 33. Propagation & Band Conditions
+# 34. Propagation & Band Conditions
 
 *The solar numbers and band outlook that tell you which bands are likely open right now.*
 
@@ -4464,7 +4578,7 @@ Propagation data is most powerful alongside the other tools. Use it to **choose 
 The next chapter covers grey-line timing — using sunrise and sunset to catch the enhanced low-band DX window.
 
 
-# 34. Grey-Line DX Timing
+# 35. Grey-Line DX Timing
 
 *Catching the enhanced propagation window along the sunrise/sunset line.*
 
@@ -4563,7 +4677,7 @@ Click **Refresh** to recompute — for example after you set or change your loca
 The next chapter covers phone push alerts — getting a notification on your phone when something you care about happens, like a new one being spotted.
 
 
-# 35. Phone Push Alerts
+# 36. Phone Push Alerts
 
 *Getting a notification on your phone when a needed country is spotted — even when you're away from the radio.*
 
@@ -4669,7 +4783,7 @@ Because ntfy is just a topic, you can subscribe **more than one device** — you
 That completes the DX and propagation tools so far. The next chapter covers the NCDXF Beacon Monitor — following the international beacon network to see which bands are open.
 
 
-# 36. NCDXF Beacon Monitor (Propagation by Region)
+# 37. NCDXF Beacon Monitor (Propagation by Region)
 
 *Watch 18 worldwide beacon stations take turns on five bands, and let the program show you which parts of the world you can reach right now.*
 
@@ -4840,7 +4954,7 @@ The map window carries the same explanation in a panel at the bottom titled **Wh
 The next chapter covers Satellite Tracking and Doppler auto-tune — predicting amateur-satellite passes and following a bird through the sky.
 
 
-# 37. Satellite Tracking and Doppler Auto-Tune
+# 38. Satellite Tracking and Doppler Auto-Tune
 
 *Predict amateur-satellite passes over your location, see where a bird is in the sky, and let the program keep your receiver tuned through a pass by itself.*
 
@@ -4982,7 +5096,7 @@ The map's coastlines are drawn from public-domain world map data built into the 
 The next chapter opens the APRS, D-STAR & IC-705 section, starting with the HF APRS station — receiving and messaging APRS on the high-frequency bands.
 
 
-# 38. The HF APRS Station
+# 39. The HF APRS Station
 
 *Decoding HF APRS packets off the air, seeing who's beaconing, and exchanging short text messages — all from the radio's receive audio.*
 
@@ -5158,7 +5272,7 @@ Here is what APRS-Command gives you on 2 meters and 70 centimeters that IcomRigC
 The next chapter covers the APRS beacon — sending your own position out over HF, manually or automatically.
 
 
-# 39. The APRS Beacon
+# 40. The APRS Beacon
 
 *Sending your own position out over HF — once by hand, or automatically on a timer.*
 
@@ -5303,7 +5417,7 @@ If you just want to get on HF APRS cleanly the first time, here's a safe startin
 The next chapter covers D-STAR digital voice on the IC-705.
 
 
-# 40. D-STAR (DV) — IC-705 Only
+# 41. D-STAR (DV) — IC-705 Only
 
 *Setting your digital-voice call signs and message, switching to DV mode, and seeing who is calling you — on the IC-705.*
 
@@ -5426,7 +5540,7 @@ A dash (—) in a row means nothing has been received for that field yet. There 
 The next chapter covers GPS and D-PRS on the IC-705 — showing your own position, listing nearby stations' positions, and beaconing your location over D-STAR.
 
 
-# 41. GPS and D-PRS — IC-705 Only
+# 42. GPS and D-PRS — IC-705 Only
 
 *Reading your own GPS fix, seeing other stations' positions over D-STAR, and setting up a position beacon.*
 
@@ -5583,7 +5697,7 @@ The transmit section has four parts, top to bottom. **GPS source** tells the rad
 The next chapter covers the IC-705 battery and power monitor.
 
 
-# 42. IC-705 Battery and Power — IC-705 Only
+# 43. IC-705 Battery and Power — IC-705 Only
 
 *Seeing whether the radio is on external power or its battery pack, watching the live supply voltage, and getting a low-battery warning.*
 
@@ -5684,7 +5798,7 @@ So the window sticks to what the radio truly measures: the source and the voltag
 The next chapter opens the Remote & Networking section with the Rig Server — using this radio from WSJT-X, N1MM+, and other programs over the network.
 
 
-# 43. Rig Server (Use This Radio From WSJT-X, N1MM+, and Other Programs)
+# 44. Rig Server (Use This Radio From WSJT-X, N1MM+, and Other Programs)
 
 *Let other ham programs drive your radio over the network, through IcomRigControl, with nothing extra to install.*
 
@@ -5812,7 +5926,7 @@ Everything that normally protects your radio still works when another program is
 The next chapter covers the Companion Programs window, which can launch your other station programs and point WSJT-X at this rig server for you in one place.
 
 
-# 44. Companion Programs, Sharing One Radio & CAT Port Sharing
+# 45. Companion Programs, Sharing One Radio & CAT Port Sharing
 
 *Running IcomRigControl alongside WSJT-X, N1MM+, Ham Radio Deluxe, and your other station software — and the helpers that make them share one radio.*
 
@@ -5969,7 +6083,7 @@ One more honest point: because all the programs’ traffic and the radio’s rep
 The next chapter covers Winlink — sending and receiving email and forms over the radio, with IcomRigControl driving the Pat engine for you.
 
 
-# 45. Winlink (Radio Email and Forms)
+# 46. Winlink (Radio Email and Forms)
 
 *Send and receive email and ICS/Winlink forms over the radio, with IcomRigControl driving the Pat engine for you.*
 
@@ -6083,7 +6197,7 @@ Because the radio is driven through IcomRigControl's **Computer Aided Transceive
 The next chapter covers the Home Assistant (MQTT) feature — showing and controlling the radio from your smart-home setup.
 
 
-# 46. Home Assistant (Show and Control the Radio From Your Smart Home)
+# 47. Home Assistant (Show and Control the Radio From Your Smart Home)
 
 *Publish the radio's live status to Home Assistant over MQTT, and let Home Assistant change mode and key the transmitter — safely.*
 
@@ -6212,7 +6326,7 @@ This feature uses a fully managed MQTT library with no special system parts, so 
 The next chapter covers the Band DVR — recording and rewinding the radio so you can replay what you just heard.
 
 
-# 47. The Band DVR — Record & Rewind the Radio
+# 48. The Band DVR — Record & Rewind the Radio
 
 *"Who was that? — rewind." Instant replay, continuous recording, automatic per-QSO clips, and a waterfall rewind.*
 
@@ -6364,7 +6478,7 @@ The DVR captures the radio's receive audio through the same USB sound-card conne
 The next chapter covers remote audio — streaming the radio's live audio to and from another computer over the network.
 
 
-# 48. Remote Audio
+# 49. Remote Audio
 
 *Hearing the radio and talking through it over the network — full-duplex live audio between the radio's computer and yours.*
 
@@ -6480,7 +6594,7 @@ Network audio always has some delay (latency) — the time for sound to be captu
 The next chapter covers the phone/tablet web remote — operating the radio from any browser, with nothing to install on the phone.
 
 
-# 49. The Phone / Tablet Web Remote
+# 50. The Phone / Tablet Web Remote
 
 *Operate the radio from any phone or tablet browser — nothing to install, just open a web page.*
 
@@ -6593,7 +6707,7 @@ For an always-available web remote, run it from the headless server on the Raspb
 The next chapter covers operating over the network with the remote CI-V control link — the foundation the audio and web features build on.
 
 
-# 50. Operating Over the Network
+# 51. Operating Over the Network
 
 *Running a full IcomRigControl against a radio that lives on another computer — the remote CI-V control link.*
 
@@ -6786,7 +6900,7 @@ You do not have to choose one way forever. USB (Serial mode) keeps working exact
 The next chapter covers the station scheduler — having the radio carry out timed actions automatically, which pairs naturally with an unattended remote station.
 
 
-# 51. The Station Scheduler
+# 52. The Station Scheduler
 
 *Having the radio carry out timed actions automatically — for nets, skeds, and unattended operation.*
 
@@ -6906,7 +7020,7 @@ The scheduler shines on a station you're not sitting at. Combined with remote po
 The next chapter covers Set Radio Clock — setting your radio's date and time from the computer, the cure for a radio with a weak backup battery that forgets the clock.
 
 
-# 52. Set Radio Clock
+# 53. Set Radio Clock
 
 *Setting your radio's date and time from the computer — the cure for a radio that forgets the clock when a weak backup battery can no longer hold it.*
 
@@ -7017,7 +7131,7 @@ This works on all three supported radios — the **IC-7300**, the **IC-7300MK2**
 The next chapter covers the Radio Menu — your radio's own SET menu, mirrored on the computer screen so you can read and change any setting with a click.
 
 
-# 53. Radio Menu
+# 54. Radio Menu
 
 *Your radio's own SET menu, mirrored on the computer's big screen — read every setting live and change any of them with a click, instead of squinting at the radio's tiny display.*
 
@@ -7146,7 +7260,7 @@ The Radio Menu works on all three supported radios — the **IC-7300**, the **IC
 The next chapter covers Operating Profiles — one-click saved frequency-and-mode setups for the spots you visit most.
 
 
-# 54. Operating Profiles
+# 55. Operating Profiles
 
 *One-click saved setups that jump the radio to a favorite frequency and mode in an instant.*
 
@@ -7261,7 +7375,7 @@ Operating profiles are a deliberately simple tool, and it helps to know their ed
 The next chapter covers Macros & Scripts — saving a list of radio actions under a name and running the whole list with one click or a function key.
 
 
-# 55. Macros & Scripts (Make the Radio Do a List of Things for You)
+# 56. Macros & Scripts (Make the Radio Do a List of Things for You)
 
 *Save a list of radio actions under a name, then run the whole list with one click or a function key.*
 
@@ -7507,7 +7621,7 @@ When you click **Save** and a line is not right, the macro is not saved; instead
 The next chapter covers Alerts — rules that watch the radio's meters and warn you on-screen, by phone, or by voice the moment a value crosses a limit you set.
 
 
-# 56. Alerts (Meter Watch Rules)
+# 57. Alerts (Meter Watch Rules)
 
 *Rules that watch a radio meter and warn you — on screen, on your phone, or out loud — the moment a value crosses a limit you set.*
 
@@ -7641,7 +7755,7 @@ Near the bottom of the window is a box labeled **Alerts fired this session**. Ea
 The next chapter covers Backup and Restore — saving your settings and logs to a single file you can keep safe or move to another computer.
 
 
-# 57. Backup and Restore
+# 58. Backup and Restore
 
 *Save your settings, logs, reference files, decoded text, and recordings into one ZIP file, and bring them all back later.*
 
@@ -7755,7 +7869,7 @@ When Overwrite is off and the backup holds a file you already have, the status l
 The next chapter covers the Voice Keyer — recording spoken messages and sending them with one click — after which the reference chapters begin.
 
 
-# 58. The Voice Keyer
+# 59. The Voice Keyer
 
 *Record spoken messages once — your CQ call, a contest exchange, a quick 73 — and send any of them with a single click.*
 
@@ -7875,7 +7989,7 @@ Each message's recording is an ordinary **WAV** sound file saved on your own com
 The next chapter covers the FT8 Traffic monitor — a live view of what WSJT-X is hearing on the band.
 
 
-# 59. The FT8 Traffic Monitor
+# 60. The FT8 Traffic Monitor
 
 *See the live FT8 decodes from WSJT-X right inside IcomRigControl — who is calling CQ, their grid and country, the real frequency, and how strong they are.*
 
@@ -7987,7 +8101,7 @@ FT8 works differently from voice: in WSJT-X your radio's dial stays parked on a 
 The next chapter covers the Band Map — the DX spots laid out by frequency around your dial.
 
 
-# 60. The Band Map
+# 61. The Band Map
 
 *See the DX spots laid out by frequency around your dial — who is where on the band right now — and click any of them to jump straight there.*
 
@@ -8102,7 +8216,7 @@ A band map is only useful if it shows who is on the band **now**, so spots don't
 The next chapter covers ICS Forms — turning your contact log into the standard emergency-communications paperwork (ICS 309, ICS 214, and ICS 213).
 
 
-# 61. ICS Forms (Emergency-Communications Paperwork)
+# 62. ICS Forms (Emergency-Communications Paperwork)
 
 *Turn your contact log into the standard incident forms — the ICS 309 Communications Log and the ICS 214 Activity Log — and compose an ICS 213 General Message, then save each as a text file or spreadsheet to print or hand in.*
 
@@ -8249,7 +8363,7 @@ Two buttons on the right save whatever the Preview shows:
 The next chapter covers Net Control — running a directed net, taking check-ins, and turning the roster into these same ICS forms.
 
 
-# 62. Net Control
+# 63. Net Control
 
 *Run a directed net from one window — take check-ins, track who has priority traffic, call stations in turn, and hand the whole net over as a finished ICS form.*
 
@@ -8385,7 +8499,7 @@ Click **Start new net (clear roster)** to wipe the roster and restart the net's 
 The next chapter covers the Radiogram window — composing and logging formal National Traffic System messages.
 
 
-# 63. Radiogram (NTS)
+# 64. Radiogram (NTS)
 
 *Write, count, and keep formal National Traffic System messages — the standard radiogram — with the word count figured for you and the preamble laid out to the ARRL standard.*
 
@@ -8524,7 +8638,7 @@ Click **Save…** on any logged message to write it to a plain-text file whereve
 The next chapter covers Go-Kit Banks — named, portable sets of channels you carry into the field.
 
 
-# 64. Go-Kit Banks
+# 65. Go-Kit Banks
 
 *Keep a named set of channels ready for each place you operate — the county net, SKYWARN, Field Day — jump to any of them with one click, share the whole set as a file, and move frequencies to and from an ICS 217A radio-resource worksheet.*
 
@@ -8671,7 +8785,7 @@ To remove a single channel, click **Delete** on its row. To remove a whole bank,
 The next chapter begins the reference section, starting with the complete Settings reference.
 
 
-# 65. Settings Reference
+# 66. Settings Reference
 
 *Every setting in the Settings window, what it does, and what to enter — in one place.*
 
@@ -8849,7 +8963,7 @@ Settings are kept in two files in a private settings folder — on Windows **%AP
 The next chapter is a consolidated Troubleshooting & FAQ covering the whole program.
 
 
-# 66. Troubleshooting & FAQ
+# 67. Troubleshooting & FAQ
 
 *The whole program's common problems and questions, gathered in one place.*
 
@@ -8953,7 +9067,7 @@ Find the area your problem falls under and scan its entries — each is a sympto
 The next chapter is a glossary of the ham-radio and program terms used throughout this manual.
 
 
-# 67. Glossary
+# 68. Glossary
 
 *Plain-language definitions of the ham-radio and program terms used in this manual.*
 
@@ -9069,7 +9183,7 @@ The entries are grouped by subject so related terms sit together. Each definitio
 The next chapter covers keyboard and navigation — how to get around the program by keyboard and mouse.
 
 
-# 68. Keyboard & Navigation Reference
+# 69. Keyboard & Navigation Reference
 
 *How to get around the program — honestly, what the keyboard does and doesn't do.*
 
@@ -9162,7 +9276,7 @@ Because the program uses standard UI controls, it inherits your operating system
 The next chapter is the Macro Command Card — the whole macro language on one page for quick reference.
 
 
-# 69. Macro Command Card (Quick Reference)
+# 70. Macro Command Card (Quick Reference)
 
 *The whole macro language on one page, for when you are writing a macro and just need a reminder.*
 
@@ -9216,7 +9330,7 @@ LOG Ready
 The next chapter covers where the program keeps its files, and how to back them up.
 
 
-# 70. Files, Folders & Backups
+# 71. Files, Folders & Backups
 
 *Where the program keeps everything, and how to keep it safe.*
 
@@ -9313,7 +9427,7 @@ The simplest complete backup is the **Backup and Restore** window (previous chap
 The final chapter lists the open-source components the program is built on, and the credits.
 
 
-# 71. Licenses & Credits
+# 72. Licenses & Credits
 
 *The open-source components the program is built on, the services it uses, and the acknowledgments.*
 

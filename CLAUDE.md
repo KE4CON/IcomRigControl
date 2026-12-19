@@ -435,11 +435,21 @@ Headline of every entry in the history, in its original order:
 - STEP 5 DONE 2026-12-07 (PR #94, FINAL — the Pat engine now ships inside the installers): no more separate …
 - macOS HOMEBREW FALLBACK NOTE 2026-12-08: prompted by a ham-group thread (relayed by the user) noting …
 
+**Owner-requested after the halt**
+- ANTENNA TUNING (SWR) window — IMPLEMENTED 2026-12-19 (Jim asked for it to tune a screwdriver antenna and a
+  Chameleon F-Loop; fast Po+SWR poll, lag fix for every meter, best-SWR marker, SWR-vs-time and SWR-vs-frequency
+  graphs, tuning tone, capped tune carrier, analyzer-style sweep; 50 tests; User Manual ch.2022).
+
 ## Rules still in force from the build history
 Each is stated in full in its BUILD_HISTORY.md entry; this list exists so none is missed.
 - **Transmit inhibit.** New code that can cause transmission MUST honor `TransmitInhibited` (go through the
   guarded Transceiver methods). CAT sharing with other programs is external (Rig Server, com0com + a CI-V
   hub, or the MK2's second COM port), not a feature to build in.
+- **Antenna Tuning (SWR) window (2026-12-19).** Its tune carrier and sweep are explicit transmit features and
+  go only through `TuneCarrierController`: read and restore power/mode/data/filter (refuse if unreadable), power
+  cap ≤25%, carrier ≤30 s, sweep ≤41 steps, ham bands only (5 kHz from edges, never 60 m), no-carrier check.
+  While its carrier is keyed `Transceiver.TuneCarrierPowerCapPercent` is set and the SWR guard does not trip on
+  SWR; the controller unkeys on over-power instead. Every other transmit path keeps the normal guard.
 - **Never key from a "tune or read" feature.** Satellite tracking tunes the downlink but never keys; Operating
   profiles, the Alerting rules engine, Set Radio Clock and the CW trainers read, tune or listen only. Only
   the explicit transmit features key the radio.
@@ -481,6 +491,8 @@ Each is stated in full in its BUILD_HISTORY.md entry; this list exists so none i
   CI-V power-on (18 01) works over the network with the radio in standby. Receive audio (part 3a): that the
   radios send 48 kHz 16-bit PCM (codec 0x04) when asked, its level, and how it holds up on Wi-Fi.
 - PSK31: real off-air signals.
+- Antenna Tuning (SWR): which modes give a steady carrier on a CI-V PTT (RTTY default, AM, FM) on each radio;
+  the IC-7300 answering the `26 00` mode read (falls back to `04`); readings per second over USB and the network.
 A full Verified / Unverified list (standard P5) is still to be written with the owner — see the findings
 ledger.
 

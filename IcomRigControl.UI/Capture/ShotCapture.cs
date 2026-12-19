@@ -31,7 +31,7 @@ public static class ShotCapture
         "OpenCwKeyer", "OpenCwDecode", "OpenCwTrainer", "OpenCwSendTrainer", "OpenRttyDecode",
         "OpenPskDecode", "OpenMt63Transmit", "OpenMt63Receive", "OpenFeldHellTransmit",
         "OpenFeldHellReceive", "OpenSstvTransmit", "OpenSstvReceive", "OpenWsprTransmit",
-        "OpenWsprReceive", "OpenVoiceKeyer", "OpenAutoDrive", "OpenRxAudio",
+        "OpenWsprReceive", "OpenVoiceKeyer", "OpenAutoDrive", "OpenAntennaTune", "OpenRxAudio",
         "OpenDxCluster", "OpenPropagation", "OpenGreyLine", "OpenNcdxfBeacons", "OpenSatellite",
         "OpenFt8Traffic", "OpenBandmap", "OpenIcsForms", "OpenNetControl", "OpenRadiogram",
         "OpenGoKit", "OpenAprsReceive", "OpenDStar", "OpenGpsDPrs", "OpenBattery",
@@ -153,6 +153,9 @@ public static class ShotCapture
     {
         switch (win.DataContext)
         {
+            case AntennaTuneViewModel tune:
+                tune.SeedDemo();
+                break;
             case DStarViewModel dv:
                 dv.MyCall = "KE4CON";
                 dv.MyNote = "705";

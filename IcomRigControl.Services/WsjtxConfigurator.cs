@@ -100,10 +100,10 @@ public static class WsjtxConfigurator
         {
             if (OperatingSystem.IsWindows())
             {
-                string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+                string local = AppPaths.LocalAppDataFolder;
                 return Path.Combine(local, "WSJT-X", "WSJT-X.ini");
             }
-            string home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            string home = AppPaths.HomeFolder;
             // macOS and Linux: WSJT-X uses the Qt config location.
             if (OperatingSystem.IsMacOS())
                 return Path.Combine(home, "Library", "Preferences", "WSJT-X", "WSJT-X.ini");

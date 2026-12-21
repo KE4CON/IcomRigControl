@@ -48,6 +48,28 @@ None yet.
 
 ## Sessions
 
+### 2026-12-20 — The picture-taking tool changed the owner's real settings (macOS)
+
+Found while checking the installed app on the owner's MacBook Pro: `--capture-shots` was run directly, outside
+`docs/screenshots/capture.py` (which is Linux only for this reason), and closed partway.
+- ☑ The tool sets Receive-Only (`TransmitInhibited`) for one picture and the program saves it, so closing the tool
+  early left it on in the real settings.json. The file was restored byte for byte. — The tool now redirects every
+  folder to a throw-away one before the program starts (`AppPaths.RedirectTo`, `Program.Main`) and refuses to run
+  otherwise (`ShotCapture.RunAsync`).
+  — `AppPathsTests.Redirected_StartsInDemoMode_AndTurningOnReceiveOnlyStaysInTheThrowawayFolder`,
+  `AppPathsTests.PictureTool_RedirectsBeforeTheProgramStarts_AndRefusesOtherwise`
+- ☑ It also used the saved connection mode, so with Serial or Network set it would have opened the real radio
+  (P8). A redirected run has no settings file and starts in Demo. — same test
+- ☑ Sixteen folder lookups in twelve files asked the operating system directly and would have slipped past a redirection. All now
+  go through `AppPaths`. — `AppPathsTests.Redirected_EveryFolderIsInsideTheThrowawayFolder_AndComesBackAfter`,
+  `AppPathsTests.OnlyAppPaths_AsksTheOperatingSystemForAPersonalFolder`
+- ☐ On macOS the program stops at start-up when the screen is off (Avalonia "not able to start the RenderTimer",
+  -6661; seen twice, 22:59). It opens normally with the screen on. Not investigated further.
+- Checked for real on macOS 27.2 (MacBook Pro, Apple silicon), Demo mode: a full run (57 pictures, DONE OK) and a
+  run killed with `kill -9` right after the Receive-Only picture. Checksums of every file in the owner's settings
+  and Documents/IcomRigControl folders were the same before and after both.
+- Not covered: the tool on Windows; capture.py stays Linux only; no real radio was connected.
+
 ### 2026-12-19 — Transmit audio over the Icom network connection (decision F, part 3b)
 
 Read the transmit packet from wfview (`icomUdpAudio::receiveAudioData`) and kappanhang (`audiostream.go`

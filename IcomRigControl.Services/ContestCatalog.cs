@@ -198,8 +198,7 @@ public static class ContestCatalog
 
     /// The editable catalog file path (Documents/IcomRigControl/contests.json).
     public static string DefaultCatalogPath => Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
-        "IcomRigControl", "contests.json");
+        AppPaths.DataFolder, "contests.json");
 
     private static readonly JsonSerializerOptions JsonOptions = new()
     {

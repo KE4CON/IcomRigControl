@@ -7,6 +7,7 @@
     <Border Background="Black" BorderBrush="{DynamicResource ThemePanelBorder}" BorderThickness="1"
             HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
         <Image x:Name="WaterfallImage" Stretch="Fill"
+               RenderOptions.BitmapInterpolationMode="None"
                HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
     </Border>
 </UserControl>

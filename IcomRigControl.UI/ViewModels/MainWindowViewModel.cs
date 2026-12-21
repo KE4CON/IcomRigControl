@@ -110,6 +110,10 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     [ObservableProperty]
     private bool _useConsoleLayout;
 
+    /// <summary>Name of the main-window view, shown beside the SWR button so the layout is never in doubt.</summary>
+    [ObservableProperty]
+    private string _layoutName = MainLayoutName.Classic;
+
     public MainWindowViewModel()
     {
         var docsFolder = AppPaths.DataFolder;
@@ -389,7 +393,9 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
         _currentSettings = settings;
 
         // Main-window layout (Classic / Console): MainWindow swaps the panel view when this changes.
-        UseConsoleLayout = string.Equals(settings.MainLayout, "Console", StringComparison.OrdinalIgnoreCase);
+        UseConsoleLayout = MainLayoutName.IsConsole(settings.MainLayout);
+        // The always-visible name of the view on screen ("Classic", "Light Console", "Dark Console").
+        LayoutName = MainLayoutName.Describe(settings);
 
         // Voice announcements: re-apply the flags whenever settings change.
         _voice.Configure(settings.VoiceEnabled, settings.VoiceAnnounceFrequency,

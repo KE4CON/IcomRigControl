@@ -95,6 +95,7 @@ meter that looks wrong, write the **raw count vs. what it should be** so we can 
 ### 5a. Console layout (Settings > Appearance > Main window layout = Console)
 
 - [ ] **Switching** — choosing Console and clicking Save Settings changes the main window at once; choosing Classic front panel changes it back. Repeat a few times: the scope keeps running, no second copy appears.
+- [ ] **View box** — the box right of the SWR button under the menu bar says View: Classic, View: Light Console (Mode Light) or View: Dark Console (Mode Dark, or the Night style), and changes when you save Settings; clicking it opens Settings.
 - [ ] **Bar meters** — S-meter matches the radio's own meter on receive; PO / SWR / ALC / Vd / Id each match on transmit into a dummy load. IC-705: power bar ends at 10 W, Id at 4 A; IC-7300 / MK2: 100 W, 25 A. ✎
 - [ ] **Main dial** — drag clockwise tunes up, counter-clockwise down; mouse wheel and arrow keys tune one step; the 10 Hz / 100 Hz / 1 kHz step buttons light correctly.
 - [ ] **Band and mode rows** — the band you are in and the current mode light up, and follow when you tune or change mode on the radio. IC-705: 2m, 70cm and DV are there; the 7300s do not show them.

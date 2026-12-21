@@ -444,6 +444,8 @@ Headline of every entry in the history, in its original order:
   RigModel MeterBars gives the bar scales (705: 10 W / 4 A; 7300 family: 100 W / 25 A; Vd 16 V). The Console
   "More controls" section duplicates the Classic drawer's less-used panels: a change to one must be made in both.
   User Manual ch.1025. Waterfall drawn without smoothing (PR #192).
+  A "View:" chip right of the SWR button names the view (Classic / Light Console / Dark Console, from
+  Services MainLayoutName; Night counts as dark) because a light Console looked like Classic (Jim, 2026-12-21).
 - ANTENNA TUNING (SWR) window — IMPLEMENTED 2026-12-19 (Jim asked for it to tune a screwdriver antenna and a
   Chameleon F-Loop; fast Po+SWR poll, lag fix for every meter, best-SWR marker, SWR-vs-time and SWR-vs-frequency
   graphs, tuning tone, capped tune carrier, analyzer-style sweep; 50 tests; User Manual ch.2022).

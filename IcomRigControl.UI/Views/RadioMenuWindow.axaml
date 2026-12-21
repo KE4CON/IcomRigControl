@@ -113,6 +113,17 @@
             </Grid>
         </DataTemplate>
 
+        <!-- Offset (split / FM split offset, ±9.999 MHz) → current value + MHz box + Set -->
+        <DataTemplate DataType="vm:OffsetItemViewModel">
+            <Grid ColumnDefinitions="*,Auto,Auto,Auto" Margin="0,5">
+                <TextBlock Grid.Column="0" Text="{Binding Name}" Foreground="{DynamicResource ThemeText}" VerticalAlignment="Center"/>
+                <TextBlock Grid.Column="1" Text="{Binding Current}" Foreground="{DynamicResource ThemeText}" FontFamily="Courier New"
+                           VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <TextBox Grid.Column="2" Width="100" Text="{Binding Text}" PlaceholderText="-0.600 (MHz)"/>
+                <Button Grid.Column="3" Content="Set" Command="{Binding ApplyCommand}" Margin="6,0,0,0"/>
+            </Grid>
+        </DataTemplate>
+
         <!-- Sub-section: an optional sub-header (RX / TX / …) over its items -->
         <DataTemplate DataType="vm:RadioMenuSubsection">
             <StackPanel Margin="0,2,0,6">

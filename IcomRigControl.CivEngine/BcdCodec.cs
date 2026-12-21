@@ -55,6 +55,73 @@ public static class BcdCodec
         return bcd.Length >= 3 && bcd[2] == 0x01 ? -magnitude : magnitude;
     }
 
+    /// Encode a duplex offset (commands 0C / 0D, IC-705) as its 3-byte field, read
+    /// nibble by nibble off the IC-705 CI-V reference p.16 ("Duplex Offset frequency
+    /// setting"): byte 1 = 1 kHz | 100 Hz, byte 2 = 100 kHz | 10 kHz, byte 3 = 10 MHz
+    /// (fixed 0) | 1 MHz. So the offset is 0 to 9.9999 MHz in 100 Hz steps.
+    /// Examples: 600 kHz -> 00 60 00; 5 MHz -> 00 00 05; 1.6 MHz -> 00 60 01.
+    public static byte[] EncodeDuplexOffset(long offsetHz)
+    {
+        long hundreds = Math.Clamp(offsetHz, 0, 9_999_900) / 100; // in 100 Hz units
+        int d100 = (int)(hundreds % 10);
+        int d1k = (int)(hundreds / 10 % 10);
+        int d10k = (int)(hundreds / 100 % 10);
+        int d100k = (int)(hundreds / 1000 % 10);
+        int d1M = (int)(hundreds / 10000 % 10);
+        return new[] { (byte)((d1k << 4) | d100), (byte)((d100k << 4) | d10k), (byte)d1M };
+    }
+
+    /// Decode the 3-byte duplex offset field (command 0C reply) to Hz.
+    public static long DecodeDuplexOffset(ReadOnlySpan<byte> bcd)
+    {
+        if (bcd.Length < 3) return 0;
+        return (bcd[0] & 0x0F) * 100L
+             + ((bcd[0] >> 4) & 0x0F) * 1_000L
+             + (bcd[1] & 0x0F) * 10_000L
+             + ((bcd[1] >> 4) & 0x0F) * 100_000L
+             + (bcd[2] & 0x0F) * 1_000_000L
+             + ((bcd[2] >> 4) & 0x0F) * 10_000_000L;
+    }
+
+    /// Encode a signed split offset (Set-menu "SPLIT Offset" / "FM SPLIT Offset": IC-705
+    /// 1A 05 0046, IC-7300MK2 1A 05 0034 / 0035) as its 4-byte field, read off the IC-705
+    /// CI-V reference p.19 and the MK2 reference p.20 (the same diagram): byte 1 = 1 kHz |
+    /// 100 Hz (fixed 0), byte 2 = 100 kHz | 10 kHz, byte 3 = 10 MHz (fixed 0) | 1 MHz,
+    /// byte 4 = direction (00 = +, 01 = −). Range −9.999 to +9.999 MHz in 1 kHz steps.
+    /// Examples: +600 kHz -> 00 60 00 00; −1.234 MHz -> 40 23 01 01.
+    public static byte[] EncodeSplitOffsetKhz(int offsetKhz)
+    {
+        int v = Math.Clamp(offsetKhz, -9999, 9999);
+        int m = Math.Abs(v);
+        int d1k = m % 10, d10k = m / 10 % 10, d100k = m / 100 % 10, d1M = m / 1000 % 10;
+        return new[]
+        {
+            (byte)(d1k << 4), (byte)((d100k << 4) | d10k), (byte)d1M, (byte)(v < 0 ? 0x01 : 0x00),
+        };
+    }
+
+    /// Decode the 4-byte split-offset field back to signed kHz. Null if too short.
+    public static int? DecodeSplitOffsetKhz(ReadOnlySpan<byte> bcd)
+    {
+        if (bcd.Length < 4) return null;
+        int m = ((bcd[0] >> 4) & 0x0F)
+              + (bcd[1] & 0x0F) * 10
+              + ((bcd[1] >> 4) & 0x0F) * 100
+              + (bcd[2] & 0x0F) * 1000;
+        return bcd[3] == 0x01 ? -m : m;
+    }
+
+    /// One byte of two-digit BCD (0-99), as used by the tuning step (10) and the AGC time
+    /// constant (1A 04): 13 -> 0x13.
+    public static byte EncodeBcdByte(int n)
+    {
+        n = Math.Clamp(n, 0, 99);
+        return (byte)(((n / 10) << 4) | (n % 10));
+    }
+
+    /// Decode one two-digit BCD byte: 0x13 -> 13.
+    public static int DecodeBcdByte(byte b) => ((b >> 4) & 0x0F) * 10 + (b & 0x0F);
+
     /// Encode a 0-255 level value as the Icom 2-byte BCD used by command 14
     /// (level set/read): byte0 = the hundreds digit (0, 1 or 2), byte1 = the
     /// remaining two digits as BCD. Examples: 0 -&gt; 00 00; 40 -&gt; 00 40;

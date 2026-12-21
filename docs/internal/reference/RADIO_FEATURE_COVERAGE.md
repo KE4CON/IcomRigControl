@@ -59,7 +59,7 @@ as "covered."
 | Tuning step | Y | Y | Y | 10 | step selector + dial | DONE |
 | VFO A/B select, A=B equalize, A/B exchange | Y | Y | Y | 07 (00/01/A0/B0) | VFO row in the VFO head (A / B / A=B / A⇄B) | DONE |
 | Split on/off | Y | Y | Y | 0F | Split toggle | DONE |
-| Duplex DUP−/DUP+ (FM) | Y | Y | Y | 0F 10/11/12 | DUP row in the VFO head (Simplex / DUP− / DUP+) | DONE |
+| Duplex DUP−/DUP+ (FM) + offset | — | — | Y | 0F 10/11/12, 0C/0D (705 only: the 7300/MK2 0F knows split 00/01 only) | DUP row + offset box in the VFO head, IC-705 only | DONE (2026-12-21: was wrongly shown on 7300/MK2) |
 | Quick split | Y | Y | Y | 0F + 25 01 | Split toggle + a direct **TX-frequency entry box** (writes 25 01 to the unselected VFO, reads back) in the VFO head | DONE (covers the capability; a one-touch copy-and-split combo key is a minor local convenience, not replicated) |
 | RIT frequency + on/off | Y | Y | Y | 21 00 / 21 01 | RIT bar in the VFO head (offset ± / Clear + RIT toggle) | DONE |
 | ΔTX (TX offset) + on/off | Y | Y | Y | 21 02 | ΔTX toggle in the VFO head RIT bar (shared offset) | DONE |
@@ -84,7 +84,7 @@ as "covered."
 | Auto Notch (ANF) | Y | Y | Y | 16 41 | ANF toggle | DONE |
 | Manual Notch on/off + position | Y | Y | Y | 16 48 / 14 0D (grounded; on/off was mis-noted 16 50, which is Dial lock) | Notch toggle + Notch pos | DONE |
 | Manual Notch **width** (WIDE/MID/NAR) | Y | Y | Y | **16 57** (grounded; was mis-noted 5D) | stepped Notch width (drawer) | DONE |
-| Twin Peak Filter (TPF, RTTY) | Y | Y | Y | 16 58 | TPF toggle | DONE |
+| Twin Peak Filter (TPF, RTTY) | Y | Y | Y | 16 4F (was mis-noted 16 58, which is the SSB TX bandwidth) | TPF toggle | DONE |
 | DSP IF filter **shape** (SHARP/SOFT) | Y | Y | Y | **16 56** (grounded; was mis-noted 5C) | stepped Filter shape (drawer) | DONE |
 | IF filter select (FIL1/2/3) | Y | Y | Y | 06 (mode+filter) | stepped Filter | DONE |
 | RX **HPF/LPF** passband edit (per-mode) | Y | Y | Y | **1A 05 00 01/04/07/10/11** (HPF+LPF BCD pair, grounded 7300 FM p.19-9) | Radio Menu → Tone Control/TBW (SSB/AM/FM/CW/RTTY, active on 7300; MK2/705 pending their own grounding) | DONE (7300) |
@@ -99,9 +99,9 @@ as "covered."
 | --- | :-: | :-: | :-: | --- | --- | --- |
 | RF output power | Y | Y | Y | 14 0A | RF power slider | DONE |
 | Mic gain | Y | Y | Y | 14 0B | Mic gain slider | DONE |
-| Speech compressor on/off + level | Y | Y | Y | 16 46 / 14 0E | COMP toggle + Comp level | DONE |
-| Monitor on/off + level | Y | Y | Y | 16 47 / 14 15 | MONI toggle + Monitor level | DONE |
-| VOX on/off + gain | Y | Y | Y | 16 48 / 14 16 | VOX toggle + VOX gain | DONE |
+| Speech compressor on/off + level | Y | Y | Y | 16 44 / 14 0E | COMP toggle + Comp level | DONE |
+| Monitor on/off + level | Y | Y | Y | 16 45 / 14 15 | MONI toggle + Monitor level | DONE |
+| VOX on/off + gain | Y | Y | Y | 16 46 / 14 16 | VOX toggle + VOX gain | DONE |
 | Anti-VOX gain | Y | Y | Y | 14 17 | Anti-VOX slider | DONE |
 | VOX delay / voice delay | Y | Y | Y | 1A 05 | Radio Menu → Function (VOX delay, VOX voice delay) | DONE |
 | Repeater (CTCSS) tone on/off + freq | Y | Y | Y | 16 42 / 1B 00 | Tone toggle + Repeater tone picker | DONE |
@@ -117,7 +117,7 @@ as "covered."
 | --- | :-: | :-: | :-: | --- | --- | --- |
 | Keying speed | Y | Y | Y | 14 0C | CW speed slider | DONE |
 | CW pitch | Y | Y | Y | 14 09 | CW pitch slider | DONE |
-| Break-in OFF/Semi/Full | Y | Y | Y | 16 4F | stepped BK-IN | DONE |
+| Break-in OFF/Semi/Full | Y | Y | Y | 16 47 | stepped BK-IN | DONE |
 | Break-in delay | Y | Y | Y | 14 0F | BK-IN delay slider | DONE |
 | Keyer memory send (M1-M8 macros) | Y | Y | Y | 17 | Keyer window (up to 30 char) | DONE |
 | Keyer memory **edit**, contest serial, paddle/CW-KEY Set | Y | Y | Y | 1A 05 (CW-KEY Set) / local | Radio Menu → CW-KEY Set (paddle/keyer-repeat/CW-KEY options); keyer **text** memories edited via the Keyer window | PARTIAL (Set DONE) |
@@ -248,6 +248,25 @@ as "covered."
 | Firmware update | Y | Y | Y | local/SD | — | LOCAL |
 
 ---
+
+## Full-control pass — 2026-12-21 (Jim: "everything Icom gives a command for")
+
+Every row of the main command tables of the IC-705 CI-V Reference (2020-07-21, pp. 3-15) and the IC-7300MK2
+CI-V Reference was read against the code (CivCommands / CivFrameBuilder / Transceiver / the UI). The IC-7300 was
+checked against its full manual §19 and Hamlib (community). Commands the program did not use, grouped and in
+build order (findings ledger, 2026-12-21):
+
+| Group | Commands | Radios | Status |
+| --- | --- | --- | --- |
+| 1 Everyday RX/TX | 16 58 SSB TX bandwidth; 1A 04 AGC time constant; 10 tuning step; 0C/0D duplex offset (705); split offset 1A 05 0046 (705) / 0034-0035 (MK2); 1C 02 XFC; 15 01 / 15 05 / 15 07 squelch + OVF lights; 16 32 + 14 05 APF, 16 65 IP+, 16 66 TX inhibit, 12 00 RX ANT (MK2) | all / as noted | DONE 2026-12-21 (7300 FM split offset still deferred: format page not read) |
+| 2 Scope extras | 27 17 hold, 27 1A sweep speed, 27 1C center type, 27 1D VBW; MK2: 27 14 SCROLL-C/F, 27 20 marker position | all / MK2 | GAP |
+| 3 Memory & scan | 09 write, 0A mem→VFO, 0B clear; 08 A0 groups (705); 08 0100/0101 scan edges (MK2); 0E 02/12/13/22/23/24, B0/B1/B2 SEL, D0/D3 resume | all | GAP |
+| 4 Radio keyer memories | 1A 02 M1-M8 read/edit | all | GAP |
+| 5 Band edges | 1E 00-03 TX band edges + user band edges | all | GAP |
+| 6 IC-705 only | 16 5B DSQL/CSQL, 1B 07 CSQL code, 16 5D cross-tone types, 22 DV data + DV Set, 1A 0A Share Pictures, 24 TX output | 705 | GAP |
+| 7 Odds and ends | 13 announce; 1A 07/08 NTP (MK2, 705); 1C 04 CI-V output for ANT (MK2); deferred Radio Menu items (colors, front-key customize, opening message, network address info, quick RIT clear, PTT tune) | as noted | GAP |
+
+Not on CI-V at all (stays LOCAL): language, touch calibration, screen capture, Bluetooth pairing, reset, firmware.
 
 ## Reconciliation audit — 2026-12-10 (after #143–149 + a docs-and-code wiring audit)
 

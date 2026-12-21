@@ -200,6 +200,36 @@ public partial class LevelItemViewModel : SetItemViewModel
     }
 }
 
+/// Signed frequency offset (type "offset": the split / FM split offset, −9.999…+9.999 MHz in
+/// 1 kHz steps) → a text box in MHz with a Set button.
+public partial class OffsetItemViewModel : SetItemViewModel
+{
+    [ObservableProperty] private string _text = "";
+    [ObservableProperty] private string _current = "";
+
+    public OffsetItemViewModel(Transceiver tx, SetItemDef def) : base(tx, def) { }
+
+    /// Parse the box (MHz, e.g. "-0.600" or "+1.6") and write it.
+    [RelayCommand]
+    private async Task Apply()
+    {
+        if (!FrequencyEntry.TryParseSplitOffsetMhz(Text, out int khz)) { Current = "Type MHz, e.g. -0.600"; return; }
+        await WriteAsync(khz);
+        Current = Format(khz);
+        Text = "";
+    }
+
+    public static string Format(int khz) =>
+        (khz < 0 ? "−" : "+") + (Math.Abs(khz) / 1000.0).ToString("0.000", CultureInfo.InvariantCulture) + " MHz";
+
+    public override void ApplyBytes(byte[] bytes)
+    {
+        var d = RadioMenuCatalog.Decode(Def, bytes);
+        if (d is null) return;
+        Current = Format(d.Value);
+    }
+}
+
 /// A sub-section within a category (e.g. Tone Control/TBW → "RX", "TX"): items that share a
 /// sub-path, shown under a small sub-header, the way the radio groups them on its own screen.
 public sealed class RadioMenuSubsection
@@ -263,6 +293,7 @@ public partial class RadioMenuViewModel : ObservableObject, IDisposable
                     "signed" => new SignedItemViewModel(tx, def),
                     "level"  => new LevelItemViewModel(tx, def),
                     "pair"   => new PairItemViewModel(tx, def),
+                    "offset" => new OffsetItemViewModel(tx, def),
                     _        => null,
                 };
                 if (vm is null) continue;

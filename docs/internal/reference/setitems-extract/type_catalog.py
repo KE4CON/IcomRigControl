@@ -86,6 +86,11 @@ def classify(code, cat, text, modefield=None):
         d.update(type="enum", range=[0,int(hi.group(1))] if hi else None, options=o); setting=clean(core)
     elif re.match(r"\s*0000\s*~\s*\d{4}\b", t):
         hi=re.match(r"\s*0000\s*~\s*(\d{4})",t); d.update(type="level", range=[0,int(hi.group(1))]); setting=clean(core)
+    elif re.search(r"split offset", tl) and MODEL in ("IC705", "IC7300MK2"):
+        # Signed split offset: 4-byte field (1 kHz|0, 100 kHz|10 kHz, 0|1 MHz, direction),
+        # grounded on the IC-705 ref p.19 and MK2 ref p.20 diagrams (BcdCodec.EncodeSplitOffsetKhz).
+        # The IC-7300's own format page (FM 19-10) has not been read yet, so it stays deferred.
+        d.update(type="offset", range=[-9999, 9999]); setting=clean(core)
     elif re.search(r"See p\.?\s*\d", t):
         d.update(type="deferred", deferred=True); setting=clean(core)
     elif re.search(r"20\d\d\d\d\d\d\s*~\s*20\d\d\d\d\d\d", t):   # clock date already caught early; no bare \bdate\b (a "Date/Time>" category must not type an NTP address as date)

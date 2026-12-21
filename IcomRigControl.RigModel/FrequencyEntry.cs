@@ -64,4 +64,32 @@ public static class FrequencyEntry
 
         return null;
     }
+
+    /// A duplex (repeater) offset typed in MHz, e.g. "0.600", "5" or "1.6 MHz", to Hz.
+    /// Accepts 0 to 9.9999 MHz (the IC-705's 0C/0D range) and rounds to its 100 Hz step.
+    public static bool TryParseDuplexOffsetMhz(string? text, out long hz)
+    {
+        hz = 0;
+        if (string.IsNullOrWhiteSpace(text)) return false;
+        var t = text.Trim().Replace(',', '.');
+        if (t.EndsWith("mhz", StringComparison.OrdinalIgnoreCase)) t = t[..^3].Trim();
+        if (!double.TryParse(t, NumberStyles.Float, CultureInfo.InvariantCulture, out double mhz)) return false;
+        if (mhz < 0 || mhz > 9.9999 + 1e-9) return false;
+        hz = (long)Math.Round(mhz * 10_000) * 100;
+        return true;
+    }
+
+    /// A signed split offset typed in MHz, e.g. "-0.600" or "+1.6", to kHz.
+    /// Accepts −9.999 to +9.999 MHz (the "SPLIT Offset" Set-menu range, 1 kHz steps).
+    public static bool TryParseSplitOffsetMhz(string? text, out int khz)
+    {
+        khz = 0;
+        if (string.IsNullOrWhiteSpace(text)) return false;
+        var t = text.Trim().Replace('\u2212', '-').Replace(',', '.');
+        if (t.EndsWith("mhz", StringComparison.OrdinalIgnoreCase)) t = t[..^3].Trim();
+        if (!double.TryParse(t, NumberStyles.Float, CultureInfo.InvariantCulture, out double mhz)) return false;
+        if (Math.Abs(mhz) > 9.999 + 1e-9) return false;
+        khz = (int)Math.Round(mhz * 1000.0);
+        return true;
+    }
 }

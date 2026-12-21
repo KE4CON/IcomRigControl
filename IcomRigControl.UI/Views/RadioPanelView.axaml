@@ -338,8 +338,9 @@
                                 ToolTip.Tip="Start a ∂F scan over the selected span, centered on your current frequency"/>
                     </StackPanel>
 
-                    <!-- Duplex row (command 0F 10/11/12): FM repeater direction. -->
-                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,4,0,0">
+                    <!-- Duplex row (command 0F 10/11/12 + offset 0C/0D): FM repeater direction and
+                         offset. IC-705 only: the IC-7300 and MK2 have no duplex (they use split). -->
+                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,4,0,0" IsVisible="{Binding ShowDuplex}">
                         <TextBlock Text="DUP" Foreground="{DynamicResource ThemeMuted}" FontSize="12"
                                    FontWeight="Bold" VerticalAlignment="Center"
                                    ToolTip.Tip="FM repeater offset direction — set the transmit offset for repeater work"/>
@@ -349,6 +350,14 @@
                                 ToolTip.Tip="DUP− — transmit below the receive frequency (negative repeater offset)"/>
                         <Button Classes="tool" Content="DUP+" Command="{Binding SetDuplexPlusCommand}" MinWidth="56"
                                 ToolTip.Tip="DUP+ — transmit above the receive frequency (positive repeater offset)"/>
+                        <TextBlock Text="Offset" Foreground="{DynamicResource ThemeMuted}" FontSize="12" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                        <TextBlock Text="{Binding DuplexOffsetText}" FontFamily="Courier New" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource ThemeText}"
+                                   ToolTip.Tip="The repeater offset the radio is using now"/>
+                        <TextBox Text="{Binding DuplexOffsetInput}" PlaceholderText="0.600 (MHz)" Width="96"
+                                 ToolTip.Tip="Type a new repeater offset in MHz, for example 0.600 or 5"/>
+                        <Button Classes="tool" Content="Set" Command="{Binding SetDuplexOffsetCommand}" MinWidth="44"
+                                ToolTip.Tip="Send this offset to the radio"/>
                     </StackPanel>
 
                     <!-- Transmit + power row -->
@@ -511,6 +520,15 @@
                 <StackPanel Spacing="1">
                     <TextBlock Text="S-METER" Foreground="{DynamicResource ThemeMuted}" FontSize="10"/>
                     <TextBlock Text="{Binding SMeterDisplay}" Foreground="{DynamicResource ThemeAccentText}" FontSize="17" FontWeight="Bold"/>
+                    <!-- Status lamps, shown only while lit, like the radio's own display (15 01 / 15 05 / 15 07). -->
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <TextBlock Text="BUSY" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource ThemeAccentText}"
+                                   IsVisible="{Binding SquelchOpenLamp}" ToolTip.Tip="The squelch is open: a signal is coming through"/>
+                        <TextBlock Text="TONE" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource ThemeAccentText}"
+                                   IsVisible="{Binding ToneSquelchOpenLamp}" ToolTip.Tip="Tone or DTCS squelch is open: the right tone is being received (FM)"/>
+                        <TextBlock Text="OVF" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource ThemeDanger}"
+                                   IsVisible="{Binding OverflowLamp}" ToolTip.Tip="Overload: a very strong signal. Try the attenuator or less RF gain"/>
+                    </StackPanel>
                 </StackPanel>
                 <StackPanel Spacing="1">
                     <TextBlock Text="POWER" Foreground="{DynamicResource ThemeMuted}" FontSize="10"/>

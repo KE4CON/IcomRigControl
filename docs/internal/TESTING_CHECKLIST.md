@@ -91,6 +91,13 @@ meter that looks wrong, write the **raw count vs. what it should be** so we can 
 - [ ] **DTCS** — digital tone-squelch code + polarity set correctly.
 - [ ] **ALC stays read-only** — there is no ALC "knob" (correct — ALC is a meter).
 - [ ] **Passband graphic** — the live receive-filter picture tracks PBT/width changes.
+- [ ] **TX width** — WIDE / MID / NAR switches the radio's SSB TBW (the radio's TBW menu shows which one). ✎
+- [ ] **AGC time** — steps the time behind the current AGC speed; the radio's AGC menu shows the same seconds; in AM the labels change to the AM times; changing FAST/MID/SLOW reads the new time back. ✎
+- [ ] **Radio TS** — sets the radio's own tuning step (705: 100 Hz–100 kHz; 7300/MK2: 100 Hz–25 kHz); the radio's TS shows the same. ✎
+- [ ] **XFC** — on: you hear the transmit frequency while split is on; off: back to receive. ✎
+- [ ] **BUSY / TONE / OVF words** — BUSY when the squelch opens; TONE when tone squelch opens (FM); OVF with a very strong signal (e.g. ATT off near a broadcast station). Note if the IC-7300 answers 15 05 / 15 07. ✎
+- [ ] **[705] Duplex offset** — the Offset shows the radio's value; typing 0.600 then Set changes it on the radio. **[7300/MK2]** the DUP row is gone. ✎
+- [ ] **[MK2] APF / APF peak / IP+ / Radio TX inhibit / RX ANT** — each matches the radio's own setting both ways. With Radio TX inhibit on, the radio must refuse to transmit. ✎
 
 ### 5a. Console layout (Settings > Appearance > Main window layout = Console)
 
@@ -114,6 +121,7 @@ The real radio is the final word.
 - [ ] **Edits take effect** — change a safe item in the app (e.g. a beep level, a tone-control setting); the radio's own menu shows the change.
 - [ ] **[705] SPEECH Language (item 0053) — KNOWN DISCREPANCY.** Set the radio's SPEECH Language to **English**, then read item 0053 in the app — it should say **English**. If the app shows "Japanese", the 705 PDF's reversed labels were right after all and we flip it back. ✎ *(the one cross-source conflict found.)*
 - [ ] **Less-common writes** — try a few items badged "pending hardware confirmation"; note any that don't land. ✎
+- [ ] **[705/MK2] Split offset** — Function > SPLIT Offset (705) and the two FM SPLIT Offset rows (MK2): type -0.600, Set; the radio's menu shows −0.600 MHz. ✎
 
 ## 7. Memory channels & ICS-205
 

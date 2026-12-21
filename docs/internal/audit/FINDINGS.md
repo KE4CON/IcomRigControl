@@ -48,6 +48,28 @@ None yet.
 
 ## Sessions
 
+### 2026-12-21 — Every CI-V command Icom publishes, against the program (full-control pass, group 1)
+
+Jim asked that the program operate everything the radio lets a computer operate. Read the whole command table
+(pp. 3-15) of the IC-705 CI-V Reference (2020-07-21) and the IC-7300MK2 CI-V Reference, column by column
+(pdftotext cropped per column; format diagrams rendered as images: 705 pp. 16 and 19, MK2 p. 20). The IC-7300
+has no CI-V booklet; its full manual §19 (manualslib copy) and Hamlib `rigs/icom/ic7300.c` (community) were the
+cross-checks. The gaps were sorted into seven groups (the coverage matrix, "Full-control pass" section); group 1
+is built here.
+- ☑ DUP−/DUP+ were sent to the IC-7300 and IC-7300MK2, which have no duplex: the MK2 table lists 0F 00/01 only,
+  and the IC-7300 manual's table has split but no duplex. The row is now IC-705 only and the Transceiver sends
+  nothing on the other two. — `FullCivGroup1TransceiverTests.Duplex_IsIc705Only_RegressionForThe7300Family`
+- ☑ Duplex offset 0C/0D (705), split offset 1A 05 0046 (705) / 0034-0035 (MK2), tuning step 10, AGC time
+  1A 04, XFC 1C 02, RX ANT 12 00, 15 01/05/07, 16 32/58/65/66, 14 05 — bytes per the pages above.
+  — `FullCivGroup1CodecTests` (all), `FullCivGroup1TransceiverTests` (all)
+- ☑ The catalogs were regenerated with `type_catalog.py` from the committed two-tool raw; the only change is the
+  three split-offset items (now type `offset`). — `FullCivGroup1CodecTests.RadioMenu_SplitOffsetItems_…`
+- ◐ The coverage matrix listed TPF as 16 58; the references say TPF is 16 4F (the code was right) and 16 58 is
+  the SSB transmit bandwidth, which was missing. Matrix corrected.
+- ☐ IC-7300: its FM split offset format page (manual 19-10) has not been read, so items 0031/0032 stay hidden.
+  15 01/05/07 on the IC-7300 rest on Hamlib only (community).
+- Not covered: a real radio. The 2020 IC-705 booklet was used; the catalogs came from version 4b.
+
 ### 2026-12-20 — The picture-taking tool changed the owner's real settings (macOS)
 
 Found while checking the installed app on the owner's MacBook Pro: `--capture-shots` was run directly, outside

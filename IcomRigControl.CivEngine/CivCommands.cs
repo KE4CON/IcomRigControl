@@ -103,6 +103,34 @@ public static class CivCommands
     public const byte DuplexSimplex    = 0x10;
     public const byte DuplexMinus      = 0x11;
     public const byte DuplexPlus       = 0x12;
+    // The IC-7300 and IC-7300MK2 have NO duplex (DUP-/DUP+): their 0F reads only split
+    // OFF/ON (MK2 CI-V ref p.4; IC-7300 full manual §19). Repeater work on those radios
+    // uses split with the "FM SPLIT Offset" Set-menu items instead. Duplex is IC-705 only.
+
+    // Command 0C / 0D: read / send the duplex offset frequency (IC-705 only, CI-V ref
+    // p.3 + the "Duplex Offset frequency setting" diagram on p.16). 3 bytes, see BcdCodec.
+    public const byte ReadDuplexOffset = 0x0C;
+    public const byte SetDuplexOffset  = 0x0D;
+
+    // Command 12 00: receive antenna (RX ANT) on/off — IC-7300MK2 only (MK2 CI-V ref p.4).
+    public const byte RxAntenna        = 0x12;
+    public const byte RxAntennaSub     = 0x00;
+
+    // Command 15 status reads (705 CI-V ref p.4, MK2 p.5): 00=closed/off, 01=open/on.
+    public const byte MeterVariousSql  = 0x05; // squelch open, counting tone/DTCS squelch
+    public const byte MeterOvf         = 0x07; // OVF (overload) indicator shown
+
+    // Command 1A 04: the selected AGC time constant, 1 BCD byte 00-13
+    // (705 CI-V ref p.19, MK2 p.20 — the same table on both).
+    public const byte AgcTimeSub       = 0x04;
+
+    // Command 1C 02: XFC — monitor the transmit frequency (00=OFF, 01=ON). 705 ref p.15,
+    // MK2 ref p.4, IC-7300 full manual §19.
+    public const byte XfcSub           = 0x02;
+
+    // Command 14 05: Audio Peak Filter peak frequency, 0000=pitch-550 Hz, 0128=pitch,
+    // 0255=pitch+550 Hz (IC-7300MK2 only, MK2 CI-V ref p.5).
+    public const byte ApfPeak          = 0x05;
     // Command 16 (set/read function) sub-commands. Verified against the official
     // IC-705 CI-V Reference Guide (the function-settings command table).
     public const byte FuncPreamp       = 0x02; // 00=OFF,01=P.AMP1,02=P.AMP2 (VHF: 00/01)
@@ -120,6 +148,22 @@ public static class CivCommands
     public const byte FuncDtcs         = 0x4B; // DTCS (digital tone squelch) on/off (grounded 705 CI-V p.4)
     public const byte FuncTwinPeak     = 0x4F; // RTTY twin-peak filter on/off
     public const byte FuncDialLock     = 0x50; // dial lock on/off
+    // Function 16 32: Audio Peak Filter (IC-7300MK2 only, MK2 CI-V ref p.6):
+    // 00=OFF, 01=WIDE, 02=MID, 03=NAR.
+    public const byte FuncApf          = 0x32;
+    public const byte ApfOff           = 0x00;
+    public const byte ApfWide          = 0x01;
+    public const byte ApfMid           = 0x02;
+    public const byte ApfNarrow        = 0x03;
+    // Function 16 58: SSB transmit bandwidth 00=WIDE, 01=MID, 02=NAR (705 ref p.5,
+    // MK2 p.6, IC-7300 full manual §19).
+    public const byte FuncSsbTxBandwidth = 0x58;
+    public const byte TbwWide          = 0x00;
+    public const byte TbwMid           = 0x01;
+    public const byte TbwNarrow        = 0x02;
+    // Function 16 65 IP+ and 16 66 TX Inhibit (IC-7300MK2 only, MK2 CI-V ref p.6).
+    public const byte FuncIpPlus       = 0x65;
+    public const byte FuncTxInhibit    = 0x66;
     // RX-refinement enums (same subs on IC-7300/MK2/705 — grounded, not assumed).
     public const byte FuncFilterShape       = 0x56; // DSP IF filter type: 00=SHARP, 01=SOFT
     public const byte FilterShapeSharp      = 0x00;

@@ -172,6 +172,7 @@ public partial class RadioPanelViewModel : ViewModelBase
             Dispatcher.UIThread.Post(() => SetScopeRefLevelFromRadio(db));
 
         BuildControls();
+        BuildExtraControls();
         InitConsole();
 
         // Seed the span selector to the default 50 kHz full width (guarded so it

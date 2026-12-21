@@ -12,8 +12,7 @@ public static class DecodeLog
     public static string Save(string mode, string text)
     {
         string dir = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
-            "IcomRigControl", "Decoded");
+            AppPaths.DataFolder, "Decoded");
         Directory.CreateDirectory(dir);
 
         string file = Path.Combine(dir, $"{mode}_{DateTime.Now:yyyy-MM-dd_HHmmss}.txt");

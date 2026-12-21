@@ -43,8 +43,7 @@ public sealed class MasterScpStore
     public MasterScpStore(string? cachePath = null, Func<HttpClient>? httpFactory = null)
     {
         _cachePath = cachePath ?? Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
-            "IcomRigControl", "MASTER.SCP");
+            AppPaths.DataFolder, "MASTER.SCP");
         _httpFactory = httpFactory;
     }
 

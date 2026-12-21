@@ -70,7 +70,7 @@ public partial class App : Application
             // Dev-only screenshot harness: `--capture-shots <outdir>` renders app
             // windows to PNGs in demo mode, then exits. Not shipped behavior.
             var cmd = System.Environment.GetCommandLineArgs();
-            int ci = System.Array.IndexOf(cmd, "--capture-shots");
+            int ci = System.Array.IndexOf(cmd, Capture.ShotCapture.Argument);
             if (ci >= 0 && ci + 1 < cmd.Length)
             {
                 var outDir = cmd[ci + 1];

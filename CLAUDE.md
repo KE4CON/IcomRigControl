@@ -125,7 +125,9 @@ and regenerate.
   (AUTO / PHOTO; `docs/internal/SCREENSHOT_SHOTLIST.md` is generated from it). `python docs/screenshots/capture.py`
   runs the in-app harness (`--capture-shots`, `IcomRigControl.UI/Capture/ShotCapture.cs`, demo mode) and copies
   each window's PNG to every picture that shows it. LINUX ONLY (WSL works): HOME/XDG point at a throw-away
-  folder so no picture can contain the owner's logs or settings. The two labeled dashboard figures
+  folder so no picture can contain the owner's logs or settings. The harness also moves every folder to a
+  throw-away one itself (`AppPaths.RedirectTo`) and refuses to run otherwise; so only `AppPaths` may ask the
+  operating system for a personal folder (`AppPathsTests` fails the build if another class does). The two labeled dashboard figures
   (`annotate_dashboard.py`) are kept until their callout positions are re-measured. A PR that changes a window
   re-runs capture.py; a new window gets a harness entry and a shot-list row.
 - **Web manual (standard 1.3.0/1.3.1):** `docs/build_reader.py` and `.github/workflows/pages.yml` are the

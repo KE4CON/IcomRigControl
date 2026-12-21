@@ -2,6 +2,7 @@
 using System;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
+using IcomRigControl.Services;
 
 namespace IcomRigControl.UI;
 
@@ -34,6 +35,27 @@ sealed class Program
             // entirely — intended for running on a Pi next to the radio with
             // no display attached, serving CivTcpServer to remote clients.
             HeadlessServer.RunAsync(args).GetAwaiter().GetResult();
+            return;
+        }
+
+        // Developer-only picture-taking tool. It opens every window and flips settings such as
+        // Receive-Only, so it must never run on the operator's own files or radio: move every folder to a
+        // new throw-away one BEFORE anything is loaded, and do not start at all if that fails.
+        int shots = Array.IndexOf(args, Capture.ShotCapture.Argument);
+        if (shots >= 0)
+        {
+            if (shots + 1 >= args.Length)
+            {
+                Console.Error.WriteLine($"Usage: {Capture.ShotCapture.Argument} <folder for the pictures>");
+                Environment.ExitCode = 2;
+                return;
+            }
+            string throwaway = System.IO.Directory.CreateTempSubdirectory("irc-shots-").FullName;
+            using (AppPaths.RedirectTo(throwaway))
+                BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+            // Left behind only if a log file is still open; it holds demo data, nothing of the operator's.
+            try { System.IO.Directory.Delete(throwaway, recursive: true); }
+            catch (Exception ex) { Console.Error.WriteLine($"Could not delete {throwaway}: {ex.Message}"); }
             return;
         }
 

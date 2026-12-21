@@ -76,8 +76,7 @@ public partial class SstvReceiveViewModel : ViewModelBase, IAsyncDisposable
         try
         {
             string dir = Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
-                "IcomRigControl", "SSTV");
+                AppPaths.DataFolder, "SSTV");
             Directory.CreateDirectory(dir);
             string file = Path.Combine(dir, $"SSTV_{ModeName.Replace(' ', '_')}_{DateTime.Now:yyyy-MM-dd_HHmmss}.png");
             using var bmp = SstvImageLoader.ToPreviewBitmap(_lastImage);

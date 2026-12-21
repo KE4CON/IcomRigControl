@@ -66,8 +66,7 @@ public partial class VoiceKeyerViewModel : ObservableObject, IDisposable
         _keyer = new VoiceKeyer(transceiver, audioPlayer, AudioDevices.CreateCapture);
 
         _storageDir = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
-            "IcomRigControl", "VoiceKeyer");
+            AppPaths.DataFolder, "VoiceKeyer");
 
         var settings = settingsService.Load();
         _selectedCaptureDevice = settings.VoiceKeyerCaptureDevice ?? "";

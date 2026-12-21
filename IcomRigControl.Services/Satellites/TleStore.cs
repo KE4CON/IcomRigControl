@@ -37,8 +37,7 @@ public sealed class TleStore
     public TleStore(string? cachePath = null, Func<HttpClient>? httpFactory = null)
     {
         _cachePath = cachePath ?? Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
-            "IcomRigControl", "tle", "amateur.tle");
+            AppPaths.DataFolder, "tle", "amateur.tle");
         _httpFactory = httpFactory;
     }
 

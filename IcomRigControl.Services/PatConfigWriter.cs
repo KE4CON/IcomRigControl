@@ -220,14 +220,14 @@ public static class PatConfigWriter
         {
             if (OperatingSystem.IsWindows())
             {
-                string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+                string local = AppPaths.LocalAppDataFolder;
                 return Path.Combine(local, "pat", "config.json");
             }
-            string home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            string home = AppPaths.HomeFolder;
             if (OperatingSystem.IsMacOS())
                 return Path.Combine(home, "Library", "Application Support", "pat", "config.json");
             // Linux / Pi: honor XDG_CONFIG_HOME, else ~/.config.
-            string xdg = Environment.GetEnvironmentVariable("XDG_CONFIG_HOME") ?? "";
+            string xdg = AppPaths.IsRedirected ? "" : Environment.GetEnvironmentVariable("XDG_CONFIG_HOME") ?? "";
             string configHome = string.IsNullOrWhiteSpace(xdg) ? Path.Combine(home, ".config") : xdg;
             return Path.Combine(configHome, "pat", "config.json");
         }

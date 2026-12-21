@@ -23,8 +23,7 @@ public class WhisperModelStore
     public WhisperModelStore(string? directory = null)
     {
         _dir = directory ?? Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
-            "IcomRigControl", "models");
+            AppPaths.DataFolder, "models");
     }
 
     /// The folder the model lives in (shown in the UI so the operator can drop a

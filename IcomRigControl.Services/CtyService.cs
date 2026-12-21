@@ -43,8 +43,7 @@ public sealed class CtyService
     public CtyService(string? cachePath = null, Func<HttpClient>? httpFactory = null)
     {
         _cachePath = cachePath ?? Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
-            "IcomRigControl", "cty.dat");
+            AppPaths.DataFolder, "cty.dat");
         _httpFactory = httpFactory;
     }
 

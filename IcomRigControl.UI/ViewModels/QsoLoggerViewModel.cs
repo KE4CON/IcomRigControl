@@ -363,8 +363,7 @@ public partial class QsoLoggerViewModel : ViewModelBase
         try
         {
             var path = System.IO.Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
-                "IcomRigControl", "Logs", $"export_{DateTime.Now:yyyyMMdd_HHmmss}.adi");
+                AppPaths.DataFolder, "Logs", $"export_{DateTime.Now:yyyyMMdd_HHmmss}.adi");
 
             _qsoLogger.ExportToAdif(path);
             LogStatus = $"Exported to {System.IO.Path.GetFileName(path)}.";
@@ -829,8 +828,7 @@ public partial class QsoLoggerViewModel : ViewModelBase
             string text = CabrilloWriter.Generate(info, qsos);
 
             var dir = System.IO.Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
-                "IcomRigControl", "Logs");
+                AppPaths.DataFolder, "Logs");
             System.IO.Directory.CreateDirectory(dir);
             string idPart = CabrilloWriter.SanitizeContestId(info.ContestId);
             if (string.IsNullOrEmpty(idPart)) idPart = "LOG";

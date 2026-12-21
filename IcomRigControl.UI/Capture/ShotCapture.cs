@@ -9,6 +9,7 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using IcomRigControl.Services;
 using IcomRigControl.UI.ViewModels;
 using IcomRigControl.UI.Views;
 
@@ -18,11 +19,15 @@ namespace IcomRigControl.UI.Capture;
 /// Dev-only screenshot harness (not shipped behavior). Enabled by the
 /// <c>--capture-shots &lt;outdir&gt;</c> command-line argument. Opens every app
 /// window in demo mode via its existing Open* command (fully wired, demo data)
+/// (on a throw-away folder, never the operator's own settings or logs: <see cref="AppPaths.RedirectTo"/>)
 /// and renders each to a PNG with Avalonia's RenderTargetBitmap — no desktop
 /// screen-capture needed, so it is repeatable whenever the UI changes.
 /// </summary>
 public static class ShotCapture
 {
+    /// <summary>The command-line argument that starts this tool, followed by the folder for the pictures.</summary>
+    public const string Argument = "--capture-shots";
+
     // Each tool window's Open* command (property name without the "Command"
     // suffix). The main window is rendered separately.
     private static readonly string[] Commands =
@@ -48,6 +53,9 @@ public static class ShotCapture
         try
         {
             Directory.CreateDirectory(outDir);
+            // Second lock on the door (Program.Main is the first): this tool changes settings as it goes.
+            if (!AppPaths.IsRedirected)
+                throw new InvalidOperationException("Refusing to run on the operator's own settings and logs.");
             var main = desktop.MainWindow!;
 
             // Give the demo a moment to produce a real waveform and let the scope size

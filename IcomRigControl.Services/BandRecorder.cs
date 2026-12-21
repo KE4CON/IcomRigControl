@@ -35,9 +35,9 @@ public sealed class BandRecorder : IQsoAudioSource, IDisposable
     public int QsoClipSeconds { get; set; } = 60;
 
     public static string RecordingsDir => Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "IcomRigControl", "Recordings");
+        AppPaths.DataFolder, "Recordings");
     public static string QsoAudioDir => Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "IcomRigControl", "QsoAudio");
+        AppPaths.DataFolder, "QsoAudio");
 
     public BandRecorder(IAudioCapture capture, int captureRateHz = 44100, int storeRateHz = 11025,
         int rollingSeconds = 60)

@@ -6,6 +6,10 @@ in, so it can always be traced back in the git history.
 
 ---
 
+## 2026-12-21
+
+- **The main window now names its layout (PR #195).** With a light theme the Console layout keeps the same colors as Classic, so it was hard to tell the switch had happened. A box to the right of the **SWR** button, under the menu bar, now says **View: Classic**, **View: Light Console** or **View: Dark Console** (Dark mode or the Night style). It updates when you save Settings, and clicking it opens Settings.
+
 ## 2026-12-20
 
 - **The picture-taking tool can no longer touch your settings (PR #194).** The developer-only command that photographs every window for the manuals (`--capture-shots`) used your real settings. It switches Receive-Only (TX Inhibit) on partway through, so when it was closed early on 2026-12-20 it left TX Inhibit switched on in the owner's settings (put back the same evening). It would also have used the saved connection, so with a radio set up it could have connected to it. The tool now runs entirely in its own throw-away folder, always starts in Demo mode, and refuses to run otherwise. Normal use of the program is unchanged.

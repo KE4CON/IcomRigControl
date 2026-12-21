@@ -204,6 +204,18 @@
                         Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}"
                         Padding="12,5" FontWeight="Bold" VerticalAlignment="Center"
                         ToolTip.Tip="Open Antenna Tuning (SWR): fast SWR while you tune a screwdriver or loop antenna, with graphs, a best-SWR marker, a tone and an SWR sweep."/>
+                <!-- Names the view on screen (Classic / Light Console / Dark Console) so a layout switch is
+                     never in doubt (Jim, 2026-12-21). Clicking it opens Settings, where the layout is chosen.
+                     MainLayoutNameTests checks it is here. -->
+                <Button x:Name="LayoutNameChip" Command="{Binding OpenSettingsCommand}"
+                        Background="{DynamicResource ThemeLcd}" BorderBrush="{DynamicResource ThemeAccent}"
+                        BorderThickness="1" Padding="10,5" VerticalAlignment="Center"
+                        ToolTip.Tip="The main-window view you are using. To change it, open Settings > Appearance > Main window layout (Classic or Console); Light or Dark comes from Mode.">
+                    <TextBlock Foreground="{DynamicResource ThemeAccentText}" FontWeight="Bold">
+                        <Run Text="View:"/>
+                        <Run Text="{Binding LayoutName}"/>
+                    </TextBlock>
+                </Button>
             </StackPanel>
             <StackPanel Grid.Column="1" Spacing="4" HorizontalAlignment="Right">
                 <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right">

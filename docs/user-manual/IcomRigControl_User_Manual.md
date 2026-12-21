@@ -115,7 +115,7 @@ With the introductions done, the next chapter gives you a guided tour of the das
 
 ## The Dashboard at a Glance
 
-> **There is a second layout.** — This chapter describes the **Classic front panel**, the layout a fresh install uses. If you prefer a station-console look, with a big frequency display, bar meters, a large main dial, band and mode buttons and a strip of level knobs, set **Settings → Appearance → Main window layout** to **Console**. The next chapter, The Console Layout, walks through it.
+> **There is a second layout.** — This chapter describes the **Classic front panel**, the layout a fresh install uses. If you prefer a station-console look, with a big frequency display, bar meters, a large main dial, band and mode buttons and a strip of level knobs, set **Settings → Appearance → Main window layout** to **Console**. The next chapter, The Console Layout, walks through it. The **View** box to the right of the **📈 SWR** button, under the menu bar, always names the layout on the screen: **View: Classic**, **View: Light Console** or **View: Dark Console**.
 
 When IcomRigControl opens, you land on the **dashboard** — the main screen, styled like a transceiver's front panel. Unlike an ordinary scrolling form, it is arranged in fixed rows so the parts you watch while operating — the frequency, the waterfall, and the meters — are always on screen. The **waterfall is the hero**: it is given every spare pixel, and the radio's knobs and switches live in a drawer at the bottom that you can collapse to let the waterfall grow even larger.
 
@@ -444,7 +444,9 @@ IcomRigControl has two layouts for its main window. They control the same radio 
 | 1 | Click **TOOLS & SETUP** in the menu bar, then **Settings**. | The Settings window opens. |
 | 2 | In the **Appearance** section near the top, click the **Main window layout** box. | A list with **Classic front panel** and **Console (big display, meters, dial and knobs)**. |
 | 3 | Click **Console (big display, meters, dial and knobs)**. | The box shows your choice. |
-| 4 | Click **Save Settings** at the bottom of the Settings window, then close it. | The main window changes to the console right away. No restart is needed. |
+| 4 | Click **Save Settings** at the bottom of the Settings window, then close it. | The main window changes to the console right away. No restart is needed. The box to the right of the **SWR** button, under the menu bar, now says **View: Light Console** or **View: Dark Console**. |
+
+> **The View box always tells you which layout you have.** — Under the menu bar, to the right of the **SWR** button, a box names the view on the screen: **View: Classic**, **View: Light Console** (Console with **Mode** set to **Light**) or **View: Dark Console** (Console with **Mode** set to **Dark**, or the **Night (red)** style). With a light theme the two layouts share the same colors, so this box is the quickest way to check. Click the box to open the Settings window, where you can change the layout.
 
 > **Nothing about the radio changes.** — Switching layouts only changes what you see. Your frequency, mode, log, settings and the connection to the radio are not touched, and the menu bar, the clock and the warning banners at the top of the window are the same in both layouts.
 
@@ -574,7 +576,7 @@ The console uses your theme's colors, like every other window. For a dark statio
 
 ## Troubleshooting
 
-- **"I changed the layout but nothing happened."** The change applies when you click **Save Settings**. Make sure you saved, then close the Settings window.
+- **"I changed the layout but nothing happened."** The change applies when you click **Save Settings**. Make sure you saved, then close the Settings window. Look at the **View** box to the right of the **SWR** button: it names the layout on the screen. With a light theme the console keeps the same light colors as Classic, so the arrangement changes but the colors do not; set **Mode** to **Dark** if you want the console to look different at a glance.
 - **"The waterfall is very short."** Close the knob strip with **Knobs & switches**, make the window taller, or switch back to the Classic layout, which gives the waterfall the most room.
 - **"I can't find a button that was in the Classic drawer."** Look under **More controls**. Everything in the Classic panel is in the console too; the station items (the activity log and APRS beacon) are at the end of More controls.
 - **"A knob won't move."** Press on the knob itself and drag up or down; dragging around it like the main dial does not work for the small knobs. You can also roll the mouse wheel over it.

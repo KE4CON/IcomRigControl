@@ -87,6 +87,8 @@ public static class ShotCapture
             try
             {
                 vm.UseConsoleLayout = true;
+                vm.LayoutName = MainLayoutName.Describe("Console", null,
+                    Application.Current?.ActualThemeVariant == Avalonia.Styling.ThemeVariant.Dark ? "Dark" : "Light");
                 await Task.Delay(1500); Dispatcher.UIThread.RunJobs();
                 FillWaterfall(main, vm);
                 await CaptureAsync(main, Path.Combine(outDir, "MainWindow_Console.png"), log);
@@ -96,6 +98,7 @@ public static class ShotCapture
                 await CaptureAsync(main, Path.Combine(outDir, "MainWindow_Console_More.png"), log);
                 vm.Panel.ConsoleMoreExpanded = false;
                 vm.UseConsoleLayout = false;
+                vm.LayoutName = MainLayoutName.Classic;
                 await Task.Delay(500); Dispatcher.UIThread.RunJobs();
             }
             catch (Exception ex) { log.AppendLine("console shot: " + ex.Message); }

@@ -41,6 +41,13 @@ public class ActivityLoggerTests
         Directory.Delete(tempDir, true);
     }
 
+    private static string[] ReadLinesWhileWriting(string path)
+    {
+        using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+        using var reader = new StreamReader(stream);
+        return reader.ReadToEnd().Split(new[] { "\r\n", "\n" }, StringSplitOptions.RemoveEmptyEntries);
+    }
+
     [Fact]
     public async Task MeterUpdated_WhileLogging_AppendsRow()
     {
@@ -67,7 +74,9 @@ public class ActivityLoggerTests
         while (DateTime.UtcNow < deadline)
         {
             await Task.Delay(50);
-            lines = await File.ReadAllLinesAsync(logger.CurrentFilePath!);
+            // Read with FileShare.ReadWrite: the logger may be appending at this moment, and on Windows a
+            // plain read (FileShare.Read) is refused while another handle has write access (CI, 2026-12-21).
+            lines = ReadLinesWhileWriting(logger.CurrentFilePath!);
             if (lines.Length > 1) break;
         }
 

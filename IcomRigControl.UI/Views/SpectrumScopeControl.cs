@@ -241,7 +241,13 @@ public sealed class SpectrumScopeControl : Control
 
         // ── Waterfall band ──
         if (_bitmap != null)
-            ctx.DrawImage(_bitmap, new Rect(0, wfTop, w, wfH));
+        {
+            // Nearest-neighbour scaling: each of the radio's 475 scope points stays a hard-edged
+            // column, as on the radio's own screen. The default (smoothing) blends neighbouring
+            // columns together and makes the waterfall look soft.
+            using (ctx.PushRenderOptions(new RenderOptions { BitmapInterpolationMode = BitmapInterpolationMode.None }))
+                ctx.DrawImage(_bitmap, new Rect(0, wfTop, w, wfH));
+        }
         else
             ctx.FillRectangle(WaterfallBacking, new Rect(0, wfTop, w, wfH));
 

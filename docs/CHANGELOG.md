@@ -6,6 +6,10 @@ in, so it can always be traced back in the git history.
 
 ---
 
+## 2026-12-20
+
+- **Sharper waterfall.** The waterfall is made of the radio's 475 scope points, stretched to the width of the window. It used to be smoothed while being stretched, which blended neighbouring columns and made signals look soft. It is now drawn with hard-edged columns, like the radio's own screen, on the main window and in the Band DVR replay. A test keeps it that way.
+
 ## 2026-12-19 — Engineering foundation
 
 - Align Codex and Claude with the Full tier. Record review gaps and the proposed recovery exercise in the findings ledger. No runtime changes.

@@ -92,6 +92,18 @@ meter that looks wrong, write the **raw count vs. what it should be** so we can 
 - [ ] **ALC stays read-only** — there is no ALC "knob" (correct — ALC is a meter).
 - [ ] **Passband graphic** — the live receive-filter picture tracks PBT/width changes.
 
+### 5a. Console layout (Settings > Appearance > Main window layout = Console)
+
+- [ ] **Switching** — choosing Console and clicking Save Settings changes the main window at once; choosing Classic front panel changes it back. Repeat a few times: the scope keeps running, no second copy appears.
+- [ ] **Bar meters** — S-meter matches the radio's own meter on receive; PO / SWR / ALC / Vd / Id each match on transmit into a dummy load. IC-705: power bar ends at 10 W, Id at 4 A; IC-7300 / MK2: 100 W, 25 A. ✎
+- [ ] **Main dial** — drag clockwise tunes up, counter-clockwise down; mouse wheel and arrow keys tune one step; the 10 Hz / 100 Hz / 1 kHz step buttons light correctly.
+- [ ] **Band and mode rows** — the band you are in and the current mode light up, and follow when you tune or change mode on the radio. IC-705: 2m, 70cm and DV are there; the 7300s do not show them.
+- [ ] **Knobs** — each RX and TX knob moves the radio's level (drag, wheel, arrow keys), and follows when you turn the radio's own knob. ✎
+- [ ] **Switches** — stepped settings and on/off switches act as in the Classic drawer.
+- [ ] **Transmit column** — PTT keys and lights red; ATU, TUNE, Power on/off, TX Inhibit, SWR window and Calibrate drive work; SWR turns amber at 2:1 and red at 3:1.
+- [ ] **More controls** — scan, DUP, band stacking, FM tones, scope trace color / fixed edges, activity log and beacon all work; opening it closes the knob strip.
+- [ ] **Smaller screens** — on the laptop's own screen the waterfall stays usable; note the smallest window size that still works.
+
 ## 6. Radio Menu (CI-V `1A 05` Set-menu mirror)
 
 The per-radio catalogs were two-tool extracted, image-verified, and cross-checked against Hamlib.

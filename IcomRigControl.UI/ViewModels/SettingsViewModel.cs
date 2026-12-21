@@ -43,6 +43,14 @@ public partial class SettingsViewModel : ViewModelBase
     [ObservableProperty]
     private string _selectedAccentColor = "Amber";
 
+    // Main-window layout (AppSettings.MainLayout): shown as friendly labels.
+    public const string ClassicLayoutLabel = "Classic front panel";
+    public const string ConsoleLayoutLabel = "Console (big display, meters, dial and knobs)";
+    public List<string> AvailableMainLayouts { get; } = new() { ClassicLayoutLabel, ConsoleLayoutLabel };
+
+    [ObservableProperty]
+    private string _selectedMainLayout = ClassicLayoutLabel;
+
     // Custom LIGHT-mode page background, chosen from the color wheel below. When
     // the toggle is off the style's own light background (warm sand for Soft) is
     // used. Only meaningful in Light mode; Dark mode and the Night style ignore it.
@@ -289,6 +297,8 @@ public partial class SettingsViewModel : ViewModelBase
         SelectedThemeMode = string.Equals(settings.ThemeMode, "Dark", StringComparison.OrdinalIgnoreCase) ? "Dark" : "Light";
         SelectedThemeStyle = StyleLabelFromKey(settings.ThemeStyle);
         SelectedAccentColor = AvailableAccentColors.Contains(settings.AccentColor) ? settings.AccentColor : "Amber";
+        SelectedMainLayout = string.Equals(settings.MainLayout, "Console", StringComparison.OrdinalIgnoreCase)
+            ? ConsoleLayoutLabel : ClassicLayoutLabel;
 
         UseCustomLightBackground = !string.IsNullOrWhiteSpace(settings.CustomLightBackground)
             && ThemeManager.IsValidColor(settings.CustomLightBackground);
@@ -391,6 +401,7 @@ public partial class SettingsViewModel : ViewModelBase
             settings.ThemeMode = SelectedThemeMode;
             settings.ThemeStyle = StyleKeyFromLabel(SelectedThemeStyle);
             settings.AccentColor = SelectedAccentColor;
+            settings.MainLayout = SelectedMainLayout == ConsoleLayoutLabel ? "Console" : "Classic";
             settings.CustomLightBackground = UseCustomLightBackground
                 ? $"#{CustomLightBackgroundColor.R:X2}{CustomLightBackgroundColor.G:X2}{CustomLightBackgroundColor.B:X2}"
                 : "";

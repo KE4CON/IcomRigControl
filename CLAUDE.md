@@ -436,6 +436,14 @@ Headline of every entry in the history, in its original order:
 - macOS HOMEBREW FALLBACK NOTE 2026-12-08: prompted by a ham-group thread (relayed by the user) noting …
 
 **Owner-requested after the halt**
+- CONSOLE LAYOUT (second main-window layout) — IMPLEMENTED 2026-12-20 (Jim asked for a station-console look
+  like a screenshot of another program, "similar but our own, never a copy"; he chose to keep Classic as the
+  default and add Console as a choice). Settings > Appearance > Main window layout (AppSettings.MainLayout,
+  "Classic"/"Console", applied live by MainWindow's PanelHost). ConsolePanelView drives the SAME
+  RadioPanelViewModel as RadioPanelView; new controls BarMeterControl, RotaryKnobControl, TuningDialControl;
+  RigModel MeterBars gives the bar scales (705: 10 W / 4 A; 7300 family: 100 W / 25 A; Vd 16 V). The Console
+  "More controls" section duplicates the Classic drawer's less-used panels: a change to one must be made in both.
+  User Manual ch.1025. Waterfall drawn without smoothing (PR #192).
 - ANTENNA TUNING (SWR) window — IMPLEMENTED 2026-12-19 (Jim asked for it to tune a screwdriver antenna and a
   Chameleon F-Loop; fast Po+SWR poll, lag fix for every meter, best-SWR marker, SWR-vs-time and SWR-vs-frequency
   graphs, tuning tone, capped tune carrier, analyzer-style sweep; 50 tests; User Manual ch.2022).

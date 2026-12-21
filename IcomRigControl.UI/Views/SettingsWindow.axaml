@@ -45,6 +45,11 @@
                 <ComboBox ItemsSource="{Binding AvailableThemeModes}"
                           SelectedItem="{Binding SelectedThemeMode}"
                           HorizontalAlignment="Stretch"/>
+                <TextBlock Text="Main window layout" Foreground="{DynamicResource ThemeSubtext}" FontSize="11" Margin="0,8,0,0"/>
+                <ComboBox ItemsSource="{Binding AvailableMainLayouts}"
+                          SelectedItem="{Binding SelectedMainLayout}"
+                          HorizontalAlignment="Stretch"
+                          ToolTip.Tip="Classic: the front panel with a drawer of radio controls. Console: a big frequency display, bar meters and a main dial across the top, band and mode buttons, and a strip of level knobs. Both have every control; the change applies when you save."/>
                 <TextBlock Text="Accent Color" Foreground="{DynamicResource ThemeSubtext}" FontSize="11" Margin="0,8,0,0"/>
                 <ComboBox ItemsSource="{Binding AvailableAccentColors}"
                           SelectedItem="{Binding SelectedAccentColor}"

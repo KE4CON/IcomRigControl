@@ -105,6 +105,11 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     [ObservableProperty]
     private bool _transmitInhibited;
 
+    /// True when Settings > Appearance > Main window layout is "Console"; MainWindow then shows
+    /// ConsolePanelView instead of the Classic RadioPanelView (both drive the same Panel).
+    [ObservableProperty]
+    private bool _useConsoleLayout;
+
     public MainWindowViewModel()
     {
         var docsFolder = AppPaths.DataFolder;
@@ -382,6 +387,9 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     private void ApplySettings(AppSettings settings)
     {
         _currentSettings = settings;
+
+        // Main-window layout (Classic / Console): MainWindow swaps the panel view when this changes.
+        UseConsoleLayout = string.Equals(settings.MainLayout, "Console", StringComparison.OrdinalIgnoreCase);
 
         // Voice announcements: re-apply the flags whenever settings change.
         _voice.Configure(settings.VoiceEnabled, settings.VoiceAnnounceFrequency,
@@ -1257,4 +1265,4 @@ public record WaterfallAxisLabelViewModel(string Text);
 
 /// A selectable spectrum-scope span: the full display width in Hz plus a display
 /// label (e.g. 50000 -> "50 kHz").
-public record ScopeSpanOption(long Hz, string Label);
+public record ScopeSpanOption(long Hz, string Label);

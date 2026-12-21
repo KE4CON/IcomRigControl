@@ -256,6 +256,8 @@
         <!-- Row 2: the per-radio front panel (VFO head, waterfall hero, meters, and the
              collapsible radio-control drawer). Extracted to its own control so it can be
              shown once per radio, side-by-side (Wave 6c). -->
-        <views:RadioPanelView Grid.Row="2" DataContext="{Binding Panel}"/>
+        <!-- MainWindow.axaml.cs puts the Classic RadioPanelView or the ConsolePanelView here,
+             following Settings > Appearance > Main window layout (MainWindowViewModel.UseConsoleLayout). -->
+        <ContentControl Grid.Row="2" x:Name="PanelHost"/>
     </Grid>
 </Window>

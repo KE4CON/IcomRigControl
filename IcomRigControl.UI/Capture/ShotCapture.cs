@@ -75,6 +75,23 @@ public static class ShotCapture
             }
             catch (Exception ex) { log.AppendLine("inhibited shot: " + ex.Message); }
 
+            // The Console layout (Settings > Appearance > Main window layout), then back to Classic.
+            try
+            {
+                vm.UseConsoleLayout = true;
+                await Task.Delay(1500); Dispatcher.UIThread.RunJobs();
+                FillWaterfall(main, vm);
+                await CaptureAsync(main, Path.Combine(outDir, "MainWindow_Console.png"), log);
+                vm.Panel.ConsoleMoreExpanded = true;
+                await Task.Delay(500); Dispatcher.UIThread.RunJobs();
+                FillWaterfall(main, vm); // the waterfall shrank, so its picture starts empty again
+                await CaptureAsync(main, Path.Combine(outDir, "MainWindow_Console_More.png"), log);
+                vm.Panel.ConsoleMoreExpanded = false;
+                vm.UseConsoleLayout = false;
+                await Task.Delay(500); Dispatcher.UIThread.RunJobs();
+            }
+            catch (Exception ex) { log.AppendLine("console shot: " + ex.Message); }
+
             foreach (var cmdName in Commands)
             {
                 try

@@ -546,6 +546,8 @@ The strip at the bottom holds a round knob for every level the Classic layout's 
 | Turn a knob down | Press on it and drag **down** (or to the left). |
 | Make a small change | Point at the knob and roll the mouse wheel, or click the knob and press the arrow keys. Each step is one fiftieth of the knob's range. |
 
+Over a knob the mouse pointer stays the ordinary small arrow, so it does not cover the knob while you drag or roll the wheel, and you can watch the colored arc and the value under the knob as they change.
+
 The knobs send to the radio as you turn them, and they also follow the radio: if you turn a knob on the radio itself, the one on the screen moves to match.
 
 On the right of the strip are the **switches**. The top buttons step through a setting each time you click them: **Preamp**, **AGC** (Automatic Gain Control), **Filter**, **BK-IN** (break-in), **Filter shape** and **Notch width**. Below them are the on/off switches: NB, NR, ANF (automatic notch), Notch, COMP, MONI (monitor), VOX, TPF, Dial lock, Tone, TSQL, DTCS, ATT 20dB and Split. A switch is lit while it is on.

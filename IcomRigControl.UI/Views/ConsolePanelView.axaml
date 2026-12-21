@@ -1,0 +1,677 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:sys="using:System"
+             xmlns:vm="using:IcomRigControl.UI.ViewModels"
+             xmlns:views="using:IcomRigControl.UI.Views"
+             xmlns:rig="using:IcomRigControl.RigModel"
+             mc:Ignorable="d" d:DesignWidth="1400" d:DesignHeight="800"
+             x:Class="IcomRigControl.UI.Views.ConsolePanelView"
+             x:DataType="vm:RadioPanelViewModel">
+
+    <!-- The CONSOLE layout (Settings > Appearance > Main window layout): the same radio panel as the
+         Classic front panel (same view-model, same commands), arranged as a dark station console:
+         a big frequency display, bar meters and the main tuning dial across the top; the scope and
+         waterfall with a transmit column beside it; band and mode rows; then a strip of level knobs
+         and switches, and a "More controls" section with everything else the Classic panel has.
+         Every color is a theme brush, so it follows the chosen theme and accent. -->
+    <UserControl.Styles>
+        <Style Selector="TextBlock.cap">
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="LetterSpacing" Value="1.2"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeMuted}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <!-- Console keys: plain buttons that light in the accent color while "active". -->
+        <Style Selector="Button.ck">
+            <Setter Property="Background" Value="{DynamicResource ThemeButton}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeButtonText}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeButtonBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="{DynamicResource ThemeButtonRadius}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="6,4"/>
+            <Setter Property="MinHeight" Value="30"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Button.ck:pointerover /template/ ContentPresenter">
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="Background" Value="{DynamicResource ThemeButton}"/>
+            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeButtonText}"/>
+        </Style>
+        <Style Selector="Button.ck.active /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
+        </Style>
+        <Style Selector="Button.ck.danger">
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeDanger}"/>
+            <Setter Property="BorderThickness" Value="2"/>
+        </Style>
+        <Style Selector="Button.ck.danger:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeDanger}"/>
+            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnDanger}"/>
+        </Style>
+        <Style Selector="Button.ck.danger.active /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeDanger}"/>
+            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnDanger}"/>
+        </Style>
+
+        <!-- Console switches: on/off ToggleButtons (all three selectors, per the standard). -->
+        <Style Selector="ToggleButton.cs">
+            <Setter Property="Background" Value="{DynamicResource ThemeButton}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeButtonText}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeButtonBorder}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="{DynamicResource ThemeButtonRadius}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="6,4"/>
+            <Setter Property="MinHeight" Value="30"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="ToggleButton.cs:checked /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
+        </Style>
+        <Style Selector="ToggleButton.cs:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeButton}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeButtonText}"/>
+        </Style>
+        <Style Selector="ToggleButton.cs:checked:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
+        </Style>
+        <Style Selector="ToggleButton.cs.danger:checked /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeDanger}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeDanger}"/>
+            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnDanger}"/>
+        </Style>
+        <Style Selector="ToggleButton.cs.danger:checked:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeDanger}"/>
+            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnDanger}"/>
+        </Style>
+
+        <!-- Level knobs -->
+        <Style Selector="views|RotaryKnobControl">
+            <Setter Property="Width" Value="36"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="FaceBrush" Value="{DynamicResource ThemeButton}"/>
+            <Setter Property="RimBrush" Value="{DynamicResource ThemeButtonBorder}"/>
+            <Setter Property="AccentBrush" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="PointerBrush" Value="{DynamicResource ThemeAccentText}"/>
+        </Style>
+        <Style Selector="views|BarMeterControl">
+            <Setter Property="OnBrush" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="HotBrush" Value="{DynamicResource ThemeDanger}"/>
+            <Setter Property="OffBrush" Value="{DynamicResource ThemeButton}"/>
+        </Style>
+
+        <!-- SWR reading in the transmit column: amber at 2:1, red at 3:1 (same thresholds as Classic). -->
+        <Style Selector="TextBlock.swr.swrWarn">
+            <Setter Property="Foreground" Value="{DynamicResource ThemeWarning}"/>
+        </Style>
+        <Style Selector="TextBlock.swr.swrDanger">
+            <Setter Property="Foreground" Value="{DynamicResource ThemeDanger}"/>
+        </Style>
+    </UserControl.Styles>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*" MinHeight="170"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ═══ Row 0: frequency display · meters · main dial ═══ -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,10,360,10,290" Margin="0,0,0,10">
+
+            <!-- Frequency display -->
+            <Border Grid.Column="0" Background="{DynamicResource ThemeLcd}" BorderBrush="{DynamicResource ThemePanelBorder}"
+                    BorderThickness="1" CornerRadius="{DynamicResource ThemeRadius}" Padding="16,10">
+                <StackPanel Spacing="6">
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" Spacing="8">
+                            <Border Background="{DynamicResource ThemeAccent}" CornerRadius="4" Padding="8,2">
+                                <TextBlock Text="{Binding RadioModelName}" Foreground="{DynamicResource ThemeOnAccent}"
+                                           FontWeight="Bold" FontSize="13"
+                                           ToolTip.Tip="The radio model this program is set up for. Change it in Settings (takes effect on restart)."/>
+                            </Border>
+                            <Border CornerRadius="4" Padding="6,1" VerticalAlignment="Center"
+                                    Background="{DynamicResource ThemeDanger}" IsVisible="{Binding PttActive}">
+                                <TextBlock Text="TX" Foreground="{DynamicResource ThemeOnDanger}" FontWeight="Bold" FontSize="12"/>
+                            </Border>
+                            <TextBlock Text="{Binding StatusMessage}" Foreground="{DynamicResource ThemeMuted}" FontSize="12"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right">
+                            <TextBox Text="{Binding FrequencyInput}" Width="130" PlaceholderText="Type MHz, Enter"
+                                     FontFamily="{DynamicResource ThemeFreqFont}"
+                                     ToolTip.Tip="Type a frequency in megahertz (for example 14.074) and press Enter. kHz (14074) and Hz (14074000) work too.">
+                                <TextBox.KeyBindings>
+                                    <KeyBinding Gesture="Enter" Command="{Binding SetFrequencyCommand}"/>
+                                </TextBox.KeyBindings>
+                            </TextBox>
+                            <Button Classes="ck" Content="Set" Command="{Binding SetFrequencyCommand}" MinWidth="44"
+                                    HorizontalAlignment="Left"/>
+                        </StackPanel>
+                    </DockPanel>
+
+                    <TextBlock Text="{Binding FrequencyDisplay}" FontSize="58" FontWeight="SemiBold"
+                               Foreground="{DynamicResource ThemeFreq}" FontFamily="{DynamicResource ThemeFreqFont}"
+                               Margin="0,-4,0,-4"/>
+
+                    <!-- Mode and the stepped settings (preamp, AGC, filter…) as small chips -->
+                    <WrapPanel Orientation="Horizontal">
+                        <Border BorderBrush="{DynamicResource ThemeAccent}" BorderThickness="1" CornerRadius="4"
+                                Padding="8,2" Margin="0,0,6,4">
+                            <TextBlock Text="{Binding Mode}" Foreground="{DynamicResource ThemeAccentText}" FontWeight="Bold" FontSize="12"/>
+                        </Border>
+                        <Border BorderBrush="{DynamicResource ThemeAccent}" BorderThickness="1" CornerRadius="4"
+                                Padding="8,2" Margin="0,0,6,4" IsVisible="{Binding SplitActive}">
+                            <TextBlock Text="SPLIT" Foreground="{DynamicResource ThemeAccentText}" FontWeight="Bold" FontSize="12"/>
+                        </Border>
+                    </WrapPanel>
+
+                    <!-- Split transmit frequency (only while split is on) -->
+                    <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding ShowSplitFrequency}"
+                                ToolTip.Tip="Split is on: you transmit on this frequency and receive on the large one above.">
+                        <TextBlock Classes="cap" Text="TX"/>
+                        <TextBlock Text="{Binding SplitFrequencyDisplay}" FontSize="24" Foreground="{DynamicResource ThemeAccentText}"
+                                   FontFamily="{DynamicResource ThemeFreqFont}" VerticalAlignment="Center"/>
+                        <TextBox Text="{Binding SplitTxInput}" PlaceholderText="TX MHz" Width="100" VerticalAlignment="Center"
+                                 ToolTip.Tip="Type your transmit frequency (for example 14.079) and press Set TX."/>
+                        <Button Classes="ck" Content="Set TX" Command="{Binding SetSplitTxFrequencyCommand}" HorizontalAlignment="Left"/>
+                    </StackPanel>
+
+                    <!-- RIT / ΔTX -->
+                    <StackPanel Orientation="Horizontal" Spacing="6"
+                                ToolTip.Tip="RIT shifts the receive frequency a little without moving the dial; ΔTX shifts the transmit frequency. They share one offset.">
+                        <ToggleButton Classes="cs" Content="RIT" MinWidth="48" HorizontalAlignment="Left"
+                                      IsChecked="{Binding RitEnabled, Mode=OneWay}" Command="{Binding ToggleRitCommand}"/>
+                        <Button Classes="ck" Content="−" Command="{Binding NudgeRitCommand}" CommandParameter="-10" Width="32"
+                                ToolTip.Tip="Shift the offset down 10 Hz"/>
+                        <TextBlock Text="{Binding RitOffsetText}" MinWidth="70" TextAlignment="Center" VerticalAlignment="Center"
+                                   FontFamily="{DynamicResource ThemeFreqFont}" Foreground="{DynamicResource ThemeText}"/>
+                        <Button Classes="ck" Content="+" Command="{Binding NudgeRitCommand}" CommandParameter="10" Width="32"
+                                ToolTip.Tip="Shift the offset up 10 Hz"/>
+                        <Button Classes="ck" Content="Clear" Command="{Binding ClearRitCommand}" HorizontalAlignment="Left"
+                                ToolTip.Tip="Zero the offset"/>
+                        <ToggleButton Classes="cs" Content="ΔTX" MinWidth="48" HorizontalAlignment="Left"
+                                      IsChecked="{Binding DeltaTxEnabled, Mode=OneWay}" Command="{Binding ToggleDeltaTxCommand}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Meters -->
+            <Border Grid.Column="2" Classes="panel" Padding="14,10">
+                <StackPanel Spacing="6">
+                    <DockPanel>
+                        <TextBlock Classes="cap" Text="SIGNAL" DockPanel.Dock="Left"/>
+                        <TextBlock Text="{Binding SMeterDisplay}" HorizontalAlignment="Right" FontSize="18" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource ThemeAccentText}" FontFamily="{DynamicResource ThemeFreqFont}"/>
+                    </DockPanel>
+                    <!-- S scale: S1-S9 fill the first 60 % of the bar, +60 dB the end (MeterBars). -->
+                    <Grid ColumnDefinitions="1*,2*,2*,2*,2*,2*,2*,2*">
+                        <TextBlock Grid.Column="0" Text="1" FontSize="10" Foreground="{DynamicResource ThemeMuted}" HorizontalAlignment="Right"/>
+                        <TextBlock Grid.Column="1" Text="3" FontSize="10" Foreground="{DynamicResource ThemeMuted}" HorizontalAlignment="Right"/>
+                        <TextBlock Grid.Column="2" Text="5" FontSize="10" Foreground="{DynamicResource ThemeMuted}" HorizontalAlignment="Right"/>
+                        <TextBlock Grid.Column="3" Text="7" FontSize="10" Foreground="{DynamicResource ThemeMuted}" HorizontalAlignment="Right"/>
+                        <TextBlock Grid.Column="4" Text="9" FontSize="10" Foreground="{DynamicResource ThemeText}" HorizontalAlignment="Right"/>
+                        <TextBlock Grid.Column="5" Text="+20" FontSize="10" Foreground="{DynamicResource ThemeDanger}" HorizontalAlignment="Right"/>
+                        <TextBlock Grid.Column="6" Text="+40" FontSize="10" Foreground="{DynamicResource ThemeDanger}" HorizontalAlignment="Right"/>
+                        <TextBlock Grid.Column="7" Text="+60" FontSize="10" Foreground="{DynamicResource ThemeDanger}" HorizontalAlignment="Right"/>
+                    </Grid>
+                    <views:BarMeterControl Height="18" Fraction="{Binding SMeterFraction}" HotFrom="0.6"
+                                           ToolTip.Tip="S-meter. Blocks past S9 light in red."/>
+
+                    <ItemsControl ItemsSource="{Binding TxMeterChoices}" Margin="0,6,0,0">
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:TxMeterChoice">
+                                <Button Classes="ck" Classes.active="{Binding IsSelected}" Content="{Binding Label}" Margin="2,0"
+                                        MinHeight="26" FontSize="11"
+                                        Command="{Binding $parent[ItemsControl].((vm:RadioPanelViewModel)DataContext).SelectTxMeterCommand}"
+                                        CommandParameter="{Binding Meter}"
+                                        ToolTip.Tip="Show this meter on the bar below: PO output power, SWR, ALC, Vd supply voltage, Id drain current."/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <views:BarMeterControl Height="12" Fraction="{Binding TxMeterFraction}"/>
+                    <Grid ColumnDefinitions="*,*,*">
+                        <TextBlock Grid.Column="0" Text="{Binding TxMeterScaleLow}" FontSize="10" Foreground="{DynamicResource ThemeMuted}"/>
+                        <TextBlock Grid.Column="1" Text="{Binding TxMeterScaleMid}" FontSize="10" Foreground="{DynamicResource ThemeMuted}" HorizontalAlignment="Center"/>
+                        <TextBlock Grid.Column="2" Text="{Binding TxMeterScaleHigh}" FontSize="10" Foreground="{DynamicResource ThemeMuted}" HorizontalAlignment="Right"/>
+                    </Grid>
+                    <TextBlock Text="{Binding TxMeterReading}" FontSize="13" Foreground="{DynamicResource ThemeAccentText}"
+                               FontFamily="{DynamicResource ThemeFreqFont}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Main dial -->
+            <Border Grid.Column="4" Classes="panel" Padding="10">
+                <StackPanel Spacing="8" HorizontalAlignment="Stretch">
+                    <views:TuningDialControl Width="112" Height="112" HorizontalAlignment="Center"
+                                             StepCommand="{Binding NudgeFrequencyCommand}"
+                                             FaceBrush="{DynamicResource ThemeButton}" RimBrush="{DynamicResource ThemeButtonBorder}"
+                                             AccentBrush="{DynamicResource ThemeAccent}"
+                                             AutomationProperties.Name="Main tuning dial"
+                                             ToolTip.Tip="Main tuning dial. Drag around it clockwise to tune up, counter-clockwise to tune down. The mouse wheel and the arrow keys tune one step."/>
+                    <Grid ColumnDefinitions="36,*,*,*,36">
+                        <Button Grid.Column="0" Classes="ck" Content="◄" Command="{Binding NudgeFrequencyCommand}" Margin="0,0,3,0"
+                                AutomationProperties.Name="Tune down one step">
+                            <Button.CommandParameter><sys:Int32>-1</sys:Int32></Button.CommandParameter>
+                        </Button>
+                        <Button Grid.Column="1" Classes="ck" Content="10 Hz" Margin="1,0" FontSize="11"
+                                Classes.active="{Binding TuningStepHz, Converter={x:Static vm:TuningStepConverter.Instance}, ConverterParameter=10}"
+                                Command="{Binding SetTuningStepCommand}" CommandParameter="10"/>
+                        <Button Grid.Column="2" Classes="ck" Content="100 Hz" Margin="1,0" FontSize="11"
+                                Classes.active="{Binding TuningStepHz, Converter={x:Static vm:TuningStepConverter.Instance}, ConverterParameter=100}"
+                                Command="{Binding SetTuningStepCommand}" CommandParameter="100"/>
+                        <Button Grid.Column="3" Classes="ck" Content="1 kHz" Margin="1,0" FontSize="11"
+                                Classes.active="{Binding TuningStepHz, Converter={x:Static vm:TuningStepConverter.Instance}, ConverterParameter=1000}"
+                                Command="{Binding SetTuningStepCommand}" CommandParameter="1000"/>
+                        <Button Grid.Column="4" Classes="ck" Content="►" Command="{Binding NudgeFrequencyCommand}" Margin="3,0,0,0"
+                                AutomationProperties.Name="Tune up one step">
+                            <Button.CommandParameter><sys:Int32>1</sys:Int32></Button.CommandParameter>
+                        </Button>
+                    </Grid>
+                    <UniformGrid Columns="5">
+                        <Button Classes="ck" Content="A" Command="{Binding SelectVfoACommand}" Margin="1,0" ToolTip.Tip="Switch to VFO A"/>
+                        <Button Classes="ck" Content="B" Command="{Binding SelectVfoBCommand}" Margin="1,0" ToolTip.Tip="Switch to VFO B"/>
+                        <Button Classes="ck" Content="A=B" Command="{Binding EqualizeVfosCommand}" Margin="1,0" FontSize="11"
+                                ToolTip.Tip="Copy the active VFO onto the other one"/>
+                        <Button Classes="ck" Content="A⇄B" Command="{Binding SwapVfosCommand}" Margin="1,0" FontSize="11"
+                                ToolTip.Tip="Exchange VFO A and VFO B"/>
+                        <ToggleButton Classes="cs" Content="SPLIT" Margin="1,0" FontSize="10"
+                                      IsChecked="{Binding SplitActive, Mode=OneWay}" Command="{Binding ToggleSplitCommand}"
+                                      ToolTip.Tip="Split: transmit on the other VFO. The transmit frequency shows under the main readout."/>
+                    </UniformGrid>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- ═══ Row 1: scope + waterfall (the hero) · transmit column ═══ -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,10,190">
+            <Border Grid.Column="0" Classes="panel" Padding="10,8" ClipToBounds="True">
+                <Grid RowDefinitions="Auto,Auto,*">
+                    <WrapPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,4">
+                        <TextBlock Classes="cap" Text="SCOPE" Foreground="{DynamicResource ThemeAccentText}" Margin="0,0,12,0"/>
+                        <ToggleButton Classes="cs" Content="{Binding ScopeModeLabel}" IsChecked="{Binding ScopeFixedMode, Mode=TwoWay}"
+                                      FontSize="11" MinWidth="64" Margin="0,0,6,0" HorizontalAlignment="Left"
+                                      ToolTip.Tip="Center mode (centered on your frequency) or Fixed mode (a fixed stretch of band between two edge frequencies)."/>
+                        <ComboBox ItemsSource="{Binding ScopeSpanOptions}" SelectedItem="{Binding SelectedScopeSpan, Mode=TwoWay}"
+                                  IsEnabled="{Binding ScopeSpanEnabled}" FontSize="11" MinWidth="96" Margin="0,0,6,0"
+                                  ToolTip.Tip="How wide a slice of band the scope shows (Center mode).">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate><TextBlock Text="{Binding Label}" FontSize="11"/></DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <TextBlock Text="{Binding ScopeSpanLabel}" IsVisible="{Binding ScopeFixedMode}" FontSize="11"
+                                   Foreground="{DynamicResource ThemeAccentText}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <TextBlock Classes="cap" Text="REF" Margin="4,0,4,0"/>
+                        <Slider Minimum="-20" Maximum="20" TickFrequency="0.5" IsSnapToTickEnabled="True"
+                                Value="{Binding ScopeRefLevelDb, Mode=TwoWay}" Width="110" VerticalAlignment="Center"
+                                ToolTip.Tip="Scope reference level: moves the whole display up or down (-20 to +20 dB)."/>
+                        <TextBlock Text="{Binding ScopeRefLevelDb, StringFormat='{}{0:+0.0;-0.0;0.0} dB'}" MinWidth="50"
+                                   FontSize="11" Foreground="{DynamicResource ThemeAccentText}" VerticalAlignment="Center" Margin="4,0,10,0"/>
+                        <ToggleButton Classes="cs" Content="Peak hold" FontSize="11" Margin="0,0,4,0" HorizontalAlignment="Left"
+                                      IsChecked="{Binding #Scope.PeakHoldEnabled, Mode=TwoWay}"
+                                      ToolTip.Tip="Hold the highest level each frequency reaches (slow decay)."/>
+                        <Button Classes="ck" Content="Reset" FontSize="11" Margin="0,0,4,0" Click="ResetPeak_Click" HorizontalAlignment="Left"
+                                ToolTip.Tip="Clear the peak-hold line."/>
+                        <ToggleButton Classes="cs" Content="Persist" FontSize="11" Margin="0,0,4,0" HorizontalAlignment="Left"
+                                      IsChecked="{Binding #Scope.PersistenceEnabled, Mode=TwoWay}"
+                                      ToolTip.Tip="A fading ghost of the last few sweeps."/>
+                        <ToggleButton Classes="cs" Content="Markers" FontSize="11" Margin="0,0,4,0" HorizontalAlignment="Left"
+                                      IsChecked="{Binding #Scope.MarkerModeEnabled, Mode=TwoWay}"
+                                      ToolTip.Tip="Click the trace to drop a frequency marker instead of tuning."/>
+                        <Button Classes="ck" Content="Clear" FontSize="11" Click="ClearMarkers_Click" HorizontalAlignment="Left"
+                                ToolTip.Tip="Remove all markers."/>
+                    </WrapPanel>
+                    <ItemsControl Grid.Row="1" ItemsSource="{Binding AxisLabels}" HorizontalAlignment="Stretch">
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Text}" Foreground="{DynamicResource ThemeAccentText}" FontSize="10" HorizontalAlignment="Center"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <views:SpectrumScopeControl Grid.Row="2" x:Name="Scope" ClipToBounds="True"
+                                                HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                                                TraceBackground="{Binding ScopeBackgroundColor}"/>
+                </Grid>
+            </Border>
+
+            <!-- Transmit column -->
+            <Border Grid.Column="2" Classes="panel" Padding="10">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Spacing="6" Margin="0,0,10,0">
+                        <TextBlock Classes="cap" Text="TRANSMIT"/>
+                        <Button Classes="ck danger" Classes.active="{Binding PttActive}" Content="PTT" MinHeight="44" FontSize="15"
+                                Command="{Binding TogglePttCommand}"
+                                ToolTip.Tip="Key or unkey the transmitter. Lights red while transmitting. Blocked while Receive-only is on."/>
+                        <DockPanel Margin="0,0,0,2">
+                            <TextBlock Classes="cap" Text="SWR" DockPanel.Dock="Left"/>
+                            <TextBlock Classes="swr" Classes.swrWarn="{Binding SwrWarn}" Classes.swrDanger="{Binding SwrDanger}"
+                                       Text="{Binding SwrRatio, StringFormat='{}{0:F1}:1'}" HorizontalAlignment="Right"
+                                       FontWeight="Bold" Foreground="{DynamicResource ThemeAccentText}"
+                                       ToolTip.Tip="Amber at 2:1, red at 3:1 or higher. The SWR guard in Settings can also unkey at its threshold."/>
+                        </DockPanel>
+                        <UniformGrid Columns="2">
+                            <ToggleButton Classes="cs" Content="ATU" Margin="0,0,3,6" IsChecked="{Binding TunerOn, Mode=OneWay}"
+                                          Command="{Binding ToggleTunerCommand}"
+                                          ToolTip.Tip="Switch the radio's internal antenna tuner in or out (does not transmit)."/>
+                            <Button Classes="ck" Content="TUNE" Margin="3,0,0,6" Command="{Binding StartTuningCommand}"
+                                    ToolTip.Tip="Start a tuning cycle on the internal tuner (sends brief RF)."/>
+                            <Button Classes="ck" Content="SWR window" Margin="0,0,3,6" FontSize="10" Padding="2,4"
+                                    Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).OpenAntennaTuneCommand}"
+                                    ToolTip.Tip="Open the Antenna Tuning (SWR) window."/>
+                            <Button Classes="ck" Content="FT8 setup" Margin="3,0,0,6" FontSize="11" Command="{Binding SetFt8ModeCommand}"
+                                    ToolTip.Tip="One-touch USB-D and a wide filter for FT8. WSJT-X still does the decoding."/>
+                            <Button Classes="ck" Content="Power on" Margin="0,0,3,6" FontSize="11" Command="{Binding PowerOnRadioCommand}"
+                                    ToolTip.Tip="Wake the radio from standby (works only if it is in standby, not fully off)."/>
+                            <Button Classes="ck danger" Content="Power off" Margin="3,0,0,6" FontSize="11" Command="{Binding PowerOffRadioCommand}"
+                                    ToolTip.Tip="Turn the radio off."/>
+                        </UniformGrid>
+                        <ToggleButton Classes="cs danger"
+                                      Content="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).TransmitInhibited, Converter={x:Static vm:TxInhibitButtonTextConverter.Instance}}"
+                                      IsChecked="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).TransmitInhibited, Mode=TwoWay}"
+                                      FontSize="11"
+                                      ToolTip.Tip="Receive-only: blocks ALL transmit (beacon, PTT, CW, voice, remote audio)."/>
+                        <Button Classes="ck" Content="Calibrate drive (ALC)…" FontSize="11"
+                                Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).OpenAutoDriveCommand}"
+                                ToolTip.Tip="Auto-set the transmit audio drive for the in-app digital modes. Keys the radio with a test tone: use a dummy load."/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+
+        <!-- ═══ Row 2: bands and modes ═══ -->
+        <StackPanel Grid.Row="2" Spacing="6" Margin="0,10,0,0">
+            <Grid ColumnDefinitions="56,*">
+                <TextBlock Grid.Column="0" Classes="cap" Text="BAND"/>
+                <ItemsControl Grid.Column="1" ItemsSource="{Binding Bands}">
+                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="rig:Band">
+                            <Button Classes="ck" Content="{Binding Label}" Margin="2,0" MinHeight="34" FontSize="13"
+                                    Command="{Binding $parent[ItemsControl].((vm:RadioPanelViewModel)DataContext).TuneToBandCommand}"
+                                    CommandParameter="{Binding}"
+                                    ToolTip.Tip="Tune to the middle of this band">
+                                <Classes.active>
+                                    <MultiBinding Converter="{x:Static vm:StringsEqualConverter.Instance}">
+                                        <Binding Path="Label"/>
+                                        <Binding Path="$parent[ItemsControl].((vm:RadioPanelViewModel)DataContext).CurrentBandLabel"/>
+                                    </MultiBinding>
+                                </Classes.active>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Grid>
+            <Grid ColumnDefinitions="56,*,Auto">
+                <TextBlock Grid.Column="0" Classes="cap" Text="MODE"/>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" Margin="10,0,0,0">
+                    <ToggleButton Classes="cs" Content="Knobs &amp; switches" FontSize="11" HorizontalAlignment="Right"
+                                  IsChecked="{Binding ConsoleControlsExpanded, Mode=OneWay}" Command="{Binding ToggleConsoleControlsCommand}"
+                                  ToolTip.Tip="Show or hide the level knobs and switches. Hide them to give the waterfall more room."/>
+                    <ToggleButton Classes="cs" Content="More controls" FontSize="11" HorizontalAlignment="Right"
+                                  IsChecked="{Binding ConsoleMoreExpanded, Mode=OneWay}" Command="{Binding ToggleConsoleMoreCommand}"
+                                  ToolTip.Tip="Scan, repeater offset, band stacking, FM tones, scope colors and edges, the activity log and the APRS beacon."/>
+                </StackPanel>
+                <ItemsControl Grid.Column="1" ItemsSource="{Binding ConsoleModes}">
+                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="sys:String">
+                            <Button Classes="ck" Content="{Binding}" Margin="2,0" MinHeight="34" FontSize="13"
+                                    Command="{Binding $parent[ItemsControl].((vm:RadioPanelViewModel)DataContext).SetModeCommand}"
+                                    CommandParameter="{Binding}">
+                                <Classes.active>
+                                    <MultiBinding Converter="{x:Static vm:StringsEqualConverter.Instance}">
+                                        <Binding/>
+                                        <Binding Path="$parent[ItemsControl].((vm:RadioPanelViewModel)DataContext).Mode"/>
+                                    </MultiBinding>
+                                </Classes.active>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Grid>
+        </StackPanel>
+
+        <!-- ═══ Row 4: level knobs and switches ═══ -->
+        <Border Grid.Row="4" Classes="panel" Padding="10,6" Margin="0,8,0,0" IsVisible="{Binding ConsoleControlsExpanded}">
+            <Grid ColumnDefinitions="Auto,16,*">
+                <Grid Grid.Column="0" ColumnDefinitions="26,*" RowDefinitions="Auto,Auto">
+                    <TextBlock Grid.Row="0" Classes="cap" Text="RX" ToolTip.Tip="Receive levels"/>
+                    <ItemsControl Grid.Row="0" Grid.Column="1" ItemsSource="{Binding RxLevels}">
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:LevelControlViewModel">
+                                <StackPanel Width="58" Spacing="1">
+                                    <TextBlock Text="{Binding Label}" FontSize="10" HorizontalAlignment="Center"
+                                               Foreground="{DynamicResource ThemeMuted}" TextTrimming="CharacterEllipsis"/>
+                                    <views:RotaryKnobControl Minimum="{Binding Minimum}" Maximum="{Binding Maximum}" Value="{Binding Value}"
+                                                             AutomationProperties.Name="{Binding Label}"
+                                                             ToolTip.Tip="Drag up to turn up, down to turn down. The mouse wheel and arrow keys work too."/>
+                                    <TextBlock Text="{Binding ValueText}" FontSize="10" HorizontalAlignment="Center"
+                                               Foreground="{DynamicResource ThemeAccentText}"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Grid.Row="1" Classes="cap" Text="TX" ToolTip.Tip="Transmit levels"/>
+                    <ItemsControl Grid.Row="1" Grid.Column="1" ItemsSource="{Binding TxLevels}" Margin="0,4,0,0">
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:LevelControlViewModel">
+                                <StackPanel Width="58" Spacing="1">
+                                    <TextBlock Text="{Binding Label}" FontSize="10" HorizontalAlignment="Center"
+                                               Foreground="{DynamicResource ThemeMuted}" TextTrimming="CharacterEllipsis"/>
+                                    <views:RotaryKnobControl Minimum="{Binding Minimum}" Maximum="{Binding Maximum}" Value="{Binding Value}"
+                                                             AutomationProperties.Name="{Binding Label}"
+                                                             ToolTip.Tip="Drag up to turn up, down to turn down. The mouse wheel and arrow keys work too."/>
+                                    <TextBlock Text="{Binding ValueText}" FontSize="10" HorizontalAlignment="Center"
+                                               Foreground="{DynamicResource ThemeAccentText}"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Grid>
+
+                <StackPanel Grid.Column="2" Spacing="2" VerticalAlignment="Center">
+                    <ItemsControl ItemsSource="{Binding SteppedControls}">
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="3"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:SteppedControlViewModel">
+                                <Button Classes="ck" Content="{Binding Display}" Command="{Binding CycleCommand}" Margin="2" FontSize="11" MinHeight="26" Padding="4,2"
+                                        ToolTip.Tip="Click to step through the settings"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <ItemsControl ItemsSource="{Binding FunctionToggles}">
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="6"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ToggleControlViewModel">
+                                <ToggleButton Classes="cs" Content="{Binding Label}" IsChecked="{Binding IsOn}" Margin="2" FontSize="11" MinHeight="26" Padding="4,2"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- ═══ Row 5: more controls (everything else the Classic panel has) ═══ -->
+        <ScrollViewer Grid.Row="5" MaxHeight="240" Margin="0,6,0,0" IsVisible="{Binding ConsoleMoreExpanded}"
+                      VerticalScrollBarVisibility="Auto">
+            <WrapPanel Orientation="Horizontal">
+
+                <!-- Scan + duplex -->
+                <Border Classes="panel" Padding="10" Margin="0,0,8,8">
+                    <StackPanel Spacing="6">
+                        <TextBlock Classes="cap" Text="SCAN"/>
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <Button Classes="ck" Content="Scan" Command="{Binding StartScanCommand}" MinWidth="56"
+                                    ToolTip.Tip="Start a scan: a band scan in VFO mode, or a memory scan in Memory mode"/>
+                            <Button Classes="ck" Content="Stop" Command="{Binding StopScanCommand}" MinWidth="56"
+                                    ToolTip.Tip="Stop the current scan"/>
+                            <ComboBox ItemsSource="{Binding ScanSpanOptions}" SelectedItem="{Binding SelectedScanSpan, Mode=TwoWay}"
+                                      FontSize="11" MinWidth="78" ToolTip.Tip="How far either side of your frequency the ∂F scan sweeps">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate><TextBlock Text="{Binding Label}" FontSize="11"/></DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <Button Classes="ck" Content="∂F scan" Command="{Binding StartDeltaFScanCommand}" MinWidth="64"
+                                    ToolTip.Tip="Sweep the selected span around your current frequency"/>
+                        </StackPanel>
+                        <TextBlock Classes="cap" Text="REPEATER OFFSET" Margin="0,4,0,0"/>
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <Button Classes="ck" Content="Simplex" Command="{Binding SetSimplexCommand}" MinWidth="64"
+                                    ToolTip.Tip="Transmit and receive on the same frequency"/>
+                            <Button Classes="ck" Content="DUP−" Command="{Binding SetDuplexMinusCommand}" MinWidth="56"
+                                    ToolTip.Tip="Transmit below the receive frequency"/>
+                            <Button Classes="ck" Content="DUP+" Command="{Binding SetDuplexPlusCommand}" MinWidth="56"
+                                    ToolTip.Tip="Transmit above the receive frequency"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Band stacking -->
+                <Border Classes="panel" Padding="10" Margin="0,0,8,8">
+                    <StackPanel Spacing="6">
+                        <TextBlock Classes="cap" Text="BAND STACKING (RECALL LAST-USED)"/>
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <ComboBox ItemsSource="{Binding BandStackOptions}" SelectedItem="{Binding SelectedBandStack, Mode=TwoWay}"
+                                      FontSize="11" MinWidth="78" ToolTip.Tip="Which band's stacking registers to recall from">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate><TextBlock Text="{Binding Label}" FontSize="11"/></DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <ComboBox ItemsSource="{Binding BandStackRegisters}" SelectedItem="{Binding SelectedBandStackRegister, Mode=TwoWay}"
+                                      FontSize="11" MinWidth="52" ToolTip.Tip="Register: 1 = most recent, 3 = oldest"/>
+                            <Button Classes="ck" Content="Recall" Command="{Binding RecallBandStackCommand}" MinWidth="64"
+                                    ToolTip.Tip="Tune to that band's stored frequency and mode"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- FM tones -->
+                <Border Classes="panel" Padding="10" Margin="0,0,8,8">
+                    <StackPanel Spacing="6">
+                        <TextBlock Classes="cap" Text="FM TONES (CTCSS / DTCS)"/>
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <StackPanel Orientation="Horizontal" Spacing="6" DataContext="{Binding RepeaterToneVm}">
+                                <TextBlock Text="{Binding Label}" Foreground="{DynamicResource ThemeText}" FontSize="12" VerticalAlignment="Center"/>
+                                <ComboBox ItemsSource="{Binding Tones}" SelectedItem="{Binding SelectedTone}" MinWidth="96"
+                                          ToolTip.Tip="Repeater (transmit) tone. Turn on the Tone switch to use it.">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate><TextBlock Text="{Binding StringFormat='{}{0:0.0} Hz'}"/></DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="6" DataContext="{Binding ToneSquelchVm}">
+                                <TextBlock Text="{Binding Label}" Foreground="{DynamicResource ThemeText}" FontSize="12" VerticalAlignment="Center"/>
+                                <ComboBox ItemsSource="{Binding Tones}" SelectedItem="{Binding SelectedTone}" MinWidth="96"
+                                          ToolTip.Tip="Tone squelch (receive) tone. Turn on the TSQL switch to use it.">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate><TextBlock Text="{Binding StringFormat='{}{0:0.0} Hz'}"/></DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <TextBlock Text="DTCS" Foreground="{DynamicResource ThemeText}" FontSize="12" VerticalAlignment="Center"/>
+                            <ComboBox ItemsSource="{Binding DtcsCodes}" SelectedItem="{Binding SelectedDtcsCode, Mode=TwoWay}" MinWidth="78"
+                                      ToolTip.Tip="DTCS (digital) squelch code. Turn on the DTCS switch to use it."/>
+                            <ToggleButton Classes="cs" Content="TX Rev" IsChecked="{Binding DtcsTxReverse, Mode=TwoWay}" HorizontalAlignment="Left"
+                                          ToolTip.Tip="Reverse the transmit DTCS polarity"/>
+                            <ToggleButton Classes="cs" Content="RX Rev" IsChecked="{Binding DtcsRxReverse, Mode=TwoWay}" HorizontalAlignment="Left"
+                                          ToolTip.Tip="Reverse the receive DTCS polarity"/>
+                            <Button Classes="ck" Content="Set" Command="{Binding ApplyDtcsCommand}" MinWidth="48"
+                                    ToolTip.Tip="Send this DTCS code and polarity to the radio"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Receive filter picture -->
+                <Border Classes="panel" Padding="10" Margin="0,0,8,8" Width="280">
+                    <StackPanel Spacing="6">
+                        <TextBlock Classes="cap" Text="RECEIVE FILTER"/>
+                        <Border BorderBrush="{DynamicResource ThemeButtonBorder}" BorderThickness="1" CornerRadius="3">
+                            <views:PassbandControl Model="{Binding Passband}" Height="46"
+                                                   ToolTip.Tip="A picture of your receive filter: the twin PBT edges, the notch, and the SHARP/SOFT skirt. It shows the shape, not exact frequencies."/>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <!-- Scope extras: trace background color, fixed-mode edges -->
+                <Border Classes="panel" Padding="10" Margin="0,0,8,8">
+                    <StackPanel Spacing="6">
+                        <TextBlock Classes="cap" Text="SCOPE"/>
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <TextBlock Text="Trace background" Foreground="{DynamicResource ThemeText}" FontSize="12" VerticalAlignment="Center"/>
+                            <ColorPicker Color="{Binding ScopeBackgroundColor, Mode=TwoWay}" Width="44" Height="24"
+                                         ToolTip.Tip="Background color of the trace area above the waterfall. Your choice is saved."/>
+                            <Button Classes="ck" Content="Reset" Command="{Binding ResetScopeBackgroundCommand}" HorizontalAlignment="Left"
+                                    ToolTip.Tip="Back to the default near-black"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding ScopeFixedMode}">
+                            <TextBlock Text="Edges" Foreground="{DynamicResource ThemeText}" FontSize="12" VerticalAlignment="Center"/>
+                            <ComboBox ItemsSource="{Binding FixedEdgeNumbers}" SelectedItem="{Binding FixedEdgeNumber, Mode=TwoWay}"
+                                      MinWidth="44" ToolTip.Tip="Which of the radio's four fixed-edge slots to set and show"/>
+                            <TextBox Text="{Binding FixedEdgeLowMhz, Mode=TwoWay}" Width="76" PlaceholderText="low MHz"
+                                     ToolTip.Tip="Lower edge in MHz, for example 14.000"/>
+                            <TextBox Text="{Binding FixedEdgeHighMhz, Mode=TwoWay}" Width="76" PlaceholderText="high MHz"
+                                     ToolTip.Tip="Upper edge in MHz, for example 14.350"/>
+                            <Button Classes="ck" Content="Set" Command="{Binding SetScopeEdgesCommand}" HorizontalAlignment="Left"
+                                    ToolTip.Tip="Store these edges in the chosen slot and show it"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Activity log + APRS beacon + integrations (station level) -->
+                <Border Classes="panel" Padding="10" Margin="0,0,8,8"
+                        DataContext="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext)}">
+                    <StackPanel Spacing="6">
+                        <TextBlock Classes="cap" Text="ACTIVITY LOG · APRS BEACON"/>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Ellipse Width="12" Height="12" VerticalAlignment="Center">
+                                <Ellipse.Fill>
+                                    <SolidColorBrush Color="{Binding IsLogging, Converter={x:Static vm:BoolToColorConverter.Instance}}"/>
+                                </Ellipse.Fill>
+                            </Ellipse>
+                            <TextBlock Text="{Binding LoggingStatus}" Foreground="{DynamicResource ThemeText}" FontSize="12" VerticalAlignment="Center"/>
+                            <Button Classes="ck" Content="{Binding IsLogging, Converter={x:Static vm:LoggingButtonTextConverter.Instance}}"
+                                    Command="{Binding ToggleLoggingCommand}" MinWidth="140" HorizontalAlignment="Left"
+                                    ToolTip.Tip="Records a CSV of the radio's activity over time. This is not your contact log (use QSO Logger)."/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock Text="{Binding AprsBeaconStatus}" Foreground="{DynamicResource ThemeSubtext}" FontSize="12"
+                                       VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="240"/>
+                            <Button Classes="ck" Content="Send beacon" Command="{Binding SendBeaconCommand}"
+                                    IsEnabled="{Binding !IsSendingBeacon}" MinWidth="110" HorizontalAlignment="Left"/>
+                            <ToggleButton Classes="cs" Content="{Binding IsAutoBeaconRunning, Converter={x:Static vm:AutoBeaconButtonTextConverter.Instance}}"
+                                          IsChecked="{Binding IsAutoBeaconRunning, Mode=OneWay}" Command="{Binding ToggleAutoBeaconCommand}"
+                                          MinWidth="130" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding IntegrationsStatus}" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"
+                                   TextWrapping="Wrap" MaxWidth="460"/>
+                    </StackPanel>
+                </Border>
+            </WrapPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

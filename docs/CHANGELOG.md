@@ -8,7 +8,8 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-20
 
-- **Sharper waterfall.** The waterfall is made of the radio's 475 scope points, stretched to the width of the window. It used to be smoothed while being stretched, which blended neighbouring columns and made signals look soft. It is now drawn with hard-edged columns, like the radio's own screen, on the main window and in the Band DVR replay. A test keeps it that way.
+- **New "Console" layout for the main window.** Settings > Appearance > **Main window layout** now offers **Console** next to **Classic front panel** (still the default). The console puts a big frequency display, bar meters and a large main tuning dial across the top; the scope and waterfall with a column of transmit buttons beside it; one row of band buttons and one of mode buttons, lit for the band and mode you are on; and a strip of round level knobs (every receive and transmit level) and switches at the bottom. **More controls** opens everything else (scan, repeater offset, band stacking, FM tones, scope colors and edges, activity log, APRS beacon). The bar meters use each radio's own scales: 10 W and 4 A on the IC-705, 100 W and 25 A on the IC-7300 and IC-7300MK2. The IC-705 also gets 2m, 70cm and DV buttons. It follows the theme; for the dark console look choose Dark and Amber. The change applies when you save Settings, no restart. New User Manual chapter, "The Console Layout." Not yet tried on a real radio.
+- **Sharper waterfall (PR #192).** The waterfall is made of the radio's 475 scope points, stretched to the width of the window. It used to be smoothed while being stretched, which blended neighbouring columns and made signals look soft. It is now drawn with hard-edged columns, like the radio's own screen, on the main window and in the Band DVR replay. A test keeps it that way.
 
 ## 2026-12-19 — Engineering foundation
 

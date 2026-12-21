@@ -47,6 +47,12 @@ public class AppSettings
     // CustomLightBackground (which colors the page, not the scope).
     public string ScopeTraceBackground { get; set; } = "";
 
+    // Main-window layout: "Classic" (the front panel with the collapsible drawer) or
+    // "Console" (the station-console layout: big display, bar meters, main dial, band and mode
+    // rows, level knobs). Chosen in Settings > Appearance; applied live when Settings closes.
+    // Anything other than "Console" means Classic, so older settings files keep the Classic look.
+    public string MainLayout { get; set; } = "Classic";
+
     // ── My Station (location / contest identity) ─────────────────────────
     // The operator's own location, used to pre-fill contest exchanges (sent
     // state/section) and for location-derived features. KE4CON's callsign is a

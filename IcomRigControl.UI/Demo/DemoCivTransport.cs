@@ -55,6 +55,7 @@ public class DemoCivTransport : ICivTransport
     // a bare read echoes it back, so the Radio Menu screen is demoable without hardware.
     private readonly Dictionary<(byte Hi, byte Lo), byte[]> _demoSetItems = new();
     private readonly Dictionary<byte, byte[]> _demoRit = new(); // command 21 sub -> stored value
+    private byte _demoFilterWidthBcd = 0x34;
     private bool _demoTunerOn; // command 1C 01 antenna-tuner state
 
     public bool IsOpen { get; private set; }
@@ -175,6 +176,16 @@ public class DemoCivTransport : ICivTransport
                         SimulateReply(reply);
                     }
                 }
+                break;
+
+            // Selected filter width (1A 03 [index]): store a write, echo a read. 0x34 = index 34 =
+            // 3.0 kHz in SSB until changed (a believable FIL1 width; demo only, never sent to a radio).
+            case CivCommands.MemorySetMenu when subCommand == CivCommands.FilterWidthSub:
+                if (data.Length > 7) _demoFilterWidthBcd = data[6];
+                else SimulateReply(new byte[]
+                {
+                    0xFE, 0xFE, 0xE0, 0x94, CivCommands.MemorySetMenu, CivCommands.FilterWidthSub, _demoFilterWidthBcd, 0xFD,
+                });
                 break;
 
             // Band-stacking register read (1A 01 <band> <reg>): reply with a believable

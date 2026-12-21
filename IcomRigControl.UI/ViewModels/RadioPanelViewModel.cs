@@ -173,6 +173,7 @@ public partial class RadioPanelViewModel : ViewModelBase
 
         BuildControls();
         InitConsole();
+        InitFilterWidth();
 
         // Seed the span selector to the default 50 kHz full width (guarded so it
         // doesn't send a command before the radio is connected).
@@ -738,7 +739,12 @@ public partial class RadioPanelViewModel : ViewModelBase
         // via the mode reply, not a function read, so this is NOT in _steppedBySub.
         var filter = new SteppedControlViewModel("Filter", 0xFF,
             new (byte, string)[] { (1, "FIL1"), (2, "FIL2"), (3, "FIL3") },
-            v => _transceiver.SetFilterAsync(v));
+            async v =>
+            {
+                await _transceiver.SetFilterAsync(v);
+                // Each of FIL1/2/3 has its own width: show the newly selected filter's width.
+                await _transceiver.ReadFilterWidthAsync();
+            });
         SteppedControls.Add(filter);
 
         // CW break-in (16 47): OFF / Semi / Full.

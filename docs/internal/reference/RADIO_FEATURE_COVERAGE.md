@@ -87,6 +87,7 @@ as "covered."
 | Twin Peak Filter (TPF, RTTY) | Y | Y | Y | 16 58 | TPF toggle | DONE |
 | DSP IF filter **shape** (SHARP/SOFT) | Y | Y | Y | **16 56** (grounded; was mis-noted 5C) | stepped Filter shape (drawer) | DONE |
 | IF filter select (FIL1/2/3) | Y | Y | Y | 06 (mode+filter) | stepped Filter | DONE |
+| IF filter **width** of the selected filter | Y | Y | Y | **1A 03** (1 BCD index: SSB/CW 0-40 = 50 Hz-3.6 kHz, RTTY 0-31 = to 2.7 kHz, AM 0-49 = 200 Hz-10 kHz; grounded 705 CI-V p.5 + p.19; 7300/MK2 via Hamlib + wfview, community) | Filter width list + − / + (Console strip and Classic drawer), 2026-12-21 | DONE (hardware pending) |
 | RX **HPF/LPF** passband edit (per-mode) | Y | Y | Y | **1A 05 00 01/04/07/10/11** (HPF+LPF BCD pair, grounded 7300 FM p.19-9) | Radio Menu → Tone Control/TBW (SSB/AM/FM/CW/RTTY, active on 7300; MK2/705 pending their own grounding) | DONE (7300) |
 | Tone squelch on/off | Y | Y | Y | 16 43 | TSQL toggle | DONE |
 | CTCSS tone-squelch frequency | Y | Y | Y | 1B 01 | TSQL tone picker | DONE |

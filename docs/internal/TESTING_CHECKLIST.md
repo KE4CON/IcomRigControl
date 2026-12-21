@@ -101,6 +101,7 @@ meter that looks wrong, write the **raw count vs. what it should be** so we can 
 - [ ] **Band and mode rows** — the band you are in and the current mode light up, and follow when you tune or change mode on the radio. IC-705: 2m, 70cm and DV are there; the 7300s do not show them.
 - [ ] **Knobs** — each RX and TX knob moves the radio's level (drag, wheel, arrow keys), and follows when you turn the radio's own knob. Over a knob the pointer is the normal small arrow, not an up/down arrow that hides the knob. ✎
 - [ ] **Switches** — stepped settings and on/off switches act as in the Classic drawer.
+- [ ] **Filter width** (Console strip and Classic drawer) — shows the radio's width for the selected filter; choosing a width or − / + changes the radio's FIL width (check on the radio's screen) in USB, CW, RTTY (stops at 2.7 kHz) and AM; switching FIL1/2/3 or mode shows that filter's width; grayed out in FM. Repeat on each radio. ✎
 - [ ] **Transmit column** — PTT keys and lights red; ATU, TUNE, Power on/off, TX Inhibit, SWR window and Calibrate drive work; SWR turns amber at 2:1 and red at 3:1.
 - [ ] **More controls** — scan, DUP, band stacking, FM tones, scope trace color / fixed edges, activity log and beacon all work; opening it closes the knob strip.
 - [ ] **Smaller screens** — on the laptop's own screen the waterfall stays usable; note the smallest window size that still works.

@@ -109,6 +109,14 @@ public class CivFrameBuilder
     public byte[] ReadBandStacking(byte band, byte register) =>
         Build(CivCommands.MemorySetMenu, CivCommands.BandStackingSub, new[] { band, register });
 
+    /// Set the width of the selected IF filter (command 1A 03 &lt;index BCD&gt;). The index comes from
+    /// <see cref="FilterWidth.HzToIndex"/> for the current mode.
+    public byte[] SetFilterWidth(int index) =>
+        Build(CivCommands.MemorySetMenu, CivCommands.FilterWidthSub, new[] { FilterWidth.EncodeIndex(index) });
+
+    /// Read the width of the selected IF filter (command 1A 03); the reply carries the index byte.
+    public byte[] ReadFilterWidth() => Build(CivCommands.MemorySetMenu, CivCommands.FilterWidthSub);
+
     public byte[] ReadSMeter()  => Build(CivCommands.ReadMeter, CivCommands.MeterSMeter);
     public byte[] ReadPower()   => Build(CivCommands.ReadMeter, CivCommands.MeterPower);
     public byte[] ReadSwr()     => Build(CivCommands.ReadMeter, CivCommands.MeterSwr);

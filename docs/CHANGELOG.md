@@ -8,6 +8,7 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-21
 
+- **Knob pointer no longer hides the knob (PR #196).** In the Console layout the mouse pointer used to turn into a large up-and-down arrow over a knob, sitting right on top of it while you dragged or scrolled. It now stays the ordinary small arrow, so you can see the knob and its value change. Dragging, the mouse wheel and the arrow keys work as before.
 - **The main window now names its layout (PR #195).** With a light theme the Console layout keeps the same colors as Classic, so it was hard to tell the switch had happened. A box to the right of the **SWR** button, under the menu bar, now says **View: Classic**, **View: Light Console** or **View: Dark Console** (Dark mode or the Night style). It updates when you save Settings, and clicking it opens Settings.
 
 ## 2026-12-20

@@ -53,7 +53,9 @@ public sealed class RotaryKnobControl : Control
         AffectsRender<RotaryKnobControl>(MinimumProperty, MaximumProperty, ValueProperty,
             FaceBrushProperty, RimBrushProperty, AccentBrushProperty, PointerBrushProperty);
         FocusableProperty.OverrideDefaultValue<RotaryKnobControl>(true);
-        CursorProperty.OverrideDefaultValue<RotaryKnobControl>(new Cursor(StandardCursorType.SizeNorthSouth));
+        // The ordinary arrow, not the up/down resize cursor: that big cursor sat on top of the small knob and
+        // hid where the adjustment was landing (Jim, 2026-12-21). Drag, wheel and arrow keys work as before.
+        CursorProperty.OverrideDefaultValue<RotaryKnobControl>(new Cursor(StandardCursorType.Arrow));
     }
 
     /// The knob's position, 0..1, for a value (exposed for tests and for the arc).

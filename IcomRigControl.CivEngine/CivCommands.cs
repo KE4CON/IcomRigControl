@@ -227,6 +227,9 @@ public static class CivCommands
     // table (pp. 18-21), never guessed.
     public const byte BandStackingSub  = 0x01; // 1A 01: band-stacking register contents
     public const byte GpsSetSub        = 0x05; // 1A 05: the GPS Set menu group
+    // 1A 03: send/read the selected IF filter width (one BCD byte, an index; see FilterWidth).
+    // IC-705 CI-V Reference command table p.5 and "IF filter width settings" p.19.
+    public const byte FilterWidthSub   = 0x03;
     // 1A 0B: read the type of power supply the radio is running on, based on the current
     // voltage (00 = External power supply, 01 = Battery pack). Grounded on the IC-705 CI-V
     // Reference (Cmd 1A, Sub 0B, p.15), not assumed. Meaningful chiefly on the IC-705.

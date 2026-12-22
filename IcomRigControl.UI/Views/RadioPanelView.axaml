@@ -631,6 +631,20 @@
                             </ItemsControl>
                         </StackPanel>
 
+                        <!-- Width of the selected filter (1A 03); the Console layout has the same control.
+                             Disabled in FM, WFM and DV, which have no width. -->
+                        <StackPanel Orientation="Horizontal" Spacing="6" IsEnabled="{Binding FilterWidthAvailable}">
+                            <TextBlock Text="FILTER WIDTH" Foreground="{DynamicResource ThemeMuted}" FontSize="10" FontWeight="Bold"
+                                       VerticalAlignment="Center"/>
+                            <Button Classes="tool" Content="−" Command="{Binding NarrowFilterWidthCommand}" MinWidth="32"
+                                    ToolTip.Tip="Make the selected filter one step narrower"/>
+                            <ComboBox ItemsSource="{Binding FilterWidthChoices}" SelectedItem="{Binding SelectedFilterWidth, Mode=TwoWay}"
+                                      MinWidth="96" PlaceholderText="—" VerticalAlignment="Center"
+                                      ToolTip.Tip="Width of the selected filter (FIL1, FIL2 or FIL3), like the radio's own filter width setting. Not used in FM."/>
+                            <Button Classes="tool" Content="+" Command="{Binding WidenFilterWidthCommand}" MinWidth="32"
+                                    ToolTip.Tip="Make the selected filter one step wider"/>
+                        </StackPanel>
+
                         <TextBlock Text="FUNCTIONS" Foreground="{DynamicResource ThemeMuted}" FontSize="10" FontWeight="Bold"/>
                         <ItemsControl ItemsSource="{Binding FunctionToggles}">
                             <ItemsControl.ItemsPanel>

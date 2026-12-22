@@ -505,6 +505,8 @@ Each is stated in full in its BUILD_HISTORY.md entry; this list exists so none i
   (part 3b): that the radio accepts our 1364+556-byte packets at real-time pace with MOD Input = LAN/WLAN, the
   key-to-sound delay, and whether our 150 ms transmit buffer (wfview's; kappanhang asks for 300) is enough on Wi-Fi.
 - PSK31: real off-air signals.
+- Filter width (1A 03, 2026-12-21): grounded on the IC-705 CI-V Reference p.19 only; the IC-7300 / MK2 tables (same
+  command and ranges) come from Hamlib and wfview (community) until checked against their own references and radios.
 - Antenna Tuning (SWR): which modes give a steady carrier on a CI-V PTT (RTTY default, AM, FM) on each radio;
   the IC-7300 answering the `26 00` mode read (falls back to `04`); readings per second over USB and the network.
 A full Verified / Unverified list (standard P5) is still to be written with the owner — see the findings

@@ -8,6 +8,7 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-21
 
+- **Filter width control (PR #197).** You can now set the width of the selected receive filter (FIL1, FIL2 or FIL3) from the program, the same setting as the radio's own filter width: a **FILTER WIDTH** list with **−** and **+** buttons, in the Console layout's knob strip and in the Classic layout's Radio Controls drawer. SSB and CW go from 50 Hz to 3.6 kHz, RTTY to 2.7 kHz, AM from 200 Hz to 10 kHz; FM has no width, so it is grayed out there. The command comes from Icom's IC-705 CI-V reference; the IC-7300 and IC-7300MK2 use the same command according to two independent community sources. Not yet tried on a real radio.
 - **Knob pointer no longer hides the knob (PR #196).** In the Console layout the mouse pointer used to turn into a large up-and-down arrow over a knob, sitting right on top of it while you dragged or scrolled. It now stays the ordinary small arrow, so you can see the knob and its value change. Dragging, the mouse wheel and the arrow keys work as before.
 - **The main window now names its layout (PR #195).** With a light theme the Console layout keeps the same colors as Classic, so it was hard to tell the switch had happened. A box to the right of the **SWR** button, under the menu bar, now says **View: Classic**, **View: Light Console** or **View: Dark Console** (Dark mode or the Night style). It updates when you save Settings, and clicking it opens Settings.
 

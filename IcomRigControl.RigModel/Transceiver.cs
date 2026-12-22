@@ -53,6 +53,9 @@ public class Transceiver : IAsyncDisposable
     public bool IsConnected { get; private set; }
     public long FrequencyHz { get; private set; }
     public string Mode { get; private set; } = string.Empty;
+    /// Width of the selected IF filter in Hz (command 1A 03), or 0 when not known yet or the mode
+    /// (FM, WFM, DV) has no width.
+    public int FilterWidthHz { get; private set; }
     public bool PttActive { get; private set; }
 
     /// Receive-only / TX inhibit. When true, this Transceiver refuses to KEY the
@@ -226,6 +229,8 @@ public class Transceiver : IAsyncDisposable
     public double? TuneCarrierPowerCapPercent { get; set; }
     public event EventHandler<long>? FrequencyChanged;
     public event EventHandler<string>? ModeChanged;
+    /// Raised when the width of the selected IF filter is read back or set (Hz; 1A 03).
+    public event EventHandler<int>? FilterWidthChanged;
     public event EventHandler<bool>? PttChanged;
     public event EventHandler<int[]>? WaveformUpdated;
 
@@ -505,6 +510,43 @@ public class Transceiver : IAsyncDisposable
         var frame = _builder.SetMode(modeCode, filterNumber);
         return _transport.WriteAsync(frame, ct);
     }
+
+    /// Which 1A 03 width table a mode uses ("USB-D" and other data modes are SSB).
+    public static FilterWidthKind FilterWidthKindFor(string? mode)
+    {
+        var m = (mode ?? "").Trim().ToUpperInvariant();
+        if (m.EndsWith("-D")) m = m[..^2];
+        return m switch
+        {
+            "LSB" or "USB" or "CW" or "CW-R" => FilterWidthKind.SsbCw,
+            "RTTY" or "RTTY-R" => FilterWidthKind.Rtty,
+            "AM" => FilterWidthKind.Am,
+            _ => FilterWidthKind.None,
+        };
+    }
+
+    /// The width table for the current mode.
+    public FilterWidthKind CurrentFilterWidthKind => FilterWidthKindFor(Mode);
+
+    /// Set the width of the selected IF filter (FIL1/2/3) to the nearest width the current mode
+    /// offers (command 1A 03). Does nothing in FM, WFM or DV, which have no width. Receive-side
+    /// only: it never keys the radio.
+    public async Task SetFilterWidthAsync(int widthHz, CancellationToken ct = default)
+    {
+        var kind = CurrentFilterWidthKind;
+        int index = FilterWidth.HzToIndex(widthHz, kind);
+        if (index < 0) return;
+        await _transport.WriteAsync(_builder.SetFilterWidth(index), ct);
+        FilterWidthHz = FilterWidth.IndexToHz(index, kind);
+        FilterWidthChanged?.Invoke(this, FilterWidthHz);
+    }
+
+    /// Ask the radio for the selected filter's width; the reply arrives through ApplyFrame
+    /// and raises <see cref="FilterWidthChanged"/>. Skipped in modes without a width.
+    public Task ReadFilterWidthAsync(CancellationToken ct = default) =>
+        CurrentFilterWidthKind == FilterWidthKind.None
+            ? Task.CompletedTask
+            : _transport.WriteAsync(_builder.ReadFilterWidth(), ct);
 
     // ── D-STAR / DV (IC-705) ────────────────────────────────────────────────────
     // Writing a call sign / message updates the cached state optimistically (the UI
@@ -892,6 +934,8 @@ public class Transceiver : IAsyncDisposable
             await RefreshRitAsync(ct);
             await Task.Delay(20, ct);
             await ReadTunerAsync(ct);
+            await Task.Delay(20, ct);
+            await ReadFilterWidthAsync(ct);
         }
         catch (OperationCanceledException) { throw; }
         catch { /* never crash the caller on a transient control-read error */ }
@@ -1412,6 +1456,20 @@ public class Transceiver : IAsyncDisposable
                  when frame.Data.Length >= 4 && frame.Data[0] == CivCommands.VfoSelected:
                 _pendingModeState?.TrySetResult(
                     new OperatingModeState(frame.Data[1], frame.Data[2] == 0x01, frame.Data[3], true));
+                break;
+
+            // Selected IF filter width: 1A 03 <index BCD>. The index means a width only for the
+            // current mode's table, so a reply in FM/WFM/DV (no width) is ignored.
+            case CivCommands.MemorySetMenu when frame.SubCommand == CivCommands.FilterWidthSub
+                                                && frame.Data.Length >= 1:
+                {
+                    var kind = CurrentFilterWidthKind;
+                    if (kind != FilterWidthKind.None)
+                    {
+                        FilterWidthHz = FilterWidth.IndexToHz(FilterWidth.DecodeIndex(frame.Data[0]), kind);
+                        FilterWidthChanged?.Invoke(this, FilterWidthHz);
+                    }
+                }
                 break;
 
             case CivCommands.MemorySetMenu when frame.SubCommand == CivCommands.PowerSourceSub:

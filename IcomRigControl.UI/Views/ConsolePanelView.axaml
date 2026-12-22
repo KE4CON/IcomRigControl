@@ -493,6 +493,17 @@
                 </Grid>
 
                 <StackPanel Grid.Column="2" Spacing="2" VerticalAlignment="Center">
+                    <!-- Width of the selected filter (1A 03); disabled in FM, WFM and DV, which have none. -->
+                    <StackPanel Orientation="Horizontal" Spacing="4" Margin="2,0,2,2" IsEnabled="{Binding FilterWidthAvailable}">
+                        <TextBlock Classes="cap" Text="FILTER WIDTH" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                        <Button Classes="ck" Content="−" Command="{Binding NarrowFilterWidthCommand}" MinWidth="30" FontSize="11"
+                                ToolTip.Tip="Make the selected filter one step narrower"/>
+                        <ComboBox ItemsSource="{Binding FilterWidthChoices}" SelectedItem="{Binding SelectedFilterWidth, Mode=TwoWay}"
+                                  MinWidth="92" FontSize="11" PlaceholderText="—"
+                                  ToolTip.Tip="Width of the selected filter (FIL1, FIL2 or FIL3), like the radio's own filter width setting. Not used in FM."/>
+                        <Button Classes="ck" Content="+" Command="{Binding WidenFilterWidthCommand}" MinWidth="30" FontSize="11"
+                                ToolTip.Tip="Make the selected filter one step wider"/>
+                    </StackPanel>
                     <ItemsControl ItemsSource="{Binding SteppedControls}">
                         <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="3"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>

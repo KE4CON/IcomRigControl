@@ -75,6 +75,9 @@ meter that looks wrong, write the **raw count vs. what it should be** so we can 
 - [ ] **Fixed mode axis** — switch the radio to Fixed/Scroll-F; the axis + click-to-tune stay correct (edge-to-edge), width matches. ✎
 - [ ] **Set Fixed edges from app** — set the Fixed band edges from the app (command 27 1E); radio follows.
 - [ ] **Scope background color** — the selectable scope background applies.
+- [ ] **Radio's own scope settings (group 2)** — on each radio, click each button after **Radio** in the scope strip and check the radio's scope menu follows: Radio hold (picture freezes), Speed FAST/MID/SLOW, Center type, VBW NAR/WIDE, Scope in TX (705, MK2), Marker (MK2). Then change each on the radio; the button follows after reconnect or within the next refresh. ✎
+- [ ] **MK2 Scroll** — on the IC-7300MK2, Scroll on in Center mode gives SCROLL-C, in Fixed mode SCROLL-F; the axis stays correct. ✎
+- [ ] **IC-7300 Scope in TX** — check whether the original IC-7300 answers `27 1B` (it is left off there until confirmed). ✎
 
 ## 5. Radio control panel (the collapsible drawer)
 

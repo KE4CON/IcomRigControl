@@ -1279,6 +1279,10 @@ public partial class Transceiver : IAsyncDisposable
     /// ScopeMode immediately; the next waveform header confirms it.
     public async Task SetScopeModeAsync(ScopeDisplayMode mode, CancellationToken ct = default)
     {
+        // SCROLL-C / SCROLL-F are IC-7300MK2 only (MK2 reference p.25): elsewhere fall back
+        // to the plain Center / Fixed mode they scroll from.
+        if (!HasScopeScroll && mode is ScopeDisplayMode.ScrollCenter or ScopeDisplayMode.ScrollFixed)
+            mode = mode == ScopeDisplayMode.ScrollCenter ? ScopeDisplayMode.Center : ScopeDisplayMode.Fixed;
         await _transport.WriteAsync(_builder.SetScopeMode(mode), ct);
         if (mode != ScopeMode)
         {

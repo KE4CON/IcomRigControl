@@ -48,6 +48,18 @@ None yet.
 
 ## Sessions
 
+### 2026-12-23 — The radio's own scope settings (full-control pass, group 2)
+
+Read the scope rows of the IC-705 CI-V Reference (2020-07-21, pp.15-16) and the IC-7300MK2 CI-V Reference
+(p.5 table, p.25 formats); Hamlib's icom_defs.h / ic7300.c (community) as the second source.
+- ☑ 27 17 hold, 27 1A sweep speed and 27 1D VBW carry two bytes (fixed 00, then the value); 27 1B, 27 1C and
+  27 20 carry one. Both references agree. Test: FullCivGroup2CodecTests.SetScopeSetting_HasTheReferenceDataField.
+- ☑ 27 14 02/03 (SCROLL-C/F) and 27 20 (marker position) are in the MK2 reference only; the 705 lists Center/Fixed.
+  Gated to the MK2. Tests: ScrollModes_AreTheMk2Codes, ScrollMode_FallsBackOffTheMk2, EachRadioOffersOnly….
+- ⏸ IC-7300: 27 1B (scope during TX) and the scroll modes are in Hamlib (community) but not confirmed in the
+  7300 manual, so they are left off the 7300 until a real radio or the manual shows them.
+- ☐ Every new button on each real radio (TESTING_CHECKLIST §4).
+
 ### 2026-12-21 — Every CI-V command Icom publishes, against the program (full-control pass, group 1)
 
 Jim asked that the program operate everything the radio lets a computer operate. Read the whole command table

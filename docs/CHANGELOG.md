@@ -6,6 +6,10 @@ in, so it can always be traced back in the git history.
 
 ---
 
+## 2026-12-23
+
+- **The radio's own scope settings (full-control pass, group 2).** The scope strip, in both the Classic and Console layouts, now has buttons for the settings in the radio's own scope menu: **Radio hold**, sweep **Speed** (FAST / MID / SLOW), **Center type**, **VBW** (narrow or wide), **Scope in TX** (IC-705 and IC-7300MK2), and on the IC-7300MK2 the **Marker** position and a **Scroll** button for the SCROLL-C and SCROLL-F modes. Each button follows the radio if you change the setting there. Built from Icom's command references for the IC-705 and IC-7300MK2. Not yet tried on a real radio.
+
 ## 2026-12-21
 
 - **More of the radio's own controls (full-control pass, group 1).** Jim asked for every control Icom publishes a computer command for. A line-by-line check of Icom's command references for the IC-705 and IC-7300MK2 found what was still missing; this is the first group. New in the Classic drawer and the Console's switches, on all three radios: **TX width** (the SSB transmit bandwidth, WIDE / MID / NAR), **AGC time** (the exact time behind FAST / MID / SLOW), **Radio TS** (the radio's own tuning step) and **XFC** (listen on your transmit frequency). Under the S-meter, **BUSY**, **TONE** and **OVF** light up while the radio shows them. On the IC-705 the repeater row now shows the offset and lets you type a new one. On the IC-7300MK2: **APF** and **APF peak**, **IP+**, the radio's own **TX inhibit** switch, and **RX ANT**. The Radio Menu can now set the split offset (IC-705) and the FM split offsets (IC-7300MK2). Fixed: the DUP−/DUP+ buttons were shown on the IC-7300 and IC-7300MK2, which have no duplex, so the radio ignored them; they are now on the IC-705 only. Not yet tried on a real radio. (PR #198)

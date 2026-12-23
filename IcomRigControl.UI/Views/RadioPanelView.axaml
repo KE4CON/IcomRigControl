@@ -447,6 +447,9 @@
                         <ToggleButton Content="{Binding ScopeModeLabel}" IsChecked="{Binding ScopeFixedMode, Mode=TwoWay}"
                                       FontSize="10" Padding="8,2" MinWidth="58"
                                       ToolTip.Tip="Switch the scope between Center mode (centred on your operating frequency) and Fixed mode (a fixed band between two edge frequencies). The axis relabels to match."/>
+                        <ToggleButton Content="Scroll" IsChecked="{Binding ScopeScroll, Mode=TwoWay}" IsVisible="{Binding ShowScopeScroll}"
+                                      FontSize="10" Padding="8,2"
+                                      ToolTip.Tip="IC-7300MK2: the scroll modes. In Center mode this is SCROLL-C, in Fixed mode SCROLL-F."/>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center" Margin="0,0,14,0">
                         <TextBlock Text="Span" Foreground="{DynamicResource ThemeMuted}" FontSize="10" VerticalAlignment="Center"/>
@@ -489,6 +492,21 @@
                                  ToolTip.Tip="Higher edge frequency in MHz, e.g. 14.350"/>
                         <Button Classes="tool" Content="Set" Command="{Binding SetScopeEdgesCommand}" FontSize="10" Padding="8,2"
                                 ToolTip.Tip="Store these edges into the chosen slot and show it (Fixed mode)"/>
+                    </StackPanel>
+                    <!-- The radio's own scope settings (27 17 / 1A / 1B / 1C / 1D / 20) -->
+                    <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center" Margin="14,0,0,0">
+                        <TextBlock Text="Radio" Foreground="{DynamicResource ThemeMuted}" FontSize="10" VerticalAlignment="Center"/>
+                        <ItemsControl ItemsSource="{Binding ScopeSettingControls}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="4"/></ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:SteppedControlViewModel">
+                                    <Button Content="{Binding Display}" Command="{Binding CycleCommand}" FontSize="10" Padding="6,2"
+                                            ToolTip.Tip="The radio's own scope setting. Click to step through its choices."/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
                     </StackPanel>
                 </WrapPanel>
 

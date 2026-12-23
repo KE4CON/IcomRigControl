@@ -8,7 +8,7 @@ in, so it can always be traced back in the git history.
 
 ## 2026-12-23
 
-- **The radio's own scope settings (full-control pass, group 2).** The scope strip, in both the Classic and Console layouts, now has buttons for the settings in the radio's own scope menu: **Radio hold**, sweep **Speed** (FAST / MID / SLOW), **Center type**, **VBW** (narrow or wide), **Scope in TX** (IC-705 and IC-7300MK2), and on the IC-7300MK2 the **Marker** position and a **Scroll** button for the SCROLL-C and SCROLL-F modes. Each button follows the radio if you change the setting there. Built from Icom's command references for the IC-705 and IC-7300MK2. Not yet tried on a real radio.
+- **The radio's own scope settings (full-control pass, group 2).** The scope strip, in both the Classic and Console layouts, now has buttons for the settings in the radio's own scope menu: **Radio hold**, sweep **Speed** (FAST / MID / SLOW), **Center type**, **VBW** (narrow or wide), **Scope in TX** (IC-705 and IC-7300MK2), and on the IC-7300MK2 the **Marker** position and a **Scroll** button for the SCROLL-C and SCROLL-F modes. Each button follows the radio if you change the setting there. Built from Icom's command references for the IC-705 and IC-7300MK2. Not yet tried on a real radio. (PR #199)
 
 ## 2026-12-21
 

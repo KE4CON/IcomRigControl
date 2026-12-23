@@ -236,6 +236,15 @@
                     </Grid>
                     <views:BarMeterControl Height="18" Fraction="{Binding SMeterFraction}" HotFrom="0.6"
                                            ToolTip.Tip="S-meter. Blocks past S9 light in red."/>
+                    <!-- Status lamps, shown only while lit, like the radio's own display (15 01 / 15 05 / 15 07). -->
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <TextBlock Text="BUSY" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource ThemeAccentText}"
+                                   IsVisible="{Binding SquelchOpenLamp}" ToolTip.Tip="The squelch is open: a signal is coming through"/>
+                        <TextBlock Text="TONE" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource ThemeAccentText}"
+                                   IsVisible="{Binding ToneSquelchOpenLamp}" ToolTip.Tip="Tone or DTCS squelch is open: the right tone is being received (FM)"/>
+                        <TextBlock Text="OVF" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource ThemeDanger}"
+                                   IsVisible="{Binding OverflowLamp}" ToolTip.Tip="Overload: a very strong signal. Try the attenuator or less RF gain"/>
+                    </StackPanel>
 
                     <ItemsControl ItemsSource="{Binding TxMeterChoices}" Margin="0,6,0,0">
                         <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
@@ -548,14 +557,22 @@
                             <Button Classes="ck" Content="∂F scan" Command="{Binding StartDeltaFScanCommand}" MinWidth="64"
                                     ToolTip.Tip="Sweep the selected span around your current frequency"/>
                         </StackPanel>
-                        <TextBlock Classes="cap" Text="REPEATER OFFSET" Margin="0,4,0,0"/>
-                        <StackPanel Orientation="Horizontal" Spacing="6">
+                        <TextBlock Classes="cap" Text="REPEATER OFFSET" Margin="0,4,0,0" IsVisible="{Binding ShowDuplex}"/>
+                        <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding ShowDuplex}">
                             <Button Classes="ck" Content="Simplex" Command="{Binding SetSimplexCommand}" MinWidth="64"
                                     ToolTip.Tip="Transmit and receive on the same frequency"/>
                             <Button Classes="ck" Content="DUP−" Command="{Binding SetDuplexMinusCommand}" MinWidth="56"
                                     ToolTip.Tip="Transmit below the receive frequency"/>
                             <Button Classes="ck" Content="DUP+" Command="{Binding SetDuplexPlusCommand}" MinWidth="56"
                                     ToolTip.Tip="Transmit above the receive frequency"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding ShowDuplex}">
+                            <TextBlock Text="{Binding DuplexOffsetText}" FontFamily="Courier New" VerticalAlignment="Center"
+                                       ToolTip.Tip="The repeater offset the radio is using now"/>
+                            <TextBox Text="{Binding DuplexOffsetInput}" PlaceholderText="0.600 (MHz)" Width="96"
+                                     ToolTip.Tip="Type a new repeater offset in MHz, for example 0.600 or 5"/>
+                            <Button Classes="ck" Content="Set" Command="{Binding SetDuplexOffsetCommand}" MinWidth="44"
+                                    ToolTip.Tip="Send this offset to the radio"/>
                         </StackPanel>
                     </StackPanel>
                 </Border>

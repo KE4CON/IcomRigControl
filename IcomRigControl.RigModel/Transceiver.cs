@@ -16,7 +16,7 @@ public enum DuplexMode { Simplex, Minus, Plus }
 /// exposes clean async methods and events. This is the only class that
 /// Services and UI should ever talk to directly.
 /// </summary>
-public class Transceiver : IAsyncDisposable
+public partial class Transceiver : IAsyncDisposable
 {
     private readonly ICivTransport _transport;
     private readonly CivFrameBuilder _builder;
@@ -745,8 +745,10 @@ public class Transceiver : IAsyncDisposable
     /// Set the FM duplex (repeater) direction: simplex, DUP- or DUP+ (command 0F 10/11/12).
     /// Fire-and-forget (no plain duplex-read is polled); the radio applies the offset amount
     /// from its own per-band repeater-offset setting. Never keys the radio.
+    /// IC-705 only: the IC-7300 and IC-7300MK2 have no duplex (their 0F knows only split
+    /// OFF/ON), so on those radios this sends nothing (see <see cref="HasDuplex"/>).
     public Task SetDuplexAsync(DuplexMode mode, CancellationToken ct = default) =>
-        _transport.WriteAsync(_builder.SetDuplex(mode switch
+        !HasDuplex ? Task.CompletedTask : _transport.WriteAsync(_builder.SetDuplex(mode switch
         {
             DuplexMode.Minus => CivCommands.DuplexMinus,
             DuplexMode.Plus => CivCommands.DuplexPlus,
@@ -923,6 +925,7 @@ public class Transceiver : IAsyncDisposable
             CivCommands.FuncManualNotch, CivCommands.FuncTwinPeak, CivCommands.FuncDialLock,
             CivCommands.FuncRepeaterTone, CivCommands.FuncToneSquelch, CivCommands.FuncDtcs,
             CivCommands.FuncFilterShape, CivCommands.FuncManualNotchWidth,
+            CivCommands.FuncSsbTxBandwidth,
         };
 
         try
@@ -935,6 +938,7 @@ public class Transceiver : IAsyncDisposable
             await Task.Delay(20, ct);
             await ReadTunerAsync(ct);
             await Task.Delay(20, ct);
+            await RefreshExtraControlsAsync(ct);
             await ReadFilterWidthAsync(ct);
         }
         catch (OperationCanceledException) { throw; }
@@ -1168,6 +1172,8 @@ public class Transceiver : IAsyncDisposable
             // While split is on, keep the transmit (unselected) VFO frequency live for the
             // split readout. Costs one extra frame per poll only during split operation.
             if (SplitOn) await _transport.WriteAsync(_builder.ReadUnselectedVfoFrequency(), ct);
+            // Squelch-open / tone-squelch-open / OVF lights, every other cycle.
+            await WriteIndicatorReadsAsync(ct);
         }
 
         // Wait (briefly) for the cycle's last meter reply so the snapshot carries
@@ -1385,6 +1391,10 @@ public class Transceiver : IAsyncDisposable
         // IndexOutOfRangeException that escaped the read loop and killed all
         // further reception. Genuine radio replies always come From the radio.
         if (frame.From == CivCommands.AddrController)
+            return;
+
+        // Replies for the group-1 controls (TransceiverExtras.cs) are handled there.
+        if (ApplyExtraFrame(frame))
             return;
 
         switch (frame.Command)

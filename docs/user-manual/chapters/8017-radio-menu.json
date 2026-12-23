@@ -135,6 +135,11 @@
             "Two dropdowns (a pair)",
             "Two little labeled dropdowns side by side on the one row — for example **HPF** and **LPF**, or **Higher edge** and **Lower edge**.",
             "A setting that is really two numbers at once — the low and high edges of a receive filter (the **HPF/LPF** rows under Tone Control/TBW), or the two edges of a transmit bandwidth (the **TBW** rows). Pick a value in each dropdown; the radio is updated as soon as you change either one."
+          ],
+          [
+            "Offset box",
+            "The current offset (for example **+0.600 MHz**), a box to type a new one in megahertz, and a **Set** button.",
+            "A signed frequency offset — the **SPLIT Offset** on the IC-705 and the two **FM SPLIT Offset** rows (HF and 50 MHz) on the IC-7300MK2, used for repeater work with split. Type, for example, **-0.600** and click **Set**; the range is −9.999 to +9.999 MHz in 1 kHz steps."
           ]
         ]
       }

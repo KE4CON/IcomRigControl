@@ -15,7 +15,7 @@ public sealed record SetItemDef(
     string Category,      // SET-menu category (Function, Display, Connectors, …)
     string? Subpath,      // finer grouping / mode context, if any
     string Name,          // display name
-    string Type,          // toggle | enum | signed | level | pair | deferred | other
+    string Type,          // toggle | enum | signed | level | pair | offset | deferred | other
     int[]? Range,         // [min,max] for signed/enum/level; null otherwise
     IReadOnlyDictionary<int, string>? Options, // code→label for enum/toggle (field A for pair)
     string DataRaw,       // the reference's raw Data column (provenance)
@@ -27,7 +27,7 @@ public sealed record SetItemDef(
     string? LabelA = null,  // caption for field A (byte 0), e.g. "HPF"
     string? LabelB = null)  // caption for field B (byte 1), e.g. "LPF"
 {
-    public bool Editable => !ReadOnly && !Deferred && Type is "toggle" or "enum" or "signed" or "level" or "pair";
+    public bool Editable => !ReadOnly && !Deferred && Type is "toggle" or "enum" or "signed" or "level" or "pair" or "offset";
     public int Min => Range is { Length: >= 1 } ? Range[0] : 0;
     public int Max => Range is { Length: >= 2 } ? Range[1] : 0;
 }
@@ -146,6 +146,7 @@ public sealed class RadioMenuCatalog
         "enum"   => new[] { (byte)Math.Clamp(value, 0, 255) },
         "signed" => new[] { (byte)Math.Clamp(value + 5, 0, 10) }, // -5..+5 ⇒ 00..10
         "level"  => BcdCodec.EncodeLevel(Math.Clamp(value, 0, 255)),
+        "offset" => BcdCodec.EncodeSplitOffsetKhz(value),         // signed kHz, ±9999
         _        => throw new InvalidOperationException($"Item {def.Item} ({def.Type}) is not writable."),
     };
 
@@ -160,6 +161,7 @@ public sealed class RadioMenuCatalog
             "enum"   => bytes[0],
             "signed" => bytes[0] - 5,                       // 00..10 ⇒ -5..+5
             "level"  => bytes.Length >= 2 ? BcdCodec.DecodeLevel(bytes) : null,
+            "offset" => BcdCodec.DecodeSplitOffsetKhz(bytes),      // 4 bytes ⇒ signed kHz
             _        => null,
         };
     }

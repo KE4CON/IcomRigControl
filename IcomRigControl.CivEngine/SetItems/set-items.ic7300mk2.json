@@ -4,7 +4,7 @@
  "command": "1A 05",
  "source": "IC7300MK2 CI-V Reference (two-tool extraction + grounded pair tables)",
  "note": "Regenerated 2026-12-10 via two independent PDF extractors (pdfplumber grid + PyMuPDF words) that agree on every item; pair option tables reuse the grounded IC-7300 catalog.",
- "activeCount": 186,
+ "activeCount": 188,
  "totalCount": 267,
  "items": [
   {
@@ -902,12 +902,15 @@
    "category": "Function",
    "subpath": "SPLIT",
    "name": "FM SPLIT Offset",
-   "type": "deferred",
-   "range": null,
+   "type": "offset",
+   "range": [
+    -9999,
+    9999
+   ],
    "options": null,
    "dataRaw": "",
    "readOnly": false,
-   "deferred": true,
+   "deferred": false,
    "civPage": 7
   },
   {
@@ -917,12 +920,15 @@
    "category": "Function",
    "subpath": "SPLIT",
    "name": "FM SPLIT Offset",
-   "type": "deferred",
-   "range": null,
+   "type": "offset",
+   "range": [
+    -9999,
+    9999
+   ],
    "options": null,
    "dataRaw": "",
    "readOnly": false,
-   "deferred": true,
+   "deferred": false,
    "civPage": 7
   },
   {

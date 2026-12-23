@@ -487,6 +487,9 @@ Each is stated in full in its BUILD_HISTORY.md entry; this list exists so none i
   fudges a wrong letter into a pass.
 - **MT63 receive:** the interleave picker must match the sender — no auto-detect.
 - **Backlog:** nothing in BACKLOG.md is built without an explicit go from the owner (P14).
+- **Duplex is IC-705 only.** The IC-7300 and IC-7300MK2 have no DUP−/DUP+ (their 0F reads split OFF/ON only);
+  `Transceiver.HasDuplex` gates it. Full-control pass (Jim, 2026-12-21): every command in Icom's CI-V references
+  gets a control; the remaining groups are in RADIO_FEATURE_COVERAGE.md ("Full-control pass").
 
 ## Waiting on real hardware (from the build history — not yet confirmed; never present as fact)
 - IC-705: meter scaling byte-for-byte against a real IC-705 (it shares the IC-7300 decoder); the full app on
@@ -505,6 +508,9 @@ Each is stated in full in its BUILD_HISTORY.md entry; this list exists so none i
   (part 3b): that the radio accepts our 1364+556-byte packets at real-time pace with MOD Input = LAN/WLAN, the
   key-to-sound delay, and whether our 150 ms transmit buffer (wfview's; kappanhang asks for 300) is enough on Wi-Fi.
 - PSK31: real off-air signals.
+- Full-control pass group 1 (2026-12-21): every new control on each radio (TX width, AGC time, Radio TS, XFC,
+  BUSY/TONE/OVF, 705 duplex offset, split offsets, MK2 APF/IP+/TX inhibit/RX ANT). IC-7300: whether it answers
+  15 05 / 15 07 (Hamlib says yes, community), and its FM split offset format (manual 19-10, not yet read).
 - Filter width (1A 03, 2026-12-21): grounded on the IC-705 CI-V Reference p.19 only; the IC-7300 / MK2 tables (same
   command and ranges) come from Hamlib and wfview (community) until checked against their own references and radios.
 - Antenna Tuning (SWR): which modes give a steady carrier on a CI-V PTT (RTTY default, AM, FM) on each radio;

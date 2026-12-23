@@ -92,9 +92,9 @@ public class CivFrameParser
         }
 
         // Heuristic: commands that carry a subcommand byte have one as the first
-        // remainder byte for the multi-function command groups (14h,15h,16h,1Ah,1Bh,1Ch,21h,27h).
+        // remainder byte for the multi-function command groups (12h,14h,15h,16h,1Ah,1Bh,1Ch,21h,27h).
         // Simple commands (03h,04h,05h,06h,07h,08h,09h,0Ah,0Bh,etc.) do not.
-        bool hasSubCommand = command is 0x07 or 0x08 or 0x0E or 0x14 or 0x15 or 0x16
+        bool hasSubCommand = command is 0x07 or 0x08 or 0x0E or 0x12 or 0x14 or 0x15 or 0x16
                                        or 0x1A or 0x1B or 0x1C or 0x1E or 0x21 or 0x27;
 
         if (hasSubCommand && remainder.Count > 0)

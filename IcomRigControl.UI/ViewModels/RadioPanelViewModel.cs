@@ -172,6 +172,7 @@ public partial class RadioPanelViewModel : ViewModelBase
             Dispatcher.UIThread.Post(() => SetScopeRefLevelFromRadio(db));
 
         BuildControls();
+        BuildExtraControls();
         InitConsole();
         InitFilterWidth();
 

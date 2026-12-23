@@ -259,6 +259,53 @@ public class CivFrameBuilder
     /// DUP+ (12). The offset amount itself is a separate setting; this picks the direction.
     public byte[] SetDuplex(byte code) => Build(CivCommands.SplitControl, code);
 
+    /// Send the duplex offset frequency (command 0D + 3-byte field; IC-705 only).
+    public byte[] SetDuplexOffset(long offsetHz) =>
+        Build(CivCommands.SetDuplexOffset, data: BcdCodec.EncodeDuplexOffset(offsetHz));
+
+    /// Read the duplex offset frequency (command 0C; IC-705 only). Reply: 0C + 3 bytes.
+    public byte[] ReadDuplexOffset() => Build(CivCommands.ReadDuplexOffset);
+
+    // ── Receive-side extras (group 1 of the full-CI-V pass) ─────────────────
+
+    /// Set the radio's own tuning step (command 10 + 1 BCD byte). The codes differ by
+    /// radio: IC-705 00-13, IC-7300 / MK2 00-08 (see RadioTuningSteps in RigModel).
+    public byte[] SetTuningStep(byte code) =>
+        Build(CivCommands.TuningStep, data: new[] { BcdCodec.EncodeBcdByte(code) });
+
+    /// Read the radio's tuning step (command 10). Reply: 10 + 1 BCD byte.
+    public byte[] ReadTuningStep() => Build(CivCommands.TuningStep);
+
+    /// Set the selected AGC time constant (command 1A 04 + 1 BCD byte 00-13).
+    public byte[] SetAgcTime(byte code) =>
+        Build(CivCommands.MemorySetMenu, CivCommands.AgcTimeSub, new[] { BcdCodec.EncodeBcdByte(code) });
+
+    /// Read the selected AGC time constant (command 1A 04).
+    public byte[] ReadAgcTime() => Build(CivCommands.MemorySetMenu, CivCommands.AgcTimeSub);
+
+    /// Turn XFC (listen on the transmit frequency) on or off (command 1C 02 + 00/01).
+    public byte[] SetXfc(bool on) =>
+        Build(CivCommands.PttTunerStatus, CivCommands.XfcSub, new[] { on ? CivCommands.FuncOn : CivCommands.FuncOff });
+
+    /// Read XFC (command 1C 02).
+    public byte[] ReadXfc() => Build(CivCommands.PttTunerStatus, CivCommands.XfcSub);
+
+    /// Turn the receive antenna (RX ANT) on or off (command 12 00 + 00/01; IC-7300MK2 only).
+    public byte[] SetRxAntenna(bool on) =>
+        Build(CivCommands.RxAntenna, CivCommands.RxAntennaSub, new[] { on ? CivCommands.FuncOn : CivCommands.FuncOff });
+
+    /// Read the receive antenna setting (command 12 00; IC-7300MK2 only).
+    public byte[] ReadRxAntenna() => Build(CivCommands.RxAntenna, CivCommands.RxAntennaSub);
+
+    /// Read the noise / S-meter squelch status (command 15 01): 00 closed, 01 open.
+    public byte[] ReadSquelchStatus() => Build(CivCommands.ReadMeter, CivCommands.MeterSql);
+
+    /// Read the squelch status counting tone / DTCS squelch (command 15 05).
+    public byte[] ReadVariousSquelchStatus() => Build(CivCommands.ReadMeter, CivCommands.MeterVariousSql);
+
+    /// Read the OVF (overload) indicator (command 15 07): 00 off, 01 on.
+    public byte[] ReadOverflow() => Build(CivCommands.ReadMeter, CivCommands.MeterOvf);
+
     // ── RIT / delta-TX (command 21; identical on 7300, 7300MK2, 705) ─────────
 
     /// Set the RIT / delta-TX offset frequency in Hz (command 21 00 + 3-byte

@@ -171,7 +171,7 @@ public partial class ToneFrequencyViewModel : ObservableObject
 public partial class SteppedControlViewModel : ObservableObject
 {
     private readonly Func<byte, System.Threading.Tasks.Task> _setter;
-    private readonly IReadOnlyList<(byte Value, string Label)> _steps;
+    private IReadOnlyList<(byte Value, string Label)> _steps;
     private int _index;
 
     public byte Sub { get; }
@@ -201,6 +201,16 @@ public partial class SteppedControlViewModel : ObservableObject
     }
 
     /// Update from a radio reading without advancing/sending.
+    /// Replace the step labels (same values, same order) — e.g. the AGC time constant, whose
+    /// seconds differ between AM and the other modes. Keeps the current step.
+    public void Relabel(Func<byte, string> label)
+    {
+        var steps = new (byte Value, string Label)[_steps.Count];
+        for (int i = 0; i < steps.Length; i++) steps[i] = (_steps[i].Value, label(_steps[i].Value));
+        _steps = steps;
+        Display = $"{Name}: {_steps[_index].Label}";
+    }
+
     public void SetFromValue(byte value)
     {
         for (int i = 0; i < _steps.Count; i++)

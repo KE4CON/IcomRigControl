@@ -80,6 +80,7 @@ meter that looks wrong, write the **raw count vs. what it should be** so we can 
 - [ ] **IC-7300 Scope in TX** — check whether the original IC-7300 answers `27 1B` (it is left off there until confirmed). ✎
 - [ ] **Scan types (group 3)** — with scan edges set, pick each scan type in the scan type box and click **Scan**; the radio starts that scan (programmed, fine programmed, ∂F, fine ∂F, memory, select memory, and mode select on the 705). **Resume** OFF stops on a signal, ON carries on. **SEL scan** SEL1 covers only SEL1 channels. ✎
 - [ ] **Memory line (group 3)** — first save the memories with the Memory Editor. Go to channel 5, then P1/P2 (7300, MK2) or group 1 and 100 (705). **M→VFO** copies the channel to the VFO. **Write** once shows "Sure? Click again" and does nothing; twice stores into the channel. **Clear** the same. The select-channel button marks the channel SEL1-3 on the radio. Restore the memories afterward. ✎
+- [ ] **Radio's memory keyer (group 4)** — on each radio, note what M1-M8 hold on the radio's KEYER screen. In the Keyer window click **Read from radio**: the boxes match. Change M8, **Write**, and check the radio shows it; send it from the radio. Put * in two channels: the second is refused. Clear M8 and check it is empty on the radio. Put the old text back. ✎
 
 ## 5. Radio control panel (the collapsible drawer)
 

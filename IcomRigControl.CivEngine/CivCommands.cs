@@ -254,6 +254,11 @@ public static class CivCommands
     // All item numbers and value codes grounded on the IC-705 CI-V Reference GPS Set
     // table (pp. 18-21), never guessed.
     public const byte BandStackingSub  = 0x01; // 1A 01: band-stacking register contents
+    // 1A 02: send/read the radio's own memory keyer contents, M1-M8. IC-705 CI-V Reference p.20,
+    // IC-7300MK2 CI-V Reference p.19, IC-7300 full manual p.19-10: channel byte 01-08, then up to
+    // 70 ASCII characters; '*' inserts the contest number (one channel only, else the radio says FA);
+    // one or more spaces clears the channel.
+    public const byte KeyerMemorySub   = 0x02;
     public const byte GpsSetSub        = 0x05; // 1A 05: the GPS Set menu group
     // 1A 03: send/read the selected IF filter width (one BCD byte, an index; see FilterWidth).
     // IC-705 CI-V Reference command table p.5 and "IF filter width settings" p.19.

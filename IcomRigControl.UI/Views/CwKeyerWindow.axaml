@@ -7,7 +7,7 @@
         x:Class="IcomRigControl.UI.Views.CwKeyerWindow"
         x:DataType="vm:CwKeyerViewModel"
         Title="Keyer Memories"
-        Width="560" Height="620"
+        Width="640" Height="760"
         Background="{DynamicResource ThemeBg}">
 
     <Grid RowDefinitions="Auto,*,Auto,Auto" Margin="16">
@@ -67,6 +67,49 @@
                                 </Button.Styles>
                             </Button>
                         </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- The radio's own memory keyer (command 1A 02) -->
+                <TextBlock Text="Radio's Memory Keyer M1-M8 (command 1A 02)" Foreground="{DynamicResource ThemeAccentText}" FontSize="14" FontWeight="Bold"/>
+                <Border Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="These are stored inside the radio (up to 70 characters each) and sent from the radio's own KEYER screen. Click Read from radio first; Write replaces what the radio holds in that channel. ^ joins the next two letters (^BT); * inserts the contest number (one channel only); an empty box clears the channel."
+                                   Foreground="{DynamicResource ThemeSubtext}" FontSize="11" TextWrapping="Wrap"/>
+                        <ItemsControl ItemsSource="{Binding RadioMemories}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid ColumnDefinitions="36,*,70" Margin="0,0,0,4">
+                                        <TextBlock Grid.Column="0" Text="{Binding Index, StringFormat='M{0}'}"
+                                                   Foreground="{DynamicResource ThemeSuccess}" VerticalAlignment="Center" FontFamily="Courier New"/>
+                                        <TextBox Grid.Column="1" Text="{Binding Text}" FontFamily="Courier New"
+                                                 MaxLength="70" Margin="0,0,6,0"
+                                                 PlaceholderText="(not read yet)"/>
+                                        <Button Grid.Column="2" Content="Write"
+                                                Command="{Binding $parent[ItemsControl].((vm:CwKeyerViewModel)DataContext).WriteRadioMemoryCommand}"
+                                                CommandParameter="{Binding}" IsEnabled="{Binding HasBeenRead}"
+                                                ToolTip.Tip="Store this text in the radio's memory keyer channel"
+                                                Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" HorizontalAlignment="Stretch">
+                                            <Button.Styles>
+                                    <Style Selector="Button:pointerover /template/ ContentPresenter">
+                                        <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                                        <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
+                                    </Style>
+                                </Button.Styles>
+                                        </Button>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <Button Content="Read from radio" Command="{Binding ReadRadioMemoriesCommand}" HorizontalAlignment="Left"
+                                Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="10,6">
+                            <Button.Styles>
+                                    <Style Selector="Button:pointerover /template/ ContentPresenter">
+                                        <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                                        <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
+                                    </Style>
+                                </Button.Styles>
+                        </Button>
                     </StackPanel>
                 </Border>
 

@@ -600,6 +600,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
         {
             DataContext = keyerViewModel
         };
+        keyerWindow.Closed += (_, _) => keyerViewModel.Dispose(); // stop listening for keyer memory replies
         keyerWindow.Show();
     }
 

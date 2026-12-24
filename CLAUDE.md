@@ -477,6 +477,11 @@ Headline of every entry in the history, in its original order:
   User Manual ch.1025. Waterfall drawn without smoothing (PR #192).
   A "View:" chip right of the SWR button names the view (Classic / Light Console / Dark Console, from
   Services MainLayoutName; Night counts as dark) because a light Console looked like Classic (Jim, 2026-12-21).
+  SIGNAL METER + OTHER VFO (Jim, 2026-12-24): Settings > Appearance > Signal meter (AppSettings.SignalMeterStyle,
+  "Bar" default / "Needle", Services SignalMeterStyle) picks the bar or NeedleMeterControl (same SMeterFraction).
+  The other VFO (25 01) is shown small beside the big one at all times, captioned by role (RECEIVE + TRANSMIT /
+  OTHER VFO, TRANSMIT (SPLIT)) and never as "A"/"B": 07 has no read form, so which VFO is selected is unknown.
+  Knobs turn by circling the mouse (Services KnobTurn, relative, short way round, center dead zone).
   SECTIONS (Jim, 2026-12-24, PR #215; a work in progress he will refine): the Console's knobs and switches are
   grouped by job, each section beside its own picture or meter (rule: when you turn a control you can see right
   there what it does). Services `ControlSections` is the ONE table of control label -> section (unlisted -> Radio;
@@ -570,7 +575,10 @@ Each is stated in full in its BUILD_HISTORY.md entry; this list exists so none i
 - State sync (2026-12-24): that the once-a-second 03/04/0F/25 01 reads and the 10-per-second knob slice leave the meters and
   waterfall smooth on each radio over USB and the network; that the IC-7300 / MK2 answer the 0F split read.
 - Console sections (2026-12-24): how many Hz one PBT 1 / PBT 2 / notch step moves on each radio (not in the CI-V
-  references), so the readouts can show Hz instead of "left/right n"; that the filter picture moves the same way as
+  references), so the readouts can show Hz instead of "left/right n"; the "≈ n kHz getting through" label follows
+  wfview's PBT model (community, ONE source: shift = (v-128)/127 x filter width, passband = overlap of two copies
+  each moved by half that; Hamlib gives no Hz here); the other-VFO readout (25 01 from the state-sync loop,
+  PR #216) on each radio; that the filter picture moves the same way as
   the radio's own FILTER screen; RF power's "≈ W" against the PO meter (assumes 0-100 % maps linearly to watts).
 - Antenna Tuning (SWR): which modes give a steady carrier on a CI-V PTT (RTTY default, AM, FM) on each radio;
   the IC-7300 answering the `26 00` mode read (falls back to `04`); readings per second over USB and the network.

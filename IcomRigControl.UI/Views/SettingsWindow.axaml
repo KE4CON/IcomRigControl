@@ -50,6 +50,11 @@
                           SelectedItem="{Binding SelectedMainLayout}"
                           HorizontalAlignment="Stretch"
                           ToolTip.Tip="Classic: the front panel with a drawer of radio controls. Console: a big frequency display, bar meters and a main dial across the top, band and mode buttons, and a strip of level knobs. Both have every control; the change applies when you save."/>
+                <TextBlock Text="Signal meter (Console layout)" Foreground="{DynamicResource ThemeSubtext}" FontSize="11" Margin="0,8,0,0"/>
+                <ComboBox ItemsSource="{Binding AvailableSignalMeters}"
+                          SelectedItem="{Binding SelectedSignalMeter}"
+                          HorizontalAlignment="Stretch"
+                          ToolTip.Tip="How the SIGNAL box at the top of the Console layout shows the S-meter: a bar of blocks, or a needle meter. Both use the same scale. The change applies when you save."/>
                 <TextBlock Text="Accent Color" Foreground="{DynamicResource ThemeSubtext}" FontSize="11" Margin="0,8,0,0"/>
                 <ComboBox ItemsSource="{Binding AvailableAccentColors}"
                           SelectedItem="{Binding SelectedAccentColor}"

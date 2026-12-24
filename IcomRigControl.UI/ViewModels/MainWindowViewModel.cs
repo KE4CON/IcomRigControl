@@ -396,6 +396,8 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
         UseConsoleLayout = MainLayoutName.IsConsole(settings.MainLayout);
         // The always-visible name of the view on screen ("Classic", "Light Console", "Dark Console").
         LayoutName = MainLayoutName.Describe(settings);
+        // The Console SIGNAL box: segmented bar (default) or needle meter (Settings > Appearance).
+        Panel.UseNeedleMeter = SignalMeterStyle.IsNeedle(settings.SignalMeterStyle);
 
         // Voice announcements: re-apply the flags whenever settings change.
         _voice.Configure(settings.VoiceEnabled, settings.VoiceAnnounceFrequency,

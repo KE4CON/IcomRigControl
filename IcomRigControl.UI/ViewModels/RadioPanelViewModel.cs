@@ -131,6 +131,8 @@ public partial class RadioPanelViewModel : ViewModelBase
                 _splitToggle?.SetFromValue(on);
                 SplitActive = on;          // drives the Split button in the VFO head
                 ShowSplitFrequency = on;   // show the transmit (split) readout only when split is on
+                MainVfoRole = on ? "RECEIVE" : "RECEIVE + TRANSMIT";
+                OtherVfoRole = on ? "TRANSMIT (SPLIT)" : "OTHER VFO";
             });
         _transceiver.UnselectedVfoFrequencyChanged += (_, hz) =>
             Dispatcher.UIThread.Post(() => SplitFrequencyDisplay = FormatFrequency(hz));
@@ -193,13 +195,25 @@ public partial class RadioPanelViewModel : ViewModelBase
     [ObservableProperty]
     private string _frequencyDisplay = "---.---.---";
 
-    /// The split transmit (unselected VFO) frequency, shown smaller under the main
-    /// readout. Only visible while split is on (ShowSplitFrequency).
+    /// The other (unselected) VFO's frequency, read with 25 01. The Console shows it all the time
+    /// beside the main readout; the Classic panel shows it only while split is on (ShowSplitFrequency),
+    /// when it is the transmit frequency.
     [ObservableProperty]
     private string _splitFrequencyDisplay = "---.---.---";
 
     [ObservableProperty]
     private bool _showSplitFrequency;
+
+    /// What the big readout is used for: both receive and transmit, or receive only while split is on.
+    /// The app cannot tell whether VFO A or B is selected: command 07 (07 00 / 07 01) has no read
+    /// form in the IC-705 CI-V reference (2020-07-21, command table), and the readouts must not guess,
+    /// so they name the role, never a letter. (The IC-7300 / MK2 tables were not re-read for this.)
+    [ObservableProperty]
+    private string _mainVfoRole = "RECEIVE + TRANSMIT";
+
+    /// The small readout's caption: the other VFO, which becomes the transmit frequency in split.
+    [ObservableProperty]
+    private string _otherVfoRole = "OTHER VFO";
 
     /// Split on/off, for the Split button in the VFO head (mirrors the drawer's Split
     /// toggle; both drive Transceiver.SetSplitAsync and reflect SplitChanged).
@@ -506,6 +520,7 @@ public partial class RadioPanelViewModel : ViewModelBase
         // The real filter width when known (so a wider filter looks wider), else a nominal shape per mode.
         double width = ControlReadouts.PassbandFraction(Mode, CurrentWidthHz()) ?? NominalWidth(Mode);
         Passband = new Views.PassbandModel(pbt1, pbt2, notch, notchOn, notchWidth, soft, width);
+        UpdatePassbandCaption();   // the "getting through" width follows PBT too
     }
 
     // ── DTCS (digital tone squelch) code + polarity (command 1B 02) ──────────

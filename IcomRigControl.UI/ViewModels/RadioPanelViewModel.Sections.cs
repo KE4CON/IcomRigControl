@@ -117,9 +117,13 @@ public partial class RadioPanelViewModel
 
     private void UpdatePassbandCaption()
     {
-        PassbandCaption = !FilterWidthAvailable
-            ? "This mode has no filter width setting"
-            : SelectedFilterWidth is { } w ? $"{w} wide" : "Width not read yet";
+        if (!FilterWidthAvailable) { PassbandCaption = "This mode has no filter width setting"; return; }
+        if (CurrentWidthHz() is not int hz) { PassbandCaption = "Width not read yet"; return; }
+        // With the twin PBT moved apart, say roughly what really gets through (ControlReadouts, approximate).
+        var levels = _transceiver.Levels;
+        double pbt1 = levels.TryGetValue(CivCommands.PbtInner, out var p1) ? Bipolar(p1) : 0;
+        double pbt2 = levels.TryGetValue(CivCommands.PbtOuter, out var p2) ? Bipolar(p2) : 0;
+        PassbandCaption = ControlReadouts.PassbandCaption(hz, pbt1, pbt2);
     }
 
     /// The filter width in Hz as the panel last knew it (from the radio or the operator), or null.

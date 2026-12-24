@@ -62,4 +62,46 @@ public static class ControlReadouts
         if (span <= 0) return null;
         return Math.Clamp(hz / span, 0.04, 0.95);
     }
+
+    // ── Twin PBT (Jim, 2026-12-24: the width label stayed at the filter width while PBT narrowed it) ──
+    // How far PBT moves the passband is not in Icom's CI-V references. This follows wfview (community,
+    // GPL-3.0, src/receiverwidget.cpp, read 2026-12-24): a PBT value v (0..255, 128 = center) is a shift
+    // of (v - 128) / 127 x the filter width, and the passband drawn is the overlap of two copies of the
+    // filter, each moved by half its PBT's shift. So moving both together slides the passband without
+    // narrowing it, and the two fully apart close it. Only ONE source gives this, so every figure from it
+    // is shown as approximate ("≈") and is on the hardware check sheet; Hamlib gives no Hz for these radios.
+
+    /// <summary>
+    /// Where the two edges of the passband move, in units of HALF the filter width, for PBT 1 and
+    /// PBT 2 given as -1..+1 (0 = center). Low edge moves by the larger shift, high edge by the smaller.
+    /// </summary>
+    public static (double Low, double High) PbtEdgeShifts(double pbt1, double pbt2)
+    {
+        double s1 = Math.Clamp(pbt1, -1, 1), s2 = Math.Clamp(pbt2, -1, 1);
+        return (Math.Max(s1, s2), Math.Min(s1, s2));
+    }
+
+    /// <summary>The width that gets through the twin PBT, in Hz (never below 0).</summary>
+    public static int PbtPassedHz(int filterWidthHz, double pbt1, double pbt2)
+    {
+        if (filterWidthHz <= 0) return 0;
+        var (low, high) = PbtEdgeShifts(pbt1, pbt2);
+        double passed = filterWidthHz * (1 - (low - high) / 2);
+        return (int)Math.Max(0, Math.Round(passed / 50.0) * 50);   // wfview rounds PBT to 50 Hz
+    }
+
+    /// <summary>
+    /// The words under the filter picture: the filter's width while PBT is centered (or both PBT knobs
+    /// are moved together), otherwise roughly what gets through, with the filter's own width beside it.
+    /// </summary>
+    public static string PassbandCaption(int filterWidthHz, double pbt1, double pbt2)
+    {
+        int passed = PbtPassedHz(filterWidthHz, pbt1, pbt2);
+        if (passed >= filterWidthHz) return $"{Khz(filterWidthHz)} wide";
+        return $"≈ {Khz(passed)} getting through ({Khz(filterWidthHz)} filter)";
+    }
+
+    private static string Khz(int hz) => hz >= 1000
+        ? (hz / 1000.0).ToString(hz % 100 == 0 ? "0.0" : "0.00", System.Globalization.CultureInfo.InvariantCulture) + " kHz"
+        : hz.ToString(System.Globalization.CultureInfo.InvariantCulture) + " Hz";
 }

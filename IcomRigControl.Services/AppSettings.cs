@@ -53,6 +53,10 @@ public class AppSettings
     // Anything other than "Console" means Classic, so older settings files keep the Classic look.
     public string MainLayout { get; set; } = "Classic";
 
+    // How the Console layout's SIGNAL box shows the S-meter: "Bar" (the segmented bar, the default) or
+    // "Needle" (a needle meter on the same S1-S9 / +60 dB scale). See SignalMeterStyle.
+    public string SignalMeterStyle { get; set; } = IcomRigControl.Services.SignalMeterStyle.Bar;
+
     // ── My Station (location / contest identity) ─────────────────────────
     // The operator's own location, used to pre-fill contest exchanges (sent
     // state/section) and for location-derived features. KE4CON's callsign is a

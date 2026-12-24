@@ -51,6 +51,14 @@ public partial class SettingsViewModel : ViewModelBase
     [ObservableProperty]
     private string _selectedMainLayout = ClassicLayoutLabel;
 
+    // Console SIGNAL box (AppSettings.SignalMeterStyle): the segmented bar or a needle meter.
+    public const string BarMeterLabel = "Bar (segments)";
+    public const string NeedleMeterLabel = "Needle meter";
+    public List<string> AvailableSignalMeters { get; } = new() { BarMeterLabel, NeedleMeterLabel };
+
+    [ObservableProperty]
+    private string _selectedSignalMeter = BarMeterLabel;
+
     // Custom LIGHT-mode page background, chosen from the color wheel below. When
     // the toggle is off the style's own light background (warm sand for Soft) is
     // used. Only meaningful in Light mode; Dark mode and the Night style ignore it.
@@ -299,6 +307,7 @@ public partial class SettingsViewModel : ViewModelBase
         SelectedAccentColor = AvailableAccentColors.Contains(settings.AccentColor) ? settings.AccentColor : "Amber";
         SelectedMainLayout = string.Equals(settings.MainLayout, "Console", StringComparison.OrdinalIgnoreCase)
             ? ConsoleLayoutLabel : ClassicLayoutLabel;
+        SelectedSignalMeter = SignalMeterStyle.IsNeedle(settings.SignalMeterStyle) ? NeedleMeterLabel : BarMeterLabel;
 
         UseCustomLightBackground = !string.IsNullOrWhiteSpace(settings.CustomLightBackground)
             && ThemeManager.IsValidColor(settings.CustomLightBackground);
@@ -402,6 +411,7 @@ public partial class SettingsViewModel : ViewModelBase
             settings.ThemeStyle = StyleKeyFromLabel(SelectedThemeStyle);
             settings.AccentColor = SelectedAccentColor;
             settings.MainLayout = SelectedMainLayout == ConsoleLayoutLabel ? "Console" : "Classic";
+            settings.SignalMeterStyle = SelectedSignalMeter == NeedleMeterLabel ? SignalMeterStyle.Needle : SignalMeterStyle.Bar;
             settings.CustomLightBackground = UseCustomLightBackground
                 ? $"#{CustomLightBackgroundColor.R:X2}{CustomLightBackgroundColor.G:X2}{CustomLightBackgroundColor.B:X2}"
                 : "";

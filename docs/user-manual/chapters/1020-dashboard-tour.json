@@ -44,7 +44,7 @@
         ["LOGGING", "Memory Editor", "The bulk editor for the radio's memory channels"],
         ["LOGGING", "Awards", "DXCC, grid, and Worked All States progress"],
         ["LOGGING", "Analytics", "Statistics and charts from your log"],
-        ["NET LOGGING", "Net Control (run a net)", "Run a directed net: check-ins, priorities, past nets, and ICS 309 export"],
+        ["NET LOGGING", "Net Control (run a net) · Start another net (new window)", "Run a directed net: check-ins, statuses and roles, calling order, past nets, ADIF and ICS 309 export; several nets can be open at once"],
         ["DECODE & KEYER", "CW Trainer", "The learn-Morse-by-sound copy trainer"],
         ["DECODE & KEYER", "CW Send Trainer", "The practice-sending trainer, graded strictly"],
         ["DECODE & KEYER", "CW Decode", "Live Morse decoding and Zero Beat"],

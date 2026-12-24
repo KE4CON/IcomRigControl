@@ -224,7 +224,27 @@ public partial class NetControlViewModel : ViewModelBase
     }
 
     // The net's name and NCO call are part of the saved roster, so a change is saved too.
-    partial void OnNetNameChanged(string value) { if (CheckIns.Count > 0) SaveRoster(); }
+    partial void OnNetNameChanged(string value)
+    {
+        OnPropertyChanged(nameof(WindowTitle));
+        if (CheckIns.Count > 0) SaveRoster();
+    }
+
+    /// <summary>Which open net this window holds (1 = the first). Several nets can be open at once.</summary>
+    public int Slot => _store?.Slot ?? 1;
+
+    /// <summary>The window's title: "Net Control — net name", so each open net's window can be told apart.</summary>
+    public string WindowTitle
+    {
+        get
+        {
+            string name = string.IsNullOrWhiteSpace(NetName) ? $"net {Slot}" : NetName.Trim();
+            return $"Net Control — {name}";
+        }
+    }
+
+    /// <summary>True when the net on screen has at least one check-in (the window then keeps it open on disk when closed).</summary>
+    public bool HasCheckIns => CheckIns.Count > 0;
     partial void OnNetControlCallChanged(string value) { if (CheckIns.Count > 0) SaveRoster(); }
 
     private static string FirstNonBlank(params string?[] values)
@@ -553,6 +573,12 @@ public partial class NetControlViewModel : ViewModelBase
         if (net is null)
         {
             Status = $"Could not open that net: {error}";
+            return;
+        }
+        int? elsewhere = _store.OtherSlotHolding(net);
+        if (elsewhere is not null)
+        {
+            Status = "That net is already open in another Net Control window. Use that window, or close the net there first.";
             return;
         }
         if (!CloseCurrentNet()) return;

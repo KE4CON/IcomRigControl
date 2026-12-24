@@ -81,6 +81,7 @@ meter that looks wrong, write the **raw count vs. what it should be** so we can 
 - [ ] **Scan types (group 3)** — with scan edges set, pick each scan type in the scan type box and click **Scan**; the radio starts that scan (programmed, fine programmed, ∂F, fine ∂F, memory, select memory, and mode select on the 705). **Resume** OFF stops on a signal, ON carries on. **SEL scan** SEL1 covers only SEL1 channels. ✎
 - [ ] **Memory line (group 3)** — first save the memories with the Memory Editor. Go to channel 5, then P1/P2 (7300, MK2) or group 1 and 100 (705). **M→VFO** copies the channel to the VFO. **Write** once shows "Sure? Click again" and does nothing; twice stores into the channel. **Clear** the same. The select-channel button marks the channel SEL1-3 on the radio. Restore the memories afterward. ✎
 - [ ] **Radio's memory keyer (group 4)** — on each radio, note what M1-M8 hold on the radio's KEYER screen. In the Keyer window click **Read from radio**: the boxes match. Change M8, **Write**, and check the radio shows it; send it from the radio. Put * in two channels: the second is refused. Clear M8 and check it is empty on the radio. Put the old text back. ✎
+- [ ] **TX band edges (group 5)** — on each radio open TOOLS & SETUP > TX Band Edges and click Read from radio: the fixed bands and user edges match the radio's own band edge screens. Write down one user edge, change it, Write, and check the radio shows the new edge; then put the old one back. ✎
 
 ## 5. Radio control panel (the collapsible drawer)
 

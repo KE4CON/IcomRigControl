@@ -216,6 +216,39 @@ public class CivFrameBuilder
         return Build(CivCommands.MemorySetMenu, CivCommands.KeyerMemorySub, data);
     }
 
+    // ── TX band edges (command 1E) ────────────────────────────────────────────
+    public byte[] ReadBandEdgeCount() => Build(CivCommands.BandEdge, CivCommands.BandEdgeCountSub);
+
+    public byte[] ReadBandEdge(int band) =>
+        Build(CivCommands.BandEdge, CivCommands.BandEdgeReadSub, new[] { BcdCodec.EncodeBcdByte(Math.Clamp(band, 1, 30)) });
+
+    public byte[] ReadUserBandEdgeCount() => Build(CivCommands.BandEdge, CivCommands.UserBandEdgeCountSub);
+
+    public byte[] ReadUserBandEdge(int edge) =>
+        Build(CivCommands.BandEdge, CivCommands.UserBandEdgeSub, new[] { BcdCodec.EncodeBcdByte(Math.Clamp(edge, 1, 30)) });
+
+    /// 1E 03 [edge] [lower 5-byte BCD] 2D [higher 5-byte BCD].
+    public byte[] SetUserBandEdge(int edge, long lowerHz, long higherHz)
+    {
+        var data = new byte[12];
+        data[0] = BcdCodec.EncodeBcdByte(Math.Clamp(edge, 1, 30));
+        BcdCodec.EncodeFrequency(lowerHz).CopyTo(data, 1);
+        data[6] = CivCommands.BandEdgeSeparator;
+        BcdCodec.EncodeFrequency(higherHz).CopyTo(data, 7);
+        return Build(CivCommands.BandEdge, CivCommands.UserBandEdgeSub, data);
+    }
+
+    /// Read the data of a 1E 01 / 1E 03 reply: edge number, lower edge, 2D, higher edge.
+    public static bool TryParseBandEdge(ReadOnlySpan<byte> data, out int edge, out long lowerHz, out long higherHz)
+    {
+        edge = 0; lowerHz = 0; higherHz = 0;
+        if (data.Length < 12 || data[6] != CivCommands.BandEdgeSeparator) return false;
+        edge = BcdCodec.DecodeBcdByte(data[0]);
+        lowerHz = BcdCodec.DecodeFrequency(data.Slice(1, 5));
+        higherHz = BcdCodec.DecodeFrequency(data.Slice(7, 5));
+        return edge is >= 1 and <= 30;
+    }
+
     // ── Voice TX memory (command 28) ─────────────────────────────────────────
 
     /// Build a frame that transmits a recorded voice memory T1-T8 (command 28 00,

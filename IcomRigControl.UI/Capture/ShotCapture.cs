@@ -40,7 +40,7 @@ public static class ShotCapture
         "OpenDxCluster", "OpenPropagation", "OpenGreyLine", "OpenNcdxfBeacons", "OpenSatellite",
         "OpenFt8Traffic", "OpenBandmap", "OpenIcsForms", "OpenNetControl", "OpenRadiogram",
         "OpenGoKit", "OpenAprsReceive", "OpenDStar", "OpenGpsDPrs", "OpenBattery",
-        "OpenScheduler", "OpenSetClock", "OpenRadioMenu", "OpenOperatingProfiles", "OpenMacros",
+        "OpenScheduler", "OpenSetClock", "OpenRadioMenu", "OpenBandEdges", "OpenOperatingProfiles", "OpenMacros",
         "OpenAlerts", "OpenBackupRestore", "OpenBandDvr",
         "OpenRigServer", "OpenCompanionLauncher", "OpenWinlink", "OpenMqtt", "OpenWebRemote",
         "OpenRemoteAudio", "OpenSettings",

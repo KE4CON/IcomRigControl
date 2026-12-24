@@ -1,0 +1,94 @@
+{
+  "order": 8018,
+  "title": "TX Band Edges",
+  "subtitle": "Seeing the frequency ranges your radio will transmit in, and changing its own user band edges from the computer.",
+  "in_this_chapter": [
+    "What band edges are",
+    "Opening the window",
+    "Reading the edges",
+    "Changing a user band edge",
+    "This never transmits",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "In a nutshell",
+        "text": "Open **TOOLS & SETUP > TX Band Edges** and click **Read from radio**. The window lists the radio's fixed TX bands and its user band edges. To change a user band edge, type the new lower and higher edge in MHz and click **Write**. Nothing in this window transmits."
+      }
+    },
+    {
+      "h1": "What Band Edges Are"
+    },
+    {
+      "p": "Your radio only transmits inside certain frequency ranges, its **TX bands**. The **fixed TX bands** are set at the factory for your country. The radio also keeps a list of **user band edges**: ranges you choose yourself, for example to keep transmissions inside the part of a band your license class allows. IcomRigControl reads and sets both lists with CI-V (Computer Interface V, Icom's remote-control language) command 1E, the same command on all three radios."
+    },
+    {
+      "h1": "Opening the Window"
+    },
+    {
+      "p": "Click **TOOLS & SETUP** in the menu bar, then **TX Band Edges**. A window titled **TX Band Edges** opens. It has a short explanation, a status line, a **Read from radio** button, and two lists: **Fixed TX bands** and **User band edges**."
+    },
+    {
+      "image": {
+        "path": "images/8018-tx-band-edges_01.png",
+        "caption": "The TX Band Edges window: the explanation and status line at the top with the Read from radio button, then the Fixed TX bands list and the User band edges list, each edge with a lower and higher box in MHz and a Write button"
+      }
+    },
+    {
+      "h1": "Reading the Edges"
+    },
+    {
+      "steps": [
+        "Connect to the radio.",
+        "Click **Read from radio**.",
+        "The status line says how many fixed TX bands and user band edges the radio has. The **Fixed TX bands** list shows each band as a number with its lower and higher edge in MHz. The **User band edges** list shows one row for each user edge, with its two edges in boxes you can change."
+      ]
+    },
+    {
+      "h1": "Changing a User Band Edge"
+    },
+    {
+      "steps": [
+        "Read the edges first (above). A user edge row only appears after it has been read, so you always see what you are about to replace.",
+        "Click in the lower box of the edge you want and type the new lower edge in MHz, for example **14.000000**.",
+        "Type the higher edge in the second box, for example **14.350000**. It must be higher than the lower edge.",
+        "Click **Write** on that row. The program sends the edge to the radio, then reads it back, so the boxes show what the radio really kept."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "Write changes where the radio may transmit.",
+        "text": "A wrong user band edge can stop the radio transmitting where you expect it to. Write down the old edges before you change them, and check the radio's own band edge screen afterward."
+      }
+    },
+    {
+      "h1": "This Never Transmits"
+    },
+    {
+      "p": "Reading and setting band edges only changes the radio's settings. Nothing in this window keys the radio, so it works even with Receive-Only (TX inhibit) on."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "Not yet tried on a real radio.",
+        "text": "Command 1E is taken from Icom's CI-V references for the IC-705 and IC-7300MK2 and the IC-7300 manual's command table, but it has not been tried on a real radio yet. If a list stays empty or an edge does not change, please report it."
+      }
+    },
+    {
+      "h1": "Troubleshooting"
+    },
+    {
+      "bullets": [
+        "**\"The status line says the radio did not answer.\"** Check that the radio is connected (the main window shows its frequency), then click **Read from radio** again.",
+        "**\"The user band edges list is empty.\"** The radio reported no user band edges, or did not answer in time. Click **Read from radio** again.",
+        "**\"I clicked Write but the boxes went back to the old numbers.\"** The radio did not accept the new edge and kept the old one. Check that the lower edge is below the higher edge and that both are inside one of the fixed TX bands."
+      ]
+    },
+    {
+      "p": "The next chapter covers Operating Profiles — one-click saved frequency-and-mode setups for the spots you visit most."
+    }
+  ]
+}

@@ -717,7 +717,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
         var vm = new NetControlViewModel(_transceiver, _settingsService, _qsoLogger, store);
         var window = new Views.NetControlWindow { DataContext = vm };
         _netControlWindows[store.Slot] = window;
-        window.Closed += (_, _) => _netControlWindows.Remove(store.Slot);
+        window.Closed += (_, _) => { vm.Detach(); _netControlWindows.Remove(store.Slot); };
         window.Show();
     }
 

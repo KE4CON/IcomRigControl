@@ -789,7 +789,7 @@
    "guide": "user-manual",
    "file": "images/8090-net-control_01.png",
    "used_by": "8090-net-control.json",
-   "shows": "The Net Control window: the net-name and NCO-call row with Save/Start buttons and a collapsible scripts panel at the top; a 'Take a check-in' form (Call, Name, Location, Priority, Traffic, Comment, Add); the roster of check-in rows below, each with a colored priority badge and Mark-called / Log-QSO / Remove buttons; and the running tally with the Save-report buttons at the bottom.",
+   "shows": "The Net Control window: the net-name and NCO-call row with the Save and Close-net buttons, the Past nets list, the Saved nets list with Go to net and the net the radio is on, the collapsible saved-net form, and a collapsible scripts panel at the top; the 'Take a check-in' form (Call, Name, Location, County, State, Priority, Traffic, Mobile, QRP, Comment, Add); the List by picker, the find box and Load member list; the roster, here in calling order, with the station talking now outlined, status and role tags beside the calls, and each row's Status, Role, Mobile, QRP, Traffic, Log QSO and Remove buttons; and the running tally with Log all, Save net as ADIF and the report buttons at the bottom.",
    "kind": "AUTO",
    "source": "NetControl.png"
   },

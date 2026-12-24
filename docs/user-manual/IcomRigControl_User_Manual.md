@@ -8680,7 +8680,7 @@ The next chapter covers Net Control — running a directed net, taking check-ins
 
 *Run a directed net from one window — take check-ins, track who has priority traffic, call stations in turn, and hand the whole net over as a finished ICS form.*
 
-> **In a nutshell** — Open **Net Control** from the **NET LOGGING** menu. Type the net's name and your callsign at the top and click **Save net details**. As each station calls in, type their callsign and click **Add check-in** — a station from an earlier net fills in their name and location by themselves. Every check-in is saved to your computer the moment you add it, so if the program closes unexpectedly, the net comes back when you open the window again. Use each row's **Status** and **Role** menus to mark a station short time, checked out or not heard, or as a relay or logger, and **Mark called** when you've acknowledged them on the air. Pick **Calling order** in **List by** to see who to call next. When the net ends, click **Log all to QSO log**, then save the net as a report, an ADIF file or an ICS 309, and **Close net and start a new one** to keep it in **Past nets**. To run a second net at the same time, use **NET LOGGING → Start another net (new window)**. This window never transmits — you still talk on the radio yourself.
+> **In a nutshell** — Open **Net Control** from the **NET LOGGING** menu. Type the net's name and your callsign at the top and click **Save net details**. As each station calls in, type their callsign and click **Add check-in** — a station from an earlier net fills in their name and location by themselves. Every check-in is saved to your computer the moment you add it, so if the program closes unexpectedly, the net comes back when you open the window again. Use each row's **Status** and **Role** menus to mark a station short time, checked out or not heard, or as a relay or logger, and **Mark called** when you've acknowledged them on the air. Pick **Calling order** in **List by** to see who to call next. When the net ends, click **Log all to QSO log**, then save the net as a report, an ADIF file or an ICS 309, and **Close net and start a new one** to keep it in **Past nets**. Save the nets you run often under **Saved nets**, and **Go to net** puts the radio on one (it only tunes). To run a second net at the same time, use **NET LOGGING → Start another net (new window)**. This window never transmits — you still talk on the radio yourself.
 
 
 ## What Net Control Is
@@ -8699,7 +8699,7 @@ Anyone running a net: a weekly club check-in net, an Amateur Radio Emergency Ser
 
 On the dashboard, open the **NET LOGGING** menu at the top (it sits right after **LOGGING**) and click **Net Control (run a net)**. A window titled **Net Control —** followed by the net's name opens and stays open beside the dashboard, so your meters, waterfall, and transmit indicator remain in view while you run the net. If a Net Control window is already open, clicking the menu item again brings it to the front. To run a second net at the same time, see "Running Several Nets at Once" below.
 
-![The Net Control window: the net-name and NCO-call row with the Save and Close-net buttons, the Past nets list, and a collapsible scripts panel at the top; the 'Take a check-in' form (Call, Name, Location, County, State, Priority, Traffic, Mobile, QRP, Comment, Add); the List by picker, the find box and Load member list; the roster, here in calling order, with the station talking now outlined, status and role tags beside the calls, and each row's Status, Role, Mobile, QRP, Traffic, Log QSO and Remove buttons; and the running tally with Log all, Save net as ADIF and the report buttons at the bottom.](images/8090-net-control_01.png)
+![The Net Control window: the net-name and NCO-call row with the Save and Close-net buttons, the Past nets list, the Saved nets list with Go to net and the net the radio is on, the collapsible saved-net form, and a collapsible scripts panel at the top; the 'Take a check-in' form (Call, Name, Location, County, State, Priority, Traffic, Mobile, QRP, Comment, Add); the List by picker, the find box and Load member list; the roster, here in calling order, with the station talking now outlined, status and role tags beside the calls, and each row's Status, Role, Mobile, QRP, Traffic, Log QSO and Remove buttons; and the running tally with Log all, Save net as ADIF and the report buttons at the bottom.](images/8090-net-control_01.png)
 
 
 ## Setting Up the Net
@@ -8713,6 +8713,34 @@ The top strip identifies the net. Fill it in once at the start; the values are r
 | **Save net details** | Remembers the net name, your call, and the scripts (below) so they're already filled in the next time you open the window. |
 | **Close net and start a new one** | Keeps the net you just ran in **Past nets**, then empties the roster and restarts the net's clock for a brand-new session. Keeps the net name and your call. See "Closing a Net and Starting a Fresh One" below. |
 | **Past nets** and **Open** | A list of every net you have closed, newest first, showing its date and start time in UTC, its name and how many stations checked in. Pick one and click **Open** to bring it back on screen. See "Past Nets" below. |
+| **Saved nets** and **Go to net** | A list of the nets you run often, each with its frequency, mode and filter (and, on the IC-705, its repeater settings). Pick one and click **Go to net** to put the radio there. It only tunes — nothing is transmitted. See "Saved Nets That Tune the Radio" below. |
+
+
+## Saved Nets That Tune the Radio
+
+If you run the same nets every week, save each one once and let the window put the radio on it. A **saved net** remembers the net's name, the NCO call, the frequency you listen on, the mode (for example **LSB**, lower sideband, for an 80-meter net, or **FM**, frequency modulation, for a repeater net) and, if you like, the radio's filter. On the **IC-705** it can also remember a repeater's settings: which way the transmit frequency moves (**DUP−** or **DUP+**, duplex minus or plus), by how much (the **offset**), and its tone. Saved nets are shared by every Net Control window.
+
+To save a net:
+
+1. Type the net's name and your call in **Net name** and **NCO call** at the top.
+2. Click the **Save or change a saved net** heading to open the form.
+3. Type the frequency in **megahertz (MHz)**, for example `3.940` or `146.940`, or tune the radio there and click **Use radio's frequency**. For a repeater, use the frequency you listen on (the repeater's output), as a repeater directory lists it.
+4. Pick the **mode**, and a filter (**FIL1**, **FIL2** or **FIL3**) or **Leave as is**.
+5. IC-705 repeater nets only: pick **DUP− (transmit below)** or **DUP+ (transmit above)**, type the offset in MHz (**0.600** is usual on 2 meters, **5** on 70 centimeters), then pick **TONE (send a tone)** or **TSQL (tone squelch)** and the repeater's tone. Leave **Simplex** and **No tone** for a net that isn't on a repeater.
+6. Optionally type when the net meets (for example `Tuesdays 2000 local`) and a note.
+7. Click **Save as a saved net**. The status line says **Saved the net …** — the radio is not changed when you save.
+
+To use it, pick the net in **Saved nets** and click **Go to net**. The radio goes to the net's frequency and mode, then its filter, and on the IC-705 in FM its duplex, offset and tone. If this window has no check-ins yet, the net name and NCO call fill in from the saved net. The line under the picker then says which net you are on.
+
+To change a saved net, pick it — its settings load into the form — change what you need and click **Save as a saved net** again with the same name; the status line says **Updated**. To remove one, pick it and click **Delete**. Nets you have already run under that name stay in **Past nets**.
+
+> **Tones, explained.** — Many repeaters only open when your radio sends a low tone under your voice — a **CTCSS** (Continuous Tone-Coded Squelch System) tone, often called a **PL** tone. **TONE** sends that tone when you transmit. **TSQL** (tone squelch) sends it and also keeps your speaker quiet unless the signal you hear carries the same tone. The tone list holds the 50 standard tones. A simplex net turns both off, so a tone or offset left over from an earlier net can't surprise you.
+
+> **If the radio is tuned away from the net.** — While you are on a saved net, a red line appears in the window if the radio is moved more than **1 kHz** (one kilohertz) away from the net's frequency — for example if you change band or bump the dial. It names both frequencies. Click **Go to net** to go back. Small nudges to tune in a station on SSB (single sideband) don't set it off.
+
+> **Repeater settings are IC-705 only.** — The IC-7300 and IC-7300 Mark II have no repeater duplex or offset, so on those radios the form has no **Repeater** row and **Go to net** sets the frequency, mode and filter only. The IC-705 sends duplex and tone only in FM; a saved net in another mode keeps them but doesn't send them, and the status line says so.
+
+> **Not yet checked on a real radio.** — The commands **Go to net** sends are written from Icom's own CI-V (Icom's computer-control system) reference and tested in the program, but the repeater duplex, offset and tone have not yet been checked on a real IC-705. Until they are, listen for the repeater and check the radio's display the first time you use a saved repeater net.
 
 
 ## Preamble and Closing Scripts
@@ -8884,7 +8912,7 @@ You can run more than one net at the same time, each in its own window — for e
 
 Each window keeps its own roster, its own net name and NCO call, its own start time and its own saved file, and each one is saved as you go, exactly like the first. Past nets and your member list are shared: a net you close in either window goes into the same **Past nets** list, and the fill-in knows stations from every past net. A past net can be open in only one window at a time; if you try to open it in a second window, the status line says it's already open.
 
-> **One radio, several nets.** — The program talks to one radio at a time. Each net records the frequency and mode the radio was on when each station checked in, so a report or ADIF file from either net is right even if you tune between them. Saved net setups that tune the radio to each net come in a later update.
+> **One radio, several nets.** — The program talks to one radio at a time. Each net records the frequency and mode the radio was on when each station checked in, so a report or ADIF file from either net is right even if you tune between them. Save each net as a saved net (see "Saved Nets That Tune the Radio") and click **Go to net** in a net's window to put the radio back on that net.
 
 If the program closes unexpectedly while several nets are running, click **NET LOGGING → Net Control (run a net)** once: every net that was running comes back, each in its own window. The files are **current-net.json** for the first net and **current-net-2.json**, **current-net-3.json** and so on for the others, all in **Documents → IcomRigControl → Logs → Nets**.
 
@@ -8892,6 +8920,11 @@ If the program closes unexpectedly while several nets are running, click **NET L
 ## Troubleshooting
 
 - **"Add check-in does nothing."** Make sure the **Call** box isn't empty — the callsign is the one required field. The status line at the bottom says "Type the station's callsign" when it's blank.
+- **"Go to net says the radio isn't connected."** The radio must be connected to tune it. Connect it from the dashboard and click **Go to net** again.
+- **"Save as a saved net says the frequency isn't one the radio can tune."** Type the frequency in MHz with a decimal point, for example `3.940` or `146.940`. The IC-7300 and Mark II don't cover 2 meters or 70 centimeters, so a VHF or UHF repeater net can be saved only on the IC-705.
+- **"It says the tone isn't a standard CTCSS tone."** Pick the tone from the list rather than typing it; only the 50 standard tones are offered.
+- **"The repeater doesn't hear me after Go to net."** Check the radio's display shows the DUP− or DUP+ sign and the tone you saved, and that the mode is FM. If the repeater needs tone squelch, use TSQL or TONE as its listing says. Fix the saved net and click **Save as a saved net** again.
+- **"The red off-frequency warning won't go away."** It shows while the radio is more than 1 kHz from the saved net you picked. Click **Go to net** to go back, or pick a different saved net and click **Go to net**.
 - **"It says the station is already checked in."** That callsign is already on the roster. Type it in the find box to find their row and update or re-call them there — the window keeps one row per station on purpose, so nobody is logged twice. A station who had checked out comes back in on the same row instead.
 - **"A station's details filled in wrong."** The fill-in uses the newest past net and your member list. Just type over the wrong box before you click **Add check-in**; what you type is what's saved, and next time the newer details win.
 - **"Load member list skipped some lines."** The status line names each line and why: the first field must be a callsign (letters and at least one digit, for example **KE4CON** or **VE3/W1ABC**), and a call listed twice keeps only its first line. Fix the file and load it again.

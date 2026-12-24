@@ -143,8 +143,8 @@ public class NeedleMeterScaleTests
             Assert.False(string.IsNullOrWhiteSpace(IcomRigControl.RigModel.MeterBars.ScaleName(m)));
             Assert.False(string.IsNullOrWhiteSpace(IcomRigControl.RigModel.MeterBars.Description(m)));
         }
-        Assert.Contains("supply voltage", IcomRigControl.RigModel.MeterBars.Description(IcomRigControl.RigModel.TxMeter.SupplyVoltage));
-        Assert.Contains("current", IcomRigControl.RigModel.MeterBars.Description(IcomRigControl.RigModel.TxMeter.Current));
+        Assert.Contains("final amplifier", IcomRigControl.RigModel.MeterBars.Description(IcomRigControl.RigModel.TxMeter.SupplyVoltage));
+        Assert.Contains("final amplifier", IcomRigControl.RigModel.MeterBars.Description(IcomRigControl.RigModel.TxMeter.Current));
     }
 
     [Fact]

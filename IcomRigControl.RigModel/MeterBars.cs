@@ -167,8 +167,10 @@ public static class MeterBars
         TxMeter.Power => "PO: the power going out to the antenna, in watts.",
         TxMeter.Swr => "SWR: how well the antenna takes the power. 1 is perfect; 3 or more is too high.",
         TxMeter.Alc => "ALC: how hard the radio is holding the audio back. Keep it inside the radio's ALC zone.",
-        TxMeter.SupplyVoltage => "Vd: the supply voltage reaching the radio (from its power supply or battery).",
-        TxMeter.Current => "Id: the current the radio is drawing from the supply, in amps.",
+        // Vd / Id wording from Icom's own IC-705 Basic manual (German edition, 2020-08-04, p.32: "Zeigt die
+        // Drain-Spannung / Drain-Stromstärke der Endverstärker-MOS-FETs an"), in plain words.
+        TxMeter.SupplyVoltage => "Vd: the voltage on the final amplifier transistors while you transmit (the supply voltage reaching them).",
+        TxMeter.Current => "Id: the current the final amplifier transistors draw while you transmit, in amps. The whole radio draws a little more.",
         _ => "",
     };
 

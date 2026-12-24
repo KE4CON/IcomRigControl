@@ -148,6 +148,20 @@
             </Grid>
         </DataTemplate>
 
+        <!-- Edges (band-scope fixed edges) → current pair, lower and upper MHz boxes, Set -->
+        <DataTemplate DataType="vm:EdgesItemViewModel">
+            <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto,Auto" RowDefinitions="Auto,Auto" Margin="0,5">
+                <TextBlock Grid.Column="0" Text="{Binding Name}" Foreground="{DynamicResource ThemeText}" VerticalAlignment="Center"/>
+                <TextBox Grid.Column="1" Width="80" Text="{Binding LowText}" PlaceholderText="lower MHz"/>
+                <TextBlock Grid.Column="2" Text="to" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center" Margin="6,0"/>
+                <TextBox Grid.Column="3" Width="80" Text="{Binding HighText}" PlaceholderText="upper MHz"/>
+                <TextBlock Grid.Column="4" Text="MHz" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center" Margin="6,0"/>
+                <Button Grid.Column="5" Content="Set" Command="{Binding ApplyCommand}" Margin="6,0,0,0"/>
+                <TextBlock Grid.Row="1" Grid.ColumnSpan="6" Text="{Binding Current}" Foreground="{DynamicResource ThemeSubtext}"
+                           FontSize="11" Margin="0,2,0,0"/>
+            </Grid>
+        </DataTemplate>
+
         <!-- Sub-section: an optional sub-header (RX / TX / …) over its items -->
         <DataTemplate DataType="vm:RadioMenuSubsection">
             <StackPanel Margin="0,2,0,6">

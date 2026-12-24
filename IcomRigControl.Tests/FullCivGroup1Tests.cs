@@ -121,7 +121,7 @@ public class FullCivGroup1CodecTests
         Assert.False(FrequencyEntry.TryParseDuplexOffsetMhz(text, out _));
 
     [Fact]
-    public void RadioMenu_SplitOffsetItems_AreActiveOffsetsOn705AndMk2_AndStillDeferredOn7300()
+    public void RadioMenu_SplitOffsetItems_AreActiveOffsetsOnAllThreeRadios()
     {
         var c705 = RadioMenuCatalog.Load(RadioModel.IC705);
         var split705 = c705.Items.Single(i => i.Item == "0046");
@@ -131,9 +131,9 @@ public class FullCivGroup1CodecTests
         var mk2 = RadioMenuCatalog.Load(RadioModel.IC7300MK2);
         Assert.All(mk2.Items.Where(i => i.Item is "0034" or "0035"), i => Assert.Equal("offset", i.Type));
 
-        // The IC-7300's own format page has not been read yet (never guess).
+        // The IC-7300's format page (manual 11a p.19-10, read 2026-12-24) shows the same 4-byte layout.
         var c7300 = RadioMenuCatalog.Load(RadioModel.IC7300);
-        Assert.All(c7300.Items.Where(i => i.Item is "0031" or "0032"), i => Assert.True(i.Deferred));
+        Assert.All(c7300.Items.Where(i => i.Item is "0031" or "0032"), i => { Assert.Equal("offset", i.Type); Assert.True(i.Editable); });
 
         Assert.Equal(new byte[] { 0x00, 0x60, 0x00, 0x01 }, RadioMenuCatalog.Encode(split705, -600));
         Assert.Equal(-600, RadioMenuCatalog.Decode(split705, new byte[] { 0x00, 0x60, 0x00, 0x01 }));

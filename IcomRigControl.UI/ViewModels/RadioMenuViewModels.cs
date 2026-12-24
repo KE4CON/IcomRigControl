@@ -262,6 +262,41 @@ public partial class OffsetItemViewModel : SetItemViewModel
     }
 }
 
+/// Band-scope edges (type "edges": lower and upper edge in one command) → two MHz boxes and Set.
+/// Nothing is sent until both boxes hold a pair inside the item's band, lower below upper.
+public partial class EdgesItemViewModel : SetItemViewModel
+{
+    [ObservableProperty] private string _lowText = "";
+    [ObservableProperty] private string _highText = "";
+    [ObservableProperty] private string _current = "";
+
+    public EdgesItemViewModel(Transceiver tx, SetItemDef def) : base(tx, def) { }
+
+    public string BandHint => $"{Def.Min / 1000.0:0.000}-{Def.Max / 1000.0:0.000} MHz";
+
+    [RelayCommand]
+    private async Task Apply()
+    {
+        if (!RadioMenuCatalog.TryParseEdgeMhz(LowText, out int lo) || !RadioMenuCatalog.TryParseEdgeMhz(HighText, out int hi))
+        { Current = "Type both edges in MHz, e.g. 7.000"; return; }
+        if (RadioMenuCatalog.CheckEdges(Def, lo, hi) is { } why) { Current = why; return; }
+        await WriteBytesAsync(RadioMenuCatalog.EncodeEdges(Def, lo, hi));
+        Current = Format(lo, hi);
+    }
+
+    public static string Format(int lo, int hi) =>
+        (lo / 1000.0).ToString("0.000", CultureInfo.InvariantCulture) + " - " + (hi / 1000.0).ToString("0.000", CultureInfo.InvariantCulture) + " MHz";
+
+    public override void ApplyBytes(byte[] bytes)
+    {
+        var d = RadioMenuCatalog.DecodeEdges(Def, bytes);
+        if (d is null) return;
+        Current = Format(d.Value.Low, d.Value.High);
+        LowText = (d.Value.Low / 1000.0).ToString("0.000", CultureInfo.InvariantCulture);
+        HighText = (d.Value.High / 1000.0).ToString("0.000", CultureInfo.InvariantCulture);
+    }
+}
+
 /// A sub-section within a category (e.g. Tone Control/TBW → "RX", "TX"): items that share a
 /// sub-path, shown under a small sub-header, the way the radio groups them on its own screen.
 public sealed class RadioMenuSubsection
@@ -327,6 +362,7 @@ public partial class RadioMenuViewModel : ObservableObject, IDisposable
                     "pair"   => new PairItemViewModel(tx, def),
                     "offset" => new OffsetItemViewModel(tx, def),
                     "color"  => new ColorItemViewModel(tx, def),
+                    "edges"  => new EdgesItemViewModel(tx, def),
                     _        => null,
                 };
                 if (vm is null) continue;

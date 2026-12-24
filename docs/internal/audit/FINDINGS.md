@@ -48,6 +48,30 @@ None yet.
 
 ## Sessions
 
+### 2026-12-24 — IC-7300 Radio Menu from manual 11a; scope edges on all three radios (full-control pass)
+
+Source: IC-7300 full manual 11a (icomeurope.com, IC-7300_ENG_IM_Advanced_11a_web.pdf), command table PDF pp.161-165
+(19-3..19-7) and the format pages 19-9, 19-10 and 19-12, rendered and read; MK2 CI-V ref pp.11-12 and 22; IC-705 CI-V
+ref (v1) p.20.
+- ☑ Rebuilt the IC-7300 catalog from 11a with both extractors (new "code7300" format: 11a prints the item number in
+  its own column). They agree on all 217 items except 0024, 0078 and 0155, the same three the 12b allow list held
+  (one tool keeps only an item's first option row); checked on the rendered page. Every active item typed the same as
+  from 12b except 0157 (now 1-9999, as 11a prints it). 11a adds items 0200-0217. Test: Ic7300RadioMenuTests.
+- ☑ Typed from the format pages: split offsets 0031/0032 (p.19-10, same 4-byte layout as the IC-705 and MK2), eight
+  colors (p.19-9), key settings 0198-0203 (p.19-12; the MIC table prints BAND DOWN for both 08 and 09, kept as printed),
+  PTT port 0217. 0035, 0049 and 0059 were deferred only because the extractor missed the data "00 or 01".
+  Tests: Ic7300RadioMenuTests.FormatPageItems_AreTyped, FullCivGroup1Tests.RadioMenu_SplitOffsetItems_AreActiveOffsetsOnAllThreeRadios.
+- ☑ New "edges" type: band-scope fixed edges, lower then higher edge in kHz, BCD low digit first (1 kHz|0, 100 kHz|10 kHz,
+  10 MHz|1 MHz, plus 0|100 MHz on the IC-705). IC-7300 0112-0150 + 0204-0216 (bands from each row's own text; the table
+  misprints "edge 2" for 0144), MK2 0152-0203 (bands from the page's sub-headers, page and text dump agree), IC-705
+  0188-0238 (band and edge from the row text, both extractors agree). A pair outside the band or backwards is refused
+  before sending. Tests: Ic7300RadioMenuTests.ScopeEdges_*.
+- ☑ BUG FIXED: IC-705 0248 Present Number ("0001 ~ 9999") was hidden as deferred. Test: ScopeEdges_OnTheMk2AndIc705_UseTheSameType.
+- ⏸ Still not shown: IC-7300 0091 opening message (text), IC-705 0286/0312/0314/0326/0328/0346 (manual position, course,
+  alarm group), MK2 network address and port items (on purpose).
+- ☐ On the radios (TESTING_CHECKLIST). 11a's firmware level is not printed on those pages: an older IC-7300 may not
+  answer items 0200-0217.
+
 ### 2026-12-24 — Radio Menu: IC-705 items 0239-0362, colors, pick-lists (full-control pass, group 7b)
 
 Read the IC-705 CI-V Reference v1 (2020-07-21) pp.11-15 and p.20, and the IC-7300MK2 CI-V Reference pp.13-14 and p.22,

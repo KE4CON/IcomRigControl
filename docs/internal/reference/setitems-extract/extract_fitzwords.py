@@ -27,6 +27,7 @@ def is_header(text, toks):
             and "Send" not in text and "Sets" not in text and "Reads" not in text
             and not any(CODE4.fullmatch(t) for t in toks))
 rows = []
+in05 = False   # code7300: inside the 1A 05 block
 doc = fitz.open(pdf)
 for pno in range(P0, P1 + 1):
     page = doc[pno - 1]; W = page.rect.width; FOOT = page.rect.height * 0.95
@@ -39,6 +40,7 @@ for pno in range(P0, P1 + 1):
             if lines and abs(lines[-1][0] - w[1]) < 3: lines[-1][1].append(w)
             else: lines.append([w[1], [w]])
         cat = None; cur = None; modectx = None; code_x = None
+        if FMT == "code7300" and in05: cat = "SET"
         for _, ws in lines:
             ws.sort(key=lambda w: w[0])
             ws = [(*w[:4], FOOTNOTE.sub("", w[4]) if CODE4.fullmatch(FOOTNOTE.sub("", w[4])) else w[4], *w[5:]) for w in ws]
@@ -46,6 +48,13 @@ for pno in range(P0, P1 + 1):
             text = norm(" ".join(toks))
             # The 1A 05 block ends where the next sub command (06, 07, 0A, ...) starts, left of the
             # item-number column; without this the last item (0362) swallowed the rest of the page.
+            if FMT == "code7300":
+                # IC-7300 full manual 11a: the block starts at the "05" sub command on the same line as
+                # item 0001 and ends at the next sub command token left of the item-number column.
+                if len(toks) > 1 and toks[0] in ("05", "1A", "1A*") and "05" in toks[:2] and CODE4.fullmatch(toks[toks.index("05") + 1] if toks.index("05") + 1 < len(toks) else ""):
+                    in05 = True; cat = "SET"
+                elif (in05 and code_x is not None and re.fullmatch(r"[0-9A-F]{2}(\*\d*)?", toks[0]) and ws[0][0] < code_x - 5):
+                    in05 = False; cat = None; cur = None; continue
             if (FMT == "code4" and code_x is not None and re.fullmatch(r"[0-9A-F]{2}(\*\d*)?", toks[0])
                     and ws[0][0] < code_x - 5):
                 cat = None; cur = None; continue
@@ -61,7 +70,15 @@ for pno in range(P0, P1 + 1):
             if re.fullmatch(r"\d+\.\d+\s*~\s*\d+\.\d+", text):   # band-range section sub-header
                 continue
             codews = []
-            if FMT == "code4":
+            if FMT == "code7300":
+                # only a number standing in the item-number column counts (a "0255" inside a
+                # description line is data), and the "05" sub command left of it is not text.
+                codews = [w for w in ws if CODE4.fullmatch(w[4]) and (code_x is None or abs(w[0] - code_x) < 6)][:1]
+                if codews: codews = [w for w in ws if w[0] <= codews[0][0]]
+                code = codews[-1][4] if codews else None
+                if codews and in05 and code_x is None: code_x = codews[-1][0]
+                if not in05: code = None
+            elif FMT in ("code4", "code7300"):
                 codews = [w for w in ws if CODE4.fullmatch(w[4])][:1]
                 code = codews[0][4] if codews else None
                 if codews: code_x = codews[0][0] if code_x is None else min(code_x, codews[0][0])
@@ -74,7 +91,7 @@ for pno in range(P0, P1 + 1):
             else:  # two leftmost 2-digit tokens = hi, lo (hi is repeated every row, not merged)
                 bys = [w for w in ws if BYTE.fullmatch(w[4])]
                 codews = bys[:2]; code = (bys[0][4] + bys[1][4]) if len(bys) >= 2 else None
-            if code and cat and (FMT in ("code4","bytes7300") or any(v in text for v in ("Send","Sets","Reads"))):  # verb guard (MK2 bytes only)
+            if code and cat and (FMT in ("code4","code7300","bytes7300") or any(v in text for v in ("Send","Sets","Reads"))):  # verb guard (MK2 bytes only)
                 body = norm(" ".join(w[4] for w in ws if w not in codews))  # exclude code bytes
                 cur = {"code": code, "cat": cat, "mode": modectx, "text": body, "page": pno}; rows.append(cur)
             elif cur is not None:

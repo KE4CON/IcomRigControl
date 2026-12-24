@@ -33,8 +33,11 @@ MODELS = {
   # IC-7300: no standalone CI-V reference exists; 1A 05 lives in the FULL MANUAL (section 19,
   # PDF pages 162-165), a FLAT byte-format command table. allow = codes a human verified off the
   # rendered page as benign (tools differ only in captured option prose). post = derive categories.
-  "IC7300":    dict(pdf="IC-7300_ENG_FM_12b.pdf",    p0=162, p1=165, fmt="bytes7300", addr="0x94",
-                    gaps="", allow="0024,0078,0094,0155,0199", post=True, out="set-items.ic7300.json"),
+  # 2026-12-24: rebuilt from the newer manual 11a (icomeurope.com IC-7300_ENG_IM_Advanced_11a_web.pdf, PDF pages
+  # 161-165), which prints the item number as its own column ("code7300") and adds items 0200-0217. Every active
+  # item typed the same as from 12b except 0157 (now 1-9999, as 11a prints it).
+  "IC7300":    dict(pdf="IC-7300_ENG_IM_Advanced_11a_web.pdf", p0=161, p1=165, fmt="code7300", addr="0x94",
+                    gaps="", allow="0024,0078,0155", post=True, out="set-items.ic7300.json"),
 }
 def run(*a):
     r = subprocess.run([sys.executable, "-I", *map(str, a)], capture_output=True, text=True)

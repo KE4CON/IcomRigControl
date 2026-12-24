@@ -8,7 +8,7 @@
         x:Class="IcomRigControl.UI.Views.StationBookWindow"
         x:DataType="vm:StationBookViewModel"
         Title="Station Address Book"
-        Width="900" Height="640"
+        Width="900" Height="700"
         Background="{DynamicResource ThemeBg}">
 
     <Window.Styles>
@@ -21,6 +21,23 @@
             <Setter Property="Foreground" Value="{DynamicResource ThemeSubtext}"/>
             <Setter Property="Width" Value="80"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="ToggleButton.choice">
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Background" Value="{DynamicResource ThemeButton}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeText}"/>
+        </Style>
+        <Style Selector="ToggleButton.choice:checked /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeOnAccent}"/>
+        </Style>
+        <Style Selector="ToggleButton.choice:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeButton}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeText}"/>
+        </Style>
+        <Style Selector="ToggleButton.choice:checked:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeOnAccent}"/>
         </Style>
         <Style Selector="Border.tag">
             <Setter Property="CornerRadius" Value="3"/>
@@ -43,9 +60,68 @@
                     ToolTip.Tip="Add a station by hand, for example a new member who hasn't checked in yet"/>
             <Button Content="Save as CSV…" Click="OnSaveCsvClick" Classes="small"
                     ToolTip.Tip="Saves the whole address book as a spreadsheet file"/>
+            <Button Content="Load roster file…" Click="OnLoadRosterClick" Classes="small"
+                    ToolTip.Tip="Loads a club roster (CSV or tab-separated) into your member list. You see how it was read before anything is saved."/>
+            <Button Content="Save a blank roster file…" Click="OnSaveBlankRosterClick" Classes="small"
+                    ToolTip.Tip="Saves an empty roster file with the headings already in it, to fill in with a spreadsheet program"/>
         </StackPanel>
 
-        <Grid Grid.Row="2" ColumnDefinitions="*,360">
+        <!-- Loading a roster file: shown in place of the list until it is saved or cancelled -->
+        <Border Grid.Row="2" IsVisible="{Binding IsImporting}" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12">
+            <Grid RowDefinitions="Auto,*,Auto">
+                <TextBlock Grid.Row="0" Text="Load a roster file" FontWeight="Bold" Foreground="{DynamicResource ThemeText}"/>
+                <ScrollViewer Grid.Row="1">
+                <StackPanel>
+                <TextBlock Text="{Binding RosterInfo}" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,8"
+                           Foreground="{DynamicResource ThemeSubtext}"/>
+                <ItemsControl ItemsSource="{Binding RosterColumns}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:RosterColumnItem">
+                            <Grid ColumnDefinitions="170,200,*" Margin="0,2">
+                                <TextBlock Text="{Binding Heading}" FontWeight="Bold" VerticalAlignment="Center"
+                                           Foreground="{DynamicResource ThemeText}" TextTrimming="CharacterEllipsis"/>
+                                <ComboBox Grid.Column="1" Width="190"
+                                          ItemsSource="{Binding $parent[Window].((vm:StationBookViewModel)DataContext).RosterFieldLabels}"
+                                          SelectedIndex="{Binding FieldIndex}"
+                                          ToolTip.Tip="What this column holds. Pick (don't use) for a column the address book doesn't need."/>
+                                <TextBlock Grid.Column="2" Text="{Binding Sample}" FontSize="12" VerticalAlignment="Center"
+                                           Foreground="{DynamicResource ThemeSubtext}" TextTrimming="CharacterEllipsis"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <StackPanel Spacing="2" Margin="0,10,0,0">
+                    <TextBlock Text="The stations as they will be saved" FontSize="12" Foreground="{DynamicResource ThemeSubtext}"/>
+                    <ItemsControl ItemsSource="{Binding RosterPreview}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="s:NetRegular">
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <TextBlock Text="{Binding Callsign}" FontWeight="Bold" Width="90" Foreground="{DynamicResource ThemeText}"/>
+                                    <TextBlock Text="{Binding Name}" Width="150" Foreground="{DynamicResource ThemeText}" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="{Binding Converter={x:Static vm:StationLineConverter.Instance}}" FontSize="12"
+                                               Foreground="{DynamicResource ThemeSubtext}"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+                <TextBlock Text="{Binding RosterProblem}" FontSize="12" TextWrapping="Wrap" Margin="0,8,0,8"
+                           Foreground="{DynamicResource ThemeText}"/>
+                </StackPanel>
+                </ScrollViewer>
+                <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
+                    <ToggleButton IsChecked="{Binding !RosterReplace, Mode=OneWay}" Command="{Binding ChooseRosterAddCommand}" Content="Add to my member list" Classes="choice"
+                                  ToolTip.Tip="Keeps everyone already on the list. A station in both keeps its details where this file's box is blank."/>
+                    <ToggleButton IsChecked="{Binding RosterReplace, Mode=OneWay}" Command="{Binding ChooseRosterReplaceCommand}" Content="Replace my member list" Classes="choice"
+                                  ToolTip.Tip="The member list becomes exactly this file"/>
+                    <Button Content="Save to the member list" Command="{Binding SaveRosterCommand}" FontWeight="Bold" Padding="16,6"
+                            Background="{DynamicResource ThemeAccent}" Foreground="{DynamicResource ThemeText}"/>
+                    <Button Content="Cancel" Command="{Binding CancelRosterCommand}" Classes="small"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,360" IsVisible="{Binding !IsImporting}">
             <Border Grid.Column="0" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="6" Margin="0,0,10,0">
                 <ListBox ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected}" Background="Transparent">
                     <ListBox.ItemTemplate>
@@ -73,11 +149,11 @@
             </Border>
 
             <Border Grid.Column="1" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12">
-                <StackPanel Spacing="8">
+                <StackPanel x:Name="DetailsForm" Spacing="8">
                     <TextBlock Text="Station details" FontWeight="Bold" Foreground="{DynamicResource ThemeText}"/>
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <TextBlock Text="Call" Classes="label"/>
-                        <TextBox Text="{Binding EditCall}" Width="140" IsReadOnly="{Binding !IsNewStation}"
+                        <TextBox x:Name="CallBox" Text="{Binding EditCall}" Width="140" IsReadOnly="{Binding !IsNewStation}"
                                  ToolTip.Tip="The callsign. To change a callsign, add the new one with New station."/>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" Spacing="8">

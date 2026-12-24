@@ -436,6 +436,7 @@ public static class NetLog
                 Location = Pick(m.Location, r.Location),
                 State = Pick(m.State, r.State),
                 County = Pick(m.County, r.County),
+                Notes = Pick(m.Notes, r.Notes),
                 OnMemberList = true,
             };
         }
@@ -509,43 +510,18 @@ public static class NetLog
     }
 
     /// <summary>
-    /// Reads a member list the NCO typed or exported from a spreadsheet: one station per line,
-    /// <c>call, name, location, state, county</c> (only the call is needed; commas or tabs both
-    /// work). Blank lines and lines starting with # are skipped, and so is a first line whose first
-    /// field is "call" or "callsign" (a spreadsheet header). A line whose first field does not look
-    /// like a callsign is skipped and named in the problems list, so nothing is dropped silently.
-    /// A call listed twice keeps its first line.
+    /// Reads a member list in one step (Net Control's Load member list…): the columns are matched
+    /// by their headings in any order (see <see cref="NetRoster"/>), and a file with no heading row
+    /// is read as <c>call, name, location, state, county, notes</c>. Commas or tabs both work;
+    /// blank lines and lines starting with # are skipped. A line whose call does not look like a
+    /// callsign is skipped and named in the problems list, so nothing is dropped silently. A call
+    /// listed twice keeps its first line. The address book's Load roster file… shows the same
+    /// reading first and lets the NCO correct it.
     /// </summary>
     public static (IReadOnlyList<NetRegular> Members, IReadOnlyList<string> Problems) ParseMemberList(string? text)
     {
-        var members = new List<NetRegular>();
-        var problems = new List<string>();
-        var seen = new HashSet<string>(StringComparer.Ordinal);
-        string[] lines = (text ?? "").Replace("\r\n", "\n").Replace('\r', '\n').Split('\n');
-        bool firstContent = true;
-        for (int n = 0; n < lines.Length; n++)
-        {
-            string line = lines[n].Trim();
-            if (line.Length == 0 || line.StartsWith('#')) continue;
-            List<string> f = SplitListLine(line);
-            string call = NormalizeCall(f.Count > 0 ? f[0] : "");
-            bool header = firstContent && (call == "CALL" || call == "CALLSIGN");
-            firstContent = false;
-            if (header) continue;
-            if (!LooksLikeCallsign(call))
-            {
-                problems.Add($"Line {n + 1}: \"{(f.Count > 0 ? f[0] : line)}\" is not a callsign, so the line was skipped.");
-                continue;
-            }
-            if (!seen.Add(call))
-            {
-                problems.Add($"Line {n + 1}: {call} is listed twice; the first line was kept.");
-                continue;
-            }
-            string At(int i) => i < f.Count ? f[i].Trim() : "";
-            members.Add(new NetRegular(call, At(1), At(2), At(3).ToUpperInvariant(), At(4)));
-        }
-        return (members, problems);
+        var table = NetRoster.Read(text);
+        return NetRoster.Apply(table, NetRoster.GuessFields(table));
     }
 
     /// <summary>
@@ -621,7 +597,7 @@ public static class NetLog
     private static string Pick(string? newer, string older)
         => string.IsNullOrWhiteSpace(newer) ? older : newer.Trim();
 
-    private static List<string> SplitListLine(string line)
+    internal static List<string> SplitListLine(string line)
     {
         // Tabs win when present (spreadsheet paste); otherwise commas, with "quoted, fields".
         if (line.Contains('\t')) return line.Split('\t').Select(x => x.Trim()).ToList();

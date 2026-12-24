@@ -132,6 +132,12 @@ public static class ShotCapture
                         await CaptureAsync(scriptWin, Path.Combine(outDir, "NetScript.png"), log);
                         scriptWin.Close();
                     }
+                    if (win.DataContext is StationBookViewModel bookVm)
+                    {
+                        bookVm.SeedDemoImport();
+                        await Task.Delay(400); Dispatcher.UIThread.RunJobs();
+                        await CaptureAsync(win, Path.Combine(outDir, "StationBook_Import.png"), log);
+                    }
                     win.Close();
                     await Task.Delay(150);
                 }

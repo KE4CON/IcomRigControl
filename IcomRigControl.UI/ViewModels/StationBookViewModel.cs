@@ -23,6 +23,9 @@ public partial class StationBookViewModel : ViewModelBase
     /// <summary>Raised after a change is saved, so open Net Control windows refresh their fill-in.</summary>
     public event EventHandler? Changed;
 
+    /// <summary>Raised when the form has been cleared for the next new station (the window puts the cursor in Call).</summary>
+    public event EventHandler? ReadyForNextStation;
+
     public ObservableCollection<NetRegular> Rows { get; } = new();
 
     [ObservableProperty] private NetRegular? _selected;
@@ -106,7 +109,7 @@ public partial class StationBookViewModel : ViewModelBase
         Selected = null;
         IsNewStation = true;
         EditCall = EditName = EditLocation = EditCounty = EditState = EditNotes = "";
-        EditInfo = "Type the station's callsign and details, then click Save.";
+        EditInfo = "Type the station's callsign and details, then click Save (or press Enter). The form clears for the next station.";
     }
 
     /// <summary>Saves the form as this station's details; they fill in at its next check-in.</summary>
@@ -130,9 +133,18 @@ public partial class StationBookViewModel : ViewModelBase
             EditCounty.Trim(), EditNotes.Trim(), DateTime.UtcNow);
         string? error = _store.SaveStationEdits(NetLog.UpsertEdit(_edits, edit));
         if (error is not null) { Status = error; return; }
+        bool wasNew = IsNewStation;
         Reload(call);
-        Status = $"Saved {call}. These details fill in the next time {call} checks in.";
         Changed?.Invoke(this, EventArgs.Empty);
+        if (wasNew)
+        {
+            // Typing in a roster by hand: the form is cleared for the next station straight away.
+            NewStation();
+            Status = $"Saved {call}. Type the next station, or pick one from the list.";
+            ReadyForNextStation?.Invoke(this, EventArgs.Empty);
+            return;
+        }
+        Status = $"Saved {call}. These details fill in the next time {call} checks in.";
     }
 
     /// <summary>Drops your changes to the picked station, so its details come from past nets and the member list again.</summary>

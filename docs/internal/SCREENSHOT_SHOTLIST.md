@@ -114,5 +114,6 @@
 | user-manual | `images/8090-net-control_01.png` | NetControl.png | 8090-net-control.json |
 | user-manual | `images/8090-net-control_02.png` | StationBook.png | 8090-net-control.json |
 | user-manual | `images/8090-net-control_03.png` | NetScript.png | 8090-net-control.json |
+| user-manual | `images/8090-net-control_04.png` | StationBook_Import.png | 8090-net-control.json |
 | user-manual | `images/8100-radiogram_01.png` | Radiogram.png | 8100-radiogram.json |
 | user-manual | `images/8110-go-kit-banks_01.png` | GoKit.png | 8110-go-kit-banks.json |

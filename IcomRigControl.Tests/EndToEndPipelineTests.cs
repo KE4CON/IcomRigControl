@@ -9,7 +9,13 @@ namespace IcomRigControl.Tests;
 public class FakeCivTransport : ICivTransport
 {
     public bool IsOpen { get; private set; }
-    public List<byte[]> WrittenFrames { get; } = new();
+    // The transceiver writes from background loops (scope, meters) while a test reads, so the
+    // list is guarded and every read gets its own copy. Reading the live list while a loop
+    // appended threw "Collection was modified" now and then (TransceiverScopeTests, 2026-12-24).
+    // The real transports serialize writes with their own write gate.
+    private readonly object _gate = new();
+    private readonly List<byte[]> _written = new();
+    public List<byte[]> WrittenFrames { get { lock (_gate) return new List<byte[]>(_written); } }
     public event EventHandler<byte[]>? DataReceived;
 
     public Task OpenAsync(CancellationToken ct = default)
@@ -26,7 +32,7 @@ public class FakeCivTransport : ICivTransport
 
     public Task WriteAsync(byte[] data, CancellationToken ct = default)
     {
-        WrittenFrames.Add(data);
+        lock (_gate) _written.Add(data);
         return Task.CompletedTask;
     }
 

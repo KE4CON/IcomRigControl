@@ -71,6 +71,17 @@ rendered) and the IC-7300 full manual command table (p.19-3).
   manual pp.19-10 to 19-12 not yet read). Group 7b.
 - ☐ On the radios (TESTING_CHECKLIST).
 
+### 2026-12-24 — Intermittent test failure on the Mac (TransceiverScopeTests)
+
+The Mac session caught it: 1 failure in 3 full runs on main 6acfa8d, StartScopeAsync_SendsHalfSpanForTheRequestedFullWidth
+(TransceiverScopeTests.cs:152), InvalidOperationException "Collection was modified".
+- ☑ Confirmed a test-only problem. FakeCivTransport.WrittenFrames was a plain List: the scope loop started by
+  StartScopeAsync kept appending on a pool thread (StopScope cancels but does not wait) while Assert.Contains walked it.
+  SerialCivTransport, IcomLanTransport and TcpCivTransport each hold a write gate, so the app is not affected.
+  Fixed by guarding the fake's list and returning a copy on every read. Never reproduced in the Linux container (8 full
+  runs earlier, 50 scope-class runs now); the new test reproduces it at once on the old fake and passes on the new one.
+  Test: FakeCivTransportTests.WrittenFrames_CanBeReadWhileAnotherThreadWrites.
+
 ### 2026-12-24 — IC-705-only settings (full-control pass, group 6)
 
 Read the IC-705 CI-V Reference command table (pp.4-5, 15, 16, rendered) and the "DV Digital code squelch setting"

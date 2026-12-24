@@ -38,7 +38,7 @@ public static class ShotCapture
         "OpenFeldHellReceive", "OpenSstvTransmit", "OpenSstvReceive", "OpenWsprTransmit",
         "OpenWsprReceive", "OpenVoiceKeyer", "OpenAutoDrive", "OpenAntennaTune", "OpenRxAudio",
         "OpenDxCluster", "OpenPropagation", "OpenGreyLine", "OpenNcdxfBeacons", "OpenSatellite",
-        "OpenFt8Traffic", "OpenBandmap", "OpenIcsForms", "OpenNetControl", "OpenRadiogram",
+        "OpenFt8Traffic", "OpenBandmap", "OpenIcsForms", "OpenNetControl", "OpenStationBook", "OpenRadiogram",
         "OpenGoKit", "OpenAprsReceive", "OpenDStar", "OpenGpsDPrs", "OpenBattery",
         "OpenScheduler", "OpenSetClock", "OpenRadioMenu", "OpenBandEdges", "OpenOperatingProfiles", "OpenMacros",
         "OpenAlerts", "OpenBackupRestore", "OpenBandDvr",
@@ -186,6 +186,9 @@ public static class ShotCapture
                 break;
             case NetControlViewModel net:
                 net.SeedDemo();
+                break;
+            case StationBookViewModel book:
+                book.SeedDemo();
                 break;
             case DStarViewModel dv:
                 dv.MyCall = "KE4CON";

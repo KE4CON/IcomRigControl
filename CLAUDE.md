@@ -455,7 +455,12 @@ Headline of every entry in the history, in its original order:
   via NetSessionStore.SaveSetups/LoadSetups, shared by every window). "Go to net" = frequency, mode, filter, then on the IC-705
   in FM only: duplex (simplex too, so a leftover DUP never surprises), offset, tone frequency, 16 42 / 16 43 on or off. TUNE
   ONLY, never keys; refuses when not connected. Off-frequency warning at 1 kHz (a design choice, NetSetups.OffFrequencyToleranceHz);
-  11 tests. Remaining parts (plan doc, 2026-12-24): (5) step-by-step net script, (6) optional extras. 44Net Connect sharing is a future idea only.
+  11 tests. Station address book DONE (Jim approved 2026-12-24, before the net script): NET LOGGING → Station address book
+  (StationBookViewModel, one window). The NCO's corrections are `NetStationEdit`s in Nets/stations.json (SaveStationEdits /
+  LoadStationEdits, .bak, damaged file set aside); NetLog.BuildRegulars applies them LAST and WHOLE (a blanked box stays blank),
+  so they win over past nets and members.json; attendance and last seen still come from the nets; past nets are never
+  rewritten. A save refreshes every open Net Control window (ReloadStations); the fill-in hint carries the station's note.
+  8 tests. Remaining parts (plan doc, 2026-12-24): (5) step-by-step net script, (6) optional extras. 44Net Connect sharing is a future idea only.
 - CONSOLE LAYOUT (second main-window layout) — IMPLEMENTED 2026-12-20 (Jim asked for a station-console look
   like a screenshot of another program, "similar but our own, never a copy"; he chose to keep Classic as the
   default and add Console as a choice). Settings > Appearance > Main window layout (AppSettings.MainLayout,

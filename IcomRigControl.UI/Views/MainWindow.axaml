@@ -103,6 +103,7 @@
                 <MenuItem Header="NET LOGGING">
                     <MenuItem Header="Net Control (run a net)" Command="{Binding OpenNetControlCommand}"/>
                     <MenuItem Header="Start another net (new window)" Command="{Binding OpenAnotherNetCommand}"/>
+                    <MenuItem Header="Station address book" Command="{Binding OpenStationBookCommand}"/>
                 </MenuItem>
 
                 <MenuItem Header="DECODE &amp; KEYER">

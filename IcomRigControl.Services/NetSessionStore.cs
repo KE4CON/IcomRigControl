@@ -52,6 +52,7 @@ public sealed class NetSessionStore
     public const string HistoryFolderName = "History";
     public const string MembersFileName = "members.json";
     public const string SetupsFileName = "net-setups.json";
+    public const string StationsFileName = "stations.json";
 
     private static readonly JsonSerializerOptions Json = new()
     {
@@ -136,6 +137,67 @@ public sealed class NetSessionStore
     public string HistoryFolder => Path.Combine(Folder, HistoryFolderName);
     public string MembersFile => Path.Combine(Folder, MembersFileName);
     public string SetupsFile => Path.Combine(Folder, SetupsFileName);
+    public string StationsFile => Path.Combine(Folder, StationsFileName);
+
+    /// <summary>
+    /// Keeps the address book's corrections (written atomically, the previous copy kept as
+    /// <c>stations.json.bak</c>). Shared by every Net Control window. Returns null on success,
+    /// otherwise a plain-language error.
+    /// </summary>
+    public string? SaveStationEdits(IReadOnlyList<NetStationEdit> edits)
+    {
+        try
+        {
+            Directory.CreateDirectory(Folder);
+            WriteAtomically(StationsFile, JsonSerializer.Serialize(edits, Json), keepBackup: true);
+            return null;
+        }
+        catch (Exception ex)
+        {
+            return $"Could not save the station address book to {StationsFile}: {ex.Message}";
+        }
+    }
+
+    /// <summary>
+    /// The address book's corrections (empty when there are none). A damaged file is set aside
+    /// (never deleted), the <c>.bak</c> copy is tried, and the error says what happened.
+    /// </summary>
+    public (IReadOnlyList<NetStationEdit> Edits, string? Error) LoadStationEdits()
+    {
+        if (!File.Exists(StationsFile)) return (Array.Empty<NetStationEdit>(), null);
+        try
+        {
+            var list = JsonSerializer.Deserialize<List<NetStationEdit>>(File.ReadAllText(StationsFile), Json);
+            return ((IReadOnlyList<NetStationEdit>?)list ?? Array.Empty<NetStationEdit>(), null);
+        }
+        catch (Exception ex)
+        {
+            string kept = SetAside(StationsFile);
+            try
+            {
+                string bak = StationsFile + ".bak";
+                if (File.Exists(bak))
+                {
+                    var older = JsonSerializer.Deserialize<List<NetStationEdit>>(File.ReadAllText(bak), Json);
+                    if (older is not null)
+                        return (older, $"The station address book was damaged ({ex.Message}); it was kept as {kept} and the copy before the last change was loaded.");
+                }
+            }
+            catch (Exception)
+            {
+                // fall through: the .bak is damaged too
+            }
+            return (Array.Empty<NetStationEdit>(), $"The station address book was damaged ({ex.Message}); it was kept as {kept}.");
+        }
+    }
+
+    /// <summary>Everything the fill-in and the address book know: past nets, the member list and the NCO's corrections.</summary>
+    public (IReadOnlyDictionary<string, NetRegular> Stations, string? Error) LoadStations()
+    {
+        var (members, memberError) = LoadMembers();
+        var (edits, editError) = LoadStationEdits();
+        return (NetLog.BuildRegulars(LoadAllHistory(), members, edits), editError ?? memberError);
+    }
 
     /// <summary>
     /// Keeps the saved net setups (written atomically, the previous copy kept as

@@ -712,6 +712,25 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
         _netControlWindows.Values.FirstOrDefault()?.Activate();
     }
 
+    private Views.StationBookWindow? _stationBookWindow;
+
+    /// The station address book (one window). A change saved there refreshes the fill-in of
+    /// every open Net Control window, so the correction is used at the next check-in.
+    [RelayCommand]
+    private void OpenStationBook()
+    {
+        if (_stationBookWindow is not null) { _stationBookWindow.Activate(); return; }
+        var vm = new StationBookViewModel(NetStore());
+        vm.Changed += (_, _) =>
+        {
+            foreach (var w in _netControlWindows.Values)
+                if (w.DataContext is NetControlViewModel net) net.ReloadStations();
+        };
+        _stationBookWindow = new Views.StationBookWindow { DataContext = vm };
+        _stationBookWindow.Closed += (_, _) => _stationBookWindow = null;
+        _stationBookWindow.Show();
+    }
+
     private void ShowNetWindow(NetSessionStore store)
     {
         var vm = new NetControlViewModel(_transceiver, _settingsService, _qsoLogger, store);

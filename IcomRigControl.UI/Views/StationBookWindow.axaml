@@ -1,0 +1,117 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:IcomRigControl.UI.ViewModels"
+        xmlns:s="using:IcomRigControl.Services"
+        mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="640"
+        x:Class="IcomRigControl.UI.Views.StationBookWindow"
+        x:DataType="vm:StationBookViewModel"
+        Title="Station Address Book"
+        Width="900" Height="640"
+        Background="{DynamicResource ThemeBg}">
+
+    <Window.Styles>
+        <Style Selector="Button.small">
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Background" Value="{DynamicResource ThemeButton}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeText}"/>
+        </Style>
+        <Style Selector="TextBlock.label">
+            <Setter Property="Foreground" Value="{DynamicResource ThemeSubtext}"/>
+            <Setter Property="Width" Value="80"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Border.tag">
+            <Setter Property="CornerRadius" Value="3"/>
+            <Setter Property="Padding" Value="5,1"/>
+            <Setter Property="Margin" Value="6,0,0,0"/>
+            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="16">
+        <StackPanel Grid.Row="0" Spacing="4" Margin="0,0,0,10">
+            <TextBlock Text="Station Address Book" Foreground="{DynamicResource ThemeText}" FontWeight="Bold" FontSize="20"/>
+            <TextBlock Foreground="{DynamicResource ThemeSubtext}" TextWrapping="Wrap" FontSize="12"
+                       Text="Every station that has checked in to your nets, and your member list. Kept on this computer only. Fix a station's details or add a note here, and that is what fills in the next time the station checks in."/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" Margin="0,0,0,8">
+            <TextBox Text="{Binding FindText}" Width="300" PlaceholderText="Find a call, name, place or note"/>
+            <Button Content="New station" Command="{Binding NewStationCommand}" Classes="small"
+                    ToolTip.Tip="Add a station by hand, for example a new member who hasn't checked in yet"/>
+            <Button Content="Save as CSV…" Click="OnSaveCsvClick" Classes="small"
+                    ToolTip.Tip="Saves the whole address book as a spreadsheet file"/>
+        </StackPanel>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,360">
+            <Border Grid.Column="0" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="6" Margin="0,0,10,0">
+                <ListBox ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected}" Background="Transparent">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="s:NetRegular">
+                            <StackPanel Spacing="2" Margin="2">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Callsign}" FontWeight="Bold" FontSize="15" Foreground="{DynamicResource ThemeText}"/>
+                                    <TextBlock Text="{Binding Name}" Margin="10,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource ThemeText}"/>
+                                    <Border Classes="tag" IsVisible="{Binding OnMemberList}">
+                                        <TextBlock Text="MEMBER" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource ThemeOnAccent}"/>
+                                    </Border>
+                                    <Border Classes="tag" IsVisible="{Binding Edited}">
+                                        <TextBlock Text="CHANGED" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource ThemeOnAccent}"/>
+                                    </Border>
+                                </StackPanel>
+                                <TextBlock FontSize="12" Foreground="{DynamicResource ThemeSubtext}"
+                                           Text="{Binding Converter={x:Static vm:StationLineConverter.Instance}}"/>
+                                <TextBlock Text="{Binding Notes}" FontSize="12" FontStyle="Italic" TextWrapping="Wrap"
+                                           Foreground="{DynamicResource ThemeSubtext}"
+                                           IsVisible="{Binding Notes, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Border>
+
+            <Border Grid.Column="1" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Station details" FontWeight="Bold" Foreground="{DynamicResource ThemeText}"/>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="Call" Classes="label"/>
+                        <TextBox Text="{Binding EditCall}" Width="140" IsReadOnly="{Binding !IsNewStation}"
+                                 ToolTip.Tip="The callsign. To change a callsign, add the new one with New station."/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="Name" Classes="label"/>
+                        <TextBox Text="{Binding EditName}" Width="240"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="Location" Classes="label"/>
+                        <TextBox Text="{Binding EditLocation}" Width="240" PlaceholderText="City"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="County" Classes="label"/>
+                        <TextBox Text="{Binding EditCounty}" Width="130"/>
+                        <TextBlock Text="State" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center"/>
+                        <TextBox Text="{Binding EditState}" Width="50"/>
+                    </StackPanel>
+                    <TextBlock Text="Notes" Foreground="{DynamicResource ThemeSubtext}"/>
+                    <TextBox Text="{Binding EditNotes}" AcceptsReturn="True" TextWrapping="Wrap" Height="80"
+                             PlaceholderText="Shown when this station checks in, e.g. EOC liaison"/>
+                    <TextBlock Text="{Binding EditInfo}" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource ThemeSubtext}"/>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Content="Save" Command="{Binding SaveCommand}" FontWeight="Bold" Padding="16,6"
+                                Background="{DynamicResource ThemeAccent}" Foreground="{DynamicResource ThemeText}"
+                                ToolTip.Tip="These details fill in the next time this station checks in"/>
+                        <Button Content="Undo my changes" Command="{Binding UndoChangesCommand}" Classes="small"
+                                ToolTip.Tip="Goes back to the details from past nets and the member list"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <StackPanel Grid.Row="3" Spacing="4" Margin="0,10,0,0">
+            <TextBlock Text="{Binding Summary}" FontWeight="Bold" Foreground="{DynamicResource ThemeText}" TextWrapping="Wrap"/>
+            <TextBlock Text="{Binding Status}" Foreground="{DynamicResource ThemeAccentText}" TextWrapping="Wrap"/>
+        </StackPanel>
+    </Grid>
+</Window>

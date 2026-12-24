@@ -112,5 +112,6 @@
 | user-manual | `images/8070-bandmap_01.png` | Bandmap.png | 8070-bandmap.json |
 | user-manual | `images/8080-ics-forms_01.png` | IcsForms.png | 8080-ics-forms.json |
 | user-manual | `images/8090-net-control_01.png` | NetControl.png | 8090-net-control.json |
+| user-manual | `images/8090-net-control_02.png` | StationBook.png | 8090-net-control.json |
 | user-manual | `images/8100-radiogram_01.png` | Radiogram.png | 8100-radiogram.json |
 | user-manual | `images/8110-go-kit-banks_01.png` | GoKit.png | 8110-go-kit-banks.json |

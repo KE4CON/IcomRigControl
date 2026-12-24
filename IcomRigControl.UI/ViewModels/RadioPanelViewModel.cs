@@ -177,6 +177,7 @@ public partial class RadioPanelViewModel : ViewModelBase
         BuildControls();
         BuildExtraControls();
         BuildScopeSettings();
+        BuildMemoryScan();
         InitConsole();
         InitFilterWidth();
 
@@ -954,7 +955,7 @@ public partial class RadioPanelViewModel : ViewModelBase
     private async Task StartScan()
     {
         if (!IsConnected) return;
-        await _transceiver.StartScanAsync();
+        await StartSelectedScanTypeAsync();
         StatusMessage = "Scanning… (press Stop to halt)";
     }
 

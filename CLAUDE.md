@@ -520,6 +520,8 @@ Each is stated in full in its BUILD_HISTORY.md entry; this list exists so none i
   15 05 / 15 07 (Hamlib says yes, community), and its FM split offset format (manual 19-10, not yet read).
 - Full-control pass group 2 (2026-12-23): the radio's own scope settings (27 17 / 1A / 1B / 1C / 1D, MK2 27 20 and
   27 14 SCROLL-C/F) on each radio. 27 1B and the scroll modes are left off the original IC-7300 until confirmed.
+- Full-control pass group 3 (2026-12-24): memory write / M→VFO / clear, go to channel, P1/P2, 705 groups, every scan
+  type, scan resume and the SEL controls (09 / 0A / 0B / 08 / 0E) on each radio.
 - Filter width (1A 03, 2026-12-21): grounded on the IC-705 CI-V Reference p.19 only; the IC-7300 / MK2 tables (same
   command and ranges) come from Hamlib and wfview (community) until checked against their own references and radios.
 - Antenna Tuning (SWR): which modes give a steady carrier on a CI-V PTT (RTTY default, AM, FM) on each radio;

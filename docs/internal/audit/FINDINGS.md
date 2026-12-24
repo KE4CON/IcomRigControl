@@ -48,6 +48,18 @@ None yet.
 
 ## Sessions
 
+### 2026-12-24 — Memory channels and scan (full-control pass, group 3)
+
+Read the memory and scan rows of the IC-705 CI-V Reference (p.3), the IC-7300MK2 CI-V Reference (pp.4-5) and the
+IC-7300 full manual's command table (p.156).
+- ☑ 09 write, 0A memory to VFO and 0B clear carry no data; 08 0100 / 0101 are P1 / P2 on the 7300 and MK2; the
+  705's 08 A0 takes a two-byte group (0100 = call channels). Tests: FullCivGroup3CodecTests.
+- ☑ 0E 24 (mode select scan) is in the 705 reference only; the 705 has channel 00, the others start at 01.
+  Gated. Tests: ModeSelectScan_IsIc705Only, ModelOnlyCommands_SendNothingElsewhere.
+- ☑ Scan resume (0E D0/D3) has no read; the app shows what it last sent. Test: ScanResume_RemembersWhatWasSent.
+- ☑ Write and Clear change the radio's memory (P4/P8): one guarded path each, a second click within four seconds.
+- ☐ Every new control on each real radio (TESTING_CHECKLIST §4).
+
 ### 2026-12-23 — The radio's own scope settings (full-control pass, group 2)
 
 Read the scope rows of the IC-705 CI-V Reference (2020-07-21, pp.15-16) and the IC-7300MK2 CI-V Reference

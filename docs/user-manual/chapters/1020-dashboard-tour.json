@@ -17,7 +17,7 @@
     "Troubleshooting"
   ],
   "blocks": [
-    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "The dashboard is laid out like the front panel of a real radio. Across the **top** is a **menu bar** — five menus, one per group — that opens every other feature in its own window, with the clock and a couple of toggles on the right. Below that is the **VFO head**: a colored badge naming your radio, the big frequency readout, the mode, a round **tuning dial**, a frequency-entry box, and the transmit/power buttons. The large **spectrum waterfall** is the centerpiece and takes up most of the window. Under it is a strip of six meters. At the very bottom is a collapsible **Radio Controls** drawer holding modes, bands, levels, and function switches; collapse it and the waterfall grows to fill nearly the whole window. This chapter names every one of these."}},
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "The dashboard is laid out like the front panel of a real radio. Across the **top** is a **menu bar** — six menus, one per group — that opens every other feature in its own window, with the clock and a couple of toggles on the right. Below that is the **VFO head**: a colored badge naming your radio, the big frequency readout, the mode, a round **tuning dial**, a frequency-entry box, and the transmit/power buttons. The large **spectrum waterfall** is the centerpiece and takes up most of the window. Under it is a strip of six meters. At the very bottom is a collapsible **Radio Controls** drawer holding modes, bands, levels, and function switches; collapse it and the waterfall grows to fill nearly the whole window. This chapter names every one of these."}},
 
     {"h1": "The Dashboard at a Glance"},
     {"callout": {"kind": "tip", "label": "There is a second layout.", "text": "This chapter describes the **Classic front panel**, the layout a fresh install uses. If you prefer a station-console look, with a big frequency display, bar meters, a large main dial, band and mode buttons and a strip of level knobs, set **Settings → Appearance → Main window layout** to **Console**. The next chapter, The Console Layout, walks through it. The **View** box to the right of the **📈 SWR** button, under the menu bar, always names the layout on the screen: **View: Classic**, **View: Light Console** or **View: Dark Console**."}},
@@ -34,7 +34,7 @@
     ]},
 
     {"h1": "The Menu Bar"},
-    {"p": "Across the top of the window is the **menu bar** — the doorways to every feature that opens in its own window. The features are sorted into five labeled menus so you can find things by what they do, followed by a sixth, **HELP**, at the right end. Click a menu to drop it down, then click an item to open that feature in a **non-modal** window, meaning the dashboard stays visible and working beside it, so your meters, the waterfall, and the Receive-Only banner are always in view while you use another feature."},
+    {"p": "Across the top of the window is the **menu bar** — the doorways to every feature that opens in its own window. The features are sorted into six labeled menus so you can find things by what they do, followed by a seventh, **HELP**, at the right end. Click a menu to drop it down, then click an item to open that feature in a **non-modal** window, meaning the dashboard stays visible and working beside it, so your meters, the waterfall, and the Receive-Only banner are always in view while you use another feature."},
     {"p": "Here is every item, by menu, and the chapter that covers it. Two of them — **D-STAR** and **GPS / D-PRS** — appear in the **DECODE & KEYER** menu only when the selected radio is an IC-705, because they use that radio's hardware."},
     {"table": {
       "headers": ["Menu", "Item", "What it opens"],
@@ -44,6 +44,7 @@
         ["LOGGING", "Memory Editor", "The bulk editor for the radio's memory channels"],
         ["LOGGING", "Awards", "DXCC, grid, and Worked All States progress"],
         ["LOGGING", "Analytics", "Statistics and charts from your log"],
+        ["NET LOGGING", "Net Control (run a net)", "Run a directed net: check-ins, priorities, past nets, and ICS 309 export"],
         ["DECODE & KEYER", "CW Trainer", "The learn-Morse-by-sound copy trainer"],
         ["DECODE & KEYER", "CW Send Trainer", "The practice-sending trainer, graded strictly"],
         ["DECODE & KEYER", "CW Decode", "Live Morse decoding and Zero Beat"],

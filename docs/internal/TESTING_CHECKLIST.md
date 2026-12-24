@@ -190,6 +190,8 @@ The real radio is the final word.
 - [ ] **Contest mode** — rate meter shows N/hr; dupe + new-mult banner updates live; super-check-partial suggests calls; F-key macros expand.
 - [ ] **Cabrillo export** — exports a valid Cabrillo log; confirm the contest ID + header are right for the contest.
 - [ ] **cty.dat** — import a cty.dat; DXCC resolves to full/exact entities.
+- [ ] **Net Control: saved as you go** — NET LOGGING → Net Control (run a net). Add three check-ins, then close the program from the task bar (or end it from Task Manager / Force Quit). Reopen Net Control: the three check-ins are back with their times, and the status line says "Picked up the net you were running". Repeat once on each computer you use (Windows, Mac).
+- [ ] **Net Control: past nets** — click **Close net and start a new one**; the roster clears and the net appears in **Past nets**. Pick it, click **Open**: it is back with its name, start time and frequency. Save its report again. ✎ *frequency on the report matches the radio at the first check-in:*
 
 ## 14. DX tools, propagation, satellites
 

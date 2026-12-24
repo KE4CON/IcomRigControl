@@ -118,6 +118,7 @@
             <Setter Property="ScaleBrush" Value="{DynamicResource ThemeMuted}"/>
             <Setter Property="HotBrush" Value="{DynamicResource ThemeDanger}"/>
             <Setter Property="NeedleBrush" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="PickedBrush" Value="{DynamicResource ThemeAccentText}"/>
         </Style>
         <Style Selector="views|BarMeterControl">
             <Setter Property="OnBrush" Value="{DynamicResource ThemeAccent}"/>
@@ -363,12 +364,15 @@
                     </StackPanel>
                     <!-- Two scales like a radio's meter face: S on the outer arc, the selected transmit meter
                          (PO / SWR / ALC / Vd / Id buttons below) on the inner arc. The needle reads S while
-                         receiving and the selected meter while transmitting; the scale it reads is drawn full. -->
+                         receiving and the selected meter while transmitting. The inner scale is drawn in the accent color
+                         so a click on a button visibly changes it; the caption says which scale the needle reads. -->
                     <views:NeedleMeterControl Height="118" Fraction="{Binding NeedleFraction}"
                                               LowerTicks="{Binding TxMeterTicks}" LowerName="{Binding TxMeterName}"
                                               LowerActive="{Binding PttActive}"
                                               IsVisible="{Binding UseNeedleMeter}"
                                               ToolTip.Tip="Outer scale: the S-meter (red past S9), read while receiving. Inner scale: the meter chosen with the buttons below, read while transmitting. Choose the bar or the needle in Settings, Appearance."/>
+                    <TextBlock Text="{Binding NeedleCaption}" FontSize="10" TextWrapping="Wrap"
+                               Foreground="{DynamicResource ThemeAccentText}" IsVisible="{Binding UseNeedleMeter}"/>
                     <!-- Status lamps, shown only while lit, like the radio's own display (15 01 / 15 05 / 15 07). -->
                     <StackPanel Orientation="Horizontal" Spacing="6">
                         <TextBlock Text="BUSY" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource ThemeAccentText}"

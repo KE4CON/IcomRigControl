@@ -463,7 +463,10 @@ Headline of every entry in the history, in its original order:
   8 tests. Net script DONE: NetSetup.Script (defaulted, so part-4 files load), Services `NetScript` (Split on a blank line or
   ---, Fill-ins {NET} {NCS} {DATE} {LOCAL} {UTC} {FREQ} {MODE} {COUNT}, unknown value -> [reminder], StepsFor = saved net's script else
   preamble + closing), NetScriptReaderViewModel + NetScriptWindow (large print, Back/Next/keys, refilled every 10 s), one per Net
-  Control window; words only, never transmitted; 6 tests. Remaining (plan doc, 2026-12-24): optional extras. 44Net Connect sharing is a future idea only.
+  Control window; words only, never transmitted; 6 tests. Roster loading DONE (Jim, 2026-12-24): Services `NetRoster`
+  (Read, GuessFields by heading in any order, CheckFields, Apply, Merge add/replace; no heading row = call,name,location,state,county,notes);
+  address book Load roster file… previews columns + first stations before saving, Save a blank roster file…, Enter saves and clears for
+  the next new station; NetLog.ParseMemberList now uses NetRoster; member Notes reach the book; edits still win; 8 tests. Remaining (plan doc, 2026-12-24): optional extras. 44Net Connect sharing is a future idea only.
 - CONSOLE LAYOUT (second main-window layout) — IMPLEMENTED 2026-12-20 (Jim asked for a station-console look
   like a screenshot of another program, "similar but our own, never a copy"; he chose to keep Classic as the
   default and add Console as a choice). Settings > Appearance > Main window layout (AppSettings.MainLayout,

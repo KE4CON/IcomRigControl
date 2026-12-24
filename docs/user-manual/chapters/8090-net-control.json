@@ -1,312 +1,844 @@
 {
-  "order": 8090,
-  "title": "Net Control",
-  "subtitle": "Run a directed net from one window — take check-ins, track who has priority traffic, call stations in turn, and hand the whole net over as a finished ICS form.",
-  "in_this_chapter": [
-    "What Net Control is",
-    "Who it is for",
-    "Opening the window",
-    "Setting up the net",
-    "Saved nets that tune the radio",
-    "The net script on screen",
-    "Taking a check-in",
-    "Stations you know fill in by themselves",
-    "Loading a member list",
-    "The station address book",
-    "Your net is saved as you go",
-    "Understanding the four priorities",
-    "Reading the roster",
-    "Status, roles and marks",
-    "Listing and finding stations",
-    "Working the net",
-    "The running tally",
-    "Logging check-ins to your QSO log",
-    "Exporting the net (report, ADIF and ICS 309)",
-    "Closing a net and starting a fresh one",
-    "Past nets",
-    "Running several nets at once",
-    "Troubleshooting"
-  ],
-  "blocks": [
-    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Open **Net Control** from the **NET LOGGING** menu. Type the net's name and your callsign at the top and click **Save net details**. As each station calls in, type their callsign and click **Add check-in** — a station from an earlier net fills in their name and location by themselves, and you can fix those details or add notes in **NET LOGGING → Station address book**. Every check-in is saved to your computer the moment you add it, so if the program closes unexpectedly, the net comes back when you open the window again. Use each row's **Status** and **Role** menus to mark a station short time, checked out or not heard, or as a relay or logger, and **Mark called** when you've acknowledged them on the air. Pick **Calling order** in **List by** to see who to call next. When the net ends, click **Log all to QSO log**, then save the net as a report, an ADIF file or an ICS 309, and **Close net and start a new one** to keep it in **Past nets**. Save the nets you run often under **Saved nets**, and **Go to net** puts the radio on one (it only tunes). Give a saved net its own script and click **Read the net script** to read it in large print, one step at a time. To run a second net at the same time, use **NET LOGGING → Start another net (new window)**. This window never transmits — you still talk on the radio yourself."}},
-
-    {"h1": "What Net Control Is"},
-    {"p": "A **directed net** is an on-air meeting run by one station — the **Net Control Operator (NCO)**, also called Net Control Station. Everyone who wants to talk first \"checks in\" to the NCO, who writes them down and then calls on them one at a time, in an order that puts urgent traffic first. Nets are the backbone of **Emergency Communications (EMCOMM)**: when a storm or an exercise is on, the NCO keeps order so dozens of stations don't talk over each other, and keeps a written record of who was on and what they passed."},
-    {"p": "The Net Control window is the NCO's clipboard. It keeps a live list — a **roster** — of every station that checks in, remembers each one's priority and whether they have formal messages (\"traffic\") to pass, and lets you tick each station off as you call them. At the end it turns the whole roster into a finished, printable log. It is a logging and organizing tool only: it reads nothing from the radio except the frequency you are on, and it never keys the transmitter. You still run the net with your own voice."},
-
-    {"h1": "Who It Is For"},
-    {"p": "Anyone running a net: a weekly club check-in net, an Amateur Radio Emergency Service (ARES) or Radio Amateur Civil Emergency Service (RACES) training net, a severe-weather (SKYWARN) net, or a real activation. If you are a station checking *in* to someone else's net, you don't need this window — you just call in and let the NCO write you down. This is the tool for the person running the show."},
-
-    {"h1": "Opening the Window"},
-    {"p": "On the dashboard, open the **NET LOGGING** menu at the top (it sits right after **LOGGING**) and click **Net Control (run a net)**. A window titled **Net Control —** followed by the net's name opens and stays open beside the dashboard, so your meters, waterfall, and transmit indicator remain in view while you run the net. If a Net Control window is already open, clicking the menu item again brings it to the front. To run a second net at the same time, see \"Running Several Nets at Once\" below."},
-    {"image": {"path": "images/8090-net-control_01.png", "caption": "The Net Control window: the net-name and NCO-call row with the Save and Close-net buttons, the Past nets list, the Saved nets list with Go to net and the net the radio is on, the collapsible saved-net form, and a collapsible scripts panel at the top; the 'Take a check-in' form (Call, Name, Location, County, State, Priority, Traffic, Mobile, QRP, Comment, Add); the List by picker, the find box and Load member list; the roster, here in calling order, with the station talking now outlined, status and role tags beside the calls, and each row's Status, Role, Mobile, QRP, Traffic, Log QSO and Remove buttons; and the running tally with Log all, Save net as ADIF and the report buttons at the bottom."}},
-
-    {"h1": "Setting Up the Net"},
-    {"p": "The top strip identifies the net. Fill it in once at the start; the values are remembered for next time."},
-    {"table": {
-      "headers": ["Control", "What it does"],
-      "widths": [2.1, 4.4],
-      "rows": [
-        ["**Net name**", "A plain name for the net, for example \"Tuesday Night ARES Net\" or \"County SKYWARN Net.\" It appears on every report you export."],
-        ["**NCO call**", "Your callsign as net control. It fills in automatically from your station callsign in Settings; change it here if a different operator is running this net. It appears as the \"to\" station on the ICS 309 export."],
-        ["**Save net details**", "Remembers the net name, your call, and the scripts (below) so they're already filled in the next time you open the window."],
-        ["**Close net and start a new one**", "Keeps the net you just ran in **Past nets**, then empties the roster and restarts the net's clock for a brand-new session. Keeps the net name and your call. See \"Closing a Net and Starting a Fresh One\" below."],
-        ["**Past nets** and **Open**", "A list of every net you have closed, newest first, showing its date and start time in UTC, its name and how many stations checked in. Pick one and click **Open** to bring it back on screen. See \"Past Nets\" below."],
-        ["**Saved nets** and **Go to net**", "A list of the nets you run often, each with its frequency, mode and filter (and, on the IC-705, its repeater settings). Pick one and click **Go to net** to put the radio there. It only tunes — nothing is transmitted. See \"Saved Nets That Tune the Radio\" below."]
-      ]
-    }},
-
-    {"h1": "Saved Nets That Tune the Radio"},
-    {"p": "If you run the same nets every week, save each one once and let the window put the radio on it. A **saved net** remembers the net's name, the NCO call, the frequency you listen on, the mode (for example **LSB**, lower sideband, for an 80-meter net, or **FM**, frequency modulation, for a repeater net) and, if you like, the radio's filter. On the **IC-705** it can also remember a repeater's settings: which way the transmit frequency moves (**DUP−** or **DUP+**, duplex minus or plus), by how much (the **offset**), and its tone. Saved nets are shared by every Net Control window."},
-    {"p": "To save a net:"},
-    {"steps": [
-      "Type the net's name and your call in **Net name** and **NCO call** at the top.",
-      "Click the **Save or change a saved net** heading to open the form.",
-      "Type the frequency in **megahertz (MHz)**, for example `3.940` or `146.940`, or tune the radio there and click **Use radio's frequency**. For a repeater, use the frequency you listen on (the repeater's output), as a repeater directory lists it.",
-      "Pick the **mode**, and a filter (**FIL1**, **FIL2** or **FIL3**) or **Leave as is**.",
-      "IC-705 repeater nets only: pick **DUP− (transmit below)** or **DUP+ (transmit above)**, type the offset in MHz (**0.600** is usual on 2 meters, **5** on 70 centimeters), then pick **TONE (send a tone)** or **TSQL (tone squelch)** and the repeater's tone. Leave **Simplex** and **No tone** for a net that isn't on a repeater.",
-      "Optionally type when the net meets (for example `Tuesdays 2000 local`) and a note.",
-      "Optionally type the words you read on the air in **Net script**, with a blank line between steps, or click **Use the sample script** to start from a sample (see **The Net Script on Screen** below).",
-      "Click **Save as a saved net**. The status line says **Saved the net …** — the radio is not changed when you save."
-    ]},
-    {"p": "To use it, pick the net in **Saved nets** and click **Go to net**. The radio goes to the net's frequency and mode, then its filter, and on the IC-705 in FM its duplex, offset and tone. If this window has no check-ins yet, the net name and NCO call fill in from the saved net. The line under the picker then says which net you are on."},
-    {"p": "To change a saved net, pick it — its settings load into the form — change what you need and click **Save as a saved net** again with the same name; the status line says **Updated**. To remove one, pick it and click **Delete**. Nets you have already run under that name stay in **Past nets**."},
-    {"callout": {"kind": "note", "label": "Tones, explained.", "text": "Many repeaters only open when your radio sends a low tone under your voice — a **CTCSS** (Continuous Tone-Coded Squelch System) tone, often called a **PL** tone. **TONE** sends that tone when you transmit. **TSQL** (tone squelch) sends it and also keeps your speaker quiet unless the signal you hear carries the same tone. The tone list holds the 50 standard tones. A simplex net turns both off, so a tone or offset left over from an earlier net can't surprise you."}},
-    {"callout": {"kind": "warning", "label": "If the radio is tuned away from the net.", "text": "While you are on a saved net, a red line appears in the window if the radio is moved more than **1 kHz** (one kilohertz) away from the net's frequency — for example if you change band or bump the dial. It names both frequencies. Click **Go to net** to go back. Small nudges to tune in a station on SSB (single sideband) don't set it off."}},
-    {"callout": {"kind": "note", "label": "Repeater settings are IC-705 only.", "text": "The IC-7300 and IC-7300 Mark II have no repeater duplex or offset, so on those radios the form has no **Repeater** row and **Go to net** sets the frequency, mode and filter only. The IC-705 sends duplex and tone only in FM; a saved net in another mode keeps them but doesn't send them, and the status line says so."}},
-    {"callout": {"kind": "note", "label": "Not yet checked on a real radio.", "text": "The commands **Go to net** sends are written from Icom's own CI-V (Icom's computer-control system) reference and tested in the program, but the repeater duplex, offset and tone have not yet been checked on a real IC-705. Until they are, listen for the repeater and check the radio's display the first time you use a saved repeater net."}},
-
-    {"h1": "The Net Script on Screen"},
-    {"p": "A net goes better when the NCO reads the same words every week instead of working from memory. The window can show your net's script in large print, one step at a time, so you can read it straight off the screen. It works the same on all three radios. A script is only words for you to read: it is never transmitted, and opening it never changes the radio."},
-    {"p": "Each saved net can have its own script. To write one:"},
-    {"steps": [
-      "Pick the net in **Saved nets**, then click the **Save or change a saved net** heading to open the form.",
-      "Type your script in the **Net script** box. Leave a blank line between steps: each step is one part of the net, such as the opening, the call for emergency traffic, the check-ins and the closing. A line with only three dashes (`---`) also starts a new step.",
-      "If you'd like a starting point, click **Use the sample script** while the box is empty. It puts in a sample directed-net script that you can change to suit your net.",
-      "Click **Save as a saved net** to keep the script with the net."
-    ]},
-    {"p": "To read it, click **Read the net script** (beside **Go to net**). A window titled **Net script** opens with the first step in large print and **Step 1 of …** at the top."},
-    {"image": {"path": "images/8090-net-control_03.png", "caption": "The Net Script window: the net's name and Step 1 of 7 at the top with the A− and A+ text-size buttons; the first step of the sample script in large print, with the net name, call, frequency, date and times filled in; and Back, Start over and Next along the bottom."}},
-    {"table": {
-      "headers": ["Control", "What it does"],
-      "widths": [2.0, 4.5],
-      "rows": [
-        ["**Next ▶**", "Shows the next step. The right arrow key, the space bar and Page Down do the same. On the last step it reads **End of script**."],
-        ["**◀ Back**", "Shows the step before. The left arrow key and Page Up do the same."],
-        ["**Start over**", "Goes back to the first step."],
-        ["**A−** and **A+**", "Make the text smaller or bigger, so you can read it from your operating chair."]
-      ]
-    }},
-    {"p": "You can type **fill-ins** in a script. When a step is shown, each fill-in is replaced with the real value, so the same script works every week. Type them with the curly brackets, in capital or small letters:"},
-    {"table": {
-      "headers": ["Fill-in", "Becomes"],
-      "widths": [1.6, 4.9],
-      "rows": [
-        ["`{NET}`", "The net's name, from **Net name** at the top."],
-        ["`{NCS}`", "The **Net Control Station (NCS)** call, from **NCO call** at the top."],
-        ["`{DATE}`", "Today's date, for example **Thursday, December 24, 2026**."],
-        ["`{LOCAL}`", "The time on your computer's clock, for example **8:02 PM**."],
-        ["`{UTC}`", "The time in **Coordinated Universal Time (UTC)**, for example **0102 UTC**."],
-        ["`{FREQ}`", "The net's frequency, for example **3.923.000 MHz**."],
-        ["`{MODE}`", "The net's mode, for example **LSB**."],
-        ["`{COUNT}`", "How many stations have checked in so far, handy for the closing."]
-      ]
-    }},
-    {"p": "The times and the count are filled in again each time you move to a step, and every few seconds while a step is showing, so they are always current. If a value isn't known yet (for example no net name has been typed), the window shows a reminder such as **[net name]** instead, so you never read out a raw fill-in."},
-    {"callout": {"kind": "note", "label": "Which script is shown.", "text": "**Read the net script** shows the script of the saved net you last sent the radio to with **Go to net**, or else the one picked in **Saved nets**. If that net has no script of its own, it shows your **preamble** and **closing** instead (below), as steps. If there is nothing to show, the status line says so."}},
-    {"h2": "Preamble and closing"},
-    {"p": "Click the **Preamble & closing scripts (read on air)** heading to expand two text boxes. A **preamble** is the announcement the NCO reads to open a net (\"This is the Tuesday Night ARES Net. My name is … Is there any emergency or priority traffic? …\"), and the **closing** is what you read to end it. Paste or type them here and click **Save net details** to keep them for next time. They are used by every net that has no script of its own, and **Read the net script** shows them in large print, with fill-ins, just like a saved net's script. These are for your eyes only: they are not transmitted and are not part of the exported report."},
-
-    {"h1": "Taking a Check-In"},
-    {"p": "When a station calls in, fill in the **Take a check-in** form and click **Add check-in**. Only the callsign is required; everything else is optional and can be left blank when the net is moving fast."},
-    {"steps": [
-      "Type the station's **Call** (for example `W1ABC`). It is stored in capital letters automatically.",
-      "Optionally add the operator's **Name**, **Location** (their town), **County** and **State** — whatever your net asks for. The state is stored in capital letters.",
-      "Pick a **Priority** from the drop-down — Routine, Welfare, Priority, or Emergency (see the next section). Most check-ins are Routine.",
-      "Turn on **Traffic** if the station has formal messages to pass. The button turns amber when it's on.",
-      "Turn on **Mobile** if the station is mobile or portable, and **QRP** if they are running low power. Like **Traffic**, each button turns amber when it's on.",
-      "Optionally type a **Comment** — anything you want to remember, like \"2 messages for the EOC\" or \"mobile, weak signal.\"",
-      "Click **Add check-in** (or press **Enter**). The station drops into the roster below, stamped with the current time and with the frequency and mode the radio is on, and the form clears for the next caller."
-    ]},
-    {"callout": {"kind": "note", "label": "Already on the list?", "text": "If you type a callsign that is already in the roster, the window tells you so and does not add a duplicate. Use that station's existing row to update them or to call them again — one row per station keeps the log clean. The one exception is a station that had **checked out** or was marked **not heard** or **no response**: when they call in again, **Add check-in** puts their row back in the net and the status line says **… is back in the net**."}},
-
-    {"h1": "Stations You Know Fill In by Themselves"},
-    {"p": "As you type a callsign, the window looks it up in your **past nets** and in your **member list** (next section). If it finds the station, it fills in the name, location, county and state for you, and a line under the form says so — for example **Known station: checked in to 6 past nets, last on 2026-12-16. Details filled in; change any that are wrong.** It only fills boxes that are empty, so it never overwrites anything you typed. If you keep typing and the call changes to one it doesn't know, the filled-in details clear again."},
-    {"p": "When a station's details differ between nets, the newest net wins. A station marked **not heard** or **no response** on an earlier net isn't counted as having attended it. This works with no internet connection; it uses only the nets saved on your computer."},
-
-    {"h1": "Loading a Member List"},
-    {"p": "If your club keeps a roster of members, you can load it so that even a member who has never checked in to one of your nets fills in by themselves. Make a plain text file, or save a spreadsheet as **CSV**, with one station per line in this order: **call, name, location, state, county**. Only the call is needed. Commas or tabs between the fields both work, and a first line of column headings (starting with **Call** or **Callsign**) is skipped."},
-    {"code": "Call,Name,Location,State,County\nKE4CON,Jim,Knoxville,TN,Knox\nW4ABC,Ann,Maryville,TN,Blount\nK4XYZ,Bob"},
-    {"steps": [
-      "Click **Load member list…** (beside the find box, above the roster).",
-      "Pick your file and click **Open**.",
-      "The status line says how many stations were loaded, and names any line it skipped and why — for example a line whose first field isn't a callsign, or a call listed twice. Fix those lines in your file and load it again if you need them.",
-      "Beside the button you'll see **Member list:** and the number of stations. The list is kept, so it is still there the next time you open the window."
-    ]},
-    {"callout": {"kind": "note", "label": "The member list wins.", "text": "If the member list and a past net disagree about a station's name or location, the member list wins, because you typed it on purpose. A change you make in the **station address book** (next section) wins over both. Loading a new list replaces the old one. The list is kept as **members.json** in **Documents → IcomRigControl → Logs → Nets**, so the program's backup takes it too."}},
-
-    {"h1": "The Station Address Book"},
-    {"p": "The **station address book** lists every station that has checked in to your nets, plus everyone on your member list, in one place. It is kept on your computer only: there is no server and nothing goes on the internet. Use it to look a station up, fix a name or a place that was taken down wrong, add a note, or add a new member before their first net. **What you save here is what fills in the next time that station checks in**, in every Net Control window."},
-    {"p": "Open it from the dashboard: **NET LOGGING → Station address book**. You can keep it open beside Net Control while the net runs."},
-    {"image": {"path": "images/8090-net-control_02.png", "caption": "The Station Address Book window: the find box with New station and Save as CSV at the top; the list of stations on the left, each with its call, name, MEMBER and CHANGED tags, place, how many nets it has been on and its note; the Station details form on the right with Save and Undo my changes; and the summary and status lines at the bottom."}},
-    {"table": {
-      "headers": ["In the list", "What it means"],
-      "widths": [1.8, 4.7],
-      "rows": [
-        ["Call and name", "The station's callsign and the name that fills in."],
-        ["**MEMBER**", "The station is on the member list you loaded."],
-        ["**CHANGED**", "You have changed or added this station here, so your details are the ones used."],
-        ["Second line", "Where the station is, how many of your nets it has checked in to, and the date of the last one (in UTC, Coordinated Universal Time)."],
-        ["Note (in italics)", "Your note about the station, if you wrote one."]
-      ]
-    }},
-    {"p": "To fix a station's details:"},
-    {"steps": [
-      "Type part of the call, name, place or note in the **Find** box to narrow the list, then click the station.",
-      "Its details appear on the right under **Station details**. Change the **Name**, **Location**, **County** or **State**, or type a **Note** (for example `EOC liaison` or `Prefers Dave, not David`).",
-      "Click **Save**. The status line says **Saved …. These details fill in the next time … checks in.** The station gets the **CHANGED** tag."
-    ]},
-    {"p": "The next time that station checks in, typing its call in **Take a check-in** fills in your corrected details, and the line under the form ends with your note, for example **Note: EOC liaison**. A Net Control window that is already open picks up the change as soon as you click **Save**."},
-    {"p": "To add a station by hand (for example a new member), click **New station**, type the callsign and details, and click **Save**. To go back to the details from your past nets and member list, pick the station and click **Undo my changes**; a station you added by hand is removed from the book. **Save as CSV…** saves the whole book as a spreadsheet file."},
-    {"callout": {"kind": "note", "label": "Your changes win, even over a blank box.", "text": "The details you save are used exactly as they stand. If you clear a box on purpose (for example a county that was wrong), it stays clear at the next check-in rather than filling in from an old net. The number of nets and the last date always come from your saved nets, so they keep counting. Your changes are kept as **stations.json** in **Documents → IcomRigControl → Logs → Nets**, with a backup copy, so the program's backup takes them too. Your past nets are never changed: their reports still show what was taken down on the night."}},
-
-    {"h1": "Your Net Is Saved as You Go"},
-    {"p": "You never need to press a Save button to protect the roster. The moment you add a check-in, mark a station called, or remove a row, the window writes the whole net to a file on your computer. If the program closes unexpectedly — a crash, a power cut, a laptop battery running flat, or you simply close the window by mistake — nothing is lost. Open **Net Control** again and the roster is back exactly as it was, with the same check-in times. The status line at the bottom says **Picked up the net you were running** and how many check-ins it found."},
-    {"p": "The file lives in your IcomRigControl data folder, in **Logs → Nets**: that is **Documents → IcomRigControl → Logs → Nets** on Windows, macOS and Linux. The net in progress is **current-net.json**; each time it is saved, the copy before the change is kept beside it as **current-net.json.bak**. Because the folder sits inside **Logs**, the program's own backup (**TOOLS & SETUP → Backup & Restore**, with the **QSO logs and activity CSVs** box ticked, which it is by default) takes your nets with it."},
-    {"callout": {"kind": "note", "label": "If the saved file is damaged.", "text": "If the file can't be read (for example a disk error), the window does not delete it. It renames it to **current-net.json.damaged-** followed by the date and time, loads the copy from before the last change, and tells you so on the status line. At worst you lose the very last change, never the net."}},
-
-    {"h1": "Understanding the Four Priorities"},
-    {"p": "Priority is how the NCO decides who to call first. The window color-codes each level so the urgent ones jump out of the roster at a glance. The levels follow the standard message-precedence order used in amateur traffic handling:"},
-    {"table": {
-      "headers": ["Priority", "Badge color", "What it means"],
-      "widths": [1.4, 1.5, 3.6],
-      "rows": [
-        ["**Emergency**", "Red", "Danger to life or property right now. Call these first, always."],
-        ["**Priority**", "Amber", "Important messages tied to an incident — logistics, safety, time-sensitive requests. Call after Emergency."],
-        ["**Welfare**", "Blue", "Health-and-welfare messages — personal messages about the wellbeing of people in an affected area. Handled after the urgent levels."],
-        ["**Routine**", "Gray", "Everything else — an ordinary check-in with nothing pressing. The default."]
-      ]
-    }},
-
-    {"h1": "Reading the Roster"},
-    {"p": "Each station is one row. From left to right, the top line of a row shows:"},
-    {"table": {
-      "headers": ["On the row", "What it shows"],
-      "widths": [2.0, 4.5],
-      "rows": [
-        ["Priority badge", "The color-coded priority (red/amber/blue/gray) with its label, so urgent stations stand out."],
-        ["Callsign and tags", "The station's call in bold, followed by a red **status** tag when the station is not simply in the net (Short time, Checked out, Not heard, No response), an accent-colored **role** tag (Net control, Relay, …), and the marks **MOBILE**, **QRP** and **LOGGED**."],
-        ["Detail line", "The check-in time in UTC, the name, location, county and state, a **TRAFFIC** flag if they have messages, and any comment — all on one line."],
-        ["**Talking**", "Outlines the row in your accent color while that station has the frequency, so you don't lose your place. Click it again (or click **Talking** on another station) to move the outline. The button reads **◉ Talking** on the outlined row."],
-        ["**Mark called** / **✓ Called**", "Your \"I've acknowledged this station on the air\" tick. The button reads **Mark called** while the station is waiting and **✓ Called** once you've ticked it; click again to put them back to waiting."],
-        ["**Status ▾**, **Role ▾**, **Mobile**, **QRP**, **Traffic**", "The second line of each row. The two menus set the station's status and role (next section); the three buttons switch the Mobile, QRP and Traffic marks on and off."],
-        ["**Log QSO**", "Writes this check-in into your own QSO log as a contact. See \"Logging Check-Ins\" below."],
-        ["**Remove**", "Takes the station off the roster (for a mistaken or doubled entry)."]
-      ]
-    }},
-    {"callout": {"kind": "note", "label": "UTC time.", "text": "Check-in times are stamped in **Coordinated Universal Time (UTC)** — the single worldwide clock hams log in, so a net record lines up no matter which time zone the stations are in. The dashboard clock shows you both your local time and UTC."}},
-
-    {"h1": "Status, Roles and Marks"},
-    {"p": "Click **Status ▾** on a row to say where that station stands. Stations no longer in the net are dimmed, so the ones still waiting stand out."},
-    {"table": {
-      "headers": ["Status", "When to use it"],
-      "widths": [1.8, 4.7],
-      "rows": [
-        ["**In net**", "The normal state after checking in. Pick it to undo any of the others."],
-        ["**Short time (call early)**", "The station has to leave soon and asked to be called early. **Calling order** lists them ahead of routine stations."],
-        ["**Checked out**", "The station has left the net. They still count as worked, so they stay in the report and in **Log all**."],
-        ["**Not heard**", "The station was on your list but you couldn't hear them. Left out of **Log all** and the ADIF file."],
-        ["**No response**", "You called the station and got no answer. Also left out of **Log all** and the ADIF file."]
-      ]
-    }},
-    {"p": "Click **Role ▾** to give a station a job on the net: **Net control**, **Alternate NCO** (the backup net control), **Logger**, **Relay** (passes on stations net control can't hear) or **Liaison** (carries traffic to another net). Pick **No role** to take it off. The role shows as a tag beside the call and in every report."},
-    {"p": "**Mobile**, **QRP** and **Traffic** are on/off marks. Mobile means the station is mobile or portable, **QRP** means low power (5 watts or less is the usual meaning), and Traffic means they have formal messages to pass. Click a mark again to clear it, for example once a station has passed their traffic."},
-
-    {"h1": "Listing and Finding Stations"},
-    {"p": "The **List by** picker above the roster changes only the order on screen; the saved net and every report keep the order stations checked in."},
-    {"table": {
-      "headers": ["List by", "Order"],
-      "widths": [1.8, 4.7],
-      "rows": [
-        ["**Check-in order**", "First to check in at the top. The default."],
-        ["**Calling order**", "The order to work a directed net. Stations still waiting come first: Emergency, then Priority, then Welfare, then anyone with traffic, then short time, then everyone else by check-in time. Stations you've already marked called come next, and stations who have checked out, weren't heard or didn't respond go to the bottom."],
-        ["**Callsign**", "Alphabetical by call, handy for finding a station on a big net."]
-      ]
-    }},
-    {"p": "Type in the **Find a call, name or place** box to show only the rows that contain that text, in any of the call, name, location, county, state or comment, in capitals or not. Clear the box to see everyone again. The tally still counts the whole net."},
-
-    {"h1": "Working the Net"},
-    {"p": "Once stations are checking in, you run the net from the roster. Pick **Calling order** in **List by** and work down from the top: the window keeps Emergency and Priority stations first, then the rest. Click **Talking** on the station you're working so you don't lose your place. As you call each station on the air and take their check-in or traffic, click **Mark called** on their row — the button flips to **✓ Called** and, in calling order, the station drops below the ones still waiting. When a station passes their traffic, click **Traffic** on their row to clear the mark. When a station says goodbye, use **Status ▾ → Checked out**. Nothing here transmits: you speak on the radio, and the window keeps the paperwork."},
-
-    {"h1": "The Running Tally"},
-    {"p": "The line above the buttons at the bottom is a live summary of the whole net — for example \"**12 checked in · 1 EMERGENCY · 2 Priority · 3 with traffic · 1 short time · 4 not yet called · 2 checked out**.\" It updates every time you add, call, change or remove a station. Zero categories are left out, so a quiet routine net simply reads \"8 checked in · 2 not yet called.\" \"Not yet called\" counts only stations still in the net, so it tells you how much work is left; stations who weren't heard or didn't respond show as \"not heard / no response.\""},
-
-    {"h1": "Logging Check-Ins to Your QSO Log"},
-    {"p": "Click **Log QSO** on a station's row to record that check-in as a contact in IcomRigControl's own log — the same durable, local log every other part of the program writes to. The contact is saved with the station's call, name and state, a signal report of 59/59 (599/599 when the radio is on CW or RTTY), the radio's frequency and mode at the moment you click, and a note that combines the net name with the check-in details. The row then shows **LOGGED**. A **QSO** is simply ham shorthand for a two-way contact. Because it writes to the program's own log file on disk, the record survives even if any other logging program you run is closed — the program's backup-of-record principle."},
-    {"p": "To log the whole net in one step, click **Log all to QSO log** at the bottom. It logs every station not yet marked **LOGGED**, and skips stations marked **not heard** or **no response**, so clicking it twice never logs anyone twice. The status line says how many were logged and how many were skipped. Like **Log QSO**, it uses the frequency and mode the radio is on when you click, so click it before you tune away from the net."},
-    {"callout": {"kind": "tip", "label": "Log the net, not every ragchew.", "text": "You don't have to log check-ins as QSOs — the net report (below) already captures everyone. Use **Log QSO** or **Log all** when you want the stations to appear among your worked contacts; otherwise skip it and just export the net report at the end. To put the net into another logging program instead, use **Save net as ADIF** (below)."}},
-
-    {"h1": "Exporting the Net"},
-    {"p": "When the net ends (or any time you want a snapshot), save it with the buttons at the bottom. Each opens a normal Save dialog where you pick the folder and name; the window suggests a sensible filename built from the net name and start time."},
-    {"table": {
-      "headers": ["Button", "What you get"],
-      "widths": [2.4, 4.1],
-      "rows": [
-        ["**Save net as ADIF**", "One contact per station worked, as an **ADIF** file (Amateur Data Interchange Format, the file every logging program can import). Each contact has the station's check-in time, the frequency and mode the radio was on when they checked in (or the net's frequency), a 59 or 599 report, name, state and a note with the net name. Stations marked **not heard** or **no response** are left out. A mode the program never saw is left blank rather than guessed."],
-        ["**Save net report (text)**", "A neatly aligned, printable log: the net header, the tally, and a table of every check-in with its time, call, priority, called/traffic flags, status, role, name/location/county/state, and comment. Open or print it in any text editor."],
-        ["**Save net report (CSV)**", "The same information as a spreadsheet file. **CSV** stands for comma-separated values — open it in Excel, Numbers, Google Sheets, or LibreOffice to sort, filter, or paste into another form. The State, County, Status, Role, Mobile, QRP and Logged columns come after Comment, so a spreadsheet set up for the older layout still lines up."],
-        ["**Save as ICS 309 (text)**", "The roster rendered as a standard **Incident Command System (ICS)** 309 Communications Log — the form an incident expects. Each check-in becomes a message row (the station in \"From,\" you in \"To,\" a plain-language subject). Printable text."],
-        ["**Save as ICS 309 (CSV)**", "The same ICS 309, as a spreadsheet file for copying into an agency's own template."]
-      ]
-    }},
-    {"p": "The ICS 309 export uses exactly the same communications-log format as the ICS Forms window (previous chapter), so a net you run here drops straight into the incident paperwork with no retyping. For the Activity Log (ICS 214) or a General Message (ICS 213), use the ICS Forms window."},
-    {"callout": {"kind": "note", "label": "Where saved files go.", "text": "You choose the folder in the Save dialog, so the file lands wherever you point it. A good habit is a dated folder per net or per incident, so a week of nets doesn't pile into one place. The status line at the bottom confirms the full path of whatever you just saved."}},
-
-    {"h1": "Closing a Net and Starting a Fresh One"},
-    {"p": "When the net is over, save any report you need (above), then click **Close net and start a new one**. The net you just ran moves into **Past nets**, the roster clears, and the net's clock restarts for a new session — for example the following week's net, or a second net on the same day. Your net name, callsign, and scripts stay put, so you're ready to take the first check-in immediately. If the program can't move the net into Past nets (for example the disk is full), it says so and leaves the roster on screen, so nothing is lost. A net with no check-ins isn't worth keeping, so it simply clears."},
-
-    {"h1": "Past Nets"},
-    {"p": "Every net you close is kept, so you can look back at it later. Click the **Past nets** box at the top of the window to see them, newest first — for example **2026-12-23 0100 UTC · Tuesday Night ARES Net · 12 check-ins**. Pick one and click **Open**. The net you have on screen (if it has any check-ins) is closed into Past nets first, then the one you picked comes back on screen with its own name, start time, frequency and check-ins. You can save its report or ICS 309 again, or carry on adding check-ins. When you click **Close net and start a new one**, it goes back into Past nets and its entry is updated rather than copied."},
-    {"callout": {"kind": "tip", "label": "Past nets are files too.", "text": "Each past net is one file in **Logs → Nets → History**, named after its start time and net name, for example **net_20261223_010000_Tuesday_Night_ARES_Net.json**. Keep them, copy them to a thumb drive, or delete old ones you no longer need; the list simply shows whatever is in that folder."}},
-
-    {"h1": "Running Several Nets at Once"},
-    {"p": "You can run more than one net at the same time, each in its own window — for example an HF net and a 2 m repeater net on the same evening, or a resource net beside a tactical net during an activation. Open the **NET LOGGING** menu and click **Start another net (new window)**. A new, empty Net Control window opens beside the first one. Type its net name; the window's title changes to match, so you can tell the windows apart in your task bar or Dock. Up to six nets can be open at once."},
-    {"p": "Each window keeps its own roster, its own net name and NCO call, its own start time and its own saved file, and each one is saved as you go, exactly like the first. Past nets and your member list are shared: a net you close in either window goes into the same **Past nets** list, and the fill-in knows stations from every past net. A past net can be open in only one window at a time; if you try to open it in a second window, the status line says it's already open."},
-    {"callout": {"kind": "note", "label": "One radio, several nets.", "text": "The program talks to one radio at a time. Each net records the frequency and mode the radio was on when each station checked in, so a report or ADIF file from either net is right even if you tune between them. Save each net as a saved net (see \"Saved Nets That Tune the Radio\") and click **Go to net** in a net's window to put the radio back on that net."}},
-    {"p": "If the program closes unexpectedly while several nets are running, click **NET LOGGING → Net Control (run a net)** once: every net that was running comes back, each in its own window. The files are **current-net.json** for the first net and **current-net-2.json**, **current-net-3.json** and so on for the others, all in **Documents → IcomRigControl → Logs → Nets**."},
-
-    {"h1": "Troubleshooting"},
-    {"bullets": [
-      "**\"Add check-in does nothing.\"** Make sure the **Call** box isn't empty — the callsign is the one required field. The status line at the bottom says \"Type the station's callsign\" when it's blank.",
-      "**\"Go to net says the radio isn't connected.\"** The radio must be connected to tune it. Connect it from the dashboard and click **Go to net** again.",
-      "**\"Save as a saved net says the frequency isn't one the radio can tune.\"** Type the frequency in MHz with a decimal point, for example `3.940` or `146.940`. The IC-7300 and Mark II don't cover 2 meters or 70 centimeters, so a VHF or UHF repeater net can be saved only on the IC-705.",
-      "**\"It says the tone isn't a standard CTCSS tone.\"** Pick the tone from the list rather than typing it; only the 50 standard tones are offered.",
-      "**\"The repeater doesn't hear me after Go to net.\"** Check the radio's display shows the DUP− or DUP+ sign and the tone you saved, and that the mode is FM. If the repeater needs tone squelch, use TSQL or TONE as its listing says. Fix the saved net and click **Save as a saved net** again.",
-      "**\"The red off-frequency warning won't go away.\"** It shows while the radio is more than 1 kHz from the saved net you picked. Click **Go to net** to go back, or pick a different saved net and click **Go to net**.",
-      "**\"It says the station is already checked in.\"** That callsign is already on the roster. Type it in the find box to find their row and update or re-call them there — the window keeps one row per station on purpose, so nobody is logged twice. A station who had checked out comes back in on the same row instead.",
-      "**\"A station's details filled in wrong.\"** The fill-in uses your station address book first, then your member list, then the newest past net. Type over the wrong box before you click **Add check-in**; to fix it for every net to come, open **NET LOGGING → Station address book**, pick the station, correct it and click **Save**.",
-      "**\"I changed a station in the address book but the old details still fill in.\"** Make sure you clicked **Save** in the address book (the station shows **CHANGED**). Then clear the **Call** box in Net Control and type the call again.",
-      "**\"New station says the station is already in the address book.\"** It is already there, from a past net or the member list. The window picks it for you; change its details and click **Save**.",
-      "**\"Undo my changes removed a station.\"** That station was one you had added by hand. If it has checked in to a past net it comes back from that net by itself; otherwise click **New station** and add it again.",
-      "**\"Load member list skipped some lines.\"** The status line names each line and why: the first field must be a callsign (letters and at least one digit, for example **KE4CON** or **VE3/W1ABC**), and a call listed twice keeps only its first line. Fix the file and load it again.",
-      "**\"I can't see a station.\"** Clear the **Find** box — while it has text in it, only matching rows show.",
-      "**\"Log all skipped a station.\"** It skips stations already marked **LOGGED** and those marked **not heard** or **no response**. Set the station's **Status** back to **In net** or **Checked out** and click **Log all** again.",
-      "**\"The ADIF file has a blank mode.\"** The program didn't know the radio's mode when that station checked in (for example in demo mode, or before the radio connected). Fix the mode in your logging program after importing.",
-      "**\"The NCO call is wrong / blank.\"** It fills in from your station callsign in **Settings → My Station**. Set your callsign there, or just type the correct call in the **NCO call** box and click **Save net details**.",
-      "**\"The frequency on the report says (not set).\"** The report uses the frequency the radio was tuned to when you took the first check-in (and, before any check-in, wherever the radio is now). If you were in demo mode or not connected, there was no real frequency to record — connect to the radio before you take the first check-in.",
-      "**\"Log QSO says logging isn't available.\"** The QSO log wasn't passed to this window. Open Net Control from the dashboard's **NET LOGGING** menu (not from an unusual path) so it shares the main log, and try again.",
-      "**\"I closed the net by accident.\"** Nothing is lost: it is in **Past nets**. Pick it and click **Open** to bring it back on screen.",
-      "**\"The CSV looks jumbled.\"** A CSV is meant for a spreadsheet, not a text editor — open it in Excel, Numbers, Google Sheets, or LibreOffice and it lines up into columns. For something to read on screen, use one of the **text** buttons instead.",
-      "**\"The program closed in the middle of the net.\"** Open **Net Control** again from the **NET LOGGING** menu. The roster comes back as it was, and the status line says **Picked up the net you were running**.",
-      "**\"The status line says Warning: Could not save the net.\"** The window couldn't write to **Documents/IcomRigControl/Logs/Nets** (a full disk, or a folder you can't write to). The roster on screen is still there. Save a net report straight away as a copy, then free some disk space; the next change you make saves the whole net again.",
-      "**\"Start another net says six nets are already open.\"** Close a net you've finished (**Close net and start a new one**, then close its window), and try again.",
-      "**\"I closed a window by mistake while its net was running.\"** Nothing is lost. Click **NET LOGGING → Net Control (run a net)** and the net comes back in its own window.",
-      "**\"It says that net is already open in another Net Control window.\"** You picked a past net that one of your other windows is showing. Use that window, or close the net there first.",
-      "**\"Read the net script says there is no script.\"** The saved net you're on has no script, and the preamble and closing are empty. Type a script in the saved net's **Net script** box (or click **Use the sample script**) and click **Save as a saved net**.",
-      "**\"The script shows the wrong net's words.\"** It shows the net you last went to with **Go to net**. Pick the net you want and click **Go to net**, then **Read the net script** again.",
-      "**\"I see {WEATHER} in my script.\"** Only the fill-ins in the table above are replaced. Check the spelling, and use curly brackets `{ }`, not round or square ones.",
-      "**\"The time on the script is wrong.\"** **{LOCAL}** uses your computer's clock and time zone. Fix the clock in your computer's settings; **{UTC}** follows from it."
-    ]},
-    {"p": "The next chapter covers the Radiogram window — composing and logging formal National Traffic System messages."}
-  ]
+ "order": 8090,
+ "title": "Net Control",
+ "subtitle": "Run a directed net from one window — take check-ins, track who has priority traffic, call stations in turn, and hand the whole net over as a finished ICS form.",
+ "in_this_chapter": [
+  "What Net Control is",
+  "Who it is for",
+  "Opening the window",
+  "Setting up the net",
+  "Saved nets that tune the radio",
+  "The net script on screen",
+  "Taking a check-in",
+  "Stations you know fill in by themselves",
+  "Loading a member list",
+  "The station address book",
+  "Loading a roster file",
+  "Your net is saved as you go",
+  "Understanding the four priorities",
+  "Reading the roster",
+  "Status, roles and marks",
+  "Listing and finding stations",
+  "Working the net",
+  "The running tally",
+  "Logging check-ins to your QSO log",
+  "Exporting the net (report, ADIF and ICS 309)",
+  "Closing a net and starting a fresh one",
+  "Past nets",
+  "Running several nets at once",
+  "Troubleshooting"
+ ],
+ "blocks": [
+  {
+   "callout": {
+    "kind": "tip",
+    "label": "In a nutshell",
+    "text": "Open **Net Control** from the **NET LOGGING** menu. Type the net's name and your callsign at the top and click **Save net details**. As each station calls in, type their callsign and click **Add check-in** — a station from an earlier net fills in their name and location by themselves, and you can fix those details, add notes, type in new members or load a club roster file (columns in any order) in **NET LOGGING → Station address book**. Every check-in is saved to your computer the moment you add it, so if the program closes unexpectedly, the net comes back when you open the window again. Use each row's **Status** and **Role** menus to mark a station short time, checked out or not heard, or as a relay or logger, and **Mark called** when you've acknowledged them on the air. Pick **Calling order** in **List by** to see who to call next. When the net ends, click **Log all to QSO log**, then save the net as a report, an ADIF file or an ICS 309, and **Close net and start a new one** to keep it in **Past nets**. Save the nets you run often under **Saved nets**, and **Go to net** puts the radio on one (it only tunes). Give a saved net its own script and click **Read the net script** to read it in large print, one step at a time. To run a second net at the same time, use **NET LOGGING → Start another net (new window)**. This window never transmits — you still talk on the radio yourself."
+   }
+  },
+  {
+   "h1": "What Net Control Is"
+  },
+  {
+   "p": "A **directed net** is an on-air meeting run by one station — the **Net Control Operator (NCO)**, also called Net Control Station. Everyone who wants to talk first \"checks in\" to the NCO, who writes them down and then calls on them one at a time, in an order that puts urgent traffic first. Nets are the backbone of **Emergency Communications (EMCOMM)**: when a storm or an exercise is on, the NCO keeps order so dozens of stations don't talk over each other, and keeps a written record of who was on and what they passed."
+  },
+  {
+   "p": "The Net Control window is the NCO's clipboard. It keeps a live list — a **roster** — of every station that checks in, remembers each one's priority and whether they have formal messages (\"traffic\") to pass, and lets you tick each station off as you call them. At the end it turns the whole roster into a finished, printable log. It is a logging and organizing tool only: it reads nothing from the radio except the frequency you are on, and it never keys the transmitter. You still run the net with your own voice."
+  },
+  {
+   "h1": "Who It Is For"
+  },
+  {
+   "p": "Anyone running a net: a weekly club check-in net, an Amateur Radio Emergency Service (ARES) or Radio Amateur Civil Emergency Service (RACES) training net, a severe-weather (SKYWARN) net, or a real activation. If you are a station checking *in* to someone else's net, you don't need this window — you just call in and let the NCO write you down. This is the tool for the person running the show."
+  },
+  {
+   "h1": "Opening the Window"
+  },
+  {
+   "p": "On the dashboard, open the **NET LOGGING** menu at the top (it sits right after **LOGGING**) and click **Net Control (run a net)**. A window titled **Net Control —** followed by the net's name opens and stays open beside the dashboard, so your meters, waterfall, and transmit indicator remain in view while you run the net. If a Net Control window is already open, clicking the menu item again brings it to the front. To run a second net at the same time, see \"Running Several Nets at Once\" below."
+  },
+  {
+   "image": {
+    "path": "images/8090-net-control_01.png",
+    "caption": "The Net Control window: the net-name and NCO-call row with the Save and Close-net buttons, the Past nets list, the Saved nets list with Go to net and the net the radio is on, the collapsible saved-net form, and a collapsible scripts panel at the top; the 'Take a check-in' form (Call, Name, Location, County, State, Priority, Traffic, Mobile, QRP, Comment, Add); the List by picker, the find box and Load member list; the roster, here in calling order, with the station talking now outlined, status and role tags beside the calls, and each row's Status, Role, Mobile, QRP, Traffic, Log QSO and Remove buttons; and the running tally with Log all, Save net as ADIF and the report buttons at the bottom."
+   }
+  },
+  {
+   "h1": "Setting Up the Net"
+  },
+  {
+   "p": "The top strip identifies the net. Fill it in once at the start; the values are remembered for next time."
+  },
+  {
+   "table": {
+    "headers": [
+     "Control",
+     "What it does"
+    ],
+    "widths": [
+     2.1,
+     4.4
+    ],
+    "rows": [
+     [
+      "**Net name**",
+      "A plain name for the net, for example \"Tuesday Night ARES Net\" or \"County SKYWARN Net.\" It appears on every report you export."
+     ],
+     [
+      "**NCO call**",
+      "Your callsign as net control. It fills in automatically from your station callsign in Settings; change it here if a different operator is running this net. It appears as the \"to\" station on the ICS 309 export."
+     ],
+     [
+      "**Save net details**",
+      "Remembers the net name, your call, and the scripts (below) so they're already filled in the next time you open the window."
+     ],
+     [
+      "**Close net and start a new one**",
+      "Keeps the net you just ran in **Past nets**, then empties the roster and restarts the net's clock for a brand-new session. Keeps the net name and your call. See \"Closing a Net and Starting a Fresh One\" below."
+     ],
+     [
+      "**Past nets** and **Open**",
+      "A list of every net you have closed, newest first, showing its date and start time in UTC, its name and how many stations checked in. Pick one and click **Open** to bring it back on screen. See \"Past Nets\" below."
+     ],
+     [
+      "**Saved nets** and **Go to net**",
+      "A list of the nets you run often, each with its frequency, mode and filter (and, on the IC-705, its repeater settings). Pick one and click **Go to net** to put the radio there. It only tunes — nothing is transmitted. See \"Saved Nets That Tune the Radio\" below."
+     ]
+    ]
+   }
+  },
+  {
+   "h1": "Saved Nets That Tune the Radio"
+  },
+  {
+   "p": "If you run the same nets every week, save each one once and let the window put the radio on it. A **saved net** remembers the net's name, the NCO call, the frequency you listen on, the mode (for example **LSB**, lower sideband, for an 80-meter net, or **FM**, frequency modulation, for a repeater net) and, if you like, the radio's filter. On the **IC-705** it can also remember a repeater's settings: which way the transmit frequency moves (**DUP−** or **DUP+**, duplex minus or plus), by how much (the **offset**), and its tone. Saved nets are shared by every Net Control window."
+  },
+  {
+   "p": "To save a net:"
+  },
+  {
+   "steps": [
+    "Type the net's name and your call in **Net name** and **NCO call** at the top.",
+    "Click the **Save or change a saved net** heading to open the form.",
+    "Type the frequency in **megahertz (MHz)**, for example `3.940` or `146.940`, or tune the radio there and click **Use radio's frequency**. For a repeater, use the frequency you listen on (the repeater's output), as a repeater directory lists it.",
+    "Pick the **mode**, and a filter (**FIL1**, **FIL2** or **FIL3**) or **Leave as is**.",
+    "IC-705 repeater nets only: pick **DUP− (transmit below)** or **DUP+ (transmit above)**, type the offset in MHz (**0.600** is usual on 2 meters, **5** on 70 centimeters), then pick **TONE (send a tone)** or **TSQL (tone squelch)** and the repeater's tone. Leave **Simplex** and **No tone** for a net that isn't on a repeater.",
+    "Optionally type when the net meets (for example `Tuesdays 2000 local`) and a note.",
+    "Optionally type the words you read on the air in **Net script**, with a blank line between steps, or click **Use the sample script** to start from a sample (see **The Net Script on Screen** below).",
+    "Click **Save as a saved net**. The status line says **Saved the net …** — the radio is not changed when you save."
+   ]
+  },
+  {
+   "p": "To use it, pick the net in **Saved nets** and click **Go to net**. The radio goes to the net's frequency and mode, then its filter, and on the IC-705 in FM its duplex, offset and tone. If this window has no check-ins yet, the net name and NCO call fill in from the saved net. The line under the picker then says which net you are on."
+  },
+  {
+   "p": "To change a saved net, pick it — its settings load into the form — change what you need and click **Save as a saved net** again with the same name; the status line says **Updated**. To remove one, pick it and click **Delete**. Nets you have already run under that name stay in **Past nets**."
+  },
+  {
+   "callout": {
+    "kind": "note",
+    "label": "Tones, explained.",
+    "text": "Many repeaters only open when your radio sends a low tone under your voice — a **CTCSS** (Continuous Tone-Coded Squelch System) tone, often called a **PL** tone. **TONE** sends that tone when you transmit. **TSQL** (tone squelch) sends it and also keeps your speaker quiet unless the signal you hear carries the same tone. The tone list holds the 50 standard tones. A simplex net turns both off, so a tone or offset left over from an earlier net can't surprise you."
+   }
+  },
+  {
+   "callout": {
+    "kind": "warning",
+    "label": "If the radio is tuned away from the net.",
+    "text": "While you are on a saved net, a red line appears in the window if the radio is moved more than **1 kHz** (one kilohertz) away from the net's frequency — for example if you change band or bump the dial. It names both frequencies. Click **Go to net** to go back. Small nudges to tune in a station on SSB (single sideband) don't set it off."
+   }
+  },
+  {
+   "callout": {
+    "kind": "note",
+    "label": "Repeater settings are IC-705 only.",
+    "text": "The IC-7300 and IC-7300 Mark II have no repeater duplex or offset, so on those radios the form has no **Repeater** row and **Go to net** sets the frequency, mode and filter only. The IC-705 sends duplex and tone only in FM; a saved net in another mode keeps them but doesn't send them, and the status line says so."
+   }
+  },
+  {
+   "callout": {
+    "kind": "note",
+    "label": "Not yet checked on a real radio.",
+    "text": "The commands **Go to net** sends are written from Icom's own CI-V (Icom's computer-control system) reference and tested in the program, but the repeater duplex, offset and tone have not yet been checked on a real IC-705. Until they are, listen for the repeater and check the radio's display the first time you use a saved repeater net."
+   }
+  },
+  {
+   "h1": "The Net Script on Screen"
+  },
+  {
+   "p": "A net goes better when the NCO reads the same words every week instead of working from memory. The window can show your net's script in large print, one step at a time, so you can read it straight off the screen. It works the same on all three radios. A script is only words for you to read: it is never transmitted, and opening it never changes the radio."
+  },
+  {
+   "p": "Each saved net can have its own script. To write one:"
+  },
+  {
+   "steps": [
+    "Pick the net in **Saved nets**, then click the **Save or change a saved net** heading to open the form.",
+    "Type your script in the **Net script** box. Leave a blank line between steps: each step is one part of the net, such as the opening, the call for emergency traffic, the check-ins and the closing. A line with only three dashes (`---`) also starts a new step.",
+    "If you'd like a starting point, click **Use the sample script** while the box is empty. It puts in a sample directed-net script that you can change to suit your net.",
+    "Click **Save as a saved net** to keep the script with the net."
+   ]
+  },
+  {
+   "p": "To read it, click **Read the net script** (beside **Go to net**). A window titled **Net script** opens with the first step in large print and **Step 1 of …** at the top."
+  },
+  {
+   "image": {
+    "path": "images/8090-net-control_03.png",
+    "caption": "The Net Script window: the net's name and Step 1 of 7 at the top with the A− and A+ text-size buttons; the first step of the sample script in large print, with the net name, call, frequency, date and times filled in; and Back, Start over and Next along the bottom."
+   }
+  },
+  {
+   "table": {
+    "headers": [
+     "Control",
+     "What it does"
+    ],
+    "widths": [
+     2.0,
+     4.5
+    ],
+    "rows": [
+     [
+      "**Next ▶**",
+      "Shows the next step. The right arrow key, the space bar and Page Down do the same. On the last step it reads **End of script**."
+     ],
+     [
+      "**◀ Back**",
+      "Shows the step before. The left arrow key and Page Up do the same."
+     ],
+     [
+      "**Start over**",
+      "Goes back to the first step."
+     ],
+     [
+      "**A−** and **A+**",
+      "Make the text smaller or bigger, so you can read it from your operating chair."
+     ]
+    ]
+   }
+  },
+  {
+   "p": "You can type **fill-ins** in a script. When a step is shown, each fill-in is replaced with the real value, so the same script works every week. Type them with the curly brackets, in capital or small letters:"
+  },
+  {
+   "table": {
+    "headers": [
+     "Fill-in",
+     "Becomes"
+    ],
+    "widths": [
+     1.6,
+     4.9
+    ],
+    "rows": [
+     [
+      "`{NET}`",
+      "The net's name, from **Net name** at the top."
+     ],
+     [
+      "`{NCS}`",
+      "The **Net Control Station (NCS)** call, from **NCO call** at the top."
+     ],
+     [
+      "`{DATE}`",
+      "Today's date, for example **Thursday, December 24, 2026**."
+     ],
+     [
+      "`{LOCAL}`",
+      "The time on your computer's clock, for example **8:02 PM**."
+     ],
+     [
+      "`{UTC}`",
+      "The time in **Coordinated Universal Time (UTC)**, for example **0102 UTC**."
+     ],
+     [
+      "`{FREQ}`",
+      "The net's frequency, for example **3.923.000 MHz**."
+     ],
+     [
+      "`{MODE}`",
+      "The net's mode, for example **LSB**."
+     ],
+     [
+      "`{COUNT}`",
+      "How many stations have checked in so far, handy for the closing."
+     ]
+    ]
+   }
+  },
+  {
+   "p": "The times and the count are filled in again each time you move to a step, and every few seconds while a step is showing, so they are always current. If a value isn't known yet (for example no net name has been typed), the window shows a reminder such as **[net name]** instead, so you never read out a raw fill-in."
+  },
+  {
+   "callout": {
+    "kind": "note",
+    "label": "Which script is shown.",
+    "text": "**Read the net script** shows the script of the saved net you last sent the radio to with **Go to net**, or else the one picked in **Saved nets**. If that net has no script of its own, it shows your **preamble** and **closing** instead (below), as steps. If there is nothing to show, the status line says so."
+   }
+  },
+  {
+   "h2": "Preamble and closing"
+  },
+  {
+   "p": "Click the **Preamble & closing scripts (read on air)** heading to expand two text boxes. A **preamble** is the announcement the NCO reads to open a net (\"This is the Tuesday Night ARES Net. My name is … Is there any emergency or priority traffic? …\"), and the **closing** is what you read to end it. Paste or type them here and click **Save net details** to keep them for next time. They are used by every net that has no script of its own, and **Read the net script** shows them in large print, with fill-ins, just like a saved net's script. These are for your eyes only: they are not transmitted and are not part of the exported report."
+  },
+  {
+   "h1": "Taking a Check-In"
+  },
+  {
+   "p": "When a station calls in, fill in the **Take a check-in** form and click **Add check-in**. Only the callsign is required; everything else is optional and can be left blank when the net is moving fast."
+  },
+  {
+   "steps": [
+    "Type the station's **Call** (for example `W1ABC`). It is stored in capital letters automatically.",
+    "Optionally add the operator's **Name**, **Location** (their town), **County** and **State** — whatever your net asks for. The state is stored in capital letters.",
+    "Pick a **Priority** from the drop-down — Routine, Welfare, Priority, or Emergency (see the next section). Most check-ins are Routine.",
+    "Turn on **Traffic** if the station has formal messages to pass. The button turns amber when it's on.",
+    "Turn on **Mobile** if the station is mobile or portable, and **QRP** if they are running low power. Like **Traffic**, each button turns amber when it's on.",
+    "Optionally type a **Comment** — anything you want to remember, like \"2 messages for the EOC\" or \"mobile, weak signal.\"",
+    "Click **Add check-in** (or press **Enter**). The station drops into the roster below, stamped with the current time and with the frequency and mode the radio is on, and the form clears for the next caller."
+   ]
+  },
+  {
+   "callout": {
+    "kind": "note",
+    "label": "Already on the list?",
+    "text": "If you type a callsign that is already in the roster, the window tells you so and does not add a duplicate. Use that station's existing row to update them or to call them again — one row per station keeps the log clean. The one exception is a station that had **checked out** or was marked **not heard** or **no response**: when they call in again, **Add check-in** puts their row back in the net and the status line says **… is back in the net**."
+   }
+  },
+  {
+   "h1": "Stations You Know Fill In by Themselves"
+  },
+  {
+   "p": "As you type a callsign, the window looks it up in your **past nets** and in your **member list** (next section). If it finds the station, it fills in the name, location, county and state for you, and a line under the form says so — for example **Known station: checked in to 6 past nets, last on 2026-12-16. Details filled in; change any that are wrong.** It only fills boxes that are empty, so it never overwrites anything you typed. If you keep typing and the call changes to one it doesn't know, the filled-in details clear again."
+  },
+  {
+   "p": "When a station's details differ between nets, the newest net wins. A station marked **not heard** or **no response** on an earlier net isn't counted as having attended it. This works with no internet connection; it uses only the nets saved on your computer."
+  },
+  {
+   "h1": "Loading a Member List"
+  },
+  {
+   "p": "If your club keeps a roster of members, you can load it so that even a member who has never checked in to one of your nets fills in by themselves. Save the roster from your spreadsheet program as a **CSV** (comma-separated values) file, or make a plain text file. Put the column names on the first line: the program matches each column by its name, so the columns can be in **any order**, and columns it doesn't need (such as an e-mail address) are left out. It understands names such as **Call** or **Callsign**, **Name** or **First Name** and **Last Name**, **City** or **Location**, **State**, **County**, and **Notes**. Only the call is needed. Commas or tabs between the fields both work."
+  },
+  {
+   "code": "Callsign,First Name,Last Name,City,County,State\nKE4CON,Jim,,Knoxville,Knox,TN\nW4ABC,Ann,Baker,Maryville,Blount,TN\nK4XYZ,Bob"
+  },
+  {
+   "steps": [
+    "Click **Load member list…** (beside the find box, above the roster). To see how the file will be read before anything is saved, and to add a second club's roster to the one you have, use **Load roster file…** in the **station address book** instead (see **Loading a Roster File** below).",
+    "Pick your file and click **Open**.",
+    "The status line says how many stations were loaded, and names any line it skipped and why — for example a line whose first field isn't a callsign, or a call listed twice. Fix those lines in your file and load it again if you need them.",
+    "Beside the button you'll see **Member list:** and the number of stations. The list is kept, so it is still there the next time you open the window."
+   ]
+  },
+  {
+   "callout": {
+    "kind": "note",
+    "label": "The member list wins.",
+    "text": "If the member list and a past net disagree about a station's name or location, the member list wins, because you typed it on purpose. A change you make in the **station address book** (next section) wins over both. **Load member list…** here replaces the old list; the address book's **Load roster file…** lets you choose to add to it instead. A file with no line of column names is read in the order **call, name, location, state, county, notes**. The list is kept as **members.json** in **Documents → IcomRigControl → Logs → Nets**, so the program's backup takes it too."
+   }
+  },
+  {
+   "h1": "The Station Address Book"
+  },
+  {
+   "p": "The **station address book** lists every station that has checked in to your nets, plus everyone on your member list, in one place. It is kept on your computer only: there is no server and nothing goes on the internet. Use it to look a station up, fix a name or a place that was taken down wrong, add a note, or add a new member before their first net. **What you save here is what fills in the next time that station checks in**, in every Net Control window."
+  },
+  {
+   "p": "Open it from the dashboard: **NET LOGGING → Station address book**. You can keep it open beside Net Control while the net runs."
+  },
+  {
+   "image": {
+    "path": "images/8090-net-control_02.png",
+    "caption": "The Station Address Book window: the find box with New station, Save as CSV, Load roster file and Save a blank roster file at the top; the list of stations on the left, each with its call, name, MEMBER and CHANGED tags, place, how many nets it has been on and its note; the Station details form on the right with Save and Undo my changes; and the summary and status lines at the bottom."
+   }
+  },
+  {
+   "table": {
+    "headers": [
+     "In the list",
+     "What it means"
+    ],
+    "widths": [
+     1.8,
+     4.7
+    ],
+    "rows": [
+     [
+      "Call and name",
+      "The station's callsign and the name that fills in."
+     ],
+     [
+      "**MEMBER**",
+      "The station is on the member list you loaded."
+     ],
+     [
+      "**CHANGED**",
+      "You have changed or added this station here, so your details are the ones used."
+     ],
+     [
+      "Second line",
+      "Where the station is, how many of your nets it has checked in to, and the date of the last one (in UTC, Coordinated Universal Time)."
+     ],
+     [
+      "Note (in italics)",
+      "Your note about the station, if you wrote one."
+     ]
+    ]
+   }
+  },
+  {
+   "p": "To fix a station's details:"
+  },
+  {
+   "steps": [
+    "Type part of the call, name, place or note in the **Find** box to narrow the list, then click the station.",
+    "Its details appear on the right under **Station details**. Change the **Name**, **Location**, **County** or **State**, or type a **Note** (for example `EOC liaison` or `Prefers Dave, not David`).",
+    "Click **Save**. The status line says **Saved …. These details fill in the next time … checks in.** The station gets the **CHANGED** tag."
+   ]
+  },
+  {
+   "p": "The next time that station checks in, typing its call in **Take a check-in** fills in your corrected details, and the line under the form ends with your note, for example **Note: EOC liaison**. A Net Control window that is already open picks up the change as soon as you click **Save**."
+  },
+  {
+   "p": "To add a station by hand (for example a new member), click **New station**, type the callsign and details, and click **Save**, or press **Enter** in any one-line box. The form clears at once for the next station with the cursor back in **Call**, so you can type in a short roster one station after another without touching the mouse. To go back to the details from your past nets and member list, pick the station and click **Undo my changes**; a station you added by hand is removed from the book. **Save as CSV…** saves the whole book as a spreadsheet file."
+  },
+  {
+   "callout": {
+    "kind": "note",
+    "label": "Your changes win, even over a blank box.",
+    "text": "The details you save are used exactly as they stand. If you clear a box on purpose (for example a county that was wrong), it stays clear at the next check-in rather than filling in from an old net. The number of nets and the last date always come from your saved nets, so they keep counting. Your changes are kept as **stations.json** in **Documents → IcomRigControl → Logs → Nets**, with a backup copy, so the program's backup takes them too. Your past nets are never changed: their reports still show what was taken down on the night."
+   }
+  },
+  {
+   "h2": "Loading a Roster File"
+  },
+  {
+   "p": "For a big roster, load it from a file instead of typing it in. You don't need to remember any column order: the address book matches the columns by their names, shows you how it read the file, and lets you fix it before anything is saved."
+  },
+  {
+   "steps": [
+    "If you don't have a file yet, click **Save a blank roster file…** and save it. It holds one line of column names: **Call, Name, Location, State, County, Notes**. Open it in your spreadsheet program, type one station per row, and save it as CSV.",
+    "In the address book, click **Load roster file…**, pick your file and click **Open**. The list is replaced for now by **Load a roster file**.",
+    "Check each column. On the left is the column's name from your file, in the middle what the program will use it for, and on the right a few values from that column. If a column is wrong, pick the right choice from its list, or **(don't use)** for a column you don't need.",
+    "Look at **The stations as they will be saved**: the first few stations, exactly as they will go in. The line under them says how many stations will be saved and names any line that will be skipped, and why.",
+    "Pick **Add to my member list** (the usual choice, and the one to use for a second club's roster) or **Replace my member list**.",
+    "Click **Save to the member list**. The status line says how many stations were added and how many already on the list were updated. To back out, click **Cancel**: nothing is saved."
+   ]
+  },
+  {
+   "image": {
+    "path": "images/8090-net-control_04.png",
+    "caption": "Loading a roster file in the Station Address Book: each column with its name, the field it is matched to and sample values; the first stations as they will be saved; how many will be saved; and Add to my member list or Replace my member list, with Save to the member list and Cancel."
+   }
+  },
+  {
+   "table": {
+    "headers": [
+     "Column names it knows",
+     "Used for"
+    ],
+    "widths": [
+     3.2,
+     3.3
+    ],
+    "rows": [
+     [
+      "Call, Callsign, Call Sign, Station",
+      "**Call** (needed)"
+     ],
+     [
+      "Name, First Name, Operator, Nickname",
+      "**Name** (or the first name)"
+     ],
+     [
+      "Last Name, Surname",
+      "**Last name**, joined to the first name"
+     ],
+     [
+      "Location, City, Town, QTH",
+      "**Location**"
+     ],
+     [
+      "State, Province",
+      "**State** (kept in capital letters)"
+     ],
+     [
+      "County, Parish",
+      "**County**"
+     ],
+     [
+      "Notes, Note, Comments, Remarks",
+      "**Notes**"
+     ]
+    ]
+   }
+  },
+  {
+   "callout": {
+    "kind": "note",
+    "label": "Adding never wipes anything out.",
+    "text": "With **Add to my member list**, everyone already on the list stays. A station that is in both keeps its own details wherever the new file's box is empty, so a second club's roster with fewer columns never blanks a name or a county. **Your own changes in the address book still win** over any roster, old or new. A file with no line of column names is read in the order call, name, location, state, county, notes, and the preview shows you that before you save."
+   }
+  },
+  {
+   "h1": "Your Net Is Saved as You Go"
+  },
+  {
+   "p": "You never need to press a Save button to protect the roster. The moment you add a check-in, mark a station called, or remove a row, the window writes the whole net to a file on your computer. If the program closes unexpectedly — a crash, a power cut, a laptop battery running flat, or you simply close the window by mistake — nothing is lost. Open **Net Control** again and the roster is back exactly as it was, with the same check-in times. The status line at the bottom says **Picked up the net you were running** and how many check-ins it found."
+  },
+  {
+   "p": "The file lives in your IcomRigControl data folder, in **Logs → Nets**: that is **Documents → IcomRigControl → Logs → Nets** on Windows, macOS and Linux. The net in progress is **current-net.json**; each time it is saved, the copy before the change is kept beside it as **current-net.json.bak**. Because the folder sits inside **Logs**, the program's own backup (**TOOLS & SETUP → Backup & Restore**, with the **QSO logs and activity CSVs** box ticked, which it is by default) takes your nets with it."
+  },
+  {
+   "callout": {
+    "kind": "note",
+    "label": "If the saved file is damaged.",
+    "text": "If the file can't be read (for example a disk error), the window does not delete it. It renames it to **current-net.json.damaged-** followed by the date and time, loads the copy from before the last change, and tells you so on the status line. At worst you lose the very last change, never the net."
+   }
+  },
+  {
+   "h1": "Understanding the Four Priorities"
+  },
+  {
+   "p": "Priority is how the NCO decides who to call first. The window color-codes each level so the urgent ones jump out of the roster at a glance. The levels follow the standard message-precedence order used in amateur traffic handling:"
+  },
+  {
+   "table": {
+    "headers": [
+     "Priority",
+     "Badge color",
+     "What it means"
+    ],
+    "widths": [
+     1.4,
+     1.5,
+     3.6
+    ],
+    "rows": [
+     [
+      "**Emergency**",
+      "Red",
+      "Danger to life or property right now. Call these first, always."
+     ],
+     [
+      "**Priority**",
+      "Amber",
+      "Important messages tied to an incident — logistics, safety, time-sensitive requests. Call after Emergency."
+     ],
+     [
+      "**Welfare**",
+      "Blue",
+      "Health-and-welfare messages — personal messages about the wellbeing of people in an affected area. Handled after the urgent levels."
+     ],
+     [
+      "**Routine**",
+      "Gray",
+      "Everything else — an ordinary check-in with nothing pressing. The default."
+     ]
+    ]
+   }
+  },
+  {
+   "h1": "Reading the Roster"
+  },
+  {
+   "p": "Each station is one row. From left to right, the top line of a row shows:"
+  },
+  {
+   "table": {
+    "headers": [
+     "On the row",
+     "What it shows"
+    ],
+    "widths": [
+     2.0,
+     4.5
+    ],
+    "rows": [
+     [
+      "Priority badge",
+      "The color-coded priority (red/amber/blue/gray) with its label, so urgent stations stand out."
+     ],
+     [
+      "Callsign and tags",
+      "The station's call in bold, followed by a red **status** tag when the station is not simply in the net (Short time, Checked out, Not heard, No response), an accent-colored **role** tag (Net control, Relay, …), and the marks **MOBILE**, **QRP** and **LOGGED**."
+     ],
+     [
+      "Detail line",
+      "The check-in time in UTC, the name, location, county and state, a **TRAFFIC** flag if they have messages, and any comment — all on one line."
+     ],
+     [
+      "**Talking**",
+      "Outlines the row in your accent color while that station has the frequency, so you don't lose your place. Click it again (or click **Talking** on another station) to move the outline. The button reads **◉ Talking** on the outlined row."
+     ],
+     [
+      "**Mark called** / **✓ Called**",
+      "Your \"I've acknowledged this station on the air\" tick. The button reads **Mark called** while the station is waiting and **✓ Called** once you've ticked it; click again to put them back to waiting."
+     ],
+     [
+      "**Status ▾**, **Role ▾**, **Mobile**, **QRP**, **Traffic**",
+      "The second line of each row. The two menus set the station's status and role (next section); the three buttons switch the Mobile, QRP and Traffic marks on and off."
+     ],
+     [
+      "**Log QSO**",
+      "Writes this check-in into your own QSO log as a contact. See \"Logging Check-Ins\" below."
+     ],
+     [
+      "**Remove**",
+      "Takes the station off the roster (for a mistaken or doubled entry)."
+     ]
+    ]
+   }
+  },
+  {
+   "callout": {
+    "kind": "note",
+    "label": "UTC time.",
+    "text": "Check-in times are stamped in **Coordinated Universal Time (UTC)** — the single worldwide clock hams log in, so a net record lines up no matter which time zone the stations are in. The dashboard clock shows you both your local time and UTC."
+   }
+  },
+  {
+   "h1": "Status, Roles and Marks"
+  },
+  {
+   "p": "Click **Status ▾** on a row to say where that station stands. Stations no longer in the net are dimmed, so the ones still waiting stand out."
+  },
+  {
+   "table": {
+    "headers": [
+     "Status",
+     "When to use it"
+    ],
+    "widths": [
+     1.8,
+     4.7
+    ],
+    "rows": [
+     [
+      "**In net**",
+      "The normal state after checking in. Pick it to undo any of the others."
+     ],
+     [
+      "**Short time (call early)**",
+      "The station has to leave soon and asked to be called early. **Calling order** lists them ahead of routine stations."
+     ],
+     [
+      "**Checked out**",
+      "The station has left the net. They still count as worked, so they stay in the report and in **Log all**."
+     ],
+     [
+      "**Not heard**",
+      "The station was on your list but you couldn't hear them. Left out of **Log all** and the ADIF file."
+     ],
+     [
+      "**No response**",
+      "You called the station and got no answer. Also left out of **Log all** and the ADIF file."
+     ]
+    ]
+   }
+  },
+  {
+   "p": "Click **Role ▾** to give a station a job on the net: **Net control**, **Alternate NCO** (the backup net control), **Logger**, **Relay** (passes on stations net control can't hear) or **Liaison** (carries traffic to another net). Pick **No role** to take it off. The role shows as a tag beside the call and in every report."
+  },
+  {
+   "p": "**Mobile**, **QRP** and **Traffic** are on/off marks. Mobile means the station is mobile or portable, **QRP** means low power (5 watts or less is the usual meaning), and Traffic means they have formal messages to pass. Click a mark again to clear it, for example once a station has passed their traffic."
+  },
+  {
+   "h1": "Listing and Finding Stations"
+  },
+  {
+   "p": "The **List by** picker above the roster changes only the order on screen; the saved net and every report keep the order stations checked in."
+  },
+  {
+   "table": {
+    "headers": [
+     "List by",
+     "Order"
+    ],
+    "widths": [
+     1.8,
+     4.7
+    ],
+    "rows": [
+     [
+      "**Check-in order**",
+      "First to check in at the top. The default."
+     ],
+     [
+      "**Calling order**",
+      "The order to work a directed net. Stations still waiting come first: Emergency, then Priority, then Welfare, then anyone with traffic, then short time, then everyone else by check-in time. Stations you've already marked called come next, and stations who have checked out, weren't heard or didn't respond go to the bottom."
+     ],
+     [
+      "**Callsign**",
+      "Alphabetical by call, handy for finding a station on a big net."
+     ]
+    ]
+   }
+  },
+  {
+   "p": "Type in the **Find a call, name or place** box to show only the rows that contain that text, in any of the call, name, location, county, state or comment, in capitals or not. Clear the box to see everyone again. The tally still counts the whole net."
+  },
+  {
+   "h1": "Working the Net"
+  },
+  {
+   "p": "Once stations are checking in, you run the net from the roster. Pick **Calling order** in **List by** and work down from the top: the window keeps Emergency and Priority stations first, then the rest. Click **Talking** on the station you're working so you don't lose your place. As you call each station on the air and take their check-in or traffic, click **Mark called** on their row — the button flips to **✓ Called** and, in calling order, the station drops below the ones still waiting. When a station passes their traffic, click **Traffic** on their row to clear the mark. When a station says goodbye, use **Status ▾ → Checked out**. Nothing here transmits: you speak on the radio, and the window keeps the paperwork."
+  },
+  {
+   "h1": "The Running Tally"
+  },
+  {
+   "p": "The line above the buttons at the bottom is a live summary of the whole net — for example \"**12 checked in · 1 EMERGENCY · 2 Priority · 3 with traffic · 1 short time · 4 not yet called · 2 checked out**.\" It updates every time you add, call, change or remove a station. Zero categories are left out, so a quiet routine net simply reads \"8 checked in · 2 not yet called.\" \"Not yet called\" counts only stations still in the net, so it tells you how much work is left; stations who weren't heard or didn't respond show as \"not heard / no response.\""
+  },
+  {
+   "h1": "Logging Check-Ins to Your QSO Log"
+  },
+  {
+   "p": "Click **Log QSO** on a station's row to record that check-in as a contact in IcomRigControl's own log — the same durable, local log every other part of the program writes to. The contact is saved with the station's call, name and state, a signal report of 59/59 (599/599 when the radio is on CW or RTTY), the radio's frequency and mode at the moment you click, and a note that combines the net name with the check-in details. The row then shows **LOGGED**. A **QSO** is simply ham shorthand for a two-way contact. Because it writes to the program's own log file on disk, the record survives even if any other logging program you run is closed — the program's backup-of-record principle."
+  },
+  {
+   "p": "To log the whole net in one step, click **Log all to QSO log** at the bottom. It logs every station not yet marked **LOGGED**, and skips stations marked **not heard** or **no response**, so clicking it twice never logs anyone twice. The status line says how many were logged and how many were skipped. Like **Log QSO**, it uses the frequency and mode the radio is on when you click, so click it before you tune away from the net."
+  },
+  {
+   "callout": {
+    "kind": "tip",
+    "label": "Log the net, not every ragchew.",
+    "text": "You don't have to log check-ins as QSOs — the net report (below) already captures everyone. Use **Log QSO** or **Log all** when you want the stations to appear among your worked contacts; otherwise skip it and just export the net report at the end. To put the net into another logging program instead, use **Save net as ADIF** (below)."
+   }
+  },
+  {
+   "h1": "Exporting the Net"
+  },
+  {
+   "p": "When the net ends (or any time you want a snapshot), save it with the buttons at the bottom. Each opens a normal Save dialog where you pick the folder and name; the window suggests a sensible filename built from the net name and start time."
+  },
+  {
+   "table": {
+    "headers": [
+     "Button",
+     "What you get"
+    ],
+    "widths": [
+     2.4,
+     4.1
+    ],
+    "rows": [
+     [
+      "**Save net as ADIF**",
+      "One contact per station worked, as an **ADIF** file (Amateur Data Interchange Format, the file every logging program can import). Each contact has the station's check-in time, the frequency and mode the radio was on when they checked in (or the net's frequency), a 59 or 599 report, name, state and a note with the net name. Stations marked **not heard** or **no response** are left out. A mode the program never saw is left blank rather than guessed."
+     ],
+     [
+      "**Save net report (text)**",
+      "A neatly aligned, printable log: the net header, the tally, and a table of every check-in with its time, call, priority, called/traffic flags, status, role, name/location/county/state, and comment. Open or print it in any text editor."
+     ],
+     [
+      "**Save net report (CSV)**",
+      "The same information as a spreadsheet file. **CSV** stands for comma-separated values — open it in Excel, Numbers, Google Sheets, or LibreOffice to sort, filter, or paste into another form. The State, County, Status, Role, Mobile, QRP and Logged columns come after Comment, so a spreadsheet set up for the older layout still lines up."
+     ],
+     [
+      "**Save as ICS 309 (text)**",
+      "The roster rendered as a standard **Incident Command System (ICS)** 309 Communications Log — the form an incident expects. Each check-in becomes a message row (the station in \"From,\" you in \"To,\" a plain-language subject). Printable text."
+     ],
+     [
+      "**Save as ICS 309 (CSV)**",
+      "The same ICS 309, as a spreadsheet file for copying into an agency's own template."
+     ]
+    ]
+   }
+  },
+  {
+   "p": "The ICS 309 export uses exactly the same communications-log format as the ICS Forms window (previous chapter), so a net you run here drops straight into the incident paperwork with no retyping. For the Activity Log (ICS 214) or a General Message (ICS 213), use the ICS Forms window."
+  },
+  {
+   "callout": {
+    "kind": "note",
+    "label": "Where saved files go.",
+    "text": "You choose the folder in the Save dialog, so the file lands wherever you point it. A good habit is a dated folder per net or per incident, so a week of nets doesn't pile into one place. The status line at the bottom confirms the full path of whatever you just saved."
+   }
+  },
+  {
+   "h1": "Closing a Net and Starting a Fresh One"
+  },
+  {
+   "p": "When the net is over, save any report you need (above), then click **Close net and start a new one**. The net you just ran moves into **Past nets**, the roster clears, and the net's clock restarts for a new session — for example the following week's net, or a second net on the same day. Your net name, callsign, and scripts stay put, so you're ready to take the first check-in immediately. If the program can't move the net into Past nets (for example the disk is full), it says so and leaves the roster on screen, so nothing is lost. A net with no check-ins isn't worth keeping, so it simply clears."
+  },
+  {
+   "h1": "Past Nets"
+  },
+  {
+   "p": "Every net you close is kept, so you can look back at it later. Click the **Past nets** box at the top of the window to see them, newest first — for example **2026-12-23 0100 UTC · Tuesday Night ARES Net · 12 check-ins**. Pick one and click **Open**. The net you have on screen (if it has any check-ins) is closed into Past nets first, then the one you picked comes back on screen with its own name, start time, frequency and check-ins. You can save its report or ICS 309 again, or carry on adding check-ins. When you click **Close net and start a new one**, it goes back into Past nets and its entry is updated rather than copied."
+  },
+  {
+   "callout": {
+    "kind": "tip",
+    "label": "Past nets are files too.",
+    "text": "Each past net is one file in **Logs → Nets → History**, named after its start time and net name, for example **net_20261223_010000_Tuesday_Night_ARES_Net.json**. Keep them, copy them to a thumb drive, or delete old ones you no longer need; the list simply shows whatever is in that folder."
+   }
+  },
+  {
+   "h1": "Running Several Nets at Once"
+  },
+  {
+   "p": "You can run more than one net at the same time, each in its own window — for example an HF net and a 2 m repeater net on the same evening, or a resource net beside a tactical net during an activation. Open the **NET LOGGING** menu and click **Start another net (new window)**. A new, empty Net Control window opens beside the first one. Type its net name; the window's title changes to match, so you can tell the windows apart in your task bar or Dock. Up to six nets can be open at once."
+  },
+  {
+   "p": "Each window keeps its own roster, its own net name and NCO call, its own start time and its own saved file, and each one is saved as you go, exactly like the first. Past nets and your member list are shared: a net you close in either window goes into the same **Past nets** list, and the fill-in knows stations from every past net. A past net can be open in only one window at a time; if you try to open it in a second window, the status line says it's already open."
+  },
+  {
+   "callout": {
+    "kind": "note",
+    "label": "One radio, several nets.",
+    "text": "The program talks to one radio at a time. Each net records the frequency and mode the radio was on when each station checked in, so a report or ADIF file from either net is right even if you tune between them. Save each net as a saved net (see \"Saved Nets That Tune the Radio\") and click **Go to net** in a net's window to put the radio back on that net."
+   }
+  },
+  {
+   "p": "If the program closes unexpectedly while several nets are running, click **NET LOGGING → Net Control (run a net)** once: every net that was running comes back, each in its own window. The files are **current-net.json** for the first net and **current-net-2.json**, **current-net-3.json** and so on for the others, all in **Documents → IcomRigControl → Logs → Nets**."
+  },
+  {
+   "h1": "Troubleshooting"
+  },
+  {
+   "bullets": [
+    "**\"Add check-in does nothing.\"** Make sure the **Call** box isn't empty — the callsign is the one required field. The status line at the bottom says \"Type the station's callsign\" when it's blank.",
+    "**\"Go to net says the radio isn't connected.\"** The radio must be connected to tune it. Connect it from the dashboard and click **Go to net** again.",
+    "**\"Save as a saved net says the frequency isn't one the radio can tune.\"** Type the frequency in MHz with a decimal point, for example `3.940` or `146.940`. The IC-7300 and Mark II don't cover 2 meters or 70 centimeters, so a VHF or UHF repeater net can be saved only on the IC-705.",
+    "**\"It says the tone isn't a standard CTCSS tone.\"** Pick the tone from the list rather than typing it; only the 50 standard tones are offered.",
+    "**\"The repeater doesn't hear me after Go to net.\"** Check the radio's display shows the DUP− or DUP+ sign and the tone you saved, and that the mode is FM. If the repeater needs tone squelch, use TSQL or TONE as its listing says. Fix the saved net and click **Save as a saved net** again.",
+    "**\"The red off-frequency warning won't go away.\"** It shows while the radio is more than 1 kHz from the saved net you picked. Click **Go to net** to go back, or pick a different saved net and click **Go to net**.",
+    "**\"It says the station is already checked in.\"** That callsign is already on the roster. Type it in the find box to find their row and update or re-call them there — the window keeps one row per station on purpose, so nobody is logged twice. A station who had checked out comes back in on the same row instead.",
+    "**\"A station's details filled in wrong.\"** The fill-in uses your station address book first, then your member list, then the newest past net. Type over the wrong box before you click **Add check-in**; to fix it for every net to come, open **NET LOGGING → Station address book**, pick the station, correct it and click **Save**.",
+    "**\"I changed a station in the address book but the old details still fill in.\"** Make sure you clicked **Save** in the address book (the station shows **CHANGED**). Then clear the **Call** box in Net Control and type the call again.",
+    "**\"New station says the station is already in the address book.\"** It is already there, from a past net or the member list. The window picks it for you; change its details and click **Save**.",
+    "**\"Undo my changes removed a station.\"** That station was one you had added by hand. If it has checked in to a past net it comes back from that net by itself; otherwise click **New station** and add it again.",
+    "**\"Load member list skipped some lines.\"** The status line names each line and why: the first field must be a callsign (letters and at least one digit, for example **KE4CON** or **VE3/W1ABC**), and a call listed twice keeps only its first line. Fix the file and load it again.",
+    "**\"I can't see a station.\"** Clear the **Find** box — while it has text in it, only matching rows show.",
+    "**\"Log all skipped a station.\"** It skips stations already marked **LOGGED** and those marked **not heard** or **no response**. Set the station's **Status** back to **In net** or **Checked out** and click **Log all** again.",
+    "**\"The ADIF file has a blank mode.\"** The program didn't know the radio's mode when that station checked in (for example in demo mode, or before the radio connected). Fix the mode in your logging program after importing.",
+    "**\"The NCO call is wrong / blank.\"** It fills in from your station callsign in **Settings → My Station**. Set your callsign there, or just type the correct call in the **NCO call** box and click **Save net details**.",
+    "**\"The frequency on the report says (not set).\"** The report uses the frequency the radio was tuned to when you took the first check-in (and, before any check-in, wherever the radio is now). If you were in demo mode or not connected, there was no real frequency to record — connect to the radio before you take the first check-in.",
+    "**\"Log QSO says logging isn't available.\"** The QSO log wasn't passed to this window. Open Net Control from the dashboard's **NET LOGGING** menu (not from an unusual path) so it shares the main log, and try again.",
+    "**\"I closed the net by accident.\"** Nothing is lost: it is in **Past nets**. Pick it and click **Open** to bring it back on screen.",
+    "**\"The CSV looks jumbled.\"** A CSV is meant for a spreadsheet, not a text editor — open it in Excel, Numbers, Google Sheets, or LibreOffice and it lines up into columns. For something to read on screen, use one of the **text** buttons instead.",
+    "**\"The program closed in the middle of the net.\"** Open **Net Control** again from the **NET LOGGING** menu. The roster comes back as it was, and the status line says **Picked up the net you were running**.",
+    "**\"The status line says Warning: Could not save the net.\"** The window couldn't write to **Documents/IcomRigControl/Logs/Nets** (a full disk, or a folder you can't write to). The roster on screen is still there. Save a net report straight away as a copy, then free some disk space; the next change you make saves the whole net again.",
+    "**\"Start another net says six nets are already open.\"** Close a net you've finished (**Close net and start a new one**, then close its window), and try again.",
+    "**\"I closed a window by mistake while its net was running.\"** Nothing is lost. Click **NET LOGGING → Net Control (run a net)** and the net comes back in its own window.",
+    "**\"It says that net is already open in another Net Control window.\"** You picked a past net that one of your other windows is showing. Use that window, or close the net there first.",
+    "**\"Read the net script says there is no script.\"** The saved net you're on has no script, and the preamble and closing are empty. Type a script in the saved net's **Net script** box (or click **Use the sample script**) and click **Save as a saved net**.",
+    "**\"The script shows the wrong net's words.\"** It shows the net you last went to with **Go to net**. Pick the net you want and click **Go to net**, then **Read the net script** again.",
+    "**\"I see {WEATHER} in my script.\"** Only the fill-ins in the table above are replaced. Check the spelling, and use curly brackets `{ }`, not round or square ones.",
+    "**\"The time on the script is wrong.\"** **{LOCAL}** uses your computer's clock and time zone. Fix the clock in your computer's settings; **{UTC}** follows from it.",
+    "**\"Load roster file says to pick which column holds the callsigns.\"** No column was matched to **Call**. In the preview, set the column that has the callsigns to **Call**.",
+    "**\"It says two columns are set to the same thing.\"** Each choice can be used once. Set one of the two to something else, or to **(don't use)**.",
+    "**\"Some stations in my roster were skipped.\"** The line under the preview names each skipped line: usually a call with no digit or a typo, or a call listed twice (the first one is kept). Fix those lines in your file and load it again with **Add to my member list**.",
+    "**\"My roster has the first and last name in one column.\"** That's fine: set that column to **Name** and leave **Last name** unused."
+   ]
+  },
+  {
+   "p": "The next chapter covers the Radiogram window — composing and logging formal National Traffic System messages."
+  }
+ ]
 }

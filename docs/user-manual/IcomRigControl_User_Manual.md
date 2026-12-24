@@ -8699,7 +8699,7 @@ The next chapter covers Net Control — running a directed net, taking check-ins
 
 *Run a directed net from one window — take check-ins, track who has priority traffic, call stations in turn, and hand the whole net over as a finished ICS form.*
 
-> **In a nutshell** — Open **Net Control** from the **NET LOGGING** menu. Type the net's name and your callsign at the top and click **Save net details**. As each station calls in, type their callsign and click **Add check-in** — a station from an earlier net fills in their name and location by themselves, and you can fix those details or add notes in **NET LOGGING → Station address book**. Every check-in is saved to your computer the moment you add it, so if the program closes unexpectedly, the net comes back when you open the window again. Use each row's **Status** and **Role** menus to mark a station short time, checked out or not heard, or as a relay or logger, and **Mark called** when you've acknowledged them on the air. Pick **Calling order** in **List by** to see who to call next. When the net ends, click **Log all to QSO log**, then save the net as a report, an ADIF file or an ICS 309, and **Close net and start a new one** to keep it in **Past nets**. Save the nets you run often under **Saved nets**, and **Go to net** puts the radio on one (it only tunes). Give a saved net its own script and click **Read the net script** to read it in large print, one step at a time. To run a second net at the same time, use **NET LOGGING → Start another net (new window)**. This window never transmits — you still talk on the radio yourself.
+> **In a nutshell** — Open **Net Control** from the **NET LOGGING** menu. Type the net's name and your callsign at the top and click **Save net details**. As each station calls in, type their callsign and click **Add check-in** — a station from an earlier net fills in their name and location by themselves, and you can fix those details, add notes, type in new members or load a club roster file (columns in any order) in **NET LOGGING → Station address book**. Every check-in is saved to your computer the moment you add it, so if the program closes unexpectedly, the net comes back when you open the window again. Use each row's **Status** and **Role** menus to mark a station short time, checked out or not heard, or as a relay or logger, and **Mark called** when you've acknowledged them on the air. Pick **Calling order** in **List by** to see who to call next. When the net ends, click **Log all to QSO log**, then save the net as a report, an ADIF file or an ICS 309, and **Close net and start a new one** to keep it in **Past nets**. Save the nets you run often under **Saved nets**, and **Go to net** puts the radio on one (it only tunes). Give a saved net its own script and click **Read the net script** to read it in large print, one step at a time. To run a second net at the same time, use **NET LOGGING → Start another net (new window)**. This window never transmits — you still talk on the radio yourself.
 
 
 ## What Net Control Is
@@ -8832,21 +8832,21 @@ When a station's details differ between nets, the newest net wins. A station mar
 
 ## Loading a Member List
 
-If your club keeps a roster of members, you can load it so that even a member who has never checked in to one of your nets fills in by themselves. Make a plain text file, or save a spreadsheet as **CSV**, with one station per line in this order: **call, name, location, state, county**. Only the call is needed. Commas or tabs between the fields both work, and a first line of column headings (starting with **Call** or **Callsign**) is skipped.
+If your club keeps a roster of members, you can load it so that even a member who has never checked in to one of your nets fills in by themselves. Save the roster from your spreadsheet program as a **CSV** (comma-separated values) file, or make a plain text file. Put the column names on the first line: the program matches each column by its name, so the columns can be in **any order**, and columns it doesn't need (such as an e-mail address) are left out. It understands names such as **Call** or **Callsign**, **Name** or **First Name** and **Last Name**, **City** or **Location**, **State**, **County**, and **Notes**. Only the call is needed. Commas or tabs between the fields both work.
 
 ```
-Call,Name,Location,State,County
-KE4CON,Jim,Knoxville,TN,Knox
-W4ABC,Ann,Maryville,TN,Blount
+Callsign,First Name,Last Name,City,County,State
+KE4CON,Jim,,Knoxville,Knox,TN
+W4ABC,Ann,Baker,Maryville,Blount,TN
 K4XYZ,Bob
 ```
 
-1. Click **Load member list…** (beside the find box, above the roster).
+1. Click **Load member list…** (beside the find box, above the roster). To see how the file will be read before anything is saved, and to add a second club's roster to the one you have, use **Load roster file…** in the **station address book** instead (see **Loading a Roster File** below).
 2. Pick your file and click **Open**.
 3. The status line says how many stations were loaded, and names any line it skipped and why — for example a line whose first field isn't a callsign, or a call listed twice. Fix those lines in your file and load it again if you need them.
 4. Beside the button you'll see **Member list:** and the number of stations. The list is kept, so it is still there the next time you open the window.
 
-> **The member list wins.** — If the member list and a past net disagree about a station's name or location, the member list wins, because you typed it on purpose. A change you make in the **station address book** (next section) wins over both. Loading a new list replaces the old one. The list is kept as **members.json** in **Documents → IcomRigControl → Logs → Nets**, so the program's backup takes it too.
+> **The member list wins.** — If the member list and a past net disagree about a station's name or location, the member list wins, because you typed it on purpose. A change you make in the **station address book** (next section) wins over both. **Load member list…** here replaces the old list; the address book's **Load roster file…** lets you choose to add to it instead. A file with no line of column names is read in the order **call, name, location, state, county, notes**. The list is kept as **members.json** in **Documents → IcomRigControl → Logs → Nets**, so the program's backup takes it too.
 
 
 ## The Station Address Book
@@ -8855,7 +8855,7 @@ The **station address book** lists every station that has checked in to your net
 
 Open it from the dashboard: **NET LOGGING → Station address book**. You can keep it open beside Net Control while the net runs.
 
-![The Station Address Book window: the find box with New station and Save as CSV at the top; the list of stations on the left, each with its call, name, MEMBER and CHANGED tags, place, how many nets it has been on and its note; the Station details form on the right with Save and Undo my changes; and the summary and status lines at the bottom.](images/8090-net-control_02.png)
+![The Station Address Book window: the find box with New station, Save as CSV, Load roster file and Save a blank roster file at the top; the list of stations on the left, each with its call, name, MEMBER and CHANGED tags, place, how many nets it has been on and its note; the Station details form on the right with Save and Undo my changes; and the summary and status lines at the bottom.](images/8090-net-control_02.png)
 
 | In the list | What it means |
 | --- | --- |
@@ -8873,9 +8873,35 @@ To fix a station's details:
 
 The next time that station checks in, typing its call in **Take a check-in** fills in your corrected details, and the line under the form ends with your note, for example **Note: EOC liaison**. A Net Control window that is already open picks up the change as soon as you click **Save**.
 
-To add a station by hand (for example a new member), click **New station**, type the callsign and details, and click **Save**. To go back to the details from your past nets and member list, pick the station and click **Undo my changes**; a station you added by hand is removed from the book. **Save as CSV…** saves the whole book as a spreadsheet file.
+To add a station by hand (for example a new member), click **New station**, type the callsign and details, and click **Save**, or press **Enter** in any one-line box. The form clears at once for the next station with the cursor back in **Call**, so you can type in a short roster one station after another without touching the mouse. To go back to the details from your past nets and member list, pick the station and click **Undo my changes**; a station you added by hand is removed from the book. **Save as CSV…** saves the whole book as a spreadsheet file.
 
 > **Your changes win, even over a blank box.** — The details you save are used exactly as they stand. If you clear a box on purpose (for example a county that was wrong), it stays clear at the next check-in rather than filling in from an old net. The number of nets and the last date always come from your saved nets, so they keep counting. Your changes are kept as **stations.json** in **Documents → IcomRigControl → Logs → Nets**, with a backup copy, so the program's backup takes them too. Your past nets are never changed: their reports still show what was taken down on the night.
+
+
+### Loading a Roster File
+
+For a big roster, load it from a file instead of typing it in. You don't need to remember any column order: the address book matches the columns by their names, shows you how it read the file, and lets you fix it before anything is saved.
+
+1. If you don't have a file yet, click **Save a blank roster file…** and save it. It holds one line of column names: **Call, Name, Location, State, County, Notes**. Open it in your spreadsheet program, type one station per row, and save it as CSV.
+2. In the address book, click **Load roster file…**, pick your file and click **Open**. The list is replaced for now by **Load a roster file**.
+3. Check each column. On the left is the column's name from your file, in the middle what the program will use it for, and on the right a few values from that column. If a column is wrong, pick the right choice from its list, or **(don't use)** for a column you don't need.
+4. Look at **The stations as they will be saved**: the first few stations, exactly as they will go in. The line under them says how many stations will be saved and names any line that will be skipped, and why.
+5. Pick **Add to my member list** (the usual choice, and the one to use for a second club's roster) or **Replace my member list**.
+6. Click **Save to the member list**. The status line says how many stations were added and how many already on the list were updated. To back out, click **Cancel**: nothing is saved.
+
+![Loading a roster file in the Station Address Book: each column with its name, the field it is matched to and sample values; the first stations as they will be saved; how many will be saved; and Add to my member list or Replace my member list, with Save to the member list and Cancel.](images/8090-net-control_04.png)
+
+| Column names it knows | Used for |
+| --- | --- |
+| Call, Callsign, Call Sign, Station | **Call** (needed) |
+| Name, First Name, Operator, Nickname | **Name** (or the first name) |
+| Last Name, Surname | **Last name**, joined to the first name |
+| Location, City, Town, QTH | **Location** |
+| State, Province | **State** (kept in capital letters) |
+| County, Parish | **County** |
+| Notes, Note, Comments, Remarks | **Notes** |
+
+> **Adding never wipes anything out.** — With **Add to my member list**, everyone already on the list stays. A station that is in both keeps its own details wherever the new file's box is empty, so a second club's roster with fewer columns never blanks a name or a county. **Your own changes in the address book still win** over any roster, old or new. A file with no line of column names is read in the order call, name, location, state, county, notes, and the preview shows you that before you save.
 
 
 ## Your Net Is Saved as You Go
@@ -9037,6 +9063,10 @@ If the program closes unexpectedly while several nets are running, click **NET L
 - **"The script shows the wrong net's words."** It shows the net you last went to with **Go to net**. Pick the net you want and click **Go to net**, then **Read the net script** again.
 - **"I see {WEATHER} in my script."** Only the fill-ins in the table above are replaced. Check the spelling, and use curly brackets `{ }`, not round or square ones.
 - **"The time on the script is wrong."** **{LOCAL}** uses your computer's clock and time zone. Fix the clock in your computer's settings; **{UTC}** follows from it.
+- **"Load roster file says to pick which column holds the callsigns."** No column was matched to **Call**. In the preview, set the column that has the callsigns to **Call**.
+- **"It says two columns are set to the same thing."** Each choice can be used once. Set one of the two to something else, or to **(don't use)**.
+- **"Some stations in my roster were skipped."** The line under the preview names each skipped line: usually a call with no digit or a typo, or a call listed twice (the first one is kept). Fix those lines in your file and load it again with **Add to my member list**.
+- **"My roster has the first and last name in one column."** That's fine: set that column to **Name** and leave **Last name** unused.
 
 The next chapter covers the Radiogram window — composing and logging formal National Traffic System messages.
 

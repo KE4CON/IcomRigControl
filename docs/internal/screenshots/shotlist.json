@@ -797,7 +797,7 @@
    "guide": "user-manual",
    "file": "images/8090-net-control_02.png",
    "used_by": "8090-net-control.json",
-   "shows": "The Station Address Book window: the find box with New station and Save as CSV at the top; the list of stations on the left, each with its call, name, MEMBER and CHANGED tags, place and how many nets it has been on, and its note; the Station details form on the right (Call, Name, Location, County, State, Notes) with Save and Undo my changes; and the summary and status lines at the bottom.",
+   "shows": "The Station Address Book window: the find box with New station, Save as CSV, Load roster file and Save a blank roster file at the top; the list of stations on the left, each with its call, name, MEMBER and CHANGED tags, place and how many nets it has been on, and its note; the Station details form on the right (Call, Name, Location, County, State, Notes) with Save and Undo my changes; and the summary and status lines at the bottom.",
    "kind": "AUTO",
    "source": "StationBook.png"
   },
@@ -808,6 +808,14 @@
    "shows": "The Net Script window: the net's name and Step 1 of 7 at the top with the A− and A+ text-size buttons; the first step of the sample script in large print, with the net name, call, frequency, date and times filled in; and Back, Start over and Next along the bottom.",
    "kind": "AUTO",
    "source": "NetScript.png"
+  },
+  {
+   "guide": "user-manual",
+   "file": "images/8090-net-control_04.png",
+   "used_by": "8090-net-control.json",
+   "shows": "The Station Address Book while loading a roster file: each column of the file with its heading, the field it was matched to (Call, Name, Last name, Location, County, State, or don't use) and a few sample values; the first stations as they will be saved; how many will be saved; and the Add to my member list / Replace my member list choice with Save to the member list and Cancel.",
+   "kind": "AUTO",
+   "source": "StationBook_Import.png"
   },
   {
    "guide": "user-manual",

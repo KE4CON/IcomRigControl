@@ -270,6 +270,25 @@ public static class CivCommands
     public const byte UserBandEdgeCountSub = 0x02; // read the number of user band edges (MK2: 30)
     public const byte UserBandEdgeSub      = 0x03; // send/read one user band edge
     public const byte BandEdgeSeparator    = 0x2D;
+
+    // ── IC-705-only settings (full-control group 6) ──────────────────────────
+    // All from the IC-705 CI-V Reference (v1, 2020-07-21): command table pp.4-5 (16 5B, 16 5D),
+    // p.15 (1A 0A, 1B 07), p.16 (22 02-05) and the "DV Digital code squelch setting" format
+    // (p.23: one byte, two BCD digits 00-99). The IC-7300 and IC-7300MK2 have none of these.
+    public const byte FuncDigitalSquelch  = 0x5B; // 16 5B: DSQL/CSQL (DV mode only)
+    public const byte DigitalSquelchOff   = 0x00;
+    public const byte DigitalSquelchDsql  = 0x01; // digital call sign squelch
+    public const byte DigitalSquelchCsql  = 0x02; // digital code squelch
+    public const byte FuncToneSquelchType = 0x5D; // 16 5D: 00 OFF, 01 TONE, 02 TSQL, 03 DTCS,
+                                                  // 06 DTCS(T), 07 TONE(T)/DTCS(R),
+                                                  // 08 DTCS(T)/TSQL(R), 09 TONE(T)/TSQL(R)
+    public const byte CsqlCodeSub         = 0x07; // 1B 07: CSQL code, 00-99 (DV mode)
+    public const byte SharePicturesSub    = 0x0A; // 1A 0A: 00 OFF, 01 ON, 02 ON (Repeat)
+    public const byte DvSettings          = 0x22; // 22: DV data and SET > DV Set items
+    public const byte DvDataTxSub         = 0x02; // 22 02: DV Data TX, 00 PTT, 01 Auto
+    public const byte DvFastDataSub       = 0x03; // 22 03: DV Fast Data, 00 OFF, 01 ON
+    public const byte DvGpsDataSpeedSub   = 0x04; // 22 04: GPS Data Speed, 00 Slow, 01 Fast
+    public const byte DvTxDelaySub        = 0x05; // 22 05: TX Delay (PTT), 00 OFF, 01-10 seconds
     public const byte GpsSetSub        = 0x05; // 1A 05: the GPS Set menu group
     // 1A 03: send/read the selected IF filter width (one BCD byte, an index; see FilterWidth).
     // IC-705 CI-V Reference command table p.5 and "IF filter width settings" p.19.

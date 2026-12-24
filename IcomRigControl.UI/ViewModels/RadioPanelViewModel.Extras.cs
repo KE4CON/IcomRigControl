@@ -101,6 +101,8 @@ public partial class RadioPanelViewModel
             FunctionToggles.Add(_rxAntToggle);
         }
 
+        BuildIc705Controls();
+
         _transceiver.AgcTimeChanged += (_, code) =>
             Dispatcher.UIThread.Post(() => _agcTime?.SetFromValue(code));
         _transceiver.TuningStepChanged += (_, code) =>

@@ -100,7 +100,6 @@ public partial class Transceiver : IAsyncDisposable
     /// The UNSELECTED VFO's frequency in Hz — the transmit frequency when split is on
     /// (command 25 01). Read on split-on and polled while split is on.
     public long UnselectedVfoFrequencyHz { get; private set; }
-    private int _otherVfoCycle;
 
     /// The RIT / delta-TX offset frequency in Hz (±9999), shared by both. Updated
     /// from the radio (command 21 00 reply) and optimistically when set.
@@ -281,6 +280,7 @@ public partial class Transceiver : IAsyncDisposable
 
     public async Task DisconnectAsync()
     {
+        StopStateSync();
         StopPolling();
         StopScope();
         await _transport.CloseAsync();
@@ -290,6 +290,7 @@ public partial class Transceiver : IAsyncDisposable
     public async Task SetFrequencyAsync(long hz, CancellationToken ct = default)
     {
         var frame = _builder.SetFrequency(hz);
+        Hold(CivCommands.ReadFrequency);
         await _transport.WriteAsync(frame, ct);
         FrequencyHz = hz;
         FrequencyChanged?.Invoke(this, hz);
@@ -494,6 +495,7 @@ public partial class Transceiver : IAsyncDisposable
     {
         byte modeCode = StringToModeCode(mode);
         var frame = _builder.SetMode(modeCode);
+        Hold(CivCommands.ReadMode);
         await _transport.WriteAsync(frame, ct);
         Mode = mode;
         ModeChanged?.Invoke(this, mode);
@@ -505,11 +507,13 @@ public partial class Transceiver : IAsyncDisposable
     /// different filter number, the same frame SetModeAsync/SetFt8ModeAsync build.
     /// filterNumber is 1, 2, or 3, matching the radio's own FIL1/FIL2/FIL3 menu
     /// widths (whatever the operator configured each one to there).
-    public Task SetFilterAsync(byte filterNumber, CancellationToken ct = default)
+    public async Task SetFilterAsync(byte filterNumber, CancellationToken ct = default)
     {
         byte modeCode = StringToModeCode(Mode);
         var frame = _builder.SetMode(modeCode, filterNumber);
-        return _transport.WriteAsync(frame, ct);
+        Hold(CivCommands.ReadMode);
+        await _transport.WriteAsync(frame, ct);
+        ApplyFilterNumber(filterNumber);
     }
 
     /// Which 1A 03 width table a mode uses ("USB-D" and other data modes are SSB).
@@ -537,6 +541,7 @@ public partial class Transceiver : IAsyncDisposable
         var kind = CurrentFilterWidthKind;
         int index = FilterWidth.HzToIndex(widthHz, kind);
         if (index < 0) return;
+        Hold(CivCommands.MemorySetMenu, CivCommands.FilterWidthSub);
         await _transport.WriteAsync(_builder.SetFilterWidth(index), ct);
         FilterWidthHz = FilterWidth.IndexToHz(index, kind);
         FilterWidthChanged?.Invoke(this, FilterWidthHz);
@@ -663,6 +668,7 @@ public partial class Transceiver : IAsyncDisposable
     {
         if (raw < 0) raw = 0;
         if (raw > 255) raw = 255;
+        Hold(CivCommands.SetReadLevel, sub);
         await _transport.WriteAsync(_builder.SetLevel(sub, raw), ct);
         _levels[sub] = raw;
         LevelChanged?.Invoke(this, (sub, raw));
@@ -691,6 +697,7 @@ public partial class Transceiver : IAsyncDisposable
     /// Set a stepped function (preamp 0/1/2, AGC 1/2/3, break-in 0/1/2).
     public async Task SetFunctionAsync(byte sub, byte value, CancellationToken ct = default)
     {
+        Hold(CivCommands.SetReadFunction, sub);
         await _transport.WriteAsync(_builder.SetFunction(sub, value), ct);
         _functions[sub] = value;
         FunctionChanged?.Invoke(this, (sub, value));
@@ -708,6 +715,7 @@ public partial class Transceiver : IAsyncDisposable
     /// Turn the attenuator on (20 dB) or off.
     public async Task SetAttenuatorAsync(bool on, CancellationToken ct = default)
     {
+        Hold(CivCommands.Attenuator);
         await _transport.WriteAsync(_builder.SetAttenuator(on), ct);
         AttenuatorOn = on;
         AttenuatorChanged?.Invoke(this, on);
@@ -718,9 +726,10 @@ public partial class Transceiver : IAsyncDisposable
         _transport.WriteAsync(_builder.ReadAttenuator(), ct);
 
     /// Turn split on or off (command 0F): transmit on the unselected VFO. State is
-    /// tracked optimistically (there is no plain split-read we poll).
+    /// set at once, then confirmed by the state sync's split read (0F).
     public async Task SetSplitAsync(bool on, CancellationToken ct = default)
     {
+        Hold(CivCommands.SplitControl);
         await _transport.WriteAsync(_builder.SetSplit(on), ct);
         SplitOn = on;
         SplitChanged?.Invoke(this, on);
@@ -764,6 +773,7 @@ public partial class Transceiver : IAsyncDisposable
     public async Task SetRitOffsetAsync(int offsetHz, CancellationToken ct = default)
     {
         int clamped = Math.Clamp(offsetHz, -9999, 9999);
+        Hold(CivCommands.RitDeltaTx);
         await _transport.WriteAsync(_builder.SetRitFrequency(clamped), ct);
         RitOffsetHz = clamped;
         RitOffsetChanged?.Invoke(this, clamped);
@@ -772,6 +782,7 @@ public partial class Transceiver : IAsyncDisposable
     /// Turn RIT (receiver incremental tuning) on or off (command 21 01).
     public async Task SetRitAsync(bool on, CancellationToken ct = default)
     {
+        Hold(CivCommands.RitDeltaTx);
         await _transport.WriteAsync(_builder.SetRit(on), ct);
         RitOn = on;
         RitChanged?.Invoke(this, on);
@@ -780,6 +791,7 @@ public partial class Transceiver : IAsyncDisposable
     /// Turn delta-TX (transmit frequency offset) on or off (command 21 02).
     public async Task SetDeltaTxAsync(bool on, CancellationToken ct = default)
     {
+        Hold(CivCommands.RitDeltaTx);
         await _transport.WriteAsync(_builder.SetDeltaTx(on), ct);
         DeltaTxOn = on;
         DeltaTxChanged?.Invoke(this, on);
@@ -795,16 +807,22 @@ public partial class Transceiver : IAsyncDisposable
     }
 
     // ── VFO A/B (command 07) ─────────────────────────────────────────────────
-    // Write-only actions: the radio has no plain "which VFO is active" read, so
-    // these are fire-and-forget (like PowerOn), mirroring the rig's VFO keys.
+    // Write-only on all three radios: none has a "which VFO is active" read, so the
+    // program remembers only its own choice (SelectedVfo; see TransceiverStateSync.cs).
 
     /// Switch to VFO mode and select VFO A (command 07 00).
-    public Task SelectVfoAAsync(CancellationToken ct = default) =>
-        _transport.WriteAsync(_builder.SelectVfoA(), ct);
+    public async Task SelectVfoAAsync(CancellationToken ct = default)
+    {
+        await _transport.WriteAsync(_builder.SelectVfoA(), ct);
+        SetSelectedVfo(SelectedVfo.A);
+    }
 
     /// Switch to VFO mode and select VFO B (command 07 01).
-    public Task SelectVfoBAsync(CancellationToken ct = default) =>
-        _transport.WriteAsync(_builder.SelectVfoB(), ct);
+    public async Task SelectVfoBAsync(CancellationToken ct = default)
+    {
+        await _transport.WriteAsync(_builder.SelectVfoB(), ct);
+        SetSelectedVfo(SelectedVfo.B);
+    }
 
     /// Equalize the VFOs: copy the selected VFO to the other (A=B; command 07 A0).
     public Task EqualizeVfosAsync(CancellationToken ct = default) =>
@@ -820,6 +838,7 @@ public partial class Transceiver : IAsyncDisposable
     /// This does not transmit, so it is allowed even in Receive-Only.
     public async Task SetTunerAsync(bool on, CancellationToken ct = default)
     {
+        Hold(CivCommands.PttTunerStatus);
         await _transport.WriteAsync(_builder.SetTuner(on), ct);
         TunerOn = on;
         TunerChanged?.Invoke(this, on);
@@ -903,13 +922,8 @@ public partial class Transceiver : IAsyncDisposable
     public Task SetDtcsCodeAsync(string code, bool txReverse, bool rxReverse, CancellationToken ct = default) =>
         _transport.WriteAsync(_builder.SetDtcsCode(code, txReverse, rxReverse), ct);
 
-    /// Read the common control set (the levels and functions the panel shows) so the
-    /// UI can populate on connect and reflect the radio's real state. Reads are spaced
-    /// slightly so the CI-V bus isn't flooded; replies arrive asynchronously and fill
-    /// Levels/Functions via the parse path. Errors are swallowed (never crash a caller).
-    public async Task RefreshControlsAsync(CancellationToken ct = default)
-    {
-        byte[] levelSubs =
+    /// The levels (command 14) the panel shows; read at connect and by the state sync.
+    internal static readonly byte[] ControlLevelSubs =
         {
             CivCommands.AfGain, CivCommands.RfGain, CivCommands.SqlLevel, CivCommands.NrLevel,
             CivCommands.CwPitch, CivCommands.RfPower, CivCommands.MicGain, CivCommands.CwSpeed,
@@ -918,7 +932,9 @@ public partial class Transceiver : IAsyncDisposable
             CivCommands.NotchPosition, CivCommands.PbtInner, CivCommands.PbtOuter,
             CivCommands.BacklightLevel,
         };
-        byte[] funcSubs =
+
+    /// The functions (command 16) the panel shows; read at connect and by the state sync.
+    internal static readonly byte[] ControlFunctionSubs =
         {
             CivCommands.FuncPreamp, CivCommands.FuncAgc, CivCommands.FuncNoiseBlanker,
             CivCommands.FuncNoiseReduct, CivCommands.FuncAutoNotch, CivCommands.FuncCompressor,
@@ -928,6 +944,15 @@ public partial class Transceiver : IAsyncDisposable
             CivCommands.FuncFilterShape, CivCommands.FuncManualNotchWidth,
             CivCommands.FuncSsbTxBandwidth,
         };
+
+    /// Read the common control set (the levels and functions the panel shows) so the
+    /// UI can populate on connect and reflect the radio's real state. Reads are spaced
+    /// slightly so the CI-V bus isn't flooded; replies arrive asynchronously and fill
+    /// Levels/Functions via the parse path. Errors are swallowed (never crash a caller).
+    public async Task RefreshControlsAsync(CancellationToken ct = default)
+    {
+        var levelSubs = ControlLevelSubs;
+        var funcSubs = ControlFunctionSubs;
 
         try
         {
@@ -1170,11 +1195,9 @@ public partial class Transceiver : IAsyncDisposable
             await _transport.WriteAsync(_builder.ReadAlc(), ct);
             await _transport.WriteAsync(_builder.ReadVoltage(), ct);
             await _transport.WriteAsync(_builder.ReadCurrent(), ct);
-            // The other (unselected) VFO's frequency, for the small readout beside the main one
-            // (Jim, 2026-12-24: always show it, not only in split). Every poll while split is on (it
-            // is the transmit frequency then), every other poll otherwise: one short frame.
-            if (SplitOn || ++_otherVfoCycle % 2 == 0)
-                await _transport.WriteAsync(_builder.ReadUnselectedVfoFrequency(), ct);
+            // While split is on, keep the transmit (unselected) VFO frequency live for the
+            // split readout. Costs one extra frame per poll only during split operation.
+            if (SplitOn) await _transport.WriteAsync(_builder.ReadUnselectedVfoFrequency(), ct);
             // Squelch-open / tone-squelch-open / OVF lights, every other cycle.
             await WriteIndicatorReadsAsync(ct);
         }
@@ -1400,6 +1423,10 @@ public partial class Transceiver : IAsyncDisposable
         if (frame.From == CivCommands.AddrController)
             return;
 
+        // Split read reply (0F <data>; TransceiverStateSync.cs).
+        if (ApplySplitReadFrame(frame))
+            return;
+
         // Replies for the group-1 controls (TransceiverExtras.cs) are handled there.
         if (ApplyExtraFrame(frame))
             return;
@@ -1412,9 +1439,15 @@ public partial class Transceiver : IAsyncDisposable
                 // truncated frame so a malformed reply can never crash the loop.
                 if (frame.Data.Length >= 5)
                 {
-                    FrequencyHz = BcdCodec.DecodeFrequency(frame.Data);
-                    FrequencyChanged?.Invoke(this, FrequencyHz);
-                    _pendingFreqResponse?.TrySetResult(FrequencyHz);
+                    var hz = BcdCodec.DecodeFrequency(frame.Data);
+                    // A read reply (03) that crosses a frequency the program just set is old
+                    // news; the radio's own report of a change (00) is always taken.
+                    if (frame.Command == CivCommands.SetOutputFreq || !IsHeld(CivCommands.ReadFrequency))
+                    {
+                        FrequencyHz = hz;
+                        FrequencyChanged?.Invoke(this, FrequencyHz);
+                    }
+                    _pendingFreqResponse?.TrySetResult(hz);
                 }
                 break;
 
@@ -1430,9 +1463,15 @@ public partial class Transceiver : IAsyncDisposable
             case CivCommands.SetOutputMode:
                 if (frame.Data.Length > 0)
                 {
-                    Mode = ModeCodeToString(frame.Data[0]);
-                    ModeChanged?.Invoke(this, Mode);
-                    _pendingModeResponse?.TrySetResult(Mode);
+                    var mode = ModeCodeToString(frame.Data[0]);
+                    if (frame.Command == CivCommands.SetOutputMode || !IsHeld(CivCommands.ReadMode))
+                    {
+                        Mode = mode;
+                        ModeChanged?.Invoke(this, Mode);
+                        // 04 / 01 carry the filter (1-3) after the mode byte.
+                        if (frame.Data.Length > 1) ApplyFilterNumber(frame.Data[1]);
+                    }
+                    _pendingModeResponse?.TrySetResult(mode);
                 }
                 break;
 
@@ -1481,7 +1520,7 @@ public partial class Transceiver : IAsyncDisposable
                                                 && frame.Data.Length >= 1:
                 {
                     var kind = CurrentFilterWidthKind;
-                    if (kind != FilterWidthKind.None)
+                    if (kind != FilterWidthKind.None && !IsHeld(CivCommands.MemorySetMenu, CivCommands.FilterWidthSub))
                     {
                         FilterWidthHz = FilterWidth.IndexToHz(FilterWidth.DecodeIndex(frame.Data[0]), kind);
                         FilterWidthChanged?.Invoke(this, FilterWidthHz);
@@ -1667,6 +1706,7 @@ public partial class Transceiver : IAsyncDisposable
                 {
                     byte sub = frame.SubCommand.Value;
                     int raw = BcdCodec.DecodeLevel(frame.Data);
+                    if (IsHeld(CivCommands.SetReadLevel, sub)) break; // a knob being turned here wins
                     _levels[sub] = raw;
                     LevelChanged?.Invoke(this, (sub, raw));
                 }
@@ -1677,6 +1717,7 @@ public partial class Transceiver : IAsyncDisposable
                 {
                     byte sub = frame.SubCommand.Value;
                     int val = frame.Data[0];
+                    if (IsHeld(CivCommands.SetReadFunction, sub)) break;
                     _functions[sub] = val;
                     FunctionChanged?.Invoke(this, (sub, val));
                 }
@@ -1684,6 +1725,7 @@ public partial class Transceiver : IAsyncDisposable
 
             // Attenuator reply (command 11 <dB>): 00 = off, non-zero = on.
             case CivCommands.Attenuator when frame.Data.Length >= 1:
+                if (IsHeld(CivCommands.Attenuator)) break;
                 AttenuatorOn = frame.Data[0] != CivCommands.AttOff;
                 AttenuatorChanged?.Invoke(this, AttenuatorOn);
                 break;
@@ -1710,6 +1752,7 @@ public partial class Transceiver : IAsyncDisposable
 
     public async ValueTask DisposeAsync()
     {
+        StopStateSync();
         StopPolling();
         StopScope();
 
@@ -1719,6 +1762,7 @@ public partial class Transceiver : IAsyncDisposable
         // here is expected, not an error.
         try { if (_pollTask != null) await _pollTask; } catch (OperationCanceledException) { }
         try { if (_scopeTask != null) await _scopeTask; } catch (OperationCanceledException) { }
+        try { if (_syncTask != null) await _syncTask; } catch (OperationCanceledException) { }
 
         _transport.DataReceived -= OnDataReceived;
         await _transport.DisposeAsync();

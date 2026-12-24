@@ -76,6 +76,7 @@ public partial class Transceiver
     /// Set the radio's own tuning step by its code (command 10).
     public async Task SetRadioTuningStepAsync(byte code, CancellationToken ct = default)
     {
+        Hold(CivCommands.TuningStep);
         await _transport.WriteAsync(_builder.SetTuningStep(code), ct);
         TuningStepCode = code;
         TuningStepChanged?.Invoke(this, code);
@@ -85,6 +86,7 @@ public partial class Transceiver
     public async Task SetAgcTimeAsync(byte code, CancellationToken ct = default)
     {
         code = Math.Min(code, (byte)13);
+        Hold(CivCommands.MemorySetMenu, CivCommands.AgcTimeSub);
         await _transport.WriteAsync(_builder.SetAgcTime(code), ct);
         AgcTimeCode = code;
         AgcTimeChanged?.Invoke(this, code);
@@ -97,6 +99,7 @@ public partial class Transceiver
     /// Turn XFC on or off (command 1C 02). Receive only; does not key the radio.
     public async Task SetXfcAsync(bool on, CancellationToken ct = default)
     {
+        Hold(CivCommands.PttTunerStatus, CivCommands.XfcSub);
         await _transport.WriteAsync(_builder.SetXfc(on), ct);
         XfcOn = on;
         XfcChanged?.Invoke(this, on);
@@ -106,6 +109,7 @@ public partial class Transceiver
     public async Task SetRxAntennaAsync(bool on, CancellationToken ct = default)
     {
         if (!HasMk2Extras) return;
+        Hold(CivCommands.RxAntenna);
         await _transport.WriteAsync(_builder.SetRxAntenna(on), ct);
         RxAntennaOn = on;
         RxAntennaChanged?.Invoke(this, on);

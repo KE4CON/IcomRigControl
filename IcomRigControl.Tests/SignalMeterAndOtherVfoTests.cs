@@ -84,22 +84,16 @@ public class SignalMeterAndOtherVfoTests
     }
 
     [Fact]
-    public async Task Polling_ReadsTheOtherVfo_WithSplitOff()
+    public async Task StateSync_ReadsTheOtherVfo_WithSplitOff()
     {
+        // The small readout uses the state-sync loop's read-back (PR #216), not a second poll of its own.
         var transport = new FakeCivTransport();
         var tx = new Transceiver(transport, RadioModel.IC7300);
         await tx.ConnectAsync();
         Assert.False(tx.SplitOn);
         byte[] read = new CivFrameBuilder(0x94, 0xE0).ReadUnselectedVfoFrequency();
 
-        tx.StartPolling(TimeSpan.FromMilliseconds(30));
-        try
-        {
-            var deadline = DateTime.UtcNow.AddSeconds(10);
-            while (DateTime.UtcNow < deadline && !transport.WrittenFrames.ToArray().Any(f => f.SequenceEqual(read)))
-                await Task.Delay(20);
-        }
-        finally { tx.StopPolling(); }
+        await tx.SyncOnceAsync();
 
         Assert.Contains(transport.WrittenFrames.ToArray(), f => f.SequenceEqual(read));
     }

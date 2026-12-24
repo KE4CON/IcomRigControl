@@ -380,6 +380,11 @@ public class CivFrameBuilder
     public byte[] SetSplit(bool on) =>
         Build(CivCommands.SplitControl, on ? CivCommands.SplitOn : CivCommands.SplitOff);
 
+    /// Read the split state (command 0F, no data). Reply 0F 00 = off, 01 = on; the IC-705
+    /// also answers 11 = DUP-, 12 = DUP+ (IC-705 CI-V Reference p.4; IC-7300MK2 CI-V
+    /// Reference p.4; IC-7300 manual 11a p.19-3).
+    public byte[] ReadSplit() => Build(CivCommands.SplitControl);
+
     /// Set the duplex (FM repeater) direction (command 0F): simplex (10), DUP- (11) or
     /// DUP+ (12). The offset amount itself is a separate setting; this picks the direction.
     public byte[] SetDuplex(byte code) => Build(CivCommands.SplitControl, code);

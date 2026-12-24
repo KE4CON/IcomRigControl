@@ -117,7 +117,7 @@
     {"callout": {"kind": "important", "label": "FT8 Setup prepares the radio; WSJT-X does the mode.", "text": "The button only configures the radio. The decoding and transmitting of FT8 is done by WSJT-X. Also, as the button's tooltip notes, turn the radio's noise blanker, noise reduction, and automatic gain control (AGC) off yourself for best FT8 results — those aren't part of the one-touch preset."}},
 
     {"h1": "Watching the Radio Tune Itself"},
-    {"p": "If someone (or something — a scheduled action, a click on a DX spot) changes the frequency, the big display follows along, because the radio continuously reports its state back to the program. Turning the front-panel dial updates the screen the same way. This is the 'CI-V Transceive' feature doing its job; if the screen ever stops following the dial, that radio setting has been turned off (see the Getting Connected chapter)."},
+    {"p": "If someone (or something — a scheduled action, a click on a DX spot) changes the frequency, the big display follows along, because the radio continuously reports its state back to the program. Turning the front-panel dial updates the screen the same way. This is the 'CI-V Transceive' feature doing its job. If that radio setting is turned off, the program still asks the radio for its frequency once a second, so the screen catches up within about a second (see the Getting Connected chapter)."},
 
     {"h1": "Troubleshooting"},
     {"bullets": [
@@ -125,7 +125,7 @@
       "**\"The radio won't go to a frequency I typed.\"** The radio only tunes within the bands it's built for; a frequency outside its range, or outside a band it can transmit on, may be refused or show as receive-only on the radio itself.",
       "**\"A mode button didn't seem to change anything.\"** Watch the blue mode line under the frequency — it should change. On some bands the radio may constrain which modes are sensible.",
       "**\"FT8 Setup didn't decode anything.\"** FT8 Setup only prepares the radio; you still need WSJT-X running to decode. Confirm the mode line now reads a USB-Data mode and that WSJT-X is set to the same radio.",
-      "**\"The display won't follow my dial.\"** Turn on 'CI-V Transceive' at the radio (Installation Guide). Setting frequency from the program still works regardless.",
+      "**\"The display is slow to follow my dial.\"** Turn on 'CI-V Transceive' at the radio (Installation Guide). Without it the program checks once a second instead of at once. Setting frequency from the program works either way.",
       "**\"I typed a frequency and it went to the wrong place (or was refused).\"** Remember a number with a decimal point is read as megahertz (`14.074`), while a plain whole number is tried as hertz, then kilohertz, then megahertz. Don't use commas. If the frequency is outside the selected radio's range it's refused with a message rather than tuned. When in doubt, click a band button or the waterfall instead.",
       "**\"The mode keeps changing back when I switch bands.\"** Some radios remember a preferred mode per band and apply it when you change frequency across a band edge; set the mode again after you land, and it will stick while you stay on that band."
     ]},

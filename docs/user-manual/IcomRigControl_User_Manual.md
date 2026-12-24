@@ -728,7 +728,25 @@ To be completely sure control works both directions, do this quick test:
 2. On the dashboard, type a nearby frequency into the box in hertz (for example `14074000`) and click **Set Freq**. The radio should jump to it. That confirms program → radio.
 3. If both work, you have full two-way control and you're ready to operate.
 
-> **If the dial doesn't move the screen.** — If setting a frequency works but turning the dial doesn't update the screen, the radio's 'CI-V Transceive' menu setting is off. Turn it on at the radio (the Installation Guide's radio-menu chapter covers it). Everything else still works; you just won't see front-panel tuning reflected.
+> **If the dial is slow to move the screen.** — With the radio's 'CI-V Transceive' menu setting ON (the factory setting), the screen follows the dial at once. If it is OFF, the program still asks the radio for its frequency and mode once a second, so the screen catches up within about a second. Turn Transceive back on at the radio for instant updates (the Installation Guide's radio-menu chapter covers it).
+
+
+## The Program and the Radio Stay in Step
+
+When you connect, IcomRigControl reads where the radio already is (frequency, mode, and every knob and switch it shows) and does not retune the radio. While it stays connected, it keeps checking, so a change you make on the radio's own front panel shows in the program, and a change you make in the program goes to the radio at once.
+
+| What | How quickly a change on the radio shows here |
+| --- | --- |
+| Frequency, mode, and the filter (FIL1 / FIL2 / FIL3) | At once with CI-V Transceive ON; within about a second if it is OFF |
+| Split on or off, and the other VFO's frequency | Within about a second |
+| Meters (S, power, SWR, ALC, voltage, current) | Twice a second |
+| Knobs and switches: AF, RF gain, squelch, PBT 1 / 2, notch, filter width, power, mic gain, NB, NR, preamp, AGC, attenuator and the rest | Within about five seconds (they are read a few at a time so the meters and the waterfall never slow down) |
+| The scope's Center / Fixed setting and span | About once a second |
+| Radio Menu settings | When you open the Radio Menu window, and when you click its Refresh button |
+
+While you are turning a knob in the program, the program does not read that knob back for a moment (about one and a half seconds), so it never jumps back under your mouse.
+
+> **VFO A or B.** — None of the three radios lets a program ask which VFO, A or B, is selected; Icom's command lists have no such question. So the program knows which VFO is selected only when you chose it in the program. If you press A/B on the radio itself, the frequency on screen still follows, but the program can't tell which letter it is.
 
 
 ## Reading the Status Line
@@ -888,7 +906,7 @@ FT8 is a very popular weak-signal digital mode. Getting the radio ready for it n
 
 ## Watching the Radio Tune Itself
 
-If someone (or something — a scheduled action, a click on a DX spot) changes the frequency, the big display follows along, because the radio continuously reports its state back to the program. Turning the front-panel dial updates the screen the same way. This is the 'CI-V Transceive' feature doing its job; if the screen ever stops following the dial, that radio setting has been turned off (see the Getting Connected chapter).
+If someone (or something — a scheduled action, a click on a DX spot) changes the frequency, the big display follows along, because the radio continuously reports its state back to the program. Turning the front-panel dial updates the screen the same way. This is the 'CI-V Transceive' feature doing its job. If that radio setting is turned off, the program still asks the radio for its frequency once a second, so the screen catches up within about a second (see the Getting Connected chapter).
 
 
 ## Troubleshooting
@@ -897,7 +915,7 @@ If someone (or something — a scheduled action, a click on a DX spot) changes t
 - **"The radio won't go to a frequency I typed."** The radio only tunes within the bands it's built for; a frequency outside its range, or outside a band it can transmit on, may be refused or show as receive-only on the radio itself.
 - **"A mode button didn't seem to change anything."** Watch the blue mode line under the frequency — it should change. On some bands the radio may constrain which modes are sensible.
 - **"FT8 Setup didn't decode anything."** FT8 Setup only prepares the radio; you still need WSJT-X running to decode. Confirm the mode line now reads a USB-Data mode and that WSJT-X is set to the same radio.
-- **"The display won't follow my dial."** Turn on 'CI-V Transceive' at the radio (Installation Guide). Setting frequency from the program still works regardless.
+- **"The display is slow to follow my dial."** Turn on 'CI-V Transceive' at the radio (Installation Guide). Without it the program checks once a second instead of at once. Setting frequency from the program works either way.
 - **"I typed a frequency and it went to the wrong place (or was refused)."** Remember a number with a decimal point is read as megahertz (`14.074`), while a plain whole number is tried as hertz, then kilohertz, then megahertz. Don't use commas. If the frequency is outside the selected radio's range it's refused with a message rather than tuned. When in doubt, click a band button or the waterfall instead.
 - **"The mode keeps changing back when I switch bands."** Some radios remember a preferred mode per band and apply it when you change frequency across a band edge; set the mode again after you land, and it will stick while you stay on that band.
 

@@ -101,6 +101,9 @@ public class RadioControlsTransceiverTests
         var tx = new Transceiver(transport, RadioModel.IC7300);
         await tx.ConnectAsync();
 
+        // These replies come straight after the program's own change; switch the
+        // read-back hold-off off so the reply is applied at once (StateSyncTests covers it).
+        tx.ReadbackHoldOff = TimeSpan.Zero;
         await tx.SetAttenuatorAsync(true);
         // FE FE 94 E0 11 20 FD
         Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x11, 0x20, 0xFD },
@@ -402,6 +405,7 @@ public class RadioControlsTransceiverTests
         await tx.SetFunctionAsync(CivCommands.FuncManualNotchWidth, CivCommands.NotchWidthNarrow);
         Assert.Equal(new byte[] { 0xFE, 0xFE, 0x94, 0xE0, 0x16, 0x57, 0x02, 0xFD }, transport.WrittenFrames.Last());
 
+        tx.ReadbackHoldOff = TimeSpan.Zero; // reply straight after our own set (see StateSyncTests)
         // Read-back frame (16 57 reply) updates state via FunctionChanged.
         (byte Sub, int Value)? fired = null;
         tx.FunctionChanged += (_, e) => { if (e.Sub == CivCommands.FuncManualNotchWidth) fired = e; };

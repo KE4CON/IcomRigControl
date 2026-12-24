@@ -654,13 +654,16 @@ public partial class RadioPanelViewModel : ViewModelBase
 
             if (IsConnected)
             {
-                await _transceiver.SetFrequencyAsync(14_074_000);
+                // Pick up where the radio already is; never retune it on connect.
+                await _transceiver.RefreshFrequencyAndModeAsync();
                 _transceiver.StartPolling(TimeSpan.FromMilliseconds(500));
                 await _transceiver.StartScopeAsync(TimeSpan.FromMilliseconds(300));
                 UpdateAxisLabels();
                 // Read the radio's current control state so the panel sliders/toggles
                 // show where the rig actually is, not their defaults.
                 await _transceiver.RefreshControlsAsync();
+                // Keep reading the radio's settings so changes made on the radio show here.
+                _transceiver.StartStateSync();
             }
         }
         catch (Exception ex)
@@ -770,6 +773,9 @@ public partial class RadioPanelViewModel : ViewModelBase
                 await _transceiver.ReadFilterWidthAsync();
             });
         SteppedControls.Add(filter);
+        // FIL1/2/3 chosen on the radio arrives with the mode reply.
+        _transceiver.FilterNumberChanged += (_, n) =>
+            Dispatcher.UIThread.Post(() => filter.SetFromValue((byte)n));
 
         // CW break-in (16 47): OFF / Semi / Full.
         var breakIn = new SteppedControlViewModel("BK-IN", CivCommands.FuncBreakIn,

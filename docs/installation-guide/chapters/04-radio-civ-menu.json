@@ -53,7 +53,7 @@
     {"p": "Set this to **`OFF`** (the factory default). When it is ON, the radio repeats every command back to the computer, which is unnecessary here. IcomRigControl is built to ignore those echoes if they occur, so ON will still work — but `OFF` is the clean choice."},
 
     {"h2": "CI-V Transceive"},
-    {"p": "Set this to **`ON`** (the factory default). With Transceive ON, the radio automatically tells the computer whenever you turn the dial or change mode on the front panel, so the app's display follows what you do at the radio. Turn it OFF only if you have a specific reason."},
+    {"p": "Set this to **`ON`** (the factory default). With Transceive ON, the radio automatically tells the computer whenever you turn the dial or change mode on the front panel, so the app's display follows what you do at the radio at once. (With it OFF the app still checks once a second, so it catches up, just not instantly.) Turn it OFF only if you have a specific reason."},
 
     {"h2": "CI-V USB Port (IC-7300 / IC-7300MK2 only)"},
     {"p": "Set this to **`Unlink from [REMOTE]`** (the default). This keeps the USB control port independent of the round [REMOTE] jack on the back, which is what you want when controlling over USB."},

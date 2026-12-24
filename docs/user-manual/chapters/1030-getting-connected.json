@@ -66,7 +66,24 @@
       "On the dashboard, type a nearby frequency into the box in hertz (for example `14074000`) and click **Set Freq**. The radio should jump to it. That confirms program → radio.",
       "If both work, you have full two-way control and you're ready to operate."
     ]},
-    {"callout": {"kind": "note", "label": "If the dial doesn't move the screen.", "text": "If setting a frequency works but turning the dial doesn't update the screen, the radio's 'CI-V Transceive' menu setting is off. Turn it on at the radio (the Installation Guide's radio-menu chapter covers it). Everything else still works; you just won't see front-panel tuning reflected."}},
+    {"callout": {"kind": "note", "label": "If the dial is slow to move the screen.", "text": "With the radio's 'CI-V Transceive' menu setting ON (the factory setting), the screen follows the dial at once. If it is OFF, the program still asks the radio for its frequency and mode once a second, so the screen catches up within about a second. Turn Transceive back on at the radio for instant updates (the Installation Guide's radio-menu chapter covers it)."}},
+
+    {"h1": "The Program and the Radio Stay in Step"},
+    {"p": "When you connect, IcomRigControl reads where the radio already is (frequency, mode, and every knob and switch it shows) and does not retune the radio. While it stays connected, it keeps checking, so a change you make on the radio's own front panel shows in the program, and a change you make in the program goes to the radio at once."},
+    {"table": {
+      "headers": ["What", "How quickly a change on the radio shows here"],
+      "widths": [2.6, 3.4],
+      "rows": [
+        ["Frequency, mode, and the filter (FIL1 / FIL2 / FIL3)", "At once with CI-V Transceive ON; within about a second if it is OFF"],
+        ["Split on or off, and the other VFO's frequency", "Within about a second"],
+        ["Meters (S, power, SWR, ALC, voltage, current)", "Twice a second"],
+        ["Knobs and switches: AF, RF gain, squelch, PBT 1 / 2, notch, filter width, power, mic gain, NB, NR, preamp, AGC, attenuator and the rest", "Within about five seconds (they are read a few at a time so the meters and the waterfall never slow down)"],
+        ["The scope's Center / Fixed setting and span", "About once a second"],
+        ["Radio Menu settings", "When you open the Radio Menu window, and when you click its Refresh button"]
+      ]
+    }},
+    {"p": "While you are turning a knob in the program, the program does not read that knob back for a moment (about one and a half seconds), so it never jumps back under your mouse."},
+    {"callout": {"kind": "note", "label": "VFO A or B.", "text": "None of the three radios lets a program ask which VFO, A or B, is selected; Icom's command lists have no such question. So the program knows which VFO is selected only when you chose it in the program. If you press A/B on the radio itself, the frequency on screen still follows, but the program can't tell which letter it is."}},
 
     {"h1": "Reading the Status Line"},
     {"p": "A single line of gray text near the top of the dashboard is your connection narrator — it reports what the program just did, including the result of connecting. Glance at it whenever you want to know the current state:"},

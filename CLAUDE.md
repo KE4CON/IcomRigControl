@@ -567,6 +567,8 @@ Each is stated in full in its BUILD_HISTORY.md entry; this list exists so none i
   and the IC-7300's 1E layout (taken from the two references; its manual p.19-8 not read).
 - Filter width (1A 03, 2026-12-21): grounded on the IC-705 CI-V Reference p.19 only; the IC-7300 / MK2 tables (same
   command and ranges) come from Hamlib and wfview (community) until checked against their own references and radios.
+- State sync (2026-12-24): that the once-a-second 03/04/0F/25 01 reads and the 10-per-second knob slice leave the meters and
+  waterfall smooth on each radio over USB and the network; that the IC-7300 / MK2 answer the 0F split read.
 - Console sections (2026-12-24): how many Hz one PBT 1 / PBT 2 / notch step moves on each radio (not in the CI-V
   references), so the readouts can show Hz instead of "left/right n"; that the filter picture moves the same way as
   the radio's own FILTER screen; RF power's "≈ W" against the PO meter (assumes 0-100 % maps linearly to watts).

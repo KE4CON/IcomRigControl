@@ -207,6 +207,43 @@ public class CivFrameBuilder
     public byte[] SwitchToMemoryMode() =>
         Build(CivCommands.SelectMemory);
 
+    /// Select an IC-705 memory group (command 08 A0 + 2-byte BCD 0000-0100; 0100 = call channels).
+    public byte[] SelectMemoryGroup(int group)
+    {
+        group = Math.Clamp(group, 0, 100);
+        return Build(CivCommands.SelectMemory, CivCommands.MemoryGroupSub,
+            new[] { BcdCodec.EncodeBcdByte(group / 100), BcdCodec.EncodeBcdByte(group % 100) });
+    }
+
+    /// Select a programmed-scan edge channel, P1 or P2 (command 08 01 00 / 08 01 01; IC-7300 family).
+    public byte[] SelectScanEdgeChannel(int p) =>
+        Build(CivCommands.SelectMemory, CivCommands.MemoryScanEdgeSub, new[] { p == 2 ? (byte)0x01 : (byte)0x00 });
+
+    /// Store what the radio shows into the selected memory channel (command 09).
+    public byte[] WriteMemory() => Build(CivCommands.StoreToMemory);
+
+    /// Copy the selected memory channel to the VFO (command 0A).
+    public byte[] MemoryToVfo() => Build(CivCommands.CopyMemToVfo);
+
+    /// Clear the selected memory channel (command 0B). P1 and P2 cannot be cleared.
+    public byte[] ClearMemory() => Build(CivCommands.ClearMemory);
+
+    /// Start one scan type (command 0E 01 / 02 / 03 / 12 / 13 / 22 / 23 / 24).
+    public byte[] StartScan(byte scanSub) => Build(CivCommands.ScanControl, scanSub);
+
+    /// Make the selected memory channel a select channel: 0 = none (0E B0), 1-3 = SEL1-SEL3 (0E B1 0n).
+    public byte[] SetSelectChannel(int sel) => sel <= 0
+        ? Build(CivCommands.ScanControl, CivCommands.ScanSelectRelease)
+        : Build(CivCommands.ScanControl, CivCommands.ScanSelectSet, new[] { (byte)Math.Min(sel, 3) });
+
+    /// Which select channels a select memory scan covers: 0 = ALL, 1-3 = SEL1-SEL3 (0E B2).
+    public byte[] SetSelectScanGroup(int group) =>
+        Build(CivCommands.ScanControl, CivCommands.ScanSelectGroup, new[] { (byte)Math.Clamp(group, 0, 3) });
+
+    /// Scan resume on (0E D3) or off (0E D0).
+    public byte[] SetScanResume(bool on) =>
+        Build(CivCommands.ScanControl, on ? CivCommands.ScanResumeOn : CivCommands.ScanResumeOff);
+
     /// Read the currently selected memory channel's full content (command 1Ah 00h).
     public byte[] ReadMemoryContent() =>
         Build(CivCommands.MemorySetMenu, 0x00);

@@ -182,7 +182,7 @@
 
     {"p": "The **SCAN** row in the VFO head has two buttons, **Scan** and **Stop**, that mirror the radio's own scan keys. Scanning tells the radio to step through frequencies (or through your saved memory channels) on its own, looking for activity, so you don't have to turn the dial by hand hunting for a signal."},
 
-    {"p": "**Scan** starts the right kind of scan for how the radio is set right now:"},
+    {"p": "**Scan** starts the scan chosen in the **scan type** box on the line under it. The first choice, **Programmed / memory**, starts the right kind of scan for how the radio is set right now:"},
 
     {"table": {"headers": ["If the radio is in…", "Scan does this"], "widths": [2.2, 4.2], "rows": [["VFO mode (tuning a frequency)", "A **programmed scan** — it sweeps across a frequency range and pauses when it hears a signal."], ["Memory mode (on a saved channel)", "A **memory scan** — it steps through your stored memory channels one after another."]]}},
 
@@ -192,7 +192,22 @@
 
     {"callout": {"kind": "note", "label": "Scanning never transmits.", "text": "Scanning only listens, so it is always allowed — it works even when Receive-Only (TX inhibit) is on, and it never keys the radio. If a scan does not start, make sure you are connected to the radio; and remember a programmed scan needs scan edges set on the radio, while a memory scan needs at least a couple of saved memory channels."}},
 
-    {"callout": {"kind": "note", "label": "More scan types live on the radio.", "text": "You now have the everyday **Scan/Stop** pair and the **∂F scan** here, all working the same on all three radios. The radio also offers a few finer types (fine scan, select-memory and mode-select scans) that you can start from its own keys; those are a planned future addition here."}},
+    {"p": "The scan type box offers every scan the radio's CI-V (Computer Interface V, Icom's remote-control language) reference lists for your model:"},
+
+    {"table": {"headers": ["Scan type", "What it does"], "widths": [2.0, 4.4], "rows": [["Programmed / memory", "The everyday scan described above: a programmed scan in VFO mode, a memory scan in Memory mode."], ["Programmed", "Sweeps between the scan edges you set on the radio, pausing on signals."], ["Fine programmed", "The same, but it slows down to a fine step when it finds a signal, so it stops closer to it."], ["∂F / Fine ∂F", "Sweeps the span in the ∂F box around your frequency; the fine type slows down on signals."], ["Memory", "Steps through every stored memory channel."], ["Select memory", "Steps only through memory channels you marked as select channels (see below)."], ["Mode select (IC-705 only)", "Steps through memory channels that are in the same mode as the one you are on."]]}},
+
+    {"p": "Two more buttons sit on the same line. **Resume** (ON / OFF) decides what the scan does when it finds a signal: with ON it pauses and then carries on, with OFF it stops there. **SEL scan** (ALL, SEL1, SEL2, SEL3) decides which select channels a **Select memory** scan covers. The radio cannot report either setting back, so after you connect they show what you last sent."},
+
+    {"h2": "Working with memory channels"},
+
+    {"p": "The **MEMORY** line under the scan line works the radio's memory channels directly, the same as its own memory keys:"},
+
+    {"table": {"headers": ["Control", "What it does"], "widths": [2.0, 4.4], "rows": [["Channel box and **Go**", "Type a channel number (00-99 on the IC-705, 1-99 on the IC-7300 and IC-7300MK2) and click **Go**. The radio switches to Memory mode on that channel."], ["**P1** / **P2** (IC-7300 and IC-7300MK2)", "Go to the scan edge channels P1 and P2 that set where a programmed scan starts and stops."], ["Group box and **Group** (IC-705 only)", "Go to one of the IC-705's memory groups, 0-99. Type 100 for the call channels."], ["**M→VFO**", "Copies the selected memory channel into the VFO, so you can tune away from it."], ["**Write**", "Stores what the radio shows now (frequency, mode and so on) into the selected memory channel."], ["**Clear**", "Empties the selected memory channel. P1 and P2 cannot be cleared."], ["**not SEL / SEL1 / SEL2 / SEL3**", "Marks the selected memory channel as a select channel (or not), for the Select memory scan."]]}},
+
+    {"callout": {"kind": "warning", "label": "Write and Clear ask twice.", "text": "Write replaces whatever was stored in the channel, and Clear erases it; neither can be undone. So the first click only changes the button to **Sure? Click again**; click it again within four seconds to go ahead. If you are about to change channels you care about, save a copy first with **TOOLS & SETUP → Memory Editor**."}},
+
+    {"callout": {"kind": "note", "label": "Waiting on real radios.", "text": "These scan and memory commands are taken byte for byte from Icom's CI-V references for each radio, but they have not yet been tried on a real radio. If one does not do what this section says, please report it."}},
+
 
     {"h1": "Duplex: Working FM Repeaters (Simplex / DUP− / DUP+) — IC-705"},
 

@@ -78,6 +78,8 @@ meter that looks wrong, write the **raw count vs. what it should be** so we can 
 - [ ] **Radio's own scope settings (group 2)** — on each radio, click each button after **Radio** in the scope strip and check the radio's scope menu follows: Radio hold (picture freezes), Speed FAST/MID/SLOW, Center type, VBW NAR/WIDE, Scope in TX (705, MK2), Marker (MK2). Then change each on the radio; the button follows after reconnect or within the next refresh. ✎
 - [ ] **MK2 Scroll** — on the IC-7300MK2, Scroll on in Center mode gives SCROLL-C, in Fixed mode SCROLL-F; the axis stays correct. ✎
 - [ ] **IC-7300 Scope in TX** — check whether the original IC-7300 answers `27 1B` (it is left off there until confirmed). ✎
+- [ ] **Scan types (group 3)** — with scan edges set, pick each scan type in the scan type box and click **Scan**; the radio starts that scan (programmed, fine programmed, ∂F, fine ∂F, memory, select memory, and mode select on the 705). **Resume** OFF stops on a signal, ON carries on. **SEL scan** SEL1 covers only SEL1 channels. ✎
+- [ ] **Memory line (group 3)** — first save the memories with the Memory Editor. Go to channel 5, then P1/P2 (7300, MK2) or group 1 and 100 (705). **M→VFO** copies the channel to the VFO. **Write** once shows "Sure? Click again" and does nothing; twice stores into the channel. **Clear** the same. The select-channel button marks the channel SEL1-3 on the radio. Restore the memories afterward. ✎
 
 ## 5. Radio control panel (the collapsible drawer)
 

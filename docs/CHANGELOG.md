@@ -6,6 +6,10 @@ in, so it can always be traced back in the git history.
 
 ---
 
+## 2026-12-24
+
+- **Memory channels and every scan type (full-control pass, group 3).** The scan line, in both the Classic drawer and the Console's More controls, now has a **scan type** box with every scan Icom lists for the radio (programmed, fine programmed, ∂F, fine ∂F, memory, select memory, and mode select on the IC-705), a **Resume** ON/OFF button and a **SEL scan** button (ALL, SEL1-3). A new **MEMORY** line goes to a channel by number, to P1/P2 (IC-7300 and IC-7300MK2) or to a memory group (IC-705), copies a channel to the VFO, marks it as a select channel, and **Writes** or **Clears** it. Write and Clear change the radio's memory, so each needs a second click within four seconds. Built from Icom's command references and the IC-7300 manual. Not yet tried on a real radio.
+
 ## 2026-12-23
 
 - **The radio's own scope settings (full-control pass, group 2).** The scope strip, in both the Classic and Console layouts, now has buttons for the settings in the radio's own scope menu: **Radio hold**, sweep **Speed** (FAST / MID / SLOW), **Center type**, **VBW** (narrow or wide), **Scope in TX** (IC-705 and IC-7300MK2), and on the IC-7300MK2 the **Marker** position and a **Scroll** button for the SCROLL-C and SCROLL-F modes. Each button follows the radio if you change the setting there. Built from Icom's command references for the IC-705 and IC-7300MK2. Not yet tried on a real radio. (PR #199)

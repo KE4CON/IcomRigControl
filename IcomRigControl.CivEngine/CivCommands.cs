@@ -75,6 +75,24 @@ public static class CivCommands
     // 0E Ax (x=1..7): select the ∂F scan span. Grounded on the IC-705/IC-7300 CI-V refs
     // (identical): A1 ±5 kHz, A2 ±10 kHz, A3 ±20 kHz, A4 ±50 kHz, A5 ±100 kHz, A6 ±500 kHz, A7 ±1 MHz.
     public const byte ScanDeltaFSpanBase = 0xA0;
+    // Group 3 of the full-control pass: the rest of the scan set. IC-705 CI-V reference p.3,
+    // IC-7300MK2 reference p.4-5, IC-7300 full manual command table (§19). Identical on all
+    // three except 0E 24 (Mode Select scan), which only the IC-705 lists.
+    public const byte ScanProgrammed     = 0x02; // 0E 02: programmed scan
+    public const byte ScanFineProgrammed = 0x12; // 0E 12: fine programmed scan
+    public const byte ScanFineDeltaF     = 0x13; // 0E 13: fine ∂F scan
+    public const byte ScanMemory         = 0x22; // 0E 22: memory scan
+    public const byte ScanSelectMemory   = 0x23; // 0E 23: select memory scan
+    public const byte ScanModeSelect     = 0x24; // 0E 24: mode select scan (IC-705 only)
+    public const byte ScanSelectRelease  = 0xB0; // 0E B0: this channel is not a select channel
+    public const byte ScanSelectSet      = 0xB1; // 0E B1 [01-03]: make it a select channel (SEL1-3)
+    public const byte ScanSelectGroup    = 0xB2; // 0E B2 00-03: scan ALL / SEL1 / SEL2 / SEL3
+    public const byte ScanResumeOff      = 0xD0; // 0E D0: scan resume OFF
+    public const byte ScanResumeOn       = 0xD3; // 0E D3: scan resume ON (close & delay)
+    // Command 08 extras: 08 A0 0000-0100 selects a memory group (IC-705: 00-99, 0100 = call
+    // channels); 08 01 00 / 01 01 select the scan edge channels P1 / P2 (IC-7300, IC-7300MK2).
+    public const byte MemoryGroupSub     = 0xA0;
+    public const byte MemoryScanEdgeSub  = 0x01;
     // Command 14 (level set/read) sub-commands. All carry a 2-byte BCD value
     // 0000-0255. Verified against the official IC-705 CI-V Reference Guide (the
     // level-settings command table), not assumed — see the grounded inventory.

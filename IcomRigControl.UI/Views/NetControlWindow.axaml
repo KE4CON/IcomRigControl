@@ -95,6 +95,9 @@
                     <Button Content="Go to net" Command="{Binding GoToNetCommand}"
                             ToolTip.Tip="Tunes the radio to the picked net. It only tunes: nothing is transmitted."
                             Background="{DynamicResource ThemeAccent}" Foreground="{DynamicResource ThemeText}" Padding="12,6" FontWeight="Bold"/>
+                    <Button Content="Read the net script" Click="OnReadScriptClick"
+                            ToolTip.Tip="Opens the net's script in large print, one step at a time. Words to read on the air only: nothing is transmitted."
+                            Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="12,6"/>
                 </StackPanel>
                 <TextBlock Text="{Binding ActiveSetupInfo}" IsVisible="{Binding ActiveSetupInfo, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
                            Foreground="{DynamicResource ThemeSubtext}" FontSize="12" TextWrapping="Wrap"/>
@@ -134,6 +137,16 @@
                             <Button Content="Delete" Command="{Binding DeleteSetupCommand}" Classes="small"
                                     ToolTip.Tip="Removes the picked saved net. Nets you have run stay in Past nets."/>
                         </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock Text="Net script" Foreground="{DynamicResource ThemeSubtext}" FontSize="12" VerticalAlignment="Center"/>
+                            <Button Content="Use the sample script" Command="{Binding UseSampleScriptCommand}" Classes="small"
+                                    ToolTip.Tip="Puts a sample directed-net script in the box (only when the box is empty)"/>
+                        </StackPanel>
+                        <TextBox Text="{Binding SetupScript}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="70" MaxHeight="160" Width="640"
+                                 HorizontalAlignment="Left"
+                                 PlaceholderText="What you read on the air, in steps. Leave a blank line between steps."/>
+                        <TextBlock Text="{Binding ScriptFillInHelp}" Foreground="{DynamicResource ThemeSubtext}" FontSize="11"
+                                   TextWrapping="Wrap" MaxWidth="640" HorizontalAlignment="Left"/>
                         <TextBlock Foreground="{DynamicResource ThemeSubtext}" FontSize="11" TextWrapping="Wrap"
                                    Text="Pick a saved net to load it here, change it, and save it again under the same name to update it. Go to net only tunes the radio; it never transmits."/>
                     </StackPanel>
@@ -146,7 +159,7 @@
                         <TextBlock Text="Closing" Foreground="{DynamicResource ThemeSubtext}" FontSize="12"/>
                         <TextBox Text="{Binding Closing}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="48"
                                  PlaceholderText="What the NCO reads to close the net."/>
-                        <TextBlock Text="Click “Save net details” to keep these scripts for next time."
+                        <TextBlock Text="Click “Save net details” to keep these scripts for next time. Read the net script shows them in large print when the saved net has no script of its own."
                                    Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                     </StackPanel>
                 </Expander>

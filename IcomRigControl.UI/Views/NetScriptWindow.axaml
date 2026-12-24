@@ -1,0 +1,58 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:IcomRigControl.UI.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="560"
+        x:Class="IcomRigControl.UI.Views.NetScriptWindow"
+        x:DataType="vm:NetScriptReaderViewModel"
+        Title="{Binding Title, StringFormat='Net script: {0}'}"
+        Width="900" Height="560"
+        Background="{DynamicResource ThemeBg}">
+
+    <Window.Styles>
+        <Style Selector="Button.small">
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Background" Value="{DynamicResource ThemeButton}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeText}"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid RowDefinitions="Auto,*,Auto,Auto" Margin="16">
+        <!-- Where you are in the script, and the text size -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,10">
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                <TextBlock Text="{Binding Title}" Foreground="{DynamicResource ThemeText}" FontWeight="Bold" FontSize="16"/>
+                <TextBlock Text="{Binding StepLabel}" Foreground="{DynamicResource ThemeSubtext}" FontSize="16"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
+                <Button Content="A−" Command="{Binding SmallerCommand}" Classes="small" ToolTip.Tip="Smaller text"/>
+                <Button Content="A+" Command="{Binding BiggerCommand}" Classes="small" ToolTip.Tip="Bigger text"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- The step, in large print -->
+        <Border Grid.Row="1" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="20">
+            <ScrollViewer>
+                <SelectableTextBlock Text="{Binding StepText}" FontSize="{Binding TextSize}" TextWrapping="Wrap"
+                                     Foreground="{DynamicResource ThemeText}" LineHeight="NaN"/>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Back / Next -->
+        <Grid Grid.Row="2" ColumnDefinitions="Auto,*,Auto" Margin="0,12,0,0">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Content="◀ Back" Command="{Binding BackCommand}" Classes="small" FontSize="16"
+                        ToolTip.Tip="The step before (or press the left arrow key)"/>
+                <Button Content="Start over" Command="{Binding StartOverCommand}" Classes="small"
+                        ToolTip.Tip="Goes back to the first step"/>
+            </StackPanel>
+            <Button Grid.Column="2" Content="{Binding NextLabel}" Command="{Binding NextCommand}" FontSize="16" FontWeight="Bold"
+                    Padding="24,8" Background="{DynamicResource ThemeAccent}" Foreground="{DynamicResource ThemeText}"
+                    ToolTip.Tip="The next step (or press the right arrow key or the space bar)"/>
+        </Grid>
+
+        <TextBlock Grid.Row="3" Margin="0,10,0,0" Foreground="{DynamicResource ThemeSubtext}" FontSize="11" TextWrapping="Wrap"
+                   Text="These are words for you to read on the air. This window never transmits and never changes the radio. The times and the check-in count are filled in fresh as each step is shown."/>
+    </Grid>
+</Window>

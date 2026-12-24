@@ -8680,7 +8680,7 @@ The next chapter covers Net Control — running a directed net, taking check-ins
 
 *Run a directed net from one window — take check-ins, track who has priority traffic, call stations in turn, and hand the whole net over as a finished ICS form.*
 
-> **In a nutshell** — Open **Net Control** from the **NET LOGGING** menu. Type the net's name and your callsign at the top and click **Save net details**. As each station calls in, type their callsign and click **Add check-in** — a station from an earlier net fills in their name and location by themselves, and you can fix those details or add notes in **NET LOGGING → Station address book**. Every check-in is saved to your computer the moment you add it, so if the program closes unexpectedly, the net comes back when you open the window again. Use each row's **Status** and **Role** menus to mark a station short time, checked out or not heard, or as a relay or logger, and **Mark called** when you've acknowledged them on the air. Pick **Calling order** in **List by** to see who to call next. When the net ends, click **Log all to QSO log**, then save the net as a report, an ADIF file or an ICS 309, and **Close net and start a new one** to keep it in **Past nets**. Save the nets you run often under **Saved nets**, and **Go to net** puts the radio on one (it only tunes). To run a second net at the same time, use **NET LOGGING → Start another net (new window)**. This window never transmits — you still talk on the radio yourself.
+> **In a nutshell** — Open **Net Control** from the **NET LOGGING** menu. Type the net's name and your callsign at the top and click **Save net details**. As each station calls in, type their callsign and click **Add check-in** — a station from an earlier net fills in their name and location by themselves, and you can fix those details or add notes in **NET LOGGING → Station address book**. Every check-in is saved to your computer the moment you add it, so if the program closes unexpectedly, the net comes back when you open the window again. Use each row's **Status** and **Role** menus to mark a station short time, checked out or not heard, or as a relay or logger, and **Mark called** when you've acknowledged them on the air. Pick **Calling order** in **List by** to see who to call next. When the net ends, click **Log all to QSO log**, then save the net as a report, an ADIF file or an ICS 309, and **Close net and start a new one** to keep it in **Past nets**. Save the nets you run often under **Saved nets**, and **Go to net** puts the radio on one (it only tunes). Give a saved net its own script and click **Read the net script** to read it in large print, one step at a time. To run a second net at the same time, use **NET LOGGING → Start another net (new window)**. This window never transmits — you still talk on the radio yourself.
 
 
 ## What Net Control Is
@@ -8728,7 +8728,8 @@ To save a net:
 4. Pick the **mode**, and a filter (**FIL1**, **FIL2** or **FIL3**) or **Leave as is**.
 5. IC-705 repeater nets only: pick **DUP− (transmit below)** or **DUP+ (transmit above)**, type the offset in MHz (**0.600** is usual on 2 meters, **5** on 70 centimeters), then pick **TONE (send a tone)** or **TSQL (tone squelch)** and the repeater's tone. Leave **Simplex** and **No tone** for a net that isn't on a repeater.
 6. Optionally type when the net meets (for example `Tuesdays 2000 local`) and a note.
-7. Click **Save as a saved net**. The status line says **Saved the net …** — the radio is not changed when you save.
+7. Optionally type the words you read on the air in **Net script**, with a blank line between steps, or click **Use the sample script** to start from a sample (see **The Net Script on Screen** below).
+8. Click **Save as a saved net**. The status line says **Saved the net …** — the radio is not changed when you save.
 
 To use it, pick the net in **Saved nets** and click **Go to net**. The radio goes to the net's frequency and mode, then its filter, and on the IC-705 in FM its duplex, offset and tone. If this window has no check-ins yet, the net name and NCO call fill in from the saved net. The line under the picker then says which net you are on.
 
@@ -8743,9 +8744,49 @@ To change a saved net, pick it — its settings load into the form — change wh
 > **Not yet checked on a real radio.** — The commands **Go to net** sends are written from Icom's own CI-V (Icom's computer-control system) reference and tested in the program, but the repeater duplex, offset and tone have not yet been checked on a real IC-705. Until they are, listen for the repeater and check the radio's display the first time you use a saved repeater net.
 
 
-## Preamble and Closing Scripts
+## The Net Script on Screen
 
-Click the **Preamble & closing scripts (read on air)** heading to expand two text boxes. A **preamble** is the announcement the NCO reads to open a net ("This is the Tuesday Night ARES Net. My name is … Is there any emergency or priority traffic? …"), and the **closing** is what you read to end it. Paste or type your net's scripts here so you can read them straight off the screen instead of hunting for a printed copy. Click **Save net details** to keep them for next time. These are for your eyes only — they are not transmitted and are not part of the exported report.
+A net goes better when the NCO reads the same words every week instead of working from memory. The window can show your net's script in large print, one step at a time, so you can read it straight off the screen. It works the same on all three radios. A script is only words for you to read: it is never transmitted, and opening it never changes the radio.
+
+Each saved net can have its own script. To write one:
+
+1. Pick the net in **Saved nets**, then click the **Save or change a saved net** heading to open the form.
+2. Type your script in the **Net script** box. Leave a blank line between steps: each step is one part of the net, such as the opening, the call for emergency traffic, the check-ins and the closing. A line with only three dashes (`---`) also starts a new step.
+3. If you'd like a starting point, click **Use the sample script** while the box is empty. It puts in a sample directed-net script that you can change to suit your net.
+4. Click **Save as a saved net** to keep the script with the net.
+
+To read it, click **Read the net script** (beside **Go to net**). A window titled **Net script** opens with the first step in large print and **Step 1 of …** at the top.
+
+![The Net Script window: the net's name and Step 1 of 7 at the top with the A− and A+ text-size buttons; the first step of the sample script in large print, with the net name, call, frequency, date and times filled in; and Back, Start over and Next along the bottom.](images/8090-net-control_03.png)
+
+| Control | What it does |
+| --- | --- |
+| **Next ▶** | Shows the next step. The right arrow key, the space bar and Page Down do the same. On the last step it reads **End of script**. |
+| **◀ Back** | Shows the step before. The left arrow key and Page Up do the same. |
+| **Start over** | Goes back to the first step. |
+| **A−** and **A+** | Make the text smaller or bigger, so you can read it from your operating chair. |
+
+You can type **fill-ins** in a script. When a step is shown, each fill-in is replaced with the real value, so the same script works every week. Type them with the curly brackets, in capital or small letters:
+
+| Fill-in | Becomes |
+| --- | --- |
+| `{NET}` | The net's name, from **Net name** at the top. |
+| `{NCS}` | The **Net Control Station (NCS)** call, from **NCO call** at the top. |
+| `{DATE}` | Today's date, for example **Thursday, December 24, 2026**. |
+| `{LOCAL}` | The time on your computer's clock, for example **8:02 PM**. |
+| `{UTC}` | The time in **Coordinated Universal Time (UTC)**, for example **0102 UTC**. |
+| `{FREQ}` | The net's frequency, for example **3.923.000 MHz**. |
+| `{MODE}` | The net's mode, for example **LSB**. |
+| `{COUNT}` | How many stations have checked in so far, handy for the closing. |
+
+The times and the count are filled in again each time you move to a step, and every few seconds while a step is showing, so they are always current. If a value isn't known yet (for example no net name has been typed), the window shows a reminder such as **[net name]** instead, so you never read out a raw fill-in.
+
+> **Which script is shown.** — **Read the net script** shows the script of the saved net you last sent the radio to with **Go to net**, or else the one picked in **Saved nets**. If that net has no script of its own, it shows your **preamble** and **closing** instead (below), as steps. If there is nothing to show, the status line says so.
+
+
+### Preamble and closing
+
+Click the **Preamble & closing scripts (read on air)** heading to expand two text boxes. A **preamble** is the announcement the NCO reads to open a net ("This is the Tuesday Night ARES Net. My name is … Is there any emergency or priority traffic? …"), and the **closing** is what you read to end it. Paste or type them here and click **Save net details** to keep them for next time. They are used by every net that has no script of its own, and **Read the net script** shows them in large print, with fill-ins, just like a saved net's script. These are for your eyes only: they are not transmitted and are not part of the exported report.
 
 
 ## Taking a Check-In
@@ -8973,6 +9014,10 @@ If the program closes unexpectedly while several nets are running, click **NET L
 - **"Start another net says six nets are already open."** Close a net you've finished (**Close net and start a new one**, then close its window), and try again.
 - **"I closed a window by mistake while its net was running."** Nothing is lost. Click **NET LOGGING → Net Control (run a net)** and the net comes back in its own window.
 - **"It says that net is already open in another Net Control window."** You picked a past net that one of your other windows is showing. Use that window, or close the net there first.
+- **"Read the net script says there is no script."** The saved net you're on has no script, and the preamble and closing are empty. Type a script in the saved net's **Net script** box (or click **Use the sample script**) and click **Save as a saved net**.
+- **"The script shows the wrong net's words."** It shows the net you last went to with **Go to net**. Pick the net you want and click **Go to net**, then **Read the net script** again.
+- **"I see {WEATHER} in my script."** Only the fill-ins in the table above are replaced. Check the spelling, and use curly brackets `{ }`, not round or square ones.
+- **"The time on the script is wrong."** **{LOCAL}** uses your computer's clock and time zone. Fix the clock in your computer's settings; **{UTC}** follows from it.
 
 The next chapter covers the Radiogram window — composing and logging formal National Traffic System messages.
 

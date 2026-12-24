@@ -460,7 +460,10 @@ Headline of every entry in the history, in its original order:
   LoadStationEdits, .bak, damaged file set aside); NetLog.BuildRegulars applies them LAST and WHOLE (a blanked box stays blank),
   so they win over past nets and members.json; attendance and last seen still come from the nets; past nets are never
   rewritten. A save refreshes every open Net Control window (ReloadStations); the fill-in hint carries the station's note.
-  8 tests. Remaining parts (plan doc, 2026-12-24): (5) step-by-step net script, (6) optional extras. 44Net Connect sharing is a future idea only.
+  8 tests. Net script DONE: NetSetup.Script (defaulted, so part-4 files load), Services `NetScript` (Split on a blank line or
+  ---, Fill-ins {NET} {NCS} {DATE} {LOCAL} {UTC} {FREQ} {MODE} {COUNT}, unknown value -> [reminder], StepsFor = saved net's script else
+  preamble + closing), NetScriptReaderViewModel + NetScriptWindow (large print, Back/Next/keys, refilled every 10 s), one per Net
+  Control window; words only, never transmitted; 6 tests. Remaining (plan doc, 2026-12-24): optional extras. 44Net Connect sharing is a future idea only.
 - CONSOLE LAYOUT (second main-window layout) — IMPLEMENTED 2026-12-20 (Jim asked for a station-console look
   like a screenshot of another program, "similar but our own, never a copy"; he chose to keep Classic as the
   default and add Console as a choice). Settings > Appearance > Main window layout (AppSettings.MainLayout,

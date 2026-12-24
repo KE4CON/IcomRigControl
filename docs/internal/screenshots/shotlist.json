@@ -803,6 +803,14 @@
   },
   {
    "guide": "user-manual",
+   "file": "images/8090-net-control_03.png",
+   "used_by": "8090-net-control.json",
+   "shows": "The Net Script window: the net's name and Step 1 of 7 at the top with the A− and A+ text-size buttons; the first step of the sample script in large print, with the net name, call, frequency, date and times filled in; and Back, Start over and Next along the bottom.",
+   "kind": "AUTO",
+   "source": "NetScript.png"
+  },
+  {
+   "guide": "user-manual",
    "file": "images/8100-radiogram_01.png",
    "used_by": "8100-radiogram.json",
    "shows": "The Radiogram window: on the left, a compose form (Number, Precedence, Station, Handling, Place, Date, Time; a To box; a Text box with a live Check count; a Signature box; TEST / ARL / Received toggles; Save to log) above a scrolling message log; on the right, a monospace Preview pane showing the formatted radiogram.",

@@ -40,6 +40,7 @@ public partial class NetControlViewModel
     [ObservableProperty] private double _setupToneHz = 100.0;
     [ObservableProperty] private string _setupSchedule = "";
     [ObservableProperty] private string _setupNote = "";
+    [ObservableProperty] private string _setupScript = "";
 
     [ObservableProperty] private string _offFrequencyWarning = "";
     [ObservableProperty] private string _activeSetupInfo = "";
@@ -103,6 +104,7 @@ public partial class NetControlViewModel
         SetupToneHz = NetSetups.IsStandardTone(s.ToneHz) ? NetSetups.StandardTones.First(t => Math.Abs(t - s.ToneHz) < 0.05) : 100.0;
         SetupSchedule = s.Schedule;
         SetupNote = s.Note;
+        SetupScript = s.Script;
     }
 
     /// Fills the form's frequency and mode from what the radio is on now.
@@ -143,7 +145,8 @@ public partial class NetControlViewModel
             ToneMode: ShowRepeaterSettings ? (NetToneMode)Math.Clamp(SetupToneModeIndex, 0, 2) : NetToneMode.None,
             ToneHz: ShowRepeaterSettings && SetupToneModeIndex != 0 ? SetupToneHz : 0,
             Schedule: SetupSchedule.Trim(),
-            Note: SetupNote.Trim());
+            Note: SetupNote.Trim(),
+            Script: (SetupScript ?? "").Trim());
         var (errors, _) = NetSetups.Validate(setup, _tx.Model);
         if (errors.Count > 0) { problem = string.Join(" ", errors); return null; }
         return setup;
@@ -225,13 +228,64 @@ public partial class NetControlViewModel
             : "";
     }
 
+    /// The fill-ins a script can use, as one help line under the script box.
+    public string ScriptFillInHelp { get; } = "Fill-ins: " + NetScript.FillInHelp();
+
+    /// Puts the sample script in the box (only when it is empty, so nothing typed is lost).
+    [RelayCommand]
+    private void UseSampleScript()
+    {
+        if (!string.IsNullOrWhiteSpace(SetupScript)) { Status = "The script box already has words in it. Clear it first to use the sample."; return; }
+        SetupScript = NetScript.Sample;
+        Status = "Sample script added. Change it to suit your net, then save the net to keep it.";
+    }
+
+    /// <summary>
+    /// The reading view for the net script: the script of the saved net in use (or picked),
+    /// else the preamble and closing above. Null, with the reason in Status, when there is
+    /// nothing to read. The reader only shows words; it never sends anything to the radio.
+    /// </summary>
+    public NetScriptReaderViewModel? CreateScriptReader()
+    {
+        var setup = CurrentSetupForScript();
+        var steps = NetScript.StepsFor(setup?.Script, Preamble, Closing);
+        if (steps.Count == 0)
+        {
+            Status = "There is no script to read yet. Type one in a saved net's Net script box, or in the preamble and closing.";
+            return null;
+        }
+        string source = !string.IsNullOrWhiteSpace(setup?.Script) ? $"the saved net \"{setup!.Name}\"" : "the preamble and closing";
+        Status = $"Reading the script from {source}.";
+        return new NetScriptReaderViewModel(steps, ScriptValues, string.IsNullOrWhiteSpace(NetName) ? "Net script" : NetName.Trim());
+    }
+
+    // The saved net whose script is read: the one the radio was sent to, else the one picked.
+    // Looked up again by name so a script edited and saved since Go to net is the one read.
+    private NetSetup? CurrentSetupForScript()
+    {
+        string? name = _activeSetup?.Name ?? SelectedSavedNet?.Setup.Name;
+        if (name is null) return null;
+        return SavedNets.Select(i => i.Setup).FirstOrDefault(x => string.Equals(x.Name, name, StringComparison.OrdinalIgnoreCase))
+               ?? _activeSetup;
+    }
+
+    private NetScriptValues ScriptValues() => new(
+        NetName: NetName ?? "",
+        NetControlCall: NetControlCall ?? "",
+        FrequencyHz: _netFrequencyHz > 0 ? _netFrequencyHz : _tx.FrequencyHz,
+        Mode: _activeSetup?.Mode ?? _tx.Mode ?? "",
+        CheckInCount: CheckIns.Count,
+        UtcNow: DateTime.UtcNow,
+        LocalNow: DateTime.Now);
+
     private static string FormatMhz(long hz) => (hz / 1_000_000.0).ToString("0.000###", CultureInfo.InvariantCulture);
 
     /// Fills the saved-net part of the window for the guide's picture (screenshot tool only).
     private void SeedDemoSetups()
     {
         SavedNets.Clear();
-        SavedNets.Add(new NetSetupItem(new NetSetup("Tuesday Night ARES Net", 3_923_000, "LSB", 0, "KE4CON", Schedule: "Tuesdays 2000 local")));
+        SavedNets.Add(new NetSetupItem(new NetSetup("Tuesday Night ARES Net", 3_923_000, "LSB", 0, "KE4CON",
+            Schedule: "Tuesdays 2000 local", Script: NetScript.Sample)));
         SavedNets.Add(new NetSetupItem(new NetSetup("County ARES repeater net", 146_940_000, "FM", 0, "KE4CON",
             DuplexMode.Minus, 600_000, NetToneMode.Tone, 100.0, "Sundays 2100 local")));
         OnPropertyChanged(nameof(HasSavedNets));

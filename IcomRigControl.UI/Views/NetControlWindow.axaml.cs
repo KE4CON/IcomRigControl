@@ -10,9 +10,30 @@ namespace IcomRigControl.UI.Views;
 
 public partial class NetControlWindow : Window
 {
+    // This window's script reader, if open (one per Net Control window).
+    private NetScriptWindow? _scriptWindow;
+
     public NetControlWindow()
     {
         InitializeComponent();
+        Closed += (_, _) => _scriptWindow?.Close();
+    }
+
+    /// <summary>Opens the net script in large print (or brings it back to the front with the current script).</summary>
+    private void OnReadScriptClick(object? sender, RoutedEventArgs e)
+    {
+        if (DataContext is not NetControlViewModel vm) return;
+        var reader = vm.CreateScriptReader();
+        if (reader is null) return;
+        if (_scriptWindow is not null)
+        {
+            _scriptWindow.DataContext = reader;
+            _scriptWindow.Activate();
+            return;
+        }
+        _scriptWindow = new NetScriptWindow { DataContext = reader };
+        _scriptWindow.Closed += (_, _) => _scriptWindow = null;
+        _scriptWindow.Show();
     }
 
     private async void OnSaveReportTextClick(object? sender, RoutedEventArgs e)

@@ -24,6 +24,8 @@ public enum NetToneMode
 /// ("Tuesdays 2000 local") shown beside the net; nothing acts on it. Frequencies are the
 /// radio's receive (repeater output) frequency, as a repeater directory lists them.
 /// Saving a setup never touches the radio; only <see cref="NetTuner"/> does, and it only tunes.
+/// <see cref="Script"/> is the net's own script, read on screen (see <see cref="NetScript"/>);
+/// it is only words for the NCO to read and is never sent to the radio.
 /// </summary>
 public record NetSetup(
     string Name,
@@ -36,7 +38,8 @@ public record NetSetup(
     NetToneMode ToneMode = NetToneMode.None,
     double ToneHz = 0,
     string Schedule = "",
-    string Note = "")
+    string Note = "",
+    string Script = "")
 {
     /// <summary>True when the setup carries repeater settings (duplex or a tone).</summary>
     public bool HasRepeaterSettings => Duplex != DuplexMode.Simplex || ToneMode != NetToneMode.None;

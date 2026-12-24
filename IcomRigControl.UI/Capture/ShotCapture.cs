@@ -123,6 +123,15 @@ public static class ShotCapture
                     SeedDemoData(win);
                     await Task.Delay(300); Dispatcher.UIThread.RunJobs();
                     await CaptureAsync(win, Path.Combine(outDir, key + ".png"), log);
+                    if (win.DataContext is NetControlViewModel netVm && netVm.CreateScriptReader() is { } reader)
+                    {
+                        reader.Index = 0;
+                        var scriptWin = new NetScriptWindow { DataContext = reader };
+                        scriptWin.Show();
+                        await Task.Delay(500); Dispatcher.UIThread.RunJobs();
+                        await CaptureAsync(scriptWin, Path.Combine(outDir, "NetScript.png"), log);
+                        scriptWin.Close();
+                    }
                     win.Close();
                     await Task.Delay(150);
                 }

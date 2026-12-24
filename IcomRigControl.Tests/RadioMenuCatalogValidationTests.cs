@@ -64,6 +64,11 @@ public class RadioMenuCatalogValidationTests
                     Assert.False(string.IsNullOrEmpty(it.LabelA), $"{model} {it.Item}: pair missing LabelA");
                     Assert.False(string.IsNullOrEmpty(it.LabelB), $"{model} {it.Item}: pair missing LabelB");
                     break;
+                case "enum":   // every code in the reference's "NN ~ MM" range must be choosable (regression 2026-12-24)
+                    if (System.Text.RegularExpressions.Regex.Match(it.DataRaw ?? "", @"^(\d\d) ~ (\d\d)$") is { Success: true } m && it.Options is { Count: > 0 })
+                        for (int c = int.Parse(m.Groups[1].Value); c <= int.Parse(m.Groups[2].Value); c++)
+                            Assert.True(it.Options.ContainsKey(c), $"{model} {it.Item} ({it.Name}): enum code {c} has no option");
+                    break;
                 case "signed":
                 case "level":
                     Assert.True(it.Range is { Length: 2 }, $"{model} {it.Item}: {it.Type} missing [min,max] range");

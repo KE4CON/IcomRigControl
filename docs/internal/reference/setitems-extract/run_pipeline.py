@@ -20,8 +20,14 @@ ROOT = HERE.parents[3]                                   # repo root
 DL   = pathlib.Path(os.environ.get("ICOM_PDF_DIR", pathlib.Path.home()/"Downloads"))
 REF  = ROOT/"IcomRigControl.CivEngine/SetItems/set-items.ic7300.json"
 MODELS = {
+  # IC-705: items 0001-0238 come from the 4b reference (pages 6-11). Its table runs on to item 0362,
+  # but only the 2020 v1 reference was to hand when that was found (2026-12-24), so items after
+  # 0238 come from v1 pages 12-15 ("tail"). v1 and 4b agree on 233 of 236 items 0001-0238 (the
+  # three that differ are newer in 4b), so the numbering is the same. When 4b is to hand, widen its
+  # p1 to the end of its table and remove "tail".
   "IC705":     dict(pdf="IC-705_ENG_CI-V_4b.pdf",    p0=6, p1=11, fmt="code4", addr="0xA4",
-                    gaps="0040,0122",      allow="",   out="set-items.ic705.json"),
+                    tail=dict(pdf="IC-705_ENG_CI-V_1_20200721.pdf", p0=12, p1=15, after=238),
+                    gaps="0040,0122",      allow="0291,0292,0293,0294,0310,0324,0335",   out="set-items.ic705.json"),
   "IC7300MK2": dict(pdf="IC-7300MK2_ENG_CI-V_0.pdf", p0=7, p1=14, fmt="bytes", addr="0xB6",
                     gaps="0054,0055,0056", allow="",   out="set-items.ic7300mk2.json"),
   # IC-7300: no standalone CI-V reference exists; 1A 05 lives in the FULL MANUAL (section 19,
@@ -42,6 +48,15 @@ def build(model):
     out  = ROOT/"IcomRigControl.CivEngine/SetItems"/m["out"]
     run(HERE/"extract_setmenu.py",   pdf, model, A, m["p0"], m["p1"], m["fmt"])
     run(HERE/"extract_fitzwords.py", pdf, model, B, m["p0"], m["p1"], m["fmt"])
+    if m.get("tail"):                                    # items after the main PDF's pages (see IC705)
+        t = m["tail"]; tpdf = DL/t["pdf"]
+        if not tpdf.exists(): sys.exit(f"MISSING PDF: {tpdf}  (set ICOM_PDF_DIR)")
+        for tool, raw in (("extract_setmenu.py", A), ("extract_fitzwords.py", B)):
+            tmp = raw.with_suffix(".tail.json")
+            run(HERE/tool, tpdf, model, tmp, t["p0"], t["p1"], m["fmt"])
+            rows = [r for r in json.load(open(raw, encoding="utf-8")) if int(r["code"]) <= t["after"]]
+            rows += [dict(r, source=t["pdf"]) for r in json.load(open(tmp, encoding="utf-8")) if int(r["code"]) > t["after"]]
+            json.dump(rows, open(raw, "w", encoding="utf-8"), indent=1, ensure_ascii=False); tmp.unlink()
     if run(HERE/"crosscheck.py", A, B, m.get("allow", "")):
         sys.exit(f"ABORT {model}: the two extractors disagree — resolve against the page image before writing a catalog.")
     run(HERE/"type_catalog.py", A, REF, out, model, m["addr"])

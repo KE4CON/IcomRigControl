@@ -21,7 +21,37 @@ IC705_MIC_KEYS = {str(i): v for i, v in enumerate([
     "DR", "FROM/TO (DR)", "Home CH", "BAND/GROUP UP", "BAND/GROUP DOWN", "SCAN", "Temporary Skip", "SPEECH", "MODE",
     "RF Power", "Voice TX (T1)", "Voice TX (T2)", "Keyer Memory (M1)", "Keyer Memory (M2)", "T-CALL (European version only)",
     "RX>CS", "TS", "MPAD", "SPLIT", "A/B"])}
+# MK2 0103 Subnet Mask: the reference gives the two ends ("01=128.0.0.0 (1 bit) ~ 30=255.255.255.252
+# (30 bit)"); code n is the n-bit mask, so the labels between are computed, not guessed.
+def _mask(n):
+    m = (0xFFFFFFFF << (32 - n)) & 0xFFFFFFFF
+    return ".".join(str((m >> s) & 255) for s in (24, 16, 8, 0)) + f" ({n} bit)"
+# Color items (full-control group 7b, 2026-12-24): six bytes, R G B, each a 2-byte BCD 0000-0255
+# (IC-705 ref p.20 "Color settings", MK2 ref p.22 "Color setting"; rendered pages, two refs agree).
+COLOR = dict(type="color", deferred=False, range=[0, 255], dataRaw="R, G, B: 0000 ~ 0255 each")
+_COLOR_NOTE = {"IC705": "IC-705 CI-V ref p.20 Color settings: R, G, B, each 2-byte BCD 0000-0255.",
+               "IC7300MK2": "MK2 CI-V ref p.22 Color setting: R, G, B, each 2-byte BCD 0000-0255."}
 CORRECTIONS = {
+ # IC-705 0173-0183 sit under "SCOPE > SCOPE SET" on the rendered page (v1 p.9), not "SD Card": the
+ # extractors used to keep only a column's first heading when it had no "SET >" (fixed 2026-12-24).
+ **{("IC705", f"{c:04d}"): dict(category="SCOPE", subpath="SCOPE SET",
+    _note="Rendered page: under SCOPE > SCOPE SET (the 4b raw predates the heading fix).") for c in range(173, 184)},
+ # IC-705 items after 0238 (from the v1 reference): names the typing step shortened, read off pp.11-14.
+ ("IC705", "0243"): dict(name="Voice TX Level", _note="v1 p.11: Send/read the TX LEVEL setting (VOICE)."),
+ ("IC705", "0249"): dict(name="CW Side Tone Level", _note="v1 p.11: Side Tone Level setting."),
+ ("IC705", "0250"): dict(name="CW Side Tone Level Limit", _note="v1 p.11: Side Tone Level Limit setting."),
+ ("IC705", "0256"): dict(options={"0": "OFF", "1": "ON (UP/DOWN)", "2": "ON (A/B)"}, _note="v1 p.11: 00=OFF, 01=ON (UP/DOWN), 02=ON (A/B)."),
+ ("IC705", "0260"): dict(options={"0": "CR, LF, CR+LF", "1": "CR+LF"}, _note="v1 p.11: 00=CR,LF,CR+LF, 01=CR+LF."),
+ ("IC705", "0261"): dict(subpath="RTTY DECODE SET", _note="v1 p.11: under DECODE > RTTY DECODE SET (TX USOS is its name, not a TX sub-section)."),
+ ("IC705", "0262"): dict(name="RTTY Font Color (Receive)", _note="v1 p.11."),
+ ("IC705", "0263"): dict(name="RTTY Font Color (Transmit)", _note="v1 p.11."),
+ ("IC705", "0267"): dict(name="RTTY Log Time Stamp (Time)", _note="v1 p.11: Log Set > Time Stamp (Time)."),
+ ("IC705", "0268"): dict(name="RTTY Log Time Stamp (Frequency)", _note="v1 p.11: Log Set > Time Stamp (Frequency)."),
+ ("IC705", "0346"): dict(name="Alarm Area (Group)", _note="v1 p.13."),
+ ("IC705", "0347"): dict(name="Alarm Area (RX/Memory)", _note="v1 p.13."),
+ ("IC705", "0356"): dict(name="NB Level", _note="v1 p.13: Send/read the NB LEVEL setting."),
+ ("IC7300MK2", "0103"): dict(options={str(n): _mask(n) for n in range(1, 31)},
+   _note="MK2 CI-V ref: 01=128.0.0.0 (1 bit) ~ 30=255.255.255.252 (30 bit); the masks between are computed."),
  ("IC705", "0053"): dict(
    options={"0": "English", "1": "Japanese"},
    _note="705 CI-V ref prints 00=Japanese/01=English, but the IC-7300 ref, IC-7300MK2 ref, AND "
@@ -57,16 +87,80 @@ CORRECTIONS = {
    _note="IC-705 CI-V ref p.20 Remote MIC Key table (rendered page + text dump agree). Code 24 T-CALL is European version only.")
     for c in ("0074", "0075", "0076", "0077")},
 }
+# Color items are merged in last, so an item that also has a name or category correction keeps both.
+for _m, _codes in (("IC705", ("0180", "0181", "0182", "0240", "0242", "0258", "0262", "0263")),
+                   ("IC7300MK2", ("0144", "0145", "0146", "0205", "0207", "0229", "0233", "0234", "0249", "0250", "0251", "0252"))):
+    for _c in _codes:
+        _prev = CORRECTIONS.get((_m, _c), {})
+        _note = " ".join(x for x in (_prev.get("_note"), _COLOR_NOTE[_m]) if x)
+        CORRECTIONS[(_m, _c)] = {**_prev, **COLOR, "_note": _note}
 def clean(t):
     t=re.sub(r"\bL(?=[A-Z][a-z])"," ",t); t=re.sub(r"(?<=\s)L(?=\s)"," ",t)  # caution glyph only, never LPF
     for ch in "\u2212\u2013\u2014\uFFFD": t=t.replace(ch,"-")
     return re.sub(r"\s+"," ",t).replace("- ","- ").strip()
-def opts_from(t):  # parse "(00=OFF, 01=ON, ...)" -> {"0":"OFF",...} (strip leading zeros of key)
-    m=re.search(r"\(([^)]*\d\d\s*=\s*[^)]*)\)", t)
-    if not m: return None
-    o={}
-    for k,v in re.findall(r"(\d\d)\s*=\s*([^,]+?)(?=,\s*\d\d\s*=|$)", m.group(1)):
-        o[str(int(k))]=clean(v).rstrip(". ")
+def _paren_block(t):
+    """The first (...) group that holds "NN=" options, matched to its BALANCING bracket, so an
+    option label with its own brackets ("01=ON (Default)") no longer cuts the list short."""
+    for m in re.finditer(r"\(", t):
+        depth = 0
+        for j in range(m.start(), len(t)):
+            depth += {"(": 1, ")": -1}.get(t[j], 0)
+            if depth == 0: break
+        body = t[m.start()+1:j] if depth == 0 else t[m.start()+1:]
+        if re.search(r"\d\d\s*=", body): return body
+    return None
+_NUM = re.compile(r"[-+]?\d+(?:\.\d+)?")
+def _expand_range(k, a, e, b):
+    """'00=0.0s ~ 20=2.0s in 0.1s steps' -> 21 labels. Interpolates the one number that differs
+    when both ends share the same wording; otherwise only the two end labels are known."""
+    b = re.sub(r"\s*(?:;|in)\s+[-\d.]+\s*\w*\.?\s*steps?.*$", "", b).strip()
+    ta, tb = _NUM.sub("{}", a), _NUM.sub("{}", b)
+    na, nb = _NUM.findall(a), _NUM.findall(b)
+    out = {}
+    if ta == tb and na and len(na) == len(nb) and e > k:
+        same = [x == y for x, y in zip(na, nb)]
+        if same.count(False) == 1:
+            i = same.index(False); x0, x1 = float(na[i]), float(nb[i])
+            dec = max(len(n.split(".")[1]) if "." in n else 0 for n in (na[i], nb[i]))
+            plus = nb[i].startswith("+") or na[i].startswith("+")
+            for c in range(k, e + 1):
+                v = x0 + (x1 - x0) * (c - k) / (e - k)
+                txt = f"{v:.{dec}f}"
+                if plus and v > 0: txt = "+" + txt
+                vals = list(na); vals[i] = txt
+                out[str(c)] = ta.format(*vals)
+            return out
+    out[str(k)] = a; out[str(e)] = b
+    return out
+def _label(v):
+    """Tidy one option label. The extractors read some periods as hyphens ("1:1:2-8", "sec-",
+    "Abs- Freq-", "128-0-0-0", a lone quoted "-"), and a list comma can land inside a closing quote."""
+    v = clean(v)
+    v = re.sub(r"(?<=\d)-(?=\d)", ".", v)                 # 2-8 -> 2.8, 128-0-0-0 -> 128.0.0.0
+    v = re.sub(r"(?<=[A-Za-z])-(?=[\s);]|$)", ".", v)     # sec- -> sec., Freq- -> Freq.
+    v = v.replace("\u201c - ,\u201d", "\u201c . \u201d").replace("\u201c - \u201d", "\u201c . \u201d")
+    v = v.replace(",\u201d", "\u201d")
+    return v.rstrip(",; ")
+def opts_from(t, data_raw=""):  # parse "(00=OFF, 01=ON, ...)" -> {"0":"OFF",...} (strip leading zeros of key)
+    body = _paren_block(t)
+    if not body: return None
+    body = re.sub(r"\s+to\s+(?=\d\d\s*=)", " ~ ", body)  # full manual: "1 sec. to 60=60 sec"
+    body = re.sub(r",\s*(\d\d)\s+(?=[A-Za-z])", r", \1=", body)  # full manual typo "01 Carrier point" (no "=")
+    body = re.sub(r"~\s*(\d\d)\s*=", lambda m: "~\u00a7" + m.group(1) + "\u00a7", body)  # keep "a ~ NN=b" whole
+    o = {}
+    for k, v in re.findall(r"(?:^|(?<=[,\s]))(\d\d)\s*=\s*(.+?)(?=,?\s*\d\d\s*=|$)", body.strip()):
+        v = clean(v)
+        r = re.match(r"(.*?)\s*~\u00a7(\d\d)\u00a7\s*(.*)$", v)
+        if r:
+            o.update(_expand_range(int(k), _label(r.group(1)), int(r.group(2)), _label(r.group(3))))
+        else:
+            o[str(int(k))] = _label(v)
+    # Every code in the data range gets an entry, so no value is left unselectable; a code the
+    # reference does not name is shown as its number.
+    rm = re.fullmatch(r"(\d\d)\s*~\s*(\d\d)", data_raw.strip()) if data_raw else None
+    if o and rm:
+        for c in range(int(rm.group(1)), int(rm.group(2)) + 1): o.setdefault(str(c), str(c))
+        o = dict(sorted(o.items(), key=lambda kv: int(kv[0])))
     return o or None
 def classify(code, cat, text, modefield=None):
     t=clean(text)
@@ -119,7 +213,7 @@ def classify(code, cat, text, modefield=None):
     elif re.match(r"\s*\d\d\s*/\s*\d\d\b", t) and "~" not in d["dataRaw"]:
         d.update(type="toggle", options=opts_from(t) or {"0":"OFF","1":"ON"}); setting=clean(core)
     elif re.match(r"\s*\d\d\s*~\s*\d\d\b", t):
-        o=opts_from(t); hi=re.match(r"\s*\d\d\s*~\s*(\d\d)",t)
+        o=opts_from(t, d["dataRaw"]); hi=re.match(r"\s*\d\d\s*~\s*(\d\d)",t)
         d.update(type="enum", range=[0,int(hi.group(1))] if hi else None, options=o); setting=clean(core)
     elif re.match(r"\s*0000\s*~\s*\d{4}\b", t):
         hi=re.match(r"\s*0000\s*~\s*(\d{4})",t); d.update(type="level", range=[0,int(hi.group(1))]); setting=clean(core)

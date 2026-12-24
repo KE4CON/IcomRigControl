@@ -10,6 +10,11 @@ def norm(s):
     for ch in "\u2212\u2013\u2014\uFFFD": s = s.replace(ch, "-")
     return re.sub(r"\s+", " ", "".join(c for c in s if c >= " " or c == "\t")).strip()
 CODE4 = re.compile(r"^0[0-3]\d\d$"); BYTE = re.compile(r"^\d\d$")
+# Section titles in the IC-705 table that carry no ">" (read off the rendered pages 11, 13 and 14 of the
+# v1 reference, 2026-12-24): a row/line that is exactly one of these starts a new category.
+LONE_HEADERS = {"VOICE", "VOX", "CD", "GPS Position", "NB", "GPS"}
+# A code cell can carry a footnote mark ("0339*6"); the mark is not part of the item number.
+FOOTNOTE = re.compile(r"\*\d*$")
 MODES = {"SSB","AM","FM","CW","RTTY","DV","WFM","SSB-D","PSK"}
 DATA_RE = re.compile(r"See p\.|p\.\s*\d|~|\bto\b|^\d\d/\d\d$|0000")
 def is_header(cells, joined):
@@ -25,9 +30,12 @@ with pdfplumber.open(pdf) as doc:
                 for r in tbl:
                     cells = [norm(c) for c in r]; ne = [c for c in cells if c]
                     joined = " | ".join(cells)
+                    cells = [FOOTNOTE.sub("", c) if CODE4.fullmatch(FOOTNOTE.sub("", c)) else c for c in cells]
+                    if ne and ne[-1] in LONE_HEADERS and not any(CODE4.fullmatch(c) for c in cells):
+                        cat = ne[-1]; modectx = None; continue   # "VOX" or "1A* | 05 | VOX" at a page top
                     if is_header(cells, joined):
                         hm = re.search(r"SET >\s*(.+)", joined)
-                        cat = norm(hm.group(1)) if hm else (cat or " ".join(ne)); modectx = None; continue
+                        cat = norm(hm.group(1)) if hm else (re.sub(r"^1A\*?\s*05\s*", "", " ".join(ne)) or cat); modectx = None; continue  # every heading counts, not only the first
                     if len(ne) == 1 and ne[0] in MODES:   # lone mode sub-header (MK2 byte format)
                         modectx = ne[0]; continue
                     code = None

@@ -27,7 +27,7 @@ public sealed record SetItemDef(
     string? LabelA = null,  // caption for field A (byte 0), e.g. "HPF"
     string? LabelB = null)  // caption for field B (byte 1), e.g. "LPF"
 {
-    public bool Editable => !ReadOnly && !Deferred && Type is "toggle" or "enum" or "signed" or "level" or "pair" or "offset";
+    public bool Editable => !ReadOnly && !Deferred && Type is "toggle" or "enum" or "signed" or "level" or "pair" or "offset" or "color";
     public int Min => Range is { Length: >= 1 } ? Range[0] : 0;
     public int Max => Range is { Length: >= 2 } ? Range[1] : 0;
 }
@@ -168,6 +168,24 @@ public sealed class RadioMenuCatalog
             "offset" => BcdCodec.DecodeSplitOffsetKhz(bytes),      // 4 bytes ⇒ signed kHz
             _        => null,
         };
+    }
+
+    // ── "color" items: R, G, B, each a 2-byte BCD 0000-0255 (six bytes) ──────────────
+    // IC-705 CI-V Reference p.20 "Color settings" and IC-7300MK2 CI-V Reference p.22 "Color
+    // setting": byte ①② red, ③④ green, ⑤⑥ blue, the same 2-byte BCD as a level.
+
+    /// Encode a color to its six CI-V bytes (each part clamped to 0-255).
+    public static byte[] EncodeColor(int r, int g, int b) =>
+        BcdCodec.EncodeLevel(Math.Clamp(r, 0, 255))
+            .Concat(BcdCodec.EncodeLevel(Math.Clamp(g, 0, 255)))
+            .Concat(BcdCodec.EncodeLevel(Math.Clamp(b, 0, 255))).ToArray();
+
+    /// Decode a color item's six bytes; null when the reply is short or a part is out of range.
+    public static (int R, int G, int B)? DecodeColor(ReadOnlySpan<byte> bytes)
+    {
+        if (bytes.Length < 6) return null;
+        int r = BcdCodec.DecodeLevel(bytes[..2]), g = BcdCodec.DecodeLevel(bytes.Slice(2, 2)), b = BcdCodec.DecodeLevel(bytes.Slice(4, 2));
+        return r is < 0 or > 255 || g is < 0 or > 255 || b is < 0 or > 255 ? null : (r, g, b);
     }
 
     // ── "pair" items: two BCD fields in one command (RX HPF/LPF, TX passband edges) ──

@@ -200,6 +200,38 @@ public partial class LevelItemViewModel : SetItemViewModel
     }
 }
 
+/// Color (type "color": R, G, B, 0-255 each, six BCD bytes) → three sliders and a swatch.
+public partial class ColorItemViewModel : SetItemViewModel
+{
+    [ObservableProperty] private double _red;
+    [ObservableProperty] private double _green;
+    [ObservableProperty] private double _blue;
+    public ColorItemViewModel(Transceiver tx, SetItemDef def) : base(tx, def) { }
+
+    public Avalonia.Media.IBrush Swatch =>
+        new Avalonia.Media.SolidColorBrush(Avalonia.Media.Color.FromRgb((byte)Math.Round(Red), (byte)Math.Round(Green), (byte)Math.Round(Blue)));
+    public string ValueText => $"{(int)Math.Round(Red)}, {(int)Math.Round(Green)}, {(int)Math.Round(Blue)}";
+
+    partial void OnRedChanged(double value) => Changed();
+    partial void OnGreenChanged(double value) => Changed();
+    partial void OnBlueChanged(double value) => Changed();
+
+    private void Changed()
+    {
+        OnPropertyChanged(nameof(Swatch));
+        OnPropertyChanged(nameof(ValueText));
+        if (Suppress) return;
+        _ = WriteBytesAsync(RadioMenuCatalog.EncodeColor((int)Math.Round(Red), (int)Math.Round(Green), (int)Math.Round(Blue)));
+    }
+
+    public override void ApplyBytes(byte[] bytes)
+    {
+        var d = RadioMenuCatalog.DecodeColor(bytes);
+        if (d is null) return;
+        Suppress = true; Red = d.Value.R; Green = d.Value.G; Blue = d.Value.B; Suppress = false;
+    }
+}
+
 /// Signed frequency offset (type "offset": the split / FM split offset, −9.999…+9.999 MHz in
 /// 1 kHz steps) → a text box in MHz with a Set button.
 public partial class OffsetItemViewModel : SetItemViewModel
@@ -294,6 +326,7 @@ public partial class RadioMenuViewModel : ObservableObject, IDisposable
                     "level"  => new LevelItemViewModel(tx, def),
                     "pair"   => new PairItemViewModel(tx, def),
                     "offset" => new OffsetItemViewModel(tx, def),
+                    "color"  => new ColorItemViewModel(tx, def),
                     _        => null,
                 };
                 if (vm is null) continue;

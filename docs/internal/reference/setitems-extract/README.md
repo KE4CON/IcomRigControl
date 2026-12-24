@@ -38,3 +38,16 @@ JSON, so a dropped/duplicated/mis-typed item fails the build.
 Source PDFs: IC-705 CI-V Reference (pp. 5-10 printed), IC-7300MK2 CI-V Reference (pp. 7-14).
 The IC-7300 has no standalone CI-V reference — it is grounded from the IC-7300 **full manual §19**
 (`IC-7300_ENG_FM_12b.pdf`, PDF pages 162-165), a flat byte-format command table (`fmt=bytes7300`).
+
+## IC-705 items after 0238 (2026-12-24, group 7b)
+The IC-705 catalog was first built from reference **4b** (`IC-705_ENG_CI-V_4b.pdf`, pages 6-11 only), which stopped
+at item 0238. Items 0239-0362 now come from the **v1** reference (`IC-705_ENG_CI-V_1_20200721.pdf`, PDF pages 12-15),
+set in `run_pipeline.py` as the IC705 `tail`; each merged row carries a `source` field. v1 and 4b agree on 233 of the
+236 items both have. Re-check the tail against 4b when it is to hand.
+
+Extractor fixes in the same pass: headings without ">" (`LONE_HEADERS`), footnote marks after a code (`0339*6`),
+and PyMuPDF's last row no longer runs to the end of the page. The typing step now reads balanced brackets and
+fills every code in an enum's range. The **MK2 raw files were not regenerated**: with the new extractors only the
+"1A* 05" prefix changes (the typing step strips it), except that the "Fixed Edges" heading would regroup items
+0152-0170 under SCOPE; leave them until the MK2 catalog is next rebuilt from its PDF. `postprocess_7300.py` takes
+only IC-705 items up to 0238 as its reference, so the IC-7300 categories are unchanged.

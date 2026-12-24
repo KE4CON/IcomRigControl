@@ -4,8 +4,8 @@
  "command": "1A 05",
  "source": "IC705 CI-V Reference (two-tool extraction + grounded pair tables)",
  "note": "Regenerated 2026-12-10 via two independent PDF extractors (pdfplumber grid + PyMuPDF words) that agree on every item; pair option tables reuse the grounded IC-7300 catalog.",
- "activeCount": 182,
- "totalCount": 236,
+ "activeCount": 302,
+ "totalCount": 360,
  "items": [
   {
    "item": "0001",
@@ -901,7 +901,9 @@
    ],
    "options": {
     "0": "OFF",
-    "1": "ON (Default"
+    "1": "ON (Default)",
+    "2": "ON (User)",
+    "3": "ON (User) & TX Limit"
    },
    "dataRaw": "00 ~ 03",
    "readOnly": false,
@@ -946,7 +948,9 @@
    ],
    "options": {
     "0": "OFF",
-    "1": "Auto (Short"
+    "1": "Auto (Short)",
+    "2": "Auto (Middle)",
+    "3": "Auto (Long)"
    },
    "dataRaw": "00 ~ 03",
    "readOnly": false,
@@ -966,9 +970,9 @@
     3
    ],
    "options": {
-    "0": "0-5 W",
+    "0": "0.5 W",
     "1": "1 W",
-    "2": "2-5 W",
+    "2": "2.5 W",
     "3": "5 W"
    },
    "dataRaw": "00 ~ 03",
@@ -989,9 +993,9 @@
     4
    ],
    "options": {
-    "0": "0-5 W",
+    "0": "0.5 W",
     "1": "1 W",
-    "2": "2-5 W",
+    "2": "2.5 W",
     "3": "5 W",
     "4": "10 W"
    },
@@ -1229,7 +1233,8 @@
    ],
    "options": {
     "0": "OFF",
-    "1": "ON (DUP"
+    "1": "ON (DUP)",
+    "2": "ON (DUP,TONE)"
    },
    "dataRaw": "00 ~ 02",
    "readOnly": false,
@@ -1367,7 +1372,8 @@
    ],
    "options": {
     "0": "OFF",
-    "1": "ON (Kerchunk"
+    "1": "ON (Kerchunk)",
+    "2": "ON (All)"
    },
    "dataRaw": "00 ~ 02",
    "readOnly": false,
@@ -2127,7 +2133,8 @@
    "options": {
     "0": "OFF",
     "1": "ON",
-    "2": "ON (to me:High Tone"
+    "2": "ON (to me:High Tone)",
+    "3": "ON (to me:Alarm/High Tone)"
    },
    "dataRaw": "00 ~ 03",
    "readOnly": false,
@@ -2225,7 +2232,16 @@
    ],
    "options": {
     "0": "OFF",
-    "1": "1sec ~ 10=10sec"
+    "1": "1sec",
+    "2": "2sec",
+    "3": "3sec",
+    "4": "4sec",
+    "5": "5sec",
+    "6": "6sec",
+    "7": "7sec",
+    "8": "8sec",
+    "9": "9sec",
+    "10": "10sec"
    },
    "dataRaw": "00 ~ 10",
    "readOnly": false,
@@ -2410,7 +2426,11 @@
     0,
     2
    ],
-   "options": null,
+   "options": {
+    "0": "Separator is “ , ” and Decimal is “ . ”",
+    "1": "Separator is “ ; ” and Decimal is “ . ”",
+    "2": "Separator is “ ; ” and Decimal is “ , ”"
+   },
    "dataRaw": "00 ~ 02",
    "readOnly": false,
    "deferred": false,
@@ -2429,6 +2449,8 @@
     2
    ],
    "options": {
+    "0": "“yyyy/mm/dd”",
+    "1": "“mm/dd/yyyy”",
     "2": "“dd/mm/yyyy”"
    },
    "dataRaw": "00 ~ 02",
@@ -2451,7 +2473,7 @@
    "options": {
     "0": "Speaker",
     "1": "Phone",
-    "2": "Phone (L+R"
+    "2": "Phone (L+R)"
    },
    "dataRaw": "00 ~ 02",
    "readOnly": false,
@@ -2471,7 +2493,37 @@
     30
    ],
    "options": {
-    "0": "-15 ~ 30=+15"
+    "0": "-15",
+    "1": "-14",
+    "2": "-13",
+    "3": "-12",
+    "4": "-11",
+    "5": "-10",
+    "6": "-9",
+    "7": "-8",
+    "8": "-7",
+    "9": "-6",
+    "10": "-5",
+    "11": "-4",
+    "12": "-3",
+    "13": "-2",
+    "14": "-1",
+    "15": "0",
+    "16": "+1",
+    "17": "+2",
+    "18": "+3",
+    "19": "+4",
+    "20": "+5",
+    "21": "+6",
+    "22": "+7",
+    "23": "+8",
+    "24": "+9",
+    "25": "+10",
+    "26": "+11",
+    "27": "+12",
+    "28": "+13",
+    "29": "+14",
+    "30": "+15"
    },
    "dataRaw": "00 ~ 30",
    "readOnly": false,
@@ -2524,7 +2576,8 @@
    "type": "toggle",
    "range": null,
    "options": {
-    "0": "OFF (Open"
+    "0": "OFF (Open)",
+    "1": "ON"
    },
    "dataRaw": "00/01",
    "readOnly": false,
@@ -2595,7 +2648,8 @@
    "type": "toggle",
    "range": null,
    "options": {
-    "0": "OFF (Open"
+    "0": "OFF (Open)",
+    "1": "ON"
    },
    "dataRaw": "00/01",
    "readOnly": false,
@@ -2653,6 +2707,7 @@
    "options": {
     "0": "MIC",
     "1": "USB",
+    "2": "MIC, USB",
     "3": "WLAN"
    },
    "dataRaw": "00 ~ 03",
@@ -2675,6 +2730,7 @@
    "options": {
     "0": "MIC",
     "1": "USB",
+    "2": "MIC, USB",
     "3": "WLAN"
    },
    "dataRaw": "00 ~ 03",
@@ -2768,7 +2824,10 @@
    ],
    "options": {
     "0": "OFF",
-    "1": "USB (A"
+    "1": "USB (A) DTR",
+    "2": "USB (A) RTS",
+    "3": "USB (B) DTR",
+    "4": "USB (B) RTS"
    },
    "dataRaw": "00 ~ 04",
    "readOnly": false,
@@ -2789,7 +2848,10 @@
    ],
    "options": {
     "0": "OFF",
-    "1": "USB (A"
+    "1": "USB (A) DTR",
+    "2": "USB (A) RTS",
+    "3": "USB (B) DTR",
+    "4": "USB (B) RTS"
    },
    "dataRaw": "00 ~ 04",
    "readOnly": false,
@@ -2810,7 +2872,10 @@
    ],
    "options": {
     "0": "OFF",
-    "1": "USB (A"
+    "1": "USB (A) DTR",
+    "2": "USB (A) RTS",
+    "3": "USB (B) DTR",
+    "4": "USB (B) RTS"
    },
    "dataRaw": "00 ~ 04",
    "readOnly": false,
@@ -3645,7 +3710,11 @@
     0,
     2
    ],
-   "options": null,
+   "options": {
+    "0": "Separator is “ , ” and Decimal is “ . ”",
+    "1": "Separator is “ ; ” and Decimal is “ . ”",
+    "2": "Separator is “ ; ” and Decimal is “ , ”"
+   },
    "dataRaw": "00 ~ 02",
    "readOnly": false,
    "deferred": false,
@@ -3664,6 +3733,8 @@
     2
    ],
    "options": {
+    "0": "“yyyy/mm/dd”",
+    "1": "“mm/dd/yyyy”",
     "2": "“dd/mm/yyyy”"
    },
    "dataRaw": "00 ~ 02",
@@ -3675,8 +3746,8 @@
    "item": "0173",
    "itemHi": "0x01",
    "itemLo": "0x73",
-   "category": "SD Card",
-   "subpath": null,
+   "category": "SCOPE",
+   "subpath": "SCOPE SET",
    "name": "Scope during Tx",
    "type": "toggle",
    "range": null,
@@ -3687,14 +3758,15 @@
    "dataRaw": "00/01",
    "readOnly": false,
    "deferred": false,
-   "civPage": 10
+   "civPage": 10,
+   "note": "Rendered page: under SCOPE > SCOPE SET (the 4b raw predates the heading fix)."
   },
   {
    "item": "0174",
    "itemHi": "0x01",
    "itemLo": "0x74",
-   "category": "SD Card",
-   "subpath": null,
+   "category": "SCOPE",
+   "subpath": "SCOPE SET",
    "name": "Max Hold",
    "type": "enum",
    "range": [
@@ -3709,14 +3781,15 @@
    "dataRaw": "00 ~ 02",
    "readOnly": false,
    "deferred": false,
-   "civPage": 10
+   "civPage": 10,
+   "note": "Rendered page: under SCOPE > SCOPE SET (the 4b raw predates the heading fix)."
   },
   {
    "item": "0175",
    "itemHi": "0x01",
    "itemLo": "0x75",
-   "category": "SD Card",
-   "subpath": null,
+   "category": "SCOPE",
+   "subpath": "SCOPE SET",
    "name": "CENTER Type Display",
    "type": "enum",
    "range": [
@@ -3726,19 +3799,20 @@
    "options": {
     "0": "Filter Center",
     "1": "Carrier Point Center",
-    "2": "Carrier Point Center (Abs- Freq-"
+    "2": "Carrier Point Center (Abs. Freq.)"
    },
    "dataRaw": "00 ~ 02",
    "readOnly": false,
    "deferred": false,
-   "civPage": 10
+   "civPage": 10,
+   "note": "Rendered page: under SCOPE > SCOPE SET (the 4b raw predates the heading fix)."
   },
   {
    "item": "0176",
    "itemHi": "0x01",
    "itemLo": "0x76",
-   "category": "SD Card",
-   "subpath": null,
+   "category": "SCOPE",
+   "subpath": "SCOPE SET",
    "name": "Marker Position",
    "type": "toggle",
    "range": null,
@@ -3749,14 +3823,15 @@
    "dataRaw": "00/01",
    "readOnly": false,
    "deferred": false,
-   "civPage": 10
+   "civPage": 10,
+   "note": "Rendered page: under SCOPE > SCOPE SET (the 4b raw predates the heading fix)."
   },
   {
    "item": "0177",
    "itemHi": "0x01",
    "itemLo": "0x77",
-   "category": "SD Card",
-   "subpath": null,
+   "category": "SCOPE",
+   "subpath": "SCOPE SET",
    "name": "VBW",
    "type": "toggle",
    "range": null,
@@ -3767,14 +3842,15 @@
    "dataRaw": "00/01",
    "readOnly": false,
    "deferred": false,
-   "civPage": 10
+   "civPage": 10,
+   "note": "Rendered page: under SCOPE > SCOPE SET (the 4b raw predates the heading fix)."
   },
   {
    "item": "0178",
    "itemHi": "0x01",
    "itemLo": "0x78",
-   "category": "SD Card",
-   "subpath": null,
+   "category": "SCOPE",
+   "subpath": "SCOPE SET",
    "name": "Averaging",
    "type": "enum",
    "range": [
@@ -3790,14 +3866,15 @@
    "dataRaw": "00 ~ 03",
    "readOnly": false,
    "deferred": false,
-   "civPage": 10
+   "civPage": 10,
+   "note": "Rendered page: under SCOPE > SCOPE SET (the 4b raw predates the heading fix)."
   },
   {
    "item": "0179",
    "itemHi": "0x01",
    "itemLo": "0x79",
-   "category": "SD Card",
-   "subpath": null,
+   "category": "SCOPE",
+   "subpath": "SCOPE SET",
    "name": "Waveform Type",
    "type": "toggle",
    "range": null,
@@ -3808,59 +3885,72 @@
    "dataRaw": "00/01",
    "readOnly": false,
    "deferred": false,
-   "civPage": 10
+   "civPage": 10,
+   "note": "Rendered page: under SCOPE > SCOPE SET (the 4b raw predates the heading fix)."
   },
   {
    "item": "0180",
    "itemHi": "0x01",
    "itemLo": "0x80",
-   "category": "SD Card",
-   "subpath": null,
+   "category": "SCOPE",
+   "subpath": "SCOPE SET",
    "name": "Waveform Color",
-   "type": "deferred",
-   "range": null,
+   "type": "color",
+   "range": [
+    0,
+    255
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "R, G, B: 0000 ~ 0255 each",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 10
+   "deferred": false,
+   "civPage": 10,
+   "note": "Rendered page: under SCOPE > SCOPE SET (the 4b raw predates the heading fix). IC-705 CI-V ref p.20 Color settings: R, G, B, each 2-byte BCD 0000-0255."
   },
   {
    "item": "0181",
    "itemHi": "0x01",
    "itemLo": "0x81",
-   "category": "SD Card",
-   "subpath": null,
+   "category": "SCOPE",
+   "subpath": "SCOPE SET",
    "name": "Waveform Color",
-   "type": "deferred",
-   "range": null,
+   "type": "color",
+   "range": [
+    0,
+    255
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "R, G, B: 0000 ~ 0255 each",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 10
+   "deferred": false,
+   "civPage": 10,
+   "note": "Rendered page: under SCOPE > SCOPE SET (the 4b raw predates the heading fix). IC-705 CI-V ref p.20 Color settings: R, G, B, each 2-byte BCD 0000-0255."
   },
   {
    "item": "0182",
    "itemHi": "0x01",
    "itemLo": "0x82",
-   "category": "SD Card",
-   "subpath": null,
+   "category": "SCOPE",
+   "subpath": "SCOPE SET",
    "name": "Waveform Color",
-   "type": "deferred",
-   "range": null,
+   "type": "color",
+   "range": [
+    0,
+    255
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "R, G, B: 0000 ~ 0255 each",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 10
+   "deferred": false,
+   "civPage": 10,
+   "note": "Rendered page: under SCOPE > SCOPE SET (the 4b raw predates the heading fix). IC-705 CI-V ref p.20 Color settings: R, G, B, each 2-byte BCD 0000-0255."
   },
   {
    "item": "0183",
    "itemHi": "0x01",
    "itemLo": "0x83",
-   "category": "SD Card",
-   "subpath": null,
+   "category": "SCOPE",
+   "subpath": "SCOPE SET",
    "name": "Waterfall Display",
    "type": "toggle",
    "range": null,
@@ -3871,7 +3961,8 @@
    "dataRaw": "00/01",
    "readOnly": false,
    "deferred": false,
-   "civPage": 10
+   "civPage": 10,
+   "note": "Rendered page: under SCOPE > SCOPE SET (the 4b raw predates the heading fix)."
   },
   {
    "item": "0184",
@@ -3930,7 +4021,14 @@
     7
    ],
    "options": {
-    "0": "Grid1 ~ 07=Grid8"
+    "0": "Grid1",
+    "1": "Grid2",
+    "2": "Grid3",
+    "3": "Grid4",
+    "4": "Grid5",
+    "5": "Grid6",
+    "6": "Grid7",
+    "7": "Grid8"
    },
    "dataRaw": "00 ~ 07",
    "readOnly": false,
@@ -4719,6 +4817,2766 @@
    "readOnly": false,
    "deferred": true,
    "civPage": 11
+  },
+  {
+   "item": "0239",
+   "itemHi": "0x02",
+   "itemLo": "0x39",
+   "category": "AUDIO",
+   "subpath": "AUDIO SCOPE SET",
+   "name": "FFT Scope Waveform Type",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "Line",
+    "1": "Fill"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12
+  },
+  {
+   "item": "0240",
+   "itemHi": "0x02",
+   "itemLo": "0x40",
+   "category": "AUDIO",
+   "subpath": "AUDIO SCOPE SET",
+   "name": "FFT Scope Waveform Color",
+   "type": "color",
+   "range": [
+    0,
+    255
+   ],
+   "options": null,
+   "dataRaw": "R, G, B: 0000 ~ 0255 each",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12,
+   "note": "IC-705 CI-V ref p.20 Color settings: R, G, B, each 2-byte BCD 0000-0255."
+  },
+  {
+   "item": "0241",
+   "itemHi": "0x02",
+   "itemLo": "0x41",
+   "category": "AUDIO",
+   "subpath": "AUDIO SCOPE SET",
+   "name": "FFT Scope Waterfall Display",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12
+  },
+  {
+   "item": "0242",
+   "itemHi": "0x02",
+   "itemLo": "0x42",
+   "category": "AUDIO",
+   "subpath": "AUDIO SCOPE SET",
+   "name": "Oscilloscope Waveform Color",
+   "type": "color",
+   "range": [
+    0,
+    255
+   ],
+   "options": null,
+   "dataRaw": "R, G, B: 0000 ~ 0255 each",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12,
+   "note": "IC-705 CI-V ref p.20 Color settings: R, G, B, each 2-byte BCD 0000-0255."
+  },
+  {
+   "item": "0243",
+   "itemHi": "0x02",
+   "itemLo": "0x43",
+   "category": "VOICE",
+   "subpath": null,
+   "name": "Voice TX Level",
+   "type": "level",
+   "range": [
+    0,
+    255
+   ],
+   "options": null,
+   "dataRaw": "0000 ~ 0255",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12,
+   "note": "v1 p.11: Send/read the TX LEVEL setting (VOICE)."
+  },
+  {
+   "item": "0244",
+   "itemHi": "0x02",
+   "itemLo": "0x44",
+   "category": "VOICE",
+   "subpath": null,
+   "name": "Auto Monitor",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12
+  },
+  {
+   "item": "0245",
+   "itemHi": "0x02",
+   "itemLo": "0x45",
+   "category": "VOICE",
+   "subpath": null,
+   "name": "Repeat Time",
+   "type": "enum",
+   "range": [
+    0,
+    15
+   ],
+   "options": {
+    "1": "1sec",
+    "2": "2sec",
+    "3": "3sec",
+    "4": "4sec",
+    "5": "5sec",
+    "6": "6sec",
+    "7": "7sec",
+    "8": "8sec",
+    "9": "9sec",
+    "10": "10sec",
+    "11": "11sec",
+    "12": "12sec",
+    "13": "13sec",
+    "14": "14sec",
+    "15": "15sec"
+   },
+   "dataRaw": "01 ~ 15",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12
+  },
+  {
+   "item": "0246",
+   "itemHi": "0x02",
+   "itemLo": "0x46",
+   "category": "KEYER",
+   "subpath": "KEYER 001",
+   "name": "Number Style",
+   "type": "enum",
+   "range": [
+    0,
+    4
+   ],
+   "options": {
+    "0": "Normal",
+    "1": "190→ANO",
+    "2": "190→ANT",
+    "3": "90→NO",
+    "4": "90→NT"
+   },
+   "dataRaw": "00 ~ 04",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12
+  },
+  {
+   "item": "0247",
+   "itemHi": "0x02",
+   "itemLo": "0x47",
+   "category": "KEYER",
+   "subpath": "KEYER 001",
+   "name": "Count Up Trigger",
+   "type": "enum",
+   "range": [
+    0,
+    8
+   ],
+   "options": {
+    "1": "M1",
+    "2": "M2",
+    "3": "M3",
+    "4": "M4",
+    "5": "M5",
+    "6": "M6",
+    "7": "M7",
+    "8": "M8"
+   },
+   "dataRaw": "01 ~ 08",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12
+  },
+  {
+   "item": "0248",
+   "itemHi": "0x02",
+   "itemLo": "0x48",
+   "category": "KEYER",
+   "subpath": "KEYER 001",
+   "name": "Present Number",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "01 ~ 99",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 12
+  },
+  {
+   "item": "0249",
+   "itemHi": "0x02",
+   "itemLo": "0x49",
+   "category": "KEYER",
+   "subpath": "CW-KEY SET",
+   "name": "CW Side Tone Level",
+   "type": "level",
+   "range": [
+    0,
+    255
+   ],
+   "options": null,
+   "dataRaw": "0000 ~ 0255",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12,
+   "note": "v1 p.11: Side Tone Level setting."
+  },
+  {
+   "item": "0250",
+   "itemHi": "0x02",
+   "itemLo": "0x50",
+   "category": "KEYER",
+   "subpath": "CW-KEY SET",
+   "name": "CW Side Tone Level Limit",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12,
+   "note": "v1 p.11: Side Tone Level Limit setting."
+  },
+  {
+   "item": "0251",
+   "itemHi": "0x02",
+   "itemLo": "0x51",
+   "category": "KEYER",
+   "subpath": "CW-KEY SET",
+   "name": "CW Keyer Repeat Time",
+   "type": "enum",
+   "range": [
+    0,
+    60
+   ],
+   "options": {
+    "1": "1sec",
+    "2": "2sec",
+    "3": "3sec",
+    "4": "4sec",
+    "5": "5sec",
+    "6": "6sec",
+    "7": "7sec",
+    "8": "8sec",
+    "9": "9sec",
+    "10": "10sec",
+    "11": "11sec",
+    "12": "12sec",
+    "13": "13sec",
+    "14": "14sec",
+    "15": "15sec",
+    "16": "16sec",
+    "17": "17sec",
+    "18": "18sec",
+    "19": "19sec",
+    "20": "20sec",
+    "21": "21sec",
+    "22": "22sec",
+    "23": "23sec",
+    "24": "24sec",
+    "25": "25sec",
+    "26": "26sec",
+    "27": "27sec",
+    "28": "28sec",
+    "29": "29sec",
+    "30": "30sec",
+    "31": "31sec",
+    "32": "32sec",
+    "33": "33sec",
+    "34": "34sec",
+    "35": "35sec",
+    "36": "36sec",
+    "37": "37sec",
+    "38": "38sec",
+    "39": "39sec",
+    "40": "40sec",
+    "41": "41sec",
+    "42": "42sec",
+    "43": "43sec",
+    "44": "44sec",
+    "45": "45sec",
+    "46": "46sec",
+    "47": "47sec",
+    "48": "48sec",
+    "49": "49sec",
+    "50": "50sec",
+    "51": "51sec",
+    "52": "52sec",
+    "53": "53sec",
+    "54": "54sec",
+    "55": "55sec",
+    "56": "56sec",
+    "57": "57sec",
+    "58": "58sec",
+    "59": "59sec",
+    "60": "60sec"
+   },
+   "dataRaw": "01 ~ 60",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12
+  },
+  {
+   "item": "0252",
+   "itemHi": "0x02",
+   "itemLo": "0x52",
+   "category": "KEYER",
+   "subpath": "CW-KEY SET",
+   "name": "CW Dot/Dash Ratio",
+   "type": "enum",
+   "range": [
+    0,
+    45
+   ],
+   "options": {
+    "28": "1:1:2.8",
+    "29": "1:1:2.9",
+    "30": "1:1:3.0",
+    "31": "1:1:3.1",
+    "32": "1:1:3.2",
+    "33": "1:1:3.3",
+    "34": "1:1:3.4",
+    "35": "1:1:3.5",
+    "36": "1:1:3.6",
+    "37": "1:1:3.7",
+    "38": "1:1:3.8",
+    "39": "1:1:3.9",
+    "40": "1:1:4.0",
+    "41": "1:1:4.1",
+    "42": "1:1:4.2",
+    "43": "1:1:4.3",
+    "44": "1:1:4.4",
+    "45": "1:1:4.5"
+   },
+   "dataRaw": "28 ~ 45",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12
+  },
+  {
+   "item": "0253",
+   "itemHi": "0x02",
+   "itemLo": "0x53",
+   "category": "KEYER",
+   "subpath": "CW-KEY SET",
+   "name": "CW Rise Time",
+   "type": "enum",
+   "range": [
+    0,
+    3
+   ],
+   "options": {
+    "0": "2ms",
+    "1": "4ms",
+    "2": "6ms",
+    "3": "8ms"
+   },
+   "dataRaw": "00 ~ 03",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12
+  },
+  {
+   "item": "0254",
+   "itemHi": "0x02",
+   "itemLo": "0x54",
+   "category": "KEYER",
+   "subpath": "CW-KEY SET",
+   "name": "CW Paddle Polarity",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "Normal",
+    "1": "Reverse"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12
+  },
+  {
+   "item": "0255",
+   "itemHi": "0x02",
+   "itemLo": "0x55",
+   "category": "KEYER",
+   "subpath": "CW-KEY SET",
+   "name": "CW Key Type",
+   "type": "enum",
+   "range": [
+    0,
+    2
+   ],
+   "options": {
+    "0": "Straight",
+    "1": "Bug",
+    "2": "Paddle"
+   },
+   "dataRaw": "00 ~ 02",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12
+  },
+  {
+   "item": "0256",
+   "itemHi": "0x02",
+   "itemLo": "0x56",
+   "category": "KEYER",
+   "subpath": "CW-KEY SET",
+   "name": "CW MIC Up/Down Keyer",
+   "type": "enum",
+   "range": [
+    0,
+    2
+   ],
+   "options": {
+    "0": "OFF",
+    "1": "ON (UP/DOWN)",
+    "2": "ON (A/B)"
+   },
+   "dataRaw": "00 ~ 02",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12,
+   "note": "v1 p.11: 00=OFF, 01=ON (UP/DOWN), 02=ON (A/B)."
+  },
+  {
+   "item": "0257",
+   "itemHi": "0x02",
+   "itemLo": "0x57",
+   "category": "DECODE",
+   "subpath": "RTTY DECODE SET",
+   "name": "RTTY FFT Scope Averaging",
+   "type": "enum",
+   "range": [
+    0,
+    3
+   ],
+   "options": {
+    "0": "OFF",
+    "1": "2",
+    "2": "3",
+    "3": "4"
+   },
+   "dataRaw": "00 ~ 03",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12
+  },
+  {
+   "item": "0258",
+   "itemHi": "0x02",
+   "itemLo": "0x58",
+   "category": "DECODE",
+   "subpath": "RTTY DECODE SET",
+   "name": "RTTY FFT Scope Waveform Color",
+   "type": "color",
+   "range": [
+    0,
+    255
+   ],
+   "options": null,
+   "dataRaw": "R, G, B: 0000 ~ 0255 each",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12,
+   "note": "IC-705 CI-V ref p.20 Color settings: R, G, B, each 2-byte BCD 0000-0255."
+  },
+  {
+   "item": "0259",
+   "itemHi": "0x02",
+   "itemLo": "0x59",
+   "category": "DECODE",
+   "subpath": "RTTY DECODE SET",
+   "name": "RTTY Decode USOS",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12
+  },
+  {
+   "item": "0260",
+   "itemHi": "0x02",
+   "itemLo": "0x60",
+   "category": "DECODE",
+   "subpath": "RTTY DECODE SET",
+   "name": "RTTY Decode New Line Code",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "CR, LF, CR+LF",
+    "1": "CR+LF"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12,
+   "note": "v1 p.11: 00=CR,LF,CR+LF, 01=CR+LF."
+  },
+  {
+   "item": "0261",
+   "itemHi": "0x02",
+   "itemLo": "0x61",
+   "category": "DECODE",
+   "subpath": "RTTY DECODE SET",
+   "name": "RTTY TX USOS",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12,
+   "note": "v1 p.11: under DECODE > RTTY DECODE SET (TX USOS is its name, not a TX sub-section)."
+  },
+  {
+   "item": "0262",
+   "itemHi": "0x02",
+   "itemLo": "0x62",
+   "category": "DECODE",
+   "subpath": "RTTY DECODE SET",
+   "name": "RTTY Font Color (Receive)",
+   "type": "color",
+   "range": [
+    0,
+    255
+   ],
+   "options": null,
+   "dataRaw": "R, G, B: 0000 ~ 0255 each",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12,
+   "note": "v1 p.11. IC-705 CI-V ref p.20 Color settings: R, G, B, each 2-byte BCD 0000-0255."
+  },
+  {
+   "item": "0263",
+   "itemHi": "0x02",
+   "itemLo": "0x63",
+   "category": "DECODE",
+   "subpath": "RTTY DECODE SET",
+   "name": "RTTY Font Color (Transmit)",
+   "type": "color",
+   "range": [
+    0,
+    255
+   ],
+   "options": null,
+   "dataRaw": "R, G, B: 0000 ~ 0255 each",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12,
+   "note": "v1 p.11. IC-705 CI-V ref p.20 Color settings: R, G, B, each 2-byte BCD 0000-0255."
+  },
+  {
+   "item": "0264",
+   "itemHi": "0x02",
+   "itemLo": "0x64",
+   "category": "DECODE",
+   "subpath": "RTTY DECODE LOG",
+   "name": "RTTY Decode Log",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12
+  },
+  {
+   "item": "0265",
+   "itemHi": "0x02",
+   "itemLo": "0x65",
+   "category": "DECODE",
+   "subpath": "RTTY DECODE LOG",
+   "name": "RTTY File Type",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "Text",
+    "1": "HTML"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12
+  },
+  {
+   "item": "0266",
+   "itemHi": "0x02",
+   "itemLo": "0x66",
+   "category": "DECODE",
+   "subpath": "RTTY DECODE LOG",
+   "name": "RTTY Time Stamp",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12
+  },
+  {
+   "item": "0267",
+   "itemHi": "0x02",
+   "itemLo": "0x67",
+   "category": "DECODE",
+   "subpath": "RTTY DECODE LOG",
+   "name": "RTTY Log Time Stamp (Time)",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "Local",
+    "1": "UTC"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12,
+   "note": "v1 p.11: Log Set > Time Stamp (Time)."
+  },
+  {
+   "item": "0268",
+   "itemHi": "0x02",
+   "itemLo": "0x68",
+   "category": "DECODE",
+   "subpath": "RTTY DECODE LOG",
+   "name": "RTTY Log Time Stamp (Frequency)",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12,
+   "note": "v1 p.11: Log Set > Time Stamp (Frequency)."
+  },
+  {
+   "item": "0269",
+   "itemHi": "0x02",
+   "itemLo": "0x69",
+   "category": "RECORD",
+   "subpath": "Recorder Set",
+   "name": "TX REC Audio",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "Direct",
+    "1": "Monitor"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12
+  },
+  {
+   "item": "0270",
+   "itemHi": "0x02",
+   "itemLo": "0x70",
+   "category": "RECORD",
+   "subpath": "Recorder Set",
+   "name": "RX REC Condition",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "Always",
+    "1": "Squelch Auto"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12
+  },
+  {
+   "item": "0271",
+   "itemHi": "0x02",
+   "itemLo": "0x71",
+   "category": "RECORD",
+   "subpath": "Recorder Set",
+   "name": "File Split",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12
+  },
+  {
+   "item": "0272",
+   "itemHi": "0x02",
+   "itemLo": "0x72",
+   "category": "RECORD",
+   "subpath": "Recorder Set",
+   "name": "PTT Auto REC",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12
+  },
+  {
+   "item": "0273",
+   "itemHi": "0x02",
+   "itemLo": "0x73",
+   "category": "RECORD",
+   "subpath": "Recorder Set",
+   "name": "PRE-REC for PTT Auto REC",
+   "type": "enum",
+   "range": [
+    0,
+    3
+   ],
+   "options": {
+    "0": "OFF",
+    "1": "5sec",
+    "2": "10sec",
+    "3": "15sec"
+   },
+   "dataRaw": "00 ~ 03",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12
+  },
+  {
+   "item": "0274",
+   "itemHi": "0x02",
+   "itemLo": "0x74",
+   "category": "RECORD",
+   "subpath": "Player Set",
+   "name": "Skip Time",
+   "type": "enum",
+   "range": [
+    0,
+    3
+   ],
+   "options": {
+    "0": "3sec",
+    "1": "5sec",
+    "2": "10sec",
+    "3": "30sec"
+   },
+   "dataRaw": "00 ~ 03",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12
+  },
+  {
+   "item": "0275",
+   "itemHi": "0x02",
+   "itemLo": "0x75",
+   "category": "SCAN",
+   "subpath": "SCAN SET",
+   "name": "SCAN Speed",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "Slow",
+    "1": "Fast"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12
+  },
+  {
+   "item": "0276",
+   "itemHi": "0x02",
+   "itemLo": "0x76",
+   "category": "SCAN",
+   "subpath": "SCAN SET",
+   "name": "SCAN Resume",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12
+  },
+  {
+   "item": "0277",
+   "itemHi": "0x02",
+   "itemLo": "0x77",
+   "category": "SCAN",
+   "subpath": "SCAN SET",
+   "name": "Pause Timer",
+   "type": "enum",
+   "range": [
+    0,
+    10
+   ],
+   "options": {
+    "0": "2sec",
+    "1": "1",
+    "2": "2",
+    "3": "3",
+    "4": "4",
+    "5": "5",
+    "6": "6",
+    "7": "7",
+    "8": "8",
+    "9": "20sec in 2 seconds",
+    "10": "HOLD"
+   },
+   "dataRaw": "00 ~ 10",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12
+  },
+  {
+   "item": "0278",
+   "itemHi": "0x02",
+   "itemLo": "0x78",
+   "category": "SCAN",
+   "subpath": "SCAN SET",
+   "name": "Resume Timer",
+   "type": "enum",
+   "range": [
+    0,
+    6
+   ],
+   "options": {
+    "0": "0sec",
+    "1": "1sec",
+    "2": "2sec",
+    "3": "3sec",
+    "4": "4sec",
+    "5": "5sec",
+    "6": "HOLD"
+   },
+   "dataRaw": "00 ~ 06",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12
+  },
+  {
+   "item": "0279",
+   "itemHi": "0x02",
+   "itemLo": "0x79",
+   "category": "SCAN",
+   "subpath": "SCAN SET",
+   "name": "Temporary Skip Timer",
+   "type": "enum",
+   "range": [
+    0,
+    4
+   ],
+   "options": {
+    "0": "5min",
+    "1": "10min",
+    "2": "15min",
+    "3": "While Scanning",
+    "4": "While Powered ON"
+   },
+   "dataRaw": "00 ~ 04",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 12
+  },
+  {
+   "item": "0280",
+   "itemHi": "0x02",
+   "itemLo": "0x80",
+   "category": "SCAN",
+   "subpath": "SCAN SET",
+   "name": "MAIN DIAL Operation",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "Up/Down"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0281",
+   "itemHi": "0x02",
+   "itemLo": "0x81",
+   "category": "GPS",
+   "subpath": null,
+   "name": "GPS Select",
+   "type": "enum",
+   "range": [
+    0,
+    2
+   ],
+   "options": {
+    "0": "OFF",
+    "1": "ON",
+    "2": "Manual"
+   },
+   "dataRaw": "00 ~ 02",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0282",
+   "itemHi": "0x02",
+   "itemLo": "0x82",
+   "category": "GPS",
+   "subpath": null,
+   "name": "SBAS",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0283",
+   "itemHi": "0x02",
+   "itemLo": "0x83",
+   "category": "GPS",
+   "subpath": null,
+   "name": "GLONASS",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0284",
+   "itemHi": "0x02",
+   "itemLo": "0x84",
+   "category": "GPS",
+   "subpath": null,
+   "name": "Power Save",
+   "type": "enum",
+   "range": [
+    0,
+    5
+   ],
+   "options": {
+    "0": "OFF",
+    "1": "1min",
+    "2": "2min",
+    "3": "4min",
+    "4": "8min",
+    "5": "Auto"
+   },
+   "dataRaw": "00 ~ 05",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0285",
+   "itemHi": "0x02",
+   "itemLo": "0x85",
+   "category": "GPS",
+   "subpath": null,
+   "name": "Satellite Information Out",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "GPS/QZSS/GLONASS",
+    "1": "GPS Only"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0286",
+   "itemHi": "0x02",
+   "itemLo": "0x86",
+   "category": "GPS",
+   "subpath": null,
+   "name": "Manual Position",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0287",
+   "itemHi": "0x02",
+   "itemLo": "0x87",
+   "category": "GPS",
+   "subpath": null,
+   "name": "GPS TX Mode",
+   "type": "enum",
+   "range": [
+    0,
+    2
+   ],
+   "options": {
+    "0": "OFF",
+    "1": "D-PRS",
+    "2": "NMEA"
+   },
+   "dataRaw": "00 ~ 02",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0288",
+   "itemHi": "0x02",
+   "itemLo": "0x88",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS",
+   "name": "Unproto Address",
+   "type": "text",
+   "range": null,
+   "options": null,
+   "dataRaw": "",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0289",
+   "itemHi": "0x02",
+   "itemLo": "0x89",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS",
+   "name": "TX Format",
+   "type": "enum",
+   "range": [
+    0,
+    3
+   ],
+   "options": {
+    "0": "Position",
+    "1": "Object",
+    "2": "Item",
+    "3": "Weather"
+   },
+   "dataRaw": "00 ~ 03",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0290",
+   "itemHi": "0x02",
+   "itemLo": "0x90",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Position",
+   "name": "Symbol",
+   "type": "enum",
+   "range": [
+    0,
+    3
+   ],
+   "options": {
+    "0": "No-1",
+    "1": "No-2",
+    "2": "No-3",
+    "3": "No-4"
+   },
+   "dataRaw": "00 ~ 03",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0291",
+   "itemHi": "0x02",
+   "itemLo": "0x91",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Position",
+   "name": "Symbol No-1",
+   "type": "text",
+   "range": null,
+   "options": null,
+   "dataRaw": "",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0292",
+   "itemHi": "0x02",
+   "itemLo": "0x92",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Position",
+   "name": "Symbol No-2",
+   "type": "text",
+   "range": null,
+   "options": null,
+   "dataRaw": "",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0293",
+   "itemHi": "0x02",
+   "itemLo": "0x93",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Position",
+   "name": "Symbol No-3",
+   "type": "text",
+   "range": null,
+   "options": null,
+   "dataRaw": "",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0294",
+   "itemHi": "0x02",
+   "itemLo": "0x94",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Position",
+   "name": "Symbol No-4",
+   "type": "text",
+   "range": null,
+   "options": null,
+   "dataRaw": "",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0295",
+   "itemHi": "0x02",
+   "itemLo": "0x95",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Position",
+   "name": "SSID",
+   "type": "enum",
+   "range": [
+    0,
+    42
+   ],
+   "options": {
+    "0": "- - -",
+    "1": "(- 0)",
+    "2": "-1",
+    "3": "-2",
+    "4": "-3",
+    "5": "-4",
+    "6": "-5",
+    "7": "-6",
+    "8": "-7",
+    "9": "-8",
+    "10": "-9",
+    "11": "-10",
+    "12": "-11",
+    "13": "-12",
+    "14": "-13",
+    "15": "-14",
+    "16": "-15",
+    "17": "-A",
+    "18": "18",
+    "19": "19",
+    "20": "20",
+    "21": "21",
+    "22": "22",
+    "23": "23",
+    "24": "24",
+    "25": "25",
+    "26": "26",
+    "27": "27",
+    "28": "28",
+    "29": "29",
+    "30": "30",
+    "31": "31",
+    "32": "32",
+    "33": "33",
+    "34": "34",
+    "35": "35",
+    "36": "36",
+    "37": "37",
+    "38": "38",
+    "39": "39",
+    "40": "40",
+    "41": "41",
+    "42": "-Z"
+   },
+   "dataRaw": "00 ~ 42",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0296",
+   "itemHi": "0x02",
+   "itemLo": "0x96",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Position",
+   "name": "Comment",
+   "type": "enum",
+   "range": [
+    0,
+    3
+   ],
+   "options": {
+    "0": "No-1",
+    "1": "No-2",
+    "2": "No-3",
+    "3": "No-4"
+   },
+   "dataRaw": "00 ~ 03",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0297",
+   "itemHi": "0x02",
+   "itemLo": "0x97",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Position",
+   "name": "Comment No-1",
+   "type": "text",
+   "range": null,
+   "options": null,
+   "dataRaw": "",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0298",
+   "itemHi": "0x02",
+   "itemLo": "0x98",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Position",
+   "name": "Comment No-2",
+   "type": "text",
+   "range": null,
+   "options": null,
+   "dataRaw": "",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0299",
+   "itemHi": "0x02",
+   "itemLo": "0x99",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Position",
+   "name": "Comment No-3",
+   "type": "text",
+   "range": null,
+   "options": null,
+   "dataRaw": "",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0300",
+   "itemHi": "0x03",
+   "itemLo": "0x00",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Position",
+   "name": "Comment No-4",
+   "type": "text",
+   "range": null,
+   "options": null,
+   "dataRaw": "",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0301",
+   "itemHi": "0x03",
+   "itemLo": "0x01",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Position",
+   "name": "Time Stamp",
+   "type": "enum",
+   "range": [
+    0,
+    2
+   ],
+   "options": {
+    "0": "OFF",
+    "1": "DHM",
+    "2": "HMS"
+   },
+   "dataRaw": "00 ~ 02",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0302",
+   "itemHi": "0x03",
+   "itemLo": "0x02",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Position",
+   "name": "Altitude",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0303",
+   "itemHi": "0x03",
+   "itemLo": "0x03",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Position",
+   "name": "Data Extension",
+   "type": "enum",
+   "range": [
+    0,
+    2
+   ],
+   "options": {
+    "0": "OFF",
+    "1": "Course/Speed",
+    "2": "Power/Height/Gain/Directivity"
+   },
+   "dataRaw": "00 ~ 02",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0304",
+   "itemHi": "0x03",
+   "itemLo": "0x04",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Position",
+   "name": "Power",
+   "type": "enum",
+   "range": [
+    0,
+    9
+   ],
+   "options": {
+    "0": "0W",
+    "1": "1W",
+    "2": "4W",
+    "3": "9W",
+    "4": "16W",
+    "5": "25W",
+    "6": "36W",
+    "7": "49W",
+    "8": "64W",
+    "9": "81W"
+   },
+   "dataRaw": "00 ~ 09",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0305",
+   "itemHi": "0x03",
+   "itemLo": "0x05",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Position",
+   "name": "Height",
+   "type": "enum",
+   "range": [
+    0,
+    9
+   ],
+   "options": {
+    "0": "3m",
+    "1": "6m",
+    "2": "12m",
+    "3": "24m",
+    "4": "49m",
+    "5": "98m",
+    "6": "195m",
+    "7": "390m",
+    "8": "780m",
+    "9": "1561m"
+   },
+   "dataRaw": "00 ~ 09",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0306",
+   "itemHi": "0x03",
+   "itemLo": "0x06",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Position",
+   "name": "Gain",
+   "type": "enum",
+   "range": [
+    0,
+    9
+   ],
+   "options": {
+    "0": "0dB",
+    "1": "1dB",
+    "2": "2dB",
+    "3": "3dB",
+    "4": "4dB",
+    "5": "5dB",
+    "6": "6dB",
+    "7": "7dB",
+    "8": "8dB",
+    "9": "9dB"
+   },
+   "dataRaw": "00 ~ 09",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0307",
+   "itemHi": "0x03",
+   "itemLo": "0x07",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Position",
+   "name": "Directivity",
+   "type": "enum",
+   "range": [
+    0,
+    8
+   ],
+   "options": {
+    "0": "Omni",
+    "1": "45ºNE",
+    "2": "90ºE",
+    "3": "135ºSE",
+    "4": "180ºS",
+    "5": "225ºSW",
+    "6": "270ºW",
+    "7": "315ºNW",
+    "8": "360ºN"
+   },
+   "dataRaw": "00 ~ 08",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0308",
+   "itemHi": "0x03",
+   "itemLo": "0x08",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Object",
+   "name": "Object Name",
+   "type": "text",
+   "range": null,
+   "options": null,
+   "dataRaw": "",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0309",
+   "itemHi": "0x03",
+   "itemLo": "0x09",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Object",
+   "name": "Data Type",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "Live Object",
+    "1": "Kill Object"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0310",
+   "itemHi": "0x03",
+   "itemLo": "0x10",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Object",
+   "name": "Symbol",
+   "type": "text",
+   "range": null,
+   "options": null,
+   "dataRaw": "",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0311",
+   "itemHi": "0x03",
+   "itemLo": "0x11",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Object",
+   "name": "Comment",
+   "type": "text",
+   "range": null,
+   "options": null,
+   "dataRaw": "",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0312",
+   "itemHi": "0x03",
+   "itemLo": "0x12",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Object",
+   "name": "Position",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0313",
+   "itemHi": "0x03",
+   "itemLo": "0x13",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Object",
+   "name": "Data Extension",
+   "type": "enum",
+   "range": [
+    0,
+    2
+   ],
+   "options": {
+    "0": "OFF",
+    "1": "Course/Speed",
+    "2": "Power/Height/Gain/Directivity"
+   },
+   "dataRaw": "00 ~ 02",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0314",
+   "itemHi": "0x03",
+   "itemLo": "0x14",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Object",
+   "name": "Course",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "00 ~ 36",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 13
+  },
+  {
+   "item": "0315",
+   "itemHi": "0x03",
+   "itemLo": "0x15",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Object",
+   "name": "Speed",
+   "type": "level",
+   "range": [
+    0,
+    1850
+   ],
+   "options": null,
+   "dataRaw": "0000 ~ 1850",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0316",
+   "itemHi": "0x03",
+   "itemLo": "0x16",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Object",
+   "name": "Power",
+   "type": "enum",
+   "range": [
+    0,
+    9
+   ],
+   "options": {
+    "0": "0W",
+    "1": "1W",
+    "2": "4W",
+    "3": "9W",
+    "4": "16W",
+    "5": "25W",
+    "6": "36W",
+    "7": "49W",
+    "8": "64W",
+    "9": "81W"
+   },
+   "dataRaw": "00 ~ 09",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0317",
+   "itemHi": "0x03",
+   "itemLo": "0x17",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Object",
+   "name": "Height",
+   "type": "enum",
+   "range": [
+    0,
+    9
+   ],
+   "options": {
+    "0": "3m",
+    "1": "6m",
+    "2": "12m",
+    "3": "24m",
+    "4": "49m",
+    "5": "98m",
+    "6": "195m",
+    "7": "390m",
+    "8": "780m",
+    "9": "1561m"
+   },
+   "dataRaw": "00 ~ 09",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0318",
+   "itemHi": "0x03",
+   "itemLo": "0x18",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Object",
+   "name": "Gain",
+   "type": "enum",
+   "range": [
+    0,
+    9
+   ],
+   "options": {
+    "0": "0dB",
+    "1": "1dB",
+    "2": "2dB",
+    "3": "3dB",
+    "4": "4dB",
+    "5": "5dB",
+    "6": "6dB",
+    "7": "7dB",
+    "8": "8dB",
+    "9": "9dB"
+   },
+   "dataRaw": "00 ~ 09",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0319",
+   "itemHi": "0x03",
+   "itemLo": "0x19",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Object",
+   "name": "Directivity",
+   "type": "enum",
+   "range": [
+    0,
+    8
+   ],
+   "options": {
+    "0": "Omni",
+    "1": "45ºNE",
+    "2": "90ºE",
+    "3": "135ºSE",
+    "4": "180ºS",
+    "5": "225ºSW",
+    "6": "270ºW",
+    "7": "315ºNW",
+    "8": "360ºN"
+   },
+   "dataRaw": "00 ~ 08",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0320",
+   "itemHi": "0x03",
+   "itemLo": "0x20",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Object",
+   "name": "SSID",
+   "type": "enum",
+   "range": [
+    0,
+    42
+   ],
+   "options": {
+    "0": "- - -",
+    "1": "(- 0)",
+    "2": "-1",
+    "3": "-2",
+    "4": "-3",
+    "5": "-4",
+    "6": "-5",
+    "7": "-6",
+    "8": "-7",
+    "9": "-8",
+    "10": "-9",
+    "11": "-10",
+    "12": "-11",
+    "13": "-12",
+    "14": "-13",
+    "15": "-14",
+    "16": "-15",
+    "17": "-A",
+    "18": "18",
+    "19": "19",
+    "20": "20",
+    "21": "21",
+    "22": "22",
+    "23": "23",
+    "24": "24",
+    "25": "25",
+    "26": "26",
+    "27": "27",
+    "28": "28",
+    "29": "29",
+    "30": "30",
+    "31": "31",
+    "32": "32",
+    "33": "33",
+    "34": "34",
+    "35": "35",
+    "36": "36",
+    "37": "37",
+    "38": "38",
+    "39": "39",
+    "40": "40",
+    "41": "41",
+    "42": "-Z"
+   },
+   "dataRaw": "00 ~ 42",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0321",
+   "itemHi": "0x03",
+   "itemLo": "0x21",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Object",
+   "name": "Time Stamp",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "DHM",
+    "1": "HMS"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 13
+  },
+  {
+   "item": "0322",
+   "itemHi": "0x03",
+   "itemLo": "0x22",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Item",
+   "name": "Item Name",
+   "type": "text",
+   "range": null,
+   "options": null,
+   "dataRaw": "",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 14
+  },
+  {
+   "item": "0323",
+   "itemHi": "0x03",
+   "itemLo": "0x23",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Item",
+   "name": "Data Type",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "Live Item",
+    "1": "Killed Item"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 14
+  },
+  {
+   "item": "0324",
+   "itemHi": "0x03",
+   "itemLo": "0x24",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Item",
+   "name": "Symbol",
+   "type": "text",
+   "range": null,
+   "options": null,
+   "dataRaw": "",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 14
+  },
+  {
+   "item": "0325",
+   "itemHi": "0x03",
+   "itemLo": "0x25",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Item",
+   "name": "Comment",
+   "type": "text",
+   "range": null,
+   "options": null,
+   "dataRaw": "",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 14
+  },
+  {
+   "item": "0326",
+   "itemHi": "0x03",
+   "itemLo": "0x26",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Item",
+   "name": "Position",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 14
+  },
+  {
+   "item": "0327",
+   "itemHi": "0x03",
+   "itemLo": "0x27",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Item",
+   "name": "Data Extension",
+   "type": "enum",
+   "range": [
+    0,
+    2
+   ],
+   "options": {
+    "0": "OFF",
+    "1": "Course/Speed",
+    "2": "Power/Height/Gain/Directivity"
+   },
+   "dataRaw": "00 ~ 02",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 14
+  },
+  {
+   "item": "0328",
+   "itemHi": "0x03",
+   "itemLo": "0x28",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Item",
+   "name": "Course",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "00 ~ 36",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 14
+  },
+  {
+   "item": "0329",
+   "itemHi": "0x03",
+   "itemLo": "0x29",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Item",
+   "name": "Speed",
+   "type": "level",
+   "range": [
+    0,
+    1850
+   ],
+   "options": null,
+   "dataRaw": "0000 ~ 1850",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 14
+  },
+  {
+   "item": "0330",
+   "itemHi": "0x03",
+   "itemLo": "0x30",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Item",
+   "name": "Power",
+   "type": "enum",
+   "range": [
+    0,
+    9
+   ],
+   "options": {
+    "0": "0W",
+    "1": "1W",
+    "2": "4W",
+    "3": "9W",
+    "4": "16W",
+    "5": "25W",
+    "6": "36W",
+    "7": "49W",
+    "8": "64W",
+    "9": "81W"
+   },
+   "dataRaw": "00 ~ 09",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 14
+  },
+  {
+   "item": "0331",
+   "itemHi": "0x03",
+   "itemLo": "0x31",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Item",
+   "name": "Height",
+   "type": "enum",
+   "range": [
+    0,
+    9
+   ],
+   "options": {
+    "0": "3m",
+    "1": "6m",
+    "2": "12m",
+    "3": "24m",
+    "4": "49m",
+    "5": "98m",
+    "6": "195m",
+    "7": "390m",
+    "8": "780m",
+    "9": "1561m"
+   },
+   "dataRaw": "00 ~ 09",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 14
+  },
+  {
+   "item": "0332",
+   "itemHi": "0x03",
+   "itemLo": "0x32",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Item",
+   "name": "Gain",
+   "type": "enum",
+   "range": [
+    0,
+    9
+   ],
+   "options": {
+    "0": "0dB",
+    "1": "1dB",
+    "2": "2dB",
+    "3": "3dB",
+    "4": "4dB",
+    "5": "5dB",
+    "6": "6dB",
+    "7": "7dB",
+    "8": "8dB",
+    "9": "9dB"
+   },
+   "dataRaw": "00 ~ 09",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 14
+  },
+  {
+   "item": "0333",
+   "itemHi": "0x03",
+   "itemLo": "0x33",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Item",
+   "name": "Directivity",
+   "type": "enum",
+   "range": [
+    0,
+    8
+   ],
+   "options": {
+    "0": "Omni",
+    "1": "45ºNE",
+    "2": "90ºE",
+    "3": "135ºSE",
+    "4": "180ºS",
+    "5": "225ºSW",
+    "6": "270ºW",
+    "7": "315ºNW",
+    "8": "360ºN"
+   },
+   "dataRaw": "00 ~ 08",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 14
+  },
+  {
+   "item": "0334",
+   "itemHi": "0x03",
+   "itemLo": "0x34",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Item",
+   "name": "SSID",
+   "type": "enum",
+   "range": [
+    0,
+    42
+   ],
+   "options": {
+    "0": "- - -",
+    "1": "(- 0)",
+    "2": "-1",
+    "3": "-2",
+    "4": "-3",
+    "5": "-4",
+    "6": "-5",
+    "7": "-6",
+    "8": "-7",
+    "9": "-8",
+    "10": "-9",
+    "11": "-10",
+    "12": "-11",
+    "13": "-12",
+    "14": "-13",
+    "15": "-14",
+    "16": "-15",
+    "17": "-A",
+    "18": "18",
+    "19": "19",
+    "20": "20",
+    "21": "21",
+    "22": "22",
+    "23": "23",
+    "24": "24",
+    "25": "25",
+    "26": "26",
+    "27": "27",
+    "28": "28",
+    "29": "29",
+    "30": "30",
+    "31": "31",
+    "32": "32",
+    "33": "33",
+    "34": "34",
+    "35": "35",
+    "36": "36",
+    "37": "37",
+    "38": "38",
+    "39": "39",
+    "40": "40",
+    "41": "41",
+    "42": "-Z"
+   },
+   "dataRaw": "00 ~ 42",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 14
+  },
+  {
+   "item": "0335",
+   "itemHi": "0x03",
+   "itemLo": "0x35",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Weather",
+   "name": "Symbol",
+   "type": "text",
+   "range": null,
+   "options": null,
+   "dataRaw": "",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 14
+  },
+  {
+   "item": "0336",
+   "itemHi": "0x03",
+   "itemLo": "0x36",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Weather",
+   "name": "SSID",
+   "type": "enum",
+   "range": [
+    0,
+    42
+   ],
+   "options": {
+    "0": "- - -",
+    "1": "(- 0)",
+    "2": "-1",
+    "3": "-2",
+    "4": "-3",
+    "5": "-4",
+    "6": "-5",
+    "7": "-6",
+    "8": "-7",
+    "9": "-8",
+    "10": "-9",
+    "11": "-10",
+    "12": "-11",
+    "13": "-12",
+    "14": "-13",
+    "15": "-14",
+    "16": "-15",
+    "17": "-A",
+    "18": "18",
+    "19": "19",
+    "20": "20",
+    "21": "21",
+    "22": "22",
+    "23": "23",
+    "24": "24",
+    "25": "25",
+    "26": "26",
+    "27": "27",
+    "28": "28",
+    "29": "29",
+    "30": "30",
+    "31": "31",
+    "32": "32",
+    "33": "33",
+    "34": "34",
+    "35": "35",
+    "36": "36",
+    "37": "37",
+    "38": "38",
+    "39": "39",
+    "40": "40",
+    "41": "41",
+    "42": "-Z"
+   },
+   "dataRaw": "00 ~ 42",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 14
+  },
+  {
+   "item": "0337",
+   "itemHi": "0x03",
+   "itemLo": "0x37",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Weather",
+   "name": "Comment",
+   "type": "text",
+   "range": null,
+   "options": null,
+   "dataRaw": "",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 14
+  },
+  {
+   "item": "0338",
+   "itemHi": "0x03",
+   "itemLo": "0x38",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > D-PRS > TX Format > Weather",
+   "name": "Time Stamp",
+   "type": "enum",
+   "range": [
+    0,
+    2
+   ],
+   "options": {
+    "0": "OFF",
+    "1": "DHM",
+    "2": "HMS"
+   },
+   "dataRaw": "00 ~ 02",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 14
+  },
+  {
+   "item": "0339",
+   "itemHi": "0x03",
+   "itemLo": "0x39",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > NMEA",
+   "name": "RMC",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 14
+  },
+  {
+   "item": "0340",
+   "itemHi": "0x03",
+   "itemLo": "0x40",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > NMEA",
+   "name": "GGA",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 14
+  },
+  {
+   "item": "0341",
+   "itemHi": "0x03",
+   "itemLo": "0x41",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > NMEA",
+   "name": "GLL",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 14
+  },
+  {
+   "item": "0342",
+   "itemHi": "0x03",
+   "itemLo": "0x42",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > NMEA",
+   "name": "GSA",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 14
+  },
+  {
+   "item": "0343",
+   "itemHi": "0x03",
+   "itemLo": "0x43",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > NMEA",
+   "name": "VTG",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 14
+  },
+  {
+   "item": "0344",
+   "itemHi": "0x03",
+   "itemLo": "0x44",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > NMEA",
+   "name": "GSV",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 14
+  },
+  {
+   "item": "0345",
+   "itemHi": "0x03",
+   "itemLo": "0x45",
+   "category": "GPS",
+   "subpath": "GPS TX Mode > NMEA",
+   "name": "GPS Message",
+   "type": "text",
+   "range": null,
+   "options": null,
+   "dataRaw": "",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 14
+  },
+  {
+   "item": "0346",
+   "itemHi": "0x03",
+   "itemLo": "0x46",
+   "category": "GPS",
+   "subpath": "GPS Alarm",
+   "name": "Alarm Area (Group)",
+   "type": "deferred",
+   "range": null,
+   "options": null,
+   "dataRaw": "",
+   "readOnly": false,
+   "deferred": true,
+   "civPage": 14,
+   "note": "v1 p.13."
+  },
+  {
+   "item": "0347",
+   "itemHi": "0x03",
+   "itemLo": "0x47",
+   "category": "GPS",
+   "subpath": "GPS Alarm",
+   "name": "Alarm Area (RX/Memory)",
+   "type": "enum",
+   "range": [
+    0,
+    2
+   ],
+   "options": {
+    "0": "Limited",
+    "1": "Extended",
+    "2": "Both"
+   },
+   "dataRaw": "00 ~ 02",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 14,
+   "note": "v1 p.13."
+  },
+  {
+   "item": "0348",
+   "itemHi": "0x03",
+   "itemLo": "0x48",
+   "category": "GPS",
+   "subpath": "GPS Logger",
+   "name": "GPS Logger",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 14
+  },
+  {
+   "item": "0349",
+   "itemHi": "0x03",
+   "itemLo": "0x49",
+   "category": "GPS",
+   "subpath": "GPS Logger",
+   "name": "Record Interval",
+   "type": "enum",
+   "range": [
+    0,
+    6
+   ],
+   "options": {
+    "0": "1sec",
+    "1": "5sec",
+    "2": "10sec",
+    "3": "30sec",
+    "4": "1min",
+    "5": "5min",
+    "6": "10min"
+   },
+   "dataRaw": "00 ~ 06",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 14
+  },
+  {
+   "item": "0350",
+   "itemHi": "0x03",
+   "itemLo": "0x50",
+   "category": "GPS",
+   "subpath": "GPS Logger",
+   "name": "RMC",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 14
+  },
+  {
+   "item": "0351",
+   "itemHi": "0x03",
+   "itemLo": "0x51",
+   "category": "GPS",
+   "subpath": "GPS Logger",
+   "name": "GGA",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 14
+  },
+  {
+   "item": "0352",
+   "itemHi": "0x03",
+   "itemLo": "0x52",
+   "category": "GPS",
+   "subpath": "GPS Logger",
+   "name": "VTG",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 14
+  },
+  {
+   "item": "0353",
+   "itemHi": "0x03",
+   "itemLo": "0x53",
+   "category": "GPS",
+   "subpath": "GPS Logger",
+   "name": "GSA",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 14
+  },
+  {
+   "item": "0354",
+   "itemHi": "0x03",
+   "itemLo": "0x54",
+   "category": "GPS",
+   "subpath": null,
+   "name": "GPS Auto TX",
+   "type": "enum",
+   "range": [
+    0,
+    6
+   ],
+   "options": {
+    "0": "OFF",
+    "1": "30sec",
+    "2": "1min",
+    "3": "3min",
+    "4": "5min",
+    "5": "10min",
+    "6": "30min"
+   },
+   "dataRaw": "00 ~ 06",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 14
+  },
+  {
+   "item": "0355",
+   "itemHi": "0x03",
+   "itemLo": "0x55",
+   "category": "DTMF",
+   "subpath": "DTMF SET",
+   "name": "DTMF Speed",
+   "type": "enum",
+   "range": [
+    0,
+    3
+   ],
+   "options": {
+    "0": "100ms",
+    "1": "200ms",
+    "2": "300ms",
+    "3": "500ms"
+   },
+   "dataRaw": "00 ~ 03",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 14
+  },
+  {
+   "item": "0356",
+   "itemHi": "0x03",
+   "itemLo": "0x56",
+   "category": "NB",
+   "subpath": null,
+   "name": "NB Level",
+   "type": "level",
+   "range": [
+    0,
+    255
+   ],
+   "options": null,
+   "dataRaw": "0000 ~ 0255",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 14,
+   "note": "v1 p.13: Send/read the NB LEVEL setting."
+  },
+  {
+   "item": "0357",
+   "itemHi": "0x03",
+   "itemLo": "0x57",
+   "category": "NB",
+   "subpath": null,
+   "name": "NB DEPTH",
+   "type": "enum",
+   "range": [
+    0,
+    9
+   ],
+   "options": {
+    "0": "1",
+    "1": "2",
+    "2": "3",
+    "3": "4",
+    "4": "5",
+    "5": "6",
+    "6": "7",
+    "7": "8",
+    "8": "9",
+    "9": "10"
+   },
+   "dataRaw": "00 ~ 09",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 14
+  },
+  {
+   "item": "0358",
+   "itemHi": "0x03",
+   "itemLo": "0x58",
+   "category": "NB",
+   "subpath": null,
+   "name": "NB WIDTH",
+   "type": "level",
+   "range": [
+    0,
+    255
+   ],
+   "options": null,
+   "dataRaw": "0000 ~ 0255",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 14
+  },
+  {
+   "item": "0359",
+   "itemHi": "0x03",
+   "itemLo": "0x59",
+   "category": "VOX",
+   "subpath": null,
+   "name": "VOX DELAY",
+   "type": "enum",
+   "range": [
+    0,
+    20
+   ],
+   "options": {
+    "0": "0.0s",
+    "1": "0.1s",
+    "2": "0.2s",
+    "3": "0.3s",
+    "4": "0.4s",
+    "5": "0.5s",
+    "6": "0.6s",
+    "7": "0.7s",
+    "8": "0.8s",
+    "9": "0.9s",
+    "10": "1.0s",
+    "11": "1.1s",
+    "12": "1.2s",
+    "13": "1.3s",
+    "14": "1.4s",
+    "15": "1.5s",
+    "16": "1.6s",
+    "17": "1.7s",
+    "18": "1.8s",
+    "19": "1.9s",
+    "20": "2.0s"
+   },
+   "dataRaw": "00 ~ 20",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 15
+  },
+  {
+   "item": "0360",
+   "itemHi": "0x03",
+   "itemLo": "0x60",
+   "category": "VOX",
+   "subpath": null,
+   "name": "VOICE DELAY",
+   "type": "enum",
+   "range": [
+    0,
+    3
+   ],
+   "options": {
+    "0": "OFF",
+    "1": "SHORT",
+    "2": "MID",
+    "3": "LONG"
+   },
+   "dataRaw": "00 ~ 03",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 15
+  },
+  {
+   "item": "0361",
+   "itemHi": "0x03",
+   "itemLo": "0x61",
+   "category": "CD",
+   "subpath": null,
+   "name": "Call Sign Display/ Name Display",
+   "type": "toggle",
+   "range": null,
+   "options": {
+    "0": "Call Sign Display",
+    "1": "Name Display"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 15
+  },
+  {
+   "item": "0362",
+   "itemHi": "0x03",
+   "itemLo": "0x62",
+   "category": "GPS Position",
+   "subpath": null,
+   "name": "Compass Direction",
+   "type": "enum",
+   "range": [
+    0,
+    2
+   ],
+   "options": {
+    "0": "Heading Up",
+    "1": "North Up",
+    "2": "South Up"
+   },
+   "dataRaw": "00 ~ 02",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 15
   }
  ]
 }

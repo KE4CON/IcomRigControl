@@ -48,6 +48,32 @@ None yet.
 
 ## Sessions
 
+### 2026-12-24 — Radio Menu: IC-705 items 0239-0362, colors, pick-lists (full-control pass, group 7b)
+
+Read the IC-705 CI-V Reference v1 (2020-07-21) pp.11-15 and p.20, and the IC-7300MK2 CI-V Reference pp.13-14 and p.22,
+rendered. Both extractors (pdfplumber, PyMuPDF) were re-run on those pages; crosscheck.py agrees except for seven
+image-verified allow-listed codes (0291-0294, 0310, 0324, 0335: the tools differ only in option prose).
+- ☑ FIXED (found in group 7a): the IC-705 catalog stopped at item 0238. run_pipeline.py now reads the v1 reference's
+  pp.12-15 for items after 0238 and merges them (each with a `source` field). 124 items added. The catalog was
+  first built from the newer reference 4b, which is not in the cloud: v1 matches 4b on 233 of the 236 items both
+  have (the three that differ are newer in 4b), so the numbering is stable. Test: FullCivGroup7bTests.Ic705_Catalog_RunsTo0362.
+- ☑ FIXED: the extractors missed codes with a footnote mark ("0339*6") and headings with no ">" (VOICE, VOX, GPS,
+  NB, CD), and PyMuPDF's last row (0362) swallowed the rest of the page.
+- ☑ BUG FIXED: pick-lists stopped at the first ")" inside a label, did not spell out ranges ("00=0.0s ~ 20=2.0s"),
+  and missed "to" and a missing "=". About 60 enum items on the three radios showed only one or two choices.
+  type_catalog.py now reads balanced brackets and fills every code in the item's data range; the CI catalog test
+  now fails if any code in an enum's "NN ~ MM" range has no choice. Tests: FullCivGroup7bTests.PickLists_HaveEveryChoice,
+  RadioMenuCatalogValidationTests.
+- ☑ BUG FIXED: IC-705 items 0173-0183 (scope colors and settings) were filed under SD Card. Test: Ic705_Catalog_RunsTo0362.
+- ☑ Color items (IC-705 ref p.20, MK2 ref p.22: R, G, B, each 2-byte BCD 0000-0255): 8 on the IC-705, 12 on the
+  MK2, typed "color" with sliders. Test: FullCivGroup7bTests.Color_IsThreeTwoByteBcdParts, ColorItems_AreTypedAndEditable.
+- ⏸ Left deferred on purpose: the MK2's IP address, gateway, DNS and port items (0101-0106, 0110-0112). Writing them
+  from the program could cut off the network link in use. Text items (names, My Call, NTP server) are not shown.
+- ◐ The IC-7300's deferred items: its manual pp.19-10 to 19-12 are still not read. One inconsistency noted: the
+  IC-7300 manual lists only OFF/ON for item 0098 but gives the range 00-02 (the IC-705 and MK2 say 01 = 10s Hold,
+  02 = ON), so code 2 shows as "2". The MK2 raw extractions were not regenerated (their typed result is the same).
+- ☐ On the radios (TESTING_CHECKLIST); re-check items 0239-0362 against reference 4b on Jim's Mac.
+
 ### 2026-12-24 — Voice announce, radio NTP, CI-V output for ANT, key settings (full-control pass, group 7a)
 
 Read the IC-705 CI-V Reference (pp.3, 15, 20, rendered), the IC-7300MK2 CI-V Reference (command table, pp.21-22,

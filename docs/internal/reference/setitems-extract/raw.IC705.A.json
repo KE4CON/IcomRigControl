@@ -1886,5 +1886,1121 @@
   "data": "",
   "desc": "FIX Edges > 400-00 - 470-00 > Send/read the No-3 setting",
   "page": 11
+ },
+ {
+  "code": "0239",
+  "cat": "AUDIO > AUDIO SCOPE SET",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the FFT Scope Waveform Type setting (00=Line, 01=Fill)",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0240",
+  "cat": "AUDIO > AUDIO SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "Send/read the FFT Scope Waveform Color setting",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0241",
+  "cat": "AUDIO > AUDIO SCOPE SET",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the FFT Scope Waterfall Display setting (00=OFF, 01=ON)",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0242",
+  "cat": "AUDIO > AUDIO SCOPE SET",
+  "mode": null,
+  "data": "",
+  "desc": "Send/read the Oscilloscope Waveform Color setting",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0243",
+  "cat": "VOICE",
+  "mode": null,
+  "data": "0000 ~ 0255",
+  "desc": "Send/read the TX LEVEL setting (0000=0% ~ 0255=100%)",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0244",
+  "cat": "VOICE",
+  "mode": null,
+  "data": "00/01",
+  "desc": "VOICE TX SET > Send/read the Auto Monitor setting (00=OFF, 01=ON)",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0245",
+  "cat": "VOICE",
+  "mode": null,
+  "data": "01 ~ 15",
+  "desc": "VOICE TX SET > Send/read the Repeat Time setting (01=1sec ~ 15=15sec)",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0246",
+  "cat": "KEYER > KEYER 001",
+  "mode": null,
+  "data": "00 ~ 04",
+  "desc": "Send/read the Number Style setting (00=Normal,01=190→ANO, 02=190→ANT,03=90→NO, 04=90→NT)",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0247",
+  "cat": "KEYER > KEYER 001",
+  "mode": null,
+  "data": "01 ~ 08",
+  "desc": "Send/read the Count Up Trigger setting (01=M1 ~ 08=M8)",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0248",
+  "cat": "KEYER > KEYER 001",
+  "mode": null,
+  "data": "0001 ~ 9999",
+  "desc": "Send/read Present Number setting (0001=1 ~ 9999=9999)",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0249",
+  "cat": "KEYER > CW-KEY SET",
+  "mode": null,
+  "data": "0000 ~ 0255",
+  "desc": "Send/read Side Tone Level setting (0000=0% ~ 0255=100%)",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0250",
+  "cat": "KEYER > CW-KEY SET",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read Side Tone Level Limit setting (00=OFF, 01=ON)",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0251",
+  "cat": "KEYER > CW-KEY SET",
+  "mode": null,
+  "data": "01 ~ 60",
+  "desc": "Send/read Keyer Repeat Time setting (01=1sec ~ 60=60sec)",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0252",
+  "cat": "KEYER > CW-KEY SET",
+  "mode": null,
+  "data": "28 ~ 45",
+  "desc": "Send/read Dot/Dash Ratio setting ( 28=1:1:2-8 ~ 45=1:1:4-5 in 0-1 steps)",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0253",
+  "cat": "KEYER > CW-KEY SET",
+  "mode": null,
+  "data": "00 ~ 03",
+  "desc": "Send/read Rise Time setting ( 00=2ms, 01=4ms, 02=6ms, 03=8ms)",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0254",
+  "cat": "KEYER > CW-KEY SET",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read Paddle Polarity setting (00=Normal, 01=Reverse)",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0255",
+  "cat": "KEYER > CW-KEY SET",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Send/read Key Type setting (00=Straight, 01=Bug, 02=Paddle)",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0256",
+  "cat": "KEYER > CW-KEY SET",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Send/read MIC Up/Down Keyer setting ( 00=OFF, 01=ON (UP/DOWN), 02=ON (A/B))",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0257",
+  "cat": "DECODE > RTTY DECODE SET",
+  "mode": null,
+  "data": "00 ~ 03",
+  "desc": "Send/read the FFT Scope Averaging setting (00=OFF, 01=2, 02=3, 03=4)",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0258",
+  "cat": "DECODE > RTTY DECODE SET",
+  "mode": null,
+  "data": "",
+  "desc": "Send/read the FFT Scope Waveform Color setting",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0259",
+  "cat": "DECODE > RTTY DECODE SET",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Decode USOS setting (00=OFF, 01=ON)",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0260",
+  "cat": "DECODE > RTTY DECODE SET",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Decode New Line Code setting (00=CR,LF,CR+LF, 01=CR+LF)",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0261",
+  "cat": "DECODE > RTTY DECODE SET",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the TX USOS setting (00=OFF, 01=ON)",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0262",
+  "cat": "DECODE > RTTY DECODE SET",
+  "mode": null,
+  "data": "",
+  "desc": "Send/read the Font Color (Receive) setting",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0263",
+  "cat": "DECODE > RTTY DECODE SET",
+  "mode": null,
+  "data": "",
+  "desc": "Send/read the Font Color (Transmit) setting",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0264",
+  "cat": "DECODE > RTTY DECODE LOG",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Decode Log setting (00=OFF, 01=ON)",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0265",
+  "cat": "DECODE > RTTY DECODE LOG",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Log Set > Send/read the File Type setting (00=Text, 01=HTML)",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0266",
+  "cat": "DECODE > RTTY DECODE LOG",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Log Set > Send/read the Time Stamp setting (00=OFF, 01=ON)",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0267",
+  "cat": "DECODE > RTTY DECODE LOG",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Log Set > Send/read the Time Stamp (Time) setting (00=Local, 01=UTC)",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0268",
+  "cat": "DECODE > RTTY DECODE LOG",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Log Set > Send/read the Time Stamp (Frequency) setting (00=OFF, 01=ON)",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0269",
+  "cat": "RECORD > Recorder Set",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the TX REC Audio setting (00=Direct, 01= Monitor)",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0270",
+  "cat": "RECORD > Recorder Set",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the RX REC Condition setting (00=Always, 01=Squelch Auto)",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0271",
+  "cat": "RECORD > Recorder Set",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the File Split setting (00=OFF, 01=ON)",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0272",
+  "cat": "RECORD > Recorder Set",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the PTT Auto REC setting (00=OFF, 01=ON)",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0273",
+  "cat": "RECORD > Recorder Set",
+  "mode": null,
+  "data": "00 ~ 03",
+  "desc": "Send/read the PRE-REC for PTT Auto REC setting ( 00=OFF, 01=5sec, 02=10sec, 03=15sec)",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0274",
+  "cat": "RECORD > Player Set",
+  "mode": null,
+  "data": "00 ~ 03",
+  "desc": "Send/read the Skip Time setting ( 00=3sec, 01=5sec, 02=10sec, 03=30sec)",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0275",
+  "cat": "SCAN > SCAN SET",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the SCAN Speed setting (00=Slow, 01=Fast)",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0276",
+  "cat": "SCAN > SCAN SET",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the SCAN Resume setting (00=OFF, 01=ON)",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0277",
+  "cat": "SCAN > SCAN SET",
+  "mode": null,
+  "data": "00 ~ 10",
+  "desc": "Send/read the Pause Timer setting ( 00=2sec ~ 09=20sec in 2 seconds, 10=HOLD)",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0278",
+  "cat": "SCAN > SCAN SET",
+  "mode": null,
+  "data": "00 ~ 06",
+  "desc": "Send/read the Resume Timer setting (00=0sec ~ 05=5sec, 06=HOLD)",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0279",
+  "cat": "SCAN > SCAN SET",
+  "mode": null,
+  "data": "00 ~ 04",
+  "desc": "Send/read the Temporary Skip Timer setting ( 00=5min, 01=10min, 02=15min, 03=While Scanning, 04=While Powered ON)",
+  "page": 12,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0280",
+  "cat": "SCAN > SCAN SET",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the MAIN DIAL Operation (SCAN) setting (00=OFF, 01=Up/Down)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0281",
+  "cat": "GPS",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "GPS Set > Send/read the GPS Select setting (00=OFF, 01=ON, 02=Manual)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0282",
+  "cat": "GPS",
+  "mode": null,
+  "data": "00/01",
+  "desc": "GPS Set > GPS Option > Send/read the SBAS setting (00=OFF, 01=ON)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0283",
+  "cat": "GPS",
+  "mode": null,
+  "data": "00/01",
+  "desc": "GPS Set > GPS Option > Send/read the GLONASS setting (00=OFF, 01=ON)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0284",
+  "cat": "GPS",
+  "mode": null,
+  "data": "00 ~ 05",
+  "desc": "GPS Set > GPS Option > Send/read the Power Save setting ( 00=OFF, 01=1min, 02=2min, 03=4min, 04=8min, 05=Auto)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0285",
+  "cat": "GPS",
+  "mode": null,
+  "data": "00/01",
+  "desc": "GPS Set > GPS Option > Send/read the Satellite Information Out setting ( 00=GPS/QZSS/GLONASS, 01=GPS Only)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0286",
+  "cat": "GPS",
+  "mode": null,
+  "data": "",
+  "desc": "GPS Set > Send/read the Manual Position setting",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0287",
+  "cat": "GPS",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Send/read the GPS TX Mode setting (00=OFF, 01=D-PRS, 02=NMEA)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0288",
+  "cat": "GPS > GPS TX Mode > D-PRS",
+  "mode": null,
+  "data": "Send/read the Unproto Address setting (Up to 56 characters)",
+  "desc": "Send/read the Unproto Address setting (Up to 56 characters)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0289",
+  "cat": "GPS > GPS TX Mode > D-PRS",
+  "mode": null,
+  "data": "00 ~ 03",
+  "desc": "Send/read the TX Format setting ( 00=Position, 01=Object, 02=Item, 03=Weather)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0290",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Position",
+  "mode": null,
+  "data": "00 ~ 03",
+  "desc": "Send/read the Symbol setting ( 00=No-1, 01=No-2, 02=No-3, 03=No-4)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0291",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Position",
+  "mode": null,
+  "data": "",
+  "desc": "Send/read the Symbol No-1 setting (2 characters)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0292",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Position",
+  "mode": null,
+  "data": "",
+  "desc": "Send/read the Symbol No-2 setting (2 characters)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0293",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Position",
+  "mode": null,
+  "data": "",
+  "desc": "Send/read the Symbol No-3 setting (2 characters)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0294",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Position",
+  "mode": null,
+  "data": "",
+  "desc": "Send/read the Symbol No-4 setting (2 characters)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0295",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Position",
+  "mode": null,
+  "data": "00 ~ 42",
+  "desc": "Send/read the SSID setting ( 00= - - -, 01=(- 0), 02= -1 ~ 16= -15, 17= -A ~ 42=-Z)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0296",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Position",
+  "mode": null,
+  "data": "00 ~ 03",
+  "desc": "Send/read the Comment setting (00=No-1, 01=No-2, 02=No-3, 03=No-4)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0297",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Position",
+  "mode": null,
+  "data": "Send/read the Comment No-1 setting (Up to 43 characters)",
+  "desc": "Send/read the Comment No-1 setting (Up to 43 characters)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0298",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Position",
+  "mode": null,
+  "data": "Send/read the Comment No-2 setting (Up to 43 characters)",
+  "desc": "Send/read the Comment No-2 setting (Up to 43 characters)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0299",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Position",
+  "mode": null,
+  "data": "Send/read the Comment No-3 setting (Up to 43 characters)",
+  "desc": "Send/read the Comment No-3 setting (Up to 43 characters)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0300",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Position",
+  "mode": null,
+  "data": "Send/read the Comment No-4 setting (Up to 43 characters)",
+  "desc": "Send/read the Comment No-4 setting (Up to 43 characters)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0301",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Position",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Send/read the Time Stamp setting (00=OFF, 01=DHM, 02=HMS)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0302",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Position",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Altitude setting (00=OFF, 01=ON)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0303",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Position",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Send/read the Data Extension setting ( 00=OFF, 01=Course/Speed, 02=Power/Height/Gain/Directivity)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0304",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Position",
+  "mode": null,
+  "data": "00 ~ 09",
+  "desc": "Send/read the Power setting ( 00=0W, 01=1W, 02=4W, 03=9W, 04=16W, 05=25W, 06=36W, 07=49W, 08=64W, 09=81W)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0305",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Position",
+  "mode": null,
+  "data": "00 ~ 09",
+  "desc": "Send/read the Height setting ( 00=3m, 01=6m, 02=12m, 03=24m, 04=49m, 05=98m, 06=195m, 07=390m, 08=780m, 09=1561m)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0306",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Position",
+  "mode": null,
+  "data": "00 ~ 09",
+  "desc": "Send/read the Gain setting (00=0dB ~ 09=9dB)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0307",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Position",
+  "mode": null,
+  "data": "00 ~ 08",
+  "desc": "Send/read the Directivity setting ( 00=Omni, 01=45ºNE, 02=90ºE, 03=135ºSE, 04=180ºS, 05=225ºSW, 06=270ºW, 07=315ºNW, 08=360ºN)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0308",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Object",
+  "mode": null,
+  "data": "Send/read the Object Name setting (Up to 9 characters)",
+  "desc": "Send/read the Object Name setting (Up to 9 characters)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0309",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Object",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Data Type setting (00=Live Object, 01=Kill Object)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0310",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Object",
+  "mode": null,
+  "data": "",
+  "desc": "Send/read the Symbol setting (2 characters)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0311",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Object",
+  "mode": null,
+  "data": "Send/read the Comment setting (Up to 43 characters)",
+  "desc": "Send/read the Comment setting (Up to 43 characters)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0312",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Object",
+  "mode": null,
+  "data": "",
+  "desc": "Send/read the Position setting",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0313",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Object",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Send/read the Data Extension setting ( 00=OFF, 01=Course/Speed, 02=Power/Height/Gain/Directivity)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0314",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Object",
+  "mode": null,
+  "data": "000 ~ 360",
+  "desc": "Send/read the Course setting (000=0º ~ 360=360º)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0315",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Object",
+  "mode": null,
+  "data": "0000 ~ 1850",
+  "desc": "Send/read the Speed setting (0000=0km/h ~ 1850=1850km/h)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0316",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Object",
+  "mode": null,
+  "data": "00 ~ 09",
+  "desc": "Send/read the Power setting ( 00=0W, 01=1W, 02=4W, 03=9W, 04=16W, 05=25W, 06=36W, 07=49W, 08=64W, 09=81W)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0317",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Object",
+  "mode": null,
+  "data": "00 ~ 09",
+  "desc": "Send/read the Height setting ( 00=3m, 01=6m, 02=12m, 03=24m, 04=49m, 05=98m, 06=195m, 07=390m, 08=780m, 09=1561m)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0318",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Object",
+  "mode": null,
+  "data": "00 ~ 09",
+  "desc": "Send/read the Gain setting (00=0dB ~ 09=9dB)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0319",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Object",
+  "mode": null,
+  "data": "00 ~ 08",
+  "desc": "Send/read the Directivity setting ( 00=Omni, 01=45ºNE, 02=90ºE, 03=135ºSE, 04=180ºS, 05=225ºSW, 06=270ºW, 07=315ºNW, 08=360ºN)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0320",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Object",
+  "mode": null,
+  "data": "00 ~ 42",
+  "desc": "Send/read the SSID setting ( 00= - - -, 01=(- 0), 02= -1 ~ 16= -15, 17= -A ~ 42= -Z)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0321",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Object",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Time Stamp setting (00=DHM, 01=HMS)",
+  "page": 13,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0322",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Item",
+  "mode": null,
+  "data": "Send/read the Item Name setting (Up to 9 characters)",
+  "desc": "Send/read the Item Name setting (Up to 9 characters)",
+  "page": 14,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0323",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Item",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Data Type setting (00=Live Item, 01=Killed Item)",
+  "page": 14,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0324",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Item",
+  "mode": null,
+  "data": "",
+  "desc": "Send/read the Symbol setting (2 characters)",
+  "page": 14,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0325",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Item",
+  "mode": null,
+  "data": "Send/read the Comment setting (Up to 43 characters)",
+  "desc": "Send/read the Comment setting (Up to 43 characters)",
+  "page": 14,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0326",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Item",
+  "mode": null,
+  "data": "",
+  "desc": "Send/read the Position setting",
+  "page": 14,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0327",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Item",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Send/read the Data Extension setting ( 00=OFF, 01=Course/Speed, 02=Power/Height/Gain/Directivity)",
+  "page": 14,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0328",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Item",
+  "mode": null,
+  "data": "000 ~ 360",
+  "desc": "Send/read the Course setting (000 ~ 360=0º ~ 360º)",
+  "page": 14,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0329",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Item",
+  "mode": null,
+  "data": "0000 ~ 1850",
+  "desc": "Send/read the Speed setting ( 0000=0km/h ~ 1850=1850km/h)",
+  "page": 14,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0330",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Item",
+  "mode": null,
+  "data": "00 ~ 09",
+  "desc": "Send/read the Power setting ( 00=0W, 01=1W, 02=4W, 03=9W, 04=16W, 05=25W, 06=36W, 07=49W, 08=64W, 09=81W)",
+  "page": 14,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0331",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Item",
+  "mode": null,
+  "data": "00 ~ 09",
+  "desc": "Send/read the Height setting ( 00=3m, 01=6m, 02=12m, 03=24m, 04=49m, 05=98m, 06=195m, 07=390m, 08=780m, 09=1561m)",
+  "page": 14,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0332",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Item",
+  "mode": null,
+  "data": "00 ~ 09",
+  "desc": "Send/read the Gain setting (00=0dB ~ 09=9dB)",
+  "page": 14,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0333",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Item",
+  "mode": null,
+  "data": "00 ~ 08",
+  "desc": "Send/read the Directivity setting ( 00=Omni, 01=45ºNE, 02=90ºE, 03=135ºSE, 04=180ºS, 05=225ºSW, 06=270ºW, 07=315ºNW, 08=360ºN)",
+  "page": 14,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0334",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Item",
+  "mode": null,
+  "data": "00 ~ 42",
+  "desc": "Send/read the SSID setting ( 00= - - -, 01=(- 0), 02= -1 ~ 16= -15, 17= -A ~ 42= -Z)",
+  "page": 14,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0335",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Weather",
+  "mode": null,
+  "data": "",
+  "desc": "Send/read the Symbol setting (2 characters)",
+  "page": 14,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0336",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Weather",
+  "mode": null,
+  "data": "00 ~ 42",
+  "desc": "Send/read the SSID setting ( 00= - - -, 01=(- 0), 02= -1 ~ 16= -15, 17= -A ~ 42= -Z)",
+  "page": 14,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0337",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Weather",
+  "mode": null,
+  "data": "Send/read the Comment setting (Up to 43 characters)",
+  "desc": "Send/read the Comment setting (Up to 43 characters)",
+  "page": 14,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0338",
+  "cat": "GPS > GPS TX Mode > D-PRS > TX Format > Weather",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Send/read the Time Stamp setting (00=OFF, 01=DHM, 02=HMS)",
+  "page": 14,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0339",
+  "cat": "GPS > GPS TX Mode > NMEA",
+  "mode": null,
+  "data": "00/01",
+  "desc": "GPS Sentence > Send/read the RMC setting (00=OFF, 01=ON)",
+  "page": 14,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0340",
+  "cat": "GPS > GPS TX Mode > NMEA",
+  "mode": null,
+  "data": "00/01",
+  "desc": "GPS Sentence > Send/read the GGA setting (00=OFF, 01=ON)",
+  "page": 14,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0341",
+  "cat": "GPS > GPS TX Mode > NMEA",
+  "mode": null,
+  "data": "00/01",
+  "desc": "GPS Sentence > Send/read the GLL setting (00=OFF, 01=ON)",
+  "page": 14,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0342",
+  "cat": "GPS > GPS TX Mode > NMEA",
+  "mode": null,
+  "data": "00/01",
+  "desc": "GPS Sentence > Send/read the GSA setting (00=OFF, 01=ON)",
+  "page": 14,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0343",
+  "cat": "GPS > GPS TX Mode > NMEA",
+  "mode": null,
+  "data": "00/01",
+  "desc": "GPS Sentence > Send/read the VTG setting (00=OFF, 01=ON)",
+  "page": 14,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0344",
+  "cat": "GPS > GPS TX Mode > NMEA",
+  "mode": null,
+  "data": "00/01",
+  "desc": "GPS Sentence > Send/read the GSV setting (00=OFF, 01=ON)",
+  "page": 14,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0345",
+  "cat": "GPS > GPS TX Mode > NMEA",
+  "mode": null,
+  "data": "Send/read the GPS Message setting (Up to 20 characters)",
+  "desc": "Send/read the GPS Message setting (Up to 20 characters)",
+  "page": 14,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0346",
+  "cat": "GPS > GPS Alarm",
+  "mode": null,
+  "data": "",
+  "desc": "Send/read the Alarm Area (Group) setting",
+  "page": 14,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0347",
+  "cat": "GPS > GPS Alarm",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Send/read the Alarm Area (RX/ Memory) setting ( 00=Limited, 01=Extended, 02=Both)",
+  "page": 14,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0348",
+  "cat": "GPS > GPS Logger",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the GPS Logger setting (00=OFF, 01=ON)",
+  "page": 14,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0349",
+  "cat": "GPS > GPS Logger",
+  "mode": null,
+  "data": "00 ~ 06",
+  "desc": "Send/read the Record Interval setting ( 00=1sec, 01=5sec, 02=10sec, 03=30sec, 04=1min, 05=5min, 06=10min)",
+  "page": 14,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0350",
+  "cat": "GPS > GPS Logger",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Record Sentence > Send/read the RMC setting (00=OFF, 01=ON)",
+  "page": 14,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0351",
+  "cat": "GPS > GPS Logger",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Record Sentence > Send/read the GGA setting (00=OFF, 01=ON)",
+  "page": 14,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0352",
+  "cat": "GPS > GPS Logger",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Record Sentence > Send/read the VTG setting (00=OFF, 01=ON)",
+  "page": 14,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0353",
+  "cat": "GPS > GPS Logger",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Record Sentence > Send/read the GSA setting (00=OFF, 01=ON)",
+  "page": 14,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0354",
+  "cat": "GPS",
+  "mode": null,
+  "data": "00 ~ 06",
+  "desc": "Send/read the GPS Auto TX setting ( 00=OFF, 01=30sec, 02=1min, 03=3min, 04=5min, 05=10min, 06=30min)",
+  "page": 14,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0355",
+  "cat": "DTMF > DTMF SET",
+  "mode": null,
+  "data": "00 ~ 03",
+  "desc": "Send/read the DTMF Speed setting ( 00=100ms, 01=200ms, 02=300ms, 03=500ms)",
+  "page": 14,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0356",
+  "cat": "NB",
+  "mode": null,
+  "data": "0000 ~ 0255",
+  "desc": "Send/read the NB LEVEL setting (0000=0% ~ 0255=100%)",
+  "page": 14,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0357",
+  "cat": "NB",
+  "mode": null,
+  "data": "00 ~ 09",
+  "desc": "Send/read the NB DEPTH setting (00=1 ~ 09=10)",
+  "page": 14,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0358",
+  "cat": "NB",
+  "mode": null,
+  "data": "0000 ~ 0255",
+  "desc": "Send/read the NB WIDTH setting (0000=1 ~ 0255=100)",
+  "page": 14,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0359",
+  "cat": "VOX",
+  "mode": null,
+  "data": "00 ~ 20",
+  "desc": "Send/read the VOX DELAY setting ( 00=0-0s ~ 20=2-0s in 0-1s steps)",
+  "page": 15,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0360",
+  "cat": "VOX",
+  "mode": null,
+  "data": "00 ~ 03",
+  "desc": "Send/read the VOICE DELAY setting ( 00=OFF, 01=SHORT, 02=MID, 03=LONG)",
+  "page": 15,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0361",
+  "cat": "CD",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read the Call Sign Display/ Name Display setting ( 00=Call Sign Display, 01=Name Display)",
+  "page": 15,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
+ },
+ {
+  "code": "0362",
+  "cat": "GPS Position",
+  "mode": null,
+  "data": "00 ~ 02",
+  "desc": "Send/read the Compass Direction setting ( 00=Heading Up, 01=North Up, 02=South Up)",
+  "page": 15,
+  "source": "IC-705_ENG_CI-V_1_20200721.pdf"
  }
 ]

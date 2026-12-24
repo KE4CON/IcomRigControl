@@ -805,11 +805,11 @@
    ],
    "options": {
     "0": "OFF",
-    "1": "3 min",
-    "2": "5 min",
-    "3": "10min",
-    "4": "20 min",
-    "5": "30 min"
+    "1": "3 min.",
+    "2": "5 min.",
+    "3": "10min.",
+    "4": "20 min.",
+    "5": "30 min."
    },
    "dataRaw": "00 ~ 05",
    "readOnly": false,
@@ -1077,8 +1077,8 @@
    "type": "toggle",
    "range": null,
    "options": {
-    "0": "OFF",
-    "1": "ON"
+    "0": "Push: SPEECH, Hold down: LOCK",
+    "1": "Push: LOCK, Hold down: SPEECH"
    },
    "dataRaw": "00/01",
    "readOnly": false,
@@ -1389,7 +1389,8 @@
    "type": "toggle",
    "range": null,
    "options": {
-    "0": "OFF (Open"
+    "0": "OFF (Open)",
+    "1": "ON"
    },
    "dataRaw": "00/01",
    "readOnly": false,
@@ -2080,7 +2081,8 @@
    ],
    "options": {
     "0": "OFF",
-    "1": "ON"
+    "1": "ON",
+    "2": "2"
    },
    "dataRaw": "00 ~ 02",
    "readOnly": false,
@@ -2102,7 +2104,7 @@
    "options": {
     "0": "Filter center",
     "1": "Carrier point center",
-    "2": "Carrier point center (Abs. Freq"
+    "2": "Carrier point center (Abs. Freq.)"
    },
    "dataRaw": "00 ~ 02",
    "readOnly": false,
@@ -2119,8 +2121,8 @@
    "type": "toggle",
    "range": null,
    "options": {
-    "0": "OFF",
-    "1": "ON"
+    "0": "Filter center",
+    "1": "Carrier point"
    },
    "dataRaw": "00/01",
    "readOnly": false,
@@ -3107,7 +3109,66 @@
     60
    ],
    "options": {
-    "1": "1 sec. to 60=60 sec"
+    "1": "1 sec.",
+    "2": "2 sec.",
+    "3": "3 sec.",
+    "4": "4 sec.",
+    "5": "5 sec.",
+    "6": "6 sec.",
+    "7": "7 sec.",
+    "8": "8 sec.",
+    "9": "9 sec.",
+    "10": "10 sec.",
+    "11": "11 sec.",
+    "12": "12 sec.",
+    "13": "13 sec.",
+    "14": "14 sec.",
+    "15": "15 sec.",
+    "16": "16 sec.",
+    "17": "17 sec.",
+    "18": "18 sec.",
+    "19": "19 sec.",
+    "20": "20 sec.",
+    "21": "21 sec.",
+    "22": "22 sec.",
+    "23": "23 sec.",
+    "24": "24 sec.",
+    "25": "25 sec.",
+    "26": "26 sec.",
+    "27": "27 sec.",
+    "28": "28 sec.",
+    "29": "29 sec.",
+    "30": "30 sec.",
+    "31": "31 sec.",
+    "32": "32 sec.",
+    "33": "33 sec.",
+    "34": "34 sec.",
+    "35": "35 sec.",
+    "36": "36 sec.",
+    "37": "37 sec.",
+    "38": "38 sec.",
+    "39": "39 sec.",
+    "40": "40 sec.",
+    "41": "41 sec.",
+    "42": "42 sec.",
+    "43": "43 sec.",
+    "44": "44 sec.",
+    "45": "45 sec.",
+    "46": "46 sec.",
+    "47": "47 sec.",
+    "48": "48 sec.",
+    "49": "49 sec.",
+    "50": "50 sec.",
+    "51": "51 sec.",
+    "52": "52 sec.",
+    "53": "53 sec.",
+    "54": "54 sec.",
+    "55": "55 sec.",
+    "56": "56 sec.",
+    "57": "57 sec.",
+    "58": "58 sec.",
+    "59": "59 sec.",
+    "60": "60 sec."
    },
    "dataRaw": "01 ~ 60",
    "readOnly": false,
@@ -3127,7 +3188,24 @@
     45
    ],
    "options": {
-    "28": "1:1:2.8 ~ 45=1:1:4.5"
+    "28": "1:1:2.8",
+    "29": "1:1:2.9",
+    "30": "1:1:3.0",
+    "31": "1:1:3.1",
+    "32": "1:1:3.2",
+    "33": "1:1:3.3",
+    "34": "1:1:3.4",
+    "35": "1:1:3.5",
+    "36": "1:1:3.6",
+    "37": "1:1:3.7",
+    "38": "1:1:3.8",
+    "39": "1:1:3.9",
+    "40": "1:1:4.0",
+    "41": "1:1:4.1",
+    "42": "1:1:4.2",
+    "43": "1:1:4.3",
+    "44": "1:1:4.4",
+    "45": "1:1:4.5"
    },
    "dataRaw": "28 ~ 45",
    "readOnly": false,
@@ -3147,10 +3225,10 @@
     3
    ],
    "options": {
-    "0": "2 msec",
-    "1": "4 msec",
-    "2": "6 msec",
-    "3": "8 msec"
+    "0": "2 msec.",
+    "1": "4 msec.",
+    "2": "6 msec.",
+    "3": "8 msec."
    },
    "dataRaw": "00 ~ 03",
    "readOnly": false,
@@ -3281,6 +3359,7 @@
    "type": "toggle",
    "range": null,
    "options": {
+    "0": "CR,LF,CR+LF",
     "1": "CR+LF"
    },
    "dataRaw": "00/01",
@@ -3490,7 +3569,21 @@
    "type": "toggle",
    "range": null,
    "options": {
-    "1": "1 sec. to 15=15 sec"
+    "1": "1 sec.",
+    "2": "2 sec.",
+    "3": "3 sec.",
+    "4": "4 sec.",
+    "5": "5 sec.",
+    "6": "6 sec.",
+    "7": "7 sec.",
+    "8": "8 sec.",
+    "9": "9 sec.",
+    "10": "10 sec.",
+    "11": "11 sec.",
+    "12": "12 sec.",
+    "13": "13 sec.",
+    "14": "14 sec.",
+    "15": "15 sec."
    },
    "dataRaw": "01/15",
    "readOnly": false,
@@ -3600,7 +3693,10 @@
     3
    ],
    "options": {
-    "0": "OFF (records no RX audio"
+    "0": "OFF (records no RX audio)",
+    "1": "Records the RX audio just before 5 sec.",
+    "2": "Records the RX audio just before 10 sec.",
+    "3": "Records the RX audio just before 15 sec."
    },
    "dataRaw": "00 ~ 03",
    "readOnly": false,
@@ -3620,10 +3716,10 @@
     3
    ],
    "options": {
-    "0": "3 sec",
-    "1": "5 sec",
-    "2": "10 sec",
-    "3": "30 sec"
+    "0": "3 sec.",
+    "1": "5 sec.",
+    "2": "10 sec.",
+    "3": "30 sec."
    },
    "dataRaw": "00 ~ 03",
    "readOnly": false,
@@ -3643,7 +3739,16 @@
     9
    ],
    "options": {
-    "0": "1 ~ 09=10"
+    "0": "1",
+    "1": "2",
+    "2": "3",
+    "3": "4",
+    "4": "5",
+    "5": "6",
+    "6": "7",
+    "7": "8",
+    "8": "9",
+    "9": "10"
    },
    "dataRaw": "00 ~ 09",
    "readOnly": false,
@@ -3681,7 +3786,27 @@
     20
    ],
    "options": {
-    "0": "0.0 sec. to 20=2.0 sec"
+    "0": "0.0 sec.",
+    "1": "0.1 sec.",
+    "2": "0.2 sec.",
+    "3": "0.3 sec.",
+    "4": "0.4 sec.",
+    "5": "0.5 sec.",
+    "6": "0.6 sec.",
+    "7": "0.7 sec.",
+    "8": "0.8 sec.",
+    "9": "0.9 sec.",
+    "10": "1.0 sec.",
+    "11": "1.1 sec.",
+    "12": "1.2 sec.",
+    "13": "1.3 sec.",
+    "14": "1.4 sec.",
+    "15": "1.5 sec.",
+    "16": "1.6 sec.",
+    "17": "1.7 sec.",
+    "18": "1.8 sec.",
+    "19": "1.9 sec.",
+    "20": "2.0 sec."
    },
    "dataRaw": "00 ~ 20",
    "readOnly": false,
@@ -3703,7 +3828,7 @@
    "options": {
     "0": "OFF",
     "1": "Short",
-    "2": "Mid",
+    "2": "Mid.",
     "3": "Long"
    },
    "dataRaw": "00 ~ 03",

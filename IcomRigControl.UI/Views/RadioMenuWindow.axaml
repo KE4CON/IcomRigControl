@@ -113,6 +113,30 @@
             </Grid>
         </DataTemplate>
 
+        <!-- Color (R, G, B 0-255) → a swatch, three sliders and the numbers -->
+        <DataTemplate DataType="vm:ColorItemViewModel">
+            <Grid ColumnDefinitions="*,Auto,Auto" RowDefinitions="Auto,Auto,Auto" Margin="0,5">
+                <TextBlock Grid.Column="0" Grid.RowSpan="3" Text="{Binding Name}" Foreground="{DynamicResource ThemeText}" VerticalAlignment="Center"/>
+                <StackPanel Grid.Column="1" Grid.Row="0" Orientation="Horizontal" Spacing="6">
+                    <TextBlock Text="R" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center" Width="12"/>
+                    <Slider Width="150" Minimum="0" Maximum="255" Value="{Binding Red}" VerticalAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Grid.Row="1" Orientation="Horizontal" Spacing="6">
+                    <TextBlock Text="G" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center" Width="12"/>
+                    <Slider Width="150" Minimum="0" Maximum="255" Value="{Binding Green}" VerticalAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Grid.Row="2" Orientation="Horizontal" Spacing="6">
+                    <TextBlock Text="B" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center" Width="12"/>
+                    <Slider Width="150" Minimum="0" Maximum="255" Value="{Binding Blue}" VerticalAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2" Grid.RowSpan="3" Spacing="4" VerticalAlignment="Center" Margin="10,0,0,0">
+                    <Border Width="44" Height="22" CornerRadius="4" Background="{Binding Swatch}"
+                            BorderBrush="{DynamicResource ThemeSubtext}" BorderThickness="1"/>
+                    <TextBlock Text="{Binding ValueText}" Foreground="{DynamicResource ThemeText}" FontFamily="Courier New" FontSize="11"/>
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+
         <!-- Offset (split / FM split offset, ±9.999 MHz) → current value + MHz box + Set -->
         <DataTemplate DataType="vm:OffsetItemViewModel">
             <Grid ColumnDefinitions="*,Auto,Auto,Auto" Margin="0,5">

@@ -61,7 +61,7 @@ public class SignalMeterAndOtherVfoTests
         int needle = xaml.IndexOf("<views:NeedleMeterControl", StringComparison.Ordinal);
         Assert.True(needle > 0, "the SIGNAL box has no needle meter");
         string tag = xaml.Substring(needle, xaml.IndexOf("/>", needle, StringComparison.Ordinal) - needle);
-        Assert.Contains("Fraction=\"{Binding SMeterFraction}\"", tag);
+        Assert.Contains("Fraction=\"{Binding NeedleFraction}\"", tag);
         Assert.Contains("IsVisible=\"{Binding UseNeedleMeter}\"", tag);
 
         string settingsXaml = RepoText("IcomRigControl.UI", "Views", "SettingsWindow.axaml");
@@ -96,5 +96,79 @@ public class SignalMeterAndOtherVfoTests
         await tx.SyncOnceAsync();
 
         Assert.Contains(transport.WrittenFrames.ToArray(), f => f.SequenceEqual(read));
+    }
+}
+
+/// <summary>
+/// Jim, 2026-12-24: the needle meter showed only the S scale whichever of PO / SWR / ALC / Vd / Id was
+/// picked. Each meter now has its own scale marks, at the same positions as its bar.
+/// </summary>
+public class NeedleMeterScaleTests
+{
+    [Theory]
+    [InlineData(IcomRigControl.RigModel.RadioModel.IC705, "10")]
+    [InlineData(IcomRigControl.RigModel.RadioModel.IC7300, "100")]
+    public void PowerScale_EndsAtTheRadiosRatedPower(IcomRigControl.RigModel.RadioModel model, string last)
+    {
+        var ticks = IcomRigControl.RigModel.MeterBars.Ticks(IcomRigControl.RigModel.TxMeter.Power, model);
+        Assert.Equal("0", ticks[0].Label);
+        Assert.Equal(last, ticks[^1].Label);
+        Assert.Equal(1.0, ticks[^1].At, 6);
+    }
+
+    [Fact]
+    public void CurrentScale_FollowsTheModel()
+    {
+        Assert.Equal("4", IcomRigControl.RigModel.MeterBars.Ticks(IcomRigControl.RigModel.TxMeter.Current, IcomRigControl.RigModel.RadioModel.IC705)[^1].Label);
+        Assert.Equal("25", IcomRigControl.RigModel.MeterBars.Ticks(IcomRigControl.RigModel.TxMeter.Current, IcomRigControl.RigModel.RadioModel.IC7300)[^1].Label);
+    }
+
+    [Fact]
+    public void SwrScale_SitsWhereTheBarPutsEachRatio_AndIsRedFrom3()
+    {
+        var ticks = IcomRigControl.RigModel.MeterBars.Ticks(IcomRigControl.RigModel.TxMeter.Swr, IcomRigControl.RigModel.RadioModel.IC7300);
+        Assert.Equal(IcomRigControl.RigModel.MeterBars.Swr(2), ticks.Single(t => t.Label == "2").At, 6);
+        Assert.False(ticks.Single(t => t.Label == "2").Hot);
+        Assert.True(ticks.Single(t => t.Label == "3").Hot);
+    }
+
+    [Fact]
+    public void EveryMeter_HasMarksInOrder_ANameAndAPlainDescription()
+    {
+        foreach (IcomRigControl.RigModel.TxMeter m in Enum.GetValues(typeof(IcomRigControl.RigModel.TxMeter)))
+        {
+            var ticks = IcomRigControl.RigModel.MeterBars.Ticks(m, IcomRigControl.RigModel.RadioModel.IC7300);
+            Assert.True(ticks.Count >= 3, $"{m} has too few marks");
+            for (int i = 1; i < ticks.Count; i++) Assert.True(ticks[i].At > ticks[i - 1].At, $"{m} marks out of order");
+            Assert.False(string.IsNullOrWhiteSpace(IcomRigControl.RigModel.MeterBars.ScaleName(m)));
+            Assert.False(string.IsNullOrWhiteSpace(IcomRigControl.RigModel.MeterBars.Description(m)));
+        }
+        Assert.Contains("supply voltage", IcomRigControl.RigModel.MeterBars.Description(IcomRigControl.RigModel.TxMeter.SupplyVoltage));
+        Assert.Contains("current", IcomRigControl.RigModel.MeterBars.Description(IcomRigControl.RigModel.TxMeter.Current));
+    }
+
+    [Fact]
+    public void SScale_MatchesTheBar()
+    {
+        var s = IcomRigControl.RigModel.MeterBars.SScaleTicks;
+        Assert.Equal(0.6, s.Single(t => t.Label == "9").At, 6);
+        Assert.Equal(1.0, s.Single(t => t.Label == "+60").At, 6);
+        Assert.All(s.Where(t => t.Label.StartsWith("+")), t => Assert.True(t.Hot));
+    }
+
+    [Fact]
+    public void Console_NeedleReadsTheSelectedMeterWhileTransmitting()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "IcomRigControl.slnx"))) dir = dir.Parent;
+        string xaml = File.ReadAllText(Path.Combine(dir!.FullName, "IcomRigControl.UI", "Views", "ConsolePanelView.axaml"));
+        int needle = xaml.IndexOf("<views:NeedleMeterControl", StringComparison.Ordinal);
+        string tag = xaml.Substring(needle, xaml.IndexOf("/>", needle, StringComparison.Ordinal) - needle);
+        Assert.Contains("Fraction=\"{Binding NeedleFraction}\"", tag);
+        Assert.Contains("LowerTicks=\"{Binding TxMeterTicks}\"", tag);
+        Assert.Contains("LowerActive=\"{Binding PttActive}\"", tag);
+        Assert.Contains("{Binding TxMeterDescription}", xaml);
+        string vm = File.ReadAllText(Path.Combine(dir.FullName, "IcomRigControl.UI", "ViewModels", "RadioPanelViewModel.Console.cs"));
+        Assert.Contains("NeedleFraction => PttActive ? TxMeterFraction : SMeterFraction", vm);
     }
 }

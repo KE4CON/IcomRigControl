@@ -126,11 +126,11 @@ public sealed class TuningDialControl : Control
         if (size < 20) return;
         var c = Center;
         double r = size / 2 - 1;
-        var rim = new Pen(RimBrush ?? Brushes.Gray, 1);
 
-        // Knurled ring: ticks around the outside, turning with the knob.
-        ctx.DrawEllipse(FaceBrush, rim, c, r, r);
-        var tick = new Pen(RimBrush ?? Brushes.Gray, 2);
+        // Raised knob body (KnobShading), then the knurled ring: ticks around the outside, turning with the knob.
+        var face = KnobShading.ColorOf(FaceBrush);
+        KnobShading.DrawRaised(ctx, c, r - 2, face, KnobShading.ColorOf(RimBrush), faceFraction: 0.76);
+        var tick = new Pen(new SolidColorBrush(KnobShading.Shade(face, -0.35)), 2);
         for (int i = 0; i < TickCount; i++)
         {
             double a = _angle + i * 2 * Math.PI / TickCount;
@@ -138,11 +138,16 @@ public sealed class TuningDialControl : Control
                                new Point(c.X + Math.Cos(a) * r * 0.95, c.Y + Math.Sin(a) * r * 0.95));
         }
 
-        // Knob face and the finger dimple.
-        ctx.DrawEllipse(FaceBrush, rim, c, r * 0.76, r * 0.76);
+        // The finger dimple: a small dish, shaded the opposite way to the dome so it looks pressed in.
         double da = _angle - Math.PI / 4;
         var dimple = new Point(c.X + Math.Cos(da) * r * 0.46, c.Y + Math.Sin(da) * r * 0.46);
-        ctx.DrawEllipse(null, new Pen(AccentBrush ?? Brushes.Orange, 2.5), dimple, r * 0.13, r * 0.13);
+        var dish = new LinearGradientBrush
+        {
+            StartPoint = new RelativePoint(0.2, 0.0, RelativeUnit.Relative),
+            EndPoint = new RelativePoint(0.8, 1.0, RelativeUnit.Relative),
+            GradientStops = { new GradientStop(KnobShading.Shade(face, -0.3), 0), new GradientStop(KnobShading.Shade(face, 0.25), 1) },
+        };
+        ctx.DrawEllipse(dish, new Pen(AccentBrush ?? Brushes.Orange, 2.5), dimple, r * 0.13, r * 0.13);
 
         if (IsFocused)
             ctx.DrawEllipse(null, new Pen(AccentBrush ?? Brushes.Orange, 1, new DashStyle(new double[] { 3, 3 }, 0)), c, r, r);

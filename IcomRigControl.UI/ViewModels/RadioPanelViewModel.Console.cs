@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using Avalonia.Threading;
@@ -42,7 +44,17 @@ public partial class RadioPanelViewModel
     [ObservableProperty]
     private string _txMeterReading = "";
 
-    [ObservableProperty] private string _txMeterScaleLow = "";
+    /// The selected transmit meter's marks and name for the needle meter's inner scale, and one plain
+    /// sentence on what it measures (shown under the meters).
+    [ObservableProperty] private IReadOnlyList<MeterTick> _txMeterTicks = Array.Empty<MeterTick>();
+    [ObservableProperty] private string _txMeterName = "";
+    [ObservableProperty] private string _txMeterDescription = "";
+
+    /// Where the needle points: the S-meter while receiving, the selected transmit meter while transmitting,
+    /// like the meter on the radio's own screen.
+    public double NeedleFraction => PttActive ? TxMeterFraction : SMeterFraction;
+
+        [ObservableProperty] private string _txMeterScaleLow = "";
     [ObservableProperty] private string _txMeterScaleMid = "";
     [ObservableProperty] private string _txMeterScaleHigh = "";
 
@@ -88,6 +100,10 @@ public partial class RadioPanelViewModel
             Dispatcher.UIThread.Post(() => UpdateCurrentBand(hz));
     }
 
+    partial void OnSMeterFractionChanged(double value) => OnPropertyChanged(nameof(NeedleFraction));
+    partial void OnTxMeterFractionChanged(double value) => OnPropertyChanged(nameof(NeedleFraction));
+    partial void OnPttActiveChanged(bool value) => OnPropertyChanged(nameof(NeedleFraction));
+
     partial void OnSelectedTxMeterChanged(TxMeter value)
     {
         UpdateTxMeterScale();
@@ -101,6 +117,9 @@ public partial class RadioPanelViewModel
         TxMeterScaleLow = low;
         TxMeterScaleMid = mid;
         TxMeterScaleHigh = high;
+        TxMeterTicks = MeterBars.Ticks(SelectedTxMeter, _radioModel);
+        TxMeterName = MeterBars.ScaleName(SelectedTxMeter);
+        TxMeterDescription = MeterBars.Description(SelectedTxMeter);
     }
 
     private void UpdateTxMeterReading()

@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+
 namespace IcomRigControl.RigModel;
 
 /// <summary>
@@ -88,8 +91,93 @@ public static class MeterBars
         _ => "",
     };
 
+    /// <summary>
+    /// The S scale's marks for a needle meter, on the same 0..1 positions as the S bar (S1-S9 in the first
+    /// 60 %, then +20 / +40 / +60 dB). Marks past S9 are "hot" (drawn red).
+    /// </summary>
+    public static IReadOnlyList<MeterTick> SScaleTicks { get; } = new[]
+    {
+        new MeterTick("1", SMeter(1, 0)), new MeterTick("3", SMeter(3, 0)), new MeterTick("5", SMeter(5, 0)),
+        new MeterTick("7", SMeter(7, 0)), new MeterTick("9", SMeter(9, 0)),
+        new MeterTick("+20", SMeter(9, 20), true), new MeterTick("+40", SMeter(9, 40), true),
+        new MeterTick("+60", SMeter(9, 60), true),
+    };
+
+    /// <summary>
+    /// The marks for one transmit meter's scale on a needle meter (Jim, 2026-12-24: a real radio's meter
+    /// face carries a scale for each reading). Each mark sits where that value puts the bar, through the
+    /// same functions as the bars, so the needle and the bar always agree. The values are already in real
+    /// units (MeterDecoder turns the radio's raw 0-255 readings into watts, volts and amps with each
+    /// radio's own calibration points), so equal steps in watts, volts or amps are equal steps here; only
+    /// SWR is spread unevenly, as on a real SWR meter. SWR from 3:1 is marked hot, the program's own warning.
+    /// </summary>
+    public static IReadOnlyList<MeterTick> Ticks(TxMeter meter, RadioModel model)
+    {
+        switch (meter)
+        {
+            case TxMeter.Power:
+            {
+                int rated = RatedPowerWatts(model);
+                int step = rated <= 10 ? 2 : 25;
+                var list = new List<MeterTick>();
+                for (int w = 0; w <= rated; w += step) list.Add(new MeterTick(w.ToString(), Power(w * 100.0 / rated)));
+                return list;
+            }
+            case TxMeter.Swr:
+                return new[]
+                {
+                    new MeterTick("1", Swr(1)), new MeterTick("1.5", Swr(1.5)), new MeterTick("2", Swr(2)),
+                    new MeterTick("3", Swr(3), true), new MeterTick("∞", 1, true),
+                };
+            case TxMeter.Alc:
+                return new[] { new MeterTick("0", 0), new MeterTick("50%", Alc(50)), new MeterTick("100%", Alc(100)) };
+            case TxMeter.SupplyVoltage:
+            {
+                var list = new List<MeterTick>();
+                for (int v = 0; v <= 16; v += 4) list.Add(new MeterTick(v.ToString(), SupplyVoltage(v)));
+                return list;
+            }
+            case TxMeter.Current:
+            {
+                double full = CurrentFullScaleAmps(model);
+                double step = full <= 4 ? 1 : 5;
+                var list = new List<MeterTick>();
+                for (double a = 0; a <= full + 1e-9; a += step) list.Add(new MeterTick(a.ToString("0"), Current(a, model)));
+                return list;
+            }
+            default:
+                return Array.Empty<MeterTick>();
+        }
+    }
+
+    /// The short name printed at the start of a meter's scale ("PO W", "SWR", "ALC", "Vd V", "Id A").
+    public static string ScaleName(TxMeter meter) => meter switch
+    {
+        TxMeter.Power => "PO W",
+        TxMeter.Swr => "SWR",
+        TxMeter.Alc => "ALC",
+        TxMeter.SupplyVoltage => "Vd V",
+        TxMeter.Current => "Id A",
+        _ => "",
+    };
+
+    /// One plain sentence on what the meter measures, shown under it so nobody has to look it up.
+    public static string Description(TxMeter meter) => meter switch
+    {
+        TxMeter.Power => "PO: the power going out to the antenna, in watts.",
+        TxMeter.Swr => "SWR: how well the antenna takes the power. 1 is perfect; 3 or more is too high.",
+        TxMeter.Alc => "ALC: how hard the radio is holding the audio back. Keep it inside the radio's ALC zone.",
+        TxMeter.SupplyVoltage => "Vd: the supply voltage reaching the radio (from its power supply or battery).",
+        TxMeter.Current => "Id: the current the radio is drawing from the supply, in amps.",
+        _ => "",
+    };
+
     private static double Clamp(double v) => double.IsNaN(v) ? 0 : (v < 0 ? 0 : (v > 1 ? 1 : v));
 }
+
+/// One mark on a needle meter's scale: its label, where it sits (0..1, the same as the bar), and whether
+/// it is in the red part of the scale.
+public sealed record MeterTick(string Label, double At, bool Hot = false);
 
 /// The transmit-side meters the Console layout's second bar can show.
 public enum TxMeter

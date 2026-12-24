@@ -103,8 +103,8 @@
 
         <!-- Level knobs -->
         <Style Selector="views|RotaryKnobControl">
-            <Setter Property="Width" Value="36"/>
-            <Setter Property="Height" Value="36"/>
+            <Setter Property="Width" Value="42"/>
+            <Setter Property="Height" Value="42"/>
             <Setter Property="FaceBrush" Value="{DynamicResource ThemeButton}"/>
             <Setter Property="RimBrush" Value="{DynamicResource ThemeButtonBorder}"/>
             <Setter Property="AccentBrush" Value="{DynamicResource ThemeAccent}"/>
@@ -361,9 +361,14 @@
                         <views:BarMeterControl Height="18" Fraction="{Binding SMeterFraction}" HotFrom="0.6"
                                                ToolTip.Tip="S-meter. Blocks past S9 light in red."/>
                     </StackPanel>
-                    <views:NeedleMeterControl Height="84" Fraction="{Binding SMeterFraction}" HotFrom="0.6"
+                    <!-- Two scales like a radio's meter face: S on the outer arc, the selected transmit meter
+                         (PO / SWR / ALC / Vd / Id buttons below) on the inner arc. The needle reads S while
+                         receiving and the selected meter while transmitting; the scale it reads is drawn full. -->
+                    <views:NeedleMeterControl Height="118" Fraction="{Binding NeedleFraction}"
+                                              LowerTicks="{Binding TxMeterTicks}" LowerName="{Binding TxMeterName}"
+                                              LowerActive="{Binding PttActive}"
                                               IsVisible="{Binding UseNeedleMeter}"
-                                              ToolTip.Tip="S-meter. The scale past S9 is drawn in red. Choose the bar or the needle in Settings, Appearance."/>
+                                              ToolTip.Tip="Outer scale: the S-meter (red past S9), read while receiving. Inner scale: the meter chosen with the buttons below, read while transmitting. Choose the bar or the needle in Settings, Appearance."/>
                     <!-- Status lamps, shown only while lit, like the radio's own display (15 01 / 15 05 / 15 07). -->
                     <StackPanel Orientation="Horizontal" Spacing="6">
                         <TextBlock Text="BUSY" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource ThemeAccentText}"
@@ -394,6 +399,9 @@
                     </Grid>
                     <TextBlock Text="{Binding TxMeterReading}" FontSize="13" Foreground="{DynamicResource ThemeAccentText}"
                                FontFamily="{DynamicResource ThemeFreqFont}"/>
+                    <!-- What the selected meter measures, in one plain sentence, so nobody has to look up Vd or Id. -->
+                    <TextBlock Text="{Binding TxMeterDescription}" FontSize="10" TextWrapping="Wrap"
+                               Foreground="{DynamicResource ThemeMuted}"/>
                 </StackPanel>
             </Border>
 

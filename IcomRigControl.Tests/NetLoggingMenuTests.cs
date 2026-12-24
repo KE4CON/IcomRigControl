@@ -36,6 +36,16 @@ public class NetLoggingMenuTests
     }
 
     [Fact]
+    public void NetLoggingMenu_OffersAnotherNet_RightAfterNetControl()
+    {
+        string xaml = Read("IcomRigControl.UI", "Views", "MainWindow.axaml");
+        int netControl = xaml.IndexOf("Command=\"{Binding OpenNetControlCommand}\"", StringComparison.Ordinal);
+        int another = xaml.IndexOf("Header=\"Start another net (new window)\" Command=\"{Binding OpenAnotherNetCommand}\"", StringComparison.Ordinal);
+        int decode = xaml.IndexOf("Header=\"DECODE &amp; KEYER\"", StringComparison.Ordinal);
+        Assert.True(another > netControl && another < decode, "Start another net must follow Net Control in the NET LOGGING menu.");
+    }
+
+    [Fact]
     public void NetControlWindow_OffersPastNets_AndCloseNet()
     {
         string xaml = Read("IcomRigControl.UI", "Views", "NetControlWindow.axaml");

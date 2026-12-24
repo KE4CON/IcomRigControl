@@ -132,18 +132,22 @@ public sealed class RotaryKnobControl : Control
         var c = new Point(Bounds.Width / 2, Bounds.Height / 2);
         double r = size / 2 - 1;
 
-        ctx.DrawEllipse(FaceBrush, RimBrush is null ? null : new Pen(RimBrush, 1), c, r, r);
-
         double pos = Position(Value, Minimum, Maximum);
-        double arcR = r * 0.78;
+        // The value arc runs round the outside; the raised knob body sits inside it (KnobShading).
+        double arcR = r - 2;
+        double bodyR = r - 5.5;
         var track = new Pen(RimBrush ?? Brushes.Gray, 3, lineCap: PenLineCap.Round);
         var lit = new Pen(AccentBrush ?? Brushes.Orange, 3, lineCap: PenLineCap.Round);
         DrawArc(ctx, track, c, arcR, StartAngle, Sweep);
         if (pos > 0.001) DrawArc(ctx, lit, c, arcR, StartAngle, Sweep * pos);
 
+        KnobShading.DrawRaised(ctx, c, bodyR, KnobShading.ColorOf(FaceBrush), KnobShading.ColorOf(RimBrush), faceFraction: 0.7);
+
+        // The pointer: a line from near the middle to near the edge of the face, like a knob's index mark.
         double a = StartAngle + Sweep * pos;
-        var tip = new Point(c.X + Math.Cos(a) * r * 0.55, c.Y + Math.Sin(a) * r * 0.55);
-        ctx.DrawLine(new Pen(PointerBrush ?? Brushes.White, 3, lineCap: PenLineCap.Round), c, tip);
+        var from = new Point(c.X + Math.Cos(a) * bodyR * 0.25, c.Y + Math.Sin(a) * bodyR * 0.25);
+        var tip = new Point(c.X + Math.Cos(a) * bodyR * 0.72, c.Y + Math.Sin(a) * bodyR * 0.72);
+        KnobShading.DrawPointer(ctx, from, tip, PointerBrush, 2.5);
 
         if (IsFocused)
             ctx.DrawEllipse(null, new Pen(AccentBrush ?? Brushes.Orange, 1, new DashStyle(new double[] { 2, 2 }, 0)), c, r + 0.5, r + 0.5);

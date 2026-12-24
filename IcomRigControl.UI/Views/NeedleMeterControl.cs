@@ -3,23 +3,34 @@ using System.Globalization;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
+using IcomRigControl.RigModel;
+using System.Collections.Generic;
 
 namespace IcomRigControl.UI.Views;
 
 /// <summary>
 /// A needle meter for the Console layout's SIGNAL box, the other choice to the segmented bar (Settings >
-/// Appearance > Signal meter). Our own plain design: one arc with tick marks, S-unit numbers above it,
-/// the part past S9 drawn in <see cref="HotBrush"/>, and a needle from a pivot below the arc.
-/// It takes the SAME 0..1 <see cref="Fraction"/> as the bar (MeterBars.SMeter: S1-S9 fill the first
-/// 60 %, +60 dB the end), so the two always agree. Colors come from the theme through the brush
-/// properties.
+/// Appearance > Signal meter). Our own plain design. Like a radio's meter face it carries two scales
+/// (Jim, 2026-12-24): the S scale on the outer arc and, on the inner arc, the scale of the transmit meter
+/// picked with PO / SWR / ALC / Vd / Id. The scale the needle is reading is drawn in full; the other is
+/// faded. Each scale's marks come from RigModel MeterBars at the same 0..1 positions as the bars, so the
+/// needle, the bar and the numbers always agree. The red part of a scale starts at its first "hot" mark.
+/// Colors come from the theme through the brush properties.
 /// </summary>
 public sealed class NeedleMeterControl : Control
 {
     public static readonly StyledProperty<double> FractionProperty =
         AvaloniaProperty.Register<NeedleMeterControl, double>(nameof(Fraction));
-    public static readonly StyledProperty<double> HotFromProperty =
-        AvaloniaProperty.Register<NeedleMeterControl, double>(nameof(HotFrom), 0.6);
+    public static readonly StyledProperty<IReadOnlyList<MeterTick>?> UpperTicksProperty =
+        AvaloniaProperty.Register<NeedleMeterControl, IReadOnlyList<MeterTick>?>(nameof(UpperTicks), MeterBars.SScaleTicks);
+    public static readonly StyledProperty<IReadOnlyList<MeterTick>?> LowerTicksProperty =
+        AvaloniaProperty.Register<NeedleMeterControl, IReadOnlyList<MeterTick>?>(nameof(LowerTicks));
+    public static readonly StyledProperty<string?> UpperNameProperty =
+        AvaloniaProperty.Register<NeedleMeterControl, string?>(nameof(UpperName), "S");
+    public static readonly StyledProperty<string?> LowerNameProperty =
+        AvaloniaProperty.Register<NeedleMeterControl, string?>(nameof(LowerName));
+    public static readonly StyledProperty<bool> LowerActiveProperty =
+        AvaloniaProperty.Register<NeedleMeterControl, bool>(nameof(LowerActive));
     public static readonly StyledProperty<IBrush?> ScaleBrushProperty =
         AvaloniaProperty.Register<NeedleMeterControl, IBrush?>(nameof(ScaleBrush), Brushes.Gray);
     public static readonly StyledProperty<IBrush?> HotBrushProperty =
@@ -29,28 +40,31 @@ public sealed class NeedleMeterControl : Control
     public static readonly StyledProperty<IBrush?> FaceBrushProperty =
         AvaloniaProperty.Register<NeedleMeterControl, IBrush?>(nameof(FaceBrush));
 
-    /// Where the needle points, 0..1 along the scale.
+    /// Where the needle points, 0..1 along whichever scale is active.
     public double Fraction { get => GetValue(FractionProperty); set => SetValue(FractionProperty, value); }
-    /// Fraction of the scale from which the arc is drawn in <see cref="HotBrush"/> (S9 = 0.6).
-    public double HotFrom { get => GetValue(HotFromProperty); set => SetValue(HotFromProperty, value); }
+    /// Marks of the outer scale (the S scale by default).
+    public IReadOnlyList<MeterTick>? UpperTicks { get => GetValue(UpperTicksProperty); set => SetValue(UpperTicksProperty, value); }
+    /// Marks of the inner scale (the selected transmit meter); none = one scale only.
+    public IReadOnlyList<MeterTick>? LowerTicks { get => GetValue(LowerTicksProperty); set => SetValue(LowerTicksProperty, value); }
+    public string? UpperName { get => GetValue(UpperNameProperty); set => SetValue(UpperNameProperty, value); }
+    public string? LowerName { get => GetValue(LowerNameProperty); set => SetValue(LowerNameProperty, value); }
+    /// True while the needle reads the inner scale (transmitting); false while it reads the S scale.
+    public bool LowerActive { get => GetValue(LowerActiveProperty); set => SetValue(LowerActiveProperty, value); }
     public IBrush? ScaleBrush { get => GetValue(ScaleBrushProperty); set => SetValue(ScaleBrushProperty, value); }
     public IBrush? HotBrush { get => GetValue(HotBrushProperty); set => SetValue(HotBrushProperty, value); }
     public IBrush? NeedleBrush { get => GetValue(NeedleBrushProperty); set => SetValue(NeedleBrushProperty, value); }
     public IBrush? FaceBrush { get => GetValue(FaceBrushProperty); set => SetValue(FaceBrushProperty, value); }
 
-    // The scale's numbers and where they sit, on the bar's own scale (MeterBars.SMeter).
-    private static readonly (string Text, double At, bool Hot)[] Labels =
-    {
-        ("1", 1 / 9.0 * 0.6, false), ("3", 3 / 9.0 * 0.6, false), ("5", 5 / 9.0 * 0.6, false),
-        ("7", 7 / 9.0 * 0.6, false), ("9", 0.6, false),
-        ("+20", 0.6 + 0.4 / 3, true), ("+40", 0.6 + 0.8 / 3, true), ("+60", 1.0, true),
-    };
-
     // Half the swing of the needle, either side of straight up.
     private const double HalfSweepDegrees = 40;
+    // Room between the two arcs for the inner scale's numbers.
+    private const double ArcGap = 22;
+    // How strongly the scale the needle is NOT reading is drawn.
+    private const double FadedOpacity = 0.35;
 
     static NeedleMeterControl() =>
-        AffectsRender<NeedleMeterControl>(FractionProperty, HotFromProperty, ScaleBrushProperty,
+        AffectsRender<NeedleMeterControl>(FractionProperty, UpperTicksProperty, LowerTicksProperty, UpperNameProperty,
+                                          LowerNameProperty, LowerActiveProperty, ScaleBrushProperty,
                                           HotBrushProperty, NeedleBrushProperty, FaceBrushProperty);
 
     /// The needle angle in radians for a scale fraction, 0 = straight up (pure, for tests and drawing).
@@ -67,48 +81,60 @@ public sealed class NeedleMeterControl : Control
 
         if (FaceBrush is not null) ctx.DrawRectangle(FaceBrush, null, new Rect(0, 0, w, h), 6, 6);
 
-        // Pivot well below the bottom edge, so the arc is a wide, shallow bow that fits the box.
+        bool two = LowerTicks is { Count: > 0 };
+        // Pivot well below the bottom edge, so each arc is a wide, shallow bow that fits the box. The outer
+        // arc's top sits 24 px down (room for its numbers above it); its ends stay above the inner arc.
         double half = HalfSweepDegrees * Math.PI / 180;
-        // The arc's ends sit near the bottom edge; 24 px above it leaves room for the numbers.
-        double arcR = Math.Min((w - 50) / 2 / Math.Sin(half), (h - 34) / (1 - Math.Cos(half)));
+        double bottomRoom = two ? ArcGap + 26 : 10;
+        double arcR = Math.Min((w - 50) / 2 / Math.Sin(half), (h - 24 - bottomRoom) / (1 - Math.Cos(half)));
         var pivot = new Point(w / 2, 24 + arcR);
 
-        Point At(double fraction, double r)
-        {
-            double a = AngleFor(fraction);
-            return new Point(pivot.X + r * Math.Sin(a), pivot.Y - r * Math.Cos(a));
-        }
+        DrawScale(ctx, pivot, arcR, UpperTicks, UpperName, outside: true, faded: two && LowerActive);
+        if (two) DrawScale(ctx, pivot, arcR - ArcGap, LowerTicks, LowerName, outside: false, faded: !LowerActive);
 
+        // The needle, from the bottom edge (the pivot itself is hidden below the box) to past the outer arc.
+        double a = AngleFor(Fraction);
+        double baseR = (pivot.Y - (h - 2)) / Math.Cos(a);
+        var needlePen = new Pen(NeedleBrush, 2, lineCap: PenLineCap.Round);
+        ctx.DrawLine(needlePen, Polar(pivot, a, Math.Max(baseR, 0)), Polar(pivot, a, arcR + 6));
+    }
+
+    private static Point Polar(Point pivot, double angle, double r) =>
+        new(pivot.X + r * Math.Sin(angle), pivot.Y - r * Math.Cos(angle));
+
+    private void DrawScale(DrawingContext ctx, Point pivot, double r, IReadOnlyList<MeterTick>? ticks, string? name,
+                           bool outside, bool faded)
+    {
+        if (ticks is null || ticks.Count == 0) return;
+        using var _ = ctx.PushOpacity(faded ? FadedOpacity : 1);
+
+        double hotFrom = 2;
+        foreach (var t in ticks) if (t.Hot) { hotFrom = Math.Min(hotFrom, t.At); }
         var scalePen = new Pen(ScaleBrush, 1.5);
         var hotPen = new Pen(HotBrush ?? ScaleBrush, 3);
-        DrawArc(ctx, scalePen, pivot, arcR, 0, Math.Min(HotFrom, 1));
-        if (HotFrom < 1) DrawArc(ctx, hotPen, pivot, arcR, HotFrom, 1);
+        DrawArc(ctx, scalePen, pivot, r, 0, Math.Min(hotFrom, 1));
+        if (hotFrom < 1) DrawArc(ctx, hotPen, pivot, r, hotFrom, 1);
 
-        // Ticks: one per S-unit up to S9, then every 10 dB to +60.
-        for (int s = 0; s <= 9; s++)
-        {
-            double f = s / 9.0 * 0.6;
-            ctx.DrawLine(s % 2 == 1 ? scalePen : new Pen(ScaleBrush, 1), At(f, arcR), At(f, arcR + (s % 2 == 1 ? 7 : 4)));
-        }
-        for (int db = 10; db <= 60; db += 10)
-        {
-            double f = 0.6 + db / 60.0 * 0.4;
-            ctx.DrawLine(new Pen(HotBrush ?? ScaleBrush, db % 20 == 0 ? 1.5 : 1), At(f, arcR), At(f, arcR + (db % 20 == 0 ? 7 : 4)));
-        }
-
+        double dir = outside ? 1 : -1;       // marks and numbers outside (above) or inside (below) the arc
         var typeface = new Typeface(FontFamily.Default);
-        foreach (var (text, at, hot) in Labels)
+        foreach (var t in ticks)
         {
-            var ft = new FormattedText(text, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, typeface, 10,
-                                       hot ? HotBrush ?? ScaleBrush : ScaleBrush);
-            var p = At(at, arcR + 15);
+            double a = AngleFor(t.At);
+            var brush = t.Hot ? HotBrush ?? ScaleBrush : ScaleBrush;
+            ctx.DrawLine(new Pen(brush, 1.5), Polar(pivot, a, r), Polar(pivot, a, r + dir * 6));
+            var ft = new FormattedText(t.Label, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, typeface, 10, brush);
+            var p = Polar(pivot, a, r + dir * 14);
             ctx.DrawText(ft, new Point(p.X - ft.Width / 2, p.Y - ft.Height / 2));
         }
 
-        // The needle, from just above the bottom edge (the pivot itself is hidden below the box).
-        double baseR = (pivot.Y - (h - 2)) / Math.Cos(AngleFor(Fraction)); // ends on the bottom edge
-        var needlePen = new Pen(NeedleBrush, 2, lineCap: PenLineCap.Round);
-        ctx.DrawLine(needlePen, At(Fraction, Math.Max(baseR, 0)), At(Fraction, arcR + 6));
+        if (!string.IsNullOrEmpty(name))
+        {
+            // The scale's name just left of its first mark, in bold, so it is always clear which scale to read.
+            var ft = new FormattedText(name, CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
+                                       new Typeface(FontFamily.Default, FontStyle.Normal, FontWeight.Bold), 10, ScaleBrush);
+            var p = Polar(pivot, AngleFor(0), r);
+            ctx.DrawText(ft, new Point(p.X - ft.Width - 6, p.Y - ft.Height / 2));
+        }
     }
 
     private static void DrawArc(DrawingContext ctx, IPen pen, Point pivot, double r, double from, double to)
@@ -120,8 +146,7 @@ public sealed class NeedleMeterControl : Control
             const int steps = 32;
             for (int i = 0; i <= steps; i++)
             {
-                double a = AngleFor(from + (to - from) * i / steps);
-                var p = new Point(pivot.X + r * Math.Sin(a), pivot.Y - r * Math.Cos(a));
+                var p = Polar(pivot, AngleFor(from + (to - from) * i / steps), r);
                 if (i == 0) g.BeginFigure(p, false); else g.LineTo(p);
             }
             g.EndFigure(false);

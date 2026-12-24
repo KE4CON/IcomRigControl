@@ -48,6 +48,18 @@ None yet.
 
 ## Sessions
 
+### 2026-12-24 — TX band edges (full-control pass, group 5)
+
+Rendered "Band edge frequency settings" in the IC-705 CI-V Reference (booklet p.16, PDF p.17) and the IC-7300MK2 CI-V
+Reference (p.16) and read the twelve circled fields; the IC-7300 full manual's command table (p.19-7) lists 1E 00-03.
+- ☑ 1E 01 / 1E 03 data = edge number (01-30), lower edge (5-byte frequency BCD), 2D, higher edge (5-byte BCD); the
+  two references agree (the 705 allows a 100 MHz digit up to 4). Tests: FullCivGroup5CodecTests.
+- ☑ Counts (1E 00 / 1E 02) are read first, then every edge; a user edge can only be set after it was read, and the
+  app reads it back. Tests: FullCivGroup5TransceiverTests.
+- ◐ The count reply is taken as one BCD byte (the MK2 reference says 1E 02 returns "30"); the 7300's 1E layout is taken
+  from the two references (its manual page 19-8 was not read).
+- ☐ On each radio (TESTING_CHECKLIST).
+
 ### 2026-12-24 — The radio's own memory keyer (full-control pass, group 4)
 
 Read "Keyer memory character entries" / "Keyer memory content" in the IC-705 CI-V Reference (p.20) and the IC-7300MK2

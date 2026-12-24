@@ -259,6 +259,17 @@ public static class CivCommands
     // 70 ASCII characters; '*' inserts the contest number (one channel only, else the radio says FA);
     // one or more spaces clears the channel.
     public const byte KeyerMemorySub   = 0x02;
+
+    // ── TX band edges (command 1E) ───────────────────────────────────────────
+    // IC-705 CI-V Reference p.16 (table) and p.17 "Band edge frequency settings"; IC-7300MK2 CI-V
+    // Reference p.16; IC-7300 full manual command table p.19-7. Data: edge number (01-30), lower
+    // edge (5-byte frequency BCD), separator 2D, higher edge (5-byte frequency BCD).
+    public const byte BandEdge             = 0x1E;
+    public const byte BandEdgeCountSub     = 0x00; // read the number of fixed TX bands
+    public const byte BandEdgeReadSub      = 0x01; // read one fixed TX band's edges
+    public const byte UserBandEdgeCountSub = 0x02; // read the number of user band edges (MK2: 30)
+    public const byte UserBandEdgeSub      = 0x03; // send/read one user band edge
+    public const byte BandEdgeSeparator    = 0x2D;
     public const byte GpsSetSub        = 0x05; // 1A 05: the GPS Set menu group
     // 1A 03: send/read the selected IF filter width (one BCD byte, an index; see FilterWidth).
     // IC-705 CI-V Reference command table p.5 and "IF filter width settings" p.19.

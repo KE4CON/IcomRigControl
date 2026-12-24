@@ -48,6 +48,20 @@ None yet.
 
 ## Sessions
 
+### 2026-12-24 — IC-705-only settings (full-control pass, group 6)
+
+Read the IC-705 CI-V Reference command table (pp.4-5, 15, 16, rendered) and the "DV Digital code squelch setting"
+format (p.23, rendered: one byte, first and second digit 0-9). The IC-7300MK2 reference has none of these commands.
+- ☑ 16 5B (00 OFF / 01 DSQL / 02 CSQL), 16 5D (00-03, 06-09), 1A 0A (00-02), 22 02-05 (one BCD byte each; 22 05 is
+  00-10) and 1B 07 (one BCD byte 00-99). wfview's IC-705 rig file (community) also lists 16 5D as "Tone Squelch
+  Type" and 1B 07 as "CSQL Code". Tests: FullCivGroup6CodecTests.
+- ☑ Nothing is sent to the IC-7300 / MK2; out-of-range CSQL codes are refused; replies update the state, and a 22
+  reply (which the frame parser leaves without a sub-command) is read with its sub-command as the first data byte.
+  Tests: FullCivGroup6TransceiverTests.
+- ◐ 24 00 00/01 "TX output power setting" left out: the reference does not say what it switches and no second
+  source uses it. 22 00 (DV TX data, goes out over the air) and 22 01 (auto DV RX data output) left out on purpose.
+- ☐ On the IC-705 (TESTING_CHECKLIST).
+
 ### 2026-12-24 — TX band edges (full-control pass, group 5)
 
 Rendered "Band edge frequency settings" in the IC-705 CI-V Reference (booklet p.16, PDF p.17) and the IC-7300MK2 CI-V

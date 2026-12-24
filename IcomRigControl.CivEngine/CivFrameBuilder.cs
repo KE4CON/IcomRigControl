@@ -217,6 +217,24 @@ public class CivFrameBuilder
     }
 
     // ── TX band edges (command 1E) ────────────────────────────────────────────
+    // ── IC-705-only settings (full-control group 6) ──────────────────────────
+
+    /// Set the DV CSQL code, 00-99 (1B 07; one byte of two BCD digits, IC-705 reference p.23).
+    public byte[] SetCsqlCode(int code)
+    {
+        if (code is < 0 or > 99) throw new ArgumentOutOfRangeException(nameof(code), "CSQL code is 00-99.");
+        return Build(CivCommands.ToneFrequency, CivCommands.CsqlCodeSub, new[] { BcdCodec.EncodeBcdByte(code) });
+    }
+
+    public byte[] ReadCsqlCode() => Build(CivCommands.ToneFrequency, CivCommands.CsqlCodeSub);
+
+    /// Set a one-byte IC-705 setting: Share Pictures (1A 0A) or a DV Set item (22 02-05).
+    public byte[] SetIc705Setting(Ic705Setting setting, int value) =>
+        Build(Ic705Settings.Command(setting), Ic705Settings.Sub(setting), new[] { BcdCodec.EncodeBcdByte(value) });
+
+    public byte[] ReadIc705Setting(Ic705Setting setting) =>
+        Build(Ic705Settings.Command(setting), Ic705Settings.Sub(setting));
+
     public byte[] ReadBandEdgeCount() => Build(CivCommands.BandEdge, CivCommands.BandEdgeCountSub);
 
     public byte[] ReadBandEdge(int band) =>

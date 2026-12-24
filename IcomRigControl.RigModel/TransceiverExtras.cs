@@ -138,6 +138,7 @@ public partial class Transceiver
         }
         await Task.Delay(20, ct);
         await ReadScopeSettingsAsync(ct);
+        await RefreshIc705ExtrasAsync(ct);
     }
 
     /// Ask for the squelch and OVF lights every other meter cycle. 15 05 (tone squelch) only
@@ -159,6 +160,7 @@ public partial class Transceiver
         if (ApplyScopeSettingFrame(frame)) return true;
         if (ApplyKeyerMemoryFrame(frame)) return true;
         if (ApplyBandEdgeFrame(frame)) return true;
+        if (ApplyIc705ExtraFrame(frame)) return true;
         switch (frame.Command)
         {
             case CivCommands.ReadDuplexOffset when frame.Data.Length >= 3:

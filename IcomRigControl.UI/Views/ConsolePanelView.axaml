@@ -681,6 +681,13 @@
                             <Button Classes="ck" Content="Set" Command="{Binding ApplyDtcsCommand}" MinWidth="48"
                                     ToolTip.Tip="Send this DTCS code and polarity to the radio"/>
                         </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding IsIc705}">
+                            <TextBlock Text="CSQL" Foreground="{DynamicResource ThemeText}" FontSize="12" VerticalAlignment="Center"/>
+                            <ComboBox ItemsSource="{Binding CsqlCodes}" SelectedItem="{Binding SelectedCsqlCode, Mode=TwoWay}" MinWidth="64"
+                                      ToolTip.Tip="D-STAR digital code squelch (CSQL) code, 00-99. Set DSQL to CSQL to use it (DV mode)."/>
+                            <Button Classes="ck" Content="Set" Command="{Binding ApplyCsqlCommand}" MinWidth="48"
+                                    ToolTip.Tip="Send this CSQL code to the radio"/>
+                        </StackPanel>
                     </StackPanel>
                 </Border>
 

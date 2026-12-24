@@ -715,6 +715,14 @@
   },
   {
    "guide": "user-manual",
+   "file": "images/8018-tx-band-edges_01.png",
+   "used_by": "8018-tx-band-edges.json",
+   "shows": "The TX Band Edges window: the explanation and status line at the top with the Read from radio button, then the Fixed TX bands list and the User band edges list, each edge with a lower and higher box in MHz and a Write button",
+   "kind": "AUTO",
+   "source": "BandEdges.png"
+  },
+  {
+   "guide": "user-manual",
    "file": "images/8020-operating-profiles_01.png",
    "used_by": "8020-operating-profiles.json",
    "shows": "The Operating Profiles window: the Add a profile form with Name, Frequency (MHz), Mode, Filter, and Note fields and the Add profile / Save current radio setup / Add starter FT8 presets buttons, above the scrolling profile list where each row shows the name, a one-line summary, and Apply and Delete buttons, with the green status line at the bottom.",

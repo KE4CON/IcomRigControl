@@ -7518,10 +7518,62 @@ The Radio Menu works on all three supported radios — the **IC-7300**, the **IC
 - **"I can't find a setting I know is on my radio's menu."** It may be a read-only or radio-only item that has no control-link command (see 'What you'll see'). Live readings such as supply voltage live on the main window's meters, not here.
 - **"I switched radios in Settings and the groups look wrong."** The menu is loaded for the model selected when the program started. Close and reopen IcomRigControl after changing the selected radio.
 
+The next chapter covers TX Band Edges — the frequency ranges your radio will transmit in, and its own user band edges.
+
+
+# 56. TX Band Edges
+
+*Seeing the frequency ranges your radio will transmit in, and changing its own user band edges from the computer.*
+
+> **In a nutshell** — Open **TOOLS & SETUP > TX Band Edges** and click **Read from radio**. The window lists the radio's fixed TX bands and its user band edges. To change a user band edge, type the new lower and higher edge in MHz and click **Write**. Nothing in this window transmits.
+
+
+## What Band Edges Are
+
+Your radio only transmits inside certain frequency ranges, its **TX bands**. The **fixed TX bands** are set at the factory for your country. The radio also keeps a list of **user band edges**: ranges you choose yourself, for example to keep transmissions inside the part of a band your license class allows. IcomRigControl reads and sets both lists with CI-V (Computer Interface V, Icom's remote-control language) command 1E, the same command on all three radios.
+
+
+## Opening the Window
+
+Click **TOOLS & SETUP** in the menu bar, then **TX Band Edges**. A window titled **TX Band Edges** opens. It has a short explanation, a status line, a **Read from radio** button, and two lists: **Fixed TX bands** and **User band edges**.
+
+![The TX Band Edges window: the explanation and status line at the top with the Read from radio button, then the Fixed TX bands list and the User band edges list, each edge with a lower and higher box in MHz and a Write button](images/8018-tx-band-edges_01.png)
+
+
+## Reading the Edges
+
+1. Connect to the radio.
+2. Click **Read from radio**.
+3. The status line says how many fixed TX bands and user band edges the radio has. The **Fixed TX bands** list shows each band as a number with its lower and higher edge in MHz. The **User band edges** list shows one row for each user edge, with its two edges in boxes you can change.
+
+
+## Changing a User Band Edge
+
+1. Read the edges first (above). A user edge row only appears after it has been read, so you always see what you are about to replace.
+2. Click in the lower box of the edge you want and type the new lower edge in MHz, for example **14.000000**.
+3. Type the higher edge in the second box, for example **14.350000**. It must be higher than the lower edge.
+4. Click **Write** on that row. The program sends the edge to the radio, then reads it back, so the boxes show what the radio really kept.
+
+> **Write changes where the radio may transmit.** — A wrong user band edge can stop the radio transmitting where you expect it to. Write down the old edges before you change them, and check the radio's own band edge screen afterward.
+
+
+## This Never Transmits
+
+Reading and setting band edges only changes the radio's settings. Nothing in this window keys the radio, so it works even with Receive-Only (TX inhibit) on.
+
+> **Not yet tried on a real radio.** — Command 1E is taken from Icom's CI-V references for the IC-705 and IC-7300MK2 and the IC-7300 manual's command table, but it has not been tried on a real radio yet. If a list stays empty or an edge does not change, please report it.
+
+
+## Troubleshooting
+
+- **"The status line says the radio did not answer."** Check that the radio is connected (the main window shows its frequency), then click **Read from radio** again.
+- **"The user band edges list is empty."** The radio reported no user band edges, or did not answer in time. Click **Read from radio** again.
+- **"I clicked Write but the boxes went back to the old numbers."** The radio did not accept the new edge and kept the old one. Check that the lower edge is below the higher edge and that both are inside one of the fixed TX bands.
+
 The next chapter covers Operating Profiles — one-click saved frequency-and-mode setups for the spots you visit most.
 
 
-# 56. Operating Profiles
+# 57. Operating Profiles
 
 *One-click saved setups that jump the radio to a favorite frequency and mode in an instant.*
 
@@ -7636,7 +7688,7 @@ Operating profiles are a deliberately simple tool, and it helps to know their ed
 The next chapter covers Macros & Scripts — saving a list of radio actions under a name and running the whole list with one click or a function key.
 
 
-# 57. Macros & Scripts (Make the Radio Do a List of Things for You)
+# 58. Macros & Scripts (Make the Radio Do a List of Things for You)
 
 *Save a list of radio actions under a name, then run the whole list with one click or a function key.*
 
@@ -7882,7 +7934,7 @@ When you click **Save** and a line is not right, the macro is not saved; instead
 The next chapter covers Alerts — rules that watch the radio's meters and warn you on-screen, by phone, or by voice the moment a value crosses a limit you set.
 
 
-# 58. Alerts (Meter Watch Rules)
+# 59. Alerts (Meter Watch Rules)
 
 *Rules that watch a radio meter and warn you — on screen, on your phone, or out loud — the moment a value crosses a limit you set.*
 
@@ -8016,7 +8068,7 @@ Near the bottom of the window is a box labeled **Alerts fired this session**. Ea
 The next chapter covers Backup and Restore — saving your settings and logs to a single file you can keep safe or move to another computer.
 
 
-# 59. Backup and Restore
+# 60. Backup and Restore
 
 *Save your settings, logs, reference files, decoded text, and recordings into one ZIP file, and bring them all back later.*
 
@@ -8130,7 +8182,7 @@ When Overwrite is off and the backup holds a file you already have, the status l
 The next chapter covers the Voice Keyer — recording spoken messages and sending them with one click — after which the reference chapters begin.
 
 
-# 60. The Voice Keyer
+# 61. The Voice Keyer
 
 *Record spoken messages once — your CQ call, a contest exchange, a quick 73 — and send any of them with a single click.*
 
@@ -8250,7 +8302,7 @@ Each message's recording is an ordinary **WAV** sound file saved on your own com
 The next chapter covers the FT8 Traffic monitor — a live view of what WSJT-X is hearing on the band.
 
 
-# 61. The FT8 Traffic Monitor
+# 62. The FT8 Traffic Monitor
 
 *See the live FT8 decodes from WSJT-X right inside IcomRigControl — who is calling CQ, their grid and country, the real frequency, and how strong they are.*
 
@@ -8362,7 +8414,7 @@ FT8 works differently from voice: in WSJT-X your radio's dial stays parked on a 
 The next chapter covers the Band Map — the DX spots laid out by frequency around your dial.
 
 
-# 62. The Band Map
+# 63. The Band Map
 
 *See the DX spots laid out by frequency around your dial — who is where on the band right now — and click any of them to jump straight there.*
 
@@ -8477,7 +8529,7 @@ A band map is only useful if it shows who is on the band **now**, so spots don't
 The next chapter covers ICS Forms — turning your contact log into the standard emergency-communications paperwork (ICS 309, ICS 214, and ICS 213).
 
 
-# 63. ICS Forms (Emergency-Communications Paperwork)
+# 64. ICS Forms (Emergency-Communications Paperwork)
 
 *Turn your contact log into the standard incident forms — the ICS 309 Communications Log and the ICS 214 Activity Log — and compose an ICS 213 General Message, then save each as a text file or spreadsheet to print or hand in.*
 
@@ -8624,7 +8676,7 @@ Two buttons on the right save whatever the Preview shows:
 The next chapter covers Net Control — running a directed net, taking check-ins, and turning the roster into these same ICS forms.
 
 
-# 64. Net Control
+# 65. Net Control
 
 *Run a directed net from one window — take check-ins, track who has priority traffic, call stations in turn, and hand the whole net over as a finished ICS form.*
 
@@ -8860,7 +8912,7 @@ If the program closes unexpectedly while several nets are running, click **NET L
 The next chapter covers the Radiogram window — composing and logging formal National Traffic System messages.
 
 
-# 65. Radiogram (NTS)
+# 66. Radiogram (NTS)
 
 *Write, count, and keep formal National Traffic System messages — the standard radiogram — with the word count figured for you and the preamble laid out to the ARRL standard.*
 
@@ -8999,7 +9051,7 @@ Click **Save…** on any logged message to write it to a plain-text file whereve
 The next chapter covers Go-Kit Banks — named, portable sets of channels you carry into the field.
 
 
-# 66. Go-Kit Banks
+# 67. Go-Kit Banks
 
 *Keep a named set of channels ready for each place you operate — the county net, SKYWARN, Field Day — jump to any of them with one click, share the whole set as a file, and move frequencies to and from an ICS 217A radio-resource worksheet.*
 
@@ -9146,7 +9198,7 @@ To remove a single channel, click **Delete** on its row. To remove a whole bank,
 The next chapter begins the reference section, starting with the complete Settings reference.
 
 
-# 67. Settings Reference
+# 68. Settings Reference
 
 *Every setting in the Settings window, what it does, and what to enter — in one place.*
 
@@ -9325,7 +9377,7 @@ Settings are kept in two files in a private settings folder — on Windows **%AP
 The next chapter is a consolidated Troubleshooting & FAQ covering the whole program.
 
 
-# 68. Troubleshooting & FAQ
+# 69. Troubleshooting & FAQ
 
 *The whole program's common problems and questions, gathered in one place.*
 
@@ -9429,7 +9481,7 @@ Find the area your problem falls under and scan its entries — each is a sympto
 The next chapter is a glossary of the ham-radio and program terms used throughout this manual.
 
 
-# 69. Glossary
+# 70. Glossary
 
 *Plain-language definitions of the ham-radio and program terms used in this manual.*
 
@@ -9545,7 +9597,7 @@ The entries are grouped by subject so related terms sit together. Each definitio
 The next chapter covers keyboard and navigation — how to get around the program by keyboard and mouse.
 
 
-# 70. Keyboard & Navigation Reference
+# 71. Keyboard & Navigation Reference
 
 *How to get around the program — honestly, what the keyboard does and doesn't do.*
 
@@ -9638,7 +9690,7 @@ Because the program uses standard UI controls, it inherits your operating system
 The next chapter is the Macro Command Card — the whole macro language on one page for quick reference.
 
 
-# 71. Macro Command Card (Quick Reference)
+# 72. Macro Command Card (Quick Reference)
 
 *The whole macro language on one page, for when you are writing a macro and just need a reminder.*
 
@@ -9692,7 +9744,7 @@ LOG Ready
 The next chapter covers where the program keeps its files, and how to back them up.
 
 
-# 72. Files, Folders & Backups
+# 73. Files, Folders & Backups
 
 *Where the program keeps everything, and how to keep it safe.*
 
@@ -9789,7 +9841,7 @@ The simplest complete backup is the **Backup and Restore** window (previous chap
 The final chapter lists the open-source components the program is built on, and the credits.
 
 
-# 73. Licenses & Credits
+# 74. Licenses & Credits
 
 *The open-source components the program is built on, the services it uses, and the acknowledgments.*
 

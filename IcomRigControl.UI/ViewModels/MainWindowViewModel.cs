@@ -1193,6 +1193,15 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     }
 
     [RelayCommand]
+    private void OpenBandEdges()
+    {
+        var vm = new BandEdgesViewModel(_transceiver);
+        var window = new Views.BandEdgesWindow { DataContext = vm };
+        window.Closed += (_, _) => vm.Dispose(); // stop listening for band-edge replies
+        window.Show();
+    }
+
+    [RelayCommand]
     private void OpenRadioMenu()
     {
         var vm = new RadioMenuViewModel(_transceiver, _transceiver.Model);

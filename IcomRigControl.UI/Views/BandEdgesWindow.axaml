@@ -1,0 +1,75 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:IcomRigControl.UI.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="680"
+        x:Class="IcomRigControl.UI.Views.BandEdgesWindow"
+        x:DataType="vm:BandEdgesViewModel"
+        Title="TX Band Edges"
+        Width="600" Height="680"
+        Background="{DynamicResource ThemeBg}">
+
+    <Window.Styles>
+        <Style Selector="Button">
+            <Setter Property="Background" Value="{DynamicResource ThemeButton}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeButtonText}"/>
+        </Style>
+        <Style Selector="Button:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
+        </Style>
+    </Window.Styles>
+
+    <DockPanel Margin="16">
+        <StackPanel DockPanel.Dock="Top" Spacing="6" Margin="0,0,0,10">
+            <TextBlock Text="TX Band Edges" Foreground="{DynamicResource ThemeText}" FontSize="18" FontWeight="Bold"/>
+            <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource ThemeSubtext}" FontSize="12"
+                       Text="The frequency ranges the radio will transmit in (CI-V command 1E). The fixed TX bands are set at the factory and only shown here. The user band edges are the radio's own list you can change: read them first, edit the lower and higher edge in MHz, then click Write. Nothing here transmits."/>
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Grid.Column="0" Text="{Binding Status}" Foreground="{DynamicResource ThemeSuccess}" FontSize="12"
+                           TextWrapping="Wrap" VerticalAlignment="Center"/>
+                <Button Grid.Column="1" Content="Read from radio" Command="{Binding ReadFromRadioCommand}" Padding="10,6"/>
+            </Grid>
+        </StackPanel>
+
+        <ScrollViewer>
+            <StackPanel Spacing="10">
+                <TextBlock Text="Fixed TX bands (1E 01)" Foreground="{DynamicResource ThemeAccentText}" FontSize="14" FontWeight="Bold"/>
+                <Border Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12">
+                    <ItemsControl ItemsSource="{Binding FixedBands}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding}" FontFamily="Courier New" Foreground="{DynamicResource ThemeText}"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Border>
+
+                <TextBlock Text="User band edges (1E 03)" Foreground="{DynamicResource ThemeAccentText}" FontSize="14" FontWeight="Bold"/>
+                <Border Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12">
+                    <ItemsControl ItemsSource="{Binding UserEdges}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="vm:UserBandEdgeRow">
+                                <Grid ColumnDefinitions="40,*,16,*,70" Margin="0,0,0,4">
+                                    <TextBlock Grid.Column="0" Text="{Binding Edge}" VerticalAlignment="Center"
+                                               Foreground="{DynamicResource ThemeSuccess}" FontFamily="Courier New"/>
+                                    <TextBox Grid.Column="1" Text="{Binding Lower}" FontFamily="Courier New"
+                                             ToolTip.Tip="Lower edge, MHz"/>
+                                    <TextBlock Grid.Column="2" Text="–" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                               Foreground="{DynamicResource ThemeText}"/>
+                                    <TextBox Grid.Column="3" Text="{Binding Higher}" FontFamily="Courier New"
+                                             ToolTip.Tip="Higher edge, MHz"/>
+                                    <Button Grid.Column="4" Content="Write" Margin="6,0,0,0" HorizontalAlignment="Stretch"
+                                            Command="{Binding $parent[ItemsControl].((vm:BandEdgesViewModel)DataContext).WriteEdgeCommand}"
+                                            CommandParameter="{Binding}"
+                                            ToolTip.Tip="Store this edge in the radio"/>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

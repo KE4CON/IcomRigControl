@@ -102,6 +102,7 @@
 | user-manual | `images/8010-scheduler_01.png` | Scheduler.png | 8010-scheduler.json |
 | user-manual | `images/8015-set-radio-clock_01.png` | SetClock.png | 8015-set-radio-clock.json |
 | user-manual | `images/8017-radio-menu_01.png` | RadioMenu.png | 8017-radio-menu.json |
+| user-manual | `images/8018-tx-band-edges_01.png` | BandEdges.png | 8018-tx-band-edges.json |
 | user-manual | `images/8020-operating-profiles_01.png` | OperatingProfiles.png | 8020-operating-profiles.json |
 | user-manual | `images/8025-macros_01.png` | Macros.png | 8025-macros.json |
 | user-manual | `images/8030-alerts_01.png` | Alerts.png | 8030-alerts.json |

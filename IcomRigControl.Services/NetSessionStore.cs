@@ -58,15 +58,80 @@ public sealed class NetSessionStore
         Converters = { new JsonStringEnumConverter() },
     };
 
-    public NetSessionStore(string folder)
+    /// <summary>The most nets that can be open at once (one window each).</summary>
+    public const int MaxOpenNets = 6;
+
+    /// <param name="folder">The Nets folder.</param>
+    /// <param name="slot">Which open net this store keeps (1 to <see cref="MaxOpenNets"/>). Slot 1 is
+    /// <c>current-net.json</c>, the file part 1 always used, so a net saved before several nets could
+    /// be open is still picked up; slot 2 is <c>current-net-2.json</c>, and so on. History and the
+    /// member list are shared by every slot.</param>
+    public NetSessionStore(string folder, int slot = 1)
     {
+        if (slot < 1 || slot > MaxOpenNets)
+            throw new ArgumentOutOfRangeException(nameof(slot), slot, $"A net slot is 1 to {MaxOpenNets}.");
         Folder = folder;
+        Slot = slot;
     }
 
     /// <summary>The Nets folder.</summary>
     public string Folder { get; }
 
-    public string CurrentFile => Path.Combine(Folder, CurrentFileName);
+    /// <summary>Which open net this store keeps (1 = the first).</summary>
+    public int Slot { get; }
+
+    public string CurrentFile => CurrentFileFor(Slot);
+
+    private string CurrentFileFor(int slot)
+        => Path.Combine(Folder, slot == 1 ? CurrentFileName : $"current-net-{slot}.json");
+
+    /// <summary>A store for another open net in the same folder.</summary>
+    public NetSessionStore ForSlot(int slot) => new(Folder, slot);
+
+    /// <summary>
+    /// The slots that hold a net still in progress — a saved file with at least one check-in, or a
+    /// file that cannot be read (so its window can say so and set it aside). These are the nets to
+    /// put back on screen after the program closed unexpectedly. Never throws.
+    /// </summary>
+    public IReadOnlyList<int> SlotsInProgress()
+    {
+        var slots = new List<int>();
+        for (int slot = 1; slot <= MaxOpenNets; slot++)
+        {
+            string file = CurrentFileFor(slot);
+            try
+            {
+                if (!File.Exists(file)) continue;
+                var (net, _) = TryRead(file);
+                if (net is null || net.CheckIns.Count > 0) slots.Add(slot);
+            }
+            catch (Exception)
+            {
+                slots.Add(slot); // unreadable: let its window report it
+            }
+        }
+        return slots;
+    }
+
+    /// <summary>
+    /// The open slot (other than this one) that holds the same net — same start time and name —
+    /// or null. Used to stop one past net being opened in two windows, where closing both would
+    /// overwrite one window's check-ins with the other's.
+    /// </summary>
+    public int? OtherSlotHolding(NetSessionRecord net)
+    {
+        for (int slot = 1; slot <= MaxOpenNets; slot++)
+        {
+            if (slot == Slot) continue;
+            string file = CurrentFileFor(slot);
+            if (!File.Exists(file)) continue;
+            var (other, _) = TryRead(file);
+            if (other is not null && other.CheckIns.Count > 0 && other.StartedUtc == net.StartedUtc
+                && string.Equals(other.NetName, net.NetName, StringComparison.Ordinal))
+                return slot;
+        }
+        return null;
+    }
     public string HistoryFolder => Path.Combine(Folder, HistoryFolderName);
     public string MembersFile => Path.Combine(Folder, MembersFileName);
 

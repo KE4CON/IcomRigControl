@@ -146,7 +146,7 @@ Here is every item, by menu, and the chapter that covers it. Two of them — **D
 | LOGGING | Memory Editor | The bulk editor for the radio's memory channels |
 | LOGGING | Awards | DXCC, grid, and Worked All States progress |
 | LOGGING | Analytics | Statistics and charts from your log |
-| NET LOGGING | Net Control (run a net) | Run a directed net: check-ins, priorities, past nets, and ICS 309 export |
+| NET LOGGING | Net Control (run a net) · Start another net (new window) | Run a directed net: check-ins, statuses and roles, calling order, past nets, ADIF and ICS 309 export; several nets can be open at once |
 | DECODE & KEYER | CW Trainer | The learn-Morse-by-sound copy trainer |
 | DECODE & KEYER | CW Send Trainer | The practice-sending trainer, graded strictly |
 | DECODE & KEYER | CW Decode | Live Morse decoding and Zero Beat |
@@ -8606,7 +8606,7 @@ The next chapter covers Net Control — running a directed net, taking check-ins
 
 *Run a directed net from one window — take check-ins, track who has priority traffic, call stations in turn, and hand the whole net over as a finished ICS form.*
 
-> **In a nutshell** — Open **Net Control** from the **NET LOGGING** menu. Type the net's name and your callsign at the top and click **Save net details**. As each station calls in, type their callsign and click **Add check-in** — a station from an earlier net fills in their name and location by themselves. Every check-in is saved to your computer the moment you add it, so if the program closes unexpectedly, the net comes back when you open the window again. Use each row's **Status** and **Role** menus to mark a station short time, checked out or not heard, or as a relay or logger, and **Mark called** when you've acknowledged them on the air. Pick **Calling order** in **List by** to see who to call next. When the net ends, click **Log all to QSO log**, then save the net as a report, an ADIF file or an ICS 309, and **Close net and start a new one** to keep it in **Past nets**. This window never transmits — you still talk on the radio yourself.
+> **In a nutshell** — Open **Net Control** from the **NET LOGGING** menu. Type the net's name and your callsign at the top and click **Save net details**. As each station calls in, type their callsign and click **Add check-in** — a station from an earlier net fills in their name and location by themselves. Every check-in is saved to your computer the moment you add it, so if the program closes unexpectedly, the net comes back when you open the window again. Use each row's **Status** and **Role** menus to mark a station short time, checked out or not heard, or as a relay or logger, and **Mark called** when you've acknowledged them on the air. Pick **Calling order** in **List by** to see who to call next. When the net ends, click **Log all to QSO log**, then save the net as a report, an ADIF file or an ICS 309, and **Close net and start a new one** to keep it in **Past nets**. To run a second net at the same time, use **NET LOGGING → Start another net (new window)**. This window never transmits — you still talk on the radio yourself.
 
 
 ## What Net Control Is
@@ -8623,7 +8623,7 @@ Anyone running a net: a weekly club check-in net, an Amateur Radio Emergency Ser
 
 ## Opening the Window
 
-On the dashboard, open the **NET LOGGING** menu at the top (it sits right after **LOGGING**) and click **Net Control (run a net)**. A window titled **Net Control** opens and stays open beside the dashboard, so your meters, waterfall, and transmit indicator remain in view while you run the net. Only one Net Control window opens at a time: if it is already open, clicking the menu item again brings it to the front.
+On the dashboard, open the **NET LOGGING** menu at the top (it sits right after **LOGGING**) and click **Net Control (run a net)**. A window titled **Net Control —** followed by the net's name opens and stays open beside the dashboard, so your meters, waterfall, and transmit indicator remain in view while you run the net. If a Net Control window is already open, clicking the menu item again brings it to the front. To run a second net at the same time, see "Running Several Nets at Once" below.
 
 ![The Net Control window: the net-name and NCO-call row with the Save and Close-net buttons, the Past nets list, and a collapsible scripts panel at the top; the 'Take a check-in' form (Call, Name, Location, County, State, Priority, Traffic, Mobile, QRP, Comment, Add); the List by picker, the find box and Load member list; the roster, here in calling order, with the station talking now outlined, status and role tags beside the calls, and each row's Status, Role, Mobile, QRP, Traffic, Log QSO and Remove buttons; and the running tally with Log all, Save net as ADIF and the report buttons at the bottom.](images/8090-net-control_01.png)
 
@@ -8804,6 +8804,17 @@ Every net you close is kept, so you can look back at it later. Click the **Past 
 > **Past nets are files too.** — Each past net is one file in **Logs → Nets → History**, named after its start time and net name, for example **net_20261223_010000_Tuesday_Night_ARES_Net.json**. Keep them, copy them to a thumb drive, or delete old ones you no longer need; the list simply shows whatever is in that folder.
 
 
+## Running Several Nets at Once
+
+You can run more than one net at the same time, each in its own window — for example an HF net and a 2 m repeater net on the same evening, or a resource net beside a tactical net during an activation. Open the **NET LOGGING** menu and click **Start another net (new window)**. A new, empty Net Control window opens beside the first one. Type its net name; the window's title changes to match, so you can tell the windows apart in your task bar or Dock. Up to six nets can be open at once.
+
+Each window keeps its own roster, its own net name and NCO call, its own start time and its own saved file, and each one is saved as you go, exactly like the first. Past nets and your member list are shared: a net you close in either window goes into the same **Past nets** list, and the fill-in knows stations from every past net. A past net can be open in only one window at a time; if you try to open it in a second window, the status line says it's already open.
+
+> **One radio, several nets.** — The program talks to one radio at a time. Each net records the frequency and mode the radio was on when each station checked in, so a report or ADIF file from either net is right even if you tune between them. Saved net setups that tune the radio to each net come in a later update.
+
+If the program closes unexpectedly while several nets are running, click **NET LOGGING → Net Control (run a net)** once: every net that was running comes back, each in its own window. The files are **current-net.json** for the first net and **current-net-2.json**, **current-net-3.json** and so on for the others, all in **Documents → IcomRigControl → Logs → Nets**.
+
+
 ## Troubleshooting
 
 - **"Add check-in does nothing."** Make sure the **Call** box isn't empty — the callsign is the one required field. The status line at the bottom says "Type the station's callsign" when it's blank.
@@ -8820,6 +8831,9 @@ Every net you close is kept, so you can look back at it later. Click the **Past 
 - **"The CSV looks jumbled."** A CSV is meant for a spreadsheet, not a text editor — open it in Excel, Numbers, Google Sheets, or LibreOffice and it lines up into columns. For something to read on screen, use one of the **text** buttons instead.
 - **"The program closed in the middle of the net."** Open **Net Control** again from the **NET LOGGING** menu. The roster comes back as it was, and the status line says **Picked up the net you were running**.
 - **"The status line says Warning: Could not save the net."** The window couldn't write to **Documents/IcomRigControl/Logs/Nets** (a full disk, or a folder you can't write to). The roster on screen is still there. Save a net report straight away as a copy, then free some disk space; the next change you make saves the whole net again.
+- **"Start another net says six nets are already open."** Close a net you've finished (**Close net and start a new one**, then close its window), and try again.
+- **"I closed a window by mistake while its net was running."** Nothing is lost. Click **NET LOGGING → Net Control (run a net)** and the net comes back in its own window.
+- **"It says that net is already open in another Net Control window."** You picked a past net that one of your other windows is showing. Use that window, or close the net there first.
 
 The next chapter covers the Radiogram window — composing and logging formal National Traffic System messages.
 

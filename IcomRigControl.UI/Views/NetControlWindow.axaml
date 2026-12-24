@@ -8,7 +8,7 @@
         x:Class="IcomRigControl.UI.Views.NetControlWindow"
         x:DataType="vm:NetControlViewModel"
         x:Name="Root"
-        Title="Net Control"
+        Title="{Binding WindowTitle}"
         Width="820" Height="940"
         Background="{DynamicResource ThemeBg}">
 

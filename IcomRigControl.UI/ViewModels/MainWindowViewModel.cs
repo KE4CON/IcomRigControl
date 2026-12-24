@@ -661,22 +661,63 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
         new Views.IcsFormsWindow { DataContext = vm }.Show();
     }
 
-    // Only one Net Control window at a time: both would write the same saved roster file.
-    private Views.NetControlWindow? _netControlWindow;
+    // Several nets can be open at once, one window each. Each window owns one saved-net slot
+    // (NetSessionStore slot 1..MaxOpenNets), so two windows never write the same file.
+    private readonly Dictionary<int, Views.NetControlWindow> _netControlWindows = new();
 
+    private static NetSessionStore NetStore() =>
+        new(System.IO.Path.Combine(AppPaths.DataFolder, "Logs", "Nets"));
+
+    /// <summary>
+    /// Opens Net Control. Any net left open on disk (the program closed with nets running) comes
+    /// back, each in its own window. With nothing to bring back, a window already open is brought
+    /// to the front, or else a window for a new net opens.
+    /// </summary>
     [RelayCommand]
     private void OpenNetControl()
     {
-        if (_netControlWindow is not null)
+        var store = NetStore();
+        int reopened = 0;
+        foreach (int slot in store.SlotsInProgress())
         {
-            _netControlWindow.Activate();
+            if (_netControlWindows.ContainsKey(slot)) continue;
+            ShowNetWindow(store.ForSlot(slot));
+            reopened++;
+        }
+        if (reopened > 0) return;
+        if (_netControlWindows.Count > 0)
+        {
+            _netControlWindows.Values.First().Activate();
             return;
         }
-        var vm = new NetControlViewModel(_transceiver, _settingsService, _qsoLogger,
-            new NetSessionStore(System.IO.Path.Combine(AppPaths.DataFolder, "Logs", "Nets")));
-        _netControlWindow = new Views.NetControlWindow { DataContext = vm };
-        _netControlWindow.Closed += (_, _) => _netControlWindow = null;
-        _netControlWindow.Show();
+        ShowNetWindow(store);
+    }
+
+    /// <summary>Opens a window for one more net, beside any already open (up to NetSessionStore.MaxOpenNets).</summary>
+    [RelayCommand]
+    private void OpenAnotherNet()
+    {
+        var store = NetStore();
+        var inProgress = store.SlotsInProgress();
+        for (int slot = 1; slot <= NetSessionStore.MaxOpenNets; slot++)
+        {
+            // A slot whose net is still on disk but not on screen is left for Net Control to bring back.
+            if (_netControlWindows.ContainsKey(slot) || inProgress.Contains(slot)) continue;
+            ShowNetWindow(store.ForSlot(slot));
+            return;
+        }
+        if (Panel is not null)
+            Panel.StatusMessage = $"{NetSessionStore.MaxOpenNets} nets are already open. Close one before starting another.";
+        _netControlWindows.Values.FirstOrDefault()?.Activate();
+    }
+
+    private void ShowNetWindow(NetSessionStore store)
+    {
+        var vm = new NetControlViewModel(_transceiver, _settingsService, _qsoLogger, store);
+        var window = new Views.NetControlWindow { DataContext = vm };
+        _netControlWindows[store.Slot] = window;
+        window.Closed += (_, _) => _netControlWindows.Remove(store.Slot);
+        window.Show();
     }
 
     [RelayCommand]

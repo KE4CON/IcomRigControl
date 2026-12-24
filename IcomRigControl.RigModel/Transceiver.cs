@@ -100,6 +100,7 @@ public partial class Transceiver : IAsyncDisposable
     /// The UNSELECTED VFO's frequency in Hz — the transmit frequency when split is on
     /// (command 25 01). Read on split-on and polled while split is on.
     public long UnselectedVfoFrequencyHz { get; private set; }
+    private int _otherVfoCycle;
 
     /// The RIT / delta-TX offset frequency in Hz (±9999), shared by both. Updated
     /// from the radio (command 21 00 reply) and optimistically when set.
@@ -1169,9 +1170,11 @@ public partial class Transceiver : IAsyncDisposable
             await _transport.WriteAsync(_builder.ReadAlc(), ct);
             await _transport.WriteAsync(_builder.ReadVoltage(), ct);
             await _transport.WriteAsync(_builder.ReadCurrent(), ct);
-            // While split is on, keep the transmit (unselected) VFO frequency live for the
-            // split readout. Costs one extra frame per poll only during split operation.
-            if (SplitOn) await _transport.WriteAsync(_builder.ReadUnselectedVfoFrequency(), ct);
+            // The other (unselected) VFO's frequency, for the small readout beside the main one
+            // (Jim, 2026-12-24: always show it, not only in split). Every poll while split is on (it
+            // is the transmit frequency then), every other poll otherwise: one short frame.
+            if (SplitOn || ++_otherVfoCycle % 2 == 0)
+                await _transport.WriteAsync(_builder.ReadUnselectedVfoFrequency(), ct);
             // Squelch-open / tone-squelch-open / OVF lights, every other cycle.
             await WriteIndicatorReadsAsync(ct);
         }

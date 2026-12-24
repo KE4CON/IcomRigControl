@@ -293,9 +293,17 @@
    "guide": "user-manual",
    "file": "images/1025-console-layout_02.png",
    "used_by": "1025-console-layout.json",
-   "shows": "The Console layout with More controls open: scan and repeater offset, band stacking, FM tones, the receive-filter picture, the scope trace color, and the activity log and APRS beacon.",
+   "shows": "The Console layout with More controls open: scan and repeater offset, band stacking, FM tones, the scope trace color, and the activity log and APRS beacon.",
    "kind": "AUTO",
    "source": "MainWindow_Console_More.png"
+  },
+  {
+   "guide": "user-manual",
+   "file": "images/1025-console-layout_03.png",
+   "used_by": "1025-console-layout.json",
+   "shows": "The Console layout with the needle S-meter (Settings > Appearance > Signal meter = Needle meter) in the SIGNAL box.",
+   "kind": "AUTO",
+   "source": "MainWindow_Console_Needle.png"
   },
   {
    "guide": "user-manual",

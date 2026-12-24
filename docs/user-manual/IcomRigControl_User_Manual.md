@@ -436,7 +436,7 @@ Inside the drawer, from top to bottom:
 
 ### The passband graphic
 
-At the top of the **RECEIVE** panel is a small dark picture of your receive filter — the same thing the radio's own **FILTER** screen draws. It shows the band of frequencies you are actually listening to as a green shape, with a dashed vertical line marking the center. As you move the two **PBT** (passband-tuning) sliders, the left and right edges of the shape move with them, so you can *see* the passband narrow, widen, or slide — handy when you're squeezing an interfering signal out of the edge of the filter. When you turn the **manual notch** on, a thin red notch appears in the shape at the notch position, and it gets wider or narrower as you change the notch width (WIDE / MID / NAR). A small label in the corner reads **SHARP** or **SOFT** to show which DSP filter-skirt shape is selected, and the slopes of the shape are drawn steep for SHARP and gentle for SOFT. The shape also gets wider or narrower with the **FILTER WIDTH** setting, so a 500 Hz CW filter looks narrow and a 3 kHz SSB filter wide. Under the PBT and notch sliders the reading says **center**, **left 12** or **right 30**: Icom's command references give these as positions, not hertz, so the program shows the position until the hertz per step has been checked on each radio. The picture updates the instant you change any of these, whether you change it here or on the radio itself.
+At the top of the **RECEIVE** panel is a small dark picture of your receive filter — the same thing the radio's own **FILTER** screen draws. It shows the band of frequencies you are actually listening to as a green shape, with a dashed vertical line marking the center. As you move the two **PBT** (passband-tuning) sliders, the edges of the shape move with them: moving the two apart narrows the passband, and moving both the same way slides it without changing its width (like the radio, PBT can never make it wider than the filter), so you can *see* the passband narrow or slide — handy when you're squeezing an interfering signal out of the edge of the filter. When you turn the **manual notch** on, a thin red notch appears in the shape at the notch position, and it gets wider or narrower as you change the notch width (WIDE / MID / NAR). A small label in the corner reads **SHARP** or **SOFT** to show which DSP filter-skirt shape is selected, and the slopes of the shape are drawn steep for SHARP and gentle for SOFT. The shape also gets wider or narrower with the **FILTER WIDTH** setting, so a 500 Hz CW filter looks narrow and a 3 kHz SSB filter wide. Under the PBT and notch sliders the reading says **center**, **left 12** or **right 30**: Icom's command references give these as positions, not hertz, so the program shows the position until the hertz per step has been checked on each radio. The picture updates the instant you change any of these, whether you change it here or on the radio itself.
 
 > **It's a shape, not a frequency scale.** — The passband graphic shows the **shape** of your filter — how wide it is, which way the PBT has shifted it, and where the notch sits — not an exact measurement in kilohertz (the width follows the filter width setting, but the PBT and notch positions are drawn to a rough scale). Think of it as the same at-a-glance picture the radio's FILTER screen gives you, drawn on the big screen. For the real width in hertz, read your radio's filter setting.
 
@@ -512,20 +512,26 @@ The large panel at the top left shows where the radio is tuned.
 | TX tag | A red **TX** appears beside the badge while the radio is transmitting. |
 | Status | **Connected**, or a message about the connection. |
 | Type MHz box and Set | Type a frequency and press **Enter** (or click **Set**). `14.074` means 14.074 MHz; `14074` (kHz) and `14074000` (Hz) work too. |
-| The big number | The operating frequency, updated live from the radio. |
+| The big number | The frequency of the VFO (Variable Frequency Oscillator) you are on, updated live from the radio. The small words above it say what it is used for: **RECEIVE + TRANSMIT**, or **RECEIVE** while split is on. |
+| The small number | To the right of the big number: the radio's **other VFO**. If you are on VFO A it is VFO B, and the other way round. While split is on its label changes to **TRANSMIT (SPLIT)** and it lights in the accent color, because that is where you transmit. **A⇄B** (in the column beside the scope) swaps the two. |
 | Mode chip | The current mode, such as **USB** (Upper Sideband). A **SPLIT** chip appears beside it while split is on. |
-| TX line | Only while split is on: your transmit frequency, with a box and **Set TX** button to type a new one. The previous chapter explains split step by step. |
+| SET TX line | Only while split is on: a box and a **Set TX** button to type a new transmit frequency for the other VFO. The previous chapter explains split step by step. |
 | RIT and ΔTX | **RIT** (Receiver Incremental Tuning) shifts what you hear; **ΔTX** (delta TX) shifts where you transmit. **−** and **+** move the shared offset 10 Hz at a time; **Clear** sets it back to zero. |
 
+> **Why the numbers don't say A or B.** — The radio can be told to go to VFO A or VFO B, but it has no way to tell the program which one it is on. If you press **A/B** on the radio itself, the program cannot know. So rather than guess, the two numbers say what they are used for: the big one is the VFO you are on, and the small one is the other. Look at the radio's own screen if you need the letter.
 
-## The Bar Meters
 
-The middle panel has two bar meters made of small blocks, like the bar meter on the radio's own screen.
+## The Meters
+
+The middle panel has the signal meter and a second bar meter made of small blocks, like the bar meter on the radio's own screen.
 
 - **SIGNAL** is the S-meter. The reading, such as **S7** or **S9+10dB**, is at the top right. S1 to S9 fill the first part of the bar; blocks past S9 light in red, up to S9 plus 60 dB at the right end.
+- If you prefer a needle, open **TOOLS & SETUP → Settings**, find **Appearance**, set **Signal meter (Console layout)** to **Needle meter**, and click **Save Settings**. The bar changes to a meter with a needle on the same scale: S1 to S9 on the left, and the red part past S9 up to +60 dB. Set it back to **Bar (segments)** the same way. The bar is the starting choice.
 - Under it are five buttons, **PO**, **SWR**, **ALC**, **Vd** and **Id**. Click one to choose what the second bar shows: **PO** is output power, **SWR** is the antenna match, **ALC** is the transmitter's automatic level control, **Vd** is the supply voltage, and **Id** is the current the radio draws.
 - The numbers under the second bar show its scale, and the line below them gives the exact reading, such as **50 W (50 %)** or **1.3:1**.
 - Under the bars, small words light up while the radio shows them: **BUSY** (squelch open), **TONE** (tone or DTCS squelch open, in FM) and **OVF** (receiver overload, in red).
+
+![The Console layout with Signal meter set to Needle meter. The needle in the SIGNAL box (top middle) reads on the same scale as the bar: S1 to S9 to the left, red past S9 up to +60 dB.](images/1025-console-layout_03.png)
 
 > **The scales follow your radio.** — On the IC-705 the power bar runs to **10 W** and the current bar to **4 A**. On the IC-7300 and IC-7300MK2 they run to **100 W** and **25 A**. The voltage bar runs to **16 V** on all three. These are the radios' own meter scales; the exact readings are still waiting to be checked against each real radio (see the hardware test checklist).
 
@@ -582,7 +588,7 @@ Under the mode row, the knobs and switches are sorted into **sections**, one for
 | Section | What is in it | What shows you the result |
 | --- | --- | --- |
 | RECEIVER | **AF / volume**, **RF gain** and **Squelch** knobs; **Preamp** (OFF, AMP1, AMP2), **AGC** (Automatic Gain Control: FAST, MID, SLOW), **AGC time**, and the **ATT 20dB** attenuator switch. On the IC-7300MK2 also **IP+** and **RX ANT**. | A signal bar with the reading (such as **SIGNAL NOW S7**). Beside it, **SQUELCH OPEN** while a signal gets through the squelch, or **squelch closed** while it does not, and a red **OVF** if the receiver is overloaded. |
-| RECEIVE FILTER | **PBT 1** and **PBT 2** (passband tuning) and **Notch pos** knobs; **Filter** (FIL1, FIL2, FIL3), **Filter shape** (SHARP, SOFT), **Notch width** (WIDE, MID, NAR); the **Notch** and **TPF** (twin peak filter) switches; the filter **WIDTH** list with **−** and **+**; and **Center PBT**. | The filter picture. It gets wider or narrower with the width, its edges move as you turn PBT 1 or PBT 2, and a dip shows where the notch is when Notch is on. The width is written under it, such as **2.4 kHz wide**. |
+| RECEIVE FILTER | **PBT 1** and **PBT 2** (passband tuning) and **Notch pos** knobs; **Filter** (FIL1, FIL2, FIL3), **Filter shape** (SHARP, SOFT), **Notch width** (WIDE, MID, NAR); the **Notch** and **TPF** (twin peak filter) switches; the filter **WIDTH** list with **−** and **+**; and **Center PBT**. | The filter picture. It gets wider or narrower with the width, its edges move as you turn PBT 1 or PBT 2, and a dip shows where the notch is when Notch is on. The width is written under it, such as **2.4 kHz wide**. Turning PBT 1 and PBT 2 apart narrows what gets through, and the words change to, for example, **≈ 1.8 kHz getting through (2.4 kHz filter)**; turning both the same way slides the passband without narrowing it. |
 | NOISE | **NB** (noise blanker), **NR** (noise reduction) and **ANF** (automatic notch) switches, and the **NB level** and **NR level** knobs. | A level knob is dimmed and says, for example, **NB is off** while its switch is off, because then it changes nothing you can hear. |
 | TRANSMIT | **RF power**, **Mic gain**, **Comp** (speech compressor), **Monitor**, **VOX gain** and **Anti-VOX** knobs; **TX width** (the SSB transmit bandwidth); the **COMP**, **MONI**, **VOX**, **Split** and **XFC** switches (and **Radio TX inhibit** on the IC-7300MK2). | A **POWER OUT** bar and an **ALC** bar (Automatic Level Control) at the top of the section. **RF power** reads in watts, such as **≈ 50 W**, with the percent under it. Comp, Monitor and the VOX knobs dim while their switch is off. |
 | CW | **CW speed**, **CW pitch** and **BK-IN delay** knobs and **BK-IN** (break-in: OFF, SEMI, FULL); **APF** and **APF peak** on the IC-7300MK2. | Shown only in CW and CW-R. **BK-IN delay** reads in dots (the radio's own unit) with the time under it, such as **≈ 0.45 s at 20 wpm**, worked out from the CW speed. |
@@ -593,15 +599,15 @@ A setting with four choices or fewer, such as **Preamp** or **AGC**, shows every
 
 Every knob shows its name above it and a reading in words below it: **center**, **left 12** or **right 30** for PBT and the notch, watts for RF power, percent for levels, words per minute for CW speed and hertz for CW pitch.
 
-> **Why PBT and the notch say "left" and "right" instead of hertz.** — Icom's CI-V documents give these knobs only as positions, with the middle as the radio's own default; they do not say how many hertz one step moves. So the program shows the position, out of 50 each way, and the picture shows the shape. Showing hertz is waiting until it has been checked on each real radio (see the hardware test checklist).
+> **Why PBT and the notch say "left" and "right" instead of hertz.** — Icom's CI-V documents give these knobs only as positions, with the middle as the radio's own default; they do not say how many hertz one step moves. So the knobs show the position, out of 50 each way, and the picture shows the shape. The **getting through** width under the picture is worked out the way the free program wfview does it, so it is marked **≈** (about). Both are waiting to be checked on each real radio (see the hardware test checklist).
 
 | To do this | Do this |
 | --- | --- |
-| Turn a knob up | Press on it and drag **up** (or to the right). The colored arc grows. |
-| Turn a knob down | Press on it and drag **down** (or to the left). |
+| Turn a knob up | Press on it and, keeping the button held, move the mouse round it **clockwise**, as if you were turning a real knob. The colored arc grows. You can circle well outside the knob; only the direction round it counts. |
+| Turn a knob down | Do the same **counter-clockwise**. |
 | Make a small change | Point at the knob and roll the mouse wheel, or click the knob and press the arrow keys. Each step is one fiftieth of the knob's range. |
 
-Over a knob the mouse pointer stays the ordinary small arrow, so it does not cover the knob while you drag or roll the wheel, and you can watch the colored arc and the value under the knob as they change.
+Over a knob the mouse pointer stays the ordinary small arrow, so it does not cover the knob while you turn it or roll the wheel, and you can watch the colored arc and the value under the knob as they change.
 
 The knobs send to the radio as you turn them, and they also follow the radio: if you turn a knob on the radio itself, the one on the screen moves to match.
 
@@ -640,7 +646,10 @@ The console uses your theme's colors, like every other window. For a dark statio
 - **"A knob is gray and says it is off."** Its switch is off, for example **NB level** while **NB** is off. The knob still works, so you can set it ahead of time, but you will not hear a change until you turn the switch on.
 - **"PBT says left or right, not hertz."** That is on purpose for now; see the note in The Knobs and Switches. **Center PBT** puts both back to the middle.
 - **"The filter width list is gray."** The radio is in FM (or WFM or DV), which has no filter width setting. Switch to SSB, CW, RTTY or AM. If it shows a dash, the program has not heard the width from the radio yet; pick a width from the list.
-- **"A knob won't move."** Press on the knob itself and drag up or down; dragging around it like the main dial does not work for the small knobs. You can also roll the mouse wheel over it.
+- **"A knob won't move."** Press on the knob itself, hold the button, and move the mouse round it in a circle. Moving straight up and down does not turn it much any more. Moving right over the middle of the knob does nothing, so circle a little way out. You can also roll the mouse wheel over it.
+- **"The knob stops at the end."** That is the end of its range, like the stop on a real knob. Circle back the other way and it turns at once.
+- **"The small frequency doesn't change when I press A/B on the radio."** It catches up within a second or two; the program reads the other VFO a couple of times a second. If it shows dashes, the program has not heard it from the radio yet.
+- **"The width under the filter picture changed by itself."** PBT 1 or PBT 2 was moved, on the screen or on the radio. Click **Center PBT** to bring the whole filter width back.
 - **"The meters and knobs show zero."** The program is not connected to a radio, or it is in Demo mode. Check the status next to the model badge, and see the Getting Connected chapter.
 - **"The band buttons don't show 2m and 70cm."** Those are IC-705 bands. Check that **Radio Model** in Settings is set to **IC-705**, then restart the program.
 
@@ -9427,6 +9436,7 @@ The **Appearance** section, near the top of the Settings window, controls how th
 | Theme Style | Picks the overall look from **eleven** styles: Modern, SDR console, Hardware, Retro terminal, Minimal flat, High-contrast, Soft raised, Blueprint, Field / tactical, Nord, and Night (red). A fresh install uses **Soft raised**. |
 | Mode | **Light** or **Dark** — a light scheme (lighter page, dark text) or a dark one. A fresh install uses **Light**. |
 | Main window layout | **Classic front panel** (the front panel with the Radio Controls drawer) or **Console (big display, meters, dial and knobs)**. Both control the radio the same way; the Console layout chapter shows the second one. The change applies as soon as you click **Save Settings**. A fresh install uses **Classic front panel**. |
+| Signal meter (Console layout) | How the **SIGNAL** box at the top of the Console layout shows the S-meter: **Bar (segments)** or **Needle meter**. Both use the same scale. The Classic layout is not affected. The change applies as soon as you click **Save Settings**. A fresh install uses **Bar (segments)**. |
 | Accent Color | The highlight color used for buttons, active controls, and emphasis — one of ten: Cyan, Blue, Teal, Green, Lime, Amber, Orange, Red, Pink, Purple. A fresh install uses **Amber**. |
 | Use my own background color (Light mode) | A toggle. When on, the page background uses a color you pick from the color wheel below it, instead of the style's own light background. Light mode only. |
 | Background color wheel | The color picker for the custom Light-mode background. Drag around the wheel to choose any shade; it takes effect only while the toggle above is on. |

@@ -25,6 +25,11 @@ public partial class RadioPanelViewModel
     [ObservableProperty]
     private double _sMeterFraction;
 
+    /// True when the SIGNAL box shows the needle meter instead of the bar (Settings > Appearance >
+    /// Signal meter; set by MainWindowViewModel from AppSettings.SignalMeterStyle). Both read SMeterFraction.
+    [ObservableProperty]
+    private bool _useNeedleMeter;
+
     /// The transmit meter the second bar shows.
     [ObservableProperty]
     private TxMeter _selectedTxMeter = TxMeter.Power;

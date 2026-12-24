@@ -61,8 +61,12 @@ public sealed class PassbandControl : Control
         if (m is null) return;
 
         double half = Math.Clamp(m.BaseWidth, 0.05, 1.0) / 2.0;
-        double lowFrac = 0.5 - half + m.Pbt1 * ShiftRange;
-        double highFrac = 0.5 + half + m.Pbt2 * ShiftRange;
+        // Twin PBT: the overlap of two copies of the filter, each moved by half its PBT's shift
+        // (Services ControlReadouts.PbtEdgeShifts, after wfview: community, approximate). Moving both
+        // knobs together slides the passband; moving them apart narrows it; it never gets wider.
+        var (lowShift, highShift) = IcomRigControl.Services.ControlReadouts.PbtEdgeShifts(m.Pbt1, m.Pbt2);
+        double lowFrac = 0.5 - half + lowShift * half;
+        double highFrac = 0.5 + half + highShift * half;
         // If the operator has over-narrowed with the twin PBT, show a thin sliver rather than
         // an inside-out shape.
         if (highFrac - lowFrac < 0.03)

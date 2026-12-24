@@ -50,6 +50,7 @@
 | user-manual | `images/1020-dashboard-tour_01.png` | MainWindow_Inhibited.png + callouts (tour) — kept until re-scripted | 1020-dashboard-tour.json |
 | user-manual | `images/1025-console-layout_01.png` | MainWindow_Console.png | 1025-console-layout.json |
 | user-manual | `images/1025-console-layout_02.png` | MainWindow_Console_More.png | 1025-console-layout.json |
+| user-manual | `images/1025-console-layout_03.png` | MainWindow_Console_Needle.png | 1025-console-layout.json |
 | user-manual | `images/2010-scope-waterfall_01.png` | MainWindow.png | 2010-scope-waterfall.json |
 | user-manual | `images/2020-meters-swr_01.png` | MainWindow.png | 2020-meters-swr.json |
 | user-manual | `images/2020-meters-swr_02.png` | MainWindow.png | 2020-meters-swr.json |

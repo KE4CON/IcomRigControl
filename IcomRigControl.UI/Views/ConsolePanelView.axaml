@@ -110,6 +110,15 @@
             <Setter Property="AccentBrush" Value="{DynamicResource ThemeAccent}"/>
             <Setter Property="PointerBrush" Value="{DynamicResource ThemeAccentText}"/>
         </Style>
+        <!-- The other VFO's readout lights in the accent color while it is the split transmit frequency. -->
+        <Style Selector="TextBlock.splitOn">
+            <Setter Property="Foreground" Value="{DynamicResource ThemeAccentText}"/>
+        </Style>
+        <Style Selector="views|NeedleMeterControl">
+            <Setter Property="ScaleBrush" Value="{DynamicResource ThemeMuted}"/>
+            <Setter Property="HotBrush" Value="{DynamicResource ThemeDanger}"/>
+            <Setter Property="NeedleBrush" Value="{DynamicResource ThemeAccent}"/>
+        </Style>
         <Style Selector="views|BarMeterControl">
             <Setter Property="OnBrush" Value="{DynamicResource ThemeAccent}"/>
             <Setter Property="HotBrush" Value="{DynamicResource ThemeDanger}"/>
@@ -266,9 +275,26 @@
                         </StackPanel>
                     </DockPanel>
 
-                    <TextBlock Text="{Binding FrequencyDisplay}" FontSize="58" FontWeight="SemiBold"
-                               Foreground="{DynamicResource ThemeFreq}" FontFamily="{DynamicResource ThemeFreqFont}"
-                               Margin="0,-4,0,-4"/>
+                    <!-- The VFO in use (big) and the other VFO (small, always shown; Jim 2026-12-24). The radio
+                         cannot be asked which of A or B is selected, so each says what it is used for:
+                         the small one turns into the transmit frequency while split is on. -->
+                    <Grid ColumnDefinitions="Auto,*">
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Classes="cap" Text="{Binding MainVfoRole}" FontSize="10"/>
+                            <TextBlock Text="{Binding FrequencyDisplay}" FontSize="58" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource ThemeFreq}" FontFamily="{DynamicResource ThemeFreqFont}"
+                                       Margin="0,-4,0,-4"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="18,0,0,0" VerticalAlignment="Bottom"
+                                    ToolTip.Tip="The other VFO. With split on, you transmit here and receive on the large frequency. A⇄B swaps them.">
+                            <TextBlock Text="{Binding OtherVfoRole}" FontSize="10" FontWeight="Bold"
+                                       Foreground="{DynamicResource ThemeMuted}"
+                                       Classes.splitOn="{Binding SplitActive}"/>
+                            <TextBlock Text="{Binding SplitFrequencyDisplay}" FontSize="26"
+                                       Foreground="{DynamicResource ThemeSubtext}" FontFamily="{DynamicResource ThemeFreqFont}"
+                                       Classes.splitOn="{Binding SplitActive}"/>
+                        </StackPanel>
+                    </Grid>
 
                     <!-- Mode and the stepped settings (preamp, AGC, filter…) as small chips -->
                     <WrapPanel Orientation="Horizontal">
@@ -282,12 +308,10 @@
                         </Border>
                     </WrapPanel>
 
-                    <!-- Split transmit frequency (only while split is on) -->
+                    <!-- Split: type a transmit frequency for the other VFO (only while split is on) -->
                     <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding ShowSplitFrequency}"
-                                ToolTip.Tip="Split is on: you transmit on this frequency and receive on the large one above.">
-                        <TextBlock Classes="cap" Text="TX"/>
-                        <TextBlock Text="{Binding SplitFrequencyDisplay}" FontSize="24" Foreground="{DynamicResource ThemeAccentText}"
-                                   FontFamily="{DynamicResource ThemeFreqFont}" VerticalAlignment="Center"/>
+                                ToolTip.Tip="Split is on: you transmit on the small frequency beside the large one.">
+                        <TextBlock Classes="cap" Text="SET TX" VerticalAlignment="Center"/>
                         <TextBox Text="{Binding SplitTxInput}" PlaceholderText="TX MHz" Width="100" VerticalAlignment="Center"
                                  ToolTip.Tip="Type your transmit frequency (for example 14.079) and press Set TX."/>
                         <Button Classes="ck" Content="Set TX" Command="{Binding SetSplitTxFrequencyCommand}" HorizontalAlignment="Left"/>
@@ -320,19 +344,26 @@
                         <TextBlock Text="{Binding SMeterDisplay}" HorizontalAlignment="Right" FontSize="18" FontWeight="SemiBold"
                                    Foreground="{DynamicResource ThemeAccentText}" FontFamily="{DynamicResource ThemeFreqFont}"/>
                     </DockPanel>
-                    <!-- S scale: S1-S9 fill the first 60 % of the bar, +60 dB the end (MeterBars). -->
-                    <Grid ColumnDefinitions="1*,2*,2*,2*,2*,2*,2*,2*">
-                        <TextBlock Grid.Column="0" Text="1" FontSize="10" Foreground="{DynamicResource ThemeMuted}" HorizontalAlignment="Right"/>
-                        <TextBlock Grid.Column="1" Text="3" FontSize="10" Foreground="{DynamicResource ThemeMuted}" HorizontalAlignment="Right"/>
-                        <TextBlock Grid.Column="2" Text="5" FontSize="10" Foreground="{DynamicResource ThemeMuted}" HorizontalAlignment="Right"/>
-                        <TextBlock Grid.Column="3" Text="7" FontSize="10" Foreground="{DynamicResource ThemeMuted}" HorizontalAlignment="Right"/>
-                        <TextBlock Grid.Column="4" Text="9" FontSize="10" Foreground="{DynamicResource ThemeText}" HorizontalAlignment="Right"/>
-                        <TextBlock Grid.Column="5" Text="+20" FontSize="10" Foreground="{DynamicResource ThemeDanger}" HorizontalAlignment="Right"/>
-                        <TextBlock Grid.Column="6" Text="+40" FontSize="10" Foreground="{DynamicResource ThemeDanger}" HorizontalAlignment="Right"/>
-                        <TextBlock Grid.Column="7" Text="+60" FontSize="10" Foreground="{DynamicResource ThemeDanger}" HorizontalAlignment="Right"/>
-                    </Grid>
-                    <views:BarMeterControl Height="18" Fraction="{Binding SMeterFraction}" HotFrom="0.6"
-                                           ToolTip.Tip="S-meter. Blocks past S9 light in red."/>
+                    <!-- The S-meter as a bar (default) or a needle (Settings > Appearance > Signal meter);
+                         both read SMeterFraction, so they always agree. -->
+                    <StackPanel Spacing="6" IsVisible="{Binding !UseNeedleMeter}">
+                        <!-- S scale: S1-S9 fill the first 60 % of the bar, +60 dB the end (MeterBars). -->
+                        <Grid ColumnDefinitions="1*,2*,2*,2*,2*,2*,2*,2*">
+                            <TextBlock Grid.Column="0" Text="1" FontSize="10" Foreground="{DynamicResource ThemeMuted}" HorizontalAlignment="Right"/>
+                            <TextBlock Grid.Column="1" Text="3" FontSize="10" Foreground="{DynamicResource ThemeMuted}" HorizontalAlignment="Right"/>
+                            <TextBlock Grid.Column="2" Text="5" FontSize="10" Foreground="{DynamicResource ThemeMuted}" HorizontalAlignment="Right"/>
+                            <TextBlock Grid.Column="3" Text="7" FontSize="10" Foreground="{DynamicResource ThemeMuted}" HorizontalAlignment="Right"/>
+                            <TextBlock Grid.Column="4" Text="9" FontSize="10" Foreground="{DynamicResource ThemeText}" HorizontalAlignment="Right"/>
+                            <TextBlock Grid.Column="5" Text="+20" FontSize="10" Foreground="{DynamicResource ThemeDanger}" HorizontalAlignment="Right"/>
+                            <TextBlock Grid.Column="6" Text="+40" FontSize="10" Foreground="{DynamicResource ThemeDanger}" HorizontalAlignment="Right"/>
+                            <TextBlock Grid.Column="7" Text="+60" FontSize="10" Foreground="{DynamicResource ThemeDanger}" HorizontalAlignment="Right"/>
+                        </Grid>
+                        <views:BarMeterControl Height="18" Fraction="{Binding SMeterFraction}" HotFrom="0.6"
+                                               ToolTip.Tip="S-meter. Blocks past S9 light in red."/>
+                    </StackPanel>
+                    <views:NeedleMeterControl Height="84" Fraction="{Binding SMeterFraction}" HotFrom="0.6"
+                                              IsVisible="{Binding UseNeedleMeter}"
+                                              ToolTip.Tip="S-meter. The scale past S9 is drawn in red. Choose the bar or the needle in Settings, Appearance."/>
                     <!-- Status lamps, shown only while lit, like the radio's own display (15 01 / 15 05 / 15 07). -->
                     <StackPanel Orientation="Horizontal" Spacing="6">
                         <TextBlock Text="BUSY" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource ThemeAccentText}"

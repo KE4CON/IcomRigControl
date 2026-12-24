@@ -92,6 +92,13 @@ public static class ShotCapture
                 await Task.Delay(1500); Dispatcher.UIThread.RunJobs();
                 FillWaterfall(main, vm);
                 await CaptureAsync(main, Path.Combine(outDir, "MainWindow_Console.png"), log);
+                // The same view with the needle S-meter (Settings > Appearance > Signal meter).
+                vm.Panel.UseNeedleMeter = true;
+                await Task.Delay(500); Dispatcher.UIThread.RunJobs();
+                FillWaterfall(main, vm);
+                await CaptureAsync(main, Path.Combine(outDir, "MainWindow_Console_Needle.png"), log);
+                vm.Panel.UseNeedleMeter = false;
+                await Task.Delay(300); Dispatcher.UIThread.RunJobs();
                 vm.Panel.ConsoleMoreExpanded = true;
                 await Task.Delay(500); Dispatcher.UIThread.RunJobs();
                 FillWaterfall(main, vm); // the waterfall shrank, so its picture starts empty again

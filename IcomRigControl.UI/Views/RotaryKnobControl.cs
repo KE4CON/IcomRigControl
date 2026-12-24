@@ -4,13 +4,15 @@ using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Input;
 using Avalonia.Media;
+using IcomRigControl.Services;
 
 namespace IcomRigControl.UI.Views;
 
 /// <summary>
 /// A small round level knob for the Console layout (AF, RF gain, PBT, mic gain, power…). It shows its
-/// value as an arc over a 270-degree sweep with a pointer. Drag up or right to turn it up, down or left
-/// to turn it down; the mouse wheel and the arrow keys (when it has focus) move it in small steps.
+/// value as an arc over a 270-degree sweep with a pointer. Press and move the mouse round it in a circle,
+/// clockwise to turn it up (Services KnobTurn: relative, so grabbing it never makes it jump); the mouse
+/// wheel and the arrow keys (when it has focus) move it in small steps.
 /// <see cref="Value"/> binds two-way by default, like a Slider's.
 /// </summary>
 public sealed class RotaryKnobControl : Control
@@ -38,14 +40,12 @@ public sealed class RotaryKnobControl : Control
     public IBrush? AccentBrush { get => GetValue(AccentBrushProperty); set => SetValue(AccentBrushProperty, value); }
     public IBrush? PointerBrush { get => GetValue(PointerBrushProperty); set => SetValue(PointerBrushProperty, value); }
 
-    /// Pixels of drag for a full turn from minimum to maximum.
-    private const double DragPixelsFullRange = 160;
     /// Start of the sweep (7:30 o'clock), in radians, screen convention (clockwise from +x).
     private const double StartAngle = 0.75 * Math.PI;
     private const double Sweep = 1.5 * Math.PI;
 
-    private Point _dragStart;
-    private double _dragStartValue;
+    private Point _lastPointer;
+    private double _dragPosition;   // the knob's position during a turn, 0..1 (kept so a reversal at an end responds at once)
     private bool _dragging;
 
     static RotaryKnobControl()
@@ -74,8 +74,8 @@ public sealed class RotaryKnobControl : Control
     {
         base.OnPointerPressed(e);
         if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed) return;
-        _dragStart = e.GetPosition(this);
-        _dragStartValue = Value;
+        _lastPointer = e.GetPosition(this);
+        _dragPosition = Position(Value, Minimum, Maximum);
         _dragging = true;
         Focus();
         e.Pointer.Capture(this);
@@ -87,8 +87,13 @@ public sealed class RotaryKnobControl : Control
         base.OnPointerMoved(e);
         if (!_dragging) return;
         var p = e.GetPosition(this);
-        double moved = (_dragStart.Y - p.Y) + (p.X - _dragStart.X);
-        SetPosition(Position(_dragStartValue, Minimum, Maximum) + moved / DragPixelsFullRange);
+        double cx = Bounds.Width / 2, cy = Bounds.Height / 2;
+        double change = KnobTurn.PositionChange(cx, cy, _lastPointer.X, _lastPointer.Y, p.X, p.Y);
+        // Right at the center the angle means nothing: keep the old point, so the next move counts from there.
+        if (Math.Abs(p.X - cx) + Math.Abs(p.Y - cy) >= KnobTurn.DeadZonePixels) _lastPointer = p;
+        if (change == 0) { e.Handled = true; return; }
+        _dragPosition = Math.Clamp(_dragPosition + change, 0, 1);
+        SetPosition(_dragPosition);
         e.Handled = true;
     }
 

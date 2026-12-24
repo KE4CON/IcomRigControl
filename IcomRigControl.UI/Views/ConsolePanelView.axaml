@@ -123,7 +123,104 @@
         <Style Selector="TextBlock.swr.swrDanger">
             <Setter Property="Foreground" Value="{DynamicResource ThemeDanger}"/>
         </Style>
+        <!-- Knobs-and-switches sections -->
+        <Style Selector="Border.section">
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="Margin" Value="0,0,8,8"/>
+            <Setter Property="VerticalAlignment" Value="Top"/>
+        </Style>
+        <Style Selector="TextBlock.sectionTitle">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="LetterSpacing" Value="1.2"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeAccentText}"/>
+        </Style>
+        <Style Selector="TextBlock.sectionHint">
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeMuted}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="TextBlock.lamp">
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeAccentText}"/>
+        </Style>
+        <Style Selector="TextBlock.lampOff">
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeMuted}"/>
+        </Style>
+        <Style Selector="TextBlock.lampDanger">
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeDanger}"/>
+        </Style>
+        <!-- A knob whose switch is off: dimmed, still usable. -->
+        <Style Selector="StackPanel.off">
+            <Setter Property="Opacity" Value="0.45"/>
+        </Style>
+
     </UserControl.Styles>
+
+    <!-- The inside of every knobs-and-switches section: its knobs (each with a readout in words and a
+         second line under it), its multi-choice controls (all choices side by side when there are
+         four or fewer), and its on/off switches. -->
+    <UserControl.Resources>
+        <DataTemplate x:Key="SectionControls" x:DataType="vm:ControlSection">
+            <StackPanel Spacing="6">
+                <ItemsControl ItemsSource="{Binding Knobs}">
+                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:LevelControlViewModel">
+                            <StackPanel Width="70" Spacing="1" Margin="0,0,2,4" Classes.off="{Binding !IsActive}">
+                                <TextBlock Text="{Binding Label}" FontSize="10" FontWeight="SemiBold" HorizontalAlignment="Center"
+                                           Foreground="{DynamicResource ThemeMuted}" TextTrimming="CharacterEllipsis"/>
+                                <views:RotaryKnobControl Minimum="{Binding Minimum}" Maximum="{Binding Maximum}" Value="{Binding Value}"
+                                                         AutomationProperties.Name="{Binding Label}"
+                                                         ToolTip.Tip="Drag up to turn up, down to turn down. The mouse wheel and arrow keys work too."/>
+                                <TextBlock Text="{Binding ValueText}" FontSize="11" HorizontalAlignment="Center"
+                                           Foreground="{DynamicResource ThemeAccentText}"/>
+                                <TextBlock Text="{Binding Caption}" FontSize="9" HorizontalAlignment="Center" TextAlignment="Center"
+                                           TextWrapping="Wrap" Foreground="{DynamicResource ThemeMuted}"
+                                           IsVisible="{Binding Caption, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <ItemsControl ItemsSource="{Binding Choices}">
+                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:SteppedControlViewModel">
+                            <StackPanel Spacing="2" Margin="0,0,10,4">
+                                <TextBlock Classes="cap" Text="{Binding Name}"/>
+                                <ItemsControl ItemsSource="{Binding Options}" IsVisible="{Binding ShowsOptions}">
+                                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="3"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:StepOption">
+                                            <Button Classes="ck" Classes.active="{Binding IsActive}" Content="{Binding Label}" Command="{Binding ChooseCommand}"
+                                                    MinHeight="26" FontSize="11" Padding="7,2"/>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <Button Classes="ck" Content="{Binding Display}" Command="{Binding CycleCommand}" IsVisible="{Binding !ShowsOptions}"
+                                        MinHeight="26" FontSize="11" Padding="7,2" HorizontalAlignment="Left"
+                                        ToolTip.Tip="Click to step to the next setting"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <ItemsControl ItemsSource="{Binding Switches}">
+                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ToggleControlViewModel">
+                            <ToggleButton Classes="cs" Content="{Binding Label}" IsChecked="{Binding IsOn}" Margin="0,0,4,4" FontSize="11"
+                                          MinHeight="26" MinWidth="52" Padding="7,2"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </DataTemplate>
+    </UserControl.Resources>
+
 
     <Grid>
         <Grid.RowDefinitions>
@@ -474,78 +571,139 @@
             </Grid>
         </StackPanel>
 
-        <!-- ═══ Row 4: level knobs and switches ═══ -->
-        <Border Grid.Row="4" Classes="panel" Padding="10,6" Margin="0,8,0,0" IsVisible="{Binding ConsoleControlsExpanded}">
-            <Grid ColumnDefinitions="Auto,16,*">
-                <Grid Grid.Column="0" ColumnDefinitions="26,*" RowDefinitions="Auto,Auto">
-                    <TextBlock Grid.Row="0" Classes="cap" Text="RX" ToolTip.Tip="Receive levels"/>
-                    <ItemsControl Grid.Row="0" Grid.Column="1" ItemsSource="{Binding RxLevels}">
-                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate x:DataType="vm:LevelControlViewModel">
-                                <StackPanel Width="58" Spacing="1">
-                                    <TextBlock Text="{Binding Label}" FontSize="10" HorizontalAlignment="Center"
-                                               Foreground="{DynamicResource ThemeMuted}" TextTrimming="CharacterEllipsis"/>
-                                    <views:RotaryKnobControl Minimum="{Binding Minimum}" Maximum="{Binding Maximum}" Value="{Binding Value}"
-                                                             AutomationProperties.Name="{Binding Label}"
-                                                             ToolTip.Tip="Drag up to turn up, down to turn down. The mouse wheel and arrow keys work too."/>
-                                    <TextBlock Text="{Binding ValueText}" FontSize="10" HorizontalAlignment="Center"
-                                               Foreground="{DynamicResource ThemeAccentText}"/>
-                                </StackPanel>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                    <TextBlock Grid.Row="1" Classes="cap" Text="TX" ToolTip.Tip="Transmit levels"/>
-                    <ItemsControl Grid.Row="1" Grid.Column="1" ItemsSource="{Binding TxLevels}" Margin="0,4,0,0">
-                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate x:DataType="vm:LevelControlViewModel">
-                                <StackPanel Width="58" Spacing="1">
-                                    <TextBlock Text="{Binding Label}" FontSize="10" HorizontalAlignment="Center"
-                                               Foreground="{DynamicResource ThemeMuted}" TextTrimming="CharacterEllipsis"/>
-                                    <views:RotaryKnobControl Minimum="{Binding Minimum}" Maximum="{Binding Maximum}" Value="{Binding Value}"
-                                                             AutomationProperties.Name="{Binding Label}"
-                                                             ToolTip.Tip="Drag up to turn up, down to turn down. The mouse wheel and arrow keys work too."/>
-                                    <TextBlock Text="{Binding ValueText}" FontSize="10" HorizontalAlignment="Center"
-                                               Foreground="{DynamicResource ThemeAccentText}"/>
-                                </StackPanel>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                </Grid>
+        <!-- ═══ Row 4: knobs and switches, in sections by what they do (Jim, 2026-12-24) ═══
+             Each section keeps its controls next to the picture or meter that shows what they do.
+             Which control goes in which section is decided in one table, Services ControlSections;
+             the controls are the same view-models the Classic drawer shows. -->
+        <ScrollViewer Grid.Row="4" Margin="0,8,0,0" MaxHeight="330" IsVisible="{Binding ConsoleControlsExpanded}"
+                      VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <WrapPanel Orientation="Horizontal">
 
-                <StackPanel Grid.Column="2" Spacing="2" VerticalAlignment="Center">
-                    <!-- Width of the selected filter (1A 03); disabled in FM, WFM and DV, which have none. -->
-                    <StackPanel Orientation="Horizontal" Spacing="4" Margin="2,0,2,2" IsEnabled="{Binding FilterWidthAvailable}">
-                        <TextBlock Classes="cap" Text="FILTER WIDTH" VerticalAlignment="Center" Margin="0,0,4,0"/>
-                        <Button Classes="ck" Content="−" Command="{Binding NarrowFilterWidthCommand}" MinWidth="30" FontSize="11"
-                                ToolTip.Tip="Make the selected filter one step narrower"/>
-                        <ComboBox ItemsSource="{Binding FilterWidthChoices}" SelectedItem="{Binding SelectedFilterWidth, Mode=TwoWay}"
-                                  MinWidth="92" FontSize="11" PlaceholderText="—"
-                                  ToolTip.Tip="Width of the selected filter (FIL1, FIL2 or FIL3), like the radio's own filter width setting. Not used in FM."/>
-                        <Button Classes="ck" Content="+" Command="{Binding WidenFilterWidthCommand}" MinWidth="30" FontSize="11"
-                                ToolTip.Tip="Make the selected filter one step wider"/>
+                <!-- RECEIVER: volume, RF gain and squelch over the S-meter and the squelch lamp -->
+                <Border Classes="panel section" MaxWidth="340" IsVisible="{Binding ReceiverSection.IsShown}">
+                    <StackPanel Spacing="6">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock Classes="sectionTitle" Text="{Binding ReceiverSection.Title}"/>
+                            <TextBlock Classes="sectionHint" Text="{Binding ReceiverSection.Hint}"/>
+                        </StackPanel>
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Right" Text="SQUELCH OPEN" Classes="lamp" IsVisible="{Binding SquelchOpenLamp}"
+                                       ToolTip.Tip="A signal is getting through the squelch (the radio's BUSY)"/>
+                            <TextBlock DockPanel.Dock="Right" Text="squelch closed" Classes="lampOff" IsVisible="{Binding !SquelchOpenLamp}"
+                                       ToolTip.Tip="Nothing is getting through the squelch: turn SQUELCH down to hear more"/>
+                            <TextBlock DockPanel.Dock="Right" Text="OVF" Classes="lampDanger" Margin="0,0,6,0" IsVisible="{Binding OverflowLamp}"
+                                       ToolTip.Tip="Overload: try the attenuator or less RF gain"/>
+                            <TextBlock Classes="cap" Text="{Binding SMeterDisplay, StringFormat='SIGNAL NOW {0}'}"/>
+                        </DockPanel>
+                        <views:BarMeterControl Height="12" Fraction="{Binding SMeterFraction}" HotFrom="0.6"
+                                               ToolTip.Tip="The signal you are receiving. Turning RF gain down or the attenuator on makes it read lower."/>
+                        <ContentControl Content="{Binding ReceiverSection}" ContentTemplate="{StaticResource SectionControls}"/>
                     </StackPanel>
-                    <ItemsControl ItemsSource="{Binding SteppedControls}">
-                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="3"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate x:DataType="vm:SteppedControlViewModel">
-                                <Button Classes="ck" Content="{Binding Display}" Command="{Binding CycleCommand}" Margin="2" FontSize="11" MinHeight="26" Padding="4,2"
-                                        ToolTip.Tip="Click to step through the settings"/>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                    <ItemsControl ItemsSource="{Binding FunctionToggles}">
-                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="6"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate x:DataType="vm:ToggleControlViewModel">
-                                <ToggleButton Classes="cs" Content="{Binding Label}" IsChecked="{Binding IsOn}" Margin="2" FontSize="11" MinHeight="26" Padding="4,2"/>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                </StackPanel>
-            </Grid>
-        </Border>
+                </Border>
+
+                <!-- RECEIVE FILTER: the passband picture with every control that changes it beside it -->
+                <Border Classes="panel section" MaxWidth="660" IsVisible="{Binding FilterSection.IsShown}">
+                    <StackPanel Spacing="6">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock Classes="sectionTitle" Text="{Binding FilterSection.Title}"/>
+                            <TextBlock Classes="sectionHint" Text="{Binding FilterSection.Hint}"/>
+                        </StackPanel>
+                        <Grid ColumnDefinitions="270,12,*">
+                            <StackPanel Grid.Column="0" Spacing="4">
+                                <Border BorderBrush="{DynamicResource ThemeButtonBorder}" BorderThickness="1" CornerRadius="3">
+                                    <views:PassbandControl Model="{Binding Passband}" Height="96"
+                                                           ToolTip.Tip="Your receive filter. It moves as you turn PBT 1, PBT 2 or the notch, and gets wider or narrower with the filter width. It shows the shape, not exact frequencies."/>
+                                </Border>
+                                <TextBlock Text="{Binding PassbandCaption}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource ThemeAccentText}"/>
+                                <!-- Width of the selected filter (1A 03); disabled in FM, WFM and DV, which have none. -->
+                                <StackPanel Orientation="Horizontal" Spacing="4" IsEnabled="{Binding FilterWidthAvailable}">
+                                    <TextBlock Classes="cap" Text="WIDTH" VerticalAlignment="Center" Margin="0,0,2,0"/>
+                                    <Button Classes="ck" Content="−" Command="{Binding NarrowFilterWidthCommand}" MinWidth="30" MinHeight="26" FontSize="11"
+                                            ToolTip.Tip="Make the selected filter one step narrower"/>
+                                    <ComboBox ItemsSource="{Binding FilterWidthChoices}" SelectedItem="{Binding SelectedFilterWidth, Mode=TwoWay}"
+                                              MinWidth="92" FontSize="11" PlaceholderText="—"
+                                              ToolTip.Tip="Width of the selected filter (FIL1, FIL2 or FIL3), like the radio's own filter width setting. Not used in FM."/>
+                                    <Button Classes="ck" Content="+" Command="{Binding WidenFilterWidthCommand}" MinWidth="30" MinHeight="26" FontSize="11"
+                                            ToolTip.Tip="Make the selected filter one step wider"/>
+                                </StackPanel>
+                                <Button Classes="ck" Content="Center PBT" Command="{Binding CenterPbtCommand}" MinHeight="26" FontSize="11" HorizontalAlignment="Left"
+                                        ToolTip.Tip="Put both PBT knobs back to the middle, so the filter is not shifted"/>
+                            </StackPanel>
+                            <ContentControl Grid.Column="2" Content="{Binding FilterSection}" ContentTemplate="{StaticResource SectionControls}"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- NOISE: each level knob dims, and says so, while its switch is off -->
+                <Border Classes="panel section" MaxWidth="260" IsVisible="{Binding NoiseSection.IsShown}">
+                    <StackPanel Spacing="6">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock Classes="sectionTitle" Text="{Binding NoiseSection.Title}"/>
+                        </StackPanel>
+                        <TextBlock Classes="sectionHint" Text="{Binding NoiseSection.Hint}"/>
+                        <ContentControl Content="{Binding NoiseSection}" ContentTemplate="{StaticResource SectionControls}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- TRANSMIT: power beside the power-out bar, mic gain beside the ALC bar -->
+                <Border Classes="panel section" MaxWidth="480" IsVisible="{Binding TransmitSection.IsShown}">
+                    <StackPanel Spacing="6">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock Classes="sectionTitle" Text="{Binding TransmitSection.Title}"/>
+                            <TextBlock Classes="sectionHint" Text="{Binding TransmitSection.Hint}"/>
+                        </StackPanel>
+                        <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto">
+                            <TextBlock Grid.Row="0" Classes="cap" Text="POWER OUT" Width="74"/>
+                            <views:BarMeterControl Grid.Row="0" Grid.Column="1" Height="10" Fraction="{Binding PoFraction}" VerticalAlignment="Center"
+                                                   ToolTip.Tip="Power going out while you transmit. RF POWER below sets the most it will give."/>
+                            <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding PoText}" FontSize="11" Width="58" TextAlignment="Right"
+                                       Foreground="{DynamicResource ThemeAccentText}"/>
+                            <TextBlock Grid.Row="1" Classes="cap" Text="ALC" Width="74" Margin="0,4,0,0"/>
+                            <views:BarMeterControl Grid.Row="1" Grid.Column="1" Height="10" Fraction="{Binding AlcFraction}" HotFrom="0.75"
+                                                   VerticalAlignment="Center" Margin="0,4,0,0"
+                                                   ToolTip.Tip="ALC while you talk. MIC GAIN moves it: speak normally and set MIC GAIN so it stays out of the red."/>
+                            <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding AlcText}" FontSize="11" Width="58" TextAlignment="Right" Margin="0,4,0,0"
+                                       Foreground="{DynamicResource ThemeAccentText}"/>
+                        </Grid>
+                        <ContentControl Content="{Binding TransmitSection}" ContentTemplate="{StaticResource SectionControls}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- CW (CW and CW-R only) -->
+                <Border Classes="panel section" MaxWidth="340" IsVisible="{Binding CwSection.IsShown}">
+                    <StackPanel Spacing="6">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock Classes="sectionTitle" Text="{Binding CwSection.Title}"/>
+                            <TextBlock Classes="sectionHint" Text="{Binding CwSection.Hint}"/>
+                        </StackPanel>
+                        <ContentControl Content="{Binding CwSection}" ContentTemplate="{StaticResource SectionControls}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- FM & TONES (FM and DV only); the tone frequencies are in More controls -->
+                <Border Classes="panel section" MaxWidth="340" IsVisible="{Binding FmSection.IsShown}">
+                    <StackPanel Spacing="6">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock Classes="sectionTitle" Text="{Binding FmSection.Title}"/>
+                            <TextBlock Classes="sectionHint" Text="{Binding FmSection.Hint}"/>
+                        </StackPanel>
+                        <ContentControl Content="{Binding FmSection}" ContentTemplate="{StaticResource SectionControls}"/>
+                        <TextBlock Classes="sectionHint" Text="Tone frequencies and the repeater offset are under More controls." TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- RADIO: settings you rarely touch (and any control not given a section yet) -->
+                <Border Classes="panel section" MaxWidth="400" IsVisible="{Binding RadioSection.IsShown}">
+                    <StackPanel Spacing="6">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock Classes="sectionTitle" Text="{Binding RadioSection.Title}"/>
+                            <TextBlock Classes="sectionHint" Text="{Binding RadioSection.Hint}"/>
+                        </StackPanel>
+                        <ContentControl Content="{Binding RadioSection}" ContentTemplate="{StaticResource SectionControls}"/>
+                    </StackPanel>
+                </Border>
+            </WrapPanel>
+        </ScrollViewer>
 
         <!-- ═══ Row 5: more controls (everything else the Classic panel has) ═══ -->
         <ScrollViewer Grid.Row="5" MaxHeight="240" Margin="0,6,0,0" IsVisible="{Binding ConsoleMoreExpanded}"
@@ -703,17 +861,6 @@
                             <Button Classes="ck" Content="Set" Command="{Binding ApplyCsqlCommand}" MinWidth="48"
                                     ToolTip.Tip="Send this CSQL code to the radio"/>
                         </StackPanel>
-                    </StackPanel>
-                </Border>
-
-                <!-- Receive filter picture -->
-                <Border Classes="panel" Padding="10" Margin="0,0,8,8" Width="280">
-                    <StackPanel Spacing="6">
-                        <TextBlock Classes="cap" Text="RECEIVE FILTER"/>
-                        <Border BorderBrush="{DynamicResource ThemeButtonBorder}" BorderThickness="1" CornerRadius="3">
-                            <views:PassbandControl Model="{Binding Passband}" Height="46"
-                                                   ToolTip.Tip="A picture of your receive filter: the twin PBT edges, the notch, and the SHARP/SOFT skirt. It shows the shape, not exact frequencies."/>
-                        </Border>
                     </StackPanel>
                 </Border>
 

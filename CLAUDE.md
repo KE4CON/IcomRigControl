@@ -477,6 +477,13 @@ Headline of every entry in the history, in its original order:
   User Manual ch.1025. Waterfall drawn without smoothing (PR #192).
   A "View:" chip right of the SWR button names the view (Classic / Light Console / Dark Console, from
   Services MainLayoutName; Night counts as dark) because a light Console looked like Classic (Jim, 2026-12-21).
+  SECTIONS (Jim, 2026-12-24, PR #215; a work in progress he will refine): the Console's knobs and switches are
+  grouped by job, each section beside its own picture or meter (rule: when you turn a control you can see right
+  there what it does). Services `ControlSections` is the ONE table of control label -> section (unlisted -> Radio;
+  ControlSectionsTests fails on a stale label); `ControlReadouts` gives the words under knobs. The VM side is
+  RadioPanelViewModel.Sections.cs (ControlSection, Po/ALC bars, Center PBT); the controls are the same VMs as the
+  Classic drawer, so a NEW control still goes into RxLevels/TxLevels/FunctionToggles/SteppedControls and only needs a
+  line in ControlSections. The filter picture lives ONLY in the RECEIVE FILTER section now (not More controls).
 - ANTENNA TUNING (SWR) window — IMPLEMENTED 2026-12-19 (Jim asked for it to tune a screwdriver antenna and a
   Chameleon F-Loop; fast Po+SWR poll, lag fix for every meter, best-SWR marker, SWR-vs-time and SWR-vs-frequency
   graphs, tuning tone, capped tune carrier, analyzer-style sweep; 50 tests; User Manual ch.2022).
@@ -558,6 +565,9 @@ Each is stated in full in its BUILD_HISTORY.md entry; this list exists so none i
   and the IC-7300's 1E layout (taken from the two references; its manual p.19-8 not read).
 - Filter width (1A 03, 2026-12-21): grounded on the IC-705 CI-V Reference p.19 only; the IC-7300 / MK2 tables (same
   command and ranges) come from Hamlib and wfview (community) until checked against their own references and radios.
+- Console sections (2026-12-24): how many Hz one PBT 1 / PBT 2 / notch step moves on each radio (not in the CI-V
+  references), so the readouts can show Hz instead of "left/right n"; that the filter picture moves the same way as
+  the radio's own FILTER screen; RF power's "≈ W" against the PO meter (assumes 0-100 % maps linearly to watts).
 - Antenna Tuning (SWR): which modes give a steady carrier on a CI-V PTT (RTTY default, AM, FM) on each radio;
   the IC-7300 answering the `26 00` mode read (falls back to `04`); readings per second over USB and the network.
 A full Verified / Unverified list (standard P5) is still to be written with the owner — see the findings

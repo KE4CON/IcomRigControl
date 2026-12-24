@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using IcomRigControl.RigModel;
@@ -37,22 +38,55 @@ public partial class LevelControlViewModel : ObservableObject
         _min = min;
         _max = max;
         Unit = unit;
-        _value = min;
+        // A center-zero knob (PBT, notch, APF peak) starts in the middle, the radio's own default,
+        // rather than hard over to one side, until the radio's reading arrives.
+        _value = min < 0 && max > 0 ? 0 : min;
     }
 
-    /// Rounded value + unit for the little readout next to the slider.
+    /// Turns the value into words for the readout ("≈ 50 W", "center"); null = rounded value + unit.
+    public Func<double, string>? Formatter { get; set; }
+
+    /// A second, smaller line under the readout (e.g. the percent behind "≈ 50 W"); "" for none.
+    public Func<double, string>? CaptionFormatter { get; set; }
+
+    /// The readout next to the slider or under the knob.
     public string ValueText
     {
         get
         {
+            if (Formatter is not null) return Formatter(Value);
             long v = (long)Math.Round(Value);
             return string.IsNullOrEmpty(Unit) ? v.ToString() : $"{v} {Unit}";
         }
     }
 
+    /// The small second line under the knob ("" when none). While the switch this knob belongs to is
+    /// off, it says so, because the knob then changes nothing you can hear.
+    public string Caption =>
+        !IsActive && InactiveText.Length > 0 ? InactiveText : CaptionFormatter?.Invoke(Value) ?? "";
+
+    /// False while the switch this knob belongs to is off (NB level while NB is off, and so on).
+    /// The knob still works, so it can be set ahead of time, but it is drawn dimmed.
+    [ObservableProperty]
+    private bool _isActive = true;
+
+    /// What the caption says while <see cref="IsActive"/> is false, e.g. "NB is off".
+    public string InactiveText { get; set; } = "";
+
+    partial void OnIsActiveChanged(bool value) => OnPropertyChanged(nameof(Caption));
+
+    /// Re-read the readout and caption, when something they depend on changed (the BK-IN delay's
+    /// seconds depend on the CW speed).
+    public void RefreshText()
+    {
+        OnPropertyChanged(nameof(ValueText));
+        OnPropertyChanged(nameof(Caption));
+    }
+
     partial void OnValueChanged(double value)
     {
         OnPropertyChanged(nameof(ValueText));
+        OnPropertyChanged(nameof(Caption));
         if (_suppress) return;
 
         int raw = DisplayToRaw(value);
@@ -180,6 +214,16 @@ public partial class SteppedControlViewModel : ObservableObject
     [ObservableProperty]
     private string _display;
 
+    /// The most choices shown side by side as buttons; a control with more stays one cycling button.
+    public const int MaxSideBySide = 4;
+
+    /// Every choice as its own button, the current one lit (used when there are few choices, so all
+    /// of them can be seen at once, like the radio's own OFF / AMP1 / AMP2 keys).
+    public ObservableCollection<StepOption> Options { get; } = new();
+
+    /// True when the choices are shown side by side; false for one button that steps through them.
+    public bool ShowsOptions => _steps.Count <= MaxSideBySide;
+
     public SteppedControlViewModel(string name, byte sub,
                                    IReadOnlyList<(byte Value, string Label)> steps,
                                    Func<byte, System.Threading.Tasks.Task> setter)
@@ -189,15 +233,27 @@ public partial class SteppedControlViewModel : ObservableObject
         _steps = steps;
         _setter = setter;
         _display = $"{name}: {steps[0].Label}";
+        for (int i = 0; i < steps.Count; i++) Options.Add(new StepOption(this, i, steps[i].Label));
+        MarkActive();
     }
 
     [RelayCommand]
-    private void Cycle()
+    private void Cycle() => Select((_index + 1) % _steps.Count);
+
+    /// Choose one of the steps (a click on its button) and send it.
+    public void Select(int index)
     {
-        _index = (_index + 1) % _steps.Count;
+        if (index < 0 || index >= _steps.Count) return;
+        _index = index;
         var (value, label) = _steps[_index];
         Display = $"{Name}: {label}";
+        MarkActive();
         _ = _setter(value);
+    }
+
+    private void MarkActive()
+    {
+        for (int i = 0; i < Options.Count; i++) Options[i].IsActive = i == _index;
     }
 
     /// Update from a radio reading without advancing/sending.
@@ -209,6 +265,7 @@ public partial class SteppedControlViewModel : ObservableObject
         for (int i = 0; i < steps.Length; i++) steps[i] = (_steps[i].Value, label(_steps[i].Value));
         _steps = steps;
         Display = $"{Name}: {_steps[_index].Label}";
+        for (int i = 0; i < Options.Count && i < steps.Length; i++) Options[i].Label = steps[i].Label;
     }
 
     public void SetFromValue(byte value)
@@ -219,8 +276,33 @@ public partial class SteppedControlViewModel : ObservableObject
             {
                 _index = i;
                 Display = $"{Name}: {_steps[i].Label}";
+                MarkActive();
                 return;
             }
         }
     }
+}
+
+/// One choice of a <see cref="SteppedControlViewModel"/>, as its own button.
+public partial class StepOption : ObservableObject
+{
+    private readonly SteppedControlViewModel _owner;
+    private readonly int _index;
+
+    [ObservableProperty]
+    private string _label;
+
+    /// Lit: the radio is on this choice now.
+    [ObservableProperty]
+    private bool _isActive;
+
+    public StepOption(SteppedControlViewModel owner, int index, string label)
+    {
+        _owner = owner;
+        _index = index;
+        _label = label;
+    }
+
+    [RelayCommand]
+    private void Choose() => _owner.Select(_index);
 }

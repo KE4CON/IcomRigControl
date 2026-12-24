@@ -180,6 +180,7 @@ public partial class RadioPanelViewModel : ViewModelBase
         BuildMemoryScan();
         InitConsole();
         InitFilterWidth();
+        InitSections();
 
         // Seed the span selector to the default 50 kHz full width (guarded so it
         // doesn't send a command before the radio is connected).
@@ -502,7 +503,9 @@ public partial class RadioPanelViewModel : ViewModelBase
         bool notchOn = funcs.TryGetValue(CivCommands.FuncManualNotch, out var nf) && nf != 0;
         bool soft = funcs.TryGetValue(CivCommands.FuncFilterShape, out var fs) && fs != 0;   // 1 = SOFT
         int notchWidth = funcs.TryGetValue(CivCommands.FuncManualNotchWidth, out var nw) ? nw : 0; // 0=WIDE
-        Passband = new Views.PassbandModel(pbt1, pbt2, notch, notchOn, notchWidth, soft, NominalWidth(Mode));
+        // The real filter width when known (so a wider filter looks wider), else a nominal shape per mode.
+        double width = ControlReadouts.PassbandFraction(Mode, CurrentWidthHz()) ?? NominalWidth(Mode);
+        Passband = new Views.PassbandModel(pbt1, pbt2, notch, notchOn, notchWidth, soft, width);
     }
 
     // ── DTCS (digital tone squelch) code + polarity (command 1B 02) ──────────

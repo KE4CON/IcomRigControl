@@ -117,11 +117,15 @@ meter that looks wrong, write the **raw count vs. what it should be** so we can 
 - [ ] **Bar meters** — S-meter matches the radio's own meter on receive; PO / SWR / ALC / Vd / Id each match on transmit into a dummy load. IC-705: power bar ends at 10 W, Id at 4 A; IC-7300 / MK2: 100 W, 25 A. ✎
 - [ ] **Main dial** — drag clockwise tunes up, counter-clockwise down; mouse wheel and arrow keys tune one step; the 10 Hz / 100 Hz / 1 kHz step buttons light correctly.
 - [ ] **Band and mode rows** — the band you are in and the current mode light up, and follow when you tune or change mode on the radio. IC-705: 2m, 70cm and DV are there; the 7300s do not show them.
-- [ ] **Knobs** — each RX and TX knob moves the radio's level (drag, wheel, arrow keys), and follows when you turn the radio's own knob. Over a knob the pointer is the normal small arrow, not an up/down arrow that hides the knob. ✎
+- [ ] **Knobs** — each knob moves the radio's level (drag, wheel, arrow keys), and follows when you turn the radio's own knob. Over a knob the pointer is the normal small arrow, not an up/down arrow that hides the knob. ✎
 - [ ] **Switches** — stepped settings and on/off switches act as in the Classic drawer.
+- [ ] **Sections** — the knobs and switches sit in RECEIVER, RECEIVE FILTER, NOISE, TRANSMIT, RADIO; CW appears only in CW / CW-R and FM & TONES only in FM (and DV on the 705). Settings with up to four choices show every choice, the one the radio is on lit; changing it on the radio lights the new one.
+- [ ] **Filter picture** — turning PBT 1 / PBT 2 moves the picture's edges at once and the radio's own FILTER screen moves the same way; the picture gets wider and narrower with WIDTH; Notch on shows the dip where Notch pos puts it; Center PBT puts both PBT knobs (and the radio's) back to the middle. ✎
+- [ ] **PBT / notch in Hz** — on the radio's FILTER screen, note the shift in Hz at PBT "left 25", "right 25" and "right 50" (and the notch position), in SSB and CW, on each radio. Until this is filled in, the program shows positions, not Hz. ✎
+- [ ] **Readouts** — RF power reads in watts (≈ 50 W at 50 % on the 7300s, ≈ 5 W on the 705) and matches the PO bar into a dummy load; BK-IN delay's seconds change with CW speed; NB/NR level, Comp, Monitor and VOX knobs dim and say "… is off" while their switch is off. ✎
 - [ ] **Filter width** (Console strip and Classic drawer) — shows the radio's width for the selected filter; choosing a width or − / + changes the radio's FIL width (check on the radio's screen) in USB, CW, RTTY (stops at 2.7 kHz) and AM; switching FIL1/2/3 or mode shows that filter's width; grayed out in FM. Repeat on each radio. ✎
 - [ ] **Transmit column** — PTT keys and lights red; ATU, TUNE, Power on/off, TX Inhibit, SWR window and Calibrate drive work; SWR turns amber at 2:1 and red at 3:1.
-- [ ] **More controls** — scan, DUP, band stacking, FM tones, scope trace color / fixed edges, activity log and beacon all work; opening it closes the knob strip.
+- [ ] **More controls** — scan, DUP, band stacking, FM tones, scope trace color / fixed edges, activity log and beacon all work; opening it closes the knobs and switches; the filter picture is no longer there (it is in RECEIVE FILTER).
 - [ ] **Smaller screens** — on the laptop's own screen the waterfall stays usable; note the smallest window size that still works.
 
 ## 6. Radio Menu (CI-V `1A 05` Set-menu mirror)

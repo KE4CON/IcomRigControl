@@ -9,19 +9,23 @@
     "Setting up the net",
     "Preamble and closing scripts",
     "Taking a check-in",
+    "Stations you know fill in by themselves",
+    "Loading a member list",
     "Your net is saved as you go",
     "Understanding the four priorities",
     "Reading the roster",
+    "Status, roles and marks",
+    "Listing and finding stations",
     "Working the net",
     "The running tally",
-    "Logging a check-in to your QSO log",
-    "Exporting the net (report and ICS 309)",
+    "Logging check-ins to your QSO log",
+    "Exporting the net (report, ADIF and ICS 309)",
     "Closing a net and starting a fresh one",
     "Past nets",
     "Troubleshooting"
   ],
   "blocks": [
-    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Open **Net Control** from the **NET LOGGING** menu. Type the net's name and your callsign at the top and click **Save net details**. As each station calls in, type their callsign (and name, location, priority, and whether they have traffic) and click **Add check-in** — they drop into the roster below. Every check-in is saved to your computer the moment you add it, so if the program closes unexpectedly, the net comes back when you open the window again. Click **Mark called** when you've acknowledged a station on the air. When the net ends, click **Save net report** or **Save as ICS 309** to write the whole net to a file you can print or hand in, then **Close net and start a new one** to keep it in **Past nets**. This window never transmits — you still talk on the radio yourself."}},
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Open **Net Control** from the **NET LOGGING** menu. Type the net's name and your callsign at the top and click **Save net details**. As each station calls in, type their callsign and click **Add check-in** — a station from an earlier net fills in their name and location by themselves. Every check-in is saved to your computer the moment you add it, so if the program closes unexpectedly, the net comes back when you open the window again. Use each row's **Status** and **Role** menus to mark a station short time, checked out or not heard, or as a relay or logger, and **Mark called** when you've acknowledged them on the air. Pick **Calling order** in **List by** to see who to call next. When the net ends, click **Log all to QSO log**, then save the net as a report, an ADIF file or an ICS 309, and **Close net and start a new one** to keep it in **Past nets**. This window never transmits — you still talk on the radio yourself."}},
 
     {"h1": "What Net Control Is"},
     {"p": "A **directed net** is an on-air meeting run by one station — the **Net Control Operator (NCO)**, also called Net Control Station. Everyone who wants to talk first \"checks in\" to the NCO, who writes them down and then calls on them one at a time, in an order that puts urgent traffic first. Nets are the backbone of **Emergency Communications (EMCOMM)**: when a storm or an exercise is on, the NCO keeps order so dozens of stations don't talk over each other, and keeps a written record of who was on and what they passed."},
@@ -32,7 +36,7 @@
 
     {"h1": "Opening the Window"},
     {"p": "On the dashboard, open the **NET LOGGING** menu at the top (it sits right after **LOGGING**) and click **Net Control (run a net)**. A window titled **Net Control** opens and stays open beside the dashboard, so your meters, waterfall, and transmit indicator remain in view while you run the net. Only one Net Control window opens at a time: if it is already open, clicking the menu item again brings it to the front."},
-    {"image": {"path": "images/8090-net-control_01.png", "caption": "The Net Control window: the net-name and NCO-call row with the Save and Close-net buttons, the Past nets list with its Open button, and a collapsible scripts panel at the top; a 'Take a check-in' form (Call, Name, Location, Priority, Traffic, Comment, Add); the roster of check-in rows below, each with a colored priority badge and Mark-called / Log-QSO / Remove buttons; and the running tally with the Save-report buttons at the bottom."}},
+    {"image": {"path": "images/8090-net-control_01.png", "caption": "The Net Control window: the net-name and NCO-call row with the Save and Close-net buttons, the Past nets list, and a collapsible scripts panel at the top; the 'Take a check-in' form (Call, Name, Location, County, State, Priority, Traffic, Mobile, QRP, Comment, Add); the List by picker, the find box and Load member list; the roster, here in calling order, with the station talking now outlined, status and role tags beside the calls, and each row's Status, Role, Mobile, QRP, Traffic, Log QSO and Remove buttons; and the running tally with Log all, Save net as ADIF and the report buttons at the bottom."}},
 
     {"h1": "Setting Up the Net"},
     {"p": "The top strip identifies the net. Fill it in once at the start; the values are remembered for next time."},
@@ -55,13 +59,29 @@
     {"p": "When a station calls in, fill in the **Take a check-in** form and click **Add check-in**. Only the callsign is required; everything else is optional and can be left blank when the net is moving fast."},
     {"steps": [
       "Type the station's **Call** (for example `W1ABC`). It is stored in capital letters automatically.",
-      "Optionally add the operator's **Name** and **Location** (town, county, or grid — whatever your net asks for).",
+      "Optionally add the operator's **Name**, **Location** (their town), **County** and **State** — whatever your net asks for. The state is stored in capital letters.",
       "Pick a **Priority** from the drop-down — Routine, Welfare, Priority, or Emergency (see the next section). Most check-ins are Routine.",
       "Turn on **Traffic** if the station has formal messages to pass. The button turns amber when it's on.",
+      "Turn on **Mobile** if the station is mobile or portable, and **QRP** if they are running low power. Like **Traffic**, each button turns amber when it's on.",
       "Optionally type a **Comment** — anything you want to remember, like \"2 messages for the EOC\" or \"mobile, weak signal.\"",
-      "Click **Add check-in**. The station drops into the roster below, stamped with the current time, and the form clears for the next caller."
+      "Click **Add check-in** (or press **Enter**). The station drops into the roster below, stamped with the current time and with the frequency and mode the radio is on, and the form clears for the next caller."
     ]},
-    {"callout": {"kind": "note", "label": "Already on the list?", "text": "If you type a callsign that is already in the roster, the window tells you so and does not add a duplicate. Use that station's existing row to update them or to call them again — one row per station keeps the log clean."}},
+    {"callout": {"kind": "note", "label": "Already on the list?", "text": "If you type a callsign that is already in the roster, the window tells you so and does not add a duplicate. Use that station's existing row to update them or to call them again — one row per station keeps the log clean. The one exception is a station that had **checked out** or was marked **not heard** or **no response**: when they call in again, **Add check-in** puts their row back in the net and the status line says **… is back in the net**."}},
+
+    {"h1": "Stations You Know Fill In by Themselves"},
+    {"p": "As you type a callsign, the window looks it up in your **past nets** and in your **member list** (next section). If it finds the station, it fills in the name, location, county and state for you, and a line under the form says so — for example **Known station: checked in to 6 past nets, last on 2026-12-16. Details filled in; change any that are wrong.** It only fills boxes that are empty, so it never overwrites anything you typed. If you keep typing and the call changes to one it doesn't know, the filled-in details clear again."},
+    {"p": "When a station's details differ between nets, the newest net wins. A station marked **not heard** or **no response** on an earlier net isn't counted as having attended it. This works with no internet connection; it uses only the nets saved on your computer."},
+
+    {"h1": "Loading a Member List"},
+    {"p": "If your club keeps a roster of members, you can load it so that even a member who has never checked in to one of your nets fills in by themselves. Make a plain text file, or save a spreadsheet as **CSV**, with one station per line in this order: **call, name, location, state, county**. Only the call is needed. Commas or tabs between the fields both work, and a first line of column headings (starting with **Call** or **Callsign**) is skipped."},
+    {"code": "Call,Name,Location,State,County\nKE4CON,Jim,Knoxville,TN,Knox\nW4ABC,Ann,Maryville,TN,Blount\nK4XYZ,Bob"},
+    {"steps": [
+      "Click **Load member list…** (beside the find box, above the roster).",
+      "Pick your file and click **Open**.",
+      "The status line says how many stations were loaded, and names any line it skipped and why — for example a line whose first field isn't a callsign, or a call listed twice. Fix those lines in your file and load it again if you need them.",
+      "Beside the button you'll see **Member list:** and the number of stations. The list is kept, so it is still there the next time you open the window."
+    ]},
+    {"callout": {"kind": "note", "label": "The member list wins.", "text": "If the member list and a past net disagree about a station's name or location, the member list wins, because you typed it on purpose. Loading a new list replaces the old one. The list is kept as **members.json** in **Documents → IcomRigControl → Logs → Nets**, so the program's backup takes it too."}},
 
     {"h1": "Your Net Is Saved as You Go"},
     {"p": "You never need to press a Save button to protect the roster. The moment you add a check-in, mark a station called, or remove a row, the window writes the whole net to a file on your computer. If the program closes unexpectedly — a crash, a power cut, a laptop battery running flat, or you simply close the window by mistake — nothing is lost. Open **Net Control** again and the roster is back exactly as it was, with the same check-in times. The status line at the bottom says **Picked up the net you were running** and how many check-ins it found."},
@@ -82,30 +102,62 @@
     }},
 
     {"h1": "Reading the Roster"},
-    {"p": "Each station is one row, newest at the bottom, in the order they checked in. From left to right a row shows:"},
+    {"p": "Each station is one row. From left to right, the top line of a row shows:"},
     {"table": {
       "headers": ["On the row", "What it shows"],
       "widths": [2.0, 4.5],
       "rows": [
         ["Priority badge", "The color-coded priority (red/amber/blue/gray) with its label, so urgent stations stand out."],
-        ["Callsign", "The station's call, in bold."],
-        ["Detail line", "The check-in time in UTC, the name and location, a **TRAFFIC** flag if they have messages, and any comment — all on one line."],
+        ["Callsign and tags", "The station's call in bold, followed by a red **status** tag when the station is not simply in the net (Short time, Checked out, Not heard, No response), an accent-colored **role** tag (Net control, Relay, …), and the marks **MOBILE**, **QRP** and **LOGGED**."],
+        ["Detail line", "The check-in time in UTC, the name, location, county and state, a **TRAFFIC** flag if they have messages, and any comment — all on one line."],
+        ["**Talking**", "Outlines the row in your accent color while that station has the frequency, so you don't lose your place. Click it again (or click **Talking** on another station) to move the outline. The button reads **◉ Talking** on the outlined row."],
         ["**Mark called** / **✓ Called**", "Your \"I've acknowledged this station on the air\" tick. The button reads **Mark called** while the station is waiting and **✓ Called** once you've ticked it; click again to put them back to waiting."],
-        ["**Log QSO**", "Writes this check-in into your own QSO log as a contact. See \"Logging a Check-In\" below."],
+        ["**Status ▾**, **Role ▾**, **Mobile**, **QRP**, **Traffic**", "The second line of each row. The two menus set the station's status and role (next section); the three buttons switch the Mobile, QRP and Traffic marks on and off."],
+        ["**Log QSO**", "Writes this check-in into your own QSO log as a contact. See \"Logging Check-Ins\" below."],
         ["**Remove**", "Takes the station off the roster (for a mistaken or doubled entry)."]
       ]
     }},
     {"callout": {"kind": "note", "label": "UTC time.", "text": "Check-in times are stamped in **Coordinated Universal Time (UTC)** — the single worldwide clock hams log in, so a net record lines up no matter which time zone the stations are in. The dashboard clock shows you both your local time and UTC."}},
 
+    {"h1": "Status, Roles and Marks"},
+    {"p": "Click **Status ▾** on a row to say where that station stands. Stations no longer in the net are dimmed, so the ones still waiting stand out."},
+    {"table": {
+      "headers": ["Status", "When to use it"],
+      "widths": [1.8, 4.7],
+      "rows": [
+        ["**In net**", "The normal state after checking in. Pick it to undo any of the others."],
+        ["**Short time (call early)**", "The station has to leave soon and asked to be called early. **Calling order** lists them ahead of routine stations."],
+        ["**Checked out**", "The station has left the net. They still count as worked, so they stay in the report and in **Log all**."],
+        ["**Not heard**", "The station was on your list but you couldn't hear them. Left out of **Log all** and the ADIF file."],
+        ["**No response**", "You called the station and got no answer. Also left out of **Log all** and the ADIF file."]
+      ]
+    }},
+    {"p": "Click **Role ▾** to give a station a job on the net: **Net control**, **Alternate NCO** (the backup net control), **Logger**, **Relay** (passes on stations net control can't hear) or **Liaison** (carries traffic to another net). Pick **No role** to take it off. The role shows as a tag beside the call and in every report."},
+    {"p": "**Mobile**, **QRP** and **Traffic** are on/off marks. Mobile means the station is mobile or portable, **QRP** means low power (5 watts or less is the usual meaning), and Traffic means they have formal messages to pass. Click a mark again to clear it, for example once a station has passed their traffic."},
+
+    {"h1": "Listing and Finding Stations"},
+    {"p": "The **List by** picker above the roster changes only the order on screen; the saved net and every report keep the order stations checked in."},
+    {"table": {
+      "headers": ["List by", "Order"],
+      "widths": [1.8, 4.7],
+      "rows": [
+        ["**Check-in order**", "First to check in at the top. The default."],
+        ["**Calling order**", "The order to work a directed net. Stations still waiting come first: Emergency, then Priority, then Welfare, then anyone with traffic, then short time, then everyone else by check-in time. Stations you've already marked called come next, and stations who have checked out, weren't heard or didn't respond go to the bottom."],
+        ["**Callsign**", "Alphabetical by call, handy for finding a station on a big net."]
+      ]
+    }},
+    {"p": "Type in the **Find a call, name or place** box to show only the rows that contain that text, in any of the call, name, location, county, state or comment, in capitals or not. Clear the box to see everyone again. The tally still counts the whole net."},
+
     {"h1": "Working the Net"},
-    {"p": "Once stations are checking in, you run the net from the roster. Read down it in priority order: clear any **Emergency** and **Priority** stations first, then the rest. As you call each station on the air and take their check-in or traffic, click **Mark called** on their row — the button flips to **✓ Called** so you can see at a glance who is still waiting. If a station passes their traffic and no longer has any, you can clear the **Traffic** flag from the detail by removing and re-adding, or simply leave it as the record of what they brought. Nothing here transmits: you speak on the radio, and the window keeps the paperwork."},
+    {"p": "Once stations are checking in, you run the net from the roster. Pick **Calling order** in **List by** and work down from the top: the window keeps Emergency and Priority stations first, then the rest. Click **Talking** on the station you're working so you don't lose your place. As you call each station on the air and take their check-in or traffic, click **Mark called** on their row — the button flips to **✓ Called** and, in calling order, the station drops below the ones still waiting. When a station passes their traffic, click **Traffic** on their row to clear the mark. When a station says goodbye, use **Status ▾ → Checked out**. Nothing here transmits: you speak on the radio, and the window keeps the paperwork."},
 
     {"h1": "The Running Tally"},
-    {"p": "The blue line above the Save buttons is a live summary of the whole net — for example \"**12 checked in · 1 EMERGENCY · 2 Priority · 3 with traffic · 4 not yet called**.\" It updates every time you add, call, or remove a station. Zero categories are left out, so a quiet routine net simply reads \"8 checked in · 2 not yet called.\" It's the number you report when someone asks how the net stands, and the \"not yet called\" count tells you how much work is left."},
+    {"p": "The line above the buttons at the bottom is a live summary of the whole net — for example \"**12 checked in · 1 EMERGENCY · 2 Priority · 3 with traffic · 1 short time · 4 not yet called · 2 checked out**.\" It updates every time you add, call, change or remove a station. Zero categories are left out, so a quiet routine net simply reads \"8 checked in · 2 not yet called.\" \"Not yet called\" counts only stations still in the net, so it tells you how much work is left; stations who weren't heard or didn't respond show as \"not heard / no response.\""},
 
-    {"h1": "Logging a Check-In to Your QSO Log"},
-    {"p": "Click **Log QSO** on a station's row to record that check-in as a contact in IcomRigControl's own log — the same durable, local log every other part of the program writes to. The contact is saved with the station's call and name, a signal report of 59/59, and a note that combines the net name with the check-in details. This is optional; use it when your net wants each participant logged as a worked contact (common for ARES nets and for operating events). Because it writes to the program's own log file on disk, the record survives even if any other logging program you run is closed — the program's backup-of-record principle. A **QSO** is simply ham shorthand for a two-way contact."},
-    {"callout": {"kind": "tip", "label": "Log the net, not every ragchew.", "text": "You don't have to log check-ins as QSOs — the net report (below) already captures everyone. Use **Log QSO** when you specifically want the stations to appear among your worked contacts; otherwise skip it and just export the net report at the end."}},
+    {"h1": "Logging Check-Ins to Your QSO Log"},
+    {"p": "Click **Log QSO** on a station's row to record that check-in as a contact in IcomRigControl's own log — the same durable, local log every other part of the program writes to. The contact is saved with the station's call, name and state, a signal report of 59/59 (599/599 when the radio is on CW or RTTY), the radio's frequency and mode at the moment you click, and a note that combines the net name with the check-in details. The row then shows **LOGGED**. A **QSO** is simply ham shorthand for a two-way contact. Because it writes to the program's own log file on disk, the record survives even if any other logging program you run is closed — the program's backup-of-record principle."},
+    {"p": "To log the whole net in one step, click **Log all to QSO log** at the bottom. It logs every station not yet marked **LOGGED**, and skips stations marked **not heard** or **no response**, so clicking it twice never logs anyone twice. The status line says how many were logged and how many were skipped. Like **Log QSO**, it uses the frequency and mode the radio is on when you click, so click it before you tune away from the net."},
+    {"callout": {"kind": "tip", "label": "Log the net, not every ragchew.", "text": "You don't have to log check-ins as QSOs — the net report (below) already captures everyone. Use **Log QSO** or **Log all** when you want the stations to appear among your worked contacts; otherwise skip it and just export the net report at the end. To put the net into another logging program instead, use **Save net as ADIF** (below)."}},
 
     {"h1": "Exporting the Net"},
     {"p": "When the net ends (or any time you want a snapshot), save it with the buttons at the bottom. Each opens a normal Save dialog where you pick the folder and name; the window suggests a sensible filename built from the net name and start time."},
@@ -113,8 +165,9 @@
       "headers": ["Button", "What you get"],
       "widths": [2.4, 4.1],
       "rows": [
-        ["**Save net report (text)**", "A neatly aligned, printable log: the net header, the tally, and a table of every check-in with its time, call, priority, called/traffic flags, name/location, and comment. Open or print it in any text editor."],
-        ["**Save net report (CSV)**", "The same information as a spreadsheet file. **CSV** stands for comma-separated values — open it in Excel, Numbers, Google Sheets, or LibreOffice to sort, filter, or paste into another form."],
+        ["**Save net as ADIF**", "One contact per station worked, as an **ADIF** file (Amateur Data Interchange Format, the file every logging program can import). Each contact has the station's check-in time, the frequency and mode the radio was on when they checked in (or the net's frequency), a 59 or 599 report, name, state and a note with the net name. Stations marked **not heard** or **no response** are left out. A mode the program never saw is left blank rather than guessed."],
+        ["**Save net report (text)**", "A neatly aligned, printable log: the net header, the tally, and a table of every check-in with its time, call, priority, called/traffic flags, status, role, name/location/county/state, and comment. Open or print it in any text editor."],
+        ["**Save net report (CSV)**", "The same information as a spreadsheet file. **CSV** stands for comma-separated values — open it in Excel, Numbers, Google Sheets, or LibreOffice to sort, filter, or paste into another form. The State, County, Status, Role, Mobile, QRP and Logged columns come after Comment, so a spreadsheet set up for the older layout still lines up."],
         ["**Save as ICS 309 (text)**", "The roster rendered as a standard **Incident Command System (ICS)** 309 Communications Log — the form an incident expects. Each check-in becomes a message row (the station in \"From,\" you in \"To,\" a plain-language subject). Printable text."],
         ["**Save as ICS 309 (CSV)**", "The same ICS 309, as a spreadsheet file for copying into an agency's own template."]
       ]
@@ -132,7 +185,12 @@
     {"h1": "Troubleshooting"},
     {"bullets": [
       "**\"Add check-in does nothing.\"** Make sure the **Call** box isn't empty — the callsign is the one required field. The status line at the bottom says \"Type the station's callsign\" when it's blank.",
-      "**\"It says the station is already checked in.\"** That callsign is already on the roster. Scroll down to find their row and update or re-call them there — the window keeps one row per station on purpose, so nobody is logged twice.",
+      "**\"It says the station is already checked in.\"** That callsign is already on the roster. Type it in the find box to find their row and update or re-call them there — the window keeps one row per station on purpose, so nobody is logged twice. A station who had checked out comes back in on the same row instead.",
+      "**\"A station's details filled in wrong.\"** The fill-in uses the newest past net and your member list. Just type over the wrong box before you click **Add check-in**; what you type is what's saved, and next time the newer details win.",
+      "**\"Load member list skipped some lines.\"** The status line names each line and why: the first field must be a callsign (letters and at least one digit, for example **KE4CON** or **VE3/W1ABC**), and a call listed twice keeps only its first line. Fix the file and load it again.",
+      "**\"I can't see a station.\"** Clear the **Find** box — while it has text in it, only matching rows show.",
+      "**\"Log all skipped a station.\"** It skips stations already marked **LOGGED** and those marked **not heard** or **no response**. Set the station's **Status** back to **In net** or **Checked out** and click **Log all** again.",
+      "**\"The ADIF file has a blank mode.\"** The program didn't know the radio's mode when that station checked in (for example in demo mode, or before the radio connected). Fix the mode in your logging program after importing.",
       "**\"The NCO call is wrong / blank.\"** It fills in from your station callsign in **Settings → My Station**. Set your callsign there, or just type the correct call in the **NCO call** box and click **Save net details**.",
       "**\"The frequency on the report says (not set).\"** The report uses the frequency the radio was tuned to when you took the first check-in (and, before any check-in, wherever the radio is now). If you were in demo mode or not connected, there was no real frequency to record — connect to the radio before you take the first check-in.",
       "**\"Log QSO says logging isn't available.\"** The QSO log wasn't passed to this window. Open Net Control from the dashboard's **NET LOGGING** menu (not from an unusual path) so it shares the main log, and try again.",

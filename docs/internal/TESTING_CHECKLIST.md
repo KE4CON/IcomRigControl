@@ -190,6 +190,8 @@ The real radio is the final word.
 - [ ] **cty.dat** — import a cty.dat; DXCC resolves to full/exact entities.
 - [ ] **Net Control: saved as you go** — NET LOGGING → Net Control (run a net). Add three check-ins, then close the program from the task bar (or end it from Task Manager / Force Quit). Reopen Net Control: the three check-ins are back with their times, and the status line says "Picked up the net you were running". Repeat once on each computer you use (Windows, Mac).
 - [ ] **Net Control: past nets** — click **Close net and start a new one**; the roster clears and the net appears in **Past nets**. Pick it, click **Open**: it is back with its name, start time and frequency. Save its report again. ✎ *frequency on the report matches the radio at the first check-in:*
+- [ ] **Net Control: check-in list** — take five check-ins on the radio's net frequency. Use **Status ▾** to mark one Short time and one Checked out, **Role ▾** to make one a Relay, and **Talking** on another: the tags show, the checked-out row is dimmed and the talking row is outlined. Pick **List by → Calling order**: the short-time station is above routine ones and the checked-out one is at the bottom. Type the checked-out call again and click **Add check-in**: the status line says it is back in the net. Click **Log all to QSO log** twice: the QSO Logger shows each station once. Click **Save net as ADIF** and import it into HRD: ✎ *band, frequency and mode right for every station:*
+- [ ] **Net Control: fill-in and member list** — close the net, start a new one and type a call from it: name and location fill in. Load a small CSV member list (call, name, location, state, county) and type a member's call: their details fill in.
 
 ## 14. DX tools, propagation, satellites
 

@@ -443,8 +443,13 @@ Headline of every entry in the history, in its original order:
   LOGGING; NetLoggingMenuTests pins it), roster saved after every change by Services `NetSessionStore`
   (Documents/IcomRigControl/Logs/Nets: current-net.json + .bak, atomic write, damaged file kept aside, History/ per
   closed net), picked up again on open, Past nets + Open, Close net archives before clearing (refuses to clear if the
-  archive fails), one Net Control window at a time; 16 tests. Next: (2) statuses/roles/columns/ADIF, (3) saved nets
-  that tune the radio (705 VHF/UHF repeater: duplex, offset, tone — tune only, never key), (4) step-by-step net script.
+  archive fails), one Net Control window at a time; 16 tests. Part 2 DONE: NetCheckIn gains State/County/Status/Role/
+  Mobile/Qrp/FrequencyHz/Mode/Logged (all defaulted, so part-1 files load — test pins it), NetLog calling order + find,
+  regulars from history + members.json member list (fill-in only empty boxes), re-check-in of a checked-out station,
+  Log all (never twice; skips not heard / no response), ADIF export (blank mode rather than a guess); 30 tests.
+  Six parts now (plan doc, 2026-12-24): (3) several nets open at once — before the radio work, it changes saving and
+  which radio a net belongs to, (4) saved nets that tune the radio (705 VHF/UHF repeater: duplex, offset, tone — tune
+  only, never key), (5) step-by-step net script, (6) optional extras. 44Net Connect sharing is a future idea only.
 - CONSOLE LAYOUT (second main-window layout) — IMPLEMENTED 2026-12-20 (Jim asked for a station-console look
   like a screenshot of another program, "similar but our own, never a copy"; he chose to keep Classic as the
   default and add Console as a choice). Settings > Appearance > Main window layout (AppSettings.MainLayout,

@@ -82,11 +82,39 @@ public class NetCheckInSummaryConverterInstance : IValueConverter
         var who = new System.Collections.Generic.List<string>();
         if (!string.IsNullOrWhiteSpace(c.Name)) who.Add(c.Name.Trim());
         if (!string.IsNullOrWhiteSpace(c.Location)) who.Add(c.Location.Trim());
+        if (!string.IsNullOrWhiteSpace(c.County)) who.Add(c.County.Trim());
+        if (!string.IsNullOrWhiteSpace(c.State)) who.Add(c.State.Trim());
         if (who.Count > 0) parts.Add(string.Join(", ", who));
         if (c.HasTraffic) parts.Add("TRAFFIC");
         if (!string.IsNullOrWhiteSpace(c.Comment)) parts.Add(c.Comment.Trim());
         return string.Join("  ·  ", parts);
     }
+
+    public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
+        => throw new NotSupportedException();
+}
+
+/// <summary>
+/// The plain-language label for any of the Net Control choices — status, role, sort order or
+/// priority — used by the pickers and menus ("Short time", "Net control", "Calling order", …).
+/// A role of None reads "No role" here, so the menu has a way back.
+/// </summary>
+public static class NetChoiceLabelConverter
+{
+    public static readonly NetChoiceLabelConverterInstance Instance = new();
+}
+
+public class NetChoiceLabelConverterInstance : IValueConverter
+{
+    public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture) => value switch
+    {
+        CheckInStatus s => NetLog.StatusLabel(s),
+        NetRole.None => "No role",
+        NetRole r => NetLog.RoleLabel(r),
+        NetSortOrder o => NetLog.SortLabel(o),
+        CheckInPriority p => NetLog.PriorityLabel(p),
+        _ => "",
+    };
 
     public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
         => throw new NotSupportedException();

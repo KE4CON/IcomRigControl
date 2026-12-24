@@ -9,8 +9,37 @@
         x:DataType="vm:NetControlViewModel"
         x:Name="Root"
         Title="Net Control"
-        Width="760" Height="780"
+        Width="820" Height="940"
         Background="{DynamicResource ThemeBg}">
+
+    <Window.Styles>
+        <!-- On/off buttons (never CheckBox): all three selectors, so a checked button stays lit under the pointer. -->
+        <Style Selector="ToggleButton.flag:checked /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+            <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
+        </Style>
+        <Style Selector="ToggleButton.flag:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeButton}"/>
+        </Style>
+        <Style Selector="ToggleButton.flag:checked:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+        </Style>
+        <!-- The station talking now is outlined in the accent color. -->
+        <Style Selector="Border.row">
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+        </Style>
+        <Style Selector="Border.row.talking">
+            <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}"/>
+        </Style>
+        <Style Selector="Button.small">
+            <Setter Property="Padding" Value="8,3"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Background" Value="{DynamicResource ThemeButton}"/>
+            <Setter Property="Foreground" Value="{DynamicResource ThemeText}"/>
+            <Setter Property="Margin" Value="0,0,6,0"/>
+        </Style>
+    </Window.Styles>
 
     <Grid RowDefinitions="Auto,Auto,Auto,*,Auto,Auto" Margin="16">
 
@@ -18,7 +47,7 @@
         <StackPanel Grid.Row="0" Spacing="4" Margin="0,0,0,10">
             <TextBlock Text="Net Control" Foreground="{DynamicResource ThemeText}" FontWeight="Bold" FontSize="20"/>
             <TextBlock Foreground="{DynamicResource ThemeSubtext}" TextWrapping="Wrap" FontSize="12"
-                       Text="Run a directed net: take check-ins, track priority and traffic, call stations in turn, and export the net as a plain-text/CSV report or an ICS 309 communications log. This window never transmits."/>
+                       Text="Run a directed net: take check-ins, track priority, traffic, status and roles, call stations in turn, log them, and save the net as a report, an ADIF file or an ICS 309 communications log. This window never transmits."/>
         </StackPanel>
 
         <!-- Net header -->
@@ -75,84 +104,157 @@
                 <TextBlock Text="Take a check-in" Foreground="{DynamicResource ThemeText}" FontWeight="Bold"/>
                 <StackPanel Orientation="Horizontal" Spacing="8">
                     <TextBox Text="{Binding NewCall}" Width="120" PlaceholderText="Call"
-                             ToolTip.Tip="The checking-in station's callsign"/>
-                    <TextBox Text="{Binding NewName}" Width="130" PlaceholderText="Name"/>
-                    <TextBox Text="{Binding NewLocation}" Width="150" PlaceholderText="Location"/>
-                    <ComboBox ItemsSource="{Binding Priorities}" SelectedItem="{Binding NewPriority}" Width="110"
-                              ToolTip.Tip="Priority: Routine, Welfare, Priority, or Emergency"/>
-                    <ToggleButton Content="Traffic" IsChecked="{Binding NewHasTraffic}" Padding="10,6"
-                                  ToolTip.Tip="The station has formal traffic (messages) to pass">
-                        <ToggleButton.Styles>
-                            <Style Selector="ToggleButton:checked /template/ ContentPresenter">
-                                <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
-                                <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
-                            </Style>
-                            <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
-                                <Setter Property="Background" Value="{DynamicResource ThemeButton}"/>
-                            </Style>
-                            <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
-                                <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
-                            </Style>
-                        </ToggleButton.Styles>
-                    </ToggleButton>
+                             ToolTip.Tip="The checking-in station's callsign. A station you know fills in the rest."/>
+                    <TextBox Text="{Binding NewName}" Width="120" PlaceholderText="Name"/>
+                    <TextBox Text="{Binding NewLocation}" Width="140" PlaceholderText="Location (city)"/>
+                    <TextBox Text="{Binding NewCounty}" Width="110" PlaceholderText="County"/>
+                    <TextBox Text="{Binding NewState}" Width="60" PlaceholderText="State"/>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" Spacing="8">
-                    <TextBox Text="{Binding NewComment}" Width="420" PlaceholderText="Comment (optional) — e.g. two messages for the EOC"/>
-                    <Button Content="Add check-in" Command="{Binding AddCheckInCommand}"
+                    <ComboBox ItemsSource="{Binding Priorities}" SelectedItem="{Binding NewPriority}" Width="120"
+                              ToolTip.Tip="Priority: Routine, Welfare, Priority, or Emergency"/>
+                    <ToggleButton Classes="flag" Content="Traffic" IsChecked="{Binding NewHasTraffic}" Padding="10,6"
+                                  ToolTip.Tip="The station has formal traffic (messages) to pass"/>
+                    <ToggleButton Classes="flag" Content="Mobile" IsChecked="{Binding NewMobile}" Padding="10,6"
+                                  ToolTip.Tip="The station is mobile or portable"/>
+                    <ToggleButton Classes="flag" Content="QRP" IsChecked="{Binding NewQrp}" Padding="10,6"
+                                  ToolTip.Tip="The station is running low power"/>
+                    <TextBox Text="{Binding NewComment}" Width="250" PlaceholderText="Comment (optional)"
+                             ToolTip.Tip="For example: two messages for the EOC"/>
+                    <Button Content="Add check-in" Command="{Binding AddCheckInCommand}" IsDefault="True"
                             Background="{DynamicResource ThemeAccent}" Foreground="{DynamicResource ThemeText}" Padding="16,6" FontWeight="Bold"/>
                 </StackPanel>
+                <TextBlock Text="{Binding RegularHint}" IsVisible="{Binding RegularHint, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                           Foreground="{DynamicResource ThemeAccentText}" FontSize="12" TextWrapping="Wrap"/>
             </StackPanel>
         </Border>
 
         <!-- Roster -->
-        <ScrollViewer Grid.Row="3">
-            <ItemsControl ItemsSource="{Binding CheckIns}">
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate x:DataType="s:NetCheckIn">
-                        <Border Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="10" Margin="0,0,0,6">
-                            <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto">
-                                <!-- Priority badge -->
-                                <Border Grid.Column="0" CornerRadius="4" Padding="8,4" MinWidth="86"
-                                        VerticalAlignment="Center" Margin="0,0,10,0"
-                                        Background="{Binding Priority, Converter={x:Static vm:NetPriorityBrushConverter.Instance}}">
-                                    <TextBlock Text="{Binding Priority, Converter={x:Static vm:NetPriorityLabelConverter.Instance}}"
-                                               Foreground="{DynamicResource ThemeText}" FontWeight="Bold" FontSize="11"
-                                               HorizontalAlignment="Center"/>
-                                </Border>
-                                <!-- Call + details -->
-                                <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
-                                    <TextBlock Text="{Binding Callsign}" Foreground="{DynamicResource ThemeText}" FontWeight="Bold" FontSize="16"/>
-                                    <TextBlock Foreground="{DynamicResource ThemeSubtext}" FontSize="12"
-                                               Text="{Binding Converter={x:Static vm:NetCheckInSummaryConverter.Instance}}"/>
-                                </StackPanel>
-                                <!-- Called -->
-                                <Button Grid.Column="2" Margin="0,0,6,0" Padding="12,6"
-                                        Content="{Binding Acknowledged, Converter={x:Static vm:NetAckTextConverter.Instance}}"
-                                        Command="{Binding #Root.((vm:NetControlViewModel)DataContext).ToggleAckCommand}"
-                                        CommandParameter="{Binding}"
-                                        Background="{DynamicResource ThemeSuccessPanel}" Foreground="{DynamicResource ThemeSuccess}"/>
-                                <!-- Log QSO -->
-                                <Button Grid.Column="3" Margin="0,0,6,0" Padding="10,6" Content="Log QSO"
-                                        Command="{Binding #Root.((vm:NetControlViewModel)DataContext).LogQsoCommand}"
-                                        CommandParameter="{Binding}"
-                                        Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}"/>
-                                <!-- Remove -->
-                                <Button Grid.Column="4" Padding="10,6" Content="Remove"
-                                        Command="{Binding #Root.((vm:NetControlViewModel)DataContext).RemoveCommand}"
-                                        CommandParameter="{Binding}"
-                                        Background="{DynamicResource ThemeDangerPanel}" Foreground="{DynamicResource ThemeDanger}"/>
-                            </Grid>
-                        </Border>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-        </ScrollViewer>
+        <DockPanel Grid.Row="3">
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8" Margin="0,0,0,8">
+                <TextBlock Text="List by" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center"/>
+                <ComboBox ItemsSource="{Binding SortOrders}" SelectedItem="{Binding SortOrder}" Width="160"
+                          ToolTip.Tip="Calling order puts Emergency, Priority, Welfare and traffic first, then short time, then everyone else; stations already called and stations who left go to the bottom">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate x:DataType="s:NetSortOrder">
+                            <TextBlock Text="{Binding Converter={x:Static vm:NetChoiceLabelConverter.Instance}}"/>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+                <TextBox Text="{Binding FindText}" Width="220" PlaceholderText="Find a call, name or place"
+                         ToolTip.Tip="Shows only the rows that contain this text. Clear it to see everyone."/>
+                <Button Content="Load member list…" Click="OnLoadMemberListClick" Classes="small" Margin="16,0,0,0"
+                        ToolTip.Tip="A text or CSV file, one station per line: call, name, location, state, county"/>
+                <TextBlock Text="{Binding MemberListInfo}" Foreground="{DynamicResource ThemeSubtext}" FontSize="12" VerticalAlignment="Center"/>
+            </StackPanel>
+            <ScrollViewer>
+                <ItemsControl ItemsSource="{Binding VisibleRows}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:NetCheckInRow">
+                            <Border Classes="row" Classes.talking="{Binding IsTalking}" Opacity="{Binding RowOpacity}"
+                                    Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="10" Margin="0,0,0,6">
+                                <Grid ColumnDefinitions="Auto,*,Auto,Auto" RowDefinitions="Auto,Auto">
+                                    <!-- Priority badge -->
+                                    <Border Grid.Column="0" CornerRadius="4" Padding="8,4" MinWidth="86"
+                                            VerticalAlignment="Center" Margin="0,0,10,0"
+                                            Background="{Binding Record.Priority, Converter={x:Static vm:NetPriorityBrushConverter.Instance}}">
+                                        <!-- White on the badge's own dark color, so it reads in light and dark themes alike. -->
+                                        <TextBlock Text="{Binding Record.Priority, Converter={x:Static vm:NetPriorityLabelConverter.Instance}}"
+                                                   Foreground="White" FontWeight="Bold" FontSize="11"
+                                                   HorizontalAlignment="Center"/>
+                                    </Border>
+                                    <!-- Call, status/role chips, marks, details -->
+                                    <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <TextBlock Text="{Binding Record.Callsign}" Foreground="{DynamicResource ThemeText}" FontWeight="Bold" FontSize="16"/>
+                                            <Border IsVisible="{Binding HasStatus}" Background="{DynamicResource ThemeDangerPanel}"
+                                                    CornerRadius="4" Padding="6,2" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding StatusText}" Foreground="{DynamicResource ThemeDanger}" FontSize="11" FontWeight="Bold"/>
+                                            </Border>
+                                            <Border IsVisible="{Binding HasRole}" Background="{DynamicResource ThemeAccent}"
+                                                    CornerRadius="4" Padding="6,2" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding RoleText}" Foreground="{DynamicResource ThemeOnAccent}" FontSize="11" FontWeight="Bold"/>
+                                            </Border>
+                                            <TextBlock Text="{Binding Marks}" Foreground="{DynamicResource ThemeAccentText}" FontSize="11"
+                                                       FontWeight="Bold" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                        <TextBlock Foreground="{DynamicResource ThemeSubtext}" FontSize="12" TextWrapping="Wrap"
+                                                   Text="{Binding Record, Converter={x:Static vm:NetCheckInSummaryConverter.Instance}}"/>
+                                    </StackPanel>
+                                    <!-- Talking now -->
+                                    <Button Grid.Column="2" Margin="0,0,6,0" Padding="10,6"
+                                            Content="{Binding TalkingButtonText}"
+                                            ToolTip.Tip="Outline this station while they have the frequency. Click again to clear."
+                                            Command="{Binding #Root.((vm:NetControlViewModel)DataContext).ToggleTalkingCommand}"
+                                            CommandParameter="{Binding Record}"
+                                            Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}"/>
+                                    <!-- Called -->
+                                    <Button Grid.Column="3" Padding="12,6"
+                                            Content="{Binding Record.Acknowledged, Converter={x:Static vm:NetAckTextConverter.Instance}}"
+                                            Command="{Binding #Root.((vm:NetControlViewModel)DataContext).ToggleAckCommand}"
+                                            CommandParameter="{Binding Record}"
+                                            Background="{DynamicResource ThemeSuccessPanel}" Foreground="{DynamicResource ThemeSuccess}"/>
+                                    <!-- Second line: status, role, marks, log, remove -->
+                                    <StackPanel Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Orientation="Horizontal" Margin="0,8,0,0">
+                                        <Button Classes="small" Content="Status ▾" ToolTip.Tip="In net, short time, checked out, not heard, no response">
+                                            <Button.Flyout>
+                                                <MenuFlyout>
+                                                    <MenuItem Header="In net" Command="{Binding SetStatusCommand}" CommandParameter="{x:Static s:CheckInStatus.Normal}"/>
+                                                    <MenuItem Header="Short time (call early)" Command="{Binding SetStatusCommand}" CommandParameter="{x:Static s:CheckInStatus.ShortTime}"/>
+                                                    <MenuItem Header="Checked out" Command="{Binding SetStatusCommand}" CommandParameter="{x:Static s:CheckInStatus.CheckedOut}"/>
+                                                    <MenuItem Header="Not heard" Command="{Binding SetStatusCommand}" CommandParameter="{x:Static s:CheckInStatus.NotHeard}"/>
+                                                    <MenuItem Header="No response" Command="{Binding SetStatusCommand}" CommandParameter="{x:Static s:CheckInStatus.NoResponse}"/>
+                                                </MenuFlyout>
+                                            </Button.Flyout>
+                                        </Button>
+                                        <Button Classes="small" Content="Role ▾" ToolTip.Tip="Net control, alternate NCO, logger, relay or liaison">
+                                            <Button.Flyout>
+                                                <MenuFlyout>
+                                                    <MenuItem Header="No role" Command="{Binding SetRoleCommand}" CommandParameter="{x:Static s:NetRole.None}"/>
+                                                    <MenuItem Header="Net control" Command="{Binding SetRoleCommand}" CommandParameter="{x:Static s:NetRole.NetControl}"/>
+                                                    <MenuItem Header="Alternate NCO" Command="{Binding SetRoleCommand}" CommandParameter="{x:Static s:NetRole.AlternateNco}"/>
+                                                    <MenuItem Header="Logger" Command="{Binding SetRoleCommand}" CommandParameter="{x:Static s:NetRole.Logger}"/>
+                                                    <MenuItem Header="Relay" Command="{Binding SetRoleCommand}" CommandParameter="{x:Static s:NetRole.Relay}"/>
+                                                    <MenuItem Header="Liaison" Command="{Binding SetRoleCommand}" CommandParameter="{x:Static s:NetRole.Liaison}"/>
+                                                </MenuFlyout>
+                                            </Button.Flyout>
+                                        </Button>
+                                        <Button Classes="small" Content="Mobile"
+                                                Command="{Binding #Root.((vm:NetControlViewModel)DataContext).ToggleMobileCommand}"
+                                                CommandParameter="{Binding Record}"/>
+                                        <Button Classes="small" Content="QRP"
+                                                Command="{Binding #Root.((vm:NetControlViewModel)DataContext).ToggleQrpCommand}"
+                                                CommandParameter="{Binding Record}"/>
+                                        <Button Classes="small" Content="Traffic"
+                                                Command="{Binding #Root.((vm:NetControlViewModel)DataContext).ToggleTrafficCommand}"
+                                                CommandParameter="{Binding Record}"/>
+                                        <Button Classes="small" Content="Log QSO"
+                                                Command="{Binding #Root.((vm:NetControlViewModel)DataContext).LogQsoCommand}"
+                                                CommandParameter="{Binding Record}"/>
+                                        <Button Classes="small" Content="Remove"
+                                                Command="{Binding #Root.((vm:NetControlViewModel)DataContext).RemoveCommand}"
+                                                CommandParameter="{Binding Record}"
+                                                Background="{DynamicResource ThemeDangerPanel}" Foreground="{DynamicResource ThemeDanger}"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </DockPanel>
 
         <!-- Summary + export -->
         <Border Grid.Row="4" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12" Margin="0,10,0,0">
             <StackPanel Spacing="8">
                 <TextBlock Text="{Binding Summary}" Foreground="{DynamicResource ThemeAccentText}" FontWeight="Bold" FontSize="13" TextWrapping="Wrap"/>
                 <WrapPanel>
+                    <Button Content="Log all to QSO log" Command="{Binding LogAllCommand}"
+                            ToolTip.Tip="Logs every station worked that is not logged yet. Not heard and no response are skipped."
+                            Background="{DynamicResource ThemeAccent}" Foreground="{DynamicResource ThemeText}" Padding="12,6" Margin="0,0,8,8"/>
+                    <Button Content="Save net as ADIF" Click="OnSaveAdifClick"
+                            ToolTip.Tip="One contact per station worked, for your logging program"
+                            Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="12,6" Margin="0,0,8,8"/>
                     <Button Content="Save net report (text)" Click="OnSaveReportTextClick"
                             Background="{DynamicResource ThemeAccent}" Foreground="{DynamicResource ThemeText}" Padding="12,6" Margin="0,0,8,8"/>
                     <Button Content="Save net report (CSV)" Click="OnSaveReportCsvClick"

@@ -155,6 +155,25 @@ public static class CivCommands
     // Command 1C 02: XFC — monitor the transmit frequency (00=OFF, 01=ON). 705 ref p.15,
     // MK2 ref p.4, IC-7300 full manual §19.
     public const byte XfcSub           = 0x02;
+    // 1C 04: CI-V Output (for ANT), 00 OFF / 01 ON — IC-7300MK2 only (MK2 CI-V Reference command table,
+    // "Sets or reads the CI-V Output (for ANT) setting"). With it on, the radio sends its frequency out
+    // of the [ANT] connector's CI-V line for an external tuner or amplifier.
+    public const byte CivOutputAntSub  = 0x04;
+
+    // ── Full-control group 7 ─────────────────────────────────────────────────
+    // 13 00/01/02: ask the radio to announce by its own voice synthesizer. Same on all three: IC-705
+    // CI-V Reference p.3, IC-7300MK2 CI-V Reference command table, IC-7300 full manual p.19-3.
+    public const byte AnnounceAll      = 0x00; // S-meter level, frequency and mode
+    public const byte AnnounceFreqS    = 0x01; // frequency and S-meter level
+    public const byte AnnounceMode     = 0x02; // mode (after any speech in progress)
+    // 1A 07 / 1A 08: the radio's own NTP clock fetch (IC-705 and IC-7300MK2; the IC-7300 has no
+    // network). 1A 07: 00 terminate, 01 initiate. 1A 08 (read only): 00 accessing or not yet tried
+    // since power on, 01 succeeded, 02 failed. IC-705 CI-V Reference p.15, MK2 reference table.
+    public const byte NtpAccessSub     = 0x07;
+    public const byte NtpResultSub     = 0x08;
+    public const byte NtpAccessing     = 0x00;
+    public const byte NtpSucceeded     = 0x01;
+    public const byte NtpFailed        = 0x02;
 
     // Command 14 05: Audio Peak Filter peak frequency, 0000=pitch-550 Hz, 0128=pitch,
     // 0255=pitch+550 Hz (IC-7300MK2 only, MK2 CI-V ref p.5).

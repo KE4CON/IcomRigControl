@@ -646,6 +646,21 @@
                     </StackPanel>
                 </Border>
 
+                <!-- Group 7: the radio speaks with its own voice synthesizer (13 00/01/02) -->
+                <Border Classes="panel" Padding="10" Margin="0,0,8,8">
+                    <StackPanel Spacing="6">
+                        <TextBlock Classes="cap" Text="RADIO VOICE ANNOUNCE"/>
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <Button Classes="ck" Content="Say all" Command="{Binding AnnounceAllCommand}"
+                                    ToolTip.Tip="The radio says its S level, frequency and mode out of its own speaker."/>
+                            <Button Classes="ck" Content="Say frequency" Command="{Binding AnnounceFrequencyCommand}"
+                                    ToolTip.Tip="The radio says its frequency and S level."/>
+                            <Button Classes="ck" Content="Say mode" Command="{Binding AnnounceModeCommand}"
+                                    ToolTip.Tip="The radio says its operating mode."/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
                 <!-- FM tones -->
                 <Border Classes="panel" Padding="10" Margin="0,0,8,8">
                     <StackPanel Spacing="6">

@@ -143,8 +143,12 @@ public sealed class RadioMenuCatalog
     public static byte[] Encode(SetItemDef def, int value) => def.Type switch
     {
         "toggle" => new[] { (byte)(value != 0 ? 1 : 0) },
-        "enum"   => new[] { (byte)Math.Clamp(value, 0, 255) },
-        "signed" => new[] { (byte)Math.Clamp(value + 5, 0, 10) }, // -5..+5 ⇒ 00..10
+        // Enum codes and signed steps are ONE BCD byte, like every 1A 05 value in Icom's tables
+        // ("00 ~ 20" means BCD 0x00..0x20). Before 2026-12-24 they were sent as plain binary, so any
+        // value of 10 or more went out wrong (VOX delay 15 as 0x0F instead of 0x15). Hamlib's icom.c
+        // also BCD-encodes these (community, second source).
+        "enum"   => new[] { ToBcd(value) },
+        "signed" => new[] { ToBcd(Math.Clamp(value + 5, 0, 10)) }, // -5..+5 ⇒ BCD 00..10
         "level"  => BcdCodec.EncodeLevel(Math.Clamp(value, 0, 255)),
         "offset" => BcdCodec.EncodeSplitOffsetKhz(value),         // signed kHz, ±9999
         _        => throw new InvalidOperationException($"Item {def.Item} ({def.Type}) is not writable."),
@@ -158,8 +162,8 @@ public sealed class RadioMenuCatalog
         return def.Type switch
         {
             "toggle" => bytes[0] != 0 ? 1 : 0,
-            "enum"   => bytes[0],
-            "signed" => bytes[0] - 5,                       // 00..10 ⇒ -5..+5
+            "enum"   => FromBcd(bytes[0]),
+            "signed" => FromBcd(bytes[0]) - 5,              // BCD 00..10 ⇒ -5..+5
             "level"  => bytes.Length >= 2 ? BcdCodec.DecodeLevel(bytes) : null,
             "offset" => BcdCodec.DecodeSplitOffsetKhz(bytes),      // 4 bytes ⇒ signed kHz
             _        => null,

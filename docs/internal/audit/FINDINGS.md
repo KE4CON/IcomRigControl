@@ -48,6 +48,29 @@ None yet.
 
 ## Sessions
 
+### 2026-12-24 — Voice announce, radio NTP, CI-V output for ANT, key settings (full-control pass, group 7a)
+
+Read the IC-705 CI-V Reference (pp.3, 15, 20, rendered), the IC-7300MK2 CI-V Reference (command table, pp.21-22,
+rendered) and the IC-7300 full manual command table (p.19-3).
+- ☑ 13 00 / 01 / 02 announce on all three radios (the IC-7300 manual lists the same three). Tests:
+  FullCivGroup7CodecTests, FullCivGroup7TransceiverTests.Announce_IsSentOnEveryRadio.
+- ☑ 1A 07 00/01 and 1A 08 (00 accessing, 01 succeeded, 02 failed) on the IC-705 and MK2 only; 1C 04 on the MK2 only.
+  Tests: FullCivGroup7TransceiverTests.
+- ☑ BUG: RadioMenuCatalog encoded and decoded "enum" and "signed" items as plain binary; Icom's 1A 05 data is BCD
+  ("00 ~ 20"), and Hamlib's icom.c BCD-encodes them too (community). Ten items had codes of 10 or more (VOX delay,
+  CW dot/dash ratio 28-45, keyer repeat time, Phones level, DV TX delay, MK2 subnet mask and others) and went out
+  wrong; +5 on a signed item went out as 0x0A instead of 0x10. The old test asserted the wrong byte. Tests:
+  RadioMenuTests.Encode_Decode_Enum_IsBcd_ForTwoDigitCodes, Encode_Decode_Signed_MapsMinusFiveToPlusFive.
+- ☑ MK2 items 0057-0062 and 0264, IC-705 items 0074-0077 typed from their "See p." format tables (rendered page and
+  text dump agree), added to the pipeline's CORRECTIONS in type_catalog.py and applied to the committed catalogs.
+  Test: FullCivGroup7CodecTests.KeyCustomizeItems_AreTypedFromTheReference.
+- ☐ FOUND, NOT YET FIXED: the IC-705 catalog stops at item 0238. run_pipeline.py reads PDF pages 6-11 only, and the
+  IC-705 reference's table runs on to item 0362 (audio scope, decode, GPS, display). Group 7b. Validation could not
+  catch it (contiguity and count were checked only within the pages read).
+- ◐ Still deferred: color items (6-byte RGB), IP address and port items, and the IC-7300's deferred items (its
+  manual pp.19-10 to 19-12 not yet read). Group 7b.
+- ☐ On the radios (TESTING_CHECKLIST).
+
 ### 2026-12-24 — IC-705-only settings (full-control pass, group 6)
 
 Read the IC-705 CI-V Reference command table (pp.4-5, 15, 16, rendered) and the "DV Digital code squelch setting"

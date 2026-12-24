@@ -7,7 +7,7 @@
         x:Class="IcomRigControl.UI.Views.SetClockWindow"
         x:DataType="vm:SetClockViewModel"
         Title="Set Radio Clock"
-        Width="560" Height="440"
+        Width="560" Height="480"
         Background="{DynamicResource ThemeBg}">
 
     <Window.Styles>
@@ -32,7 +32,7 @@
         </Style>
     </Window.Styles>
 
-    <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,*,Auto" Margin="16">
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*,Auto" Margin="16">
 
         <TextBlock Grid.Row="0" Text="Set Radio Clock"
                    Foreground="{DynamicResource ThemeText}" FontSize="18" FontWeight="Bold" Margin="0,0,0,6"/>
@@ -72,14 +72,23 @@
                           VerticalAlignment="Center"/>
         </StackPanel>
 
+        <!-- The radio's own internet time (IC-705 / IC-7300MK2 only, 1A 07 / 1A 08) -->
+        <StackPanel Grid.Row="5" Orientation="Horizontal" Spacing="10" Margin="0,0,0,12" IsVisible="{Binding HasRadioNtp}">
+            <Button Content="Radio gets internet time itself" Command="{Binding RadioFetchInternetTimeCommand}"
+                    IsEnabled="{Binding !IsBusy}"
+                    Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeButtonText}" Padding="12,6"
+                    ToolTip.Tip="Asks the radio to fetch the time from the internet time server set in its own menu, over its own network connection."/>
+            <TextBlock Text="(uses the radio's own network connection)" Foreground="{DynamicResource ThemeSubtext}" FontSize="11" VerticalAlignment="Center"/>
+        </StackPanel>
+
         <!-- Status -->
-        <Border Grid.Row="5" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="10">
+        <Border Grid.Row="6" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="10">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <TextBlock Text="{Binding Status}" Foreground="{DynamicResource ThemeText}" FontSize="14" TextWrapping="Wrap"/>
             </ScrollViewer>
         </Border>
 
-        <TextBlock Grid.Row="6" TextWrapping="Wrap" Foreground="{DynamicResource ThemeSubtext}" FontSize="11" Margin="0,8,0,0"
+        <TextBlock Grid.Row="7" TextWrapping="Wrap" Foreground="{DynamicResource ThemeSubtext}" FontSize="11" Margin="0,8,0,0"
                    Text="The radio stores a local clock plus a UTC offset; both are set so the radio's UTC readout is correct too. On the IC-705 the GPS option takes the time straight from satellites once the radio has a fix."/>
     </Grid>
 </Window>

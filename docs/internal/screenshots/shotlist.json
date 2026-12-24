@@ -29,7 +29,7 @@
    "guide": "digital-modes-guide",
    "file": "images/03-keyer-window.png",
    "used_by": "03-cw.json",
-   "shows": "The Keyer Memories window: the CW message memories M1–M8 with their text boxes and Send buttons, the Save Messages and Stop CW buttons, and the voice-memory T1–T8 buttons.",
+   "shows": "The Keyer Memories window: the CW message memories M1–M8 with their text boxes and Send buttons, the Save Messages and Stop CW buttons, the radio's own memory keyer M1–M8 with Write and Read from radio, and the voice-memory T1–T8 buttons.",
    "kind": "AUTO",
    "source": "CwKeyer.png"
   },
@@ -445,7 +445,7 @@
    "guide": "user-manual",
    "file": "images/4010-cw-keyer_01.png",
    "used_by": "4010-cw-keyer.json",
-   "shows": "The Keyer Memories window: the CW Keyer section with memory slots M1-M8 (each a text box and a Send button), Save Messages and Stop CW, and below it the Voice TX Memory section with T1-T8 buttons and Stop Voice",
+   "shows": "The Keyer Memories window: the CW Keyer section with memory slots M1-M8 (each a text box and a Send button), Save Messages and Stop CW, then the Radio's Memory Keyer section (the radio's own M1-M8 with Write buttons and Read from radio), and below it the Voice TX Memory section with T1-T8 buttons and Stop Voice",
    "kind": "AUTO",
    "source": "CwKeyer.png"
   },

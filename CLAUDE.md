@@ -527,6 +527,8 @@ Each is stated in full in its BUILD_HISTORY.md entry; this list exists so none i
   27 14 SCROLL-C/F) on each radio. 27 1B and the scroll modes are left off the original IC-7300 until confirmed.
 - Full-control pass group 3 (2026-12-24): memory write / M→VFO / clear, go to channel, P1/P2, 705 groups, every scan
   type, scan resume and the SEL controls (09 / 0A / 0B / 08 / 0E) on each radio.
+- Full-control pass group 4 (2026-12-24): the radio's own memory keyer M1-M8 (1A 02) read and write on each radio;
+  the IC-7300's 70-character limit (its manual copy was unreadable there; both references say 70).
 - Filter width (1A 03, 2026-12-21): grounded on the IC-705 CI-V Reference p.19 only; the IC-7300 / MK2 tables (same
   command and ranges) come from Hamlib and wfview (community) until checked against their own references and radios.
 - Antenna Tuning (SWR): which modes give a steady carrier on a CI-V PTT (RTTY default, AM, FM) on each radio;

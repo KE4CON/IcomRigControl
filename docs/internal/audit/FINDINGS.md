@@ -48,6 +48,18 @@ None yet.
 
 ## Sessions
 
+### 2026-12-24 — The radio's own memory keyer (full-control pass, group 4)
+
+Read "Keyer memory character entries" / "Keyer memory content" in the IC-705 CI-V Reference (p.20) and the IC-7300MK2
+CI-V Reference (p.19); the IC-7300 full manual's command table (p.19-4) lists 1A 02 and p.19-10 has the same table
+(read through two web copies whose text is partly garbled, so its 70-character limit is taken from the two references).
+- ☑ 1A 02 = channel byte 01-08, then the text (bytes 2-71, up to 70 characters); the two references agree.
+  Tests: FullCivGroup4CodecTests.Read_Is1A02PlusChannel, Write_SendsChannelThenAscii.
+- ☑ One or more spaces clears a channel; only the table's characters are sent. Tests: Write_EmptyTextIsOneSpace_WhichClears,
+  Clean_KeepsOnlyTheReferenceCharacters_AndCapsAt70.
+- ☑ Write replaces the radio's text (P4): the Write button stays off until that channel has been read.
+- ☐ Each radio's reply for an empty channel (spaces or nothing) and the FA for a second * (TESTING_CHECKLIST).
+
 ### 2026-12-24 — Memory channels and scan (full-control pass, group 3)
 
 Read the memory and scan rows of the IC-705 CI-V Reference (p.3), the IC-7300MK2 CI-V Reference (pp.4-5) and the

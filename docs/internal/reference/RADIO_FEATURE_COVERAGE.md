@@ -121,6 +121,7 @@ as "covered."
 | Break-in OFF/Semi/Full | Y | Y | Y | 16 47 | stepped BK-IN | DONE |
 | Break-in delay | Y | Y | Y | 14 0F | BK-IN delay slider | DONE |
 | Keyer memory send (M1-M8 macros) | Y | Y | Y | 17 | Keyer window (up to 30 char) | DONE |
+| Radio's own memory keyer M1-M8 (read / write, 70 char) | Y | Y | Y | 1A 02 | Keyer window: Radio's Memory Keyer section (Write only after Read) | DONE (group 4) |
 | Keyer memory **edit**, contest serial, paddle/CW-KEY Set | Y | Y | Y | 1A 05 (CW-KEY Set) / local | Radio Menu → CW-KEY Set (paddle/keyer-repeat/CW-KEY options); keyer **text** memories edited via the Keyer window | PARTIAL (Set DONE) |
 | CW decode (read) + Zero Beat + CW Auto filter | Y | Y | Y | AUDIO (not on CI-V) | CW Decode window | DONE (ours) |
 
@@ -263,7 +264,7 @@ build order (findings ledger, 2026-12-21):
 | 1 Everyday RX/TX | 16 58 SSB TX bandwidth; 1A 04 AGC time constant; 10 tuning step; 0C/0D duplex offset (705); split offset 1A 05 0046 (705) / 0034-0035 (MK2); 1C 02 XFC; 15 01 / 15 05 / 15 07 squelch + OVF lights; 16 32 + 14 05 APF, 16 65 IP+, 16 66 TX inhibit, 12 00 RX ANT (MK2) | all / as noted | DONE 2026-12-21 (7300 FM split offset still deferred: format page not read) |
 | 2 Scope extras | 27 17 hold, 27 1A sweep speed, 27 1B scope during TX, 27 1C center type, 27 1D VBW; MK2: 27 14 SCROLL-C/F, 27 20 marker position | all / MK2 | DONE 2026-12-23 (27 1B left off the IC-7300: not confirmed in its manual; 7300 scroll modes not confirmed either) |
 | 3 Memory & scan | 09 write, 0A mem→VFO, 0B clear; 08 A0 groups (705); 08 0100/0101 scan edges (MK2); 0E 02/12/13/22/23/24, B0/B1/B2 SEL, D0/D3 resume | all | DONE (group 3) |
-| 4 Radio keyer memories | 1A 02 M1-M8 read/edit | all | GAP |
+| 4 Radio keyer memories | 1A 02 M1-M8 read/edit | all | DONE (group 4) |
 | 5 Band edges | 1E 00-03 TX band edges + user band edges | all | GAP |
 | 6 IC-705 only | 16 5B DSQL/CSQL, 1B 07 CSQL code, 16 5D cross-tone types, 22 DV data + DV Set, 1A 0A Share Pictures, 24 TX output | 705 | GAP |
 | 7 Odds and ends | 13 announce; 1A 07/08 NTP (MK2, 705); 1C 04 CI-V output for ANT (MK2); deferred Radio Menu items (colors, front-key customize, opening message, network address info, quick RIT clear, PTT tune) | as noted | GAP |

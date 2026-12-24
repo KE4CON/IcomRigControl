@@ -4,7 +4,7 @@
  "command": "1A 05",
  "source": "IC705 CI-V Reference (two-tool extraction + grounded pair tables)",
  "note": "Regenerated 2026-12-10 via two independent PDF extractors (pdfplumber grid + PyMuPDF words) that agree on every item; pair option tables reuse the grounded IC-7300 catalog.",
- "activeCount": 302,
+ "activeCount": 354,
  "totalCount": 360,
  "items": [
   {
@@ -4059,14 +4059,19 @@
    "itemLo": "0x88",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-1",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 1: 0.03-1.60 MHz",
+   "type": "edges",
+   "range": [
+    30,
+    1600
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0189",
@@ -4074,14 +4079,19 @@
    "itemLo": "0x89",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-2",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 2: 0.03-1.60 MHz",
+   "type": "edges",
+   "range": [
+    30,
+    1600
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0190",
@@ -4089,14 +4099,19 @@
    "itemLo": "0x90",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-3",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 3: 0.03-1.60 MHz",
+   "type": "edges",
+   "range": [
+    30,
+    1600
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0191",
@@ -4104,14 +4119,19 @@
    "itemLo": "0x91",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-1",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 1: 1.60-2.00 MHz",
+   "type": "edges",
+   "range": [
+    1600,
+    2000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0192",
@@ -4119,14 +4139,19 @@
    "itemLo": "0x92",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-2",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 2: 1.60-2.00 MHz",
+   "type": "edges",
+   "range": [
+    1600,
+    2000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0193",
@@ -4134,14 +4159,19 @@
    "itemLo": "0x93",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-3",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 3: 1.60-2.00 MHz",
+   "type": "edges",
+   "range": [
+    1600,
+    2000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0194",
@@ -4149,14 +4179,19 @@
    "itemLo": "0x94",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-1",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 1: 2.00-6.00 MHz",
+   "type": "edges",
+   "range": [
+    2000,
+    6000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0195",
@@ -4164,14 +4199,19 @@
    "itemLo": "0x95",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-2",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 2: 2.00-6.00 MHz",
+   "type": "edges",
+   "range": [
+    2000,
+    6000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0196",
@@ -4179,14 +4219,19 @@
    "itemLo": "0x96",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-3",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 3: 2.00-6.00 MHz",
+   "type": "edges",
+   "range": [
+    2000,
+    6000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0197",
@@ -4194,14 +4239,19 @@
    "itemLo": "0x97",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-1",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 1: 6.00-8.00 MHz",
+   "type": "edges",
+   "range": [
+    6000,
+    8000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0198",
@@ -4209,14 +4259,19 @@
    "itemLo": "0x98",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-2",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 2: 6.00-8.00 MHz",
+   "type": "edges",
+   "range": [
+    6000,
+    8000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0199",
@@ -4224,14 +4279,19 @@
    "itemLo": "0x99",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-3",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 3: 6.00-8.00 MHz",
+   "type": "edges",
+   "range": [
+    6000,
+    8000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0200",
@@ -4239,14 +4299,19 @@
    "itemLo": "0x00",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-1",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 1: 8.00-11.00 MHz",
+   "type": "edges",
+   "range": [
+    8000,
+    11000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0201",
@@ -4254,14 +4319,19 @@
    "itemLo": "0x01",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-2",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 2: 8.00-11.00 MHz",
+   "type": "edges",
+   "range": [
+    8000,
+    11000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0202",
@@ -4269,14 +4339,19 @@
    "itemLo": "0x02",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-3",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 3: 8.00-11.00 MHz",
+   "type": "edges",
+   "range": [
+    8000,
+    11000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0203",
@@ -4284,14 +4359,19 @@
    "itemLo": "0x03",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-1",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 1: 11.00-15.00 MHz",
+   "type": "edges",
+   "range": [
+    11000,
+    15000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0204",
@@ -4299,14 +4379,19 @@
    "itemLo": "0x04",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-2",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 2: 11.00-15.00 MHz",
+   "type": "edges",
+   "range": [
+    11000,
+    15000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0205",
@@ -4314,14 +4399,19 @@
    "itemLo": "0x05",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-3",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 3: 11.00-15.00 MHz",
+   "type": "edges",
+   "range": [
+    11000,
+    15000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0206",
@@ -4329,14 +4419,19 @@
    "itemLo": "0x06",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-1",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 1: 15.00-20.00 MHz",
+   "type": "edges",
+   "range": [
+    15000,
+    20000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0207",
@@ -4344,14 +4439,19 @@
    "itemLo": "0x07",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-2",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 2: 15.00-20.00 MHz",
+   "type": "edges",
+   "range": [
+    15000,
+    20000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0208",
@@ -4359,14 +4459,19 @@
    "itemLo": "0x08",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-3",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 3: 15.00-20.00 MHz",
+   "type": "edges",
+   "range": [
+    15000,
+    20000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0209",
@@ -4374,14 +4479,19 @@
    "itemLo": "0x09",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-1",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 1: 20.00-22.00 MHz",
+   "type": "edges",
+   "range": [
+    20000,
+    22000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0210",
@@ -4389,14 +4499,19 @@
    "itemLo": "0x10",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-2",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 2: 20.00-22.00 MHz",
+   "type": "edges",
+   "range": [
+    20000,
+    22000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0211",
@@ -4404,14 +4519,19 @@
    "itemLo": "0x11",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-3",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 3: 20.00-22.00 MHz",
+   "type": "edges",
+   "range": [
+    20000,
+    22000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0212",
@@ -4419,14 +4539,19 @@
    "itemLo": "0x12",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-1",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 1: 22.00-26.00 MHz",
+   "type": "edges",
+   "range": [
+    22000,
+    26000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0213",
@@ -4434,14 +4559,19 @@
    "itemLo": "0x13",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-2",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 2: 22.00-26.00 MHz",
+   "type": "edges",
+   "range": [
+    22000,
+    26000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0214",
@@ -4449,14 +4579,19 @@
    "itemLo": "0x14",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-3",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 3: 22.00-26.00 MHz",
+   "type": "edges",
+   "range": [
+    22000,
+    26000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0215",
@@ -4464,14 +4599,19 @@
    "itemLo": "0x15",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-1",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 1: 26.00-30.00 MHz",
+   "type": "edges",
+   "range": [
+    26000,
+    30000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0216",
@@ -4479,14 +4619,19 @@
    "itemLo": "0x16",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-2",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 2: 26.00-30.00 MHz",
+   "type": "edges",
+   "range": [
+    26000,
+    30000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0217",
@@ -4494,14 +4639,19 @@
    "itemLo": "0x17",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-3",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 3: 26.00-30.00 MHz",
+   "type": "edges",
+   "range": [
+    26000,
+    30000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0218",
@@ -4509,14 +4659,19 @@
    "itemLo": "0x18",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-1",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 1: 30.00-45.00 MHz",
+   "type": "edges",
+   "range": [
+    30000,
+    45000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0219",
@@ -4524,14 +4679,19 @@
    "itemLo": "0x19",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-2",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 2: 30.00-45.00 MHz",
+   "type": "edges",
+   "range": [
+    30000,
+    45000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0220",
@@ -4539,14 +4699,19 @@
    "itemLo": "0x20",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-3",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 3: 30.00-45.00 MHz",
+   "type": "edges",
+   "range": [
+    30000,
+    45000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0221",
@@ -4554,14 +4719,19 @@
    "itemLo": "0x21",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-1",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 1: 45.00-60.00 MHz",
+   "type": "edges",
+   "range": [
+    45000,
+    60000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0222",
@@ -4569,14 +4739,19 @@
    "itemLo": "0x22",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-2",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 2: 45.00-60.00 MHz",
+   "type": "edges",
+   "range": [
+    45000,
+    60000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0223",
@@ -4584,14 +4759,19 @@
    "itemLo": "0x23",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-3",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 3: 45.00-60.00 MHz",
+   "type": "edges",
+   "range": [
+    45000,
+    60000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0224",
@@ -4599,14 +4779,19 @@
    "itemLo": "0x24",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-1",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 1: 60.00-74.80 MHz",
+   "type": "edges",
+   "range": [
+    60000,
+    74800
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0225",
@@ -4614,14 +4799,19 @@
    "itemLo": "0x25",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-2",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 2: 60.00-74.80 MHz",
+   "type": "edges",
+   "range": [
+    60000,
+    74800
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0226",
@@ -4629,14 +4819,19 @@
    "itemLo": "0x26",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-3",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 3: 60.00-74.80 MHz",
+   "type": "edges",
+   "range": [
+    60000,
+    74800
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0227",
@@ -4644,14 +4839,19 @@
    "itemLo": "0x27",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-1",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 1: 74.80-108.00 MHz",
+   "type": "edges",
+   "range": [
+    74800,
+    108000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0228",
@@ -4659,14 +4859,19 @@
    "itemLo": "0x28",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-2",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 2: 74.80-108.00 MHz",
+   "type": "edges",
+   "range": [
+    74800,
+    108000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0229",
@@ -4674,14 +4879,19 @@
    "itemLo": "0x29",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-3",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 3: 74.80-108.00 MHz",
+   "type": "edges",
+   "range": [
+    74800,
+    108000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0230",
@@ -4689,14 +4899,19 @@
    "itemLo": "0x30",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-1",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 1: 108.00-137.00 MHz",
+   "type": "edges",
+   "range": [
+    108000,
+    137000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0231",
@@ -4704,14 +4919,19 @@
    "itemLo": "0x31",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-2",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 2: 108.00-137.00 MHz",
+   "type": "edges",
+   "range": [
+    108000,
+    137000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0232",
@@ -4719,14 +4939,19 @@
    "itemLo": "0x32",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-3",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 3: 108.00-137.00 MHz",
+   "type": "edges",
+   "range": [
+    108000,
+    137000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0233",
@@ -4734,14 +4959,19 @@
    "itemLo": "0x33",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-1",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 1: 137.00-200.00 MHz",
+   "type": "edges",
+   "range": [
+    137000,
+    200000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0234",
@@ -4749,14 +4979,19 @@
    "itemLo": "0x34",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-2",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 2: 137.00-200.00 MHz",
+   "type": "edges",
+   "range": [
+    137000,
+    200000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0235",
@@ -4764,14 +4999,19 @@
    "itemLo": "0x35",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-3",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 3: 137.00-200.00 MHz",
+   "type": "edges",
+   "range": [
+    137000,
+    200000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0236",
@@ -4779,14 +5019,19 @@
    "itemLo": "0x36",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-1",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 1: 400.00-470.00 MHz",
+   "type": "edges",
+   "range": [
+    400000,
+    470000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0237",
@@ -4794,14 +5039,19 @@
    "itemLo": "0x37",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-2",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 2: 400.00-470.00 MHz",
+   "type": "edges",
+   "range": [
+    400000,
+    470000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0238",
@@ -4809,14 +5059,19 @@
    "itemLo": "0x38",
    "category": "SCOPE",
    "subpath": "SCOPE SET",
-   "name": "No-3",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 3: 400.00-470.00 MHz",
+   "type": "edges",
+   "range": [
+    400000,
+    470000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 4 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "edgeBytes": 4,
+   "note": "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
   },
   {
    "item": "0239",
@@ -5021,12 +5276,15 @@
    "category": "KEYER",
    "subpath": "KEYER 001",
    "name": "Present Number",
-   "type": "deferred",
-   "range": null,
+   "type": "level",
+   "range": [
+    1,
+    9999
+   ],
    "options": null,
-   "dataRaw": "01 ~ 99",
+   "dataRaw": "0001 ~ 9999",
    "readOnly": false,
-   "deferred": true,
+   "deferred": false,
    "civPage": 12
   },
   {

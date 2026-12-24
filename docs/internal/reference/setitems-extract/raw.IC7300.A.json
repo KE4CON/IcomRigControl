@@ -163,8 +163,8 @@
   "code": "0021",
   "cat": "SET",
   "mode": null,
-  "data": "00 00 to 02 55",
-  "desc": "Send/read beep gain (00 00=min. to 02 55=max.)",
+  "data": "0000 to 0255",
+  "desc": "Send/read beep gain (0000=min. to 0255=max.)",
   "page": 162
  },
  {
@@ -275,7 +275,7 @@
   "code": "0035",
   "cat": "SET",
   "mode": null,
-  "data": "",
+  "data": "00 or 01",
   "desc": "Send/read PTT tune set *(00=OFF, 01=ON)",
   "page": 162
  },
@@ -339,8 +339,8 @@
   "code": "0043",
   "cat": "SET",
   "mode": null,
-  "data": "00 00 to 02 55",
-  "desc": "Send/read speech level (00 00=0% to 02 55=100%)",
+  "data": "0000 to 0255",
+  "desc": "Send/read speech level (0000=0% to 0255=100%)",
   "page": 162
  },
  {
@@ -387,7 +387,7 @@
   "code": "0049",
   "cat": "SET",
   "mode": null,
-  "data": "",
+  "data": "00 or 01",
   "desc": "Send/read quick RIT/∂TX clear function (00=OFF, 01=ON)",
   "page": 162
  },
@@ -459,15 +459,15 @@
   "code": "0058",
   "cat": "SET",
   "mode": null,
-  "data": "00 00 to 02 55",
-  "desc": "Send/read reference frequency (00 00=0%,02 55=100%)",
+  "data": "0000 to 0255",
+  "desc": "Send/read reference frequency (0000=0%,0255=100%)",
   "page": 162
  },
  {
   "code": "0059",
   "cat": "SET",
   "mode": null,
-  "data": "Send/read AF/IF signal output to ACC/USB (00=AF, 01=IF)",
+  "data": "00 or 01",
   "desc": "Send/read AF/IF signal output to ACC/USB (00=AF, 01=IF)",
   "page": 162
  },
@@ -475,8 +475,8 @@
   "code": "0060",
   "cat": "SET",
   "mode": null,
-  "data": "00 00 to 02 55",
-  "desc": "Send/read AF output level to ACC/USB (00 00=0% to 02 55=100%)",
+  "data": "0000 to 0255",
+  "desc": "Send/read AF output level to ACC/USB (0000=0% to 0255=100%)",
   "page": 162
  },
  {
@@ -499,24 +499,24 @@
   "code": "0063",
   "cat": "SET",
   "mode": null,
-  "data": "00 00 to 02 55",
-  "desc": "Send/read IF signal output level to ACC/USB (00 00=0%, 02 55=100%)",
+  "data": "0000 to 0255",
+  "desc": "Send/read IF signal output level to ACC/USB (0000=0%, 0255=100%)",
   "page": 163
  },
  {
   "code": "0064",
   "cat": "SET",
   "mode": null,
-  "data": "00 00 to 02 55",
-  "desc": "Send/read MOD input level from ACC (00 00=0% to 02 55=100%)",
+  "data": "0000 to 0255",
+  "desc": "Send/read MOD input level from ACC (0000=0% to 0255=100%)",
   "page": 163
  },
  {
   "code": "0065",
   "cat": "SET",
   "mode": null,
-  "data": "00 00 to 02 55",
-  "desc": "Send/read MOD input level from USB (00 00=0% to 02 55=100%)",
+  "data": "0000 to 0255",
+  "desc": "Send/read MOD input level from USB (0000=0% to 0255=100%)",
   "page": 163
  },
  {
@@ -571,8 +571,8 @@
   "code": "0072",
   "cat": "SET",
   "mode": null,
-  "data": "00 00 to 02 23",
-  "desc": "Send/read the transceive CI-V Address for USB to REMOTE in hexadecimal code (00 00=00h to 02 23=DFh)",
+  "data": "0000 to 0223",
+  "desc": "Send/read the transceive CI-V Address for USB to REMOTE in hexadecimal code (0000=00h to 0223=DFh)",
   "page": 163
  },
  {
@@ -643,8 +643,8 @@
   "code": "0081",
   "cat": "SET",
   "mode": null,
-  "data": "00 00 to 02 55",
-  "desc": "Send/read LCD unit backlight brightness (00 00=0% to 02 55=100%)",
+  "data": "0000 to 0255",
+  "desc": "Send/read LCD unit backlight brightness (0000=0% to 0255=100%)",
   "page": 163
  },
  {
@@ -747,16 +747,16 @@
   "code": "0094",
   "cat": "SET",
   "mode": null,
-  "data": "20 00 01 01 to 20 99 12 31",
-  "desc": "Send/read date setting ( 20 00 01 01=2000/01/01 to 20 99 12 31=2099/12/31)",
+  "data": "20000101 to 20991231",
+  "desc": "Send/read date setting ( 20000101=2000/01/01 to 20991231=2099/12/31)",
   "page": 163
  },
  {
   "code": "0095",
   "cat": "SET",
   "mode": null,
-  "data": "00 00 to 23 59",
-  "desc": "Send/read time setting (00 00=00:00 to 23 59=23:59)",
+  "data": "0000 to 2359",
+  "desc": "Send/read time setting (0000=00:00 to 2359=23:59)",
   "page": 163
  },
  {
@@ -1251,16 +1251,16 @@
   "code": "0157",
   "cat": "SET",
   "mode": null,
-  "data": "00 01 to 99 99",
-  "desc": "Send/read present number (00 01=1 to 99 99=9999)",
+  "data": "0001 to 9999",
+  "desc": "Send/read present number (0001=1 to 9999=9999)",
   "page": 164
  },
  {
   "code": "0158",
   "cat": "SET",
   "mode": null,
-  "data": "00 00 to 02 55",
-  "desc": "Send/read CW side tone gain (00 00=0% to 02 55=100%)",
+  "data": "0000 to 0255",
+  "desc": "Send/read CW side tone gain (0000=0% to 0255=100%)",
   "page": 164
  },
  {
@@ -1515,8 +1515,8 @@
   "code": "0190",
   "cat": "SET",
   "mode": null,
-  "data": "00 00 to 02 55",
-  "desc": "Send/read NB width (00 00=1 to 02 55=100)",
+  "data": "0000 to 0255",
+  "desc": "Send/read NB width (0000=1 to 0255=100)",
   "page": 164
  },
  {
@@ -1555,8 +1555,8 @@
   "code": "0195",
   "cat": "SET",
   "mode": null,
-  "data": "00 00 to 02 55",
-  "desc": "Send/read the Transmit voice level for the VOICE TX function (00 00=0% to 02 55=100%)",
+  "data": "0000 to 0255",
+  "desc": "Send/read the Transmit voice level for the VOICE TX function (0000=0% to 0255=100%)",
   "page": 165
  },
  {
@@ -1589,6 +1589,150 @@
   "mode": null,
   "data": "p. 19-12",
   "desc": "Send/read the Front key customize [AUTOTUNE] setting",
+  "page": 165
+ },
+ {
+  "code": "0200",
+  "cat": "SET",
+  "mode": null,
+  "data": "p. 19-12",
+  "desc": "Send/read the Front key customize [▲] setting",
+  "page": 165
+ },
+ {
+  "code": "0201",
+  "cat": "SET",
+  "mode": null,
+  "data": "p. 19-12",
+  "desc": "Send/read the Front key customize [▼] setting",
+  "page": 165
+ },
+ {
+  "code": "0202",
+  "cat": "SET",
+  "mode": null,
+  "data": "p. 19-12",
+  "desc": "Send/read the MIC key customize [UP] setting",
+  "page": 165
+ },
+ {
+  "code": "0203",
+  "cat": "SET",
+  "mode": null,
+  "data": "p. 19-12",
+  "desc": "Send/read the MIC key customize [DOWN] setting",
+  "page": 165
+ },
+ {
+  "code": "0204",
+  "cat": "SET",
+  "mode": null,
+  "data": "p. 19-9",
+  "desc": "Send/read scope edge 4 frequencies for 0.03 - 1.60 MHz",
+  "page": 165
+ },
+ {
+  "code": "0205",
+  "cat": "SET",
+  "mode": null,
+  "data": "p. 19-9",
+  "desc": "Send/read scope edge 4 frequencies for 1.60 - 2.00 MHz",
+  "page": 165
+ },
+ {
+  "code": "0206",
+  "cat": "SET",
+  "mode": null,
+  "data": "p. 19-9",
+  "desc": "Send/read scope edge 4 frequencies for 2.00 - 6.00 MHz",
+  "page": 165
+ },
+ {
+  "code": "0207",
+  "cat": "SET",
+  "mode": null,
+  "data": "p. 19-9",
+  "desc": "Send/read scope edge 4 frequencies for 6.00 - 8.00 MHz",
+  "page": 165
+ },
+ {
+  "code": "0208",
+  "cat": "SET",
+  "mode": null,
+  "data": "p. 19-9",
+  "desc": "Send/read scope edge 4 frequencies for 8.00 - 11.00 MHz",
+  "page": 165
+ },
+ {
+  "code": "0209",
+  "cat": "SET",
+  "mode": null,
+  "data": "p. 19-9",
+  "desc": "Send/read scope edge 4 frequencies for 11.00 - 15.00 MHz",
+  "page": 165
+ },
+ {
+  "code": "0210",
+  "cat": "SET",
+  "mode": null,
+  "data": "p. 19-9",
+  "desc": "Send/read scope edge 4 frequencies for 15.00 - 20.00 MHz",
+  "page": 165
+ },
+ {
+  "code": "0211",
+  "cat": "SET",
+  "mode": null,
+  "data": "p. 19-9",
+  "desc": "Send/read scope edge 4 frequencies for 20.00 - 22.00 MHz",
+  "page": 165
+ },
+ {
+  "code": "0212",
+  "cat": "SET",
+  "mode": null,
+  "data": "p. 19-9",
+  "desc": "Send/read scope edge 4 frequencies for 22.00 - 26.00 MHz",
+  "page": 165
+ },
+ {
+  "code": "0213",
+  "cat": "SET",
+  "mode": null,
+  "data": "p. 19-9",
+  "desc": "Send/read scope edge 4 frequencies for 26.00 - 30.00 MHz",
+  "page": 165
+ },
+ {
+  "code": "0214",
+  "cat": "SET",
+  "mode": null,
+  "data": "p. 19-9",
+  "desc": "Send/read scope edge 4 frequencies for 30.00 - 45.00 MHz",
+  "page": 165
+ },
+ {
+  "code": "0215",
+  "cat": "SET",
+  "mode": null,
+  "data": "p. 19-9",
+  "desc": "Send/read scope edge 4 frequencies for 45.00 - 60.00 MHz",
+  "page": 165
+ },
+ {
+  "code": "0216",
+  "cat": "SET",
+  "mode": null,
+  "data": "p. 19-9",
+  "desc": "Send/read scope edge 4 frequencies for 60.00 - 74.80 MHz",
+  "page": 165
+ },
+ {
+  "code": "0217",
+  "cat": "SET",
+  "mode": null,
+  "data": "00/01",
+  "desc": "Send/read PTT Port Function setting 00=PTT Input 01=PTT Input + SEND Output",
   "page": 165
  }
 ]

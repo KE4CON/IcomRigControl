@@ -25,9 +25,10 @@ public sealed record SetItemDef(
     // For "pair" items (two BCD fields in one command, e.g. RX HPF/LPF, TX passband edges):
     IReadOnlyDictionary<int, string>? OptionsB = null, // code→label for the second field
     string? LabelA = null,  // caption for field A (byte 0), e.g. "HPF"
-    string? LabelB = null)  // caption for field B (byte 1), e.g. "LPF"
+    string? LabelB = null,  // caption for field B (byte 1), e.g. "LPF"
+    int EdgeBytes = 3)      // "edges" items: BCD bytes per edge (IC-7300 / MK2: 3; IC-705: 4)
 {
-    public bool Editable => !ReadOnly && !Deferred && Type is "toggle" or "enum" or "signed" or "level" or "pair" or "offset" or "color";
+    public bool Editable => !ReadOnly && !Deferred && Type is "toggle" or "enum" or "signed" or "level" or "pair" or "offset" or "color" or "edges";
     public int Min => Range is { Length: >= 1 } ? Range[0] : 0;
     public int Max => Range is { Length: >= 2 } ? Range[1] : 0;
 }
@@ -113,7 +114,8 @@ public sealed class RadioMenuCatalog
                 CivPage: e.TryGetProperty("civPage", out var cp) && cp.ValueKind == JsonValueKind.Number ? cp.GetInt32() : 0,
                 OptionsB: optionsB,
                 LabelA: Str(e, "labelA"),
-                LabelB: Str(e, "labelB")));
+                LabelB: Str(e, "labelB"),
+                EdgeBytes: e.TryGetProperty("edgeBytes", out var eb) && eb.ValueKind == JsonValueKind.Number ? eb.GetInt32() : 3));
         }
 
         return new RadioMenuCatalog(
@@ -175,6 +177,57 @@ public sealed class RadioMenuCatalog
     // setting": byte ①② red, ③④ green, ⑤⑥ blue, the same 2-byte BCD as a level.
 
     /// Encode a color to its six CI-V bytes (each part clamped to 0-255).
+    // ── "edges" items: band-scope edges (IC-7300 manual 11a p.19-9, MK2 CI-V ref p.22: three bytes per
+    // edge; IC-705 CI-V ref p.20: four). Lower edge then higher edge, each in kHz, BCD low digit first:
+    // byte 1 = 1 kHz | 0 (the 100 Hz digit is fixed 0), byte 2 = 100 kHz | 10 kHz, byte 3 = 10 MHz | 1 MHz,
+    // byte 4 (IC-705 only) = 0 (1 GHz, fixed) | 100 MHz. Example, 3 bytes: 7.000-7.300 MHz -> 00 00 07 00 30 07.
+    public static byte[] EncodeEdgeKhz(int khz, int edgeBytes)
+    {
+        int k = Math.Max(0, khz);
+        int D(int place) => k / place % 10;
+        var b = new List<byte> { (byte)(D(1) << 4), (byte)((D(100) << 4) | D(10)), (byte)((D(10_000) << 4) | D(1_000)) };
+        if (edgeBytes >= 4) b.Add((byte)D(100_000));
+        return b.ToArray();
+    }
+
+    public static int DecodeEdgeKhz(ReadOnlySpan<byte> b)
+    {
+        int k = (b[0] >> 4) + (b[1] & 0x0F) * 10 + (b[1] >> 4) * 100 + (b[2] & 0x0F) * 1_000 + (b[2] >> 4) * 10_000;
+        if (b.Length >= 4) k += (b[3] & 0x0F) * 100_000;
+        return k;
+    }
+
+    public static byte[] EncodeEdges(SetItemDef def, int lowKhz, int highKhz) =>
+        EncodeEdgeKhz(lowKhz, def.EdgeBytes).Concat(EncodeEdgeKhz(highKhz, def.EdgeBytes)).ToArray();
+
+    public static (int Low, int High)? DecodeEdges(SetItemDef def, ReadOnlySpan<byte> bytes)
+    {
+        int n = def.EdgeBytes;
+        if (bytes.Length < 2 * n) return null;
+        return (DecodeEdgeKhz(bytes[..n]), DecodeEdgeKhz(bytes.Slice(n, n)));
+    }
+
+    /// Checks a lower/upper edge pair before it is sent: lower below upper, both inside the item's band.
+    /// Returns null when good, else a short reason for the screen.
+    public static string? CheckEdges(SetItemDef def, int lowKhz, int highKhz)
+    {
+        if (lowKhz >= highKhz) return "The lower edge must be below the upper edge.";
+        if (lowKhz < def.Min || highKhz > def.Max)
+            return $"Both edges must be between {def.Min / 1000.0:0.000} and {def.Max / 1000.0:0.000} MHz.";
+        return null;
+    }
+
+    /// Reads an edge typed in MHz ("7.150", "7,150" or "7") to whole kHz.
+    public static bool TryParseEdgeMhz(string? text, out int khz)
+    {
+        khz = 0;
+        var t = (text ?? "").Trim().Replace(',', '.');
+        if (!decimal.TryParse(t, System.Globalization.NumberStyles.AllowDecimalPoint, System.Globalization.CultureInfo.InvariantCulture, out var mhz)) return false;
+        if (mhz <= 0 || mhz > 1000) return false;
+        khz = (int)Math.Round(mhz * 1000m);
+        return true;
+    }
+
     public static byte[] EncodeColor(int r, int g, int b) =>
         BcdCodec.EncodeLevel(Math.Clamp(r, 0, 255))
             .Concat(BcdCodec.EncodeLevel(Math.Clamp(g, 0, 255)))

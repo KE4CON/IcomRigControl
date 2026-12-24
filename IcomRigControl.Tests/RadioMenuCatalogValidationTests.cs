@@ -69,6 +69,10 @@ public class RadioMenuCatalogValidationTests
                         for (int c = int.Parse(m.Groups[1].Value); c <= int.Parse(m.Groups[2].Value); c++)
                             Assert.True(it.Options.ContainsKey(c), $"{model} {it.Item} ({it.Name}): enum code {c} has no option");
                     break;
+                case "edges":  // band-scope edges: the item's band as [low,high] kHz, 3 or 4 BCD bytes per edge
+                    Assert.True(it.Range is { Length: 2 } && it.Min < it.Max, $"{model} {it.Item}: edges missing its band range");
+                    Assert.Contains(it.EdgeBytes, new[] { 3, 4 });
+                    break;
                 case "signed":
                 case "level":
                     Assert.True(it.Range is { Length: 2 }, $"{model} {it.Item}: {it.Type} missing [min,max] range");

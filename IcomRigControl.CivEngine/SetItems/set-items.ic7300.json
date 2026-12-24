@@ -4,8 +4,8 @@
  "command": "1A 05",
  "source": "IC7300 CI-V Reference (two-tool extraction + grounded pair tables)",
  "note": "Regenerated 2026-12-10 via two independent PDF extractors (pdfplumber grid + PyMuPDF words) that agree on every item; pair option tables reuse the grounded IC-7300 catalog. Categories DERIVED (flat full-manual table has no headers): cross-referenced to the IC-705 catalog by setting name, keyword fallback for 7300-only items. 0024/0155 values are image-verified off the rendered page.",
- "activeCount": 144,
- "totalCount": 199,
+ "activeCount": 216,
+ "totalCount": 217,
  "items": [
   {
    "item": "0001",
@@ -630,7 +630,7 @@
     255
    ],
    "options": null,
-   "dataRaw": "00 ~ 02",
+   "dataRaw": "0000 ~ 0255",
    "readOnly": false,
    "deferred": false,
    "civPage": 162
@@ -840,14 +840,18 @@
    "itemLo": "0x31",
    "category": "Function",
    "subpath": null,
-   "name": "FM split offset -9.999",
-   "type": "deferred",
-   "range": null,
+   "name": "FM split offset (HF)",
+   "type": "offset",
+   "range": [
+    -9999,
+    9999
+   ],
    "options": null,
    "dataRaw": "",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 162
+   "deferred": false,
+   "civPage": 162,
+   "note": "IC-7300 manual 11a p.19-10 Offset frequency settings."
   },
   {
    "item": "0032",
@@ -855,14 +859,18 @@
    "itemLo": "0x32",
    "category": "Function",
    "subpath": null,
-   "name": "FM split offset -9.999",
-   "type": "deferred",
-   "range": null,
+   "name": "FM split offset (50 MHz)",
+   "type": "offset",
+   "range": [
+    -9999,
+    9999
+   ],
    "options": null,
    "dataRaw": "",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 162
+   "deferred": false,
+   "civPage": 162,
+   "note": "IC-7300 manual 11a p.19-10 Offset frequency settings."
   },
   {
    "item": "0033",
@@ -907,12 +915,15 @@
    "category": "Function",
    "subpath": null,
    "name": "PTT tune set",
-   "type": "deferred",
+   "type": "toggle",
    "range": null,
-   "options": null,
-   "dataRaw": "",
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00 or 01",
    "readOnly": false,
-   "deferred": true,
+   "deferred": false,
    "civPage": 162
   },
   {
@@ -1062,7 +1073,7 @@
     255
    ],
    "options": null,
-   "dataRaw": "00 ~ 02",
+   "dataRaw": "0000 ~ 0255",
    "readOnly": false,
    "deferred": false,
    "civPage": 162
@@ -1168,12 +1179,15 @@
    "category": "Function",
    "subpath": null,
    "name": "quick RIT/∂TX clear function",
-   "type": "deferred",
+   "type": "toggle",
    "range": null,
-   "options": null,
-   "dataRaw": "",
+   "options": {
+    "0": "OFF",
+    "1": "ON"
+   },
+   "dataRaw": "00 or 01",
    "readOnly": false,
-   "deferred": true,
+   "deferred": false,
    "civPage": 162
   },
   {
@@ -1341,7 +1355,7 @@
     255
    ],
    "options": null,
-   "dataRaw": "00 ~ 02",
+   "dataRaw": "0000 ~ 0255",
    "readOnly": false,
    "deferred": false,
    "civPage": 162
@@ -1353,12 +1367,15 @@
    "category": "Connectors",
    "subpath": null,
    "name": "AF/IF signal output to ACC/USB",
-   "type": "deferred",
+   "type": "toggle",
    "range": null,
-   "options": null,
-   "dataRaw": "",
+   "options": {
+    "0": "AF",
+    "1": "IF"
+   },
+   "dataRaw": "00 or 01",
    "readOnly": false,
-   "deferred": true,
+   "deferred": false,
    "civPage": 162
   },
   {
@@ -1374,7 +1391,7 @@
     255
    ],
    "options": null,
-   "dataRaw": "00 ~ 02",
+   "dataRaw": "0000 ~ 0255",
    "readOnly": false,
    "deferred": false,
    "civPage": 162
@@ -1428,7 +1445,7 @@
     255
    ],
    "options": null,
-   "dataRaw": "00 ~ 02",
+   "dataRaw": "0000 ~ 0255",
    "readOnly": false,
    "deferred": false,
    "civPage": 163
@@ -1446,7 +1463,7 @@
     255
    ],
    "options": null,
-   "dataRaw": "00 ~ 02",
+   "dataRaw": "0000 ~ 0255",
    "readOnly": false,
    "deferred": false,
    "civPage": 163
@@ -1464,7 +1481,7 @@
     255
    ],
    "options": null,
-   "dataRaw": "00 ~ 02",
+   "dataRaw": "0000 ~ 0255",
    "readOnly": false,
    "deferred": false,
    "civPage": 163
@@ -1602,7 +1619,7 @@
     223
    ],
    "options": null,
-   "dataRaw": "00 ~ 02",
+   "dataRaw": "0000 ~ 0223",
    "readOnly": false,
    "deferred": false,
    "civPage": 163
@@ -1781,7 +1798,7 @@
     255
    ],
    "options": null,
-   "dataRaw": "00 ~ 02",
+   "dataRaw": "0000 ~ 0255",
    "readOnly": false,
    "deferred": false,
    "civPage": 163
@@ -2029,7 +2046,7 @@
    "type": "time",
    "range": null,
    "options": null,
-   "dataRaw": "00 ~ 23",
+   "dataRaw": "0000 ~ 2359",
    "readOnly": false,
    "deferred": false,
    "civPage": 163
@@ -2195,13 +2212,17 @@
    "category": "SCOPE",
    "subpath": null,
    "name": "spectrum fill color",
-   "type": "deferred",
-   "range": null,
+   "type": "color",
+   "range": [
+    0,
+    255
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "R, G, B: 0000 ~ 0255 each",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 163
+   "deferred": false,
+   "civPage": 163,
+   "note": "IC-7300 manual 11a p.19-9 Color settings: R, G, B, each 2-byte BCD 0000-0255."
   },
   {
    "item": "0105",
@@ -2210,13 +2231,17 @@
    "category": "SCOPE",
    "subpath": null,
    "name": "spectrum line color",
-   "type": "deferred",
-   "range": null,
+   "type": "color",
+   "range": [
+    0,
+    255
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "R, G, B: 0000 ~ 0255 each",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 163
+   "deferred": false,
+   "civPage": 163,
+   "note": "IC-7300 manual 11a p.19-9 Color settings: R, G, B, each 2-byte BCD 0000-0255."
   },
   {
    "item": "0106",
@@ -2225,13 +2250,17 @@
    "category": "SCOPE",
    "subpath": null,
    "name": "spectrum color for peak hold",
-   "type": "deferred",
-   "range": null,
+   "type": "color",
+   "range": [
+    0,
+    255
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "R, G, B: 0000 ~ 0255 each",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 163
+   "deferred": false,
+   "civPage": 163,
+   "note": "IC-7300 manual 11a p.19-9 Color settings: R, G, B, each 2-byte BCD 0000-0255."
   },
   {
    "item": "0107",
@@ -2346,14 +2375,19 @@
    "itemLo": "0x12",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 1 frequencies for 0.03",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 1: 0.03-1.60 MHz",
+   "type": "edges",
+   "range": [
+    30,
+    1600
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 163
+   "deferred": false,
+   "civPage": 163,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0113",
@@ -2361,14 +2395,19 @@
    "itemLo": "0x13",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 2 frequencies for 0.03",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 2: 0.03-1.60 MHz",
+   "type": "edges",
+   "range": [
+    30,
+    1600
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 163
+   "deferred": false,
+   "civPage": 163,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0114",
@@ -2376,14 +2415,19 @@
    "itemLo": "0x14",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 3 frequencies for 0.03",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 3: 0.03-1.60 MHz",
+   "type": "edges",
+   "range": [
+    30,
+    1600
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 163
+   "deferred": false,
+   "civPage": 163,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0115",
@@ -2391,14 +2435,19 @@
    "itemLo": "0x15",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 1 frequencies for 1.60",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 1: 1.60-2.00 MHz",
+   "type": "edges",
+   "range": [
+    1600,
+    2000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 163
+   "deferred": false,
+   "civPage": 163,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0116",
@@ -2406,14 +2455,19 @@
    "itemLo": "0x16",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 2 frequencies for 1.60",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 2: 1.60-2.00 MHz",
+   "type": "edges",
+   "range": [
+    1600,
+    2000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 163
+   "deferred": false,
+   "civPage": 163,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0117",
@@ -2421,14 +2475,19 @@
    "itemLo": "0x17",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 3 frequencies for 1.60",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 3: 1.60-2.00 MHz",
+   "type": "edges",
+   "range": [
+    1600,
+    2000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 163
+   "deferred": false,
+   "civPage": 163,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0118",
@@ -2436,14 +2495,19 @@
    "itemLo": "0x18",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 1 frequencies for 2.00",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 1: 2.00-6.00 MHz",
+   "type": "edges",
+   "range": [
+    2000,
+    6000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 163
+   "deferred": false,
+   "civPage": 163,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0119",
@@ -2451,14 +2515,19 @@
    "itemLo": "0x19",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 2 frequencies for 2.00",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 2: 2.00-6.00 MHz",
+   "type": "edges",
+   "range": [
+    2000,
+    6000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 163
+   "deferred": false,
+   "civPage": 163,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0120",
@@ -2466,14 +2535,19 @@
    "itemLo": "0x20",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 3 frequencies for 2.00",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 3: 2.00-6.00 MHz",
+   "type": "edges",
+   "range": [
+    2000,
+    6000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 163
+   "deferred": false,
+   "civPage": 163,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0121",
@@ -2481,14 +2555,19 @@
    "itemLo": "0x21",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 1 frequencies for 6.00",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 1: 6.00-8.00 MHz",
+   "type": "edges",
+   "range": [
+    6000,
+    8000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 163
+   "deferred": false,
+   "civPage": 163,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0122",
@@ -2496,14 +2575,19 @@
    "itemLo": "0x22",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 2 frequencies for 6.00",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 2: 6.00-8.00 MHz",
+   "type": "edges",
+   "range": [
+    6000,
+    8000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 163
+   "deferred": false,
+   "civPage": 163,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0123",
@@ -2511,14 +2595,19 @@
    "itemLo": "0x23",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 3 frequencies for 6.00",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 3: 6.00-8.00 MHz",
+   "type": "edges",
+   "range": [
+    6000,
+    8000
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 163
+   "deferred": false,
+   "civPage": 163,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0124",
@@ -2526,14 +2615,19 @@
    "itemLo": "0x24",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 1 frequencies for 8.00",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 1: 8.00-11.00 MHz",
+   "type": "edges",
+   "range": [
+    8000,
+    11000
+   ],
    "options": null,
-   "dataRaw": "00 ~ 11",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 164
+   "deferred": false,
+   "civPage": 164,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0125",
@@ -2541,14 +2635,19 @@
    "itemLo": "0x25",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 2 frequencies for 8.00",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 2: 8.00-11.00 MHz",
+   "type": "edges",
+   "range": [
+    8000,
+    11000
+   ],
    "options": null,
-   "dataRaw": "00 ~ 11",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 164
+   "deferred": false,
+   "civPage": 164,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0126",
@@ -2556,14 +2655,19 @@
    "itemLo": "0x26",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 3 frequencies for 8.00",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 3: 8.00-11.00 MHz",
+   "type": "edges",
+   "range": [
+    8000,
+    11000
+   ],
    "options": null,
-   "dataRaw": "00 ~ 11",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 164
+   "deferred": false,
+   "civPage": 164,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0127",
@@ -2571,14 +2675,19 @@
    "itemLo": "0x27",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 1 frequencies for 11.00",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 1: 11.00-15.00 MHz",
+   "type": "edges",
+   "range": [
+    11000,
+    15000
+   ],
    "options": null,
-   "dataRaw": "00 ~ 15",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 164
+   "deferred": false,
+   "civPage": 164,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0128",
@@ -2586,14 +2695,19 @@
    "itemLo": "0x28",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 2 frequencies for 11.00",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 2: 11.00-15.00 MHz",
+   "type": "edges",
+   "range": [
+    11000,
+    15000
+   ],
    "options": null,
-   "dataRaw": "00 ~ 15",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 164
+   "deferred": false,
+   "civPage": 164,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0129",
@@ -2601,14 +2715,19 @@
    "itemLo": "0x29",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 3 frequencies for 11.00",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 3: 11.00-15.00 MHz",
+   "type": "edges",
+   "range": [
+    11000,
+    15000
+   ],
    "options": null,
-   "dataRaw": "00 ~ 15",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 164
+   "deferred": false,
+   "civPage": 164,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0130",
@@ -2616,14 +2735,19 @@
    "itemLo": "0x30",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 1 frequencies for 15.00",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 1: 15.00-20.00 MHz",
+   "type": "edges",
+   "range": [
+    15000,
+    20000
+   ],
    "options": null,
-   "dataRaw": "00 ~ 20",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 164
+   "deferred": false,
+   "civPage": 164,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0131",
@@ -2631,14 +2755,19 @@
    "itemLo": "0x31",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 2 frequencies for 15.00",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 2: 15.00-20.00 MHz",
+   "type": "edges",
+   "range": [
+    15000,
+    20000
+   ],
    "options": null,
-   "dataRaw": "00 ~ 20",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 164
+   "deferred": false,
+   "civPage": 164,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0132",
@@ -2646,14 +2775,19 @@
    "itemLo": "0x32",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 3 frequencies for 15.00",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 3: 15.00-20.00 MHz",
+   "type": "edges",
+   "range": [
+    15000,
+    20000
+   ],
    "options": null,
-   "dataRaw": "00 ~ 20",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 164
+   "deferred": false,
+   "civPage": 164,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0133",
@@ -2661,14 +2795,19 @@
    "itemLo": "0x33",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 1 frequencies for 20.00",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 1: 20.00-22.00 MHz",
+   "type": "edges",
+   "range": [
+    20000,
+    22000
+   ],
    "options": null,
-   "dataRaw": "00 ~ 22",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 164
+   "deferred": false,
+   "civPage": 164,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0134",
@@ -2676,14 +2815,19 @@
    "itemLo": "0x34",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 2 frequencies for 20.00",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 2: 20.00-22.00 MHz",
+   "type": "edges",
+   "range": [
+    20000,
+    22000
+   ],
    "options": null,
-   "dataRaw": "00 ~ 22",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 164
+   "deferred": false,
+   "civPage": 164,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0135",
@@ -2691,14 +2835,19 @@
    "itemLo": "0x35",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 3 frequencies for 20.00",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 3: 20.00-22.00 MHz",
+   "type": "edges",
+   "range": [
+    20000,
+    22000
+   ],
    "options": null,
-   "dataRaw": "00 ~ 22",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 164
+   "deferred": false,
+   "civPage": 164,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0136",
@@ -2706,14 +2855,19 @@
    "itemLo": "0x36",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 1 frequencies for 22.00",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 1: 22.00-26.00 MHz",
+   "type": "edges",
+   "range": [
+    22000,
+    26000
+   ],
    "options": null,
-   "dataRaw": "00 ~ 26",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 164
+   "deferred": false,
+   "civPage": 164,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0137",
@@ -2721,14 +2875,19 @@
    "itemLo": "0x37",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 2 frequencies for 22.00",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 2: 22.00-26.00 MHz",
+   "type": "edges",
+   "range": [
+    22000,
+    26000
+   ],
    "options": null,
-   "dataRaw": "00 ~ 26",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 164
+   "deferred": false,
+   "civPage": 164,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0138",
@@ -2736,14 +2895,19 @@
    "itemLo": "0x38",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 3 frequencies for 22.00",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 3: 22.00-26.00 MHz",
+   "type": "edges",
+   "range": [
+    22000,
+    26000
+   ],
    "options": null,
-   "dataRaw": "00 ~ 26",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 164
+   "deferred": false,
+   "civPage": 164,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0139",
@@ -2751,14 +2915,19 @@
    "itemLo": "0x39",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 1 frequencies for 26.00",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 1: 26.00-30.00 MHz",
+   "type": "edges",
+   "range": [
+    26000,
+    30000
+   ],
    "options": null,
-   "dataRaw": "00 ~ 30",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 164
+   "deferred": false,
+   "civPage": 164,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0140",
@@ -2766,14 +2935,19 @@
    "itemLo": "0x40",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 2 frequencies for 26.00",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 2: 26.00-30.00 MHz",
+   "type": "edges",
+   "range": [
+    26000,
+    30000
+   ],
    "options": null,
-   "dataRaw": "00 ~ 30",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 164
+   "deferred": false,
+   "civPage": 164,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0141",
@@ -2781,14 +2955,19 @@
    "itemLo": "0x41",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 3 frequencies for 26.00",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 3: 26.00-30.00 MHz",
+   "type": "edges",
+   "range": [
+    26000,
+    30000
+   ],
    "options": null,
-   "dataRaw": "00 ~ 30",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 164
+   "deferred": false,
+   "civPage": 164,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0142",
@@ -2796,14 +2975,19 @@
    "itemLo": "0x42",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 1 frequencies for 30.00",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 1: 30.00-45.00 MHz",
+   "type": "edges",
+   "range": [
+    30000,
+    45000
+   ],
    "options": null,
-   "dataRaw": "00 ~ 45",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 164
+   "deferred": false,
+   "civPage": 164,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0143",
@@ -2811,14 +2995,19 @@
    "itemLo": "0x43",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 2 frequencies for 30.00",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 2: 30.00-45.00 MHz",
+   "type": "edges",
+   "range": [
+    30000,
+    45000
+   ],
    "options": null,
-   "dataRaw": "00 ~ 45",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 164
+   "deferred": false,
+   "civPage": 164,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0144",
@@ -2826,14 +3015,19 @@
    "itemLo": "0x44",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 2 frequencies for 30.00",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 3: 30.00-45.00 MHz",
+   "type": "edges",
+   "range": [
+    30000,
+    45000
+   ],
    "options": null,
-   "dataRaw": "00 ~ 45",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 164
+   "deferred": false,
+   "civPage": 164,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings. The table prints \"edge 2\" for 0144; it is the band's third edge."
   },
   {
    "item": "0145",
@@ -2841,14 +3035,19 @@
    "itemLo": "0x45",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 1 frequencies for 45.00",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 1: 45.00-60.00 MHz",
+   "type": "edges",
+   "range": [
+    45000,
+    60000
+   ],
    "options": null,
-   "dataRaw": "00 ~ 60",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 164
+   "deferred": false,
+   "civPage": 164,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0146",
@@ -2856,14 +3055,19 @@
    "itemLo": "0x46",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 2 frequencies for 45.00",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 2: 45.00-60.00 MHz",
+   "type": "edges",
+   "range": [
+    45000,
+    60000
+   ],
    "options": null,
-   "dataRaw": "00 ~ 60",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 164
+   "deferred": false,
+   "civPage": 164,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0147",
@@ -2871,14 +3075,19 @@
    "itemLo": "0x47",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 3 frequencies for 45.00",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 3: 45.00-60.00 MHz",
+   "type": "edges",
+   "range": [
+    45000,
+    60000
+   ],
    "options": null,
-   "dataRaw": "00 ~ 60",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 164
+   "deferred": false,
+   "civPage": 164,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0148",
@@ -2886,14 +3095,19 @@
    "itemLo": "0x48",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 1 frequencies for 60.00",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 1: 60.00-74.80 MHz",
+   "type": "edges",
+   "range": [
+    60000,
+    74800
+   ],
    "options": null,
-   "dataRaw": "00 ~ 74",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 164
+   "deferred": false,
+   "civPage": 164,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0149",
@@ -2901,14 +3115,19 @@
    "itemLo": "0x49",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 2 frequencies for 60.00",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 2: 60.00-74.80 MHz",
+   "type": "edges",
+   "range": [
+    60000,
+    74800
+   ],
    "options": null,
-   "dataRaw": "00 ~ 74",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 164
+   "deferred": false,
+   "civPage": 164,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0150",
@@ -2916,14 +3135,19 @@
    "itemLo": "0x50",
    "category": "SCOPE",
    "subpath": null,
-   "name": "scope edge 3 frequencies for 60.00",
-   "type": "deferred",
-   "range": null,
+   "name": "Scope edge 3: 60.00-74.80 MHz",
+   "type": "edges",
+   "range": [
+    60000,
+    74800
+   ],
    "options": null,
-   "dataRaw": "00 ~ 74",
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 164
+   "deferred": false,
+   "civPage": 164,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings."
   },
   {
    "item": "0151",
@@ -2950,13 +3174,17 @@
    "category": "SCOPE",
    "subpath": null,
    "name": "Audio FFT scope waveform color",
-   "type": "deferred",
-   "range": null,
+   "type": "color",
+   "range": [
+    0,
+    255
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "R, G, B: 0000 ~ 0255 each",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 164
+   "deferred": false,
+   "civPage": 164,
+   "note": "IC-7300 manual 11a p.19-9 Color settings: R, G, B, each 2-byte BCD 0000-0255."
   },
   {
    "item": "0153",
@@ -2983,13 +3211,17 @@
    "category": "SCOPE",
    "subpath": null,
    "name": "Audio Oscilloscope scope waveform color",
-   "type": "deferred",
-   "range": null,
+   "type": "color",
+   "range": [
+    0,
+    255
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "R, G, B: 0000 ~ 0255 each",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 164
+   "deferred": false,
+   "civPage": 164,
+   "note": "IC-7300 manual 11a p.19-9 Color settings: R, G, B, each 2-byte BCD 0000-0255."
   },
   {
    "item": "0155",
@@ -3051,11 +3283,11 @@
    "name": "present number",
    "type": "level",
    "range": [
-    0,
+    1,
     9999
    ],
    "options": null,
-   "dataRaw": "01 ~ 99",
+   "dataRaw": "0001 ~ 9999",
    "readOnly": false,
    "deferred": false,
    "civPage": 164
@@ -3073,7 +3305,7 @@
     255
    ],
    "options": null,
-   "dataRaw": "00 ~ 02",
+   "dataRaw": "0000 ~ 0255",
    "readOnly": false,
    "deferred": false,
    "civPage": 164
@@ -3323,13 +3555,17 @@
    "category": "SCOPE",
    "subpath": null,
    "name": "RTTY FFT scope waveform color",
-   "type": "deferred",
-   "range": null,
+   "type": "color",
+   "range": [
+    0,
+    255
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "R, G, B: 0000 ~ 0255 each",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 164
+   "deferred": false,
+   "civPage": 164,
+   "note": "IC-7300 manual 11a p.19-9 Color settings: R, G, B, each 2-byte BCD 0000-0255."
   },
   {
    "item": "0168",
@@ -3392,13 +3628,17 @@
    "category": "Display",
    "subpath": null,
    "name": "RTTY received RTTY text font color",
-   "type": "deferred",
-   "range": null,
+   "type": "color",
+   "range": [
+    0,
+    255
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "R, G, B: 0000 ~ 0255 each",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 164
+   "deferred": false,
+   "civPage": 164,
+   "note": "IC-7300 manual 11a p.19-9 Color settings: R, G, B, each 2-byte BCD 0000-0255."
   },
   {
    "item": "0172",
@@ -3407,13 +3647,17 @@
    "category": "Display",
    "subpath": null,
    "name": "RTTY transmitted RTTY text font color",
-   "type": "deferred",
-   "range": null,
+   "type": "color",
+   "range": [
+    0,
+    255
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "R, G, B: 0000 ~ 0255 each",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 164
+   "deferred": false,
+   "civPage": 164,
+   "note": "IC-7300 manual 11a p.19-9 Color settings: R, G, B, each 2-byte BCD 0000-0255."
   },
   {
    "item": "0173",
@@ -3768,7 +4012,7 @@
     255
    ],
    "options": null,
-   "dataRaw": "00 ~ 02",
+   "dataRaw": "0000 ~ 0255",
    "readOnly": false,
    "deferred": false,
    "civPage": 164
@@ -3889,7 +4133,7 @@
     255
    ],
    "options": null,
-   "dataRaw": "00 ~ 02",
+   "dataRaw": "0000 ~ 0255",
    "readOnly": false,
    "deferred": false,
    "civPage": 165
@@ -3946,14 +4190,25 @@
    "itemLo": "0x98",
    "category": "Function",
    "subpath": null,
-   "name": "Front key customize [VOX/BK-IN]",
-   "type": "deferred",
-   "range": null,
-   "options": null,
-   "dataRaw": "",
+   "name": "[VOX/BK-IN] key",
+   "type": "enum",
+   "range": [
+    0,
+    5
+   ],
+   "options": {
+    "0": "VOX/BK-IN",
+    "1": "PRESET",
+    "2": "Voice/Keyer/RTTY Memory 1",
+    "3": "Voice/Keyer/RTTY Memory 2",
+    "4": "Voice/Keyer/RTTY Memory 3",
+    "5": "Voice/Keyer/RTTY Memory 4"
+   },
+   "dataRaw": "00 ~ 05",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 165
+   "deferred": false,
+   "civPage": 165,
+   "note": "IC-7300 manual 11a p.19-12 [VOX/BK-IN] setting."
   },
   {
    "item": "0199",
@@ -3961,14 +4216,441 @@
    "itemLo": "0x99",
    "category": "Function",
    "subpath": null,
-   "name": "Front key customize [AUTOTUNE]",
-   "type": "deferred",
-   "range": null,
-   "options": null,
-   "dataRaw": "",
+   "name": "[AUTOTUNE] key",
+   "type": "enum",
+   "range": [
+    0,
+    5
+   ],
+   "options": {
+    "0": "AUTOTUNE",
+    "1": "PRESET",
+    "2": "Voice/Keyer/RTTY Memory 1",
+    "3": "Voice/Keyer/RTTY Memory 2",
+    "4": "Voice/Keyer/RTTY Memory 3",
+    "5": "Voice/Keyer/RTTY Memory 4"
+   },
+   "dataRaw": "00 ~ 05",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 165
+   "deferred": false,
+   "civPage": 165,
+   "note": "IC-7300 manual 11a p.19-12 [AUTOTUNE] setting."
+  },
+  {
+   "item": "0200",
+   "itemHi": "0x02",
+   "itemLo": "0x00",
+   "category": "Function",
+   "subpath": null,
+   "name": "[▲] key",
+   "type": "enum",
+   "range": [
+    0,
+    6
+   ],
+   "options": {
+    "0": "M-CH UP",
+    "1": "M-CH DOWN",
+    "2": "PRESET",
+    "3": "Voice/Keyer/RTTY Memory 1",
+    "4": "Voice/Keyer/RTTY Memory 2",
+    "5": "Voice/Keyer/RTTY Memory 3",
+    "6": "Voice/Keyer/RTTY Memory 4"
+   },
+   "dataRaw": "00 ~ 06",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 165,
+   "note": "IC-7300 manual 11a p.19-12 [up]/[down] setting."
+  },
+  {
+   "item": "0201",
+   "itemHi": "0x02",
+   "itemLo": "0x01",
+   "category": "Function",
+   "subpath": null,
+   "name": "[▼] key",
+   "type": "enum",
+   "range": [
+    0,
+    6
+   ],
+   "options": {
+    "0": "M-CH UP",
+    "1": "M-CH DOWN",
+    "2": "PRESET",
+    "3": "Voice/Keyer/RTTY Memory 1",
+    "4": "Voice/Keyer/RTTY Memory 2",
+    "5": "Voice/Keyer/RTTY Memory 3",
+    "6": "Voice/Keyer/RTTY Memory 4"
+   },
+   "dataRaw": "00 ~ 06",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 165,
+   "note": "IC-7300 manual 11a p.19-12 [up]/[down] setting."
+  },
+  {
+   "item": "0202",
+   "itemHi": "0x02",
+   "itemLo": "0x02",
+   "category": "Function",
+   "subpath": null,
+   "name": "MIC [UP] key",
+   "type": "enum",
+   "range": [
+    0,
+    19
+   ],
+   "options": {
+    "0": "(No function)",
+    "1": "UP",
+    "2": "DOWN",
+    "3": "UP (VFO: kHz)",
+    "4": "DOWN (VFO: kHz)",
+    "5": "XFC",
+    "6": "VFO/MEMO",
+    "7": "BAND UP",
+    "8": "BAND DOWN",
+    "9": "BAND DOWN (as printed)",
+    "10": "MODE",
+    "11": "Voice/Keyer/RTTY Memory 1",
+    "12": "Voice/Keyer/RTTY Memory 2",
+    "13": "Voice/Keyer/RTTY Memory 3",
+    "14": "Voice/Keyer/RTTY Memory 4",
+    "15": "TS",
+    "16": "MPAD",
+    "17": "SPLIT",
+    "18": "A/B",
+    "19": "TUNER"
+   },
+   "dataRaw": "00 ~ 19",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 165,
+   "note": "IC-7300 manual 11a p.19-12 MIC Key Customize setting. The table prints BAND DOWN for both 08 and 09."
+  },
+  {
+   "item": "0203",
+   "itemHi": "0x02",
+   "itemLo": "0x03",
+   "category": "Function",
+   "subpath": null,
+   "name": "MIC [DN] key",
+   "type": "enum",
+   "range": [
+    0,
+    19
+   ],
+   "options": {
+    "0": "(No function)",
+    "1": "UP",
+    "2": "DOWN",
+    "3": "UP (VFO: kHz)",
+    "4": "DOWN (VFO: kHz)",
+    "5": "XFC",
+    "6": "VFO/MEMO",
+    "7": "BAND UP",
+    "8": "BAND DOWN",
+    "9": "BAND DOWN (as printed)",
+    "10": "MODE",
+    "11": "Voice/Keyer/RTTY Memory 1",
+    "12": "Voice/Keyer/RTTY Memory 2",
+    "13": "Voice/Keyer/RTTY Memory 3",
+    "14": "Voice/Keyer/RTTY Memory 4",
+    "15": "TS",
+    "16": "MPAD",
+    "17": "SPLIT",
+    "18": "A/B",
+    "19": "TUNER"
+   },
+   "dataRaw": "00 ~ 19",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 165,
+   "note": "IC-7300 manual 11a p.19-12 MIC Key Customize setting. The table prints BAND DOWN for both 08 and 09."
+  },
+  {
+   "item": "0204",
+   "itemHi": "0x02",
+   "itemLo": "0x04",
+   "category": "SCOPE",
+   "subpath": null,
+   "name": "Scope edge 4: 0.03-1.60 MHz",
+   "type": "edges",
+   "range": [
+    30,
+    1600
+   ],
+   "options": null,
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 165,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings (edge 4)."
+  },
+  {
+   "item": "0205",
+   "itemHi": "0x02",
+   "itemLo": "0x05",
+   "category": "SCOPE",
+   "subpath": null,
+   "name": "Scope edge 4: 1.60-2.00 MHz",
+   "type": "edges",
+   "range": [
+    1600,
+    2000
+   ],
+   "options": null,
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 165,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings (edge 4)."
+  },
+  {
+   "item": "0206",
+   "itemHi": "0x02",
+   "itemLo": "0x06",
+   "category": "SCOPE",
+   "subpath": null,
+   "name": "Scope edge 4: 2.00-6.00 MHz",
+   "type": "edges",
+   "range": [
+    2000,
+    6000
+   ],
+   "options": null,
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 165,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings (edge 4)."
+  },
+  {
+   "item": "0207",
+   "itemHi": "0x02",
+   "itemLo": "0x07",
+   "category": "SCOPE",
+   "subpath": null,
+   "name": "Scope edge 4: 6.00-8.00 MHz",
+   "type": "edges",
+   "range": [
+    6000,
+    8000
+   ],
+   "options": null,
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 165,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings (edge 4)."
+  },
+  {
+   "item": "0208",
+   "itemHi": "0x02",
+   "itemLo": "0x08",
+   "category": "SCOPE",
+   "subpath": null,
+   "name": "Scope edge 4: 8.00-11.00 MHz",
+   "type": "edges",
+   "range": [
+    8000,
+    11000
+   ],
+   "options": null,
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 165,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings (edge 4)."
+  },
+  {
+   "item": "0209",
+   "itemHi": "0x02",
+   "itemLo": "0x09",
+   "category": "SCOPE",
+   "subpath": null,
+   "name": "Scope edge 4: 11.00-15.00 MHz",
+   "type": "edges",
+   "range": [
+    11000,
+    15000
+   ],
+   "options": null,
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 165,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings (edge 4)."
+  },
+  {
+   "item": "0210",
+   "itemHi": "0x02",
+   "itemLo": "0x10",
+   "category": "SCOPE",
+   "subpath": null,
+   "name": "Scope edge 4: 15.00-20.00 MHz",
+   "type": "edges",
+   "range": [
+    15000,
+    20000
+   ],
+   "options": null,
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 165,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings (edge 4)."
+  },
+  {
+   "item": "0211",
+   "itemHi": "0x02",
+   "itemLo": "0x11",
+   "category": "SCOPE",
+   "subpath": null,
+   "name": "Scope edge 4: 20.00-22.00 MHz",
+   "type": "edges",
+   "range": [
+    20000,
+    22000
+   ],
+   "options": null,
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 165,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings (edge 4)."
+  },
+  {
+   "item": "0212",
+   "itemHi": "0x02",
+   "itemLo": "0x12",
+   "category": "SCOPE",
+   "subpath": null,
+   "name": "Scope edge 4: 22.00-26.00 MHz",
+   "type": "edges",
+   "range": [
+    22000,
+    26000
+   ],
+   "options": null,
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 165,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings (edge 4)."
+  },
+  {
+   "item": "0213",
+   "itemHi": "0x02",
+   "itemLo": "0x13",
+   "category": "SCOPE",
+   "subpath": null,
+   "name": "Scope edge 4: 26.00-30.00 MHz",
+   "type": "edges",
+   "range": [
+    26000,
+    30000
+   ],
+   "options": null,
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 165,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings (edge 4)."
+  },
+  {
+   "item": "0214",
+   "itemHi": "0x02",
+   "itemLo": "0x14",
+   "category": "SCOPE",
+   "subpath": null,
+   "name": "Scope edge 4: 30.00-45.00 MHz",
+   "type": "edges",
+   "range": [
+    30000,
+    45000
+   ],
+   "options": null,
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 165,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings (edge 4)."
+  },
+  {
+   "item": "0215",
+   "itemHi": "0x02",
+   "itemLo": "0x15",
+   "category": "SCOPE",
+   "subpath": null,
+   "name": "Scope edge 4: 45.00-60.00 MHz",
+   "type": "edges",
+   "range": [
+    45000,
+    60000
+   ],
+   "options": null,
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 165,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings (edge 4)."
+  },
+  {
+   "item": "0216",
+   "itemHi": "0x02",
+   "itemLo": "0x16",
+   "category": "SCOPE",
+   "subpath": null,
+   "name": "Scope edge 4: 60.00-74.80 MHz",
+   "type": "edges",
+   "range": [
+    60000,
+    74800
+   ],
+   "options": null,
+   "dataRaw": "lower + higher edge, 3 BCD bytes each (kHz)",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 165,
+   "edgeBytes": 3,
+   "note": "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings (edge 4)."
+  },
+  {
+   "item": "0217",
+   "itemHi": "0x02",
+   "itemLo": "0x17",
+   "category": "Connectors",
+   "subpath": null,
+   "name": "PTT Port Function",
+   "type": "enum",
+   "range": [
+    0,
+    1
+   ],
+   "options": {
+    "0": "PTT Input",
+    "1": "PTT Input + SEND Output"
+   },
+   "dataRaw": "00/01",
+   "readOnly": false,
+   "deferred": false,
+   "civPage": 165,
+   "note": "IC-7300 manual 11a p.19-7."
   }
  ]
 }

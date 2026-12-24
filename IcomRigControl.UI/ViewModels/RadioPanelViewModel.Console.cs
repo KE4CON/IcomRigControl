@@ -102,7 +102,20 @@ public partial class RadioPanelViewModel
 
     partial void OnSMeterFractionChanged(double value) => OnPropertyChanged(nameof(NeedleFraction));
     partial void OnTxMeterFractionChanged(double value) => OnPropertyChanged(nameof(NeedleFraction));
-    partial void OnPttActiveChanged(bool value) => OnPropertyChanged(nameof(NeedleFraction));
+    partial void OnPttActiveChanged(bool value)
+    {
+        OnPropertyChanged(nameof(NeedleFraction));
+        OnPropertyChanged(nameof(NeedleCaption));
+    }
+    partial void OnTxMeterNameChanged(string value) => OnPropertyChanged(nameof(NeedleCaption));
+
+    /// One line under the needle saying which scale the needle reads now, and which meter the inner scale is.
+    public string NeedleCaption => NeedleCaptionFor(PttActive, TxMeterName);
+
+    public static string NeedleCaptionFor(bool transmitting, string innerName) =>
+        transmitting
+            ? $"The needle is reading the inner scale ({innerName}) while you transmit."
+            : $"The needle is reading S now. Inner scale: {innerName}, read while you transmit.";
 
     partial void OnSelectedTxMeterChanged(TxMeter value)
     {

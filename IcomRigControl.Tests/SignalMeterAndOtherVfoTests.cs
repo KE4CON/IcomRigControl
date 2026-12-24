@@ -171,4 +171,28 @@ public class NeedleMeterScaleTests
         string vm = File.ReadAllText(Path.Combine(dir.FullName, "IcomRigControl.UI", "ViewModels", "RadioPanelViewModel.Console.cs"));
         Assert.Contains("NeedleFraction => PttActive ? TxMeterFraction : SMeterFraction", vm);
     }
+
+    // Regression (Jim, 2026-12-24): the picked inner scale was drawn faded and small, so clicking
+    // PO / SWR / ALC / Vd / Id looked as if it did nothing. The inner scale is never dimmed, is drawn in the
+    // picked (accent) color, and a caption says in words which scale the needle reads.
+    [Fact]
+    public void PickedScale_IsNeverDimmed_AndTheCaptionSaysWhichScaleIsRead()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "IcomRigControl.slnx"))) dir = dir.Parent;
+        string control = File.ReadAllText(Path.Combine(dir!.FullName, "IcomRigControl.UI", "Views", "NeedleMeterControl.cs"));
+        Assert.Contains("LowerTicks, LowerName, outside: false, faded: false,", control);
+        Assert.DoesNotContain("faded: !LowerActive", control);
+        Assert.Contains("PickedBrush ?? ScaleBrush", control);
+
+        string xaml = File.ReadAllText(Path.Combine(dir.FullName, "IcomRigControl.UI", "Views", "ConsolePanelView.axaml"));
+        Assert.Contains("<Setter Property=\"PickedBrush\" Value=\"{DynamicResource ThemeAccentText}\"/>", xaml);
+        Assert.Contains("{Binding NeedleCaption}", xaml);
+
+        string vm = File.ReadAllText(Path.Combine(dir.FullName, "IcomRigControl.UI", "ViewModels", "RadioPanelViewModel.Console.cs"));
+        Assert.Contains("NeedleCaption => NeedleCaptionFor(PttActive, TxMeterName)", vm);
+        Assert.Contains("OnTxMeterNameChanged(string value) => OnPropertyChanged(nameof(NeedleCaption))", vm);
+        Assert.Contains("The needle is reading S now. Inner scale: {innerName}, read while you transmit.", vm);
+        Assert.Contains("The needle is reading the inner scale ({innerName}) while you transmit.", vm);
+    }
 }

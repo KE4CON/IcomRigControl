@@ -484,7 +484,9 @@ Headline of every entry in the history, in its original order:
   Knobs turn by circling the mouse (Services KnobTurn, relative, short way round, center dead zone).
   Knobs and the main dial are drawn raised (UI KnobShading, shaded from the theme face color). The needle meter has two
   scales: S (outer, read on receive) and the selected TX meter (inner, read while PttActive; RigModel MeterBars.Ticks /
-  ScaleName / Description, marks at the bars' own positions).
+  ScaleName / Description, marks at the bars' own positions). The inner scale is NEVER faded (accent
+  PickedBrush, large name) and NeedleCaption says which scale the needle reads: a faded inner scale looked as if
+  the PO / SWR / ... buttons did nothing (Jim, 2026-12-24).
   SECTIONS (Jim, 2026-12-24, PR #215; a work in progress he will refine): the Console's knobs and switches are
   grouped by job, each section beside its own picture or meter (rule: when you turn a control you can see right
   there what it does). Services `ControlSections` is the ONE table of control label -> section (unlisted -> Radio;

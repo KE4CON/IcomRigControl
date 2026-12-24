@@ -541,7 +541,7 @@ Each is stated in full in its BUILD_HISTORY.md entry; this list exists so none i
 - PSK31: real off-air signals.
 - Full-control pass group 1 (2026-12-21): every new control on each radio (TX width, AGC time, Radio TS, XFC,
   BUSY/TONE/OVF, 705 duplex offset, split offsets, MK2 APF/IP+/TX inhibit/RX ANT). IC-7300: whether it answers
-  15 05 / 15 07 (Hamlib says yes, community), and its FM split offset format (manual 19-10, not yet read).
+  15 05 / 15 07 (Hamlib says yes, community). Its FM split offset format was read on manual 11a p.19-10 (2026-12-24).
 - Full-control pass group 2 (2026-12-23): the radio's own scope settings (27 17 / 1A / 1B / 1C / 1D, MK2 27 20 and
   27 14 SCROLL-C/F) on each radio. 27 1B and the scroll modes are left off the original IC-7300 until confirmed.
 - Full-control pass group 3 (2026-12-24): memory write / M→VFO / clear, go to channel, P1/P2, 705 groups, every scan
@@ -552,6 +552,8 @@ Each is stated in full in its BUILD_HISTORY.md entry; this list exists so none i
   MK2; the new key settings; and that VOX delay and the other two-digit Radio Menu values read and write right after the BCD fix.
 - Full-control pass group 7b (2026-12-24): IC-705 Radio Menu items 0239-0362 come from the v1 reference (2020-07-21), not 4b;
   re-check them against 4b and the real IC-705. The color items (705, MK2) and the expanded pick-lists on each radio.
+- IC-7300 Radio Menu from manual 11a (2026-12-24): every newly typed item on the real IC-7300, and whether its firmware
+  answers items 0200-0217 (11a adds them; older firmware may not). Band-scope fixed edges ("edges") on each radio.
 - Full-control pass group 6 (2026-12-24): the IC-705's DSQL/CSQL (16 5B), tone squelch type (16 5D), CSQL code (1B 07),
   Share Pictures (1A 0A) and DV Set items (22 02-05) on the real IC-705; what 24 00 00 "TX output power setting" does.
 - Full-control pass group 5 (2026-12-24): TX band edges (1E 00-03) on each radio: that the counts are one BCD byte,

@@ -51,3 +51,13 @@ fills every code in an enum's range. The **MK2 raw files were not regenerated**:
 "1A* 05" prefix changes (the typing step strips it), except that the "Fixed Edges" heading would regroup items
 0152-0170 under SCOPE; leave them until the MK2 catalog is next rebuilt from its PDF. `postprocess_7300.py` takes
 only IC-705 items up to 0238 as its reference, so the IC-7300 categories are unchanged.
+
+## IC-7300 from manual 11a, and scope edges (2026-12-24)
+The IC-7300 catalog is now built from the newer full manual **11a** (`IC-7300_ENG_IM_Advanced_11a_web.pdf`, from
+icomeurope.com, PDF pages 161-165). 11a prints each item number in its own column, so both extractors gained a
+`code7300` format (the 1A 05 block runs from the "05" sub command to the next sub command). Every active item typed
+the same as from 12b except 0157; 11a adds items 0200-0217. `allow` = 0024, 0078, 0155 (checked on the page).
+
+Format pages typed in `type_catalog.py`: split offset (p.19-10), colors (p.19-9), key settings (p.19-12), and the new
+**edges** type for the band-scope fixed edges (p.19-9; MK2 ref p.22; IC-705 ref p.20 with four bytes per edge).
+The typing step also reads "00 or 01" as a toggle and "0001 to 9999" as a level starting at 1.

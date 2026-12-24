@@ -87,9 +87,51 @@ CORRECTIONS = {
    _note="IC-705 CI-V ref p.20 Remote MIC Key table (rendered page + text dump agree). Code 24 T-CALL is European version only.")
     for c in ("0074", "0075", "0076", "0077")},
 }
+# ── IC-7300 (manual 11a, 2026-12-24): items its command table sends to a format page (19-9, 19-10, 19-12),
+# each read off the rendered page and both extractors' text.
+IC7300_MIC_KEYS = {str(i): v for i, v in enumerate([
+    "(No function)", "UP", "DOWN", "UP (VFO: kHz)", "DOWN (VFO: kHz)", "XFC", "VFO/MEMO", "BAND UP", "BAND DOWN",
+    "BAND DOWN (as printed)", "MODE", "Voice/Keyer/RTTY Memory 1", "Voice/Keyer/RTTY Memory 2", "Voice/Keyer/RTTY Memory 3",
+    "Voice/Keyer/RTTY Memory 4", "TS", "MPAD", "SPLIT", "A/B", "TUNER"])}
+_VKR = ["Voice/Keyer/RTTY Memory %d" % n for n in (1, 2, 3, 4)]
+# Band-scope edges (p.19-9): six bytes, lower then higher edge, each three BCD bytes (1 kHz|0, 100 kHz|10 kHz,
+# 10 MHz|1 MHz); the bands come from each row's own name ("for 0.03 to 1.60 MHz band").
+_BANDS_7300 = [(30, 1600), (1600, 2000), (2000, 6000), (6000, 8000), (8000, 11000), (11000, 15000), (15000, 20000),
+               (20000, 22000), (22000, 26000), (26000, 30000), (30000, 45000), (45000, 60000), (60000, 74800)]
+def _edge(model, lo, hi, n, nbytes, note):
+    return dict(type="edges", deferred=False, range=[lo, hi], edgeBytes=nbytes, name=f"Scope edge {n}: {lo/1000:.2f}-{hi/1000:.2f} MHz",
+                dataRaw=f"lower + higher edge, {nbytes} BCD bytes each (kHz)", _note=note)
+CORRECTIONS.update({
+ ("IC7300", "0031"): dict(name="FM split offset (HF)", _note="IC-7300 manual 11a p.19-10 Offset frequency settings."),
+ ("IC7300", "0032"): dict(name="FM split offset (50 MHz)", _note="IC-7300 manual 11a p.19-10 Offset frequency settings."),
+ ("IC7300", "0198"): dict(type="enum", range=[0, 5], deferred=False, dataRaw="00 ~ 05", name="[VOX/BK-IN] key",
+   options={str(i): v for i, v in enumerate(["VOX/BK-IN", "PRESET"] + _VKR)}, _note="IC-7300 manual 11a p.19-12 [VOX/BK-IN] setting."),
+ ("IC7300", "0199"): dict(type="enum", range=[0, 5], deferred=False, dataRaw="00 ~ 05", name="[AUTOTUNE] key",
+   options={str(i): v for i, v in enumerate(["AUTOTUNE", "PRESET"] + _VKR)}, _note="IC-7300 manual 11a p.19-12 [AUTOTUNE] setting."),
+ **{("IC7300", c): dict(type="enum", range=[0, 6], deferred=False, dataRaw="00 ~ 06", name=nm,
+   options={str(i): v for i, v in enumerate(["M-CH UP", "M-CH DOWN", "PRESET"] + _VKR)}, _note="IC-7300 manual 11a p.19-12 [up]/[down] setting.")
+    for c, nm in (("0200", "[\u25b2] key"), ("0201", "[\u25bc] key"))},
+ **{("IC7300", c): dict(type="enum", range=[0, 19], deferred=False, dataRaw="00 ~ 19", name=nm, options=IC7300_MIC_KEYS,
+   _note="IC-7300 manual 11a p.19-12 MIC Key Customize setting. The table prints BAND DOWN for both 08 and 09.")
+    for c, nm in (("0202", "MIC [UP] key"), ("0203", "MIC [DN] key"))},
+ ("IC7300", "0217"): dict(type="enum", range=[0, 1], deferred=False, dataRaw="00/01", name="PTT Port Function",
+   options={"0": "PTT Input", "1": "PTT Input + SEND Output"}, _note="IC-7300 manual 11a p.19-7."),
+ **{("IC7300", f"{112 + 3*b + e:04d}"): _edge("IC7300", *_BANDS_7300[b], e + 1, 3,
+     "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings." + (" The table prints \"edge 2\" for 0144; it is the band's third edge." if 112 + 3*b + e == 144 else ""))
+    for b in range(13) for e in range(3)},
+ **{("IC7300", f"{204 + b:04d}"): _edge("IC7300", *_BANDS_7300[b], 4, 3, "IC-7300 manual 11a p.19-9 Bandscope edge frequency settings (edge 4).")
+    for b in range(13)},
+})
+# IC-7300MK2 0152-0203: the same 13 bands as the IC-7300, four edges each (MK2 CI-V ref pp.11-12: the band
+# sub-headers on the rendered pages and in the text dump agree; format p.22, three bytes per edge).
+CORRECTIONS.update({("IC7300MK2", f"{152 + 4*b + e:04d}"): dict(
+    _edge("IC7300MK2", *_BANDS_7300[b], e + 1, 3, "MK2 CI-V ref pp.11-12 (band) and p.22 Bandscope edge frequency settings."),
+    category="SCOPE", subpath="Fixed Edges") for b in range(13) for e in range(4)})
+_COLOR_NOTE["IC7300"] = "IC-7300 manual 11a p.19-9 Color settings: R, G, B, each 2-byte BCD 0000-0255."
 # Color items are merged in last, so an item that also has a name or category correction keeps both.
 for _m, _codes in (("IC705", ("0180", "0181", "0182", "0240", "0242", "0258", "0262", "0263")),
-                   ("IC7300MK2", ("0144", "0145", "0146", "0205", "0207", "0229", "0233", "0234", "0249", "0250", "0251", "0252"))):
+                   ("IC7300MK2", ("0144", "0145", "0146", "0205", "0207", "0229", "0233", "0234", "0249", "0250", "0251", "0252")),
+                   ("IC7300", ("0104", "0105", "0106", "0152", "0154", "0167", "0171", "0172"))):
     for _c in _codes:
         _prev = CORRECTIONS.get((_m, _c), {})
         _note = " ".join(x for x in (_prev.get("_note"), _COLOR_NOTE[_m]) if x)
@@ -180,7 +222,7 @@ def classify(code, cat, text, modefield=None):
         if pm: mode=pm.group(1)
     rxtx=("RX" if re.search(r"\bRX\b",head) else ("TX" if re.search(r"\bTX\b",head) else None))
     # data token
-    dm=re.search(r"(See p\.?\s*\d+\.?|0000\s*~\s*\d{4}|\d\d\s*~\s*\d\d|\d\d\s*/\s*\d\d)", t)
+    dm=re.search(r"(See p\.?\s*\d+\.?|000[01]\s*~\s*\d{4}|\d\d\s*~\s*\d\d|\d\d\s*(?:/|or)\s*\d\d)", t)
     d["dataRaw"]=clean(dm.group(1)) if dm else ""
     # core phrase after the last "Send/read"/"Sets or reads"
     core=re.split(r"(?i)send/read|sets or reads|reads", t)[-1]
@@ -210,17 +252,17 @@ def classify(code, cat, text, modefield=None):
         setting="Treble" if "treble" in tl else ("Bass" if "bass" in tl else clean(core))
     elif re.match(r"\s*0000\s*~\s*0255\b", t):
         d.update(type="level", range=[0,255]); setting=clean(core)
-    elif re.match(r"\s*\d\d\s*/\s*\d\d\b", t) and "~" not in d["dataRaw"]:
+    elif re.match(r"\s*\d\d\s*(?:/|or)\s*\d\d\b", t) and "~" not in d["dataRaw"]:   # "00 or 01": IC-7300 manual 11a
         d.update(type="toggle", options=opts_from(t) or {"0":"OFF","1":"ON"}); setting=clean(core)
     elif re.match(r"\s*\d\d\s*~\s*\d\d\b", t):
         o=opts_from(t, d["dataRaw"]); hi=re.match(r"\s*\d\d\s*~\s*(\d\d)",t)
         d.update(type="enum", range=[0,int(hi.group(1))] if hi else None, options=o); setting=clean(core)
-    elif re.match(r"\s*0000\s*~\s*\d{4}\b", t):
-        hi=re.match(r"\s*0000\s*~\s*(\d{4})",t); d.update(type="level", range=[0,int(hi.group(1))]); setting=clean(core)
-    elif re.search(r"split offset", tl) and MODEL in ("IC705", "IC7300MK2"):
+    elif re.match(r"\s*000[01]\s*~\s*\d{4}\b", t):   # "0001 to 9999" (IC-7300 manual 11a, 0157) starts at 1
+        hi=re.match(r"\s*(000[01])\s*~\s*(\d{4})",t); d.update(type="level", range=[int(hi.group(1)),int(hi.group(2))]); setting=clean(core)
+    elif re.search(r"split offset", tl):
         # Signed split offset: 4-byte field (1 kHz|0, 100 kHz|10 kHz, 0|1 MHz, direction),
-        # grounded on the IC-705 ref p.19 and MK2 ref p.20 diagrams (BcdCodec.EncodeSplitOffsetKhz).
-        # The IC-7300's own format page (FM 19-10) has not been read yet, so it stays deferred.
+        # grounded on the IC-705 ref p.19, MK2 ref p.20 and IC-7300 manual 11a p.19-10 diagrams
+        # (BcdCodec.EncodeSplitOffsetKhz); the three agree.
         d.update(type="offset", range=[-9999, 9999]); setting=clean(core)
     elif re.search(r"See p\.?\s*\d", t):
         d.update(type="deferred", deferred=True); setting=clean(core)
@@ -254,6 +296,13 @@ for r in raw:
     text=(r.get("data","")+" "+r.get("desc","")) if "desc" in r else r.get("text","")
     it=classify(r["code"], cat, text, r.get("mode"))
     it["civPage"]=r.get("page")
+    # IC-705 band-scope edges 0188-0238: each row names its band and edge ("FIX Edges > 6.00 - 8.00 > ... No.2");
+    # format IC-705 CI-V ref p.20 (v1), four bytes per edge. Both extractors carry the same band text.
+    em = re.search(r"FIX Edges > (\d+)[.-](\d\d) - (\d+)[.-](\d\d) >.*?No[.-](\d)", text) if MODEL == "IC705" else None
+    if em:
+        lo, hi = int(em.group(1)) * 1000 + int(em.group(2)) * 10, int(em.group(3)) * 1000 + int(em.group(4)) * 10
+        it.update({k: v for k, v in _edge(MODEL, lo, hi, int(em.group(5)), 4, "").items() if not k.startswith("_")})
+        it["note"] = "IC-705 CI-V ref: band and edge from the row; format p.20 Bandscope edge frequency settings (4 bytes per edge)."
     corr=CORRECTIONS.get((MODEL, r["code"]))
     if corr:
         for k,v in corr.items():

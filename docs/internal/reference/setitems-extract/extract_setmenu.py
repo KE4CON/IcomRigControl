@@ -16,16 +16,18 @@ LONE_HEADERS = {"VOICE", "VOX", "CD", "GPS Position", "NB", "GPS"}
 # A code cell can carry a footnote mark ("0339*6"); the mark is not part of the item number.
 FOOTNOTE = re.compile(r"\*\d*$")
 MODES = {"SSB","AM","FM","CW","RTTY","DV","WFM","SSB-D","PSK"}
-DATA_RE = re.compile(r"See p\.|p\.\s*\d|~|\bto\b|^\d\d/\d\d$|0000")
+DATA_RE = re.compile(r"See p\.|p\.\s*\d|~|\bto\b|^\d\d/\d\d$|^\d\d or \d\d$|0000")  # "00 or 01": IC-7300 manual 11a (0035, 0049, 0059)
 def is_header(cells, joined):
     return (">" in joined and "Send" not in joined and "Sets" not in joined
             and not any(CODE4.fullmatch(c) for c in cells))
 rows = []
+in05 = False   # code7300: inside the 1A 05 block (sub command column = "05" until the next sub command)
 with pdfplumber.open(pdf) as doc:
     for pno in range(P0, P1 + 1):
         page = doc.pages[pno - 1]; w = page.width
         for bbox in [(0, 0, w/2 + 4, page.height), (w/2 - 4, 0, w, page.height)]:
             cat = ""; modectx = None
+            if FMT == "code7300": cat = "SET" if in05 else ""
             for tbl in page.crop(bbox).extract_tables():
                 for r in tbl:
                     cells = [norm(c) for c in r]; ne = [c for c in cells if c]
@@ -39,7 +41,16 @@ with pdfplumber.open(pdf) as doc:
                     if len(ne) == 1 and ne[0] in MODES:   # lone mode sub-header (MK2 byte format)
                         modectx = ne[0]; continue
                     code = None
-                    if FMT == "code4":
+                    if FMT == "code7300":
+                        # IC-7300 full manual 11a: Cmd | Sub cmd | item | Data | Description; the item
+                        # number is its own 4-digit cell; the 1A 05 block runs until the next sub command.
+                        if len(cells) > 2 and cells[1]:
+                            in05 = cells[1] == "05" and (cells[0] in ("", "1A", "1A*") or in05)
+                        if in05 and len(cells) > 2 and CODE4.fullmatch(cells[2]):
+                            code = cells[2]; cat = "SET"
+                        else:
+                            continue
+                    elif FMT == "code4":
                         code = next((c for c in cells if CODE4.fullmatch(c)), None)
                     elif FMT == "bytes7300":
                         # full-manual: code = first byte-pair with hi in {00,01} (the 1A05 range)

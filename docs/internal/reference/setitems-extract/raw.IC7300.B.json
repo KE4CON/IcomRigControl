@@ -143,7 +143,7 @@
   "code": "0021",
   "cat": "SET",
   "mode": null,
-  "text": "00 00 to Send/read beep gain 02 55 (00 00=min. to 02 55=max.)",
+  "text": "0000 to Send/read beep gain 0255 (0000=min. to 0255=max.)",
   "page": 162
  },
  {
@@ -297,7 +297,7 @@
   "code": "0043",
   "cat": "SET",
   "mode": null,
-  "text": "00 00 to Send/read speech level 02 55 (00 00=0% to 02 55=100%)",
+  "text": "0000 to Send/read speech level 0255 (0000=0% to 0255=100%)",
   "page": 162
  },
  {
@@ -402,7 +402,7 @@
   "code": "0058",
   "cat": "SET",
   "mode": null,
-  "text": "00 00 to Send/read reference frequency 02 55 (00 00=0%,02 55=100%)",
+  "text": "0000 to Send/read reference frequency 0255 (0000=0%,0255=100%)",
   "page": 162
  },
  {
@@ -416,7 +416,7 @@
   "code": "0060",
   "cat": "SET",
   "mode": null,
-  "text": "00 00 to Send/read AF output level to ACC/USB 02 55 (00 00=0% to 02 55=100%)",
+  "text": "0000 to Send/read AF output level to ACC/USB 0255 (0000=0% to 0255=100%)",
   "page": 162
  },
  {
@@ -437,21 +437,21 @@
   "code": "0063",
   "cat": "SET",
   "mode": null,
-  "text": "00 00 to Send/read IF signal output level to ACC/USB 02 55 (00 00=0%, 02 55=100%)",
+  "text": "0000 to Send/read IF signal output level to ACC/USB 0255 (0000=0%, 0255=100%)",
   "page": 163
  },
  {
   "code": "0064",
   "cat": "SET",
   "mode": null,
-  "text": "00 00 to Send/read MOD input level from ACC 02 55 (00 00=0% to 02 55=100%)",
+  "text": "0000 to Send/read MOD input level from ACC 0255 (0000=0% to 0255=100%)",
   "page": 163
  },
  {
   "code": "0065",
   "cat": "SET",
   "mode": null,
-  "text": "00 00 to Send/read MOD input level from USB 02 55 (00 00=0% to 02 55=100%)",
+  "text": "0000 to Send/read MOD input level from USB 0255 (0000=0% to 0255=100%)",
   "page": 163
  },
  {
@@ -500,7 +500,7 @@
   "code": "0072",
   "cat": "SET",
   "mode": null,
-  "text": "00 00 to Send/read the transceive CI-V Address for 02 23 USB to REMOTE in hexadecimal code (00 00=00h to 02 23=DFh)",
+  "text": "0000 to Send/read the transceive CI-V Address for 0223 USB to REMOTE in hexadecimal code (0000=00h to 0223=DFh)",
   "page": 163
  },
  {
@@ -563,7 +563,7 @@
   "code": "0081",
   "cat": "SET",
   "mode": null,
-  "text": "00 00 to Send/read LCD unit backlight brightness 02 55 (00 00=0% to 02 55=100%)",
+  "text": "0000 to Send/read LCD unit backlight brightness 0255 (0000=0% to 0255=100%)",
   "page": 163
  },
  {
@@ -654,14 +654,14 @@
   "code": "0094",
   "cat": "SET",
   "mode": null,
-  "text": "20 00 01 Send/read date setting",
+  "text": "20000101 Send/read date setting to ( 20000101=2000/01/01 to 20991231 20991231=2099/12/31)",
   "page": 163
  },
  {
   "code": "0095",
   "cat": "SET",
   "mode": null,
-  "text": "00 00 to Send/read time setting 23 59 (00 00=00:00 to 23 59=23:59)",
+  "text": "0000 to Send/read time setting 2359 (0000=00:00 to 2359=23:59)",
   "page": 163
  },
  {
@@ -1095,14 +1095,14 @@
   "code": "0157",
   "cat": "SET",
   "mode": null,
-  "text": "00 01 to Send/read present number 99 99 (00 01=1 to 99 99=9999)",
+  "text": "0001 to Send/read present number 9999 (0001=1 to 9999=9999)",
   "page": 164
  },
  {
   "code": "0158",
   "cat": "SET",
   "mode": null,
-  "text": "00 00 to Send/read CW side tone gain 02 55 (00 00=0% to 02 55=100%)",
+  "text": "0000 to Send/read CW side tone gain 0255 (0000=0% to 0255=100%)",
   "page": 164
  },
  {
@@ -1326,7 +1326,7 @@
   "code": "0190",
   "cat": "SET",
   "mode": null,
-  "text": "00 00 to Send/read NB width (00 00=1 to 02 55=100) 02 55",
+  "text": "0000 to Send/read NB width (0000=1 to 0255=100) 0255",
   "page": 164
  },
  {
@@ -1361,7 +1361,7 @@
   "code": "0195",
   "cat": "SET",
   "mode": null,
-  "text": "00 00 to Send/read the Transmit voice level for the 02 55 VOICE TX function (00 00=0% to 02 55=100%)",
+  "text": "0000 to Send/read the Transmit voice level for the 0255 VOICE TX function (0000=0% to 0255=100%)",
   "page": 165
  },
  {
@@ -1389,7 +1389,133 @@
   "code": "0199",
   "cat": "SET",
   "mode": null,
-  "text": "p. 19-12 Send/read the Front key customize [AUTOTUNE] setting 02 00 p. 19-12 Send/read the Front key customize [▲] setting 02 01 p. 19-12 Send/read the Front key customize [▼] setting 02 02 p. 19-12 Send/read the MIC key customize [UP] setting 02 03 p. 19-12 Send/read the MIC key customize [DOWN] setting 02 04 p. 19-9 Send/read scope edge 4 frequencies for 0.03 - 1.60 MHz 02 05 p. 19-9 Send/read scope edge 4 frequencies for 1.60 - 2.00 MHz 02 06 p. 19-9 Send/read scope edge 4 frequencies for 2.00 - 6.00 MHz 02 07 p. 19-9 Send/read scope edge 4 frequencies for 6.00 - 8.00 MHz 02 08 p. 19-9 Send/read scope edge 4 frequencies for 8.00 - 11.00 MHz 02 09 p. 19-9 Send/read scope edge 4 frequencies for 11.00 - 15.00 MHz 02 10 p. 19-9 Send/read scope edge 4 frequencies for 15.00 - 20.00 MHz 02 11 p. 19-9 Send/read scope edge 4 frequencies for 20.00 - 22.00 MHz 02 12 p. 19-9 Send/read scope edge 4 frequencies for 22.00 - 26.00 MHz 02 13 p. 19-9 Send/read scope edge 4 frequencies for 26.00 - 30.00 MHz 02 14 p. 19-9 Send/read scope edge 4 frequencies for 30.00 - 45.00 MHz 02 15 p. 19-9 Send/read scope edge 4 frequencies for 45.00 - 60.00 MHz 02 16 p. 19-9 Send/read scope edge 4 frequencies for 60.00 - 74.80 MHz 02 17 00/01 Send/read PTT Port Function setting 00=PTT Input 01=PTT Input + SEND Output 06 p. 19-10 Send/read DATA mode setting 07 00/01 Send/read IP+ function setting (00=OFF, 01=ON) 1B* 00 p. 19-13 Send/read repeater tone frequency 01 p. 19-13 Set/read TSQL tone frequency",
+  "text": "p. 19-12 Send/read the Front key customize [AUTOTUNE] setting",
+  "page": 165
+ },
+ {
+  "code": "0200",
+  "cat": "SET",
+  "mode": null,
+  "text": "p. 19-12 Send/read the Front key customize [▲] setting",
+  "page": 165
+ },
+ {
+  "code": "0201",
+  "cat": "SET",
+  "mode": null,
+  "text": "p. 19-12 Send/read the Front key customize [▼] setting",
+  "page": 165
+ },
+ {
+  "code": "0202",
+  "cat": "SET",
+  "mode": null,
+  "text": "p. 19-12 Send/read the MIC key customize [UP] setting",
+  "page": 165
+ },
+ {
+  "code": "0203",
+  "cat": "SET",
+  "mode": null,
+  "text": "p. 19-12 Send/read the MIC key customize [DOWN] setting",
+  "page": 165
+ },
+ {
+  "code": "0204",
+  "cat": "SET",
+  "mode": null,
+  "text": "p. 19-9 Send/read scope edge 4 frequencies for 0.03 - 1.60 MHz",
+  "page": 165
+ },
+ {
+  "code": "0205",
+  "cat": "SET",
+  "mode": null,
+  "text": "p. 19-9 Send/read scope edge 4 frequencies for 1.60 - 2.00 MHz",
+  "page": 165
+ },
+ {
+  "code": "0206",
+  "cat": "SET",
+  "mode": null,
+  "text": "p. 19-9 Send/read scope edge 4 frequencies for 2.00 - 6.00 MHz",
+  "page": 165
+ },
+ {
+  "code": "0207",
+  "cat": "SET",
+  "mode": null,
+  "text": "p. 19-9 Send/read scope edge 4 frequencies for 6.00 - 8.00 MHz",
+  "page": 165
+ },
+ {
+  "code": "0208",
+  "cat": "SET",
+  "mode": null,
+  "text": "p. 19-9 Send/read scope edge 4 frequencies for 8.00 - 11.00 MHz",
+  "page": 165
+ },
+ {
+  "code": "0209",
+  "cat": "SET",
+  "mode": null,
+  "text": "p. 19-9 Send/read scope edge 4 frequencies for 11.00 - 15.00 MHz",
+  "page": 165
+ },
+ {
+  "code": "0210",
+  "cat": "SET",
+  "mode": null,
+  "text": "p. 19-9 Send/read scope edge 4 frequencies for 15.00 - 20.00 MHz",
+  "page": 165
+ },
+ {
+  "code": "0211",
+  "cat": "SET",
+  "mode": null,
+  "text": "p. 19-9 Send/read scope edge 4 frequencies for 20.00 - 22.00 MHz",
+  "page": 165
+ },
+ {
+  "code": "0212",
+  "cat": "SET",
+  "mode": null,
+  "text": "p. 19-9 Send/read scope edge 4 frequencies for 22.00 - 26.00 MHz",
+  "page": 165
+ },
+ {
+  "code": "0213",
+  "cat": "SET",
+  "mode": null,
+  "text": "p. 19-9 Send/read scope edge 4 frequencies for 26.00 - 30.00 MHz",
+  "page": 165
+ },
+ {
+  "code": "0214",
+  "cat": "SET",
+  "mode": null,
+  "text": "p. 19-9 Send/read scope edge 4 frequencies for 30.00 - 45.00 MHz",
+  "page": 165
+ },
+ {
+  "code": "0215",
+  "cat": "SET",
+  "mode": null,
+  "text": "p. 19-9 Send/read scope edge 4 frequencies for 45.00 - 60.00 MHz",
+  "page": 165
+ },
+ {
+  "code": "0216",
+  "cat": "SET",
+  "mode": null,
+  "text": "p. 19-9 Send/read scope edge 4 frequencies for 60.00 - 74.80 MHz",
+  "page": 165
+ },
+ {
+  "code": "0217",
+  "cat": "SET",
+  "mode": null,
+  "text": "00/01 Send/read PTT Port Function setting 00=PTT Input 01=PTT Input + SEND Output",
   "page": 165
  }
 ]

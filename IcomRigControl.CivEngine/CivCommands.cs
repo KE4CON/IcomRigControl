@@ -45,6 +45,16 @@ public static class CivCommands
     public const byte UnselVfoMode   = 0x26;
     public const byte ScopeControl   = 0x27;
     public const byte ScopeFixedEdgesSub = 0x1E; // 27 1E: Scope Fixed-edge frequency settings
+    // Command 27 scope settings (full-control pass, group 2). IC-705 CI-V reference p.15-16 and
+    // IC-7300MK2 CI-V reference p.5 and p.25. 17 / 1A / 1D carry two bytes: a fixed 00 (main
+    // scope) and the value. 1B / 1C / 20 carry one byte.
+    public const byte ScopeHoldSub        = 0x17; // 00 00=OFF, 00 01=ON
+    public const byte ScopeSweepSpeedSub  = 0x1A; // 00 00=FAST, 00 01=MID, 00 02=SLOW
+    public const byte ScopeDuringTxSub    = 0x1B; // 00=OFF, 01=ON (705, MK2)
+    public const byte ScopeCenterTypeSub  = 0x1C; // 00=Filter center, 01=Carrier point, 02=Carrier point (abs. freq.)
+    public const byte ScopeVbwSub         = 0x1D; // 00 00=Narrow, 00 01=Wide
+    public const byte ScopeMarkerPositionSub = 0x20; // 00=Filter center, 01=Carrier point (MK2 only)
+    public const byte ScopeMainFixed      = 0x00; // the fixed leading byte of the two-byte settings
     public const byte VoiceTxMemory  = 0x28;
     public const byte VfoA           = 0x00;
     public const byte VfoB           = 0x01;

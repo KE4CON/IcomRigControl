@@ -515,7 +515,7 @@ The panel at the top right holds a large tuning knob.
 
 ## The Scope and the Transmit Column
 
-The scope and waterfall work exactly as in the Classic layout: click a signal to tune to it, and see the Spectrum Scope chapter for the details. The buttons above the scope are the same too: **Center** or **Fixed** mode, the span box, the **REF** (reference level) slider, **Peak hold** and its **Reset**, **Persist**, **Markers** and **Clear**. The trace background color and the Fixed-mode edge frequencies are under **More controls**.
+The scope and waterfall work exactly as in the Classic layout: click a signal to tune to it, and see the Spectrum Scope chapter for the details. The buttons above the scope are the same too: **Center** or **Fixed** mode, the span box, the **REF** (reference level) slider, **Peak hold** and its **Reset**, **Persist**, **Markers** and **Clear**. After the word **RADIO** come the radio's own scope settings (**Radio hold**, **Speed**, **Center type**, **VBW**, and **Scope in TX** and **Marker** where your radio has them), and on the IC-7300MK2 a **Scroll** button sits beside the mode button. The trace background color and the Fixed-mode edge frequencies are under **More controls**.
 
 The column on the right of the scope gathers the transmit controls:
 
@@ -940,6 +940,24 @@ In Fixed mode an extra little group of controls appears in the scope strip, labe
 You don't pick a 'band' — IcomRigControl works out which band segment your low edge falls in and sends the right code automatically. If you type a frequency the scope can't show on your radio (for example above 74.8 MHz on an IC-7300 or IC-7300MK2, which are HF/6 m only — the IC-705 also covers the 2 m and 70 cm segments), the program tells you it's out of range and sends nothing, rather than guessing.
 
 > **Fixed-edge frequencies are byte-correct, pending a real-radio check.** — The edge-setting command is built straight from Icom's published command list and verified against the reference, but — like the other less-common controls — it hasn't yet been confirmed against a real radio over the air. If a set edge doesn't take, set the edges once on the radio's own Fixed Edges menu as a fallback.
+
+
+### The radio's own scope settings
+
+At the right end of the strip, after the word **Radio**, are buttons for settings that live in the radio itself, the same ones as in the radio's own scope menu. Each button shows its current setting; click it to step to the next choice. The radio changes at once, and if you change one of these on the radio, the button follows it.
+
+| Button | What it does on the radio |
+| --- | --- |
+| **Radio hold** | **ON** freezes the radio's scope picture; **OFF** lets it run again. This is the radio's own HOLD key, so while it is on the program's scope and waterfall stop moving too. |
+| **Speed** | How fast the radio sweeps the scope: **FAST**, **MID** or **SLOW**. Slower sweeps give a steadier picture. |
+| **Center type** | Where the middle of the scope sits in Center mode: on the receive filter's center (**Filter**), on the carrier point (**Carrier**), or on the carrier point with the absolute frequency (**Carrier (abs)**). |
+| **VBW** | The video bandwidth: **NAR** (narrow) smooths the trace, **WIDE** shows more of its fine detail. |
+| **Scope in TX** | Whether the radio keeps showing the scope while you transmit (**ON**) or not (**OFF**). IC-705 and IC-7300MK2. |
+| **Marker** | Where the radio puts its marker in Fixed and scroll modes: on the filter center (**Filter**) or the carrier point (**Carrier**). IC-7300MK2 only. |
+
+On the IC-7300MK2 a **Scroll** button sits beside the Mode button. Turn it on for the radio's scroll modes: in Center mode that is **SCROLL-C**, and in Fixed mode it is **SCROLL-F**. Turn it off to go back to plain Center or Fixed.
+
+> **Which radio has which button.** — Only the buttons your radio has are shown. **Scope in TX** is listed in Icom's command references for the IC-705 and IC-7300MK2 but has not been confirmed for the original IC-7300, so it is left off there for now. None of these buttons has been tried on a real radio yet; if one doesn't seem to change anything, set it on the radio's own scope menu instead.
 
 > **The controls stay in step with the radio.** — If you change the span, reference level, or Center/Fixed mode on the radio's own front panel instead of in the program, IcomRigControl notices within about a second and updates the Span box, the Ref slider, and the Mode button to match — so the program and the radio never disagree. (These controls are built straight from Icom's published command list; the less-common ones are confirmed correct on paper and awaiting a final check against a real radio, the same honesty note that applies to the other radio controls.)
 

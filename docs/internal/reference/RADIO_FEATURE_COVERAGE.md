@@ -260,7 +260,7 @@ build order (findings ledger, 2026-12-21):
 | Group | Commands | Radios | Status |
 | --- | --- | --- | --- |
 | 1 Everyday RX/TX | 16 58 SSB TX bandwidth; 1A 04 AGC time constant; 10 tuning step; 0C/0D duplex offset (705); split offset 1A 05 0046 (705) / 0034-0035 (MK2); 1C 02 XFC; 15 01 / 15 05 / 15 07 squelch + OVF lights; 16 32 + 14 05 APF, 16 65 IP+, 16 66 TX inhibit, 12 00 RX ANT (MK2) | all / as noted | DONE 2026-12-21 (7300 FM split offset still deferred: format page not read) |
-| 2 Scope extras | 27 17 hold, 27 1A sweep speed, 27 1C center type, 27 1D VBW; MK2: 27 14 SCROLL-C/F, 27 20 marker position | all / MK2 | GAP |
+| 2 Scope extras | 27 17 hold, 27 1A sweep speed, 27 1B scope during TX, 27 1C center type, 27 1D VBW; MK2: 27 14 SCROLL-C/F, 27 20 marker position | all / MK2 | DONE 2026-12-23 (27 1B left off the IC-7300: not confirmed in its manual; 7300 scroll modes not confirmed either) |
 | 3 Memory & scan | 09 write, 0A mem→VFO, 0B clear; 08 A0 groups (705); 08 0100/0101 scan edges (MK2); 0E 02/12/13/22/23/24, B0/B1/B2 SEL, D0/D3 resume | all | GAP |
 | 4 Radio keyer memories | 1A 02 M1-M8 read/edit | all | GAP |
 | 5 Band edges | 1E 00-03 TX band edges + user band edges | all | GAP |

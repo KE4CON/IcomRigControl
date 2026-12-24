@@ -513,6 +513,21 @@ public class CivFrameBuilder
     public byte[] ReadScopeFixedEdges(byte range, byte edge) =>
         Build(CivCommands.ScopeControl, CivCommands.ScopeFixedEdgesSub, new[] { range, edge });
 
+    /// True for the scope settings whose data field is two bytes (a fixed 00, then the value):
+    /// hold (27 17), sweep speed (27 1A) and VBW (27 1D). The others (27 1B, 27 1C, 27 20) are one
+    /// byte. IC-705 CI-V reference p.15-16; IC-7300MK2 CI-V reference p.25.
+    public static bool IsTwoByteScopeSetting(byte sub) =>
+        sub is CivCommands.ScopeHoldSub or CivCommands.ScopeSweepSpeedSub or CivCommands.ScopeVbwSub;
+
+    /// Set one of the scope settings (27 17 / 1A / 1B / 1C / 1D / 20).
+    public byte[] SetScopeSetting(byte sub, byte value) =>
+        Build(CivCommands.ScopeControl, sub, IsTwoByteScopeSetting(sub)
+            ? new[] { CivCommands.ScopeMainFixed, value }
+            : new[] { value });
+
+    /// Read one of the scope settings (27 17 / 1A / 1B / 1C / 1D / 20, no data).
+    public byte[] ReadScopeSetting(byte sub) => Build(CivCommands.ScopeControl, sub);
+
     /// Request the current waveform data sweep (command 27h 00h).
     /// The radio replies with a multi-byte payload containing up to 475
     /// signal-level data points for the current span.

@@ -167,12 +167,16 @@ public partial class RadioPanelViewModel : ViewModelBase
             Dispatcher.UIThread.Post(SyncScopeSpanSelection);
         _transceiver.ScopeModeChanged += (_, mode) =>
             Dispatcher.UIThread.Post(() =>
-                SetScopeModeFromRadio(mode is ScopeDisplayMode.Fixed or ScopeDisplayMode.ScrollFixed));
+            {
+                SetScopeModeFromRadio(mode is ScopeDisplayMode.Fixed or ScopeDisplayMode.ScrollFixed);
+                SetScopeScrollFromRadio(mode is ScopeDisplayMode.ScrollCenter or ScopeDisplayMode.ScrollFixed);
+            });
         _transceiver.ScopeRefLevelChanged += (_, db) =>
             Dispatcher.UIThread.Post(() => SetScopeRefLevelFromRadio(db));
 
         BuildControls();
         BuildExtraControls();
+        BuildScopeSettings();
         InitConsole();
         InitFilterWidth();
 
@@ -369,7 +373,7 @@ public partial class RadioPanelViewModel : ViewModelBase
         OnPropertyChanged(nameof(ScopeModeLabel));
         OnPropertyChanged(nameof(ScopeSpanEnabled));
         if (_applyingScopeFromRadio) return;
-        _ = _transceiver.SetScopeModeAsync(value ? ScopeDisplayMode.Fixed : ScopeDisplayMode.Center);
+        _ = _transceiver.SetScopeModeAsync(SelectedScopeMode());
     }
 
     public string ScopeModeLabel => ScopeFixedMode ? "Fixed" : "Center";

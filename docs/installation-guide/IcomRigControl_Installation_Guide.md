@@ -440,7 +440,7 @@ Set this to **`OFF`** (the factory default). When it is ON, the radio repeats ev
 
 ### CI-V Transceive
 
-Set this to **`ON`** (the factory default). With Transceive ON, the radio automatically tells the computer whenever you turn the dial or change mode on the front panel, so the app's display follows what you do at the radio. Turn it OFF only if you have a specific reason.
+Set this to **`ON`** (the factory default). With Transceive ON, the radio automatically tells the computer whenever you turn the dial or change mode on the front panel, so the app's display follows what you do at the radio at once. (With it OFF the app still checks once a second, so it catches up, just not instantly.) Turn it OFF only if you have a specific reason.
 
 
 ### CI-V USB Port (IC-7300 / IC-7300MK2 only)

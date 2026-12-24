@@ -48,6 +48,26 @@ None yet.
 
 ## Sessions
 
+### 2026-12-24 — The program follows the radio (state sync)
+
+Source: the code on main (Jim asked whether changes on the radio show in the program and the other way round); IC-705
+CI-V ref (v1) p.4, IC-7300MK2 CI-V ref p.4 and IC-7300 manual 11a p.19-3, each rendered and read and checked with pdftotext.
+- ☑ Found: only frequency, mode (CI-V Transceive), meters, filter width (on a mode change) and the scope's mode and span
+  followed the radio. Knobs and switches were read once at connect, split never (optimistic), FIL1-3 never, and connect
+  TUNED THE RADIO TO 14.074 MHz. Fixed: Transceiver state sync (TransceiverStateSync.cs): every second 03, 04, 0F, 25 01;
+  the knobs and switches a slice of 10 per second; connect reads 03/04 instead of tuning. Tests: StateSyncTests.
+- ☑ Split read 0F (no data): 00 off / 01 on on all three; the IC-705 also answers 11 DUP- / 12 DUP+. Test:
+  StateSyncTests.Ic705_SplitRead_ReportsDuplexDirection.
+- ☑ A read reply that crosses the program's own change no longer snaps a knob back: values the program sent are held
+  1.5 s (not read, replies ignored). The radio's own 00/01 reports are always taken. Tests:
+  StateSyncTests.LevelReply_RightAfterTheProgramSetIt_IsIgnored_ThenTakenLater, FrequencyReadReply_DuringHold_*,
+  HeldItems_AreNotAskedFor. Two older tests that inject a reply straight after a set now switch the hold off.
+- ☑ FIL1/2/3 now follows the radio (the 04 / 01 reply's filter byte). Test: StateSyncTests.ModeReply_CarriesFilterNumber.
+- ⏸ No radio can be asked which VFO (A/B) is selected (07 is set-only in all three references): SelectedVfo is the
+  program's own choice, Unknown until then. Radio Menu items are still read on open and Refresh only (about 360 items).
+  The data flag (USB-D) is not in the 04 reply and is not followed.
+- ☐ On the radios (TESTING_CHECKLIST): that the extra reads leave the meters and waterfall smooth over USB and the network.
+
 ### 2026-12-24 — IC-7300 Radio Menu from manual 11a; scope edges on all three radios (full-control pass)
 
 Source: IC-7300 full manual 11a (icomeurope.com, IC-7300_ENG_IM_Advanced_11a_web.pdf), command table PDF pp.161-165

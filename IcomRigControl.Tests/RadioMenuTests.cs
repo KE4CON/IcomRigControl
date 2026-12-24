@@ -133,14 +133,30 @@ public class RadioMenuTests
         Assert.Equal(3, RadioMenuCatalog.Decode(d, new byte[] { 0x03 }));
     }
 
+    // Regression (2026-12-24): enum codes of 10 or more are BCD on the wire (VOX delay "00 ~ 20",
+    // CW dot/dash ratio "28 ~ 45"); they used to go out as plain binary (15 ⇒ 0x0F).
+    [Theory]
+    [InlineData(10, 0x10)]
+    [InlineData(15, 0x15)]
+    [InlineData(28, 0x28)]
+    [InlineData(45, 0x45)]
+    [InlineData(60, 0x60)]
+    public void Encode_Decode_Enum_IsBcd_ForTwoDigitCodes(int code, byte wire)
+    {
+        var d = Def("enum", new[] { 0, 60 });
+        Assert.Equal(new[] { wire }, RadioMenuCatalog.Encode(d, code));
+        Assert.Equal(code, RadioMenuCatalog.Decode(d, new[] { wire }));
+    }
+
     [Fact]
     public void Encode_Decode_Signed_MapsMinusFiveToPlusFive()
     {
         var d = Def("signed", new[] { -5, 5 });
         Assert.Equal(new byte[] { 0x00 }, RadioMenuCatalog.Encode(d, -5)); // -5 ⇒ 00
-        Assert.Equal(new byte[] { 0x0A }, RadioMenuCatalog.Encode(d, 5));  // +5 ⇒ 10
+        // Regression (2026-12-24): +5 is BCD 10 = 0x10, not binary 0x0A.
+        Assert.Equal(new byte[] { 0x10 }, RadioMenuCatalog.Encode(d, 5));  // +5 ⇒ BCD 10
         Assert.Equal(-5, RadioMenuCatalog.Decode(d, new byte[] { 0x00 }));
-        Assert.Equal(5, RadioMenuCatalog.Decode(d, new byte[] { 0x0A }));
+        Assert.Equal(5, RadioMenuCatalog.Decode(d, new byte[] { 0x10 }));
         Assert.Equal(0, RadioMenuCatalog.Decode(d, new byte[] { 0x05 }));
     }
 

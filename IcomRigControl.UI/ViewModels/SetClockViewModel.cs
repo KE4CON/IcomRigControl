@@ -38,6 +38,14 @@ public partial class SetClockViewModel : ViewModelBase
 
     public bool IsNtpSelected => SelectedSource == NtpLabel;
 
+    /// The IC-705 and IC-7300MK2 can also fetch internet time themselves, over their own network
+    /// connection (1A 07 / 1A 08). The original IC-7300 has no network, so the row is hidden there.
+    public bool HasRadioNtp => _transceiver.HasRadioNtp;
+
+    /// How long to wait for the radio's own internet-time fetch to finish before giving up asking.
+    private static readonly TimeSpan RadioNtpTimeout = TimeSpan.FromSeconds(30);
+    private static readonly TimeSpan RadioNtpPollInterval = TimeSpan.FromSeconds(2);
+
     public SetClockViewModel(Transceiver transceiver, SettingsService settingsService)
     {
         _transceiver = transceiver;
@@ -117,6 +125,52 @@ public partial class SetClockViewModel : ViewModelBase
         }
         finally
         {
+            IsBusy = false;
+        }
+    }
+
+    /// Ask the radio to fetch the time from its own internet time server (1A 07 01), then read
+    /// its answer (1A 08) every two seconds until it says succeeded or failed, or 30 s pass.
+    [RelayCommand]
+    private async Task RadioFetchInternetTime()
+    {
+        if (IsBusy || !HasRadioNtp) return;
+        if (!_transceiver.IsConnected)
+        {
+            Status = "The radio isn't connected. Connect it first, then try again.";
+            return;
+        }
+
+        IsBusy = true;
+        Status = "Asking the radio to get the time from the internet…";
+        var done = new TaskCompletionSource<RadioNtpResult>(TaskCreationOptions.RunContinuationsAsynchronously);
+        void OnResult(object? sender, RadioNtpResult r)
+        {
+            if (r != RadioNtpResult.Accessing) done.TrySetResult(r);
+        }
+        _transceiver.RadioNtpResultChanged += OnResult;
+        try
+        {
+            await _transceiver.SetRadioNtpAccessAsync(true);
+            var deadline = DateTime.UtcNow + RadioNtpTimeout;
+            while (DateTime.UtcNow < deadline && !done.Task.IsCompleted)
+            {
+                await Task.WhenAny(done.Task, Task.Delay(RadioNtpPollInterval));
+                if (!done.Task.IsCompleted) await _transceiver.ReadRadioNtpResultAsync();
+            }
+            Status = done.Task.IsCompleted
+                ? done.Task.Result == RadioNtpResult.Succeeded
+                    ? "The radio set its clock from the internet."
+                    : "The radio could not reach its internet time server. Check that it is on your network (Ethernet on the IC-7300MK2, Wi-Fi on the IC-705) and that its NTP server is set in its own menu."
+                : "The radio did not say whether it got the time within 30 seconds. Look at its clock, or use \"Set clock now\" instead.";
+        }
+        catch (Exception ex)
+        {
+            Status = $"Could not ask the radio for internet time: {ex.Message}";
+        }
+        finally
+        {
+            _transceiver.RadioNtpResultChanged -= OnResult;
             IsBusy = false;
         }
     }

@@ -4,7 +4,7 @@
  "command": "1A 05",
  "source": "IC7300MK2 CI-V Reference (two-tool extraction + grounded pair tables)",
  "note": "Regenerated 2026-12-10 via two independent PDF extractors (pdfplumber grid + PyMuPDF words) that agree on every item; pair option tables reuse the grounded IC-7300 catalog.",
- "activeCount": 188,
+ "activeCount": 195,
  "totalCount": 267,
  "items": [
   {
@@ -1277,13 +1277,26 @@
    "category": "Function",
    "subpath": "Front Key Customize",
    "name": "[VOX/BK-IN]",
-   "type": "deferred",
-   "range": null,
-   "options": null,
-   "dataRaw": "",
+   "type": "enum",
+   "range": [
+    0,
+    7
+   ],
+   "options": {
+    "0": "VOX/BK-IN",
+    "1": "RX-ANT",
+    "2": "APF",
+    "3": "PRESET",
+    "4": "Voice/Keyer/RTTY Memory 1",
+    "5": "Voice/Keyer/RTTY Memory 2",
+    "6": "Voice/Keyer/RTTY Memory 3",
+    "7": "Voice/Keyer/RTTY Memory 4"
+   },
+   "dataRaw": "00 ~ 07",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 8
+   "deferred": false,
+   "civPage": 8,
+   "note": "MK2 CI-V ref p.21 [VOX/BK-IN] setting table (rendered page + text dump agree)."
   },
   {
    "item": "0058",
@@ -1292,13 +1305,26 @@
    "category": "Function",
    "subpath": "Front Key Customize",
    "name": "[AUTOTUNE]",
-   "type": "deferred",
-   "range": null,
-   "options": null,
-   "dataRaw": "",
+   "type": "enum",
+   "range": [
+    0,
+    7
+   ],
+   "options": {
+    "0": "AUTOTUNE",
+    "1": "RX-ANT",
+    "2": "APF",
+    "3": "PRESET",
+    "4": "Voice/Keyer/RTTY Memory 1",
+    "5": "Voice/Keyer/RTTY Memory 2",
+    "6": "Voice/Keyer/RTTY Memory 3",
+    "7": "Voice/Keyer/RTTY Memory 4"
+   },
+   "dataRaw": "00 ~ 07",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 8
+   "deferred": false,
+   "civPage": 8,
+   "note": "MK2 CI-V ref p.21 [AUTOTUNE] setting table (rendered page + text dump agree)."
   },
   {
    "item": "0059",
@@ -1306,14 +1332,28 @@
    "itemLo": "0x59",
    "category": "Function",
    "subpath": "Front Key Customize",
-   "name": "[]",
-   "type": "deferred",
-   "range": null,
-   "options": null,
-   "dataRaw": "",
+   "name": "[▲] key",
+   "type": "enum",
+   "range": [
+    0,
+    8
+   ],
+   "options": {
+    "0": "M-CH UP",
+    "1": "M-CH DOWN",
+    "2": "RX-ANT",
+    "3": "APF",
+    "4": "PRESET",
+    "5": "Voice/Keyer/RTTY Memory 1",
+    "6": "Voice/Keyer/RTTY Memory 2",
+    "7": "Voice/Keyer/RTTY Memory 3",
+    "8": "Voice/Keyer/RTTY Memory 4"
+   },
+   "dataRaw": "00 ~ 08",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 8
+   "deferred": false,
+   "civPage": 8,
+   "note": "MK2 CI-V ref p.21 [up]/[down] setting table (rendered page + text dump agree)."
   },
   {
    "item": "0060",
@@ -1321,14 +1361,28 @@
    "itemLo": "0x60",
    "category": "Function",
    "subpath": "Front Key Customize",
-   "name": "[]",
-   "type": "deferred",
-   "range": null,
-   "options": null,
-   "dataRaw": "",
+   "name": "[▼] key",
+   "type": "enum",
+   "range": [
+    0,
+    8
+   ],
+   "options": {
+    "0": "M-CH UP",
+    "1": "M-CH DOWN",
+    "2": "RX-ANT",
+    "3": "APF",
+    "4": "PRESET",
+    "5": "Voice/Keyer/RTTY Memory 1",
+    "6": "Voice/Keyer/RTTY Memory 2",
+    "7": "Voice/Keyer/RTTY Memory 3",
+    "8": "Voice/Keyer/RTTY Memory 4"
+   },
+   "dataRaw": "00 ~ 08",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 8
+   "deferred": false,
+   "civPage": 8,
+   "note": "MK2 CI-V ref p.21 [up]/[down] setting table (rendered page + text dump agree)."
   },
   {
    "item": "0061",
@@ -1337,13 +1391,38 @@
    "category": "Function",
    "subpath": "MIC Key Customize",
    "name": "[UP]",
-   "type": "deferred",
-   "range": null,
-   "options": null,
-   "dataRaw": "",
+   "type": "enum",
+   "range": [
+    0,
+    19
+   ],
+   "options": {
+    "0": "(No function)",
+    "1": "UP",
+    "2": "DOWN",
+    "3": "UP (VFO: kHz)",
+    "4": "DOWN (VFO: kHz)",
+    "5": "XFC",
+    "6": "VFO/MEMO",
+    "7": "BAND UP",
+    "8": "BAND DOWN",
+    "9": "SPEECH",
+    "10": "MODE",
+    "11": "Voice/Keyer/RTTY Memory 1",
+    "12": "Voice/Keyer/RTTY Memory 2",
+    "13": "Voice/Keyer/RTTY Memory 3",
+    "14": "Voice/Keyer/RTTY Memory 4",
+    "15": "TS",
+    "16": "MPAD",
+    "17": "SPLIT",
+    "18": "A/B",
+    "19": "TUNER"
+   },
+   "dataRaw": "00 ~ 19",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 8
+   "deferred": false,
+   "civPage": 8,
+   "note": "MK2 CI-V ref p.21 Remote MIC Key setting table (rendered page + text dump agree)."
   },
   {
    "item": "0062",
@@ -1352,13 +1431,38 @@
    "category": "Function",
    "subpath": "MIC Key Customize",
    "name": "[DN]",
-   "type": "deferred",
-   "range": null,
-   "options": null,
-   "dataRaw": "",
+   "type": "enum",
+   "range": [
+    0,
+    19
+   ],
+   "options": {
+    "0": "(No function)",
+    "1": "UP",
+    "2": "DOWN",
+    "3": "UP (VFO: kHz)",
+    "4": "DOWN (VFO: kHz)",
+    "5": "XFC",
+    "6": "VFO/MEMO",
+    "7": "BAND UP",
+    "8": "BAND DOWN",
+    "9": "SPEECH",
+    "10": "MODE",
+    "11": "Voice/Keyer/RTTY Memory 1",
+    "12": "Voice/Keyer/RTTY Memory 2",
+    "13": "Voice/Keyer/RTTY Memory 3",
+    "14": "Voice/Keyer/RTTY Memory 4",
+    "15": "TS",
+    "16": "MPAD",
+    "17": "SPLIT",
+    "18": "A/B",
+    "19": "TUNER"
+   },
+   "dataRaw": "00 ~ 19",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 8
+   "deferred": false,
+   "civPage": 8,
+   "note": "MK2 CI-V ref p.21 Remote MIC Key setting table (rendered page + text dump agree)."
   },
   {
    "item": "0063",
@@ -4835,13 +4939,21 @@
    "category": "SET",
    "subpath": null,
    "name": "CW [KEYER/DECODE] Key",
-   "type": "deferred",
-   "range": null,
-   "options": null,
-   "dataRaw": "",
+   "type": "enum",
+   "range": [
+    0,
+    2
+   ],
+   "options": {
+    "0": "Select screen",
+    "1": "KEYER screen (hold: Select screen)",
+    "2": "DECODE screen (hold: Select screen)"
+   },
+   "dataRaw": "00 ~ 02",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 14
+   "deferred": false,
+   "civPage": 14,
+   "note": "MK2 CI-V ref p.22 KEYER/DECODE behavior table (rendered page + text dump agree)."
   },
   {
    "item": "0265",

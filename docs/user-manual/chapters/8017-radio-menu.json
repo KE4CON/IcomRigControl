@@ -76,7 +76,12 @@
     {
       "p": "There are two ways to open it, and they do exactly the same thing. The quickest is the **☰ Radio Menu** button on the main window itself — it sits on the controls line just under the menu bar, highlighted in your accent color so it's easy to spot, because this is a screen you'll reach for often. The other way is through the menus: click **Tools & Setup**, then **Radio Menu**. Either way, a window titled **Radio Menu** opens with your radio's model name at the top. The moment it opens, it reads every setting's current value from the radio, so after a short pause the controls fill in with the values the radio is actually using right now."
     },
-    {"image": {"path": "images/8017-radio-menu_01.png", "caption": "The Radio Menu window: a black screen with white lettering, the radio model name and a short explanation at the top, a 'Re-read from radio' button and a status line, and below them a list of collapsed group headings (Tone Control/TBW, Function, Connectors, Display, and so on) each with a small arrow and a count; one group is tapped open to show its settings as plain-named rows with a switch, dropdown, or slider"}},
+    {
+      "image": {
+        "path": "images/8017-radio-menu_01.png",
+        "caption": "The Radio Menu window: a black screen with white lettering, the radio model name and a short explanation at the top, a 'Re-read from radio' button and a status line, and below them a list of collapsed group headings (Tone Control/TBW, Function, Connectors, Display, and so on) each with a small arrow and a count; one group is tapped open to show its settings as plain-named rows with a switch, dropdown, or slider"
+      }
+    },
     {
       "h1": "How the Screen Is Laid Out"
     },
@@ -199,6 +204,13 @@
         "kind": "important",
         "label": "Some of the less-common settings await a real-hardware check.",
         "text": "Every setting here is built from Icom's own published control references, and the everyday ones are well proven. A handful of the less-common settings are byte-correct per the reference but have not yet been confirmed against a real radio. If one of them doesn't behave as its name suggests on your rig, that's worth reporting — treat the unusual ones with a little care until you've seen them work on your own radio."
+      }
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "Key settings now included.",
+        "text": "The settings that choose what a key does are now in the list as pick-lists: on the IC-7300MK2, the **[VOX/BK-IN]**, **[AUTOTUNE]**, **[▲]** and **[▼]** front keys, the microphone's **[UP]** and **[DN]** keys, and the **CW [KEYER/DECODE]** key; on the IC-705, the remote microphone's **[A]**, **[B]**, **[▲]** and **[▼]** keys. The color settings, the network address settings and the IC-705's settings after its scope edges (audio scope, decode, GPS and display) are still being added."
       }
     },
     {

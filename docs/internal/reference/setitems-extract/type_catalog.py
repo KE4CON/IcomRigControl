@@ -12,6 +12,15 @@ MODES = ["SSB-D","SSB","AM","FM","DV","WFM","CW","RTTY","D-STAR","PSK"]
 # Cross-source corrections (the never-guess tie-breaker): where ONE radio's PDF is the lone outlier
 # against the preponderance of grounded sources (the other Icom refs + Hamlib, tested on real rigs),
 # correct to the consensus and record WHY. PENDING real-hardware confirmation (see TESTING_CHECKLIST).
+MK2_MIC_KEYS = {str(i): v for i, v in enumerate([
+    "(No function)", "UP", "DOWN", "UP (VFO: kHz)", "DOWN (VFO: kHz)", "XFC", "VFO/MEMO", "BAND UP", "BAND DOWN",
+    "SPEECH", "MODE", "Voice/Keyer/RTTY Memory 1", "Voice/Keyer/RTTY Memory 2", "Voice/Keyer/RTTY Memory 3",
+    "Voice/Keyer/RTTY Memory 4", "TS", "MPAD", "SPLIT", "A/B", "TUNER"])}
+IC705_MIC_KEYS = {str(i): v for i, v in enumerate([
+    "(No function)", "UP", "DOWN", "UP (VFO: kHz)", "DOWN (VFO: kHz)", "VOL UP", "VOL DOWN", "XFC", "CALL", "VFO/MEMO",
+    "DR", "FROM/TO (DR)", "Home CH", "BAND/GROUP UP", "BAND/GROUP DOWN", "SCAN", "Temporary Skip", "SPEECH", "MODE",
+    "RF Power", "Voice TX (T1)", "Voice TX (T2)", "Keyer Memory (M1)", "Keyer Memory (M2)", "T-CALL (European version only)",
+    "RX>CS", "TS", "MPAD", "SPLIT", "A/B"])}
 CORRECTIONS = {
  ("IC705", "0053"): dict(
    options={"0": "English", "1": "Japanese"},
@@ -19,6 +28,34 @@ CORRECTIONS = {
          "Hamlib (rigs/icom/ic7300.c, speech-language item 0053) all say 00=English/01=Japanese. "
          "The 705 PDF is the lone outlier (likely an Icom-doc typo), so this is corrected to the "
          "3-source consensus; PENDING real-705 confirmation."),
+ # ── Full-control group 7 (2026-12-24): items the tables mark "See p. NN"; typed from the format
+ # tables on those pages, each read off the rendered page AND the pdftotext dump (two ways agree).
+ ("IC7300MK2", "0057"): dict(type="enum", range=[0, 7], deferred=False, dataRaw="00 ~ 07",
+   options={"0": "VOX/BK-IN", "1": "RX-ANT", "2": "APF", "3": "PRESET", "4": "Voice/Keyer/RTTY Memory 1",
+            "5": "Voice/Keyer/RTTY Memory 2", "6": "Voice/Keyer/RTTY Memory 3", "7": "Voice/Keyer/RTTY Memory 4"},
+   _note="MK2 CI-V ref p.21 [VOX/BK-IN] setting table (rendered page + text dump agree)."),
+ ("IC7300MK2", "0058"): dict(type="enum", range=[0, 7], deferred=False, dataRaw="00 ~ 07",
+   options={"0": "AUTOTUNE", "1": "RX-ANT", "2": "APF", "3": "PRESET", "4": "Voice/Keyer/RTTY Memory 1",
+            "5": "Voice/Keyer/RTTY Memory 2", "6": "Voice/Keyer/RTTY Memory 3", "7": "Voice/Keyer/RTTY Memory 4"},
+   _note="MK2 CI-V ref p.21 [AUTOTUNE] setting table (rendered page + text dump agree)."),
+ ("IC7300MK2", "0059"): dict(type="enum", range=[0, 8], deferred=False, dataRaw="00 ~ 08", name="[\u25b2] key",
+   options={"0": "M-CH UP", "1": "M-CH DOWN", "2": "RX-ANT", "3": "APF", "4": "PRESET", "5": "Voice/Keyer/RTTY Memory 1",
+            "6": "Voice/Keyer/RTTY Memory 2", "7": "Voice/Keyer/RTTY Memory 3", "8": "Voice/Keyer/RTTY Memory 4"},
+   _note="MK2 CI-V ref p.21 [up]/[down] setting table (rendered page + text dump agree)."),
+ ("IC7300MK2", "0060"): dict(type="enum", range=[0, 8], deferred=False, dataRaw="00 ~ 08", name="[\u25bc] key",
+   options={"0": "M-CH UP", "1": "M-CH DOWN", "2": "RX-ANT", "3": "APF", "4": "PRESET", "5": "Voice/Keyer/RTTY Memory 1",
+            "6": "Voice/Keyer/RTTY Memory 2", "7": "Voice/Keyer/RTTY Memory 3", "8": "Voice/Keyer/RTTY Memory 4"},
+   _note="MK2 CI-V ref p.21 [up]/[down] setting table (rendered page + text dump agree)."),
+ ("IC7300MK2", "0061"): dict(type="enum", range=[0, 19], deferred=False, dataRaw="00 ~ 19", options=MK2_MIC_KEYS,
+   _note="MK2 CI-V ref p.21 Remote MIC Key setting table (rendered page + text dump agree)."),
+ ("IC7300MK2", "0062"): dict(type="enum", range=[0, 19], deferred=False, dataRaw="00 ~ 19", options=MK2_MIC_KEYS,
+   _note="MK2 CI-V ref p.21 Remote MIC Key setting table (rendered page + text dump agree)."),
+ ("IC7300MK2", "0264"): dict(type="enum", range=[0, 2], deferred=False, dataRaw="00 ~ 02",
+   options={"0": "Select screen", "1": "KEYER screen (hold: Select screen)", "2": "DECODE screen (hold: Select screen)"},
+   _note="MK2 CI-V ref p.22 KEYER/DECODE behavior table (rendered page + text dump agree)."),
+ **{("IC705", c): dict(type="enum", range=[0, 29], deferred=False, dataRaw="00 ~ 29", options=IC705_MIC_KEYS,
+   _note="IC-705 CI-V ref p.20 Remote MIC Key table (rendered page + text dump agree). Code 24 T-CALL is European version only.")
+    for c in ("0074", "0075", "0076", "0077")},
 }
 def clean(t):
     t=re.sub(r"\bL(?=[A-Z][a-z])"," ",t); t=re.sub(r"(?<=\s)L(?=\s)"," ",t)  # caution glyph only, never LPF

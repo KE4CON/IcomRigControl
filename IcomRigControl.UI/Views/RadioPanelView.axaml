@@ -780,6 +780,21 @@
                     </Border>
                 </Grid>
 
+                <!-- Group 7: the radio speaks with its own voice synthesizer (13 00/01/02) -->
+                <Border Classes="panel" Padding="10">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="RADIO VOICE ANNOUNCE" Foreground="{DynamicResource ThemeMuted}" FontSize="10" FontWeight="Bold"/>
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <Button Classes="tool" Content="Say all" Command="{Binding AnnounceAllCommand}"
+                                    ToolTip.Tip="The radio says its S level, frequency and mode out of its own speaker."/>
+                            <Button Classes="tool" Content="Say frequency" Command="{Binding AnnounceFrequencyCommand}"
+                                    ToolTip.Tip="The radio says its frequency and S level."/>
+                            <Button Classes="tool" Content="Say mode" Command="{Binding AnnounceModeCommand}"
+                                    ToolTip.Tip="The radio says its operating mode."/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
                 <!-- FM CTCSS tone frequencies (pair with the Tone / TSQL function toggles) -->
                 <Border Classes="panel" Padding="10">
                     <StackPanel Spacing="6">

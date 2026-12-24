@@ -135,6 +135,8 @@ public partial class Transceiver
             await ReadLevelAsync(CivCommands.ApfPeak, ct);
             await Task.Delay(20, ct);
             await _transport.WriteAsync(_builder.ReadRxAntenna(), ct);
+            await Task.Delay(20, ct);
+            await ReadCivOutputForAntAsync(ct);
         }
         await Task.Delay(20, ct);
         await ReadScopeSettingsAsync(ct);
@@ -161,6 +163,7 @@ public partial class Transceiver
         if (ApplyKeyerMemoryFrame(frame)) return true;
         if (ApplyBandEdgeFrame(frame)) return true;
         if (ApplyIc705ExtraFrame(frame)) return true;
+        if (ApplyOddsFrame(frame)) return true;
         switch (frame.Command)
         {
             case CivCommands.ReadDuplexOffset when frame.Data.Length >= 3:

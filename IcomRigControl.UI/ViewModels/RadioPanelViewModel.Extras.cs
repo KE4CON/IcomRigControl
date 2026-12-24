@@ -23,6 +23,7 @@ public partial class RadioPanelViewModel
     private SteppedControlViewModel? _radioStep;
     private ToggleControlViewModel? _xfcToggle;
     private ToggleControlViewModel? _rxAntToggle;
+    private ToggleControlViewModel? _civOutAntToggle;
 
     /// The DUP row (DUP−/DUP+ and the offset): the IC-705 only. The IC-7300 and IC-7300MK2
     /// have no duplex; on them repeater work uses split and the FM split offset (Radio Menu).
@@ -99,6 +100,11 @@ public partial class RadioPanelViewModel
 
             _rxAntToggle = new ToggleControlViewModel("RX ANT", null, on => _transceiver.SetRxAntennaAsync(on));
             FunctionToggles.Add(_rxAntToggle);
+
+            // CI-V Output (for ANT), 1C 04: the radio sends its frequency out of the [ANT] jack's
+            // CI-V line, for an external tuner or amplifier that follows the band.
+            _civOutAntToggle = new ToggleControlViewModel("CI-V out (ANT)", null, on => _transceiver.SetCivOutputForAntAsync(on));
+            FunctionToggles.Add(_civOutAntToggle);
         }
 
         BuildIc705Controls();
@@ -111,6 +117,8 @@ public partial class RadioPanelViewModel
             Dispatcher.UIThread.Post(() => _xfcToggle?.SetFromValue(on));
         _transceiver.RxAntennaChanged += (_, on) =>
             Dispatcher.UIThread.Post(() => _rxAntToggle?.SetFromValue(on));
+        _transceiver.CivOutputForAntChanged += (_, on) =>
+            Dispatcher.UIThread.Post(() => _civOutAntToggle?.SetFromValue(on));
         _transceiver.DuplexOffsetChanged += (_, hz) =>
             Dispatcher.UIThread.Post(() => DuplexOffsetText = FormatOffsetMhz(hz));
         _transceiver.IndicatorsChanged += (_, _) =>
@@ -150,6 +158,18 @@ public partial class RadioPanelViewModel
             StatusMessage = "Couldn't read that offset. Type MHz, for example 0.600 or 5 (0 to 9.9999 MHz).";
         }
     }
+
+    /// Ask the radio to say its S level, frequency and mode with its own voice (13 00).
+    [RelayCommand]
+    private Task AnnounceAll() => IsConnected ? _transceiver.AnnounceAsync(CivCommands.AnnounceAll) : Task.CompletedTask;
+
+    /// Ask the radio to say its frequency and S level (13 01).
+    [RelayCommand]
+    private Task AnnounceFrequency() => IsConnected ? _transceiver.AnnounceAsync(CivCommands.AnnounceFreqS) : Task.CompletedTask;
+
+    /// Ask the radio to say its mode (13 02).
+    [RelayCommand]
+    private Task AnnounceMode() => IsConnected ? _transceiver.AnnounceAsync(CivCommands.AnnounceMode) : Task.CompletedTask;
 
     private static string FormatOffsetMhz(long hz) =>
         (hz / 1_000_000.0).ToString("0.000#", CultureInfo.InvariantCulture) + " MHz";

@@ -55,7 +55,12 @@
     {
       "p": "From the menu bar at the top of the main window, click **Tools & Setup**, then **Set Radio Clock**. A window titled **Set Radio Clock** opens. It has a short explanation, a **Time from:** dropdown, a **Set clock now** button, a **Set automatically when the radio connects** toggle, and a status box along the bottom that tells you what happened."
     },
-    {"image": {"path": "images/8015-set-radio-clock_01.png", "caption": "The Set Radio Clock window: the 'Time from:' dropdown showing the time-source choices, the 'Set clock now' button, the 'Set automatically when the radio connects' toggle beside it, and the status box below"}},
+    {
+      "image": {
+        "path": "images/8015-set-radio-clock_01.png",
+        "caption": "The Set Radio Clock window: the 'Time from:' dropdown showing the time-source choices, the 'Set clock now' button, the 'Set automatically when the radio connects' toggle beside it, and the status box below"
+      }
+    },
     {
       "h1": "Choosing Where the Time Comes From"
     },
@@ -130,6 +135,28 @@
       "p": "Look at the radio's own display to confirm the time now reads correctly. That's it — the clock is set."
     },
     {
+      "h1": "Letting the Radio Get Internet Time Itself (IC-705 and IC-7300MK2)"
+    },
+    {
+      "p": "The IC-705 and the IC-7300MK2 can fetch the time from the internet on their own, over their own network connection (Wi-Fi on the IC-705, the Ethernet jack on the IC-7300MK2). The window shows a button for this, **Radio gets internet time itself**, on those two radios only. The original IC-7300 has no network connection, so it does not show the button."
+    },
+    {
+      "steps": [
+        "Make sure the radio is connected to IcomRigControl, and that the radio itself is on your network with an internet time server set in its own menu (the radio's SET menu > Network > NTP settings).",
+        "Open **Tools & Setup > Set Radio Clock**.",
+        "Click **Radio gets internet time itself**.",
+        "The status box says **Asking the radio to get the time from the internet…**. The program then asks the radio every two seconds how it went.",
+        "Within a few seconds the status box says **The radio set its clock from the internet.** If the radio could not reach the time server, it says so instead, with what to check."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "Which one should I use?",
+        "text": "**Set clock now** sends the time from this computer (or from internet time that the computer fetches). **Radio gets internet time itself** asks the radio to fetch it with its own network connection, so it works even when the computer's clock is wrong. Both set the same clock. Neither transmits."
+      }
+    },
+    {
       "h1": "Setting It Automatically on Connect"
     },
     {
@@ -200,7 +227,9 @@
         "**\"GPS says there's no fix yet.\"** On the IC-705, the GPS needs a clear view of the sky and a minute or two to lock on. Turn the radio's GPS on (see the GPS / D-PRS chapter), wait for a fix, then set the clock.",
         "**\"The date/time is right but world time (UTC) looks an hour off.\"** That's usually your computer's time zone or Daylight Saving setting. Fix the computer's time zone and set the clock again.",
         "**\"The radio still forgets the time when I turn it off.\"** That's the dead backup battery itself — setting the clock from the computer doesn't recharge or replace it. Either replace the coin battery, or just leave **Set automatically when the radio connects** switched on so the clock is corrected at every startup.",
-        "**\"I don't see the IC-705 GPS choice.\"** That source only appears on the IC-705; the IC-7300 and MK2 don't have a GPS receiver to read."
+        "**\"I don't see the IC-705 GPS choice.\"** That source only appears on the IC-705; the IC-7300 and MK2 don't have a GPS receiver to read.",
+        "**\"The radio could not reach its internet time server.\"** This comes from the radio itself. Check that the radio is on your network (on the IC-705, Wi-Fi is connected; on the IC-7300MK2, the network cable is plugged in and the radio has an address), and that a time server is set in the radio's own NTP setting. Or use **Set clock now** instead, which takes the time from this computer.",
+        "**\"The radio did not say whether it got the time within 30 seconds.\"** Look at the radio's clock: it may have worked anyway. If not, try again, or use **Set clock now**."
       ]
     },
     {

@@ -267,7 +267,7 @@ build order (findings ledger, 2026-12-21):
 | 4 Radio keyer memories | 1A 02 M1-M8 read/edit | all | DONE (group 4) |
 | 5 Band edges | 1E 00-03 TX band edges + user band edges | all | DONE (group 5) |
 | 6 IC-705 only | 16 5B DSQL/CSQL, 1B 07 CSQL code, 16 5D cross-tone types, 22 02-05 DV Set, 1A 0A Share Pictures | 705 | DONE (group 6). Left out: 24 00 00/01 "TX output power setting" (the reference does not say what it switches, and no second source uses it; to be tried on Jim's IC-705 first), 22 00 DV TX data (would send data over the air, and with DV data TX = Auto on its own) and 22 01 auto DV RX data output (changes what the radio sends us unasked). |
-| 7 Odds and ends | 13 announce; 1A 07/08 NTP (MK2, 705); 1C 04 CI-V output for ANT (MK2); deferred Radio Menu items (colors, front-key customize, opening message, network address info, quick RIT clear, PTT tune) | as noted | GAP |
+| 7 Odds and ends | 13 announce; 1A 07/08 NTP (MK2, 705); 1C 04 CI-V output for ANT (MK2); deferred Radio Menu items (colors, front-key customize, opening message, network address info, quick RIT clear, PTT tune) | as noted | PART DONE (group 7a: 13 announce, 1A 07/08, 1C 04, MK2 0057-0062 + 0264 and 705 0074-0077 key settings, plus the enum/signed BCD fix). Group 7b: colors, IP/ports, the 705 catalog past item 0238 (to 0362), and the IC-7300 deferred items |
 
 Not on CI-V at all (stays LOCAL): language, touch calibration, screen capture, Bluetooth pairing, reset, firmware.
 

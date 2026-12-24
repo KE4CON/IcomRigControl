@@ -415,6 +415,26 @@ public class CivFrameBuilder
     /// Read XFC (command 1C 02).
     public byte[] ReadXfc() => Build(CivCommands.PttTunerStatus, CivCommands.XfcSub);
 
+    /// CI-V Output (for ANT) on or off (1C 04; IC-7300MK2 only).
+    public byte[] SetCivOutputForAnt(bool on) =>
+        Build(CivCommands.PttTunerStatus, CivCommands.CivOutputAntSub, new[] { on ? CivCommands.FuncOn : CivCommands.FuncOff });
+
+    public byte[] ReadCivOutputForAnt() => Build(CivCommands.PttTunerStatus, CivCommands.CivOutputAntSub);
+
+    /// Ask the radio to speak (13 00 all, 13 01 frequency and S level, 13 02 mode).
+    public byte[] Announce(byte what)
+    {
+        if (what > CivCommands.AnnounceMode) throw new ArgumentOutOfRangeException(nameof(what));
+        return Build(CivCommands.ReadAnnounce, what);
+    }
+
+    /// Start (true) or stop (false) the radio's own internet-time fetch (1A 07).
+    public byte[] SetNtpAccess(bool start) =>
+        Build(CivCommands.MemorySetMenu, CivCommands.NtpAccessSub, new[] { start ? CivCommands.FuncOn : CivCommands.FuncOff });
+
+    /// Read the result of the radio's last internet-time fetch (1A 08).
+    public byte[] ReadNtpResult() => Build(CivCommands.MemorySetMenu, CivCommands.NtpResultSub);
+
     /// Turn the receive antenna (RX ANT) on or off (command 12 00 + 00/01; IC-7300MK2 only).
     public byte[] SetRxAntenna(bool on) =>
         Build(CivCommands.RxAntenna, CivCommands.RxAntennaSub, new[] { on ? CivCommands.FuncOn : CivCommands.FuncOff });

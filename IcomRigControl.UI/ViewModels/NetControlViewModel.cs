@@ -13,8 +13,9 @@ namespace IcomRigControl.UI.ViewModels;
 /// "Net Control" window: an operating aid for the net control operator (NCO) running a
 /// directed net. Keeps a live roster of check-ins (call, name, location, priority, traffic,
 /// a "called" flag), shows a running tally, and exports the net as a plain-text/CSV report or
-/// as an ICS 309 communications log. Receive/log-only — nothing here keys the radio. Consumes
-/// only RigModel (the Transceiver, read-only, for the current frequency) + Services; a per-row
+/// as an ICS 309 communications log. Nothing here keys the radio: the only radio command is
+/// "Go to net" (tune only, through Services' NetTuner — see NetControlViewModel.Setups.cs).
+/// Consumes only RigModel (the Transceiver) + Services; a per-row
 /// "Log QSO" uses the shared QsoLogger (backup-of-record discipline — the local log).
 /// </summary>
 public partial class NetControlViewModel : ViewModelBase
@@ -108,6 +109,7 @@ public partial class NetControlViewModel : ViewModelBase
         CheckIns.CollectionChanged += (_, _) => { SaveRoster(); RefreshRows(); };
         RefreshRows();
         RefreshSummary();
+        InitSavedNets();
     }
 
     private void LoadMembers()
@@ -643,6 +645,7 @@ public partial class NetControlViewModel : ViewModelBase
         _talkingCall = "W4ABC";
         SortOrder = NetSortOrder.CallingOrder;
         MemberListInfo = "Member list: 42 stations.";
+        SeedDemoSetups();
         RefreshRows();
         RefreshSummary();
         Status = "Checked in KJ4DEF.";

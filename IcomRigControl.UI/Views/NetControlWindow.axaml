@@ -81,8 +81,63 @@
                             ToolTip.Tip="Opens the picked net so you can read it, save its report again or carry on"
                             Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="12,6"/>
                 </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="Saved nets" Foreground="{DynamicResource ThemeSubtext}" Width="90" VerticalAlignment="Center"/>
+                    <ComboBox ItemsSource="{Binding SavedNets}" SelectedItem="{Binding SelectedSavedNet}" Width="420"
+                              PlaceholderText="Nets you run often: save one below"
+                              ToolTip.Tip="A saved net keeps its frequency, mode and filter (and on the IC-705 its repeater duplex, offset and tone)">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:NetSetupItem">
+                                <TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <Button Content="Go to net" Command="{Binding GoToNetCommand}"
+                            ToolTip.Tip="Tunes the radio to the picked net. It only tunes: nothing is transmitted."
+                            Background="{DynamicResource ThemeAccent}" Foreground="{DynamicResource ThemeText}" Padding="12,6" FontWeight="Bold"/>
+                </StackPanel>
+                <TextBlock Text="{Binding ActiveSetupInfo}" IsVisible="{Binding ActiveSetupInfo, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                           Foreground="{DynamicResource ThemeSubtext}" FontSize="12" TextWrapping="Wrap"/>
+                <Border IsVisible="{Binding OffFrequencyWarning, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                        Background="#B23A2E" CornerRadius="4" Padding="8,4">
+                    <TextBlock Text="{Binding OffFrequencyWarning}" Foreground="White" FontWeight="Bold" FontSize="12" TextWrapping="Wrap"/>
+                </Border>
                 <TextBlock Foreground="{DynamicResource ThemeSubtext}" FontSize="11" TextWrapping="Wrap"
                            Text="Every check-in is saved to disk the moment you add it. If the program closes unexpectedly, the net comes back when you open this window again."/>
+                <WrapPanel Orientation="Horizontal">
+                <Expander Header="Save or change a saved net" Margin="0,0,8,0" Foreground="{DynamicResource ThemeSubtext}">
+                    <StackPanel Spacing="6" Margin="0,6,0,0">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBox Text="{Binding SetupName}" Width="260" PlaceholderText="Name (blank = the net name above)"/>
+                            <TextBox Text="{Binding SetupFrequency}" Width="120" PlaceholderText="MHz, e.g. 3.940"
+                                     ToolTip.Tip="The frequency you listen on, in MHz. For a repeater, its output frequency."/>
+                            <ComboBox ItemsSource="{Binding SetupModes}" SelectedItem="{Binding SetupMode}" Width="90"/>
+                            <ComboBox ItemsSource="{Binding SetupFilters}" SelectedIndex="{Binding SetupFilterIndex}" Width="120"
+                                      ToolTip.Tip="The radio's filter for this net, or leave it as it is"/>
+                            <Button Content="Use radio's frequency" Command="{Binding UseRadioFrequencyCommand}" Classes="small"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding ShowRepeaterSettings}">
+                            <TextBlock Text="Repeater" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center"/>
+                            <ComboBox ItemsSource="{Binding SetupDuplexChoices}" SelectedIndex="{Binding SetupDuplexIndex}" Width="190"/>
+                            <TextBox Text="{Binding SetupOffset}" Width="80" PlaceholderText="0.600"
+                                     ToolTip.Tip="The repeater offset in MHz (0.600 on 2 meters, 5 on 70 centimeters is common)"/>
+                            <TextBlock Text="MHz" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center"/>
+                            <ComboBox ItemsSource="{Binding SetupToneModes}" SelectedIndex="{Binding SetupToneModeIndex}" Width="170"/>
+                            <ComboBox ItemsSource="{Binding SetupTones}" SelectedItem="{Binding SetupToneHz}" Width="90"
+                                      ToolTip.Tip="The repeater's CTCSS (PL) tone in Hz"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBox Text="{Binding SetupSchedule}" Width="260" PlaceholderText="When it meets, e.g. Tuesdays 2000 local"/>
+                            <TextBox Text="{Binding SetupNote}" Width="200" PlaceholderText="Note (optional)"/>
+                            <Button Content="Save as a saved net" Command="{Binding SaveSetupCommand}" Classes="small"
+                                    ToolTip.Tip="Keeps this net (with the NCO call above) for next time. The radio is not changed."/>
+                            <Button Content="Delete" Command="{Binding DeleteSetupCommand}" Classes="small"
+                                    ToolTip.Tip="Removes the picked saved net. Nets you have run stay in Past nets."/>
+                        </StackPanel>
+                        <TextBlock Foreground="{DynamicResource ThemeSubtext}" FontSize="11" TextWrapping="Wrap"
+                                   Text="Pick a saved net to load it here, change it, and save it again under the same name to update it. Go to net only tunes the radio; it never transmits."/>
+                    </StackPanel>
+                </Expander>
                 <Expander Header="Preamble &amp; closing scripts (read on air)" Foreground="{DynamicResource ThemeSubtext}">
                     <StackPanel Spacing="6" Margin="0,6,0,0">
                         <TextBlock Text="Preamble" Foreground="{DynamicResource ThemeSubtext}" FontSize="12"/>
@@ -95,6 +150,7 @@
                                    Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
                     </StackPanel>
                 </Expander>
+                </WrapPanel>
             </StackPanel>
         </Border>
 

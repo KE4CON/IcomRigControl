@@ -51,6 +51,7 @@ public sealed class NetSessionStore
     public const string CurrentFileName = "current-net.json";
     public const string HistoryFolderName = "History";
     public const string MembersFileName = "members.json";
+    public const string SetupsFileName = "net-setups.json";
 
     private static readonly JsonSerializerOptions Json = new()
     {
@@ -134,6 +135,59 @@ public sealed class NetSessionStore
     }
     public string HistoryFolder => Path.Combine(Folder, HistoryFolderName);
     public string MembersFile => Path.Combine(Folder, MembersFileName);
+    public string SetupsFile => Path.Combine(Folder, SetupsFileName);
+
+    /// <summary>
+    /// Keeps the saved net setups (written atomically, the previous copy kept as
+    /// <c>net-setups.json.bak</c>). Shared by every Net Control window. Returns null on success,
+    /// otherwise a plain-language error.
+    /// </summary>
+    public string? SaveSetups(IReadOnlyList<NetSetup> setups)
+    {
+        try
+        {
+            Directory.CreateDirectory(Folder);
+            WriteAtomically(SetupsFile, JsonSerializer.Serialize(setups, Json), keepBackup: true);
+            return null;
+        }
+        catch (Exception ex)
+        {
+            return $"Could not save the net setups to {SetupsFile}: {ex.Message}";
+        }
+    }
+
+    /// <summary>
+    /// The saved net setups (empty when there are none). A damaged file is set aside (never
+    /// deleted), the <c>.bak</c> copy is tried, and the error says what happened.
+    /// </summary>
+    public (IReadOnlyList<NetSetup> Setups, string? Error) LoadSetups()
+    {
+        if (!File.Exists(SetupsFile)) return (Array.Empty<NetSetup>(), null);
+        try
+        {
+            var list = JsonSerializer.Deserialize<List<NetSetup>>(File.ReadAllText(SetupsFile), Json);
+            return ((IReadOnlyList<NetSetup>?)list ?? Array.Empty<NetSetup>(), null);
+        }
+        catch (Exception ex)
+        {
+            string kept = SetAside(SetupsFile);
+            try
+            {
+                string bak = SetupsFile + ".bak";
+                if (File.Exists(bak))
+                {
+                    var older = JsonSerializer.Deserialize<List<NetSetup>>(File.ReadAllText(bak), Json);
+                    if (older is not null)
+                        return (older, $"The saved net setups were damaged ({ex.Message}); they were kept as {kept} and the copy before the last change was loaded.");
+                }
+            }
+            catch (Exception)
+            {
+                // fall through: the .bak is damaged too
+            }
+            return (Array.Empty<NetSetup>(), $"The saved net setups were damaged ({ex.Message}); they were kept as {kept}.");
+        }
+    }
 
     /// <summary>
     /// Writes the net in progress. Returns null on success, otherwise a plain-language error

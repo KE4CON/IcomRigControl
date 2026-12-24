@@ -451,8 +451,11 @@ Headline of every entry in the history, in its original order:
   current-net-n.json), one window per slot (MainWindowViewModel._netControlWindows), Net Control reopens every slot
   in progress, "Start another net (new window)" takes the lowest free slot, a past net open in another slot is
   refused (OtherSlotHolding); 8 tests. Which radio a net belongs to is left to part 4's saved setups (one radio
-  connection at a time). Remaining parts (plan doc, 2026-12-24): (4) saved nets that tune the radio (705 VHF/UHF repeater: duplex, offset, tone — tune
-  only, never key), (5) step-by-step net script, (6) optional extras. 44Net Connect sharing is a future idea only.
+  connection at a time). Part 4 DONE: saved nets (Services `NetSetup` / `NetSetups` / `NetTuner`, kept in Nets/net-setups.json
+  via NetSessionStore.SaveSetups/LoadSetups, shared by every window). "Go to net" = frequency, mode, filter, then on the IC-705
+  in FM only: duplex (simplex too, so a leftover DUP never surprises), offset, tone frequency, 16 42 / 16 43 on or off. TUNE
+  ONLY, never keys; refuses when not connected. Off-frequency warning at 1 kHz (a design choice, NetSetups.OffFrequencyToleranceHz);
+  11 tests. Remaining parts (plan doc, 2026-12-24): (5) step-by-step net script, (6) optional extras. 44Net Connect sharing is a future idea only.
 - CONSOLE LAYOUT (second main-window layout) — IMPLEMENTED 2026-12-20 (Jim asked for a station-console look
   like a screenshot of another program, "similar but our own, never a copy"; he chose to keep Classic as the
   default and add Console as a choice). Settings > Appearance > Main window layout (AppSettings.MainLayout,
@@ -509,6 +512,8 @@ Each is stated in full in its BUILD_HISTORY.md entry; this list exists so none i
 ## Waiting on real hardware (from the build history — not yet confirmed; never present as fact)
 - IC-705: meter scaling byte-for-byte against a real IC-705 (it shares the IC-7300 decoder); the full app on
   a real IC-705; one repeater channel written to memory with the offset and PL tone checked.
+- Net Control saved nets (2026-12-24): "Go to net" on a real IC-705 repeater net (DUP, offset and tone shown on the
+  radio, repeater opens), and on the IC-7300 / MK2 for frequency, mode and filter.
 - IC-7300: Set Radio Clock's item numbers (0094/0095/0096 come from long-used community sources; the IC-705
   and MK2 numbers are from the official CI-V references).
 - IC-7300MK2: everything — not yet owned (decision D).

@@ -10,6 +10,10 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 CAT, REF705 = sys.argv[1], sys.argv[2]
 cat = json.load(open(CAT, encoding="utf-8"))
 ref = json.load(open(REF705, encoding="utf-8"))["items"]
+# Match only against IC-705 items 0001-0238: items 0239-0362 (added 2026-12-24) would move about half
+# of the 7300's keyer / decode / scan settings into new groups and leave the rest in Function. A
+# regroup of the 7300 by its own menus (KEYER, DECODE, SCAN ...) is its own change.
+ref = [i for i in ref if int(i["item"]) <= 238]
 
 def norm(s): return re.sub(r"[^a-z0-9]", "", (s or "").lower())
 MODES = ("ssb-d","ssb","am","fm","dv","wfm","cw","rtty","d-star","psk")

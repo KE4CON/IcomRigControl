@@ -550,6 +550,8 @@ Each is stated in full in its BUILD_HISTORY.md entry; this list exists so none i
   the IC-7300's 70-character limit (its manual copy was unreadable there; both references say 70).
 - Full-control pass group 7a (2026-12-24): 13 announce on each radio; 1A 07/08 radio NTP on the IC-705 and MK2; 1C 04 on the
   MK2; the new key settings; and that VOX delay and the other two-digit Radio Menu values read and write right after the BCD fix.
+- Full-control pass group 7b (2026-12-24): IC-705 Radio Menu items 0239-0362 come from the v1 reference (2020-07-21), not 4b;
+  re-check them against 4b and the real IC-705. The color items (705, MK2) and the expanded pick-lists on each radio.
 - Full-control pass group 6 (2026-12-24): the IC-705's DSQL/CSQL (16 5B), tone squelch type (16 5D), CSQL code (1B 07),
   Share Pictures (1A 0A) and DV Set items (22 02-05) on the real IC-705; what 24 00 00 "TX output power setting" does.
 - Full-control pass group 5 (2026-12-24): TX band edges (1E 00-03) on each radio: that the counts are one BCD byte,

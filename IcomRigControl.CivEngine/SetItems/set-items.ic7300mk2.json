@@ -4,7 +4,7 @@
  "command": "1A 05",
  "source": "IC7300MK2 CI-V Reference (two-tool extraction + grounded pair tables)",
  "note": "Regenerated 2026-12-10 via two independent PDF extractors (pdfplumber grid + PyMuPDF words) that agree on every item; pair option tables reuse the grounded IC-7300 catalog.",
- "activeCount": 195,
+ "activeCount": 207,
  "totalCount": 267,
  "items": [
   {
@@ -712,7 +712,10 @@
     3
    ],
    "options": {
-    "0": "OFF 01=ON (Default"
+    "0": "OFF",
+    "1": "ON (Default)",
+    "2": "ON (User)",
+    "3": "ON (User) & TX Limit"
    },
    "dataRaw": "00 ~ 03",
    "readOnly": false,
@@ -1622,7 +1625,8 @@
    "type": "toggle",
    "range": null,
    "options": {
-    "0": "OFF (Open"
+    "0": "OFF (Open)",
+    "1": "ON"
    },
    "dataRaw": "00/01",
    "readOnly": false,
@@ -1711,7 +1715,8 @@
    "type": "toggle",
    "range": null,
    "options": {
-    "0": "OFF (Open"
+    "0": "OFF (Open)",
+    "1": "ON"
    },
    "dataRaw": "00/01",
    "readOnly": false,
@@ -1782,7 +1787,8 @@
    "type": "toggle",
    "range": null,
    "options": {
-    "0": "OFF (Open"
+    "0": "OFF (Open)",
+    "1": "ON"
    },
    "dataRaw": "00/01",
    "readOnly": false,
@@ -1859,6 +1865,8 @@
     "0": "MIC",
     "1": "USB",
     "2": "ACC",
+    "3": "MIC, USB",
+    "4": "MIC, ACC",
     "5": "LAN"
    },
    "dataRaw": "00 ~ 05",
@@ -1882,6 +1890,8 @@
     "0": "MIC",
     "1": "USB",
     "2": "ACC",
+    "3": "MIC, USB",
+    "4": "MIC, ACC",
     "5": "LAN"
    },
    "dataRaw": "00 ~ 05",
@@ -2083,7 +2093,10 @@
    ],
    "options": {
     "0": "OFF",
-    "1": "USB (A"
+    "1": "USB (A) DTR",
+    "2": "USB (A) RTS",
+    "3": "USB (B) DTR",
+    "4": "USB (B) RTS"
    },
    "dataRaw": "00 ~ 04",
    "readOnly": false,
@@ -2104,7 +2117,10 @@
    ],
    "options": {
     "0": "OFF",
-    "1": "USB (A"
+    "1": "USB (A) DTR",
+    "2": "USB (A) RTS",
+    "3": "USB (B) DTR",
+    "4": "USB (B) RTS"
    },
    "dataRaw": "00 ~ 04",
    "readOnly": false,
@@ -2125,7 +2141,10 @@
    ],
    "options": {
     "0": "OFF",
-    "1": "USB (A"
+    "1": "USB (A) DTR",
+    "2": "USB (A) RTS",
+    "3": "USB (B) DTR",
+    "4": "USB (B) RTS"
    },
    "dataRaw": "00 ~ 04",
    "readOnly": false,
@@ -2211,12 +2230,42 @@
     30
    ],
    "options": {
-    "1": "128-0-0-0 (1 bit"
+    "1": "128.0.0.0 (1 bit)",
+    "2": "192.0.0.0 (2 bit)",
+    "3": "224.0.0.0 (3 bit)",
+    "4": "240.0.0.0 (4 bit)",
+    "5": "248.0.0.0 (5 bit)",
+    "6": "252.0.0.0 (6 bit)",
+    "7": "254.0.0.0 (7 bit)",
+    "8": "255.0.0.0 (8 bit)",
+    "9": "255.128.0.0 (9 bit)",
+    "10": "255.192.0.0 (10 bit)",
+    "11": "255.224.0.0 (11 bit)",
+    "12": "255.240.0.0 (12 bit)",
+    "13": "255.248.0.0 (13 bit)",
+    "14": "255.252.0.0 (14 bit)",
+    "15": "255.254.0.0 (15 bit)",
+    "16": "255.255.0.0 (16 bit)",
+    "17": "255.255.128.0 (17 bit)",
+    "18": "255.255.192.0 (18 bit)",
+    "19": "255.255.224.0 (19 bit)",
+    "20": "255.255.240.0 (20 bit)",
+    "21": "255.255.248.0 (21 bit)",
+    "22": "255.255.252.0 (22 bit)",
+    "23": "255.255.254.0 (23 bit)",
+    "24": "255.255.255.0 (24 bit)",
+    "25": "255.255.255.128 (25 bit)",
+    "26": "255.255.255.192 (26 bit)",
+    "27": "255.255.255.224 (27 bit)",
+    "28": "255.255.255.240 (28 bit)",
+    "29": "255.255.255.248 (29 bit)",
+    "30": "255.255.255.252 (30 bit)"
    },
    "dataRaw": "01 ~ 30",
    "readOnly": false,
    "deferred": false,
-   "civPage": 10
+   "civPage": 10,
+   "note": "MK2 CI-V ref: 01=128.0.0.0 (1 bit) ~ 30=255.255.255.252 (30 bit); the masks between are computed."
   },
   {
    "item": "0104",
@@ -2369,7 +2418,8 @@
    "type": "toggle",
    "range": null,
    "options": {
-    "0": "FTTH (Fiber To The Home"
+    "0": "FTTH (Fiber To The Home)",
+    "1": "ADSL/CATV"
    },
    "dataRaw": "00/01",
    "readOnly": false,
@@ -2419,7 +2469,8 @@
    "type": "toggle",
    "range": null,
    "options": {
-    "0": "A (Black backgound"
+    "0": "A (Black backgound)",
+    "1": "B (Blue background)"
    },
    "dataRaw": "00/01",
    "readOnly": false,
@@ -2835,7 +2886,7 @@
    "options": {
     "0": "Filter Center",
     "1": "Carrier Point center",
-    "2": "Carrier Point center (Abs- Freq-"
+    "2": "Carrier Point center (Abs. Freq.)"
    },
    "dataRaw": "00 ~ 02",
    "readOnly": false,
@@ -2926,13 +2977,17 @@
    "category": "SCOPE SET: SCOPE",
    "subpath": "EXPD/SET (Touch for 1 second)",
    "name": "Waveform Color",
-   "type": "deferred",
-   "range": null,
+   "type": "color",
+   "range": [
+    0,
+    255
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "R, G, B: 0000 ~ 0255 each",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "note": "MK2 CI-V ref p.22 Color setting: R, G, B, each 2-byte BCD 0000-0255."
   },
   {
    "item": "0145",
@@ -2941,13 +2996,17 @@
    "category": "SCOPE SET: SCOPE",
    "subpath": "EXPD/SET (Touch for 1 second)",
    "name": "Waveform Color",
-   "type": "deferred",
-   "range": null,
+   "type": "color",
+   "range": [
+    0,
+    255
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "R, G, B: 0000 ~ 0255 each",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "note": "MK2 CI-V ref p.22 Color setting: R, G, B, each 2-byte BCD 0000-0255."
   },
   {
    "item": "0146",
@@ -2956,13 +3015,17 @@
    "category": "SCOPE SET: SCOPE",
    "subpath": "EXPD/SET (Touch for 1 second)",
    "name": "Waveform Color",
-   "type": "deferred",
-   "range": null,
+   "type": "color",
+   "range": [
+    0,
+    255
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "R, G, B: 0000 ~ 0255 each",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 11
+   "deferred": false,
+   "civPage": 11,
+   "note": "MK2 CI-V ref p.22 Color setting: R, G, B, each 2-byte BCD 0000-0255."
   },
   {
    "item": "0147",
@@ -3039,7 +3102,14 @@
     7
    ],
    "options": {
-    "0": "Grid 1 ~ 07=Grid 8"
+    "0": "Grid 1",
+    "1": "Grid 2",
+    "2": "Grid 3",
+    "3": "Grid 4",
+    "4": "Grid 5",
+    "5": "Grid 6",
+    "6": "Grid 7",
+    "7": "Grid 8"
    },
    "dataRaw": "00 ~ 07",
    "readOnly": false,
@@ -3869,13 +3939,17 @@
    "category": "AUDIO SCOPE SET: AUDIO",
    "subpath": "EXPD/SET (Touch for 1 second)",
    "name": "FFT Scope Waveform Color",
-   "type": "deferred",
-   "range": null,
+   "type": "color",
+   "range": [
+    0,
+    255
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "R, G, B: 0000 ~ 0255 each",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 12
+   "deferred": false,
+   "civPage": 12,
+   "note": "MK2 CI-V ref p.22 Color setting: R, G, B, each 2-byte BCD 0000-0255."
   },
   {
    "item": "0206",
@@ -3902,13 +3976,17 @@
    "category": "AUDIO SCOPE SET: AUDIO",
    "subpath": "EXPD/SET (Touch for 1 second)",
    "name": "Oscilloscope Waveform Color",
-   "type": "deferred",
-   "range": null,
+   "type": "color",
+   "range": [
+    0,
+    255
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "R, G, B: 0000 ~ 0255 each",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 12
+   "deferred": false,
+   "civPage": 12,
+   "note": "MK2 CI-V ref p.22 Color setting: R, G, B, each 2-byte BCD 0000-0255."
   },
   {
    "item": "0208",
@@ -4145,7 +4223,66 @@
     60
    ],
    "options": {
-    "1": "1 sec- ~ 60=60 sec-"
+    "1": "1 sec.",
+    "2": "2 sec.",
+    "3": "3 sec.",
+    "4": "4 sec.",
+    "5": "5 sec.",
+    "6": "6 sec.",
+    "7": "7 sec.",
+    "8": "8 sec.",
+    "9": "9 sec.",
+    "10": "10 sec.",
+    "11": "11 sec.",
+    "12": "12 sec.",
+    "13": "13 sec.",
+    "14": "14 sec.",
+    "15": "15 sec.",
+    "16": "16 sec.",
+    "17": "17 sec.",
+    "18": "18 sec.",
+    "19": "19 sec.",
+    "20": "20 sec.",
+    "21": "21 sec.",
+    "22": "22 sec.",
+    "23": "23 sec.",
+    "24": "24 sec.",
+    "25": "25 sec.",
+    "26": "26 sec.",
+    "27": "27 sec.",
+    "28": "28 sec.",
+    "29": "29 sec.",
+    "30": "30 sec.",
+    "31": "31 sec.",
+    "32": "32 sec.",
+    "33": "33 sec.",
+    "34": "34 sec.",
+    "35": "35 sec.",
+    "36": "36 sec.",
+    "37": "37 sec.",
+    "38": "38 sec.",
+    "39": "39 sec.",
+    "40": "40 sec.",
+    "41": "41 sec.",
+    "42": "42 sec.",
+    "43": "43 sec.",
+    "44": "44 sec.",
+    "45": "45 sec.",
+    "46": "46 sec.",
+    "47": "47 sec.",
+    "48": "48 sec.",
+    "49": "49 sec.",
+    "50": "50 sec.",
+    "51": "51 sec.",
+    "52": "52 sec.",
+    "53": "53 sec.",
+    "54": "54 sec.",
+    "55": "55 sec.",
+    "56": "56 sec.",
+    "57": "57 sec.",
+    "58": "58 sec.",
+    "59": "59 sec.",
+    "60": "60 sec."
    },
    "dataRaw": "01 ~ 60",
    "readOnly": false,
@@ -4165,7 +4302,24 @@
     45
    ],
    "options": {
-    "28": "1:1:2-8 ~ 45=1:1:4-5; 0-1 steps"
+    "28": "1:1:2.8",
+    "29": "1:1:2.9",
+    "30": "1:1:3.0",
+    "31": "1:1:3.1",
+    "32": "1:1:3.2",
+    "33": "1:1:3.3",
+    "34": "1:1:3.4",
+    "35": "1:1:3.5",
+    "36": "1:1:3.6",
+    "37": "1:1:3.7",
+    "38": "1:1:3.8",
+    "39": "1:1:3.9",
+    "40": "1:1:4.0",
+    "41": "1:1:4.1",
+    "42": "1:1:4.2",
+    "43": "1:1:4.3",
+    "44": "1:1:4.4",
+    "45": "1:1:4.5"
    },
    "dataRaw": "28 ~ 45",
    "readOnly": false,
@@ -4319,13 +4473,17 @@
    "category": "CW-KEY Set",
    "subpath": null,
    "name": "CW FFT Scope Waveform Color",
-   "type": "deferred",
-   "range": null,
+   "type": "color",
+   "range": [
+    0,
+    255
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "R, G, B: 0000 ~ 0255 each",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 13
+   "deferred": false,
+   "civPage": 13,
+   "note": "MK2 CI-V ref p.22 Color setting: R, G, B, each 2-byte BCD 0000-0255."
   },
   {
    "item": "0230",
@@ -4355,6 +4513,7 @@
    "type": "toggle",
    "range": null,
    "options": {
+    "0": "CR, LF, CR+LF",
     "1": "CR+LF"
    },
    "dataRaw": "00/01",
@@ -4387,13 +4546,17 @@
    "category": "CW-KEY Set",
    "subpath": null,
    "name": "CW Font Color",
-   "type": "deferred",
-   "range": null,
+   "type": "color",
+   "range": [
+    0,
+    255
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "R, G, B: 0000 ~ 0255 each",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 13
+   "deferred": false,
+   "civPage": 13,
+   "note": "MK2 CI-V ref p.22 Color setting: R, G, B, each 2-byte BCD 0000-0255."
   },
   {
    "item": "0234",
@@ -4402,13 +4565,17 @@
    "category": "CW-KEY Set",
    "subpath": null,
    "name": "CW Font Color",
-   "type": "deferred",
-   "range": null,
+   "type": "color",
+   "range": [
+    0,
+    255
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "R, G, B: 0000 ~ 0255 each",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 13
+   "deferred": false,
+   "civPage": 13,
+   "note": "MK2 CI-V ref p.22 Color setting: R, G, B, each 2-byte BCD 0000-0255."
   },
   {
    "item": "0235",
@@ -4669,13 +4836,17 @@
    "category": "001 SET",
    "subpath": null,
    "name": "FFT Scope Waveform Color",
-   "type": "deferred",
-   "range": null,
+   "type": "color",
+   "range": [
+    0,
+    255
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "R, G, B: 0000 ~ 0255 each",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 13
+   "deferred": false,
+   "civPage": 13,
+   "note": "MK2 CI-V ref p.22 Color setting: R, G, B, each 2-byte BCD 0000-0255."
   },
   {
    "item": "0250",
@@ -4684,13 +4855,17 @@
    "category": "001 SET",
    "subpath": null,
    "name": "Signal Waveform Color",
-   "type": "deferred",
-   "range": null,
+   "type": "color",
+   "range": [
+    0,
+    255
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "R, G, B: 0000 ~ 0255 each",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 13
+   "deferred": false,
+   "civPage": 13,
+   "note": "MK2 CI-V ref p.22 Color setting: R, G, B, each 2-byte BCD 0000-0255."
   },
   {
    "item": "0251",
@@ -4699,13 +4874,17 @@
    "category": "001 SET",
    "subpath": null,
    "name": "Font Color",
-   "type": "deferred",
-   "range": null,
+   "type": "color",
+   "range": [
+    0,
+    255
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "R, G, B: 0000 ~ 0255 each",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 13
+   "deferred": false,
+   "civPage": 13,
+   "note": "MK2 CI-V ref p.22 Color setting: R, G, B, each 2-byte BCD 0000-0255."
   },
   {
    "item": "0252",
@@ -4714,13 +4893,17 @@
    "category": "001 SET",
    "subpath": null,
    "name": "Font Color",
-   "type": "deferred",
-   "range": null,
+   "type": "color",
+   "range": [
+    0,
+    255
+   ],
    "options": null,
-   "dataRaw": "",
+   "dataRaw": "R, G, B: 0000 ~ 0255 each",
    "readOnly": false,
-   "deferred": true,
-   "civPage": 13
+   "deferred": false,
+   "civPage": 13,
+   "note": "MK2 CI-V ref p.22 Color setting: R, G, B, each 2-byte BCD 0000-0255."
   },
   {
    "item": "0253",
@@ -4807,7 +4990,21 @@
     15
    ],
    "options": {
-    "1": "1 sec- ~ 15=15 sec-"
+    "1": "1 sec.",
+    "2": "2 sec.",
+    "3": "3 sec.",
+    "4": "4 sec.",
+    "5": "5 sec.",
+    "6": "6 sec.",
+    "7": "7 sec.",
+    "8": "8 sec.",
+    "9": "9 sec.",
+    "10": "10 sec.",
+    "11": "11 sec.",
+    "12": "12 sec.",
+    "13": "13 sec.",
+    "14": "14 sec.",
+    "15": "15 sec."
    },
    "dataRaw": "01 ~ 15",
    "readOnly": false,
@@ -4968,7 +5165,16 @@
     9
    ],
    "options": {
-    "0": "1 ~ 09=10"
+    "0": "1",
+    "1": "2",
+    "2": "3",
+    "3": "4",
+    "4": "5",
+    "5": "6",
+    "6": "7",
+    "7": "8",
+    "8": "9",
+    "9": "10"
    },
    "dataRaw": "00 ~ 09",
    "readOnly": false,
@@ -5006,7 +5212,27 @@
     20
    ],
    "options": {
-    "0": "0-0 sec- ~ 20=2-0 sec- in 0-1 sec- steps"
+    "0": "0.0 sec.",
+    "1": "0.1 sec.",
+    "2": "0.2 sec.",
+    "3": "0.3 sec.",
+    "4": "0.4 sec.",
+    "5": "0.5 sec.",
+    "6": "0.6 sec.",
+    "7": "0.7 sec.",
+    "8": "0.8 sec.",
+    "9": "0.9 sec.",
+    "10": "1.0 sec.",
+    "11": "1.1 sec.",
+    "12": "1.2 sec.",
+    "13": "1.3 sec.",
+    "14": "1.4 sec.",
+    "15": "1.5 sec.",
+    "16": "1.6 sec.",
+    "17": "1.7 sec.",
+    "18": "1.8 sec.",
+    "19": "1.9 sec.",
+    "20": "2.0 sec."
    },
    "dataRaw": "00 ~ 20",
    "readOnly": false,
@@ -5067,7 +5293,13 @@
     6
    ],
    "options": {
-    "0": "0 dB ~ 06=6 dB"
+    "0": "0 dB",
+    "1": "1 dB",
+    "2": "2 dB",
+    "3": "3 dB",
+    "4": "4 dB",
+    "5": "5 dB",
+    "6": "6 dB"
    },
    "dataRaw": "00 ~ 06",
    "readOnly": false,

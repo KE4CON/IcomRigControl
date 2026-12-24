@@ -12,6 +12,11 @@ pdf, model, out = sys.argv[1], sys.argv[2], sys.argv[3]
 P0, P1 = int(sys.argv[4]), int(sys.argv[5])
 FMT = sys.argv[6] if len(sys.argv) > 6 else "code4"
 CODE4 = re.compile(r"^0[0-3]\d\d$"); BYTE = re.compile(r"^\d\d$")
+# Section titles in the IC-705 table that carry no ">" (read off the rendered pages 11, 13 and 14 of the
+# v1 reference, 2026-12-24): a row/line that is exactly one of these starts a new category.
+LONE_HEADERS = {"VOICE", "VOX", "CD", "GPS Position", "NB", "GPS"}
+# A code cell can carry a footnote mark ("0339*6"); the mark is not part of the item number.
+FOOTNOTE = re.compile(r"\*\d*$")
 MODES = {"SSB","AM","FM","CW","RTTY","DV","WFM","SSB-D","PSK","HF","50M","70M","144M","430M"}
 def norm(s):
     s = (s or "")
@@ -33,14 +38,24 @@ for pno in range(P0, P1 + 1):
         for w in col:
             if lines and abs(lines[-1][0] - w[1]) < 3: lines[-1][1].append(w)
             else: lines.append([w[1], [w]])
-        cat = None; cur = None; modectx = None
+        cat = None; cur = None; modectx = None; code_x = None
         for _, ws in lines:
-            ws.sort(key=lambda w: w[0]); toks = [w[4] for w in ws]
+            ws.sort(key=lambda w: w[0])
+            ws = [(*w[:4], FOOTNOTE.sub("", w[4]) if CODE4.fullmatch(FOOTNOTE.sub("", w[4])) else w[4], *w[5:]) for w in ws]
+            toks = [w[4] for w in ws]
             text = norm(" ".join(toks))
+            # The 1A 05 block ends where the next sub command (06, 07, 0A, ...) starts, left of the
+            # item-number column; without this the last item (0362) swallowed the rest of the page.
+            if (FMT == "code4" and code_x is not None and re.fullmatch(r"[0-9A-F]{2}(\*\d*)?", toks[0])
+                    and ws[0][0] < code_x - 5):
+                cat = None; cur = None; continue
+            if re.sub(r"^1A\*?\s*05\s*", "", text) in LONE_HEADERS:
+                text = re.sub(r"^1A\*?\s*05\s*", "", text)
+                cat = text; cur = None; modectx = None; continue
             if is_header(text, toks):
                 hm = re.search(r"SET >\s*(.+)", text)
                 cm = re.match(r"([A-Z][A-Z0-9 /*]{2,}):", text)
-                cat = norm(hm.group(1)) if hm else (norm(cm.group(1)) if cm else (cat or text)); cur = None; modectx = None; continue
+                cat = norm(hm.group(1)) if hm else (norm(cm.group(1)) if cm else (re.sub(r"^1A\*?\s*05\s*", "", text) or cat)); cur = None; modectx = None; continue  # every heading counts
             if len(toks) == 1 and toks[0] in MODES:    # lone mode sub-header: track it, don't append
                 modectx = toks[0]; continue
             if re.fullmatch(r"\d+\.\d+\s*~\s*\d+\.\d+", text):   # band-range section sub-header
@@ -49,6 +64,7 @@ for pno in range(P0, P1 + 1):
             if FMT == "code4":
                 codews = [w for w in ws if CODE4.fullmatch(w[4])][:1]
                 code = codews[0][4] if codews else None
+                if codews: code_x = codews[0][0] if code_x is None else min(code_x, codews[0][0])
             elif FMT == "bytes7300":  # code = leftmost byte(00/01) immediately followed by a byte
                 code = None
                 for k in range(len(ws) - 1):

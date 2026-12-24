@@ -210,7 +210,7 @@
       "callout": {
         "kind": "note",
         "label": "Key settings now included.",
-        "text": "The settings that choose what a key does are now in the list as pick-lists: on the IC-7300MK2, the **[VOX/BK-IN]**, **[AUTOTUNE]**, **[▲]** and **[▼]** front keys, the microphone's **[UP]** and **[DN]** keys, and the **CW [KEYER/DECODE]** key; on the IC-705, the remote microphone's **[A]**, **[B]**, **[▲]** and **[▼]** keys. The color settings, the network address settings and the IC-705's settings after its scope edges (audio scope, decode, GPS and display) are still being added."
+        "text": "The settings that choose what a key does are now in the list as pick-lists: on the IC-7300MK2, the **[VOX/BK-IN]**, **[AUTOTUNE]**, **[▲]** and **[▼]** front keys, the microphone's **[UP]** and **[DN]** keys, and the **CW [KEYER/DECODE]** key; on the IC-705, the remote microphone's **[A]**, **[B]**, **[▲]** and **[▼]** keys. The color settings are in too: each shows a small sample of the color, with **R**, **G** and **B** sliders from 0 to 255 (red, green and blue). The IC-705's list now runs to its last setting, item 0362, so its audio scope, decode, GPS, voice and display settings are there as well. Pick-lists now show every choice the radio has (before, some showed only the first one or two, such as VOX delay). Not in the list on purpose: the IC-7300MK2's network address and port settings, because changing them from a computer could cut off the very network link you are using. Set those on the radio itself."
       }
     },
     {

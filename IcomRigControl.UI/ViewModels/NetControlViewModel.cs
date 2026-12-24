@@ -30,8 +30,20 @@ public partial class NetControlViewModel : ViewModelBase
     // even if the operator has tuned away. 0 = not known yet; the live frequency is used then.
     private long _netFrequencyHz;
     private bool _restoring;
+    // What the program knows about stations from past nets and the member list (fill-in source).
+    private IReadOnlyDictionary<string, NetRegular> _regulars = new Dictionary<string, NetRegular>();
+    private IReadOnlyList<NetRegular> _members = Array.Empty<NetRegular>();
+    // The values the last fill-in put in the form, so typing a different call replaces them
+    // but never overwrites something the NCO typed.
+    private NetRegular? _filledFrom;
+    // The station marked as talking now (screen only, not saved).
+    private string _talkingCall = "";
 
+    /// The roster in check-in order — what is saved and exported.
     public ObservableCollection<NetCheckIn> CheckIns { get; } = new();
+
+    /// The roster as shown: in the chosen order and narrowed by the find box.
+    public ObservableCollection<NetCheckInRow> VisibleRows { get; } = new();
 
     /// Finished nets kept on disk, newest first (empty when there is no store).
     public ObservableCollection<PastNet> PastNets { get; } = new();
@@ -41,6 +53,15 @@ public partial class NetControlViewModel : ViewModelBase
     /// Priorities for the add-form picker, lowest first.
     public IReadOnlyList<CheckInPriority> Priorities { get; } =
         new[] { CheckInPriority.Routine, CheckInPriority.Welfare, CheckInPriority.Priority, CheckInPriority.Emergency };
+
+    /// Choices for the roster's "List by" picker.
+    public IReadOnlyList<NetSortOrder> SortOrders { get; } =
+        new[] { NetSortOrder.CheckInOrder, NetSortOrder.CallingOrder, NetSortOrder.Callsign };
+
+    [ObservableProperty] private NetSortOrder _sortOrder = NetSortOrder.CheckInOrder;
+    [ObservableProperty] private string _findText = "";
+    [ObservableProperty] private string _regularHint = "";
+    [ObservableProperty] private string _memberListInfo = "";
 
     // Net header (persisted in AppSettings, load-then-modify).
     [ObservableProperty] private string _netName = "";
@@ -55,6 +76,10 @@ public partial class NetControlViewModel : ViewModelBase
     [ObservableProperty] private CheckInPriority _newPriority = CheckInPriority.Routine;
     [ObservableProperty] private bool _newHasTraffic;
     [ObservableProperty] private string _newComment = "";
+    [ObservableProperty] private string _newState = "";
+    [ObservableProperty] private string _newCounty = "";
+    [ObservableProperty] private bool _newMobile;
+    [ObservableProperty] private bool _newQrp;
 
     [ObservableProperty] private string _summary = "No check-ins yet.";
     [ObservableProperty] private string _status = "";
@@ -78,8 +103,67 @@ public partial class NetControlViewModel : ViewModelBase
 
         PickUpSavedNet();
         RefreshPastNets();
-        CheckIns.CollectionChanged += (_, _) => SaveRoster();
+        LoadMembers();
+        RefreshRegulars();
+        CheckIns.CollectionChanged += (_, _) => { SaveRoster(); RefreshRows(); };
+        RefreshRows();
         RefreshSummary();
+    }
+
+    private void LoadMembers()
+    {
+        if (_store is null) return;
+        var (members, error) = _store.LoadMembers();
+        _members = members;
+        MemberListInfo = members.Count == 0 ? "" : $"Member list: {members.Count} station{(members.Count == 1 ? "" : "s")}.";
+        if (error is not null) Status = error;
+    }
+
+    /// <summary>Rebuilds the fill-in lookup from past nets and the member list.</summary>
+    private void RefreshRegulars()
+    {
+        if (_store is null) return;
+        _regulars = NetLog.BuildRegulars(_store.LoadAllHistory(), _members);
+    }
+
+    /// <summary>Rebuilds the rows on screen from the roster, the sort order and the find box.</summary>
+    private void RefreshRows()
+    {
+        VisibleRows.Clear();
+        foreach (NetCheckIn c in NetLog.Order(CheckIns, SortOrder))
+            if (NetLog.Matches(c, FindText))
+                VisibleRows.Add(new NetCheckInRow(this, c, c.Callsign == _talkingCall));
+    }
+
+    partial void OnSortOrderChanged(NetSortOrder value) => RefreshRows();
+    partial void OnFindTextChanged(string value) => RefreshRows();
+
+    /// <summary>
+    /// Fills the check-in form from what is known about the call (past nets, then the member
+    /// list). Only empty fields, or fields an earlier fill-in wrote, are changed.
+    /// </summary>
+    partial void OnNewCallChanged(string value)
+    {
+        string call = NetLog.NormalizeCall(value);
+        _regulars.TryGetValue(call, out NetRegular? r);
+        NetRegular? before = _filledFrom;
+        NewName = Fill(NewName, before?.Name, r?.Name);
+        NewLocation = Fill(NewLocation, before?.Location, r?.Location);
+        NewState = Fill(NewState, before?.State, r?.State);
+        NewCounty = Fill(NewCounty, before?.County, r?.County);
+        _filledFrom = r;
+        RegularHint = r is null ? ""
+            : r.NetsAttended > 0
+                ? $"Known station: checked in to {r.NetsAttended} past net{(r.NetsAttended == 1 ? "" : "s")}" +
+                  (r.LastSeenUtc is DateTime seen ? $", last on {seen:yyyy-MM-dd}" : "") + ". Details filled in; change any that are wrong."
+                : "On your member list. Details filled in; change any that are wrong.";
+    }
+
+    private static string Fill(string current, string? previousFill, string? known)
+    {
+        bool mine = string.IsNullOrWhiteSpace(current) || (previousFill is not null && current == previousFill);
+        if (!mine) return current;
+        return known ?? "";
     }
 
     /// <summary>Puts a net that was still open on disk back on screen.</summary>
@@ -182,7 +266,22 @@ public partial class NetControlViewModel : ViewModelBase
         }
         if (NetLog.IsDuplicate(CheckIns, call))
         {
-            Status = $"{call} is already checked in. Use their row to update or re-call them.";
+            NetCheckIn existing = CheckIns.First(x => x.Callsign == call);
+            if (!NetLog.CanCheckInAgain(existing))
+            {
+                Status = $"{call} is already checked in. Use their row to update or re-call them.";
+                return;
+            }
+            // A station that had checked out (or was not heard) is back: same row, back in the net.
+            Replace(existing, existing with
+            {
+                Status = CheckInStatus.Normal,
+                Acknowledged = false,
+                Priority = NewPriority > existing.Priority ? NewPriority : existing.Priority,
+                HasTraffic = existing.HasTraffic || NewHasTraffic,
+            });
+            Status = $"{call} is back in the net.";
+            ClearForm();
             return;
         }
 
@@ -195,15 +294,75 @@ public partial class NetControlViewModel : ViewModelBase
             Priority: NewPriority,
             HasTraffic: NewHasTraffic,
             Comment: NewComment?.Trim() ?? "",
-            Acknowledged: false));
+            Acknowledged: false,
+            State: (NewState ?? "").Trim().ToUpperInvariant(),
+            County: NewCounty?.Trim() ?? "",
+            Mobile: NewMobile,
+            Qrp: NewQrp,
+            FrequencyHz: _tx.FrequencyHz > 0 ? _tx.FrequencyHz : 0,
+            Mode: _tx.Mode ?? ""));
 
         string flags = (NewPriority != CheckInPriority.Routine ? " " + NetLog.PriorityLabel(NewPriority) : "")
                      + (NewHasTraffic ? " + traffic" : "");
         Status = $"Checked in {call}{flags}.";
+        ClearForm();
+    }
 
-        NewCall = ""; NewName = ""; NewLocation = ""; NewComment = "";
-        NewPriority = CheckInPriority.Routine; NewHasTraffic = false;
+    private void ClearForm()
+    {
+        _filledFrom = null;
+        NewCall = ""; NewName = ""; NewLocation = ""; NewComment = ""; NewState = ""; NewCounty = "";
+        NewPriority = CheckInPriority.Routine; NewHasTraffic = false; NewMobile = false; NewQrp = false;
+        RegularHint = "";
         RefreshSummary();
+    }
+
+    /// <summary>Swaps one check-in for an edited copy (which saves the net and redraws the rows).</summary>
+    private bool Replace(NetCheckIn old, NetCheckIn updated)
+    {
+        int i = CheckIns.IndexOf(old);
+        if (i < 0) return false;
+        CheckIns[i] = updated;
+        RefreshSummary();
+        return true;
+    }
+
+    /// <summary>Sets a station's status from its row's Status menu.</summary>
+    public void SetStatus(NetCheckIn c, CheckInStatus status)
+    {
+        if (!Replace(c, c with { Status = status })) return;
+        if (!NetLog.IsInNet(c with { Status = status }) && _talkingCall == c.Callsign) _talkingCall = "";
+        Status = $"{c.Callsign}: {NetLog.StatusLabel(status).ToLowerInvariant()}.";
+    }
+
+    /// <summary>Sets a station's role from its row's Role menu.</summary>
+    public void SetRole(NetCheckIn c, NetRole role)
+    {
+        if (!Replace(c, c with { Role = role })) return;
+        Status = role == NetRole.None ? $"{c.Callsign} has no role now." : $"{c.Callsign} is {NetLog.RoleLabel(role)}.";
+    }
+
+    /// <summary>Marks the station talking now (outlined on screen); clicking it again clears the mark.</summary>
+    [RelayCommand]
+    private void ToggleTalking(NetCheckIn? c)
+    {
+        if (c is null) return;
+        _talkingCall = _talkingCall == c.Callsign ? "" : c.Callsign;
+        RefreshRows();
+    }
+
+    /// <summary>Flips the station's MOBILE mark.</summary>
+    [RelayCommand]
+    private void ToggleMobile(NetCheckIn? c)
+    {
+        if (c is not null) Replace(c, c with { Mobile = !c.Mobile });
+    }
+
+    /// <summary>Flips the station's QRP mark.</summary>
+    [RelayCommand]
+    private void ToggleQrp(NetCheckIn? c)
+    {
+        if (c is not null) Replace(c, c with { Qrp = !c.Qrp });
     }
 
     /// <summary>Flips a station's "called / acknowledged" flag.</summary>
@@ -215,7 +374,7 @@ public partial class NetControlViewModel : ViewModelBase
         if (i < 0) return;
         CheckIns[i] = c with { Acknowledged = !c.Acknowledged };
         RefreshSummary();
-        Status = CheckIns[i].Acknowledged ? $"Marked {c.Callsign} called." : $"{c.Callsign} set back to waiting.";
+        Status = !c.Acknowledged ? $"Marked {c.Callsign} called." : $"{c.Callsign} set back to waiting.";
     }
 
     /// <summary>Flips a station's "has traffic" flag (if they pass or have cleared traffic).</summary>
@@ -248,18 +407,85 @@ public partial class NetControlViewModel : ViewModelBase
             Status = "QSO logging isn't available from here.";
             return;
         }
+        if (WriteToQsoLog(c, out string? error))
+            Status = $"Logged {c.Callsign} to the QSO log.";
+        else
+            Status = $"Could not log {c.Callsign}: {error}";
+    }
+
+    /// <summary>Writes one check-in to the QSO log and marks it LOGGED. False (with the reason) on failure.</summary>
+    private bool WriteToQsoLog(NetCheckIn c, out string? error)
+    {
+        error = null;
         try
         {
-            string notes = NetLog.CheckInSubject(c);
-            if (!string.IsNullOrWhiteSpace(NetName)) notes = $"{NetName!.Trim()} · {notes}";
-            _qsoLogger.LogQso(c.Callsign, "59", "59", name: string.IsNullOrWhiteSpace(c.Name) ? null : c.Name,
-                notes: notes);
-            Status = $"Logged {c.Callsign} to the QSO log.";
+            string rst = NetLog.ReportFor(_tx.Mode);
+            _qsoLogger!.LogQso(c.Callsign, rst, rst, name: string.IsNullOrWhiteSpace(c.Name) ? null : c.Name,
+                notes: NetLog.QsoNotes(NetName, c), state: string.IsNullOrWhiteSpace(c.State) ? null : c.State);
+            Replace(c, c with { Logged = true });
+            return true;
         }
         catch (Exception ex)
         {
-            Status = $"Could not log {c.Callsign}: {ex.Message}";
+            error = ex.Message;
+            return false;
         }
+    }
+
+    /// <summary>
+    /// Logs every station worked to the QSO log in one step: skips stations already logged and
+    /// stations marked not heard / no response, so it can be clicked again safely.
+    /// </summary>
+    [RelayCommand]
+    private void LogAll()
+    {
+        if (_qsoLogger is null)
+        {
+            Status = "QSO logging isn't available from here.";
+            return;
+        }
+        int logged = 0, skipped = 0;
+        var failed = new List<string>();
+        foreach (NetCheckIn c in CheckIns.ToList())
+        {
+            if (c.Logged || c.Status is CheckInStatus.NotHeard or CheckInStatus.NoResponse) { skipped++; continue; }
+            if (WriteToQsoLog(c, out _)) logged++;
+            else failed.Add(c.Callsign);
+        }
+        Status = $"Logged {logged} station{(logged == 1 ? "" : "s")} to the QSO log" +
+                 (skipped > 0 ? $"; {skipped} skipped (already logged, not heard or no response)" : "") +
+                 (failed.Count > 0 ? $". Could not log: {string.Join(", ", failed)}" : "") + ".";
+    }
+
+    /// <summary>
+    /// Reads a member list (one station per line: call, name, location, state, county), keeps it
+    /// for fill-in, and reports how many stations were read and any lines that were skipped.
+    /// </summary>
+    public void ImportMemberList(string text, string fileName)
+    {
+        var (members, problems) = NetLog.ParseMemberList(text);
+        if (members.Count == 0)
+        {
+            Status = $"No callsigns were found in {fileName}." + (problems.Count > 0 ? " " + problems[0] : "");
+            return;
+        }
+        if (_store is not null)
+        {
+            string? error = _store.SaveMembers(members);
+            if (error is not null)
+            {
+                Status = error;
+                return;
+            }
+        }
+        _members = members;
+        RefreshRegulars();
+        if (_store is null)
+            _regulars = NetLog.BuildRegulars(Array.Empty<NetSessionRecord>(), members);
+        MemberListInfo = $"Member list: {members.Count} station{(members.Count == 1 ? "" : "s")}.";
+        Status = $"Loaded {members.Count} station{(members.Count == 1 ? "" : "s")} from {fileName}." +
+                 (problems.Count > 0 ? $" {problems.Count} line{(problems.Count == 1 ? " was" : "s were")} skipped: " +
+                                       string.Join(" ", problems.Take(3)) + (problems.Count > 3 ? " …" : "") : "");
     }
 
     /// <summary>
@@ -293,6 +519,7 @@ public partial class NetControlViewModel : ViewModelBase
             return false;
         }
         RefreshPastNets();
+        RefreshRegulars();
         return true;
     }
 
@@ -303,6 +530,8 @@ public partial class NetControlViewModel : ViewModelBase
         finally { _restoring = false; }
         _startedUtc = DateTime.UtcNow;
         _netFrequencyHz = 0;
+        _talkingCall = "";
+        RefreshRows();
         RefreshSummary();
     }
 
@@ -338,6 +567,7 @@ public partial class NetControlViewModel : ViewModelBase
 
     public string RenderReportText() => NetLog.ToText(SessionInfo(), CheckIns);
     public string RenderReportCsv() => NetLog.ToCsv(SessionInfo(), CheckIns);
+    public string RenderAdif() => NetLog.ToAdif(SessionInfo(), CheckIns);
 
     private Ics309Header Ics309Header()
     {
@@ -365,6 +595,31 @@ public partial class NetControlViewModel : ViewModelBase
             var cleaned = new string(name.Select(ch => char.IsLetterOrDigit(ch) ? ch : '_').ToArray());
             return $"net_{cleaned}_{_startedUtc:yyyyMMdd_HHmm}";
         }
+    }
+
+    /// <summary>
+    /// Fills the window with a made-up net for the guide's picture (screenshot tool only; its
+    /// folders are throw-away ones, so nothing real is touched). The calls are examples.
+    /// </summary>
+    public void SeedDemo()
+    {
+        var t = new DateTime(2026, 12, 23, 1, 0, 0, DateTimeKind.Utc);
+        NetName = "Tuesday Night ARES Net";
+        NetControlCall = "KE4CON";
+        _startedUtc = t;
+        _netFrequencyHz = 3_923_000;
+        CheckIns.Clear();
+        CheckIns.Add(new NetCheckIn("KE4CON", t, "Jim", "Knoxville", State: "TN", County: "Knox", Role: NetRole.NetControl, Acknowledged: true));
+        CheckIns.Add(new NetCheckIn("W4ABC", t.AddMinutes(2), "Ann", "Maryville", State: "TN", County: "Blount", Priority: CheckInPriority.Priority, HasTraffic: true, Comment: "one message for the EOC"));
+        CheckIns.Add(new NetCheckIn("K4XYZ", t.AddMinutes(3), "Bob", "Sevierville", State: "TN", County: "Sevier", Status: CheckInStatus.ShortTime, Mobile: true));
+        CheckIns.Add(new NetCheckIn("N4QRP", t.AddMinutes(5), "Carol", "Oak Ridge", State: "TN", County: "Anderson", Qrp: true, Role: NetRole.Relay, Acknowledged: true, Logged: true));
+        CheckIns.Add(new NetCheckIn("KJ4DEF", t.AddMinutes(7), "Dave", "Lenoir City", State: "TN", County: "Loudon", Status: CheckInStatus.CheckedOut, Acknowledged: true));
+        _talkingCall = "W4ABC";
+        SortOrder = NetSortOrder.CallingOrder;
+        MemberListInfo = "Member list: 42 stations.";
+        RefreshRows();
+        RefreshSummary();
+        Status = "Checked in KJ4DEF.";
     }
 
     public void ReportSaved(string path) => Status = $"Saved to {path}";

@@ -50,6 +50,7 @@ public sealed class NetSessionStore
     public const int CurrentFormatVersion = 1;
     public const string CurrentFileName = "current-net.json";
     public const string HistoryFolderName = "History";
+    public const string MembersFileName = "members.json";
 
     private static readonly JsonSerializerOptions Json = new()
     {
@@ -67,6 +68,7 @@ public sealed class NetSessionStore
 
     public string CurrentFile => Path.Combine(Folder, CurrentFileName);
     public string HistoryFolder => Path.Combine(Folder, HistoryFolderName);
+    public string MembersFile => Path.Combine(Folder, MembersFileName);
 
     /// <summary>
     /// Writes the net in progress. Returns null on success, otherwise a plain-language error
@@ -166,6 +168,55 @@ public sealed class NetSessionStore
 
     /// <summary>Reads one finished net from history.</summary>
     public (NetSessionRecord? Net, string? Error) LoadPast(PastNet past) => TryRead(past.FilePath);
+
+    /// <summary>
+    /// Every finished net that can be read, oldest first — what the "regulars" lookup is built
+    /// from. Files that cannot be read are skipped (they are still listed nowhere, same as
+    /// <see cref="ListHistory"/>).
+    /// </summary>
+    public IReadOnlyList<NetSessionRecord> LoadAllHistory()
+    {
+        var list = new List<NetSessionRecord>();
+        foreach (PastNet p in ListHistory())
+        {
+            var (net, _) = TryRead(p.FilePath);
+            if (net is not null) list.Add(net);
+        }
+        return list.OrderBy(n => n.StartedUtc).ToList();
+    }
+
+    /// <summary>
+    /// Keeps the member list the NCO loaded (written atomically, the previous copy kept as
+    /// <c>members.json.bak</c>). Returns null on success, otherwise a plain-language error.
+    /// </summary>
+    public string? SaveMembers(IReadOnlyList<NetRegular> members)
+    {
+        try
+        {
+            Directory.CreateDirectory(Folder);
+            WriteAtomically(MembersFile, JsonSerializer.Serialize(members, Json), keepBackup: true);
+            return null;
+        }
+        catch (Exception ex)
+        {
+            return $"Could not save the member list to {MembersFile}: {ex.Message}";
+        }
+    }
+
+    /// <summary>The saved member list (empty when there is none). A damaged file gives an error and an empty list.</summary>
+    public (IReadOnlyList<NetRegular> Members, string? Error) LoadMembers()
+    {
+        try
+        {
+            if (!File.Exists(MembersFile)) return (Array.Empty<NetRegular>(), null);
+            var list = JsonSerializer.Deserialize<List<NetRegular>>(File.ReadAllText(MembersFile), Json);
+            return ((IReadOnlyList<NetRegular>?)list ?? Array.Empty<NetRegular>(), null);
+        }
+        catch (Exception ex)
+        {
+            return (Array.Empty<NetRegular>(), $"The member list could not be read ({ex.Message}); fill-in from it is off until it is loaded again.");
+        }
+    }
 
     /// <summary>
     /// The history file name for a net: its start time and a safe version of its name, e.g.

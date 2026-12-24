@@ -184,6 +184,9 @@ public static class ShotCapture
             case AntennaTuneViewModel tune:
                 tune.SeedDemo();
                 break;
+            case NetControlViewModel net:
+                net.SeedDemo();
+                break;
             case DStarViewModel dv:
                 dv.MyCall = "KE4CON";
                 dv.MyNote = "705";

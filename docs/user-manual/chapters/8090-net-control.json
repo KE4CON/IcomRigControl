@@ -9,17 +9,19 @@
     "Setting up the net",
     "Preamble and closing scripts",
     "Taking a check-in",
+    "Your net is saved as you go",
     "Understanding the four priorities",
     "Reading the roster",
     "Working the net",
     "The running tally",
     "Logging a check-in to your QSO log",
     "Exporting the net (report and ICS 309)",
-    "Starting a fresh net",
+    "Closing a net and starting a fresh one",
+    "Past nets",
     "Troubleshooting"
   ],
   "blocks": [
-    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Open **Net Control** from the **LOGGING** menu. Type the net's name and your callsign at the top and click **Save net details**. As each station calls in, type their callsign (and name, location, priority, and whether they have traffic) and click **Add check-in** — they drop into the roster below. Click **Mark called** when you've acknowledged a station on the air. When the net ends, click **Save net report** or **Save as ICS 309** to write the whole net to a file you can print or hand in. This window never transmits — you still talk on the radio yourself."}},
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "Open **Net Control** from the **NET LOGGING** menu. Type the net's name and your callsign at the top and click **Save net details**. As each station calls in, type their callsign (and name, location, priority, and whether they have traffic) and click **Add check-in** — they drop into the roster below. Every check-in is saved to your computer the moment you add it, so if the program closes unexpectedly, the net comes back when you open the window again. Click **Mark called** when you've acknowledged a station on the air. When the net ends, click **Save net report** or **Save as ICS 309** to write the whole net to a file you can print or hand in, then **Close net and start a new one** to keep it in **Past nets**. This window never transmits — you still talk on the radio yourself."}},
 
     {"h1": "What Net Control Is"},
     {"p": "A **directed net** is an on-air meeting run by one station — the **Net Control Operator (NCO)**, also called Net Control Station. Everyone who wants to talk first \"checks in\" to the NCO, who writes them down and then calls on them one at a time, in an order that puts urgent traffic first. Nets are the backbone of **Emergency Communications (EMCOMM)**: when a storm or an exercise is on, the NCO keeps order so dozens of stations don't talk over each other, and keeps a written record of who was on and what they passed."},
@@ -29,8 +31,8 @@
     {"p": "Anyone running a net: a weekly club check-in net, an Amateur Radio Emergency Service (ARES) or Radio Amateur Civil Emergency Service (RACES) training net, a severe-weather (SKYWARN) net, or a real activation. If you are a station checking *in* to someone else's net, you don't need this window — you just call in and let the NCO write you down. This is the tool for the person running the show."},
 
     {"h1": "Opening the Window"},
-    {"p": "On the dashboard, open the **LOGGING** menu at the top and click **Net Control (EMCOMM)**. A window titled **Net Control** opens and stays open beside the dashboard, so your meters, waterfall, and transmit indicator remain in view while you run the net."},
-    {"image": {"path": "images/8090-net-control_01.png", "caption": "The Net Control window: the net-name and NCO-call row with Save/Start buttons and a collapsible scripts panel at the top; a 'Take a check-in' form (Call, Name, Location, Priority, Traffic, Comment, Add); the roster of check-in rows below, each with a colored priority badge and Mark-called / Log-QSO / Remove buttons; and the running tally with the Save-report buttons at the bottom."}},
+    {"p": "On the dashboard, open the **NET LOGGING** menu at the top (it sits right after **LOGGING**) and click **Net Control (run a net)**. A window titled **Net Control** opens and stays open beside the dashboard, so your meters, waterfall, and transmit indicator remain in view while you run the net. Only one Net Control window opens at a time: if it is already open, clicking the menu item again brings it to the front."},
+    {"image": {"path": "images/8090-net-control_01.png", "caption": "The Net Control window: the net-name and NCO-call row with the Save and Close-net buttons, the Past nets list with its Open button, and a collapsible scripts panel at the top; a 'Take a check-in' form (Call, Name, Location, Priority, Traffic, Comment, Add); the roster of check-in rows below, each with a colored priority badge and Mark-called / Log-QSO / Remove buttons; and the running tally with the Save-report buttons at the bottom."}},
 
     {"h1": "Setting Up the Net"},
     {"p": "The top strip identifies the net. Fill it in once at the start; the values are remembered for next time."},
@@ -41,7 +43,8 @@
         ["**Net name**", "A plain name for the net, for example \"Tuesday Night ARES Net\" or \"County SKYWARN Net.\" It appears on every report you export."],
         ["**NCO call**", "Your callsign as net control. It fills in automatically from your station callsign in Settings; change it here if a different operator is running this net. It appears as the \"to\" station on the ICS 309 export."],
         ["**Save net details**", "Remembers the net name, your call, and the scripts (below) so they're already filled in the next time you open the window."],
-        ["**Start new net (clear roster)**", "Empties the roster and restarts the net's clock for a brand-new session. Keeps the net name and your call. See \"Starting a Fresh Net\" below."]
+        ["**Close net and start a new one**", "Keeps the net you just ran in **Past nets**, then empties the roster and restarts the net's clock for a brand-new session. Keeps the net name and your call. See \"Closing a Net and Starting a Fresh One\" below."],
+        ["**Past nets** and **Open**", "A list of every net you have closed, newest first, showing its date and start time in UTC, its name and how many stations checked in. Pick one and click **Open** to bring it back on screen. See \"Past Nets\" below."]
       ]
     }},
 
@@ -59,6 +62,11 @@
       "Click **Add check-in**. The station drops into the roster below, stamped with the current time, and the form clears for the next caller."
     ]},
     {"callout": {"kind": "note", "label": "Already on the list?", "text": "If you type a callsign that is already in the roster, the window tells you so and does not add a duplicate. Use that station's existing row to update them or to call them again — one row per station keeps the log clean."}},
+
+    {"h1": "Your Net Is Saved as You Go"},
+    {"p": "You never need to press a Save button to protect the roster. The moment you add a check-in, mark a station called, or remove a row, the window writes the whole net to a file on your computer. If the program closes unexpectedly — a crash, a power cut, a laptop battery running flat, or you simply close the window by mistake — nothing is lost. Open **Net Control** again and the roster is back exactly as it was, with the same check-in times. The status line at the bottom says **Picked up the net you were running** and how many check-ins it found."},
+    {"p": "The file lives in your IcomRigControl data folder, in **Logs → Nets**: that is **Documents → IcomRigControl → Logs → Nets** on Windows, macOS and Linux. The net in progress is **current-net.json**; each time it is saved, the copy before the change is kept beside it as **current-net.json.bak**. Because the folder sits inside **Logs**, the program's own backup (**TOOLS & SETUP → Backup & Restore**, with the **QSO logs and activity CSVs** box ticked, which it is by default) takes your nets with it."},
+    {"callout": {"kind": "note", "label": "If the saved file is damaged.", "text": "If the file can't be read (for example a disk error), the window does not delete it. It renames it to **current-net.json.damaged-** followed by the date and time, loads the copy from before the last change, and tells you so on the status line. At worst you lose the very last change, never the net."}},
 
     {"h1": "Understanding the Four Priorities"},
     {"p": "Priority is how the NCO decides who to call first. The window color-codes each level so the urgent ones jump out of the roster at a glance. The levels follow the standard message-precedence order used in amateur traffic handling:"},
@@ -114,18 +122,24 @@
     {"p": "The ICS 309 export uses exactly the same communications-log format as the ICS Forms window (previous chapter), so a net you run here drops straight into the incident paperwork with no retyping. For the Activity Log (ICS 214) or a General Message (ICS 213), use the ICS Forms window."},
     {"callout": {"kind": "note", "label": "Where saved files go.", "text": "You choose the folder in the Save dialog, so the file lands wherever you point it. A good habit is a dated folder per net or per incident, so a week of nets doesn't pile into one place. The status line at the bottom confirms the full path of whatever you just saved."}},
 
-    {"h1": "Starting a Fresh Net"},
-    {"p": "Click **Start new net (clear roster)** to wipe the roster and restart the net's clock for a new session — for example the following week's net, or a second net on the same day. Your net name, callsign, and scripts stay put, so you're ready to take the first check-in immediately. If you want to keep the net you just ran, export it first: starting a new net clears the roster from the screen and cannot be undone (the files you already saved are untouched)."},
+    {"h1": "Closing a Net and Starting a Fresh One"},
+    {"p": "When the net is over, save any report you need (above), then click **Close net and start a new one**. The net you just ran moves into **Past nets**, the roster clears, and the net's clock restarts for a new session — for example the following week's net, or a second net on the same day. Your net name, callsign, and scripts stay put, so you're ready to take the first check-in immediately. If the program can't move the net into Past nets (for example the disk is full), it says so and leaves the roster on screen, so nothing is lost. A net with no check-ins isn't worth keeping, so it simply clears."},
+
+    {"h1": "Past Nets"},
+    {"p": "Every net you close is kept, so you can look back at it later. Click the **Past nets** box at the top of the window to see them, newest first — for example **2026-12-23 0100 UTC · Tuesday Night ARES Net · 12 check-ins**. Pick one and click **Open**. The net you have on screen (if it has any check-ins) is closed into Past nets first, then the one you picked comes back on screen with its own name, start time, frequency and check-ins. You can save its report or ICS 309 again, or carry on adding check-ins. When you click **Close net and start a new one**, it goes back into Past nets and its entry is updated rather than copied."},
+    {"callout": {"kind": "tip", "label": "Past nets are files too.", "text": "Each past net is one file in **Logs → Nets → History**, named after its start time and net name, for example **net_20261223_010000_Tuesday_Night_ARES_Net.json**. Keep them, copy them to a thumb drive, or delete old ones you no longer need; the list simply shows whatever is in that folder."}},
 
     {"h1": "Troubleshooting"},
     {"bullets": [
       "**\"Add check-in does nothing.\"** Make sure the **Call** box isn't empty — the callsign is the one required field. The status line at the bottom says \"Type the station's callsign\" when it's blank.",
       "**\"It says the station is already checked in.\"** That callsign is already on the roster. Scroll down to find their row and update or re-call them there — the window keeps one row per station on purpose, so nobody is logged twice.",
       "**\"The NCO call is wrong / blank.\"** It fills in from your station callsign in **Settings → My Station**. Set your callsign there, or just type the correct call in the **NCO call** box and click **Save net details**.",
-      "**\"The frequency on the report says (not set).\"** The report stamps whatever frequency the radio is tuned to. If you're in demo mode or not connected, there's no real frequency to record — connect to the radio and the frequency appears on the next export.",
-      "**\"Log QSO says logging isn't available.\"** The QSO log wasn't passed to this window. Open Net Control from the dashboard's **LOGGING** menu (not from an unusual path) so it shares the main log, and try again.",
-      "**\"I cleared the net by accident.\"** The roster on screen is gone, but any report you had already **saved to a file** is safe. In future, export the net report before clicking **Start new net** — there's no undo for clearing the roster.",
-      "**\"The CSV looks jumbled.\"** A CSV is meant for a spreadsheet, not a text editor — open it in Excel, Numbers, Google Sheets, or LibreOffice and it lines up into columns. For something to read on screen, use one of the **text** buttons instead."
+      "**\"The frequency on the report says (not set).\"** The report uses the frequency the radio was tuned to when you took the first check-in (and, before any check-in, wherever the radio is now). If you were in demo mode or not connected, there was no real frequency to record — connect to the radio before you take the first check-in.",
+      "**\"Log QSO says logging isn't available.\"** The QSO log wasn't passed to this window. Open Net Control from the dashboard's **NET LOGGING** menu (not from an unusual path) so it shares the main log, and try again.",
+      "**\"I closed the net by accident.\"** Nothing is lost: it is in **Past nets**. Pick it and click **Open** to bring it back on screen.",
+      "**\"The CSV looks jumbled.\"** A CSV is meant for a spreadsheet, not a text editor — open it in Excel, Numbers, Google Sheets, or LibreOffice and it lines up into columns. For something to read on screen, use one of the **text** buttons instead.",
+      "**\"The program closed in the middle of the net.\"** Open **Net Control** again from the **NET LOGGING** menu. The roster comes back as it was, and the status line says **Picked up the net you were running**.",
+      "**\"The status line says Warning: Could not save the net.\"** The window couldn't write to **Documents/IcomRigControl/Logs/Nets** (a full disk, or a folder you can't write to). The roster on screen is still there. Save a net report straight away as a copy, then free some disk space; the next change you make saves the whole net again."
     ]},
     {"p": "The next chapter covers the Radiogram window — composing and logging formal National Traffic System messages."}
   ]

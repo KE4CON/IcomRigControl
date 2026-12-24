@@ -95,8 +95,13 @@
                     <MenuItem Header="Grid Map (VUCC)" Command="{Binding OpenGridMapCommand}"/>
                     <MenuItem Header="Analytics" Command="{Binding OpenAnalyticsCommand}"/>
                     <MenuItem Header="ICS Forms (EMCOMM)" Command="{Binding OpenIcsFormsCommand}"/>
-                    <MenuItem Header="Net Control (EMCOMM)" Command="{Binding OpenNetControlCommand}"/>
                     <MenuItem Header="Radiogram / NTS (EMCOMM)" Command="{Binding OpenRadiogramCommand}"/>
+                </MenuItem>
+
+                <!-- Net logging has its own menu (Jim, 2026-12-24): running a net is a different job from
+                     logging contacts, and more net tools (saved nets, net scripts) land here. -->
+                <MenuItem Header="NET LOGGING">
+                    <MenuItem Header="Net Control (run a net)" Command="{Binding OpenNetControlCommand}"/>
                 </MenuItem>
 
                 <MenuItem Header="DECODE &amp; KEYER">

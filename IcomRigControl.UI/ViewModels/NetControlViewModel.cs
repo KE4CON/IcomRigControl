@@ -22,10 +22,21 @@ public partial class NetControlViewModel : ViewModelBase
     private readonly Transceiver _tx;
     private readonly SettingsService _settings;
     private readonly QsoLogger? _qsoLogger;
+    private readonly NetSessionStore? _store;
 
     private DateTime _startedUtc = DateTime.UtcNow;
+    // The net's frequency: taken from the radio at the first check-in (or from the saved file
+    // when a net is picked up again), so a report saved later still names the net's frequency
+    // even if the operator has tuned away. 0 = not known yet; the live frequency is used then.
+    private long _netFrequencyHz;
+    private bool _restoring;
 
     public ObservableCollection<NetCheckIn> CheckIns { get; } = new();
+
+    /// Finished nets kept on disk, newest first (empty when there is no store).
+    public ObservableCollection<PastNet> PastNets { get; } = new();
+
+    [ObservableProperty] private PastNet? _selectedPastNet;
 
     /// Priorities for the add-form picker, lowest first.
     public IReadOnlyList<CheckInPriority> Priorities { get; } =
@@ -48,19 +59,89 @@ public partial class NetControlViewModel : ViewModelBase
     [ObservableProperty] private string _summary = "No check-ins yet.";
     [ObservableProperty] private string _status = "";
 
-    public NetControlViewModel(Transceiver transceiver, SettingsService settings, QsoLogger? qsoLogger = null)
+    /// <param name="store">Where the roster is kept on disk. When given, every change is saved
+    /// at once and a net left open (program closed, crash, power cut) is picked up again here.
+    /// Null keeps the roster in memory only (tests, design view).</param>
+    public NetControlViewModel(Transceiver transceiver, SettingsService settings, QsoLogger? qsoLogger = null,
+        NetSessionStore? store = null)
     {
         _tx = transceiver;
         _settings = settings;
         _qsoLogger = qsoLogger;
+        _store = store;
 
         var s = _settings.Load();
         NetName = string.IsNullOrWhiteSpace(s.NetName) ? "" : s.NetName;
         NetControlCall = FirstNonBlank(s.NetControlCall, s.MyCallsign, s.AprsCallsign, s.DxClusterLoginCall);
         Preamble = s.NetPreamble;
         Closing = s.NetClosing;
+
+        PickUpSavedNet();
+        RefreshPastNets();
+        CheckIns.CollectionChanged += (_, _) => SaveRoster();
         RefreshSummary();
     }
+
+    /// <summary>Puts a net that was still open on disk back on screen.</summary>
+    private void PickUpSavedNet()
+    {
+        if (_store is null) return;
+        var (net, error) = _store.LoadCurrent();
+        if (net is not null && net.CheckIns.Count > 0)
+        {
+            LoadIntoRoster(net);
+            Status = $"Picked up the net you were running (started {net.StartedUtc:HHmm} UTC, " +
+                     $"{net.CheckIns.Count} check-in{(net.CheckIns.Count == 1 ? "" : "s")}). Nothing was lost.";
+        }
+        if (error is not null)
+            Status = error;
+    }
+
+    private void LoadIntoRoster(NetSessionRecord net)
+    {
+        _restoring = true;
+        try
+        {
+            CheckIns.Clear();
+            foreach (NetCheckIn c in net.CheckIns) CheckIns.Add(c);
+        }
+        finally
+        {
+            _restoring = false;
+        }
+        _startedUtc = net.StartedUtc;
+        _netFrequencyHz = net.FrequencyHz;
+        if (!string.IsNullOrWhiteSpace(net.NetName)) NetName = net.NetName;
+        if (!string.IsNullOrWhiteSpace(net.NetControlCall)) NetControlCall = net.NetControlCall;
+    }
+
+    private void RefreshPastNets()
+    {
+        PastNets.Clear();
+        if (_store is null) return;
+        foreach (PastNet p in _store.ListHistory()) PastNets.Add(p);
+    }
+
+    /// <summary>The net as it stands, in the form the store writes.</summary>
+    public NetSessionRecord CurrentRecord()
+    {
+        var info = SessionInfo();
+        return new NetSessionRecord(info.NetName, NetLog.NormalizeCall(info.NetControlCall), info.FrequencyHz,
+            _startedUtc, CheckIns.ToList());
+    }
+
+    /// <summary>Writes the roster to disk after a change. A failure is shown, never thrown.</summary>
+    private void SaveRoster()
+    {
+        if (_store is null || _restoring) return;
+        string? error = _store.SaveCurrent(CurrentRecord());
+        if (error is not null)
+            Status = "Warning: " + error + " The roster on screen is still here — save a net report as a copy.";
+    }
+
+    // The net's name and NCO call are part of the saved roster, so a change is saved too.
+    partial void OnNetNameChanged(string value) { if (CheckIns.Count > 0) SaveRoster(); }
+    partial void OnNetControlCallChanged(string value) { if (CheckIns.Count > 0) SaveRoster(); }
 
     private static string FirstNonBlank(params string?[] values)
         => values.FirstOrDefault(v => !string.IsNullOrWhiteSpace(v))?.Trim().ToUpperInvariant() ?? "";
@@ -80,7 +161,7 @@ public partial class NetControlViewModel : ViewModelBase
     }
 
     public NetSessionInfo SessionInfo()
-        => new(NetName?.Trim() ?? "", NetControlCall ?? "", _tx.FrequencyHz, _startedUtc);
+        => new(NetName?.Trim() ?? "", NetControlCall ?? "", _netFrequencyHz > 0 ? _netFrequencyHz : _tx.FrequencyHz, _startedUtc);
 
     [RelayCommand]
     private void SaveHeader()
@@ -105,6 +186,7 @@ public partial class NetControlViewModel : ViewModelBase
             return;
         }
 
+        if (_netFrequencyHz <= 0 && _tx.FrequencyHz > 0) _netFrequencyHz = _tx.FrequencyHz;
         CheckIns.Add(new NetCheckIn(
             Callsign: call,
             TimeUtc: DateTime.UtcNow,
@@ -180,14 +262,76 @@ public partial class NetControlViewModel : ViewModelBase
         }
     }
 
-    /// <summary>Clears the roster and starts the net timer fresh (keeps the net name/NCO).</summary>
+    /// <summary>
+    /// Closes the net: moves it into the history of past nets (when it has check-ins), then
+    /// clears the roster and starts the net timer fresh (keeps the net name/NCO). If the net
+    /// cannot be moved into history, the roster is NOT cleared, so nothing is lost.
+    /// </summary>
     [RelayCommand]
     private void StartNewNet()
     {
-        CheckIns.Clear();
+        int count = CheckIns.Count;
+        if (!CloseCurrentNet()) return;
+        ClearForNewNet();
+        Status = count > 0
+            ? $"Net closed and kept in Past nets ({count} check-in{(count == 1 ? "" : "s")}). The roster is clear for a new net."
+            : "Started a new net — the roster is clear.";
+    }
+
+    /// <summary>Moves the net on screen into history. False (with Status set) if that failed.</summary>
+    private bool CloseCurrentNet()
+    {
+        if (_store is null || CheckIns.Count == 0)
+        {
+            _store?.Archive(CurrentRecord(), DateTime.UtcNow); // clears an empty in-progress file
+            return true;
+        }
+        string? error = _store.Archive(CurrentRecord(), DateTime.UtcNow);
+        if (error is not null)
+        {
+            Status = error + " The roster was left as it is.";
+            return false;
+        }
+        RefreshPastNets();
+        return true;
+    }
+
+    private void ClearForNewNet()
+    {
+        _restoring = true;
+        try { CheckIns.Clear(); }
+        finally { _restoring = false; }
         _startedUtc = DateTime.UtcNow;
+        _netFrequencyHz = 0;
         RefreshSummary();
-        Status = "Started a new net — the roster is clear.";
+    }
+
+    /// <summary>
+    /// Opens a past net from history so it can be read, exported again or continued. The net
+    /// on screen is closed into history first, so it is never lost.
+    /// </summary>
+    [RelayCommand]
+    private void OpenPastNet()
+    {
+        if (_store is null) return;
+        PastNet? past = SelectedPastNet;
+        if (past is null)
+        {
+            Status = "Pick a net from the Past nets list first.";
+            return;
+        }
+        var (net, error) = _store.LoadPast(past);
+        if (net is null)
+        {
+            Status = $"Could not open that net: {error}";
+            return;
+        }
+        if (!CloseCurrentNet()) return;
+        LoadIntoRoster(net);
+        SaveRoster();
+        RefreshSummary();
+        SelectedPastNet = null;
+        Status = $"Opened {past.Label}. It is the current net again; Close net puts it back in Past nets.";
     }
 
     // ---- Export rendering (the window's save handlers call these) ----

@@ -506,7 +506,7 @@ The radio is now ready to answer. The next chapter opens the app, points it at y
 
 ## Starting the App for the First Time
 
-Start IcomRigControl the normal way — the Desktop or Start-menu shortcut on Windows, the app in your Applications folder on macOS, or the application-menu entry on Linux and the Raspberry Pi. The main window opens as a transceiver-style front panel: a large frequency readout and tuning dial, a spectrum waterfall taking up most of the window, meters, transmit controls, and a collapsible panel of radio controls. Across the very top is a **menu bar** — **LOGGING**, **DECODE & KEYER**, **DX & PROPAGATION**, **REMOTE**, and **TOOLS & SETUP** — and every other feature opens from one of those menus.
+Start IcomRigControl the normal way — the Desktop or Start-menu shortcut on Windows, the app in your Applications folder on macOS, or the application-menu entry on Linux and the Raspberry Pi. The main window opens as a transceiver-style front panel: a large frequency readout and tuning dial, a spectrum waterfall taking up most of the window, meters, transmit controls, and a collapsible panel of radio controls. Across the very top is a **menu bar** — **LOGGING**, **NET LOGGING**, **DECODE & KEYER**, **DX & PROPAGATION**, **REMOTE**, and **TOOLS & SETUP** — and every other feature opens from one of those menus.
 
 ![The IcomRigControl main dashboard as it first opens in Demo mode. The numbered callouts identify the menu bar, the radio-model badge, the frequency readout, the tuning dial, the spectrum waterfall, and the meter strip; a key lists them beneath the figure.](images/05-first-launch_01.png)
 

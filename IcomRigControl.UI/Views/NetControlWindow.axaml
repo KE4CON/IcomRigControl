@@ -33,9 +33,27 @@
                 <StackPanel Orientation="Horizontal" Spacing="8">
                     <Button Content="Save net details" Command="{Binding SaveHeaderCommand}"
                             Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="12,6"/>
-                    <Button Content="Start new net (clear roster)" Command="{Binding StartNewNetCommand}"
+                    <Button Content="Close net and start a new one" Command="{Binding StartNewNetCommand}"
+                            ToolTip.Tip="Keeps this net in Past nets, then clears the roster for a new net"
                             Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="12,6"/>
                 </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="Past nets" Foreground="{DynamicResource ThemeSubtext}" Width="90" VerticalAlignment="Center"/>
+                    <ComboBox ItemsSource="{Binding PastNets}" SelectedItem="{Binding SelectedPastNet}" Width="420"
+                              PlaceholderText="Nets you have closed are kept here"
+                              ToolTip.Tip="Every net you close is kept on disk. Pick one to open it again.">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="s:PastNet">
+                                <TextBlock Text="{Binding Label}"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <Button Content="Open" Command="{Binding OpenPastNetCommand}"
+                            ToolTip.Tip="Opens the picked net so you can read it, save its report again or carry on"
+                            Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="12,6"/>
+                </StackPanel>
+                <TextBlock Foreground="{DynamicResource ThemeSubtext}" FontSize="11" TextWrapping="Wrap"
+                           Text="Every check-in is saved to disk the moment you add it. If the program closes unexpectedly, the net comes back when you open this window again."/>
                 <Expander Header="Preamble &amp; closing scripts (read on air)" Foreground="{DynamicResource ThemeSubtext}">
                     <StackPanel Spacing="6" Margin="0,6,0,0">
                         <TextBlock Text="Preamble" Foreground="{DynamicResource ThemeSubtext}" FontSize="12"/>

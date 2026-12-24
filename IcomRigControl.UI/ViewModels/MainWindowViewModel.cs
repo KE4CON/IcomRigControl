@@ -661,11 +661,22 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
         new Views.IcsFormsWindow { DataContext = vm }.Show();
     }
 
+    // Only one Net Control window at a time: both would write the same saved roster file.
+    private Views.NetControlWindow? _netControlWindow;
+
     [RelayCommand]
     private void OpenNetControl()
     {
-        var vm = new NetControlViewModel(_transceiver, _settingsService, _qsoLogger);
-        new Views.NetControlWindow { DataContext = vm }.Show();
+        if (_netControlWindow is not null)
+        {
+            _netControlWindow.Activate();
+            return;
+        }
+        var vm = new NetControlViewModel(_transceiver, _settingsService, _qsoLogger,
+            new NetSessionStore(System.IO.Path.Combine(AppPaths.DataFolder, "Logs", "Nets")));
+        _netControlWindow = new Views.NetControlWindow { DataContext = vm };
+        _netControlWindow.Closed += (_, _) => _netControlWindow = null;
+        _netControlWindow.Show();
     }
 
     [RelayCommand]

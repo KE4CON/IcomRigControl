@@ -307,7 +307,7 @@ Pressing **Tune** (either one) starts a tuning cycle: the radio emits a brief, l
 
 The **SCAN** row in the VFO head has two buttons, **Scan** and **Stop**, that mirror the radio's own scan keys. Scanning tells the radio to step through frequencies (or through your saved memory channels) on its own, looking for activity, so you don't have to turn the dial by hand hunting for a signal.
 
-**Scan** starts the right kind of scan for how the radio is set right now:
+**Scan** starts the scan chosen in the **scan type** box on the line under it. The first choice, **Programmed / memory**, starts the right kind of scan for how the radio is set right now:
 
 | If the radio is in… | Scan does this |
 | --- | --- |
@@ -320,7 +320,38 @@ Next to Stop is a **∂F scan** (said "delta-F scan") control: a span box and a 
 
 > **Scanning never transmits.** — Scanning only listens, so it is always allowed — it works even when Receive-Only (TX inhibit) is on, and it never keys the radio. If a scan does not start, make sure you are connected to the radio; and remember a programmed scan needs scan edges set on the radio, while a memory scan needs at least a couple of saved memory channels.
 
-> **More scan types live on the radio.** — You now have the everyday **Scan/Stop** pair and the **∂F scan** here, all working the same on all three radios. The radio also offers a few finer types (fine scan, select-memory and mode-select scans) that you can start from its own keys; those are a planned future addition here.
+The scan type box offers every scan the radio's CI-V (Computer Interface V, Icom's remote-control language) reference lists for your model:
+
+| Scan type | What it does |
+| --- | --- |
+| Programmed / memory | The everyday scan described above: a programmed scan in VFO mode, a memory scan in Memory mode. |
+| Programmed | Sweeps between the scan edges you set on the radio, pausing on signals. |
+| Fine programmed | The same, but it slows down to a fine step when it finds a signal, so it stops closer to it. |
+| ∂F / Fine ∂F | Sweeps the span in the ∂F box around your frequency; the fine type slows down on signals. |
+| Memory | Steps through every stored memory channel. |
+| Select memory | Steps only through memory channels you marked as select channels (see below). |
+| Mode select (IC-705 only) | Steps through memory channels that are in the same mode as the one you are on. |
+
+Two more buttons sit on the same line. **Resume** (ON / OFF) decides what the scan does when it finds a signal: with ON it pauses and then carries on, with OFF it stops there. **SEL scan** (ALL, SEL1, SEL2, SEL3) decides which select channels a **Select memory** scan covers. The radio cannot report either setting back, so after you connect they show what you last sent.
+
+
+### Working with memory channels
+
+The **MEMORY** line under the scan line works the radio's memory channels directly, the same as its own memory keys:
+
+| Control | What it does |
+| --- | --- |
+| Channel box and **Go** | Type a channel number (00-99 on the IC-705, 1-99 on the IC-7300 and IC-7300MK2) and click **Go**. The radio switches to Memory mode on that channel. |
+| **P1** / **P2** (IC-7300 and IC-7300MK2) | Go to the scan edge channels P1 and P2 that set where a programmed scan starts and stops. |
+| Group box and **Group** (IC-705 only) | Go to one of the IC-705's memory groups, 0-99. Type 100 for the call channels. |
+| **M→VFO** | Copies the selected memory channel into the VFO, so you can tune away from it. |
+| **Write** | Stores what the radio shows now (frequency, mode and so on) into the selected memory channel. |
+| **Clear** | Empties the selected memory channel. P1 and P2 cannot be cleared. |
+| **not SEL / SEL1 / SEL2 / SEL3** | Marks the selected memory channel as a select channel (or not), for the Select memory scan. |
+
+> **Write and Clear ask twice.** — Write replaces whatever was stored in the channel, and Clear erases it; neither can be undone. So the first click only changes the button to **Sure? Click again**; click it again within four seconds to go ahead. If you are about to change channels you care about, save a copy first with **TOOLS & SETUP → Memory Editor**.
+
+> **Waiting on real radios.** — These scan and memory commands are taken byte for byte from Icom's CI-V references for each radio, but they have not yet been tried on a real radio. If one does not do what this section says, please report it.
 
 
 ## Duplex: Working FM Repeaters (Simplex / DUP− / DUP+) — IC-705
@@ -570,7 +601,7 @@ Click **More controls** at the right end of the mode row to open the rest of the
 
 | Panel | What is in it |
 | --- | --- |
-| SCAN and REPEATER OFFSET | **Scan**, **Stop** and the **∂F scan** (a sweep around your frequency) with its span box; **Simplex**, **DUP−** and **DUP+** for repeaters, with the repeater offset and a box to change it. These are on the IC-705 only: the IC-7300 and IC-7300MK2 have no duplex. |
+| SCAN, MEMORY and REPEATER OFFSET | **Scan**, **Stop** and the **∂F scan** (a sweep around your frequency) with its span box; the scan type box, **Resume** and **SEL scan**; the **MEMORY** line (channel box, **Go**, P1/P2 or the IC-705 group, **M→VFO**, **Write**, **Clear** and the select-channel button), the same as the Classic drawer's (see the Classic chapter for each one); **Simplex**, **DUP−** and **DUP+** for repeaters, with the repeater offset and a box to change it. These are on the IC-705 only: the IC-7300 and IC-7300MK2 have no duplex. |
 | BAND STACKING | Recall the frequency and mode you last used on a band, from the radio's three band-stacking registers. |
 | FM TONES | The repeater tone and tone-squelch tone, and the DTCS (Digital Tone Coded Squelch) code and polarity. |
 | RECEIVE FILTER | The picture of your receive filter, as in the Classic drawer. |

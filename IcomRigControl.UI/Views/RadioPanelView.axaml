@@ -322,7 +322,7 @@
                         <TextBlock Text="SCAN" Foreground="{DynamicResource ThemeMuted}" FontSize="12"
                                    FontWeight="Bold" VerticalAlignment="Center"/>
                         <Button Classes="tool" Content="Scan" Command="{Binding StartScanCommand}" MinWidth="56"
-                                ToolTip.Tip="Start a scan — a programmed (band) scan in VFO mode, or a memory scan in Memory mode"/>
+                                ToolTip.Tip="Start the scan chosen in the scan-type box below"/>
                         <Button Classes="tool" Content="Stop" Command="{Binding StopScanCommand}" MinWidth="56"
                                 ToolTip.Tip="Stop the current scan"/>
                         <TextBlock Text="∂F" Foreground="{DynamicResource ThemeMuted}" FontSize="12" VerticalAlignment="Center" Margin="8,0,0,0"
@@ -336,6 +336,43 @@
                         </ComboBox>
                         <Button Classes="tool" Content="∂F Scan" Command="{Binding StartDeltaFScanCommand}" MinWidth="64"
                                 ToolTip.Tip="Start a ∂F scan over the selected span, centered on your current frequency"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,4,0,0">
+                        <ComboBox ItemsSource="{Binding ScanTypeOptions}" SelectedItem="{Binding SelectedScanType, Mode=TwoWay}"
+                                  FontSize="11" MinWidth="150" VerticalAlignment="Center"
+                                  ToolTip.Tip="Which of the radio's scans the Scan button starts. The ∂F types use the span in the ∂F box.">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate><TextBlock Text="{Binding Label}" FontSize="11"/></DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <Button Classes="tool" Content="{Binding ScanResumeControl.Display}" Command="{Binding ScanResumeControl.CycleCommand}"
+                                ToolTip.Tip="Scan resume: ON, the scan pauses on a signal and carries on; OFF, it stops there"/>
+                        <Button Classes="tool" Content="{Binding SelectScanGroupControl.Display}" Command="{Binding SelectScanGroupControl.CycleCommand}"
+                                ToolTip.Tip="Which select channels a Select memory scan covers: ALL, SEL1, SEL2 or SEL3"/>
+                    </StackPanel>
+                    <!-- Memory channels (08 / 09 / 0A / 0B, 705 groups 08 A0, P1/P2 08 01, select channels 0E B0/B1) -->
+                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,4,0,0">
+                        <TextBlock Text="MEMORY" Foreground="{DynamicResource ThemeMuted}" FontSize="12" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,0,0"/>
+                        <TextBox Text="{Binding MemoryChannelInput, Mode=TwoWay}" Width="56" FontSize="11" VerticalAlignment="Center"
+                                 PlaceholderText="{Binding MemoryChannelHint}" ToolTip.Tip="A memory channel number"/>
+                        <Button Classes="tool" Content="Go" Command="{Binding GoToMemoryCommand}"
+                                ToolTip.Tip="Go to that memory channel (the radio switches to Memory mode)"/>
+                        <Button Classes="tool" Content="P1" Command="{Binding GoToScanEdgeCommand}" CommandParameter="1" IsVisible="{Binding ShowScanEdges}"
+                                ToolTip.Tip="Go to scan edge channel P1"/>
+                        <Button Classes="tool" Content="P2" Command="{Binding GoToScanEdgeCommand}" CommandParameter="2" IsVisible="{Binding ShowScanEdges}"
+                                ToolTip.Tip="Go to scan edge channel P2"/>
+                        <TextBox Text="{Binding MemoryGroupInput, Mode=TwoWay}" Width="56" FontSize="11" VerticalAlignment="Center" IsVisible="{Binding ShowMemoryGroups}"
+                                 PlaceholderText="group" ToolTip.Tip="IC-705 memory group, 0-99 (100 = the call channels)"/>
+                        <Button Classes="tool" Content="Group" Command="{Binding GoToMemoryGroupCommand}" IsVisible="{Binding ShowMemoryGroups}"
+                                ToolTip.Tip="Go to that memory group"/>
+                        <Button Classes="tool" Content="M→VFO" Command="{Binding MemoryToVfoCommand}"
+                                ToolTip.Tip="Copy the selected memory channel to the VFO"/>
+                        <Button Classes="tool" Content="{Binding WriteMemoryLabel}" Command="{Binding WriteMemoryCommand}"
+                                ToolTip.Tip="Store what the radio shows into the selected memory channel. Click twice: it replaces what is there."/>
+                        <Button Classes="tool" Content="{Binding ClearMemoryLabel}" Command="{Binding ClearMemoryCommand}"
+                                ToolTip.Tip="Empty the selected memory channel. Click twice. P1 and P2 cannot be cleared."/>
+                        <Button Classes="tool" Content="{Binding SelectChannelControl.Display}" Command="{Binding SelectChannelControl.CycleCommand}"
+                                ToolTip.Tip="Make the selected memory channel a select channel (SEL1, SEL2, SEL3) or not"/>
                     </StackPanel>
 
                     <!-- Duplex row (command 0F 10/11/12 + offset 0C/0D): FM repeater direction and

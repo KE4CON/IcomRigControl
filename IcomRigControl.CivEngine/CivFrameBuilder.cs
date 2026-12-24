@@ -179,6 +179,43 @@ public class CivFrameBuilder
     public byte[] AbortCw() =>
         Build(CivCommands.SendCwMessage, data: new byte[] { 0xFF });
 
+    // ── The radio's own memory keyer, M1-M8 (command 1A 02) ──────────────────
+    /// The characters the memory keyer takes (IC-705 reference p.20 / MK2 p.19 character table):
+    /// numbers, letters, word space, / ? , . @, ^ (joins the next two letters, ^BT), * (contest number).
+    public const string KeyerMemoryAllowedCharacters = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ /?,.@^*";
+
+    /// Text bytes 2-71 of the 1A 02 field: up to 70 characters per channel.
+    public const int KeyerMemoryMaxLength = 70;
+
+    /// The keyer memory text the radio would store: upper-cased, only the characters it takes,
+    /// at most 70. An empty result is sent as one space, which the references say clears it.
+    public static string CleanKeyerMemoryText(string? text)
+    {
+        var sb = new System.Text.StringBuilder(KeyerMemoryMaxLength);
+        foreach (char c in (text ?? string.Empty).ToUpperInvariant())
+        {
+            if (sb.Length >= KeyerMemoryMaxLength) break;
+            if (KeyerMemoryAllowedCharacters.IndexOf(c) >= 0) sb.Append(c);
+        }
+        return sb.ToString().TrimEnd();
+    }
+
+    /// Read one memory keyer channel (1 = M1 … 8 = M8): 1A 02 [channel].
+    public byte[] ReadKeyerMemory(int channel) =>
+        Build(CivCommands.MemorySetMenu, CivCommands.KeyerMemorySub,
+            new[] { BcdCodec.EncodeBcdByte(Math.Clamp(channel, 1, 8)) });
+
+    /// Store text in one memory keyer channel: 1A 02 [channel] [text]. Empty text clears it.
+    public byte[] WriteKeyerMemory(int channel, string? text)
+    {
+        string clean = CleanKeyerMemoryText(text);
+        if (clean.Length == 0) clean = " ";
+        var data = new byte[1 + clean.Length];
+        data[0] = BcdCodec.EncodeBcdByte(Math.Clamp(channel, 1, 8));
+        for (int i = 0; i < clean.Length; i++) data[i + 1] = (byte)clean[i];
+        return Build(CivCommands.MemorySetMenu, CivCommands.KeyerMemorySub, data);
+    }
+
     // ── Voice TX memory (command 28) ─────────────────────────────────────────
 
     /// Build a frame that transmits a recorded voice memory T1-T8 (command 28 00,

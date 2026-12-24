@@ -157,6 +157,7 @@ public partial class Transceiver
     private bool ApplyExtraFrame(CivFrame frame)
     {
         if (ApplyScopeSettingFrame(frame)) return true;
+        if (ApplyKeyerMemoryFrame(frame)) return true;
         switch (frame.Command)
         {
             case CivCommands.ReadDuplexOffset when frame.Data.Length >= 3:

@@ -2966,7 +2966,7 @@ When you click Send, IcomRigControl doesn't generate Morse audio itself — it t
 
 On the dashboard, click **Keyer**. A window titled **Keyer Memories** opens. Its note at the top reminds you of the essentials: CW macros are sent as Morse via the radio (it must be in a CW mode), voice memories must have been recorded on the radio first, and each CW message is capped at 30 characters. The window has two sections — **CW Keyer** and **Voice TX Memory** — and a status line.
 
-![The Keyer Memories window: the CW Keyer section with memory slots M1-M8 (each a text box and a Send button), Save Messages and Stop CW, and below it the Voice TX Memory section with T1-T8 buttons and Stop Voice](images/4010-cw-keyer_01.png)
+![The Keyer Memories window: the CW Keyer section with memory slots M1-M8 (each a text box and a Send button), Save Messages and Stop CW, then the Radio's Memory Keyer section (the radio's own M1-M8 with Write buttons and Read from radio), and below it the Voice TX Memory section with T1-T8 buttons and Stop Voice](images/4010-cw-keyer_01.png)
 
 
 ## A Tour of the Window
@@ -2976,6 +2976,7 @@ The window is split into the two kinds of memory:
 | Section | What it sends | How |
 | --- | --- | --- |
 | CW Keyer | Morse-code text messages you type (M1-M8). | The radio keys the Morse (CI-V command 17). |
+| Radio's Memory Keyer | The eight messages stored inside the radio itself (its own M1-M8, up to 70 characters). | Read from and written to the radio (CI-V command 1A 02); you send them from the radio's KEYER screen. |
 | Voice TX Memory | Spoken messages you recorded on the radio (T1-T8). | The radio plays back its stored voice memory (CI-V command 28). |
 
 
@@ -3018,6 +3019,27 @@ Out of the box the first few memories are filled with typical CW messages to get
 | M4 | `QRZ? DE MYCALL` | 'Who's calling me?' after a CQ |
 
 The remaining slots start empty for you to fill with whatever you send often — a contest exchange, a name/QTH macro, or a 'please copy' message. Edit them all to use your callsign and click **Save Messages**.
+
+
+## The Radio's Own Memory Keyer
+
+Your radio has its own memory keyer: eight messages, also called **M1** to **M8**, stored inside the radio and sent from its **KEYER** screen, even with no computer connected. They are separate from the CW messages above, which live in IcomRigControl. The **Radio's Memory Keyer M1-M8** section lets you see and edit the radio's eight from your keyboard instead of the radio's small touch screen. CI-V (Computer Interface V, Icom's remote-control language) command 1A 02 does this on all three radios.
+
+1. Connect to the radio.
+2. Click **Read from radio**. The eight boxes fill with what the radio holds; an empty box means that channel is empty.
+3. Change the text in a box. Each holds up to **70** characters.
+4. Click **Write** next to it. The radio stores the text, and the program reads it back so the box shows what the radio really kept.
+
+| Character | What it does |
+| --- | --- |
+| A-Z, 0-9, space | Letters, numbers and the gap between words. Lower case is turned into capitals. |
+| / ? , . @ | The symbols the radio can send. |
+| ^ | Runs the next two letters together as one sign, for example **^BT** or **^AR**. |
+| * | Inserts the radio's contest serial number. Only one channel may have it; the radio refuses a second. |
+
+> **Write replaces what is in the radio.** — There is no undo, so **Write** stays grayed out until you have read that channel from the radio: you always see what you are about to replace. To empty a channel, clear its box and click **Write**. Characters the radio cannot store are left out, and the status line says so.
+
+> **Storing never transmits.** — Reading and writing these memories does not key the radio. You send them from the radio itself. Not yet tried on a real radio: if a channel does not read or store as described, please report it.
 
 
 ## Voice Memories (T1-T8)

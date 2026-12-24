@@ -321,6 +321,9 @@
                         <ToggleButton Classes="cs" Content="{Binding ScopeModeLabel}" IsChecked="{Binding ScopeFixedMode, Mode=TwoWay}"
                                       FontSize="11" MinWidth="64" Margin="0,0,6,0" HorizontalAlignment="Left"
                                       ToolTip.Tip="Center mode (centered on your frequency) or Fixed mode (a fixed stretch of band between two edge frequencies)."/>
+                        <ToggleButton Classes="cs" Content="Scroll" IsChecked="{Binding ScopeScroll, Mode=TwoWay}" IsVisible="{Binding ShowScopeScroll}"
+                                      FontSize="11" Margin="0,0,6,0" HorizontalAlignment="Left"
+                                      ToolTip.Tip="IC-7300MK2: the scroll modes. In Center mode this is SCROLL-C, in Fixed mode SCROLL-F."/>
                         <ComboBox ItemsSource="{Binding ScopeSpanOptions}" SelectedItem="{Binding SelectedScopeSpan, Mode=TwoWay}"
                                   IsEnabled="{Binding ScopeSpanEnabled}" FontSize="11" MinWidth="96" Margin="0,0,6,0"
                                   ToolTip.Tip="How wide a slice of band the scope shows (Center mode).">
@@ -349,6 +352,16 @@
                                       ToolTip.Tip="Click the trace to drop a frequency marker instead of tuning."/>
                         <Button Classes="ck" Content="Clear" FontSize="11" Click="ClearMarkers_Click" HorizontalAlignment="Left"
                                 ToolTip.Tip="Remove all markers."/>
+                        <TextBlock Classes="cap" Text="RADIO" Margin="12,0,4,0" VerticalAlignment="Center"/>
+                        <ItemsControl ItemsSource="{Binding ScopeSettingControls}">
+                            <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:SteppedControlViewModel">
+                                    <Button Classes="ck" Content="{Binding Display}" Command="{Binding CycleCommand}" FontSize="11" Margin="0,0,4,0"
+                                            ToolTip.Tip="The radio's own scope setting. Click to step through its choices."/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
                     </WrapPanel>
                     <ItemsControl Grid.Row="1" ItemsSource="{Binding AxisLabels}" HorizontalAlignment="Stretch">
                         <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>

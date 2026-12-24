@@ -78,7 +78,7 @@
     ]}},
 
     {"h1": "The Scope and the Transmit Column"},
-    {"p": "The scope and waterfall work exactly as in the Classic layout: click a signal to tune to it, and see the Spectrum Scope chapter for the details. The buttons above the scope are the same too: **Center** or **Fixed** mode, the span box, the **REF** (reference level) slider, **Peak hold** and its **Reset**, **Persist**, **Markers** and **Clear**. The trace background color and the Fixed-mode edge frequencies are under **More controls**."},
+    {"p": "The scope and waterfall work exactly as in the Classic layout: click a signal to tune to it, and see the Spectrum Scope chapter for the details. The buttons above the scope are the same too: **Center** or **Fixed** mode, the span box, the **REF** (reference level) slider, **Peak hold** and its **Reset**, **Persist**, **Markers** and **Clear**. After the word **RADIO** come the radio's own scope settings (**Radio hold**, **Speed**, **Center type**, **VBW**, and **Scope in TX** and **Marker** where your radio has them), and on the IC-7300MK2 a **Scroll** button sits beside the mode button. The trace background color and the Fixed-mode edge frequencies are under **More controls**."},
     {"p": "The column on the right of the scope gathers the transmit controls:"},
     {"table": {"headers": ["Control", "What it does"], "widths": [2.0, 4.5], "rows": [
       ["PTT", "**Push To Talk**: key or unkey the transmitter. It lights red while you are transmitting."],

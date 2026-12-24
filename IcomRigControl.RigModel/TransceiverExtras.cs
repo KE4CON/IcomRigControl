@@ -136,6 +136,8 @@ public partial class Transceiver
             await Task.Delay(20, ct);
             await _transport.WriteAsync(_builder.ReadRxAntenna(), ct);
         }
+        await Task.Delay(20, ct);
+        await ReadScopeSettingsAsync(ct);
     }
 
     /// Ask for the squelch and OVF lights every other meter cycle. 15 05 (tone squelch) only
@@ -154,6 +156,7 @@ public partial class Transceiver
     /// Handle a reply for one of the group-1 controls. Returns true when it was one.
     private bool ApplyExtraFrame(CivFrame frame)
     {
+        if (ApplyScopeSettingFrame(frame)) return true;
         switch (frame.Command)
         {
             case CivCommands.ReadDuplexOffset when frame.Data.Length >= 3:

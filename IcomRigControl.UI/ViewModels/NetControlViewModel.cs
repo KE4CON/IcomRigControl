@@ -125,7 +125,19 @@ public partial class NetControlViewModel : ViewModelBase
     private void RefreshRegulars()
     {
         if (_store is null) return;
-        _regulars = NetLog.BuildRegulars(_store.LoadAllHistory(), _members);
+        var (edits, error) = _store.LoadStationEdits();
+        _regulars = NetLog.BuildRegulars(_store.LoadAllHistory(), _members, edits);
+        if (error is not null) Status = error;
+    }
+
+    /// <summary>
+    /// Picks up changes made in the station address book (called when it saves), so a
+    /// correction there is what fills in at the next check-in.
+    /// </summary>
+    public void ReloadStations()
+    {
+        LoadMembers();
+        RefreshRegulars();
     }
 
     /// <summary>Rebuilds the rows on screen from the roster, the sort order and the find box.</summary>
@@ -154,11 +166,7 @@ public partial class NetControlViewModel : ViewModelBase
         NewState = Fill(NewState, before?.State, r?.State);
         NewCounty = Fill(NewCounty, before?.County, r?.County);
         _filledFrom = r;
-        RegularHint = r is null ? ""
-            : r.NetsAttended > 0
-                ? $"Known station: checked in to {r.NetsAttended} past net{(r.NetsAttended == 1 ? "" : "s")}" +
-                  (r.LastSeenUtc is DateTime seen ? $", last on {seen:yyyy-MM-dd}" : "") + ". Details filled in; change any that are wrong."
-                : "On your member list. Details filled in; change any that are wrong.";
+        RegularHint = r is null ? "" : NetLog.FillInHint(r);
     }
 
     private static string Fill(string current, string? previousFill, string? known)

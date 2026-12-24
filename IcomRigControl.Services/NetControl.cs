@@ -96,7 +96,24 @@ public record NetRegular(
     string State = "",
     string County = "",
     int NetsAttended = 0,
-    DateTime? LastSeenUtc = null);
+    DateTime? LastSeenUtc = null,
+    string Notes = "",
+    bool OnMemberList = false,
+    bool Edited = false);
+
+/// <summary>
+/// A station the NCO corrected or added by hand in the station address book. It is the NCO's
+/// own word, so it wins over past nets and the member list: all four details are taken from it
+/// as they stand (a blank box stays blank). Kept in <c>stations.json</c> in the Nets folder.
+/// </summary>
+public record NetStationEdit(
+    string Callsign,
+    string Name = "",
+    string Location = "",
+    string State = "",
+    string County = "",
+    string Notes = "",
+    DateTime? EditedUtc = null);
 
 /// <summary>The net's identifying details, filled in by the NCO (never guessed).</summary>
 public record NetSessionInfo(string NetName, string NetControlCall, long FrequencyHz, DateTime StartedUtc);
@@ -381,7 +398,8 @@ public static class NetLog
     /// counted as attending.
     /// </summary>
     public static IReadOnlyDictionary<string, NetRegular> BuildRegulars(
-        IEnumerable<NetSessionRecord> pastNets, IEnumerable<NetRegular>? memberList = null)
+        IEnumerable<NetSessionRecord> pastNets, IEnumerable<NetRegular>? memberList = null,
+        IEnumerable<NetStationEdit>? edits = null)
     {
         var map = new Dictionary<string, NetRegular>(StringComparer.Ordinal);
         foreach (NetSessionRecord net in pastNets.OrderBy(n => n.StartedUtc))
@@ -418,9 +436,76 @@ public static class NetLog
                 Location = Pick(m.Location, r.Location),
                 State = Pick(m.State, r.State),
                 County = Pick(m.County, r.County),
+                OnMemberList = true,
+            };
+        }
+        // The address book's corrections come last: they are the NCO's own word.
+        foreach (NetStationEdit e in edits ?? Array.Empty<NetStationEdit>())
+        {
+            string call = NormalizeCall(e.Callsign);
+            if (call.Length == 0) continue;
+            map.TryGetValue(call, out NetRegular? r);
+            r ??= new NetRegular(call);
+            map[call] = r with
+            {
+                Name = (e.Name ?? "").Trim(),
+                Location = (e.Location ?? "").Trim(),
+                State = (e.State ?? "").Trim().ToUpperInvariant(),
+                County = (e.County ?? "").Trim(),
+                Notes = (e.Notes ?? "").Trim(),
+                Edited = true,
             };
         }
         return map;
+    }
+
+    /// <summary>
+    /// The line shown under the check-in form when a known call fills in: where the details came
+    /// from, and the station's note from the address book if it has one.
+    /// </summary>
+    public static string FillInHint(NetRegular r)
+    {
+        string where = r.NetsAttended > 0
+            ? $"Known station: checked in to {r.NetsAttended} past net{(r.NetsAttended == 1 ? "" : "s")}" +
+              (r.LastSeenUtc is DateTime seen ? $", last on {seen:yyyy-MM-dd}" : "") + "."
+            : r.OnMemberList ? "On your member list." : "In your station address book.";
+        string from = r.Edited ? " Details from your address book" : " Details filled in";
+        string note = string.IsNullOrWhiteSpace(r.Notes) ? "" : $" Note: {r.Notes.Trim()}";
+        return $"{where}{from}; change any that are wrong.{note}";
+    }
+
+    /// <summary>
+    /// The station address book: every station known from past nets, the member list and the
+    /// NCO's own corrections, by callsign, narrowed by <paramref name="find"/> (call, name,
+    /// location, county, state or notes, any case).
+    /// </summary>
+    public static IReadOnlyList<NetRegular> AddressBook(IReadOnlyDictionary<string, NetRegular> regulars, string? find = null)
+    {
+        string f = (find ?? "").Trim();
+        return regulars.Values
+            .Where(r => f.Length == 0 || new[] { r.Callsign, r.Name, r.Location, r.County, r.State, r.Notes }
+                .Any(v => (v ?? "").Contains(f, StringComparison.OrdinalIgnoreCase)))
+            .OrderBy(r => r.Callsign, StringComparer.Ordinal)
+            .ToList();
+    }
+
+    /// <summary>
+    /// Puts <paramref name="edit"/> into the list of corrections, replacing any earlier one for
+    /// the same call. Returns the new list; the input is not changed.
+    /// </summary>
+    public static IReadOnlyList<NetStationEdit> UpsertEdit(IEnumerable<NetStationEdit> edits, NetStationEdit edit)
+    {
+        string call = NormalizeCall(edit.Callsign);
+        var list = edits.Where(e => NormalizeCall(e.Callsign) != call).ToList();
+        list.Add(edit with { Callsign = call });
+        return list.OrderBy(e => e.Callsign, StringComparer.Ordinal).ToList();
+    }
+
+    /// <summary>Removes the correction for <paramref name="callsign"/>, so its details come from past nets and the member list again.</summary>
+    public static IReadOnlyList<NetStationEdit> RemoveEdit(IEnumerable<NetStationEdit> edits, string callsign)
+    {
+        string call = NormalizeCall(callsign);
+        return edits.Where(e => NormalizeCall(e.Callsign) != call).ToList();
     }
 
     /// <summary>

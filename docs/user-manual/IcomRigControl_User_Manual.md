@@ -146,7 +146,7 @@ Here is every item, by menu, and the chapter that covers it. Two of them — **D
 | LOGGING | Memory Editor | The bulk editor for the radio's memory channels |
 | LOGGING | Awards | DXCC, grid, and Worked All States progress |
 | LOGGING | Analytics | Statistics and charts from your log |
-| NET LOGGING | Net Control (run a net) · Start another net (new window) | Run a directed net: check-ins, statuses and roles, calling order, past nets, ADIF and ICS 309 export; several nets can be open at once |
+| NET LOGGING | Net Control (run a net) · Start another net (new window) · Station address book | Run a directed net: check-ins, statuses and roles, calling order, past nets, ADIF and ICS 309 export; several nets can be open at once |
 | DECODE & KEYER | CW Trainer | The learn-Morse-by-sound copy trainer |
 | DECODE & KEYER | CW Send Trainer | The practice-sending trainer, graded strictly |
 | DECODE & KEYER | CW Decode | Live Morse decoding and Zero Beat |
@@ -8680,7 +8680,7 @@ The next chapter covers Net Control — running a directed net, taking check-ins
 
 *Run a directed net from one window — take check-ins, track who has priority traffic, call stations in turn, and hand the whole net over as a finished ICS form.*
 
-> **In a nutshell** — Open **Net Control** from the **NET LOGGING** menu. Type the net's name and your callsign at the top and click **Save net details**. As each station calls in, type their callsign and click **Add check-in** — a station from an earlier net fills in their name and location by themselves. Every check-in is saved to your computer the moment you add it, so if the program closes unexpectedly, the net comes back when you open the window again. Use each row's **Status** and **Role** menus to mark a station short time, checked out or not heard, or as a relay or logger, and **Mark called** when you've acknowledged them on the air. Pick **Calling order** in **List by** to see who to call next. When the net ends, click **Log all to QSO log**, then save the net as a report, an ADIF file or an ICS 309, and **Close net and start a new one** to keep it in **Past nets**. Save the nets you run often under **Saved nets**, and **Go to net** puts the radio on one (it only tunes). To run a second net at the same time, use **NET LOGGING → Start another net (new window)**. This window never transmits — you still talk on the radio yourself.
+> **In a nutshell** — Open **Net Control** from the **NET LOGGING** menu. Type the net's name and your callsign at the top and click **Save net details**. As each station calls in, type their callsign and click **Add check-in** — a station from an earlier net fills in their name and location by themselves, and you can fix those details or add notes in **NET LOGGING → Station address book**. Every check-in is saved to your computer the moment you add it, so if the program closes unexpectedly, the net comes back when you open the window again. Use each row's **Status** and **Role** menus to mark a station short time, checked out or not heard, or as a relay or logger, and **Mark called** when you've acknowledged them on the air. Pick **Calling order** in **List by** to see who to call next. When the net ends, click **Log all to QSO log**, then save the net as a report, an ADIF file or an ICS 309, and **Close net and start a new one** to keep it in **Past nets**. Save the nets you run often under **Saved nets**, and **Go to net** puts the radio on one (it only tunes). To run a second net at the same time, use **NET LOGGING → Start another net (new window)**. This window never transmits — you still talk on the radio yourself.
 
 
 ## What Net Control Is
@@ -8786,7 +8786,36 @@ K4XYZ,Bob
 3. The status line says how many stations were loaded, and names any line it skipped and why — for example a line whose first field isn't a callsign, or a call listed twice. Fix those lines in your file and load it again if you need them.
 4. Beside the button you'll see **Member list:** and the number of stations. The list is kept, so it is still there the next time you open the window.
 
-> **The member list wins.** — If the member list and a past net disagree about a station's name or location, the member list wins, because you typed it on purpose. Loading a new list replaces the old one. The list is kept as **members.json** in **Documents → IcomRigControl → Logs → Nets**, so the program's backup takes it too.
+> **The member list wins.** — If the member list and a past net disagree about a station's name or location, the member list wins, because you typed it on purpose. A change you make in the **station address book** (next section) wins over both. Loading a new list replaces the old one. The list is kept as **members.json** in **Documents → IcomRigControl → Logs → Nets**, so the program's backup takes it too.
+
+
+## The Station Address Book
+
+The **station address book** lists every station that has checked in to your nets, plus everyone on your member list, in one place. It is kept on your computer only: there is no server and nothing goes on the internet. Use it to look a station up, fix a name or a place that was taken down wrong, add a note, or add a new member before their first net. **What you save here is what fills in the next time that station checks in**, in every Net Control window.
+
+Open it from the dashboard: **NET LOGGING → Station address book**. You can keep it open beside Net Control while the net runs.
+
+![The Station Address Book window: the find box with New station and Save as CSV at the top; the list of stations on the left, each with its call, name, MEMBER and CHANGED tags, place, how many nets it has been on and its note; the Station details form on the right with Save and Undo my changes; and the summary and status lines at the bottom.](images/8090-net-control_02.png)
+
+| In the list | What it means |
+| --- | --- |
+| Call and name | The station's callsign and the name that fills in. |
+| **MEMBER** | The station is on the member list you loaded. |
+| **CHANGED** | You have changed or added this station here, so your details are the ones used. |
+| Second line | Where the station is, how many of your nets it has checked in to, and the date of the last one (in UTC, Coordinated Universal Time). |
+| Note (in italics) | Your note about the station, if you wrote one. |
+
+To fix a station's details:
+
+1. Type part of the call, name, place or note in the **Find** box to narrow the list, then click the station.
+2. Its details appear on the right under **Station details**. Change the **Name**, **Location**, **County** or **State**, or type a **Note** (for example `EOC liaison` or `Prefers Dave, not David`).
+3. Click **Save**. The status line says **Saved …. These details fill in the next time … checks in.** The station gets the **CHANGED** tag.
+
+The next time that station checks in, typing its call in **Take a check-in** fills in your corrected details, and the line under the form ends with your note, for example **Note: EOC liaison**. A Net Control window that is already open picks up the change as soon as you click **Save**.
+
+To add a station by hand (for example a new member), click **New station**, type the callsign and details, and click **Save**. To go back to the details from your past nets and member list, pick the station and click **Undo my changes**; a station you added by hand is removed from the book. **Save as CSV…** saves the whole book as a spreadsheet file.
+
+> **Your changes win, even over a blank box.** — The details you save are used exactly as they stand. If you clear a box on purpose (for example a county that was wrong), it stays clear at the next check-in rather than filling in from an old net. The number of nets and the last date always come from your saved nets, so they keep counting. Your changes are kept as **stations.json** in **Documents → IcomRigControl → Logs → Nets**, with a backup copy, so the program's backup takes them too. Your past nets are never changed: their reports still show what was taken down on the night.
 
 
 ## Your Net Is Saved as You Go
@@ -8926,7 +8955,10 @@ If the program closes unexpectedly while several nets are running, click **NET L
 - **"The repeater doesn't hear me after Go to net."** Check the radio's display shows the DUP− or DUP+ sign and the tone you saved, and that the mode is FM. If the repeater needs tone squelch, use TSQL or TONE as its listing says. Fix the saved net and click **Save as a saved net** again.
 - **"The red off-frequency warning won't go away."** It shows while the radio is more than 1 kHz from the saved net you picked. Click **Go to net** to go back, or pick a different saved net and click **Go to net**.
 - **"It says the station is already checked in."** That callsign is already on the roster. Type it in the find box to find their row and update or re-call them there — the window keeps one row per station on purpose, so nobody is logged twice. A station who had checked out comes back in on the same row instead.
-- **"A station's details filled in wrong."** The fill-in uses the newest past net and your member list. Just type over the wrong box before you click **Add check-in**; what you type is what's saved, and next time the newer details win.
+- **"A station's details filled in wrong."** The fill-in uses your station address book first, then your member list, then the newest past net. Type over the wrong box before you click **Add check-in**; to fix it for every net to come, open **NET LOGGING → Station address book**, pick the station, correct it and click **Save**.
+- **"I changed a station in the address book but the old details still fill in."** Make sure you clicked **Save** in the address book (the station shows **CHANGED**). Then clear the **Call** box in Net Control and type the call again.
+- **"New station says the station is already in the address book."** It is already there, from a past net or the member list. The window picks it for you; change its details and click **Save**.
+- **"Undo my changes removed a station."** That station was one you had added by hand. If it has checked in to a past net it comes back from that net by itself; otherwise click **New station** and add it again.
 - **"Load member list skipped some lines."** The status line names each line and why: the first field must be a callsign (letters and at least one digit, for example **KE4CON** or **VE3/W1ABC**), and a call listed twice keeps only its first line. Fix the file and load it again.
 - **"I can't see a station."** Clear the **Find** box — while it has text in it, only matching rows show.
 - **"Log all skipped a station."** It skips stations already marked **LOGGED** and those marked **not heard** or **no response**. Set the station's **Status** back to **In net** or **Checked out** and click **Log all** again.

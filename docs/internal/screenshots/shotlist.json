@@ -795,6 +795,14 @@
   },
   {
    "guide": "user-manual",
+   "file": "images/8090-net-control_02.png",
+   "used_by": "8090-net-control.json",
+   "shows": "The Station Address Book window: the find box with New station and Save as CSV at the top; the list of stations on the left, each with its call, name, MEMBER and CHANGED tags, place and how many nets it has been on, and its note; the Station details form on the right (Call, Name, Location, County, State, Notes) with Save and Undo my changes; and the summary and status lines at the bottom.",
+   "kind": "AUTO",
+   "source": "StationBook.png"
+  },
+  {
+   "guide": "user-manual",
    "file": "images/8100-radiogram_01.png",
    "used_by": "8100-radiogram.json",
    "shows": "The Radiogram window: on the left, a compose form (Number, Precedence, Station, Handling, Place, Date, Time; a To box; a Text box with a live Check count; a Signature box; TEST / ARL / Received toggles; Save to log) above a scrolling message log; on the right, a monospace Preview pane showing the formatted radiogram.",

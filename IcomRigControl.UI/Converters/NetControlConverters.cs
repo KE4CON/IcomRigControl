@@ -2,6 +2,7 @@ using Avalonia.Data.Converters;
 using Avalonia.Media;
 using System;
 using System.Globalization;
+using System.Linq;
 using IcomRigControl.Services;
 
 namespace IcomRigControl.UI.ViewModels;
@@ -115,6 +116,35 @@ public class NetChoiceLabelConverterInstance : IValueConverter
         CheckInPriority p => NetLog.PriorityLabel(p),
         _ => "",
     };
+
+    public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
+        => throw new NotSupportedException();
+}
+
+/// <summary>
+/// The second line of a station in the address book: where it is and how often it has been
+/// on your nets, e.g. "Maryville, Blount County, TN · 12 nets, last 2026-12-23".
+/// </summary>
+public static class StationLineConverter
+{
+    public static readonly StationLineConverterInstance Instance = new();
+}
+
+public class StationLineConverterInstance : IValueConverter
+{
+    public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        if (value is not NetRegular r) return "";
+        var place = string.Join(", ", new[]
+        {
+            r.Location,
+            string.IsNullOrWhiteSpace(r.County) ? "" : r.County.Trim() + " County",
+            r.State,
+        }.Where(v => !string.IsNullOrWhiteSpace(v)).Select(v => v.Trim()));
+        string seen = StationBookViewModel.Describe(r with { Edited = false, OnMemberList = false });
+        if (seen.Length == 0) seen = "not on a net yet";
+        return place.Length == 0 ? seen : $"{place} · {seen}";
+    }
 
     public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture)
         => throw new NotSupportedException();

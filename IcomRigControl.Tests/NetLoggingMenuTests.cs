@@ -46,6 +46,16 @@ public class NetLoggingMenuTests
     }
 
     [Fact]
+    public void NetLoggingMenu_OffersTheStationAddressBook()
+    {
+        string xaml = Read("IcomRigControl.UI", "Views", "MainWindow.axaml");
+        int another = xaml.IndexOf("Command=\"{Binding OpenAnotherNetCommand}\"", StringComparison.Ordinal);
+        int book = xaml.IndexOf("Header=\"Station address book\" Command=\"{Binding OpenStationBookCommand}\"", StringComparison.Ordinal);
+        int decode = xaml.IndexOf("Header=\"DECODE &amp; KEYER\"", StringComparison.Ordinal);
+        Assert.True(book > another && book < decode, "Station address book must follow Start another net in the NET LOGGING menu.");
+    }
+
+    [Fact]
     public void NetControlWindow_OffersPastNets_AndCloseNet()
     {
         string xaml = Read("IcomRigControl.UI", "Views", "NetControlWindow.axaml");

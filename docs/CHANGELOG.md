@@ -6,6 +6,10 @@ in, so it can always be traced back in the git history.
 
 ---
 
+## 2026-12-24
+
+- **Net logging, part 1: a net can no longer be lost (PR #200).** Jim asked for NetLogger-style net logging in its own place. Net Control now has its own **NET LOGGING** menu, right after LOGGING (the menu item is **Net Control (run a net)**). Every check-in is now saved to your computer the moment you add it, mark a station called, or remove a row. If the program closes unexpectedly, or you close the window by mistake, open Net Control again and the net comes back exactly as it was. Before this, the roster lived only in the open window, and closing it lost the whole net. **Start new net** is now **Close net and start a new one**: the net you ran is kept in a new **Past nets** list, and **Open** brings any past net back to read, export again or carry on. Nets are kept in Documents/IcomRigControl/Logs/Nets, so the program's backup takes them too. If a saved file is ever damaged it is kept, not deleted, and the copy before the last change is loaded. Also: the report's frequency is now the radio's frequency at the first check-in, not wherever the radio happens to be when you save the report. Only one Net Control window opens at a time. Statuses and roles, saved nets that tune the radio, and the on-screen net script come in the next parts. Written from NetLogger's public user guides only; none of its code was looked at.
+
 ## 2026-12-23
 
 - **The radio's own scope settings (full-control pass, group 2).** The scope strip, in both the Classic and Console layouts, now has buttons for the settings in the radio's own scope menu: **Radio hold**, sweep **Speed** (FAST / MID / SLOW), **Center type**, **VBW** (narrow or wide), **Scope in TX** (IC-705 and IC-7300MK2), and on the IC-7300MK2 the **Marker** position and a **Scroll** button for the SCROLL-C and SCROLL-F modes. Each button follows the radio if you change the setting there. Built from Icom's command references for the IC-705 and IC-7300MK2. Not yet tried on a real radio. (PR #199)

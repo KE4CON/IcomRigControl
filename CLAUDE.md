@@ -438,6 +438,13 @@ Headline of every entry in the history, in its original order:
 - macOS HOMEBREW FALLBACK NOTE 2026-12-08: prompted by a ham-group thread (relayed by the user) noting …
 
 **Owner-requested after the halt**
+- NET LOGGING (NetLogger-style, clean-room from public guides only) — IN PROGRESS 2026-12-24 (Jim chose "build it as
+  its own tab"; plan: https://claude.ai/artifact/BAra7iJdTfsksaXLUGiV4V). Part 1 DONE: own NET LOGGING menu (after
+  LOGGING; NetLoggingMenuTests pins it), roster saved after every change by Services `NetSessionStore`
+  (Documents/IcomRigControl/Logs/Nets: current-net.json + .bak, atomic write, damaged file kept aside, History/ per
+  closed net), picked up again on open, Past nets + Open, Close net archives before clearing (refuses to clear if the
+  archive fails), one Net Control window at a time; 16 tests. Next: (2) statuses/roles/columns/ADIF, (3) saved nets
+  that tune the radio (705 VHF/UHF repeater: duplex, offset, tone — tune only, never key), (4) step-by-step net script.
 - CONSOLE LAYOUT (second main-window layout) — IMPLEMENTED 2026-12-20 (Jim asked for a station-console look
   like a screenshot of another program, "similar but our own, never a copy"; he chose to keep Classic as the
   default and add Console as a choice). Settings > Appearance > Main window layout (AppSettings.MainLayout,

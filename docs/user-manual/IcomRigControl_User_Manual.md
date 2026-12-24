@@ -78,7 +78,7 @@ To use IcomRigControl with a real radio you need one of the three supported radi
 To keep things clear, this manual uses one consistent name for each part of the program:
 
 - The main screen you land on is the **dashboard**.
-- A feature that opens in its own movable window (the logger, the keyer, the DX cluster, and so on) is a **window**, opened from a labeled **item** in the menu bar across the top of the dashboard (the items are sorted into menus: **LOGGING**, **DECODE & KEYER**, **DX & PROPAGATION**, **REMOTE**, and **TOOLS & SETUP**).
+- A feature that opens in its own movable window (the logger, the keyer, the DX cluster, and so on) is a **window**, opened from a labeled **item** in the menu bar across the top of the dashboard (the items are sorted into menus: **LOGGING**, **NET LOGGING**, **DECODE & KEYER**, **DX & PROPAGATION**, **REMOTE**, and **TOOLS & SETUP**).
 - A **toggle** (or toggle button) is a button that stays pushed in when on and pops out when off — its label usually tells you its state, such as 'HRD Bridge: ON'.
 - A **field** is a box you type into; a **dropdown** is a box you pick a value from.
 
@@ -110,7 +110,7 @@ With the introductions done, the next chapter gives you a guided tour of the das
 
 *Every region and control on the transceiver-style front panel, named top to bottom, so the rest of the manual always makes sense.*
 
-> **In a nutshell** — The dashboard is laid out like the front panel of a real radio. Across the **top** is a **menu bar** — five menus, one per group — that opens every other feature in its own window, with the clock and a couple of toggles on the right. Below that is the **VFO head**: a colored badge naming your radio, the big frequency readout, the mode, a round **tuning dial**, a frequency-entry box, and the transmit/power buttons. The large **spectrum waterfall** is the centerpiece and takes up most of the window. Under it is a strip of six meters. At the very bottom is a collapsible **Radio Controls** drawer holding modes, bands, levels, and function switches; collapse it and the waterfall grows to fill nearly the whole window. This chapter names every one of these.
+> **In a nutshell** — The dashboard is laid out like the front panel of a real radio. Across the **top** is a **menu bar** — six menus, one per group — that opens every other feature in its own window, with the clock and a couple of toggles on the right. Below that is the **VFO head**: a colored badge naming your radio, the big frequency readout, the mode, a round **tuning dial**, a frequency-entry box, and the transmit/power buttons. The large **spectrum waterfall** is the centerpiece and takes up most of the window. Under it is a strip of six meters. At the very bottom is a collapsible **Radio Controls** drawer holding modes, bands, levels, and function switches; collapse it and the waterfall grows to fill nearly the whole window. This chapter names every one of these.
 
 
 ## The Dashboard at a Glance
@@ -136,7 +136,7 @@ At the very top, two banners appear only when they are relevant — most of the 
 
 ## The Menu Bar
 
-Across the top of the window is the **menu bar** — the doorways to every feature that opens in its own window. The features are sorted into five labeled menus so you can find things by what they do, followed by a sixth, **HELP**, at the right end. Click a menu to drop it down, then click an item to open that feature in a **non-modal** window, meaning the dashboard stays visible and working beside it, so your meters, the waterfall, and the Receive-Only banner are always in view while you use another feature.
+Across the top of the window is the **menu bar** — the doorways to every feature that opens in its own window. The features are sorted into six labeled menus so you can find things by what they do, followed by a seventh, **HELP**, at the right end. Click a menu to drop it down, then click an item to open that feature in a **non-modal** window, meaning the dashboard stays visible and working beside it, so your meters, the waterfall, and the Receive-Only banner are always in view while you use another feature.
 
 Here is every item, by menu, and the chapter that covers it. Two of them — **D-STAR** and **GPS / D-PRS** — appear in the **DECODE & KEYER** menu only when the selected radio is an IC-705, because they use that radio's hardware.
 
@@ -146,6 +146,7 @@ Here is every item, by menu, and the chapter that covers it. Two of them — **D
 | LOGGING | Memory Editor | The bulk editor for the radio's memory channels |
 | LOGGING | Awards | DXCC, grid, and Worked All States progress |
 | LOGGING | Analytics | Statistics and charts from your log |
+| NET LOGGING | Net Control (run a net) | Run a directed net: check-ins, priorities, past nets, and ICS 309 export |
 | DECODE & KEYER | CW Trainer | The learn-Morse-by-sound copy trainer |
 | DECODE & KEYER | CW Send Trainer | The practice-sending trainer, graded strictly |
 | DECODE & KEYER | CW Decode | Live Morse decoding and Zero Beat |
@@ -8574,7 +8575,7 @@ The next chapter covers Net Control — running a directed net, taking check-ins
 
 *Run a directed net from one window — take check-ins, track who has priority traffic, call stations in turn, and hand the whole net over as a finished ICS form.*
 
-> **In a nutshell** — Open **Net Control** from the **LOGGING** menu. Type the net's name and your callsign at the top and click **Save net details**. As each station calls in, type their callsign (and name, location, priority, and whether they have traffic) and click **Add check-in** — they drop into the roster below. Click **Mark called** when you've acknowledged a station on the air. When the net ends, click **Save net report** or **Save as ICS 309** to write the whole net to a file you can print or hand in. This window never transmits — you still talk on the radio yourself.
+> **In a nutshell** — Open **Net Control** from the **NET LOGGING** menu. Type the net's name and your callsign at the top and click **Save net details**. As each station calls in, type their callsign (and name, location, priority, and whether they have traffic) and click **Add check-in** — they drop into the roster below. Every check-in is saved to your computer the moment you add it, so if the program closes unexpectedly, the net comes back when you open the window again. Click **Mark called** when you've acknowledged a station on the air. When the net ends, click **Save net report** or **Save as ICS 309** to write the whole net to a file you can print or hand in, then **Close net and start a new one** to keep it in **Past nets**. This window never transmits — you still talk on the radio yourself.
 
 
 ## What Net Control Is
@@ -8591,9 +8592,9 @@ Anyone running a net: a weekly club check-in net, an Amateur Radio Emergency Ser
 
 ## Opening the Window
 
-On the dashboard, open the **LOGGING** menu at the top and click **Net Control (EMCOMM)**. A window titled **Net Control** opens and stays open beside the dashboard, so your meters, waterfall, and transmit indicator remain in view while you run the net.
+On the dashboard, open the **NET LOGGING** menu at the top (it sits right after **LOGGING**) and click **Net Control (run a net)**. A window titled **Net Control** opens and stays open beside the dashboard, so your meters, waterfall, and transmit indicator remain in view while you run the net. Only one Net Control window opens at a time: if it is already open, clicking the menu item again brings it to the front.
 
-![The Net Control window: the net-name and NCO-call row with Save/Start buttons and a collapsible scripts panel at the top; a 'Take a check-in' form (Call, Name, Location, Priority, Traffic, Comment, Add); the roster of check-in rows below, each with a colored priority badge and Mark-called / Log-QSO / Remove buttons; and the running tally with the Save-report buttons at the bottom.](images/8090-net-control_01.png)
+![The Net Control window: the net-name and NCO-call row with the Save and Close-net buttons, the Past nets list with its Open button, and a collapsible scripts panel at the top; a 'Take a check-in' form (Call, Name, Location, Priority, Traffic, Comment, Add); the roster of check-in rows below, each with a colored priority badge and Mark-called / Log-QSO / Remove buttons; and the running tally with the Save-report buttons at the bottom.](images/8090-net-control_01.png)
 
 
 ## Setting Up the Net
@@ -8605,7 +8606,8 @@ The top strip identifies the net. Fill it in once at the start; the values are r
 | **Net name** | A plain name for the net, for example "Tuesday Night ARES Net" or "County SKYWARN Net." It appears on every report you export. |
 | **NCO call** | Your callsign as net control. It fills in automatically from your station callsign in Settings; change it here if a different operator is running this net. It appears as the "to" station on the ICS 309 export. |
 | **Save net details** | Remembers the net name, your call, and the scripts (below) so they're already filled in the next time you open the window. |
-| **Start new net (clear roster)** | Empties the roster and restarts the net's clock for a brand-new session. Keeps the net name and your call. See "Starting a Fresh Net" below. |
+| **Close net and start a new one** | Keeps the net you just ran in **Past nets**, then empties the roster and restarts the net's clock for a brand-new session. Keeps the net name and your call. See "Closing a Net and Starting a Fresh One" below. |
+| **Past nets** and **Open** | A list of every net you have closed, newest first, showing its date and start time in UTC, its name and how many stations checked in. Pick one and click **Open** to bring it back on screen. See "Past Nets" below. |
 
 
 ## Preamble and Closing Scripts
@@ -8625,6 +8627,15 @@ When a station calls in, fill in the **Take a check-in** form and click **Add ch
 6. Click **Add check-in**. The station drops into the roster below, stamped with the current time, and the form clears for the next caller.
 
 > **Already on the list?** — If you type a callsign that is already in the roster, the window tells you so and does not add a duplicate. Use that station's existing row to update them or to call them again — one row per station keeps the log clean.
+
+
+## Your Net Is Saved as You Go
+
+You never need to press a Save button to protect the roster. The moment you add a check-in, mark a station called, or remove a row, the window writes the whole net to a file on your computer. If the program closes unexpectedly — a crash, a power cut, a laptop battery running flat, or you simply close the window by mistake — nothing is lost. Open **Net Control** again and the roster is back exactly as it was, with the same check-in times. The status line at the bottom says **Picked up the net you were running** and how many check-ins it found.
+
+The file lives in your IcomRigControl data folder, in **Logs → Nets**: that is **Documents → IcomRigControl → Logs → Nets** on Windows, macOS and Linux. The net in progress is **current-net.json**; each time it is saved, the copy before the change is kept beside it as **current-net.json.bak**. Because the folder sits inside **Logs**, the program's own backup (**TOOLS & SETUP → Backup & Restore**, with the **QSO logs and activity CSVs** box ticked, which it is by default) takes your nets with it.
+
+> **If the saved file is damaged.** — If the file can't be read (for example a disk error), the window does not delete it. It renames it to **current-net.json.damaged-** followed by the date and time, loads the copy from before the last change, and tells you so on the status line. At worst you lose the very last change, never the net.
 
 
 ## Understanding the Four Priorities
@@ -8688,9 +8699,16 @@ The ICS 309 export uses exactly the same communications-log format as the ICS Fo
 > **Where saved files go.** — You choose the folder in the Save dialog, so the file lands wherever you point it. A good habit is a dated folder per net or per incident, so a week of nets doesn't pile into one place. The status line at the bottom confirms the full path of whatever you just saved.
 
 
-## Starting a Fresh Net
+## Closing a Net and Starting a Fresh One
 
-Click **Start new net (clear roster)** to wipe the roster and restart the net's clock for a new session — for example the following week's net, or a second net on the same day. Your net name, callsign, and scripts stay put, so you're ready to take the first check-in immediately. If you want to keep the net you just ran, export it first: starting a new net clears the roster from the screen and cannot be undone (the files you already saved are untouched).
+When the net is over, save any report you need (above), then click **Close net and start a new one**. The net you just ran moves into **Past nets**, the roster clears, and the net's clock restarts for a new session — for example the following week's net, or a second net on the same day. Your net name, callsign, and scripts stay put, so you're ready to take the first check-in immediately. If the program can't move the net into Past nets (for example the disk is full), it says so and leaves the roster on screen, so nothing is lost. A net with no check-ins isn't worth keeping, so it simply clears.
+
+
+## Past Nets
+
+Every net you close is kept, so you can look back at it later. Click the **Past nets** box at the top of the window to see them, newest first — for example **2026-12-23 0100 UTC · Tuesday Night ARES Net · 12 check-ins**. Pick one and click **Open**. The net you have on screen (if it has any check-ins) is closed into Past nets first, then the one you picked comes back on screen with its own name, start time, frequency and check-ins. You can save its report or ICS 309 again, or carry on adding check-ins. When you click **Close net and start a new one**, it goes back into Past nets and its entry is updated rather than copied.
+
+> **Past nets are files too.** — Each past net is one file in **Logs → Nets → History**, named after its start time and net name, for example **net_20261223_010000_Tuesday_Night_ARES_Net.json**. Keep them, copy them to a thumb drive, or delete old ones you no longer need; the list simply shows whatever is in that folder.
 
 
 ## Troubleshooting
@@ -8698,10 +8716,12 @@ Click **Start new net (clear roster)** to wipe the roster and restart the net's 
 - **"Add check-in does nothing."** Make sure the **Call** box isn't empty — the callsign is the one required field. The status line at the bottom says "Type the station's callsign" when it's blank.
 - **"It says the station is already checked in."** That callsign is already on the roster. Scroll down to find their row and update or re-call them there — the window keeps one row per station on purpose, so nobody is logged twice.
 - **"The NCO call is wrong / blank."** It fills in from your station callsign in **Settings → My Station**. Set your callsign there, or just type the correct call in the **NCO call** box and click **Save net details**.
-- **"The frequency on the report says (not set)."** The report stamps whatever frequency the radio is tuned to. If you're in demo mode or not connected, there's no real frequency to record — connect to the radio and the frequency appears on the next export.
-- **"Log QSO says logging isn't available."** The QSO log wasn't passed to this window. Open Net Control from the dashboard's **LOGGING** menu (not from an unusual path) so it shares the main log, and try again.
-- **"I cleared the net by accident."** The roster on screen is gone, but any report you had already **saved to a file** is safe. In future, export the net report before clicking **Start new net** — there's no undo for clearing the roster.
+- **"The frequency on the report says (not set)."** The report uses the frequency the radio was tuned to when you took the first check-in (and, before any check-in, wherever the radio is now). If you were in demo mode or not connected, there was no real frequency to record — connect to the radio before you take the first check-in.
+- **"Log QSO says logging isn't available."** The QSO log wasn't passed to this window. Open Net Control from the dashboard's **NET LOGGING** menu (not from an unusual path) so it shares the main log, and try again.
+- **"I closed the net by accident."** Nothing is lost: it is in **Past nets**. Pick it and click **Open** to bring it back on screen.
 - **"The CSV looks jumbled."** A CSV is meant for a spreadsheet, not a text editor — open it in Excel, Numbers, Google Sheets, or LibreOffice and it lines up into columns. For something to read on screen, use one of the **text** buttons instead.
+- **"The program closed in the middle of the net."** Open **Net Control** again from the **NET LOGGING** menu. The roster comes back as it was, and the status line says **Picked up the net you were running**.
+- **"The status line says Warning: Could not save the net."** The window couldn't write to **Documents/IcomRigControl/Logs/Nets** (a full disk, or a folder you can't write to). The roster on screen is still there. Save a net report straight away as a copy, then free some disk space; the next change you make saves the whole net again.
 
 The next chapter covers the Radiogram window — composing and logging formal National Traffic System messages.
 

@@ -74,13 +74,17 @@ public class SignalMeterAndOtherVfoTests
     public void Console_AlwaysShowsTheOtherVfo_WithItsRole()
     {
         string xaml = RepoText("IcomRigControl.UI", "Views", "ConsolePanelView.axaml");
-        int other = xaml.IndexOf("{Binding OtherVfoRole}", StringComparison.Ordinal);
+        int other = xaml.IndexOf("{Binding OtherVfoCaption}", StringComparison.Ordinal);
         Assert.True(other > 0, "the Console has no other-VFO caption");
         // The other VFO's readout is outside the split-only row, so it shows with split off too.
         int splitRow = xaml.IndexOf("IsVisible=\"{Binding ShowSplitFrequency}\"", StringComparison.Ordinal);
         Assert.True(splitRow > other);
         Assert.Contains("{Binding SplitFrequencyDisplay}", xaml.Substring(other, splitRow - other));
-        Assert.Contains("{Binding MainVfoRole}", xaml);
+        Assert.Contains("{Binding MainVfoCaption}", xaml);
+        // On the HF radios the captions are the plain roles (the IC-705 adds the A / B letter when known).
+        string vm = RepoText("IcomRigControl.UI", "ViewModels", "RadioPanelViewModel.Ic705Vfo.cs");
+        Assert.Contains("partial void OnMainVfoRoleChanged(string value) { if (!IsIc705) MainVfoCaption = value; }", vm);
+        Assert.Contains("partial void OnOtherVfoRoleChanged(string value) { if (!IsIc705) OtherVfoCaption = value; }", vm);
     }
 
     [Fact]

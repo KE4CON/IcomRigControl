@@ -500,6 +500,20 @@ public class CivFrameBuilder
     public byte[] ReadSelectedModeWithData() =>
         Build(CivCommands.UnselVfoMode, CivCommands.VfoSelected);
 
+    /// Read the UNSELECTED VFO's mode, data-mode flag and filter: 26 01 (no data). The reply is
+    /// 26 01 &lt;mode&gt; &lt;data 00/01&gt; &lt;filter 01-03&gt; (IC-705 CI-V Reference, "Selected or
+    /// unselected VFO's operating mode and filter settings": 00 = selected, 01 = unselected VFO).
+    public byte[] ReadUnselectedModeWithData() =>
+        Build(CivCommands.UnselVfoMode, CivCommands.VfoUnselected);
+
+    /// Read the repeater (transmit) tone frequency: 1B 00 (no data). Reply 1B 00 + 3-byte tone BCD.
+    public byte[] ReadRepeaterToneFrequency() =>
+        Build(CivCommands.ToneFrequency, CivCommands.ToneRepeater);
+
+    /// Read the tone squelch (receive) frequency: 1B 01 (no data). Reply 1B 01 + 3-byte tone BCD.
+    public byte[] ReadToneSquelchFrequency() =>
+        Build(CivCommands.ToneFrequency, CivCommands.ToneSquelch);
+
     // ── Levels (command 14) and functions (command 16) ──────────────────────
     // Generic get/set over the verified command-14 level table and command-16
     // function table (see CivCommands). Transceiver wraps these with named

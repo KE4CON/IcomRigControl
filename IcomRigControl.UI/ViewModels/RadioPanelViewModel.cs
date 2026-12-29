@@ -183,6 +183,7 @@ public partial class RadioPanelViewModel : ViewModelBase
         InitConsole();
         InitFilterWidth();
         InitSections();
+        InitIc705Vfo();
 
         // Seed the span selector to the default 50 kHz full width (guarded so it
         // doesn't send a command before the radio is connected).

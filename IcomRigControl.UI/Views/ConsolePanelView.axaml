@@ -137,7 +137,7 @@
         <Style Selector="Border.section">
             <Setter Property="Padding" Value="10,8"/>
             <Setter Property="Margin" Value="0,0,8,8"/>
-            <Setter Property="VerticalAlignment" Value="Top"/>
+            <Setter Property="VerticalAlignment" Value="Stretch"/>
         </Style>
         <Style Selector="TextBlock.sectionTitle">
             <Setter Property="FontSize" Value="13"/>
@@ -232,7 +232,7 @@
     </UserControl.Resources>
 
 
-    <Grid>
+    <Grid x:Name="ConsoleRoot">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*" MinHeight="230"/>
@@ -653,7 +653,7 @@
              Each section keeps its controls next to the picture or meter that shows what they do.
              Which control goes in which section is decided in one table, Services ControlSections;
              the controls are the same view-models the Classic drawer shows. -->
-        <ScrollViewer Grid.Row="4" Margin="0,8,0,0" MaxHeight="270" IsVisible="{Binding ConsoleControlsExpanded}"
+        <ScrollViewer x:Name="KnobSectionsScroll" Grid.Row="4" Margin="0,8,0,0" MaxHeight="270" IsVisible="{Binding ConsoleControlsExpanded}"
                       VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
             <WrapPanel Orientation="Horizontal">
 
@@ -784,7 +784,7 @@
         </ScrollViewer>
 
         <!-- ═══ Row 5: more controls (everything else the Classic panel has) ═══ -->
-        <ScrollViewer Grid.Row="5" MaxHeight="240" Margin="0,6,0,0" IsVisible="{Binding ConsoleMoreExpanded}"
+        <ScrollViewer x:Name="MoreControlsScroll" Grid.Row="5" MaxHeight="240" Margin="0,6,0,0" IsVisible="{Binding ConsoleMoreExpanded}"
                       VerticalScrollBarVisibility="Auto">
             <WrapPanel Orientation="Horizontal">
 

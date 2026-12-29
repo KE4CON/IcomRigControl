@@ -629,7 +629,7 @@ Over a knob the mouse pointer stays the ordinary small arrow, so it does not cov
 
 The knobs send to the radio as you turn them, and they also follow the radio: if you turn a knob on the radio itself, the one on the screen moves to match.
 
-If the window is not tall enough for every section, a scroll bar appears at the right of the sections: scroll down to reach the rest, make the window taller, or close the sections with **Knobs & switches** to give the waterfall the room.
+If the window is not tall enough for every section, a scroll bar appears at the right of the sections: scroll down to reach the rest, make the window taller, or close the sections with **Knobs & switches** to give the waterfall the room. On a laptop screen the sections stop at a set height so the waterfall keeps most of the window. On a tall desktop monitor, half of the extra height goes to the sections, a quarter to **More controls** and the rest to the waterfall, so there is much less scrolling.
 
 
 ## More Controls

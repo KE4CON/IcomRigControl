@@ -1484,3 +1484,9 @@ status panel; "Compose form" opens Pat's web GUI in the built-in browser pane); 
   (backspaces), `AudioTransmitter` gained a stop token. UI: `OliviaWindow` / `OliviaViewModel`, time on the air shown, 9-minute
   limit, Stop Sending. RTTYM was left out: fldigi has it commented out, so there is no second source to check against.
   HONEST GATE: no radio yet.
+- MFSK — IMPLEMENTED 2026-12-29 (second of the DM780 modes). GROUNDING: fldigi (GPL-3.0-or-later) mfsk.cxx (mode table, idle
+  bits, soft decisions), viterbi.cxx, interleave.cxx, mfskvaricode.cxx (IZ8BLY's table; its two copies agree). ENGINE:
+  `MfskProfile`, `MfskVaricode`, `MfskCode`, `MfskModulator`, `MfskReceiver`. The receiver's search is our own: 33 quarter-tone
+  steps decoded at once, the best error-correction fit printed, characters held 40 bits until the fit is judged. Levels per
+  tone count measured on 10 minutes of noise. `ITextMode` / `TextModes` let the Olivia window and service carry every
+  typed-text mode. NOT BUILT: MFSK64L / 128L (very long interleave), MFSK pictures, lower sideband.

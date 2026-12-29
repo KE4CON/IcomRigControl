@@ -12,7 +12,7 @@
 
 *What this guide covers, who it's for, and the one idea that ties every mode together.*
 
-> **In a nutshell** — IcomRigControl can send and (for most modes) read the popular ham-radio **digital modes** — CW (Morse code), RTTY, PSK31 and its faster relatives, Olivia, Contestia, MFSK, DominoEX, THOR, MT63, Feld-Hell, SSTV (sending pictures), and FT8 — using nothing but your radio and its USB cable. There is **no extra program to install and no external modem (TNC) to buy**: the app makes the transmit tones itself and decodes the receive tones itself, straight through the radio's built-in USB sound card. Each mode has its own window, opened from the **DECODE & KEYER** group on the main dashboard (FT8 is the one exception — it runs in WSJT-X through the Rig Server). This guide walks you through every one, step by step, with a real on-air example for each.
+> **In a nutshell** — IcomRigControl can send and (for most modes) read the popular ham-radio **digital modes** — CW (Morse code), RTTY, PSK31 and its faster relatives, Olivia, Contestia, MFSK, DominoEX, THOR, Throb, MT63, Feld-Hell, SSTV (sending pictures), and FT8 — using nothing but your radio and its USB cable. There is **no extra program to install and no external modem (TNC) to buy**: the app makes the transmit tones itself and decodes the receive tones itself, straight through the radio's built-in USB sound card. Each mode has its own window, opened from the **DECODE & KEYER** group on the main dashboard (FT8 is the one exception — it runs in WSJT-X through the Rig Server). This guide walks you through every one, step by step, with a real on-air example for each.
 
 
 ## What This Guide Is
@@ -50,14 +50,14 @@ Each digital mode has its own window, and all of them (except FT8) open from the
 | **Keyer** | CW keyer memories | No | Yes (Morse) | CW |
 | **RTTY Decode** | RTTY (radioteletype) | Yes | Yes (keyboard) | RTTY |
 | **PSK31 Decode** | PSK31 / 63 / 125 / QPSK31 | Yes | Yes (keyboard) | PSK family |
-| **Text Modes** | Olivia, Contestia, MFSK, DominoEX and THOR | Yes | Yes (keyboard) | MT63 (last section) |
+| **Text Modes** | Olivia, Contestia, MFSK, DominoEX, THOR and Throb | Yes | Yes (keyboard) | MT63 (last section) |
 | **MT63 Transmit** / **MT63 Receive** | MT63 | Yes | Yes (keyboard) | MT63 |
 | **Feld-Hell Transmit** / **Feld-Hell Receive** | Feld-Hell | Yes (as a picture) | Yes (keyboard) | Feld-Hell |
 | **SSTV Transmit** / **SSTV Receive** | SSTV (pictures) | Yes (auto-detects mode) | Yes (an image) | SSTV |
 | **Rig Server** (REMOTE menu) | FT8 / FT4 / other data modes | In WSJT-X | In WSJT-X | FT8 via the rig server |
 | **WSPR Transmit** / **WSPR Receive** | WSPR (propagation beacon) | Yes | Yes (beacon) | WSPR |
 
-So: most modes both read and send — **CW, RTTY, PSK, the Text Modes (Olivia, Contestia, MFSK, DominoEX, THOR) and WSPR** have a decode window with a text display, and **MT63, Feld-Hell, and SSTV** have a separate Transmit window and a Receive window each (Feld-Hell receive shows a picture, SSTV receive paints the image and auto-detects the mode). Only **FT8** is special — it isn't done inside IcomRigControl at all, but in the well-known program WSJT-X, with IcomRigControl acting as the radio WSJT-X talks to. That last arrangement is what the Rig Server chapter explains.
+So: most modes both read and send — **CW, RTTY, PSK, the Text Modes (Olivia, Contestia, MFSK, DominoEX, THOR, Throb) and WSPR** have a decode window with a text display, and **MT63, Feld-Hell, and SSTV** have a separate Transmit window and a Receive window each (Feld-Hell receive shows a picture, SSTV receive paints the image and auto-detects the mode). Only **FT8** is special — it isn't done inside IcomRigControl at all, but in the well-known program WSJT-X, with IcomRigControl acting as the radio WSJT-X talks to. That last arrangement is what the Rig Server chapter explains.
 
 > **Why FT8 is handled differently.** — FT8 is a tightly-timed, automatically-sequenced mode that WSJT-X already does superbly and that nearly every operator in the world runs with WSJT-X. Rather than reinvent it, IcomRigControl lets WSJT-X use your radio *through* IcomRigControl (so your waterfall, meters, and logging keep running). You get the best FT8 software and IcomRigControl's safety and conveniences at the same time.
 
@@ -736,13 +736,15 @@ The big difference from every other reader is that MT63 carries **no 'push to st
 ![The MT63 Receive window: the Start / Stop / Clear / Save… buttons and the Bandwidth and Interleave pickers, the scrolling decoded-text area, and the LOCKED indicator with its tuning hint.](images/06-mt63-receive-window.png)
 
 
-## The Text Modes Window: Olivia, Contestia, MFSK, DominoEX and THOR
+## The Text Modes Window: Olivia, Contestia, MFSK, DominoEX, THOR and Throb
 
 **Olivia** and **Contestia** do the same job as MT63, getting text through bad conditions, in a much narrower signal. They send one tone at a time, very slowly, with heavy error correction, and can print text from a signal you can barely hear. Contestia is twice as fast as Olivia, a little less tough, and prints only capitals.
 
 **MFSK** (Multiple Frequency Shift Keying) works the same way with lighter error correction. It is faster, copes well with fading on long paths, and needs a somewhat stronger signal. **MFSK16** is the usual setting.
 
 **DominoEX** and **THOR** send 18 tones, and what counts is the step from one tone to the next, so tuning is easy. DominoEX has no error correction and shows its text sooner. THOR adds error correction, at about half the speed. **DominoEX 11** and **THOR 16** are good places to start.
+
+**Throb** is slower still and very narrow, about 70 Hz. Each character is one or two tones that swell and fade together. It has no error correction, prints only capitals, and has to be tuned within 16 Hz. **Throb2** is the usual starting point here.
 
 Open **Text Modes (Olivia, MFSK, THOR…)** in the **DECODE & KEYER** menu. One window receives and sends. Pick the kind of mode, then its setting. An Olivia or Contestia name gives the number of tones and the width: **8/500** means 8 tones in 500 Hz. Both stations must pick exactly the same one; **Olivia 8/500** is the place to start.
 
@@ -753,7 +755,7 @@ Open **Text Modes (Olivia, MFSK, THOR…)** in the **DECODE & KEYER** menu. One 
 3. To answer, type in the box, check the time shown under it, and click **Send**. Turn the power down first: the transmitter stays on for the whole message.
 4. Click **Stop Sending** if you need to end it early.
 
-> **Not yet tried on the air.** — All five modes were checked against the fldigi program on a computer, in both directions. A contact over the radio is still to come. The User Manual's chapter on Text Modes has every control and a troubleshooting list.
+> **Not yet tried on the air.** — All six modes were checked against the fldigi program on a computer, in both directions. A contact over the radio is still to come. The User Manual's chapter on Text Modes has every control and a troubleshooting list.
 
 Next: Feld-Hell — the mode that paints your text as a picture.
 
@@ -1435,8 +1437,8 @@ If a mode was decoding or transmitting fine and then quit:
 | Question | Answer |
 | --- | --- |
 | Do I need a TNC or a sound-card interface box? | No. IcomRigControl uses the radio's built-in USB sound card directly — no external modem or interface. One USB cable does everything. |
-| Do I need any other software? | No, except for **FT8/FT4**, which run in WSJT-X through the Rig Server. CW, RTTY, PSK, Olivia, Contestia, MFSK, DominoEX, THOR, MT63, Feld-Hell, and SSTV are all built in. |
-| Which modes can I receive, and which only transmit? | **Receive + transmit:** CW, RTTY, PSK (31/63/125/QPSK31), Olivia, Contestia, MFSK, DominoEX, THOR, MT63, Feld-Hell, SSTV, and WSPR — each has a receive window (Feld-Hell and SSTV receive show a picture). The only mode you can't do in-app is **FT8**, which runs in WSJT-X through the Rig Server. |
+| Do I need any other software? | No, except for **FT8/FT4**, which run in WSJT-X through the Rig Server. CW, RTTY, PSK, Olivia, Contestia, MFSK, DominoEX, THOR, Throb, MT63, Feld-Hell, and SSTV are all built in. |
+| Which modes can I receive, and which only transmit? | **Receive + transmit:** CW, RTTY, PSK (31/63/125/QPSK31), Olivia, Contestia, MFSK, DominoEX, THOR, Throb, MT63, Feld-Hell, SSTV, and WSPR — each has a receive window (Feld-Hell and SSTV receive show a picture). The only mode you can't do in-app is **FT8**, which runs in WSJT-X through the Rig Server. |
 | Can I send a picture? | Yes — **SSTV (Slow-Scan Television)** sends a still picture as audio. Open **SSTV Transmit**, pick a mode (Martin M1, Scottie S1, or Robot 36), choose an image, and click **Send Image**. Both stations must use the same mode. You can also **receive** pictures: open **SSTV Receive**, which detects the incoming mode automatically and paints the picture as it arrives. |
 | My SSTV picture arrived torn or in the wrong colors — why? | The far station was on a different SSTV mode, or their software didn't catch the mode-label header. Tell them exactly which mode you sent. If the picture is smeared or streaked, your transmit drive was too high — lower it until **ALC barely moves**. |
 | What sideband should I use? | **USB** for all data modes on every band. CW uses the radio's own CW mode. |
@@ -1473,6 +1475,7 @@ If a problem isn't here, check the specific mode's chapter — each ends with it
 | **Feld-Hell / Hellschreiber** | A 1920s mode that paints letters as dot pictures (7×7 grid) rather than sending data; read by the human eye off the screen. |
 | **SSTV (Slow-Scan Television)** | Sending a still picture over a normal voice-width channel as audio tones, one scan line at a time. IcomRigControl both transmits and receives it (receive auto-detects the mode and paints the picture as it arrives). |
 | **Martin M1 / Scottie S1 / Robot 36** | The three SSTV modes IcomRigControl sends and receives. Martin M1 and Scottie S1 are the common full-color HF modes (~2 minutes a picture); Robot 36 is faster (~36 seconds) with softer color. Both stations must use the same one (on receive the mode is auto-detected from the signal). |
+| **Throb** | A very slow, very narrow text mode. Each character is one or two tones that swell and fade together. ThrobX is a later version with more punctuation. |
 | **VIS (Vertical Interval Signaling)** | The short two-tone header at the start of an SSTV transmission that labels which mode is coming, so the receiving program can switch to it automatically. |
 | **RGB (Red, Green, Blue)** | A color picture sent as three passes — one per primary color — which the receiver recombines into full color. The Martin and Scottie SSTV modes are RGB. |
 | **FT8 / FT4** | Modern weak-signal data modes with short, automatically-sequenced exchanges, run in WSJT-X. Work the world on tiny signals. |

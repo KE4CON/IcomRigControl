@@ -1,11 +1,12 @@
 {
   "order": 4085,
-  "title": "Text Modes: Olivia, Contestia, MFSK, DominoEX and THOR",
-  "subtitle": "One window for five families of typing modes, receive and transmit.",
+  "title": "Text Modes: Olivia, Contestia, MFSK, DominoEX, THOR and Throb",
+  "subtitle": "One window for six families of typing modes, receive and transmit.",
   "in_this_chapter": [
     "What Olivia and Contestia are",
     "What MFSK is",
     "What DominoEX and THOR are",
+    "What Throb is",
     "Choosing a mode",
     "Opening the window",
     "Receiving",
@@ -51,6 +52,12 @@
     },
     {
       "p": "Both keep capitals, small letters and accented letters."
+    },
+    {
+      "h1": "What Throb Is"
+    },
+    {
+      "p": "**Throb** was written by Lionel Sear, G3PPT. Each character is one or two tones that swell and fade together, so it really does throb. It is very slow, very narrow, and has no error correction. **ThrobX** is a later version with more tones and more punctuation. Everything prints in capitals."
     },
     {
       "h1": "Choosing a Mode"
@@ -135,12 +142,22 @@
             "**THOR 8**",
             "About 30",
             "THOR for weaker signals, also about 280 Hz wide."
+          ],
+          [
+            "**Throb2**",
+            "About 20",
+            "A slow chat in a very narrow space, about 70 Hz wide."
+          ],
+          [
+            "**ThrobX2**",
+            "About 20",
+            "The same with more punctuation, about 85 Hz wide."
           ]
         ]
       }
     },
     {
-      "p": "The picker lists all 18 Olivia and 19 Contestia settings that fldigi offers, from 125 to 2000 Hz wide, and nine MFSK settings: 4, 8, 11, 16, 22, 31, 32, 64 and 128. MFSK128 is about 2000 Hz wide. It also has nine DominoEX settings (Micro, 4, 5, 8, 11, 16, 22, 44 and 88) and seven THOR settings (Micro, 4, 5, 8, 11, 16 and 22). Micro is extremely slow, about 14 words a minute in DominoEX and 8 in THOR. DominoEX 44 and 88 are about 1500 Hz wide."
+      "p": "The picker lists all 18 Olivia and 19 Contestia settings that fldigi offers, from 125 to 2000 Hz wide, and nine MFSK settings: 4, 8, 11, 16, 22, 31, 32, 64 and 128. MFSK128 is about 2000 Hz wide. It also has nine DominoEX settings (Micro, 4, 5, 8, 11, 16, 22, 44 and 88) and seven THOR settings (Micro, 4, 5, 8, 11, 16 and 22). Micro is extremely slow, about 14 words a minute in DominoEX and 8 in THOR. DominoEX 44 and 88 are about 1500 Hz wide. The six Throb settings are Throb1, 2 and 4 and ThrobX1, 2 and 4, at about 10, 20 and 40 words a minute. ThrobX4 is fldigi's own addition, so few other programs have it."
     },
     {
       "h1": "Opening the Window"
@@ -168,10 +185,10 @@
       ]
     },
     {
-      "p": "You do not have to tune exactly. The program looks to both sides of the center by itself: 250 Hz each way for Olivia 8/500, 125 Hz each way for Olivia 32/1000, and four tones each way for the others, which is about 60 Hz for MFSK16 and THOR 16. There is nothing to lock by hand, and it follows a signal that moves."
+      "p": "You do not have to tune exactly. The program looks to both sides of the center by itself: 250 Hz each way for Olivia 8/500, 125 Hz each way for Olivia 32/1000, four tones each way for MFSK, DominoEX and THOR (about 60 Hz for MFSK16 and THOR 16), and only two tones each way for Throb: 16 Hz, or 32 Hz for Throb4 and ThrobX4. Tune Throb with care. There is nothing to lock by hand, and it follows a signal that moves."
     },
     {
-      "p": "Text comes out in small groups of letters, several seconds after they were sent, because the program checks a few blocks before it trusts them. If the other operator backspaces, the letter disappears from your screen too. In MFSK, DominoEX and THOR a few stray letters can appear just before or after a message."
+      "p": "Text comes out in small groups of letters, several seconds after they were sent, because the program checks a few blocks before it trusts them. If the other operator backspaces, the letter disappears from your screen too. In MFSK, DominoEX, THOR and Throb a few stray letters can appear just before or after a message."
     },
     {
       "callout": {
@@ -267,6 +284,7 @@
         "**You must know the mode.** There is no automatic detection, and one signal is read at a time.",
         "**No pictures in MFSK or THOR.** Some programs can send small pictures inside a contact. This window shows only text; a picture prints as stray letters or nothing. Use **SSTV** for pictures.",
         "**Some rare DominoEX and THOR choices are not built in.** These are DominoEX with the MultiPSK program's own error correction, which fldigi leaves off unless you ask for it, and the fast THOR 25x4, 50 and 100 settings. The small \"secondary\" line that fldigi sends while the operator is not typing is not shown.",
+        "**Throb sends only what it has.** Letters, numbers and a few signs. Anything else, such as an accented letter, goes out as a space. In plain Throb, an exclamation mark or a colon does too.",
         "**No \"type while you send\".** Send transmits what is in the box as one message.",
         "**It is not a logging window.** Log the contact in the QSO Logger as usual."
       ]
@@ -279,7 +297,7 @@
         "**\"I hear the tones but nothing prints.\"** The mode is almost always different from the sender's. Click **Stop**, try another common one (Olivia 8/250, 8/500, 16/500 or 32/1000, or MFSK16, DominoEX 11, THOR 16), click **Start** and wait at least 15 seconds. Check too that the radio is on **USB**.",
         "**\"It always says Listening….\"** Make sure the signal sits near the Center tone, and that the other readers, such as PSK31, hear audio from the radio.",
         "**\"Odd letters appear with no signal.\"** Turn off **Weak signals**.",
-        "**\"My small letters came out as capitals at the other end.\"** That is Contestia. Use Olivia if it matters.",
+        "**\"My small letters came out as capitals at the other end.\"** Contestia and Throb have only capitals. Use one of the others if it matters.",
         "**\"Send says it is too long.\"** Send the text in parts, or pick a faster mode.",
         "**\"Others say my signal is wide.\"** The transmit audio is too strong. Use **Calibrate Drive…**."
       ]

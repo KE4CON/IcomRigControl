@@ -128,7 +128,7 @@
           ],
           [
             "**Ham Radio Deluxe**",
-            "Its **Logbook** works alongside with no setup (it reads/writes through the bridge, no control cable). Its own **Rig Control**, **DM780**, and **Satellite** cannot take their radio from the Rig Server, so give HRD a second CI-V path — the IC-7300MK2’s two ports, or com0com + a splitter."
+            "Its **Logbook** works alongside with no setup (it reads/writes through the bridge, no control cable). Its own **Rig Control**, **DM780**, and **Satellite** cannot take their radio from the Rig Server, so give HRD a second CI-V path — the IC-7300MK2’s two ports, or com0com + a splitter. For what HRD does better than IcomRigControl, see the chapter on HRD, N1MM and WSJT-X."
           ],
           [
             "**APRS-Command**",

@@ -198,6 +198,7 @@ The real radio is the final word.
 - [ ] **Per-QSO audio** — with Band DVR monitoring, a logged QSO gets a ♪ clip; Play works.
 - [ ] **Callsign lookup** — QRZ/HamQTH/Callook fills details (needs credentials where required).
 - [ ] **HRD bridge** — Awards/DX read worked entities from HRD's log (your v6.10 `.hrdsql`).
+- [ ] **Contacts into HRD** — work on a COPY of your HRD logbook first: put the copy's path in Settings and open the same copy in HRD. Log a contact: the Integrations line says **added to HRD**, and a copy appears in Documents/IcomRigControl/HrdBackups. In HRD, check callsign, date, time, frequency, band, mode, reports, name, grid. Try with HRD open and closed. ✎ *does HRD show it at once, or only after reopening the logbook?*
 - [ ] **Awards window** — DXCC / grid / WAS counts show from this app's log + HRD.
 - [ ] **Grid Map (VUCC)** — worked grids fill in on the map; unique-grid count vs. 100.
 - [ ] **Analytics** — totals + per-band/mode/year/hour charts render.

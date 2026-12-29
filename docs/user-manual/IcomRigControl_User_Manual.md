@@ -2720,7 +2720,26 @@ The Installation Guide's 'Logging to Ham Radio Deluxe' chapter walks through fin
 
 - **Awards reflect your HRD history** — open the Awards window and your DXCC/grid/state totals include your HRD contacts (the status line shows the HRD count).
 - **'New one!' is smarter** — the DX cluster flags a spot as new against your whole HRD history, not just this session.
-- **New contacts flow into HRD** — a contact logged here is added to your HRD logbook as a bonus, so you don't double-enter.
+- **New contacts flow into HRD** — a contact logged here is added to your HRD logbook as a bonus, so you don't double-enter: callsign, date, time, frequency, band, mode, signal reports, name, grid, state and notes. The **Integrations** line in the main window then says, for example, **K1ABC added to HRD**. This needs HRD 6.9 or later; the logbook of an older HRD is only read.
+- **Your HRD log is copied first** — before the first contact it adds after each start, IcomRigControl copies your HRD logbook to **Documents\IcomRigControl\HrdBackups** and keeps the five newest copies. If the copy can't be made, nothing is written to HRD.
+- **No doubles** — if the same contact (callsign, band, mode and minute) is already in HRD, it is not added again.
+
+
+## Where Ham Radio Deluxe Does More
+
+Ham Radio Deluxe and IcomRigControl overlap, but they are not trying to be the same program. IcomRigControl goes deep on three Icom radios. Ham Radio Deluxe is a much broader station suite, and in several areas it is the stronger choice. If any of these matter to you, it is well worth having, and it runs alongside IcomRigControl on a Windows computer.
+
+| What you want to do | What Ham Radio Deluxe offers | What IcomRigControl offers |
+| --- | --- | --- |
+| **Control other radios** | Hundreds of models from all the major makers. | Three Icom radios only: IC-7300, IC-7300MK2 (not yet tested on a real one) and IC-705. |
+| **Chase awards** | Tracks more than 200 awards across 16 programs. | Running totals for DXCC entities, US states and grid squares. |
+| **Work many digital modes** | Digital Master (DM-780) covers dozens of keyboard modes and variants, and its SuperSweeper shows up to 40 CW, RTTY and PSK signals at once. | A smaller set of built-in modes, and one signal at a time in each window. |
+| **Turn an antenna** | Works with the major rotator controllers, points at a DX station from the logbook, and follows satellites. | No rotator control. The Satellites window shows where to point, and you turn the antenna. |
+| **Get help from a company** | Paid support staff, support tickets, a forum and training videos. | A free program by one ham, with these manuals. |
+
+IcomRigControl has its own strengths: it is free, it runs on Windows, macOS, Linux and the Raspberry Pi, and it is built around these radios' own controls, menus and live spectrum scope. Many operators will be happiest using both: IcomRigControl at the radio, and Ham Radio Deluxe as the master logbook.
+
+> **Trying Ham Radio Deluxe.** — Ham Radio Deluxe is a paid Windows program with a free 30-day trial. According to its makers, a purchase does not expire: the yearly renewal is optional and covers new features and direct support. See **hamradiodeluxe.com** for current details. IcomRigControl is not affiliated with HRD Software, and earns nothing if you buy it. This comparison was made from HRD's own website in December 2026, so check there for what has changed since.
 
 
 ## N1MM and WSJT-X — the Two UDP Links
@@ -2779,7 +2798,7 @@ This chapter is about what the integrations do once they're running. The step-by
 - **"Contacts logged in N1MM/WSJT-X don't appear in IcomRigControl."** The ports don't match. Confirm **N1MM Receive** is on, note the **Listen Port**, and point the other program's broadcast at that exact port (and the right address — `127.0.0.1` if same computer).
 - **"WSJT-X is sending on port 2237 but nothing arrives."** 2237 is WSJT-X's own protocol, which IcomRigControl doesn't read. Use WSJT-X's N1MM-style contact broadcast on its Reporting tab instead (Installation Guide).
 - **"Can N1MM/WSJT-X change my radio through IcomRigControl?"** No — the links are data-only (see the note above). To change bands from those programs, share the radio's CAT per the Installation Guide.
-- **"A contact didn't copy to HRD."** The write is best-effort and never blocks your own log. Confirm the HRD bridge is on and the database path is writable; your contact is safely in IcomRigControl's log regardless.
+- **"A contact didn't copy to HRD."** Look at the **Integrations** line in the main window: it says why, for example that HRD was busy with its logbook. Your contact is safely in IcomRigControl's own log. To put missed contacts into HRD, use **Export ADIF** in the QSO Logger and import that file in HRD. Contacts logged with a version from before 2026-12-29 were never added to HRD, even with the bridge on, so bring those over the same way.
 - **"I stopped using one of these programs."** Just turn its toggle off in Settings and Save. IcomRigControl keeps logging to its own file as always.
 
 That covers Ham Radio Deluxe, N1MM+, and WSJT-X. The next chapter is for anyone who does not run Ham Radio Deluxe — it shows the other logging programs that work with IcomRigControl, on every operating system, through two open standards.
@@ -6278,7 +6297,7 @@ As of this build the window covers ten programs. Each card’s note tells you th
 | --- | --- |
 | **WSJT-X** | Pointed at IcomRigControl automatically by the button on its card (over the Rig Server). One setting you do by hand once: in WSJT-X, **Settings → Radio**, set **PTT Method** to **CAT**. |
 | **N1MM Logger+** | Launch-and-guide. In N1MM+: **Config → Configure Ports… → Hardware** tab, add a radio, choose the Hamlib/rigctld option, and enter the rig address shown. |
-| **Ham Radio Deluxe** | Its **Logbook** works alongside with no setup (it reads/writes through the bridge, no control cable). Its own **Rig Control**, **DM780**, and **Satellite** cannot take their radio from the Rig Server, so give HRD a second CI-V path — the IC-7300MK2’s two ports, or com0com + a splitter. |
+| **Ham Radio Deluxe** | Its **Logbook** works alongside with no setup (it reads/writes through the bridge, no control cable). Its own **Rig Control**, **DM780**, and **Satellite** cannot take their radio from the Rig Server, so give HRD a second CI-V path — the IC-7300MK2’s two ports, or com0com + a splitter. For what HRD does better than IcomRigControl, see the chapter on HRD, N1MM and WSJT-X. |
 | **APRS-Command** | Your VHF/UHF APRS program (IcomRigControl stays HF). To share one radio, turn on **Receive-Only** (TX-Inhibit) here so APRS-Command owns transmit, and give each program its own CI-V path with com0com + a splitter. |
 | **ActivationPlanner** | A planning tool — it does not control the radio at all, so it simply runs alongside with nothing to set up. |
 | **fldigi** | Drives the radio over its own CAT (RigCAT / Hamlib / flrig), not a network rigctld, so it cannot use the Rig Server. Give fldigi its own CI-V path (com0com + a splitter), or let IcomRigControl keep CAT and use fldigi for audio only. |
@@ -9973,6 +9992,7 @@ IcomRigControl keeps everything it saves in two folders. Your **data** — logs,
 | Logs\ | Your QSO logs (ADIF files) and the CSV activity log. |
 | Recordings\ | Continuous Band DVR recordings (WAV). |
 | QsoAudio\ | Short per-QSO audio clips attached to logged contacts (WAV). |
+| HrdBackups\ | Copies of your Ham Radio Deluxe logbook, made before IcomRigControl adds contacts to it (the five newest). |
 | Decoded\ | Saved CW and RTTY decoded-text files (TXT). |
 
 Folders are created as needed — if you've never used the Band DVR, for example, you may not have a Recordings folder yet. That's normal.

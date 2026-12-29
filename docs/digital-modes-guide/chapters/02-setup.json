@@ -36,7 +36,7 @@
       "For the data modes specifically (RTTY, PSK, MT63, Feld-Hell), USB is correct on all bands. Do not switch to LSB on 40/80 meters the way you would for a voice contact — digital stays on USB.",
       "Leave CW for its own chapter; for CW you'll use the radio's **CW** mode instead."
     ]},
-    {"callout": {"kind": "important", "label": "USB, always — and it matters most for QPSK31.", "text": "If a decoder shows pure garbage that never cleans up, the first thing to check is that the radio is on **USB**, not LSB. Most modes (PSK31, RTTY with its Reverse toggle) can be rescued if you're upside-down, but **QPSK31 only works on the correct sideband** — both stations must be on USB. When in doubt: USB."}},
+    {"callout": {"kind": "important", "label": "USB, always — and it matters most for QPSK.", "text": "If a decoder shows pure garbage that never cleans up, the first thing to check is that the radio is on **USB**, not LSB. Most modes (PSK31, RTTY with its Reverse toggle) can be rescued if you're upside-down, but **the QPSK modes only work on the correct sideband** — both stations must be on USB. When in doubt: USB."}},
 
     {"h1": "Step 3 — Let the Computer Hear the Radio (Receive Audio In)"},
     {"p": "For the decoders (CW, RTTY, PSK) to read anything, the computer has to be able to *hear* the radio's received audio. That audio arrives over USB as a **recording** (input) device — on Windows it usually shows up with a name like 'USB Audio CODEC' or the radio's model name. IcomRigControl listens to your computer's **default recording device**, so the job here is to make the radio's USB audio that default."},
@@ -113,7 +113,7 @@
       "**\"When I click Send, my PC speakers warble and the radio transmits silence.\"** The **Audio Output Device** is pointed at your computer speakers, not the radio. Fix it in Settings (step 4).",
       "**\"The radio keys but the far end says my signal is wide/distorted.\"** Your drive is too high. Turn the audio down until **ALC barely moves** (step 5).",
       "**\"The radio won't transmit at all when I click Send.\"** Check the red **Receive-Only** banner isn't on, and that the SWR guard hasn't tripped (step 6).",
-      "**\"Everything is upside-down / pure garble on USB.\"** Confirm USB (step 2). For RTTY, try the **Reverse** toggle. For QPSK31, you *must* be on USB — there's no reverse rescue.",
+      "**\"Everything is upside-down / pure garble on USB.\"** Confirm USB (step 2). For RTTY, try the **Reverse** toggle. For QPSK, you *must* be on USB — there's no reverse rescue.",
       "**\"Control works but there's no radio audio device in the list.\"** The USB driver may not be installed, or the radio's USB audio is disabled in its menu. See the Installation Guide for the driver, and enable the radio's USB audio/CODEC output."
     ]},
     {"p": "With the station set up, pick a mode and turn to its chapter. We'll start with CW."}

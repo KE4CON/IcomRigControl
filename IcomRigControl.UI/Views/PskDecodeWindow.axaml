@@ -3,11 +3,11 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="using:IcomRigControl.UI.ViewModels"
-        mc:Ignorable="d" d:DesignWidth="680" d:DesignHeight="520"
+        mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="520"
         x:Class="IcomRigControl.UI.Views.PskDecodeWindow"
         x:DataType="vm:PskDecodeViewModel"
         Title="PSK31 Decode"
-        Width="680" Height="520"
+        Width="900" Height="520"
         Background="{DynamicResource ThemeBg}">
 
     <Grid RowDefinitions="Auto,*,Auto,Auto" Margin="16">
@@ -42,11 +42,11 @@
             <TextBlock Text="Mode" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center" Margin="10,0,0,0"/>
             <ComboBox ItemsSource="{Binding Speeds}" SelectedItem="{Binding SelectedSpeed}"
                       Width="100" IsEnabled="{Binding !IsReceiving}"
-                      ToolTip.Tip="PSK31 (standard), PSK63/PSK125 (faster but wider, need a stronger signal), or QPSK31 (error-corrected — copies better in noise, but sideband-sensitive). Set before Start."/>
+                      ToolTip.Tip="PSK31 is the usual one. PSK63, 125 and 250 are faster but wider and need a stronger signal. The QPSK modes add error correction, so they copy better in noise, but only on the right sideband (USB). Set before Start."/>
 
             <TextBlock Text="Center" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center" Margin="10,0,0,0"/>
             <NumericUpDown Value="{Binding CenterHz}" Minimum="300" Maximum="3000" Increment="10"
-                           FormatString="0" Width="110"
+                           FormatString="0" Width="130"
                            IsEnabled="{Binding !IsReceiving}"
                            ToolTip.Tip="The audio tone (Hz) the decoder listens on. Set it to where the signal sits; the AFC fine-tracks a few Hz around it."/>
             <TextBlock Text="Hz" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center"/>
@@ -63,7 +63,7 @@
         </Border>
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8" Margin="0,10,0,0">
-            <TextBox Text="{Binding SendText}" Width="380" PlaceholderText="Type to transmit (PSK31)"/>
+            <TextBox Text="{Binding SendText}" Width="580" PlaceholderText="Type to transmit"/>
             <Button Content="Send" Command="{Binding SendCommand}"
                     Background="{DynamicResource ThemeAccent}" Foreground="{DynamicResource ThemeText}" Padding="14,6" FontWeight="Bold">
                 <Button.Styles>

@@ -336,6 +336,9 @@ public static class PskVaricode
         public string Push(int bit)
         {
             char b = bit == 0 ? '0' : '1';
+            // Every code starts with a 1. Without this, an odd number of idle zeros before a message
+            // left one zero in front of the first letter, and that letter was lost.
+            if (b == '0' && _pending is null && _current.Length == 0) return "";
             if (_pending == '0' && b == '0')
             {
                 string outText = "";

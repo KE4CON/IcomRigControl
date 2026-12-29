@@ -25,7 +25,7 @@ docs/
     chapters/               screenshots). PLANNED.
 
   digital-modes-guide/      Digital Modes Operating Guide — build pipeline. Covers every
-    build.py                  in-app digital mode (CW, RTTY, PSK31/63/125/QPSK31, MT63,
+    build.py                  in-app digital mode (CW, RTTY, PSK31-250/QPSK31-250, MT63,
     chapters/*.json           Feld-Hell, SSTV) plus FT8 via the rig server, with a worked
     *.md                      on-air operating example per mode. Builds ../published/
                               IcomRigControl_Digital_Modes_Guide.{docx,pdf}.

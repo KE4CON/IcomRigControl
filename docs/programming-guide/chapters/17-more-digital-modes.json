@@ -23,7 +23,7 @@
       "callout": {
         "kind": "note",
         "label": "What this is / What it's for",
-        "text": "Chapter 7 covered CW and RTTY. This chapter covers the rest of the digital modes IcomRigControl generates and decodes from the USB sound card: PSK31/63/125 and QPSK31, MT63, Feld-Hell, SSTV, and WSPR. It explains how they all reuse Chapter 7's two-stage shape and its modulator-mirror round-trip tests, why every byte of their wire format is copied verbatim from a known-good reference implementation, and the extra machinery the harder modes need to lock onto a real off-air signal."
+        "text": "Chapter 7 covered CW and RTTY. This chapter covers the rest of the digital modes IcomRigControl generates and decodes from the USB sound card: PSK31 to PSK250 and QPSK31 to QPSK250, MT63, Feld-Hell, SSTV, and WSPR. It explains how they all reuse Chapter 7's two-stage shape and its modulator-mirror round-trip tests, why every byte of their wire format is copied verbatim from a known-good reference implementation, and the extra machinery the harder modes need to lock onto a real off-air signal."
       }
     },
     {
@@ -73,7 +73,7 @@
       ]
     },
     {
-      "p": "Decoding is a `BitDecoder` with one-bit lookahead: it feeds bits in and, when it sees the '0' of a possible delimiter followed by another '0', it ends the current character and looks it up. A noise guard clears the buffer if a 'character' ever exceeds the longest legal code, so a burst of static cannot run away. The on-air modulation is differential BPSK: the idle line is a stream of zeros, each '0' bit flips the carrier 180 degrees and each '1' holds it, and a raised-cosine pulse glides the amplitude through zero at every reversal — which is what makes PSK31 only ~31 Hz wide."
+      "p": "Decoding is a `BitDecoder` with one-bit lookahead: it skips idle zeros in front of a letter, then it feeds bits in and, when it sees the '0' of a possible delimiter followed by another '0', it ends the current character and looks it up. A noise guard clears the buffer if a 'character' ever exceeds the longest legal code, so a burst of static cannot run away. The on-air modulation is differential BPSK: the idle line is a stream of zeros, each '0' bit flips the carrier 180 degrees and each '1' holds it, and a raised-cosine pulse glides the amplitude through zero at every reversal — which is what makes PSK31 only ~31 Hz wide."
     },
     {
       "h1": "QPSK: Error Correction on Four Phases"
@@ -97,6 +97,9 @@
     },
     {
       "p": "`QpskViterbi` is a 16-state soft-decision Viterbi that reads the differential phase vector per symbol and emits a bit delayed by a fixed traceback depth. One subtle bug is recorded directly in its comment and is exactly the kind of off-by-one that silently corrupts every message: the traceback must descend one more edge than the lag, or it drops the first bit and shifts the whole stream."
+    },
+    {
+      "p": "`PskDecoder` reads both kinds. Its receive filter is worked out from the transmitted pulse: of all filters that keep the neighboring symbols out, it lets the least noise through. A plain one-symbol average cannot be used for QPSK, because it smears the 90-degree steps. Symbol timing and frequency tracking are averaged over many symbols, and a squelch (`HearsSignal`) keeps noise from printing. The levels were measured, and the whole chain was compared with fldigi's own PSK code; the results are in `docs/internal/audit/FINDINGS.md`."
     },
     {
       "code": [

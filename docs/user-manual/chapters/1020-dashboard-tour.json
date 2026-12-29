@@ -49,7 +49,7 @@
         ["DECODE & KEYER", "CW Send Trainer", "The practice-sending trainer, graded strictly"],
         ["DECODE & KEYER", "CW Decode", "Live Morse decoding and Zero Beat"],
         ["DECODE & KEYER", "RTTY Decode", "Live teleprinter decode and keyboard transmit"],
-        ["DECODE & KEYER", "PSK31 Decode", "PSK31/63/125/QPSK decode and transmit"],
+        ["DECODE & KEYER", "PSK31 Decode", "PSK31 to PSK250 and QPSK decode and transmit"],
         ["DECODE & KEYER", "Text Modes (Olivia, MFSK, THOR…)", "Olivia, Contestia, MFSK, DominoEX, THOR and Throb, receive and transmit"],
         ["DECODE & KEYER", "MT63 Transmit / Receive", "The MT63 text mode, each direction"],
         ["DECODE & KEYER", "Feld-Hell Transmit / Receive", "The Feld-Hell picture-text mode, each direction"],

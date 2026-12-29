@@ -1501,3 +1501,9 @@ status panel; "Compose form" opens Pat's web GUI in the built-in browser pane); 
   `ThrobReceiver` (weighs every tone pair; one tone too high still reads as characters, so usual characters count for more;
   the timing also uses loudness, since the idles are all alike). Levels measured on 10 minutes of noise. NOT BUILT: reversed
   sideband.
+- PSK250, QPSK63/125/250 and a new PSK receiver — IMPLEMENTED 2026-12-29. GROUNDING: fldigi psk.cxx / viterbi.cxx /
+  pskcoeff.cxx, plus the earlier ARRL / psk31lx tables. ENGINE: `PskDecoder` rewritten (16 steps per symbol; lowest-noise filter
+  with no leak from 3 neighbors each side; timing from the averaged loudness cycle; AFC on the averaged data-free phase step,
+  released when there is no signal; squelch with separate open and close levels from 10 minutes of noise). It replaces the
+  one-symbol and short boxcar filters of the 2026-12-04 entries. `PskProfile.All` / `Find` / `Name` feed the window. NOT BUILT:
+  PSK500 / 1000, the PSK-R modes, multi-carrier PSK, reversed-sideband QPSK, reading many signals at once.

@@ -2134,7 +2134,7 @@ The pipeline itself needs the PDFs, so it does not run in CI — but the same st
 
 *The rest of the sound-card modes — all built on Chapter 7's split of a DSP front end from a pure back end, with every interop-critical constant copied verbatim from a reference modem rather than guessed.*
 
-> **What this is / What it's for** — Chapter 7 covered CW and RTTY. This chapter covers the rest of the digital modes IcomRigControl generates and decodes from the USB sound card: PSK31/63/125 and QPSK31, MT63, Feld-Hell, SSTV, and WSPR. It explains how they all reuse Chapter 7's two-stage shape and its modulator-mirror round-trip tests, why every byte of their wire format is copied verbatim from a known-good reference implementation, and the extra machinery the harder modes need to lock onto a real off-air signal.
+> **What this is / What it's for** — Chapter 7 covered CW and RTTY. This chapter covers the rest of the digital modes IcomRigControl generates and decodes from the USB sound card: PSK31 to PSK250 and QPSK31 to QPSK250, MT63, Feld-Hell, SSTV, and WSPR. It explains how they all reuse Chapter 7's two-stage shape and its modulator-mirror round-trip tests, why every byte of their wire format is copied verbatim from a known-good reference implementation, and the extra machinery the harder modes need to lock onto a real off-air signal.
 
 > **In one sentence** — Each mode is still a DSP front end feeding a pure back end, but these modes add forward error correction, differential and four-phase keying, and real blind acquisition — and in every one of them the constants that have to match the rest of the ham world are lifted straight from fldigi or WSJT-X, never reconstructed from memory.
 
@@ -2166,7 +2166,7 @@ PSK31 sends text in Varicode, a variable-length alphabet designed so the most co
 // two agreed on every entry. ... Do NOT "tidy" these bit strings.
 ```
 
-Decoding is a `BitDecoder` with one-bit lookahead: it feeds bits in and, when it sees the '0' of a possible delimiter followed by another '0', it ends the current character and looks it up. A noise guard clears the buffer if a 'character' ever exceeds the longest legal code, so a burst of static cannot run away. The on-air modulation is differential BPSK: the idle line is a stream of zeros, each '0' bit flips the carrier 180 degrees and each '1' holds it, and a raised-cosine pulse glides the amplitude through zero at every reversal — which is what makes PSK31 only ~31 Hz wide.
+Decoding is a `BitDecoder` with one-bit lookahead: it skips idle zeros in front of a letter, then it feeds bits in and, when it sees the '0' of a possible delimiter followed by another '0', it ends the current character and looks it up. A noise guard clears the buffer if a 'character' ever exceeds the longest legal code, so a burst of static cannot run away. The on-air modulation is differential BPSK: the idle line is a stream of zeros, each '0' bit flips the carrier 180 degrees and each '1' holds it, and a raised-cosine pulse glides the amplitude through zero at every reversal — which is what makes PSK31 only ~31 Hz wide.
 
 
 ## QPSK: Error Correction on Four Phases
@@ -2182,6 +2182,8 @@ QPSK31 runs at the same 31.25 baud and the same Varicode, but instead of a two-s
 > **Jargon, in plain words** — A **convolutional code** turns each input bit into output symbols that also depend on the few bits before it, spreading information so errors can be reconstructed. A **Viterbi decoder** finds the most likely original sequence by tracking the best path to each encoder state. **Soft-decision** means the decoder is fed a confidence (an angle, a correlation) rather than a hard 0/1, which decodes better.
 
 `QpskViterbi` is a 16-state soft-decision Viterbi that reads the differential phase vector per symbol and emits a bit delayed by a fixed traceback depth. One subtle bug is recorded directly in its comment and is exactly the kind of off-by-one that silently corrupts every message: the traceback must descend one more edge than the lag, or it drops the first bit and shifts the whole stream.
+
+`PskDecoder` reads both kinds. Its receive filter is worked out from the transmitted pulse: of all filters that keep the neighboring symbols out, it lets the least noise through. A plain one-symbol average cannot be used for QPSK, because it smears the 90-degree steps. Symbol timing and frequency tracking are averaged over many symbols, and a squelch (`HearsSignal`) keeps noise from printing. The levels were measured, and the whole chain was compared with fldigi's own PSK code; the results are in `docs/internal/audit/FINDINGS.md`.
 
 ```
 // Descend _depth+1 edges so the final read lands on edge (_t - _depth) — the

@@ -49,7 +49,7 @@ Each digital mode has its own window, and all of them (except FT8) open from the
 | **CW Decode** | CW (Morse code) | Yes | Via the **Keyer** window | CW |
 | **Keyer** | CW keyer memories | No | Yes (Morse) | CW |
 | **RTTY Decode** | RTTY (radioteletype) | Yes | Yes (keyboard) | RTTY |
-| **PSK31 Decode** | PSK31 / 63 / 125 / QPSK31 | Yes | Yes (keyboard) | PSK family |
+| **PSK31 Decode** | PSK31 to PSK250 / QPSK31 to QPSK250 | Yes | Yes (keyboard) | PSK family |
 | **Text Modes** | Olivia, Contestia, MFSK, DominoEX, THOR and Throb | Yes | Yes (keyboard) | MT63 (last section) |
 | **MT63 Transmit** / **MT63 Receive** | MT63 | Yes | Yes (keyboard) | MT63 |
 | **Feld-Hell Transmit** / **Feld-Hell Receive** | Feld-Hell | Yes (as a picture) | Yes (keyboard) | Feld-Hell |
@@ -130,7 +130,7 @@ Almost every HF (High Frequency) digital mode is operated on **USB (Upper Sideba
 2. For the data modes specifically (RTTY, PSK, MT63, Feld-Hell), USB is correct on all bands. Do not switch to LSB on 40/80 meters the way you would for a voice contact — digital stays on USB.
 3. Leave CW for its own chapter; for CW you'll use the radio's **CW** mode instead.
 
-> **USB, always — and it matters most for QPSK31.** — If a decoder shows pure garbage that never cleans up, the first thing to check is that the radio is on **USB**, not LSB. Most modes (PSK31, RTTY with its Reverse toggle) can be rescued if you're upside-down, but **QPSK31 only works on the correct sideband** — both stations must be on USB. When in doubt: USB.
+> **USB, always — and it matters most for QPSK.** — If a decoder shows pure garbage that never cleans up, the first thing to check is that the radio is on **USB**, not LSB. Most modes (PSK31, RTTY with its Reverse toggle) can be rescued if you're upside-down, but **the QPSK modes only work on the correct sideband** — both stations must be on USB. When in doubt: USB.
 
 
 ## Step 3 — Let the Computer Hear the Radio (Receive Audio In)
@@ -225,7 +225,7 @@ Every mode window is **non-modal**, which means the main dashboard — the meter
 - **"When I click Send, my PC speakers warble and the radio transmits silence."** The **Audio Output Device** is pointed at your computer speakers, not the radio. Fix it in Settings (step 4).
 - **"The radio keys but the far end says my signal is wide/distorted."** Your drive is too high. Turn the audio down until **ALC barely moves** (step 5).
 - **"The radio won't transmit at all when I click Send."** Check the red **Receive-Only** banner isn't on, and that the SWR guard hasn't tripped (step 6).
-- **"Everything is upside-down / pure garble on USB."** Confirm USB (step 2). For RTTY, try the **Reverse** toggle. For QPSK31, you *must* be on USB — there's no reverse rescue.
+- **"Everything is upside-down / pure garble on USB."** Confirm USB (step 2). For RTTY, try the **Reverse** toggle. For QPSK, you *must* be on USB — there's no reverse rescue.
 - **"Control works but there's no radio audio device in the list."** The USB driver may not be installed, or the radio's USB audio is disabled in its menu. See the Installation Guide for the driver, and enable the radio's USB audio/CODEC output.
 
 With the station set up, pick a mode and turn to its chapter. We'll start with CW.
@@ -503,11 +503,11 @@ It's the ARRL RTTY Roundup and you're working the contest from Illinois as **KE4
 Next: the PSK family — PSK31 and its faster and error-correcting relatives.
 
 
-# 5. The PSK Family — PSK31, PSK63, PSK125, and QPSK31
+# 5. The PSK Family — PSK31 to PSK250, and QPSK31 to QPSK250
 
 *The warbly keyboard-to-keyboard chat mode and its faster and error-correcting relatives.*
 
-> **In a nutshell** — PSK31 is the popular keyboard-to-keyboard chat mode you hear as a warbly two-tone whistle on the HF bands. Open **PSK31 Decode** in the DECODE & KEYER menu, set the radio to **USB**, set the **Center (Hz)** near where the signal sits, pick the **Mode** (PSK31, PSK63, PSK125, or QPSK31), and click **Start** — the text scrolls on screen. Watch the green **tuning hint** and nudge onto the signal. Type in the box and click **Send** to transmit. It needs no extra software and no modem — it decodes and generates the audio itself.
+> **In a nutshell** — PSK31 is the popular keyboard-to-keyboard chat mode you hear as a warbly two-tone whistle on the HF bands. Open **PSK31 Decode** in the DECODE & KEYER menu, set the radio to **USB**, set the **Center (Hz)** near where the signal sits, pick the **Mode** (PSK31, 63, 125 or 250, or QPSK at the same four speeds), and click **Start** — the text scrolls on screen. Watch the green **tuning hint** and nudge onto the signal. Type in the box and click **Send** to transmit. It needs no extra software and no modem — it decodes and generates the audio itself.
 
 
 ## What PSK31 Is and What It Sounds Like
@@ -517,25 +517,27 @@ PSK31 stands for **Phase-Shift Keying, 31 baud** — it sends about 31 character
 IcomRigControl reads PSK off the radio's **received audio** and transmits it by generating the audio itself — no external modem, no second program. As always for the data modes, the radio is on **USB** on every band, and the USB audio flows both ways per the Setup chapter.
 
 
-## The Four Modes in the Picker
+## The Eight Modes in the Picker
 
-The window has a **Mode** picker with four choices — **PSK31**, **PSK63**, **PSK125**, and **QPSK31** — because the same basic idea comes in a few flavors. Both stations must be on the same one.
+The window has a **Mode** picker with eight choices — **PSK31**, **PSK63**, **PSK125** and **PSK250**, and **QPSK31**, **QPSK63**, **QPSK125** and **QPSK250** — because the same basic idea comes in a few flavors. Both stations must be on the same one.
 
 | Mode | Speed | When to use it |
 | --- | --- | --- |
 | **PSK31** | ~31 baud | The standard, most common choice. Narrow, forgiving, works in poor conditions. When in doubt, use this. |
 | **PSK63** | 2× PSK31 | Twice the speed (and about twice the width). Good when the band is quiet and signals are strong. |
 | **PSK125** | 4× PSK31 | Four times the speed, four times the width. For strong signals with room on the band. |
+| **PSK250** | 8× PSK31 | Eight times the speed, about 250 Hz wide. For strong signals with plenty of room. |
 | **QPSK31** | ~31 baud + error correction | Same speed and width as PSK31, but adds error correction so it copies better in noise. Sideband-sensitive — see below. |
+| **QPSK63 / 125 / 250** | 2×, 4×, 8× + error correction | The same error correction at the speed and width of PSK63, PSK125 and PSK250. Sideband-sensitive too. |
 
-PSK63 and PSK125 are simply PSK31 run two and four times faster. Faster is nice when the band is quiet and signals are strong, but each step up needs a cleaner, stronger signal and takes up more room on the band.
+PSK63, PSK125 and PSK250 are simply PSK31 run two, four and eight times faster. Faster is nice when the band is quiet and signals are strong, but each step up needs a cleaner, stronger signal and takes up more room on the band.
 
-> **QPSK31 only works on the correct sideband.** — **QPSK31** (Quadrature Phase-Shift Keying) is PSK31 with built-in **error correction** — extra information the decoder uses to fix mistakes noise would otherwise cause, so it often copies better when the band is rough. The catch: QPSK is **sideband-sensitive**. Plain PSK31 reads the same right-side-up or upside-down, but QPSK only decodes on the correct sideband, so **both stations must be on USB and both on QPSK31**. You can't read a QPSK station with plain PSK31 or the other way around. When in doubt, leave the Mode on **PSK31** — that's what most stations use.
+> **The QPSK modes only work on the correct sideband.** — **QPSK31** (Quadrature Phase-Shift Keying) is PSK31 with built-in **error correction** — extra information the decoder uses to fix mistakes noise would otherwise cause, so it often copies better when the band is rough. The catch: QPSK is **sideband-sensitive**. Plain PSK31 reads the same right-side-up or upside-down, but QPSK only decodes on the correct sideband, so **both stations must be on USB and both on the same QPSK mode**. You can't read a QPSK station with plain PSK31 or the other way around. When in doubt, leave the Mode on **PSK31** — that's what most stations use.
 
 
 ## Opening the PSK31 Decode Window
 
-On the dashboard, in the **DECODE & KEYER** group, click **PSK31 Decode**. A non-modal window titled **PSK31 Decode** opens — the main dashboard (meters, transmit indicator, PTT, and the red TX-Inhibit banner if it's on) stays visible beside it. Across the top are **Start**, **Stop**, **Clear**, **Save…**, the **Mode** picker, a **Center** box (in **Hz**), and a green **tuning hint**. Below is the scrolling decoded-text area, then a **'Type to transmit (PSK31)'** box with a **Send** button, and a status line.
+On the dashboard, in the **DECODE & KEYER** group, click **PSK31 Decode**. A non-modal window titled **PSK31 Decode** opens — the main dashboard (meters, transmit indicator, PTT, and the red TX-Inhibit banner if it's on) stays visible beside it. Across the top are **Start**, **Stop**, **Clear**, **Save…**, the **Mode** picker, a **Center** box (in **Hz**), and a green **tuning hint**. Below is the scrolling decoded-text area, then a **'Type to transmit'** box with a **Send** button, and a status line.
 
 ![The PSK31 Decode window: the Start/Stop/Clear/Save controls, the Mode picker and Center (Hz) box, the green tuning hint, the scrolling decoded text, and the transmit box with Send.](images/05-psk-decode-window.png)
 
@@ -544,7 +546,7 @@ On the dashboard, in the **DECODE & KEYER** group, click **PSK31 Decode**. A non
 
 1. Put the radio in **USB** (Upper Sideband). PSK is almost always operated on USB on every band, even where voice would use Lower Sideband.
 2. Tune to a PSK activity frequency. Common calling frequencies are 14.070 MHz (20 meters), 7.040 MHz (40 meters), 3.580 MHz (80 meters), and 21.070 MHz (15 meters).
-3. Pick the **Mode** to match the station you want to read. Most stations are on PSK31; leave it there if you're not sure. Use QPSK31 only when the other station is on QPSK31 too.
+3. Pick the **Mode** to match the station you want to read. Most stations are on PSK31; leave it there if you're not sure. Use a QPSK mode only when the other station is on the same one.
 4. Look at the **Center** box. This is the audio tone, in Hz, the decoder listens on. The default is 1000 Hz, a typical PSK pitch. Set it roughly where the signal you want sits in the receiver's audio.
 5. Click **Start**. Decoded text scrolls into the text area.
 6. Watch the green **tuning hint** and nudge the radio's tuning (or the Center value) until it reads 'On frequency ✓' and the text cleans up.
@@ -554,15 +556,15 @@ On the dashboard, in the **DECODE & KEYER** group, click **PSK31 Decode**. A non
 
 ## The Tuning Hint and AFC
 
-The green **tuning hint** next to the Center box is your friend. It reads **'On frequency ✓'** when you're lined up, or **'Signal is N Hz above/below center'** when you're a little off — so you always know which way to nudge. The decoder also has a built-in **AFC (Automatic Frequency Control)** that fine-tracks a signal drifting within about **6 Hz** of the Center tone, so once you're close it holds the lock for you.
+The green **tuning hint** next to the Center box is your friend. It reads **'On frequency ✓'** when you're lined up, or **'Signal is N Hz above/below center'** when you're a little off — so you always know which way to nudge. The decoder also has a built-in **AFC (Automatic Frequency Control)** that follows a signal near the Center tone, so once you're close it holds the lock for you: within about **7 Hz** for PSK31 and **3 Hz** for QPSK31, and farther for the faster modes. When there is only noise, the hint reads **'No signal heard'** and nothing prints.
 
-> **The AFC is not a substitute for tuning.** — The AFC only pulls in about 6–7 Hz. Beyond that, retune the radio to bring the signal closer to Center — the mode is so narrow that a tiny dial move is all it takes. Use the waterfall display (in the main program) to *see* where signals are and land on the one you want.
+> **The AFC is not a substitute for tuning.** — The AFC only pulls in about 7 Hz on PSK31 and about 3 Hz on QPSK31. Beyond that, retune the radio to bring the signal closer to Center — the mode is so narrow that a tiny dial move is all it takes. Use the waterfall display (in the main program) to *see* where signals are and land on the one you want.
 
 
 ## Transmitting — Send
 
 1. Make sure the radio is on **USB** and set to the frequency and audio level you want (keep the drive low — the Setup chapter).
-2. Type your text in the **'Type to transmit (PSK31)'** box at the bottom of the window.
+2. Type your text in the **'Type to transmit'** box at the bottom of the window.
 3. Click **Send**. IcomRigControl keys the radio, plays your text as PSK audio in the **Mode** you picked, and unkeys automatically. The sent text is echoed into the window prefixed with '>>' so you can see what went out.
 
 > **Match the mode, mind the switches.** — Make sure the station you're working is on the **same Mode** — a PSK63 transmission won't be read by someone set to PSK31. And as always, transmit honors the master **TX-Inhibit** switch and the **SWR guard**: if transmit is inhibited, Send does nothing and the status line tells you so.
@@ -576,9 +578,9 @@ The green **tuning hint** next to the Center box is your friend. It reads **'On 
 | **Stop** | Stops decoding and releases the audio input. |
 | **Clear** | Empties the decoded-text area. |
 | **Save…** | Writes the decoded text to a timestamped file in Documents\IcomRigControl\Decoded, ready to open and print. |
-| **Mode** | PSK31, PSK63, PSK125, or QPSK31. Faster modes are wider and need a cleaner signal; QPSK31 adds error correction but both stations must use it and be on USB. Set before Start; saved as your default. |
+| **Mode** | PSK31, 63, 125 or 250, or QPSK31, 63, 125 or 250. Faster modes are wider and need a cleaner signal; the QPSK modes add error correction but both stations must use the same one and be on USB. Set before Start; saved as your default. |
 | **Center (Hz)** | The audio tone the decoder centers on (default 1000). Set before Start; saved as your default. |
-| **Tuning hint** | Live read-out: 'On frequency ✓' or 'Signal is N Hz above/below center.' |
+| **Tuning hint** | Live read-out: 'On frequency ✓' or 'Signal is N Hz above/below center,' or 'No signal heard.' |
 | **Type to transmit** box | Where you type what to send. |
 | **Send** | Transmits the typed text in the chosen Mode as one over, then unkeys. Echoes it with '>>'. Obeys Receive-Only. |
 
@@ -599,7 +601,7 @@ A classic: a relaxed PSK31 conversation on the 20-meter calling frequency, worke
 
 ## Honest Limitations
 
-- **Tune close.** The AFC pulls in only about 6 Hz; it is not a substitute for tuning. Use the waterfall to find signals.
+- **Tune close.** The AFC pulls in only a few Hz on PSK31 and QPSK31; it is not a substitute for tuning. Use the waterfall to find signals.
 - **One signal at a time.** This reader decodes the single signal nearest the Center tone, not every PSK signal in the passband at once. That's exactly what a normal QSO needs; big contest programs that show many at once are a different tool.
 - **Clean signals copy best.** Like any software reader, it copies strong, clean PSK very well and degrades on very weak signals, heavy interference (QRM), or over-driven 'splattery' transmitters — the same conditions that make it hard for your ear.
 - **Send is whole-buffer.** Clicking Send transmits the text you've typed as one over; it is not yet a live character-by-character 'type while transmitting' terminal (a planned refinement, as it was for RTTY).
@@ -608,9 +610,8 @@ A classic: a relaxed PSK31 conversation on the 20-meter calling frequency, worke
 ## Troubleshooting
 
 - **"Nothing decodes, or only garbage."** Confirm the radio is on **USB**. Check the tuning hint — if it never says 'On frequency,' nudge the dial or change the **Center** value to match where the signal actually is. Make sure the radio's receive audio is reaching the computer (the Setup chapter).
-- **"Text starts as garble then cleans up."** Normal — the AFC and symbol timing take a second or two to lock, especially if you started mid-over. Wait for the sender's next idle.
-- **"Decodes well but the first character is often wrong."** Also normal at the very start of a transmission while the decoder acquires; real operators lead in with 'CQ' or their call, which absorbs it.
-- **"QPSK31 won't decode at all."** QPSK is sideband-sensitive: confirm **both** stations are on **USB** and both on **QPSK31**. It can't be read with plain PSK31.
+- **"The first few letters are missing."** The decoder waits until it is sure it hears a signal, about a second, before it prints. Starting mid-over, or a weak or off-tune signal, costs a few letters; real operators lead in with 'CQ' or their call, which absorbs it.
+- **"QPSK won't decode at all."** QPSK is sideband-sensitive: confirm **both** stations are on **USB** and both on the same QPSK mode. It can't be read with plain PSK31.
 - **"Transmit does nothing / status says inhibited."** The red **TX-Inhibit** banner is on, or the SWR guard tripped. Clear the inhibit once it's safe to transmit.
 - **"Other stations report my signal is wide or distorted."** Your transmit drive is too high. Reduce the computer's output level and/or the radio's audio-input gain until **ALC barely moves**. PSK's narrowness depends on a clean, low-drive signal.
 
@@ -1390,7 +1391,7 @@ Pure, unrelenting garbage that never resolves into words usually means the signa
 - Confirm the radio is on **USB (Upper Sideband)** — for data modes, on *every* band, even 40 and 80 meters where voice uses LSB.
 - For **RTTY**, click the **Reverse** toggle — swapped mark/space is the number-one RTTY garble cause.
 - For **RTTY** on an odd station, click **Auto** (after Start) to measure and match the shift and speed.
-- For **QPSK31**, remember it's **sideband-sensitive**: both stations must be on **USB** and on **QPSK31**; there's no reverse rescue. If unsure, drop back to plain **PSK31**.
+- For the **QPSK** modes, remember they're **sideband-sensitive**: both stations must be on **USB** and on the same QPSK mode; there's no reverse rescue. If unsure, drop back to plain **PSK31**.
 - For **PSK**, watch the **tuning hint** and nudge until it reads 'On frequency ✓.'
 
 
@@ -1438,7 +1439,7 @@ If a mode was decoding or transmitting fine and then quit:
 | --- | --- |
 | Do I need a TNC or a sound-card interface box? | No. IcomRigControl uses the radio's built-in USB sound card directly — no external modem or interface. One USB cable does everything. |
 | Do I need any other software? | No, except for **FT8/FT4**, which run in WSJT-X through the Rig Server. CW, RTTY, PSK, Olivia, Contestia, MFSK, DominoEX, THOR, Throb, MT63, Feld-Hell, and SSTV are all built in. |
-| Which modes can I receive, and which only transmit? | **Receive + transmit:** CW, RTTY, PSK (31/63/125/QPSK31), Olivia, Contestia, MFSK, DominoEX, THOR, Throb, MT63, Feld-Hell, SSTV, and WSPR — each has a receive window (Feld-Hell and SSTV receive show a picture). The only mode you can't do in-app is **FT8**, which runs in WSJT-X through the Rig Server. |
+| Which modes can I receive, and which only transmit? | **Receive + transmit:** CW, RTTY, PSK (31 to 250, QPSK31 to 250), Olivia, Contestia, MFSK, DominoEX, THOR, Throb, MT63, Feld-Hell, SSTV, and WSPR — each has a receive window (Feld-Hell and SSTV receive show a picture). The only mode you can't do in-app is **FT8**, which runs in WSJT-X through the Rig Server. |
 | Can I send a picture? | Yes — **SSTV (Slow-Scan Television)** sends a still picture as audio. Open **SSTV Transmit**, pick a mode (Martin M1, Scottie S1, or Robot 36), choose an image, and click **Send Image**. Both stations must use the same mode. You can also **receive** pictures: open **SSTV Receive**, which detects the incoming mode automatically and paints the picture as it arrives. |
 | My SSTV picture arrived torn or in the wrong colors — why? | The far station was on a different SSTV mode, or their software didn't catch the mode-label header. Tell them exactly which mode you sent. If the picture is smeared or streaked, your transmit drive was too high — lower it until **ALC barely moves**. |
 | What sideband should I use? | **USB** for all data modes on every band. CW uses the radio's own CW mode. |
@@ -1466,8 +1467,8 @@ If a problem isn't here, check the specific mode's chapter — each ends with it
 | **RTTY (Radioteletype)** | A text mode that switches between two tones (mark and space). Standard HF RTTY is 45.45 baud with a 170 Hz shift. |
 | **FSK (Frequency-Shift Keying)** | Sending data by switching between two (or more) tone frequencies. RTTY is an FSK mode. |
 | **PSK (Phase-Shift Keying)** | Sending data by shifting the phase of a steady tone. PSK31 is the popular narrow chat version. |
-| **PSK31 / PSK63 / PSK125** | Phase-shift keying at about 31, 63, and 125 baud — the same mode at one, two, and four times the speed (and width). |
-| **QPSK (Quadrature PSK) / QPSK31** | PSK31 with built-in error correction. Copies better in noise, but is sideband-sensitive — both stations must be on USB and QPSK31. |
+| **PSK31 / PSK63 / PSK125 / PSK250** | Phase-shift keying at about 31, 63, 125, and 250 baud — the same mode at one, two, four, and eight times the speed (and width). |
+| **QPSK (Quadrature PSK) / QPSK31 to QPSK250** | PSK with built-in error correction, at the same four speeds. Copies better in noise, but is sideband-sensitive — both stations must be on USB and on the same QPSK mode. |
 | **DominoEX / THOR** | Text modes that send 18 tones, where the step from one tone to the next carries the text, so tuning is easy. THOR adds error correction and runs at half the speed. A higher number is faster. |
 | **MFSK** | Multiple Frequency Shift Keying: a text mode that sends one of 8, 16 or 32 tones at a time with error correction. The number in the name, such as MFSK16, goes up with speed and width. |
 | **Olivia / Contestia** | Slow, very rugged text modes that send one tone at a time with heavy error correction. Named by tones and width, such as 8/500. Contestia is twice as fast and prints only capitals. |
@@ -1482,7 +1483,7 @@ If a problem isn't here, check the specific mode's chapter — each ends with it
 | **WSPR (Weak Signal Propagation Reporter)** | Pronounced 'whisper'. A very slow, very narrow beacon mode that sends only a callsign, grid, and power, so listening stations worldwide can map where a signal reached. A propagation measurement tool, not a QSO mode. |
 | **dBm** | A power scale used by WSPR: 30 dBm = 1 watt, 33 dBm = 2 W, 37 dBm = 5 W, 40 dBm = 10 W. The WSPR power dropdown shows the watts beside each value. |
 | **OOK (On-Off Keying)** | Switching a single tone simply on and off. CW and Feld-Hell use OOK. |
-| **FEC (Forward Error Correction)** | Extra information woven into a signal so the far end can rebuild characters that noise damaged. Used by MT63 and QPSK31. |
+| **FEC (Forward Error Correction)** | Extra information woven into a signal so the far end can rebuild characters that noise damaged. Used by MT63, the QPSK modes and others. |
 | **Interleave** | Smearing each character out over time so a short burst of noise only nicks it instead of erasing it. MT63 offers Short (32) and Long (64) interleave. |
 | **Varicode** | The variable-length code PSK31 uses to turn letters into phase shifts — common letters get short codes, rare ones get long codes. |
 | **Baudot / ITA2** | The 5-bit code RTTY uses for letters, figures, and shifts between them. |

@@ -12,17 +12,19 @@ namespace IcomRigControl.CivEngine;
 /// narrow: when two adjacent symbols have the same phase the amplitude stays flat, and
 /// at every phase change the amplitude glides smoothly instead of clicking.
 ///
-/// BPSK (PSK31/63/125): a '0' bit flips the carrier phase 180 degrees, a '1' holds it —
+/// BPSK (PSK31 to PSK250): a '0' bit flips the carrier phase 180 degrees, a '1' holds it —
 /// so each symbol is the real value +1 or -1.
 ///
-/// QPSK (QPSK31): each Varicode bit is first run through the rate-1/2 convolutional code
+/// QPSK: each Varicode bit is first run through the rate-1/2 convolutional code
 /// (PskConvolutionalCode), which emits one of FOUR phase shifts {0, +90, 180, -90} per
 /// symbol; that shift is applied differentially to the running carrier phase, so each
 /// symbol is a complex unit phasor. The decoder's Viterbi then error-corrects it.
 ///
-/// Leading and trailing idle (continuous zeros = continuous 180-degree reversals, the
-/// same in BPSK and QPSK because an all-zeros encoder window maps to 180) give the
-/// receiver a steady pattern to lock its symbol clock onto. Like the CW/RTTY modulators,
+/// Leading idle (continuous zeros = continuous 180-degree reversals, the same in BPSK and
+/// QPSK because an all-zeros encoder window maps to 180) gives the receiver a steady
+/// pattern to lock its symbol clock onto. At the end BPSK sends a steady tone, which is how
+/// other programs know the message is over; QPSK sends zeros until the last letter has come
+/// out of the receiver's error correction (fldigi needs 68). Like the CW/RTTY modulators,
 /// its real job is to make the decoder testable without a radio: modulate a known
 /// string, feed it back through PskDecoder, and assert it round-trips. See CLAUDE.md PSK31.
 /// </summary>
@@ -34,15 +36,16 @@ public static class PskModulator
         new(1, 0), new(0, 1), new(-1, 0), new(0, -1),
     };
 
-    /// <param name="idleBits">Leading and trailing idle (zero) bits for receiver sync.</param>
+    /// <param name="idleBits">Idle bits before and after the text. 0 = about one second, as fldigi does.</param>
     public static float[] Modulate(string text, PskProfile? profile = null, int sampleRateHz = 44100,
-                                   double amplitude = 0.6, int idleBits = 32)
+                                   double amplitude = 0.6, int idleBits = 0)
     {
         var p = profile ?? PskProfile.Bpsk31;
         double spb = sampleRateHz / p.BaudRate; // samples per symbol (fractional)
 
-        // Bit stream: idle zeros, the varicode, then idle zeros.
-        string bits = new string('0', idleBits) + PskVaricode.EncodeText(text) + new string('0', idleBits);
+        if (idleBits <= 0) idleBits = (int)Math.Round(32 * p.BaudRate / 31.25);
+        string bits = new string('0', idleBits) + PskVaricode.EncodeText(text)
+                      + (p.Qpsk ? new string('0', Math.Max(idleBits, 72)) : new string('1', idleBits));
 
         // Differentially encode each bit into a complex carrier phasor.
         int n = bits.Length;

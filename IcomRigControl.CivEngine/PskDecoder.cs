@@ -1,291 +1,205 @@
 using System;
-using System.Collections.Generic;
+using System.Linq;
 using System.Numerics;
 using System.Text;
 
 namespace IcomRigControl.CivEngine;
 
 /// <summary>
-/// Streaming PSK31 (differential BPSK) decoder: turns audio into text. The chain is
-/// the receive mirror of PskModulator —
-///   1. an NCO downconverts the audio sub-carrier to complex baseband (I/Q);
-///   2. a one-symbol boxcar low-pass acts as a matched-ish filter, giving one complex
-///      value per input sample whose magnitude is large at a held symbol and dips
-///      toward zero at a phase reversal;
-///   3. a Gardner timing-error detector locks a symbol clock to that envelope (the
-///      continuous idle reversals give it a strong pattern to lock onto) and samples
-///      one complex value per symbol;
-///   4. differential detection — Re(z[n] * conj(z[n-1])) &gt; 0 means "no phase change"
-///      (a '1' bit), &lt; 0 means "reversal" (a '0' bit) — which is immune to a constant
-///      phase offset, so the receiver doesn't need absolute carrier phase;
-///   5. a gentle AFC nudges the NCO frequency to cancel residual carrier offset
-///      (estimated from the squared differential, which removes the data modulation);
-///   6. the bit stream is turned back into characters by watching for the "00"
-///      Varicode delimiter (PskVaricode).
-///
-/// Stateful and streaming: feed it audio as it arrives; it keeps the unprocessed tail
-/// and its loops' state between calls. See CLAUDE.md PSK31.
+/// Streaming PSK decoder (BPSK and QPSK, 31.25 to 250 baud): turns audio into text.
+///   1. An oscillator moves the audio tone down to zero frequency, and the result is averaged into
+///      16 steps per symbol.
+///   2. A receive filter made for the transmitted pulse: of all filters that read one symbol without
+///      any of its neighbors leaking in, it is the one that lets the least noise through. No neighbor
+///      leaks in, so QPSK's 90-degree steps come out clean (a one-symbol average smears them to 45).
+///   3. Symbol timing from the rise and fall of the loudness, averaged over many symbols.
+///   4. Each symbol is compared with the one before, so the absolute phase does not matter. BPSK reads
+///      the bit directly; QPSK goes through the Viterbi decoder.
+///   5. Automatic frequency control (AFC) from the same comparison, with the data taken out by squaring
+///      (BPSK) or the 4th power (QPSK). It lets go and returns to the center when there is no signal.
+///   6. A squelch, so plain noise does not print as letters.
+/// Checked against fldigi's own PSK code: see docs/internal/audit/FINDINGS.md (2026-12-29).
 /// </summary>
 public sealed class PskDecoder
 {
+    private const int Steps = 16;          // filter steps per symbol
+    private const int Neighbors = 3;       // neighbors on each side that the filter keeps out
+    private const double SteadyShare = 1.0 / 32; // smoothing of the signal measure and the AFC
+    private const double TimingShare = 1.0 / 48;
+
+    // Measured, not from a specification: see the findings entry named above.
+    // On plain noise the signal measure stays under 0.35 (BPSK) and 0.81 (QPSK).
+    private const double BpskOpens = 0.36, BpskCloses = 0.25;
+    private const double QpskOpens = 0.82, QpskCloses = 0.78;
+
+    private static readonly double[] Filter = MakeFilter();
+
     private readonly int _sampleRate;
-    private readonly double _spb;          // samples per symbol (fractional)
-    private readonly double _centerHz;
-    private readonly bool _afc;
-    private readonly double _afcLimitHz;
-    private readonly bool _qpsk;
-    /// FLL loop gain on the smoothed carrier-error estimate.
-    public double AfcGain { get; set; } = 0.05;
+    private readonly bool _qpsk, _afc;
+    private readonly int _power;           // 2 for BPSK, 4 for QPSK
+    private readonly double _center, _limit, _samplesPerStep, _samplesPerSymbol;
 
-    // QPSK only: the FEC decoder and a streaming Varicode reassembler fed by it.
+    private double _phase, _w;             // oscillator
+    private Complex _stepSum;
+    private double _stepLeft;              // samples still to come in this step
+    private int _stepCount;
+
+    private readonly Complex[] _line = new Complex[Filter.Length]; // newest at _at
+    private int _at;
+    private readonly Complex[] _out = new Complex[4 * Steps];      // filtered steps
+    private long _step = -1;
+    private Complex _clock;                // loudness rise and fall at the symbol rate
+    private double _next = Steps;          // step position of the next symbol
+
+    private Complex _previous;
+    private Complex _steady;               // data-free phase step, averaged: length 0..1 = how steady
+    private double _loudness;
     private readonly QpskViterbi? _viterbi;
-    private readonly PskVaricode.BitDecoder? _qpskVaricode;
+    private readonly PskVaricode.BitDecoder _letters = new();
 
-    /// Current AFC-estimated carrier offset from the nominal center, in Hz (for a
-    /// live tuning hint).
-    public double CarrierOffsetHz => (_w - 2 * Math.PI * _centerHz / _sampleRate) * _sampleRate / (2 * Math.PI);
-
-    // NCO (carrier) state.
-    private double _ncoPhase;
-    private double _w;                     // current carrier angular freq (rad/sample); AFC adjusts it
-
-    // Boxcar matched filter (running complex sum over M samples).
-    private readonly int _m;
-    private readonly Complex[] _ring;
-    private int _ringPos;
-    private Complex _sum;
-    private long _filled;
-
-    // Filtered baseband buffer, absolute-indexed from _bufBase, for fractional sampling.
-    private readonly List<Complex> _buf = new();
-    private long _bufBase;                 // absolute index of _buf[0]
-    private long _k;                       // absolute input-sample counter (post-filter)
-
-    // Symbol timing.
-    private double _symPos;                // absolute position (in filtered samples) of the next symbol center
-    private bool _timingInit;
-    private readonly double _timingGain;
-
-    // Differential detection.
-    private Complex _prevSym;
-    private bool _havePrev;
-    private double _freqErrAvg;            // smoothed AFC error (rad/symbol)
-
-    // Varicode assembly.
-    private char? _pendingBit;             // one-bit lookahead for the "00" delimiter
-    private readonly StringBuilder _current = new();
-
-    public PskDecoder(PskProfile? profile = null, int sampleRateHz = 44100,
-                      bool afc = true, double afcLimitHz = 20.0, double timingGain = 0.02)
+    public PskDecoder(PskProfile? profile = null, int sampleRateHz = 44100, bool afc = true, double afcLimitHz = 20.0)
     {
         var p = profile ?? PskProfile.Bpsk31;
         _sampleRate = sampleRateHz;
-        _spb = sampleRateHz / p.BaudRate;
-        _centerHz = p.CenterFrequencyHz;
-        _afc = afc;
-        _afcLimitHz = afcLimitHz;
-        _timingGain = timingGain;
         _qpsk = p.Qpsk;
+        _afc = afc;
+        _power = _qpsk ? 4 : 2;
+        _center = _w = 2 * Math.PI * p.CenterFrequencyHz / sampleRateHz;
+        _limit = 2 * Math.PI * afcLimitHz / sampleRateHz;
+        _samplesPerSymbol = sampleRateHz / p.BaudRate;
+        _stepLeft = _samplesPerStep = _samplesPerSymbol / Steps;
+        if (_qpsk) _viterbi = new QpskViterbi();
+    }
 
-        _w = 2 * Math.PI * _centerHz / sampleRateHz;
-        // BPSK uses a full-symbol boxcar matched filter. QPSK CANNOT: its +/-90-degree
-        // phase shifts make the pulse-shaped carrier glide ~45 deg across a symbol, and a
-        // full-symbol average smears every symbol to the halfway angle (measured). QPSK
-        // instead uses a short CENTERED boxcar (~1/8 symbol) that samples the pulse's
-        // stationary center, where the phasor is the clean symbol value, while still
-        // nulling the 2f image near 2 kHz. Timing and detection read the same filtered
-        // buffer, so the shorter filter's group delay is common-mode and cancels.
-        _m = _qpsk ? Math.Max(1, (int)Math.Round(_spb / 8)) : Math.Max(1, (int)Math.Round(_spb));
-        _ring = new Complex[_m];
+    /// Where the AFC is listening, in Hz away from the chosen center (for the tuning hint).
+    public double CarrierOffsetHz => (_w - _center) * _sampleRate / (2 * Math.PI);
+
+    /// How sure the decoder is that it hears this kind of signal, 0 to 1.
+    public double SignalQuality => _qpsk ? _viterbi!.Quality : _steady.Magnitude;
+
+    /// True while the squelch is open: letters print and the AFC follows the signal.
+    public bool HearsSignal { get; private set; }
+
+    /// Feeds a chunk of audio (-1..1). Returns any newly decoded text.
+    public string Feed(float[] samples)
+    {
+        var text = new StringBuilder();
+        foreach (float s in samples)
+        {
+            _stepSum += new Complex(s * Math.Cos(_phase), -s * Math.Sin(_phase));
+            _stepCount++;
+            _phase += _w;
+            if (_phase > Math.PI) _phase -= 2 * Math.PI;
+            if (--_stepLeft > 0) continue;
+            _stepLeft += _samplesPerStep;
+            TakeStep(_stepSum / _stepCount, text);
+            _stepSum = Complex.Zero;
+            _stepCount = 0;
+        }
+        return text.ToString();
+    }
+
+    private void TakeStep(Complex value, StringBuilder text)
+    {
+        _at = (_at + 1) % _line.Length;
+        _line[_at] = value;
+        Complex sum = Complex.Zero;
+        for (int i = 0, j = _at; i < Filter.Length; i++) // the filter is symmetrical
+        {
+            sum += _line[j] * Filter[i];
+            if (--j < 0) j = _line.Length - 1;
+        }
+        _step++;
+        _out[_step % _out.Length] = sum;
+
+        double size = sum.Real * sum.Real + sum.Imaginary * sum.Imaginary;
+        _loudness += (size - _loudness) / (Steps * 32);
+        if (_loudness > 0)
+            _clock += (Complex.FromPolarCoordinates(Math.Min(size / _loudness, 4), -2 * Math.PI * (_step % Steps) / Steps) - _clock)
+                      * (TimingShare / Steps);
+
+        if (_step >= _next + 1) TakeSymbol(text);
+    }
+
+    private void TakeSymbol(StringBuilder text)
+    {
+        long whole = (long)Math.Floor(_next);
+        double part = _next - whole;
+        Complex symbol = _out[whole % _out.Length] * (1 - part) + _out[(whole + 1) % _out.Length] * part;
+
+        // The next symbol is one symbol on, moved toward where the loudness peaks.
+        double peak = -_clock.Phase * Steps / (2 * Math.PI);
+        double off = Math.IEEERemainder(peak - _next, Steps);
+        _next += Steps + 0.2 * off;
+
+        Complex turn = symbol * Complex.Conjugate(_previous);
+        _previous = symbol;
+        double size = turn.Magnitude;
+        if (size <= 0.003 * _loudness) return; // the signal has just stopped: only the filter's own tail is left
+
+        // Take the data out of the phase step; what stays is the tuning error, times 2 or 4.
+        Complex clean = Complex.Pow(turn / size, _power);
+        _steady += (clean - _steady) * SteadyShare;
+        HearsSignal = SignalQuality > (HearsSignal ? (_qpsk ? QpskCloses : BpskCloses) : (_qpsk ? QpskOpens : BpskOpens));
+        if (_afc) FollowTuning();
 
         if (_qpsk)
         {
-            _viterbi = new QpskViterbi();
-            _qpskVaricode = new PskVaricode.BitDecoder();
-            // The 4th-power AFC is noisier than BPSK's squared estimator, so use a gentler
-            // FLL gain (measured: 0.05 chases noise and destabilizes zero-offset locks).
-            AfcGain = 0.02;
+            if (_viterbi!.Feed(turn / Math.Max(size, _loudness)) is { } bit) Print(bit, text);
         }
+        else Print(turn.Real > 0 ? 1 : 0, text);
     }
 
-    /// Feeds a chunk of float audio (-1..1). Returns any newly decoded text.
-    public string Feed(float[] samples)
+    private void FollowTuning()
     {
-        var outText = new StringBuilder();
-
-        foreach (float s in samples)
+        if (HearsSignal)
         {
-            // 1. Downconvert to complex baseband with the NCO.
-            var z = new Complex(s * Math.Cos(_ncoPhase), -s * Math.Sin(_ncoPhase));
-            _ncoPhase += _w;
-            if (_ncoPhase > Math.PI) _ncoPhase -= 2 * Math.PI;
-            else if (_ncoPhase < -Math.PI) _ncoPhase += 2 * Math.PI;
-
-            // 2. Boxcar low-pass (running complex sum over one symbol).
-            _sum += z - _ring[_ringPos];
-            _ring[_ringPos] = z;
-            _ringPos = (_ringPos + 1) % _m;
-            if (_filled < _m) _filled++;
-            Complex fy = _sum / _m;
-
-            _buf.Add(fy);
-            _k++;
-
-            // Don't start timing until the filter is primed.
-            if (_filled < _m) { TrimBuffer(); continue; }
-            if (!_timingInit)
-            {
-                _symPos = (_k - 1) + _spb; // first center ~one symbol in; the loop refines it
-                _timingInit = true;
-            }
-
-            // 3. When enough filtered samples exist past the next symbol center, sample it.
-            while (_timingInit && _symPos + 1 < _k)
-            {
-                ProcessSymbol(outText);
-                // Advance by one symbol; timing correction applied inside ProcessSymbol.
-            }
-
-            TrimBuffer();
+            double error = _steady.Phase / _power;
+            double move = 0.08 * error;
+            _w = Math.Clamp(_w + move / _samplesPerSymbol, _center - _limit, _center + _limit);
+            // The average was taken before this move, so turn it by the same amount.
+            _steady *= Complex.FromPolarCoordinates(1, -_power * move);
         }
-
-        return outText.ToString();
+        else _w += (_center - _w) * 0.02;
     }
 
-    private void ProcessSymbol(StringBuilder outText)
+    private void Print(int bit, StringBuilder text)
     {
-        // Gardner timing error needs the center, the previous center, and the midpoint
-        // between them. All are at or before _symPos, which we've buffered.
-        Complex center = SampleAt(_symPos);
-        Complex prev = SampleAt(_symPos - _spb);
-        Complex mid = SampleAt(_symPos - _spb * 0.5);
+        string letter = _letters.Push(bit);
+        if (HearsSignal) text.Append(letter);
+    }
 
-        // Gardner TED (works without carrier lock): pulls the midpoint onto the symbol
-        // transition. Normalized by energy so the loop gain is signal-level independent.
-        double e = (mid.Real * (center.Real - prev.Real)) + (mid.Imaginary * (center.Imaginary - prev.Imaginary));
-        double norm = center.Magnitude * center.Magnitude + prev.Magnitude * prev.Magnitude + 1e-9;
-        e /= norm;
-        double adjust = _timingGain * e;
-        if (adjust > 0.3 * _spb) adjust = 0.3 * _spb;
-        else if (adjust < -0.3 * _spb) adjust = -0.3 * _spb;
+    /// The receive filter: a mix of copies of the transmitted pulse, one symbol apart, chosen so that the
+    /// result is 1 for the wanted symbol and 0 for each neighbor. Such a mix is the lowest-noise filter
+    /// that does this.
+    private static double[] MakeFilter()
+    {
+        const int count = 2 * Neighbors + 1, half = (Neighbors + 1) * Steps;
+        static double Pulse(int step) => Math.Abs(step) >= Steps ? 0 : 0.5 * (1 + Math.Cos(Math.PI * step / Steps));
+        double Overlap(int apart) => Enumerable.Range(-half, 2 * half + 1).Sum(t => Pulse(t) * Pulse(t - apart * Steps));
 
-        // 4. Differential detection against the previous symbol center.
-        if (_havePrev)
+        var rows = new double[count, count + 1];
+        for (int r = 0; r < count; r++)
         {
-            Complex diff = center * Complex.Conjugate(_prevSym);
-
-            if (!_qpsk)
-            {
-                // BPSK: Re(diff) > 0 means "no change" (a '1'), < 0 means "reversal" (a '0').
-                char bit = diff.Real > 0 ? '1' : '0';
-                PushBit(bit, outText);
-            }
-            else
-            {
-                // QPSK: the differential phase vector carries the convolutional-coded
-                // symbol. Feed it to the Viterbi; bits come out delayed by the decode lag.
-                int? b = _viterbi!.Feed(diff);
-                if (b is { } bb) outText.Append(_qpskVaricode!.Push(bb));
-            }
-
-            // 5. AFC: raise the differential to a power that removes the data modulation,
-            // leaving a multiple of the residual carrier rotation per symbol; steer the
-            // NCO to null it. BPSK has 2 phases -> square; QPSK has 4 -> 4th power.
-            if (_afc)
-            {
-                double residual;
-                if (!_qpsk)
-                {
-                    // Squaring removes the +/-180 data flips; atan2/2 is the residual
-                    // rotation. Unambiguous within +/-pi => +/-1/4 cycle/symbol (~7.8 Hz
-                    // at 31.25 baud); beyond that it aliases (the pull-in limit).
-                    Complex sq = diff * diff;
-                    residual = 0.5 * Math.Atan2(sq.Imaginary, sq.Real);
-                }
-                else
-                {
-                    // 4th power removes all four QPSK phases; atan2/4 is the residual.
-                    // Unambiguous within +/-pi/4 per symbol => +/-1/8 cycle/symbol
-                    // (~3.9 Hz at 31.25 baud) — half BPSK's pull-in, so tune closer.
-                    Complex q4 = diff * diff;
-                    q4 *= q4;
-                    residual = 0.25 * Math.Atan2(q4.Imaginary, q4.Real);
-                }
-                _freqErrAvg += 0.1 * (residual - _freqErrAvg);
-                _w += AfcGain * _freqErrAvg / _spb;
-                double wCenter = 2 * Math.PI * _centerHz / _sampleRate;
-                double wLimit = 2 * Math.PI * _afcLimitHz / _sampleRate;
-                if (_w > wCenter + wLimit) _w = wCenter + wLimit;
-                else if (_w < wCenter - wLimit) _w = wCenter - wLimit;
-            }
+            for (int c = 0; c < count; c++) rows[r, c] = Overlap(r - c);
+            rows[r, count] = r == Neighbors ? 1 : 0;
         }
-        _prevSym = center;
-        _havePrev = true;
-
-        _symPos += _spb - adjust;
-    }
-
-    // Linear interpolation of the filtered buffer at a fractional absolute position.
-    private Complex SampleAt(double pos)
-    {
-        long i0 = (long)Math.Floor(pos);
-        double frac = pos - i0;
-        int a = (int)(i0 - _bufBase);
-        if (a < 0) { a = 0; frac = 0; }
-        if (a >= _buf.Count) a = _buf.Count - 1;
-        int b = a + 1 < _buf.Count ? a + 1 : a;
-        return _buf[a] * (1 - frac) + _buf[b] * frac;
-    }
-
-    // Drop filtered samples no loop will need again (anything well before the last
-    // symbol center we still interpolate around).
-    private void TrimBuffer()
-    {
-        long keepFrom = (long)Math.Floor(_symPos - 2 * _spb);
-        long drop = keepFrom - _bufBase;
-        if (drop > 256)
-        {
-            _buf.RemoveRange(0, (int)drop);
-            _bufBase += drop;
-        }
-    }
-
-    // Varicode re-assembly with one-bit lookahead: a "00" ends the current character.
-    private void PushBit(char bit, StringBuilder outText)
-    {
-        if (_pendingBit == '0' && bit == '0')
-        {
-            // Delimiter reached: _current holds exactly the character's code bits.
-            if (_current.Length > 0)
+        for (int p = 0; p < count; p++) // solve by elimination; the matrix is well behaved, so no row swaps
+            for (int r = 0; r < count; r++)
             {
-                char? c = PskVaricode.Decode(_current.ToString());
-                if (c is { } ch && ch != '\0') outText.Append(NormalizeChar(ch));
-                _current.Clear();
+                if (r == p) continue;
+                double f = rows[r, p] / rows[p, p];
+                for (int c = p; c <= count; c++) rows[r, c] -= f * rows[p, c];
             }
-            _pendingBit = null; // consume both delimiter zeros
-            return;
-        }
-        if (_pendingBit is { } pb) _current.Append(pb); // commit the earlier bit (it wasn't a delimiter)
-        _pendingBit = bit;
 
-        // Guard against runaway on noise: a valid varicode never exceeds 12 bits.
-        if (_current.Length > 16) { _current.Clear(); _pendingBit = null; }
+        var filter = new double[2 * half + 1];
+        for (int t = -half; t <= half; t++)
+            for (int k = 0; k < count; k++)
+                filter[t + half] += rows[k, count] / rows[k, k] * Pulse(t - (k - Neighbors) * Steps);
+        return filter;
     }
 
-    private static string NormalizeChar(char ch)
-    {
-        if (ch == '\r') return "";       // fold CR/LF to a single newline on LF
-        if (ch == '\n') return "\n";
-        if (char.IsControl(ch)) return ""; // drop other control codes
-        return ch.ToString();
-    }
-
-    /// One-shot decode of a complete buffer — the offline form used by the
-    /// modulate-&gt;decode round-trip test.
-    public static string Decode(float[] audio, PskProfile? profile = null, int sampleRateHz = 44100,
-                                bool afc = true)
-    {
-        var d = new PskDecoder(profile, sampleRateHz, afc);
-        return d.Feed(audio);
-    }
+    /// Decodes a complete piece of audio in one go.
+    public static string Decode(float[] audio, PskProfile? profile = null, int sampleRateHz = 44100, bool afc = true) =>
+        new PskDecoder(profile, sampleRateHz, afc).Feed(audio);
 }

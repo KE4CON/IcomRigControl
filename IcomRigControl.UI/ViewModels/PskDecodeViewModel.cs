@@ -10,8 +10,8 @@ using IcomRigControl.Services;
 namespace IcomRigControl.UI.ViewModels;
 
 /// <summary>
-/// PSK31 reader/terminal window: decodes BPSK31 off the radio's RX audio
-/// (PskDecodeService) into a scrolling text area, and transmits typed text as PSK31
+/// PSK reader/terminal window: decodes PSK31 to PSK250 and QPSK31 to QPSK250 off the radio's RX audio
+/// (PskDecodeService) into a scrolling text area, and transmits typed text
 /// (one-shot Send, honoring TX-inhibit). A Center box sets the audio sub-carrier the
 /// decoder listens on; the AFC fine-tracks a few Hz around it and the live tuning hint
 /// shows how far off the signal is. Non-modal, so the main dashboard stays visible
@@ -34,14 +34,10 @@ public partial class PskDecodeViewModel : ViewModelBase, IAsyncDisposable
     [ObservableProperty] private string _selectedSpeed = "PSK31";
     [ObservableProperty] private string _tuningHint = "";
     [ObservableProperty] private string _status =
-        "Set the radio to USB, pick the Speed, tune the signal near the Center tone, then Start. The tuning hint shows how far off you are.";
+        "Set the radio to USB, pick the Mode, tune the signal near the Center tone, then Start. The tuning hint shows how far off you are.";
 
-    /// Selectable PSK modes. PSK63/PSK125 are PSK31 at 2x/4x the symbol rate on the same
-    /// engine — faster, but proportionally wider and needing a better signal. QPSK31 is the
-    /// same 31.25 baud and Varicode as PSK31 but convolutionally coded and Viterbi-decoded,
-    /// so it copies better in noise — at the cost of being sideband-sensitive (it can't be
-    /// read upside-down, so get the sideband right).
-    public string[] Speeds { get; } = { "PSK31", "PSK63", "PSK125", "QPSK31" };
+    /// The modes to pick from: PSK31 to PSK250 and QPSK31 to QPSK250.
+    public string[] Speeds { get; } = Array.ConvertAll(PskProfile.All, p => p.Name);
 
     public PskDecodeViewModel(SettingsService settingsService, Transceiver transceiver, IAudioPlayer audioPlayer)
     {
@@ -51,7 +47,7 @@ public partial class PskDecodeViewModel : ViewModelBase, IAsyncDisposable
         _transmitter = new AudioTransmitter(transceiver, audioPlayer);
         var settings = settingsService.Load();
         _centerHz = settings.PskCenterHz;
-        _selectedSpeed = LabelFor(settings.PskBaud, settings.PskQpsk);
+        _selectedSpeed = new PskProfile(_centerHz, settings.PskBaud, settings.PskQpsk).Name;
     }
 
     /// Open the shared auto-drive / ALC calibration window.
@@ -62,20 +58,7 @@ public partial class PskDecodeViewModel : ViewModelBase, IAsyncDisposable
         new Views.AutoDriveWindow { DataContext = vm }.Show();
     }
 
-    private static double BaudForLabel(string label) => label switch
-    {
-        "PSK63" => PskProfile.Bpsk63.BaudRate,
-        "PSK125" => PskProfile.Bpsk125.BaudRate,
-        _ => PskProfile.Bpsk31.BaudRate, // PSK31 and QPSK31 both 31.25
-    };
-
-    private static bool IsQpsk(string label) => label == "QPSK31";
-
-    private static string LabelFor(double baud, bool qpsk) =>
-        qpsk ? "QPSK31" : baud >= 125.0 ? "PSK125" : baud >= 62.5 ? "PSK63" : "PSK31";
-
-    private PskProfile BuildProfile() =>
-        new(CenterHz, BaudForLabel(SelectedSpeed), IsQpsk(SelectedSpeed));
+    private PskProfile BuildProfile() => PskProfile.Find(SelectedSpeed) with { CenterFrequencyHz = CenterHz };
 
     [RelayCommand]
     private void StartReceive()
@@ -85,13 +68,14 @@ public partial class PskDecodeViewModel : ViewModelBase, IAsyncDisposable
         {
             var settings = _settingsService.Load();
             settings.PskCenterHz = CenterHz;
-            settings.PskBaud = BaudForLabel(SelectedSpeed);
-            settings.PskQpsk = IsQpsk(SelectedSpeed);
+            var mode = BuildProfile();
+            settings.PskBaud = mode.BaudRate;
+            settings.PskQpsk = mode.Qpsk;
             _settingsService.Save(settings);
 
             string? device = AudioDevices.RadioAudioDevice(settings, settings.RemoteAudioCaptureDevice);
 
-            _service = new PskDecodeService(AudioDevices.CreateCapture(), BuildProfile());
+            _service = new PskDecodeService(AudioDevices.CreateCapture(), mode);
             _service.TextDecoded += OnTextDecoded;
             _service.CarrierOffsetMeasured += OnOffset;
             _service.Start(device);
@@ -116,7 +100,7 @@ public partial class PskDecodeViewModel : ViewModelBase, IAsyncDisposable
     [RelayCommand]
     private void Clear() => DecodedText = "";
 
-    /// Modulates the typed text to PSK31 audio and transmits it in one shot (keys PTT,
+    /// Modulates the typed text to PSK audio and transmits it in one shot (keys PTT,
     /// plays, unkeys — honoring TX-inhibit). The sent text is echoed into the window.
     [RelayCommand]
     private async Task Send()
@@ -178,7 +162,9 @@ public partial class PskDecodeViewModel : ViewModelBase, IAsyncDisposable
         // Factual: a positive AFC estimate means the received tone sits above the
         // center the decoder is listening on (verified sign convention). The AFC is
         // already tracking it; this just tells the operator how far off they are.
-        if (Math.Abs(offsetHz) < 1.0) TuningHint = "On frequency ✓";
+        if (_service is null) return;
+        if (!_service.HearsSignal) TuningHint = "No signal heard";
+        else if (Math.Abs(offsetHz) < 1.0) TuningHint = "On frequency ✓";
         else TuningHint = $"Signal is {Math.Abs(offsetHz):0.#} Hz {(offsetHz > 0 ? "above" : "below")} center";
     });
 

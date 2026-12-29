@@ -3,11 +3,11 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="using:IcomRigControl.UI.ViewModels"
-        mc:Ignorable="d" d:DesignWidth="640" d:DesignHeight="420"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="420"
         x:Class="IcomRigControl.UI.Views.FeldHellReceiveWindow"
         x:DataType="vm:FeldHellReceiveViewModel"
         Title="Feld-Hell Receive"
-        Width="640" Height="420"
+        Width="800" Height="420"
         Background="{DynamicResource ThemeBg}">
 
     <Grid RowDefinitions="Auto,*,Auto,Auto" Margin="16">
@@ -29,6 +29,10 @@
             <Button Content="Clear" Command="{Binding ClearCommand}"
                     Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="14,6"/>
 
+            <TextBlock Text="Kind" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center" Margin="12,0,0,0"/>
+            <ComboBox ItemsSource="{Binding Kinds}" SelectedItem="{Binding SelectedKind}" Width="140"
+                      IsEnabled="{Binding !IsReceiving}"
+                      ToolTip.Tip="Feld-Hell is the usual one. Both stations must use the same kind."/>
             <TextBlock Text="Center (Hz)" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center" Margin="12,0,0,0"/>
             <NumericUpDown Value="{Binding CenterHz}" Minimum="300" Maximum="3000" Increment="10"
                            IsEnabled="{Binding !IsReceiving}" Width="120"

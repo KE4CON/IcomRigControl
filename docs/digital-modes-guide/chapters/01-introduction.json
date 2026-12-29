@@ -40,7 +40,7 @@
         ["**PSK31 Decode**", "PSK31 to PSK250 / QPSK31 to QPSK250", "Yes", "Yes (keyboard)", "PSK family"],
         ["**Text Modes**", "Olivia, Contestia, MFSK, DominoEX, THOR and Throb", "Yes", "Yes (keyboard)", "MT63 (last section)"],
         ["**MT63 Transmit** / **MT63 Receive**", "MT63", "Yes", "Yes (keyboard)", "MT63"],
-        ["**Feld-Hell Transmit** / **Feld-Hell Receive**", "Feld-Hell", "Yes (as a picture)", "Yes (keyboard)", "Feld-Hell"],
+        ["**Feld-Hell Transmit** / **Feld-Hell Receive**", "Feld-Hell and six relatives", "Yes (as a picture)", "Yes (keyboard)", "Feld-Hell"],
         ["**SSTV Transmit** / **SSTV Receive**", "SSTV (pictures)", "Yes (auto-detects mode)", "Yes (an image)", "SSTV"],
         ["**Rig Server** (REMOTE menu)", "FT8 / FT4 / other data modes", "In WSJT-X", "In WSJT-X", "FT8 via the rig server"],
         ["**WSPR Transmit** / **WSPR Receive**", "WSPR (propagation beacon)", "Yes", "Yes (beacon)", "WSPR"]

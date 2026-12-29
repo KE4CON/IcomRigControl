@@ -7,15 +7,19 @@
         x:Class="IcomRigControl.UI.Views.FeldHellTransmitWindow"
         x:DataType="vm:FeldHellTransmitViewModel"
         Title="Feld-Hell Transmit"
-        Width="680" Height="480"
+        Width="700" Height="480"
         Background="{DynamicResource ThemeBg}">
 
     <Grid RowDefinitions="Auto,*,Auto,Auto" Margin="16">
 
         <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8" Margin="0,0,0,10">
+            <TextBlock Text="Kind" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center"/>
+            <ComboBox ItemsSource="{Binding Kinds}" SelectedItem="{Binding SelectedKind}" Width="140"
+                      IsEnabled="{Binding !IsSending}"
+                      ToolTip.Tip="Feld-Hell is the usual one. Both stations must use the same kind."/>
             <TextBlock Text="Tone" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center"/>
             <NumericUpDown Value="{Binding CenterHz}" Minimum="300" Maximum="3000" Increment="10"
-                           FormatString="0" Width="110" IsEnabled="{Binding !IsSending}"
+                           FormatString="0" Width="130" IsEnabled="{Binding !IsSending}"
                            ToolTip.Tip="The audio tone (Hz) the Feld-Hell carrier sits on. 1500 Hz is the common default; the other station just needs to be roughly on the same pitch."/>
             <TextBlock Text="Hz" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center"/>
 
@@ -44,6 +48,10 @@
                     </Style>
                 </Button.Styles>
             </Button>
+            <Button Content="Stop Sending" Command="{Binding StopSendingCommand}"
+                    IsEnabled="{Binding IsSending}"
+                    Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="12,6"
+                    ToolTip.Tip="Stops part way and lets the radio go back to receive."/>
         </StackPanel>
 
         <TextBlock Grid.Row="3" Text="{Binding Status}" Foreground="{DynamicResource ThemeSuccess}" FontSize="12"

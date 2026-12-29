@@ -52,7 +52,7 @@
         ["DECODE & KEYER", "PSK31 Decode", "PSK31 to PSK250 and QPSK decode and transmit"],
         ["DECODE & KEYER", "Text Modes (Olivia, MFSK, THOR…)", "Olivia, Contestia, MFSK, DominoEX, THOR and Throb, receive and transmit"],
         ["DECODE & KEYER", "MT63 Transmit / Receive", "The MT63 text mode, each direction"],
-        ["DECODE & KEYER", "Feld-Hell Transmit / Receive", "The Feld-Hell picture-text mode, each direction"],
+        ["DECODE & KEYER", "Feld-Hell Transmit / Receive", "The Feld-Hell picture-text mode and six relatives, each direction"],
         ["DECODE & KEYER", "SSTV Transmit / Receive", "Slow-scan television (pictures), each direction"],
         ["DECODE & KEYER", "WSPR Transmit", "The WSPR beacon"],
         ["DECODE & KEYER", "Keyer", "The CW keyer and voice-memory sender"],

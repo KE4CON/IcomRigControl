@@ -154,7 +154,7 @@ Here is every item, by menu, and the chapter that covers it. Two of them — **D
 | DECODE & KEYER | PSK31 Decode | PSK31 to PSK250 and QPSK decode and transmit |
 | DECODE & KEYER | Text Modes (Olivia, MFSK, THOR…) | Olivia, Contestia, MFSK, DominoEX, THOR and Throb, receive and transmit |
 | DECODE & KEYER | MT63 Transmit / Receive | The MT63 text mode, each direction |
-| DECODE & KEYER | Feld-Hell Transmit / Receive | The Feld-Hell picture-text mode, each direction |
+| DECODE & KEYER | Feld-Hell Transmit / Receive | The Feld-Hell picture-text mode and six relatives, each direction |
 | DECODE & KEYER | SSTV Transmit / Receive | Slow-scan television (pictures), each direction |
 | DECODE & KEYER | WSPR Transmit | The WSPR beacon |
 | DECODE & KEYER | Keyer | The CW keyer and voice-memory sender |
@@ -3905,7 +3905,7 @@ The next chapter covers Feld-Hell — another rugged mode, this one painting let
 
 **Feld-Hell** (also written "Feld Hell" or **Hellschreiber**) is a wonderfully old-fashioned text mode. It does not send letters as data at all — it *paints* them, dot by dot, the way an old fax machine draws a picture. The receiving station's screen shows the letters as little pictures made of dots, and the human eye reads them straight off the screen. The name "Hell" is the surname of its inventor, Rudolf Hell, who created the mode in the 1920s and 1930s — it is not the English word.
 
-A character is drawn on a small grid — 7 dots wide by about 14 dots tall — and sent one vertical column at a time, left to right, by switching a single audio tone on and off (on paints a dot, off leaves a gap). This on-and-off method is called **On-Off Keying (OOK)**. The whole thing runs at a steady **245 dots per second**, which works out to about **2.5 characters per second** — deliberately slow and sturdy. A Feld-Hell signal is about as narrow as a **CW (Continuous Wave, i.e. Morse)** note, so it is a polite, narrow mode that fits wherever CW does.
+A character is drawn on a small grid — 7 dots wide by about 14 dots tall — and sent one vertical column at a time, left to right, by switching a single audio tone on and off (on paints a dot, off leaves a gap). This on-and-off method is called **On-Off Keying (OOK)**. Plain Feld-Hell runs at a steady **245 dots per second**, which works out to about **2.5 characters per second** — deliberately slow and sturdy. A Feld-Hell signal is about as narrow as a **CW (Continuous Wave, i.e. Morse)** note, so it is a polite, narrow mode that fits wherever CW does.
 
 IcomRigControl can both **send** and **read** Feld-Hell straight through the radio's **USB (Universal Serial Bus)** sound connection, with no extra software, no external modem, and no added hardware. The same radio audio feeds the CW, RTTY, PSK, MT63, and SSTV readers; Feld-Hell is just another use of it. This one chapter covers both directions: transmitting from the **Feld-Hell Transmit** window and reading from the **Feld-Hell Receive** window.
 
@@ -3915,30 +3915,49 @@ IcomRigControl can both **send** and **read** Feld-Hell straight through the rad
 > **A human eye is the decoder — and that is the point.** — A "smart" digital mode has to get every bit right or it prints nothing. Feld-Hell just paints dots, and your brain fills in a letter even when several dots are missing or smeared by noise. That is why Feld-Hell stays readable in interference that defeats cleverer modes — there is nothing to decode wrong, you simply read it. The trade-off is that the computer never turns the picture into text, so there is nothing in letter form to copy out or save. On receive you read with your eyes; on transmit you keep the signal clean so the far-end picture is crisp.
 
 
+## The Seven Kinds Of Hell
+
+Several relatives of Feld-Hell paint the same letters at another speed or in another way. Both windows have a **Kind** picker with these seven. The program remembers your choice for next time.
+
+| Kind | Letters a second | How a dot is sent | When to use it |
+| --- | --- | --- | --- |
+| Feld-Hell | 2.5 | One tone, on and off | The usual one. Use this when unsure. |
+| Slow Hell | 0.3 | One tone, on and off | Eight times slower and very narrow, for very weak signals. A short call takes a minute or more. |
+| Hell X5 | 12.5 | One tone, on and off | Five times faster and wider. Strong signals only. |
+| Hell X9 | 22.5 | One tone, on and off | Nine times faster, over 2 kHz wide. Strong signals only. |
+| FSK Hell 245 | 2.5 | Two tones, 122.5 Hz apart | Steady signal, so it holds up better in noise and fading than Feld-Hell. |
+| FSK Hell 105 | 2.5 | Two tones, 55 Hz apart | The same with a narrower signal. |
+| Hell 80 | 5 | Two tones, 300 Hz apart | Twice as fast as Feld-Hell. |
+
+> **Both stations must use the same kind.** — Both stations must use the same **Kind**; with a different one the strip shows only grey or slanted marks. In the two-tone kinds a dot is the lower tone and a gap is the upper one, so the radio must be on **USB**; on LSB the letters come out white on black.
+
+
 ## Transmit: Opening The Window
 
-On the main dashboard, in the **DECODE & KEYER** menu, click **Feld-Hell Transmit**. A window titled **Feld-Hell Transmit** opens. It is non-modal, so the main dashboard — the meters, the transmit indicator, the **PTT (Push-To-Talk)** controls, and the red TX-Inhibit banner if it is on — stays visible beside it. Across the top are the **Tone** box with its **Hz** label, a **Clear** button, and a **Calibrate Drive…** button. The large dark panel below echoes what you have sent. At the bottom is the type box and the **Send** button, with a green status line underneath.
+On the main dashboard, in the **DECODE & KEYER** menu, click **Feld-Hell Transmit**. A window titled **Feld-Hell Transmit** opens. It is non-modal, so the main dashboard — the meters, the transmit indicator, the **PTT (Push-To-Talk)** controls, and the red TX-Inhibit banner if it is on — stays visible beside it. Across the top are the **Kind** picker, the **Tone** box with its **Hz** label, a **Clear** button, and a **Calibrate Drive…** button. The large dark panel below echoes what you have sent. At the bottom is the type box with the **Send** and **Stop Sending** buttons, with a green status line underneath.
 
-![The Feld-Hell Transmit window: the Tone (Hz) box, the Clear and Calibrate Drive buttons, the echoed sent-text panel, the type box with the Send button, and the green status line.](images/4080-feldhell_01.png)
+![The Feld-Hell Transmit window: the Kind picker, the Tone (Hz) box, the Clear and Calibrate Drive buttons, the echoed sent-text panel, the type box with the Send and Stop Sending buttons, and the green status line.](images/4080-feldhell_01.png)
 
 
 ## Transmit: The Controls
 
 | Control | What it does |
 | --- | --- |
+| **Kind** | Which of the seven kinds of Hell to send. Locked while sending, and remembered. |
 | **Tone**  (Hz box) | The audio pitch, in Hertz (Hz), that the dots are keyed on. Range 300 to 3000 Hz; the default is **1500 Hz**, the usual Feld-Hell tone. Locked while sending, and saved as your default so it is the same next time. |
 | **Clear** | Empties the sent-text panel (the record of what you have transmitted). It does not affect anything on the air. |
 | **Calibrate Drive…** | Opens the shared auto-drive / ALC calibration window to set your transmit audio level so the radio's ALC reads clean. It keys the radio with a test tone, so use a dummy load (see below). |
 | Type box | Where you type the line to transmit. It shows the hint *Type to transmit (Feld-Hell)* when empty. |
 | **Send** | Transmits the typed line as one over. The text is echoed into the panel above, prefixed with *>>*, so you keep a record of what went out. Disabled while a transmission is in progress. |
+| **Stop Sending** | Stops part way and returns the radio to receive. Your text stays in the box. Useful with Slow Hell, where one line can take minutes. |
 
 
 ## Transmit: Sending Step By Step
 
 1. Put the radio in **USB (Upper Sideband)**. Feld-Hell is operated on USB on every band. Tune to a clear spot — the signal is narrow, so it fits where CW does.
-2. Check the **Tone** box. The default **1500 Hz** is fine; the other station only needs to be roughly on the same pitch, because a human reads the picture — there is no exact tuning to get wrong.
+2. Pick the **Kind** the other station uses; **Feld-Hell** is the usual one. Check the **Tone** box. The default **1500 Hz** is fine; the other station only needs to be roughly on the same pitch, because a human reads the picture — there is no exact tuning to get wrong.
 3. Type your text in the box at the bottom of the window.
-4. Click **Send**. The program keys the radio, paints your text as Feld-Hell tones, and unkeys automatically. Your line appears in the panel above prefixed with **>>**, and the status line shows *Transmitting Feld-Hell…* and then *Sent.*
+4. Click **Send**. The program keys the radio, paints your text as Feld-Hell tones, and unkeys automatically. Your line appears in the panel above prefixed with **>>**, and the status line shows the kind and about how many seconds it will take, and then *Sent.*
 
 > **Transmit respects the safety switches.** — **Send** always honors the master **TX-Inhibit** safety switch and the **SWR (Standing Wave Ratio) guard**. If transmit is inhibited, nothing keys the radio — the status line reports it (for example *Busy transmitting — try again in a moment.*), and the red TX-Inhibit banner on the dashboard tells you it is blocked. Clear the inhibit once it is safe to transmit.
 
@@ -3954,9 +3973,9 @@ The **Calibrate Drive…** button opens a shared tool that sets the transmit aud
 
 ## Receive: Opening The Window
 
-On the main dashboard, in the **DECODE & KEYER** menu, click **Feld-Hell Receive**. A window titled **Feld-Hell Receive** opens. It is non-modal, so the dashboard — the meters, the waterfall, and the tuning controls you need to find the signal — stays visible beside it, and you can tune the radio while the receive window keeps listening. Receiving never transmits, so it is always safe to leave running. Across the top are the **Start**, **Stop**, and **Clear** buttons, the **Center (Hz)** box, and a green signal hint. The large light panel below is the strip the picture scrolls across.
+On the main dashboard, in the **DECODE & KEYER** menu, click **Feld-Hell Receive**. A window titled **Feld-Hell Receive** opens. It is non-modal, so the dashboard — the meters, the waterfall, and the tuning controls you need to find the signal — stays visible beside it, and you can tune the radio while the receive window keeps listening. Receiving never transmits, so it is always safe to leave running. Across the top are the **Start**, **Stop**, and **Clear** buttons, the **Kind** picker, the **Center (Hz)** box, and a green signal hint. The large light panel below is the strip the picture scrolls across.
 
-![The Feld-Hell Receive window: the Start, Stop, and Clear buttons, the Center (Hz) box, the green "Signal present / No signal" hint, and the light strip where the dot-raster text scrolls.](images/4080-feldhell_02.png)
+![The Feld-Hell Receive window: the Start, Stop, and Clear buttons, the Kind picker, the Center (Hz) box, the green "Signal present / No signal" hint, and the light strip where the dot-raster text scrolls.](images/4080-feldhell_02.png)
 
 
 ## Receive: The Controls
@@ -3966,16 +3985,17 @@ On the main dashboard, in the **DECODE & KEYER** menu, click **Feld-Hell Receive
 | **Start** | Begins listening to the radio's receive audio and painting the strip. |
 | **Stop** | Stops listening. Whatever is already on the strip stays visible. |
 | **Clear** | Wipes the strip clean so you can start a fresh line. |
+| **Kind** | Which of the seven kinds of Hell to read. It must match the sender. Locked while receiving, and remembered. |
 | **Center (Hz)** | The audio pitch the Feld-Hell tone sits on — 300 to 3000 Hz, **1500 Hz** by default. Tune the radio so the signal lands here. Saved as your default, and locked while receiving. |
 | **Signal present** / **No signal**  (green text) | A hint that a clear tone is being heard. It is not a "lock" — Feld-Hell has nothing to lock onto — just a sign that something is coming in. |
-| The strip  (light panel) | The scrolling picture of the incoming text. Newest dots arrive on the right and scroll left, like a ticker tape. Read the letters off it by eye. |
+| The strip  (light panel) | The scrolling picture of the incoming text. Newest dots arrive on the right and scroll left, like a ticker tape. Hell X5 and Hell X9 fill a line in two to four seconds, too fast to read as it scrolls. For those two the strip becomes a page of five lines that fills from the top like writing, and moves up a line when it is full. Read the letters by eye. |
 | Status line  (green text, bottom) | Tells you what is happening — listening, stopped, or any problem starting up. |
 
 
 ## Receive: Reading Text Off The Strip
 
 1. Put the radio in **USB (Upper Sideband)**. Feld-Hell is operated on USB on every band.
-2. Set the **Center (Hz)** box to the tone you expect — **1500 Hz** is the usual value. You do not have to be exact, because a human reads the picture; close is good enough.
+2. Pick the **Kind** the other station uses, and set the **Center (Hz)** box to the tone you expect — **1500 Hz** is the usual value. You do not have to be exact, because a human reads the picture; close is good enough.
 3. Use the **waterfall** on the dashboard to tune the Feld-Hell signal in. It is narrow, about as wide as a CW note; aim to put its tone at the Center pitch you set.
 4. Click **Start**. The strip begins scrolling. When a clear signal is present the hint reads **Signal present**.
 5. Read the letters off the strip as they scroll by. If they look too high or too low, that is normal — see the note below.
@@ -4001,12 +4021,14 @@ If you want to keep what you saw, use your operating system's screenshot feature
 - **Noise shows as speckle.** A weak or noisy signal paints grainy dots, exactly as it does in every Feld-Hell program. A clear signal reads cleanly; a poor one you squint at — which is still often more readable than a "smart" mode gives up on.
 - **One signal at a time.** Receive paints whatever tone sits on the Center frequency. If several signals are close, tune the one you want onto Center.
 - **Keep transmit drive low.** Over-driving smears the dots at the far end. Set the ALC barely moving, and use **Calibrate Drive…** into a dummy load to set it automatically.
-- **Pending a live on-air check.** The timing (245 dots per second, 14 rows per column) is grounded on fldigi's own figures and verified by painting the app's own transmitted signal back onto the strip. Reading a real station over the air is the final confirmation and is on the hardware-testing list.
+- **Pending a live on-air check.** The timing (245 dots per second, 14 rows per column) is grounded on fldigi's own figures and verified by painting the app's own transmitted signal back onto the strip. On a computer, all seven kinds were also checked against fldigi's own Hell code, each reading the other. Reading a real station over the air is the final confirmation and is on the hardware-testing list.
 
 
 ## Troubleshooting
 
 - **"The strip stays blank."** Nothing is being heard. Check the radio is on **USB**, that you actually hear the Feld-Hell "buzz," that you clicked **Start**, and that the receive audio reaches the input device the other decoders use (set in Settings).
+- **"I see grey or slanted marks but no letters."** The other station is probably using a different **Kind**. Click **Stop**, pick another, and click **Start** again.
+- **"The letters are white on black."** The signal is a two-tone kind and one of the radios is on LSB. Switch to **USB**.
 - **"The letters are faint or broken up."** The tone is off the **Center** pitch, or the signal is weak. Tune the signal onto Center on the waterfall; a stronger, cleaner signal paints darker dots.
 - **"The letters sit high or low on the strip."** That is normal and nothing to fix — the strip is drawn twice-tall so a full line is always readable in one of the two bands.
 - **"It says Signal present but I only see speckle."** The signal is weak or noisy. Feld-Hell shows noise as grain; read what you can, or wait for the signal to improve.

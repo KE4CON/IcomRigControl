@@ -228,6 +228,6 @@ public class Ic705VfoAreaTests
         string code = File.ReadAllText(Path.Combine(dir.FullName, "IcomRigControl.UI", "Views", "ConsolePanelView.axaml.cs"));
         Assert.Contains("ConsoleLayoutHeights.For(", code);
         // Jim, 2026-12-29: the section boxes in a row must end at the same line, not staggered.
-        Assert.Matches(@"Selector=\"Border.section\">\s*(<Setter[^>]*/>\s*)*<Setter Property=\"VerticalAlignment\" Value=\"Stretch\"/>", xaml);
+        Assert.Matches(@"Selector=""Border.section"">\s*(<Setter[^>]*/>\s*)*<Setter Property=""VerticalAlignment"" Value=""Stretch""/>", xaml);
     }
 }

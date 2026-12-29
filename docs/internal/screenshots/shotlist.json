@@ -67,6 +67,14 @@
   },
   {
    "guide": "digital-modes-guide",
+   "file": "images/06-olivia-window.png",
+   "used_by": "06-mt63.json",
+   "shows": "The Olivia / Contestia window: the Start, Stop, Clear and Save… buttons, the Mode picker, the Center box and the Weak signals button across the top; the large scrolling text area; and the type box with Send, Stop Sending and Calibrate Drive… along the bottom.",
+   "kind": "AUTO",
+   "source": "Olivia.png"
+  },
+  {
+   "guide": "digital-modes-guide",
    "file": "images/07-feldhell-transmit-window.png",
    "used_by": "07-feldhell.json",
    "shows": "The Feld-Hell Transmit window: the single Tone (Hz) box, the sent-text log, and the type-to-transmit box with Send.",
@@ -528,6 +536,14 @@
    "shows": "The Feld-Hell Receive window: the Start, Stop, and Clear buttons, the Center (Hz) box, the green \"Signal present / No signal\" hint, and the light strip where the dot-raster text scrolls.",
    "kind": "AUTO",
    "source": "FeldHellReceive.png"
+  },
+  {
+   "guide": "user-manual",
+   "file": "images/4085-olivia_01.png",
+   "used_by": "4085-olivia.json",
+   "shows": "The Olivia / Contestia window: the Start, Stop, Clear and Save… buttons, the Mode picker, the Center box and the Weak signals button across the top; the large scrolling text area; and the type box with Send, Stop Sending and Calibrate Drive… along the bottom.",
+   "kind": "AUTO",
+   "source": "Olivia.png"
   },
   {
    "guide": "user-manual",

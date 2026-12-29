@@ -19,7 +19,7 @@
 
 ## What This Program Is
 
-IcomRigControl is a desktop application for amateur-radio operators that controls three Icom transceivers — the **IC-7300**, the **IC-7300MK2**, and the **IC-705** — over a serial control link, and layers a full operating ecosystem on top: a spectrum waterfall, a QSO (contact) log, a wide family of digital modes (CW, RTTY, the PSK family, MT63, Feld-Hell, SSTV, and WSPR), HF APRS, satellite tracking with Doppler correction, Winlink radio email, remote operation over a network, a browser-based phone/tablet client, a data-driven mirror of the radio's own SET menu, and bridges that let other ham software and home automation use the radio. It runs on Windows, macOS, Linux, and the Raspberry Pi from one code base.
+IcomRigControl is a desktop application for amateur-radio operators that controls three Icom transceivers — the **IC-7300**, the **IC-7300MK2**, and the **IC-705** — over a serial control link, and layers a full operating ecosystem on top: a spectrum waterfall, a QSO (contact) log, a wide family of digital modes (CW, RTTY, the PSK family, Olivia and Contestia, MT63, Feld-Hell, SSTV, and WSPR), HF APRS, satellite tracking with Doppler correction, Winlink radio email, remote operation over a network, a browser-based phone/tablet client, a data-driven mirror of the radio's own SET menu, and bridges that let other ham software and home automation use the radio. It runs on Windows, macOS, Linux, and the Raspberry Pi from one code base.
 
 > **Jargon, in plain words** — **CI-V** (Computer Interface V) is Icom's decades-old serial control protocol — short binary messages that tell the radio to change frequency, read a meter, key the transmitter, and so on. **QSO** is ham shorthand for a two-way contact with another station. **Transceiver** means a radio that both transmits and receives; in this book, capital-T **Transceiver** also names the C# class that models one.
 
@@ -2226,6 +2226,17 @@ The known-timing demodulator is deliberately the decode half of the round-trip t
 > **The bug worth remembering** — A live capture trims its buffer between symbols. The matched correlation's oscillator phase must therefore be referenced to stream-absolute time, not the buffer index — because the differential-BPSK detection only cancels a CONSTANT per-carrier phase, a buffer-relative phase picks up a spurious rotation across every trim boundary and garbles the symbols straddling it. The fix is an `_absBase` (total samples trimmed) folded into the oscillator's starting phase. Feld-Hell is immune to this exact hazard because it measures a Goertzel MAGNITUDE, which has no differential to corrupt — a useful contrast that tells you when the trap applies.
 
 The comment at the correlation routine records the lesson so a future maintainer does not reintroduce it: 'Reference the carrier phase to stream-absolute time (buffer index + absOffset), so trimming the buffer between symbols does not rotate the differential.' Once locked, the receiver is a plain streaming decoder that reuses the exact differential-BPSK maths of the transmit round-trip and feeds soft carrier values to the untouched `Mt63Decoder`. It honestly documents that it locks once and holds — no steady-state clock or AFC re-tracking yet.
+
+
+## Olivia and Contestia: Decode Everywhere, Keep the Best
+
+Olivia sends one tone at a time out of 4 to 64. A block of 64 tones (32 for Contestia) carries one character per bit of the tone number, each spread over the whole block by a Walsh function and scrambled. `OliviaProfile` turns a name such as 8/500 into tone length, spacing and first tone; `OliviaCode` holds the block code; `OliviaModulator` and `OliviaReceiver` are the two audio ends. All of it follows fldigi's `pj_mfsk.h` by the mode's author, Pawel Jalocha SP9VRC.
+
+The receiver does not acquire and then decode. It decodes every block at every possible starting point and at every tuning error up to eight half-tone steps each way, averages the signal of each over about four blocks, and prints the text of the strongest. So there is no lock to lose, but text comes out several blocks late. Its cost was measured at 0.4 to 1.4 percent of real time.
+
+`Squelch` decides when text is shown. fldigi's floor of 3.0 prints 164 to 1,587 stray characters in ten minutes of plain noise, depending on the setting. At 3.5 the same noise gave 0 to 2, with almost no loss of weak copy, so 3.5 is the default and the **Weak signals** button uses 3.0.
+
+`OliviaTests` pins the encoder to tone numbers printed by fldigi's own encoder, so our sender cannot drift together with our receiver. A message can run for minutes, so `AudioTransmitter.TransmitAsync` takes a cancellation token: it ends the audio, even if the sound device is still opening, and always unkeys.
 
 
 ## Feld-Hell: A Picture, Not a Decoder

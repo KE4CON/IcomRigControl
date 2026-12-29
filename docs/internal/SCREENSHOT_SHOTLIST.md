@@ -27,6 +27,7 @@
 | digital-modes-guide | `images/05-psk-decode-window.png` | PskDecode.png | 05-psk.json |
 | digital-modes-guide | `images/06-mt63-transmit-window.png` | Mt63Transmit.png | 06-mt63.json |
 | digital-modes-guide | `images/06-mt63-receive-window.png` | Mt63Receive.png | 06-mt63.json |
+| digital-modes-guide | `images/06-olivia-window.png` | Olivia.png | 06-mt63.json |
 | digital-modes-guide | `images/07-feldhell-transmit-window.png` | FeldHellTransmit.png | 07-feldhell.json |
 | digital-modes-guide | `images/07-feldhell-receive-window.png` | FeldHellReceive.png | 07-feldhell.json |
 | digital-modes-guide | `images/08-sstv-transmit-window.png` | SstvTransmit.png | 08-sstv.json |
@@ -79,6 +80,7 @@
 | user-manual | `images/4070-mt63_02.png` | Mt63Receive.png | 4070-mt63.json |
 | user-manual | `images/4080-feldhell_01.png` | FeldHellTransmit.png | 4080-feldhell.json |
 | user-manual | `images/4080-feldhell_02.png` | FeldHellReceive.png | 4080-feldhell.json |
+| user-manual | `images/4085-olivia_01.png` | Olivia.png | 4085-olivia.json |
 | user-manual | `images/4090-sstv_01.png` | SstvTransmit.png | 4090-sstv.json |
 | user-manual | `images/4090-sstv_02.png` | SstvReceive.png | 4090-sstv.json |
 | user-manual | `images/4100-wspr_01.png` | WsprTransmit.png | 4100-wspr.json |

@@ -23,6 +23,7 @@
         ["**PSK (Phase-Shift Keying)**", "Sending data by shifting the phase of a steady tone. PSK31 is the popular narrow chat version."],
         ["**PSK31 / PSK63 / PSK125**", "Phase-shift keying at about 31, 63, and 125 baud — the same mode at one, two, and four times the speed (and width)."],
         ["**QPSK (Quadrature PSK) / QPSK31**", "PSK31 with built-in error correction. Copies better in noise, but is sideband-sensitive — both stations must be on USB and QPSK31."],
+        ["**Olivia / Contestia**", "Slow, very rugged text modes that send one tone at a time with heavy error correction. Named by tones and width, such as 8/500. Contestia is twice as fast and prints only capitals."],
         ["**MT63**", "A rugged text mode spread across 63–64 tones with heavy error correction; keeps copying through noise and fading. Comes in 500/1000/2000 Hz widths."],
         ["**Feld-Hell / Hellschreiber**", "A 1920s mode that paints letters as dot pictures (7×7 grid) rather than sending data; read by the human eye off the screen."],
         ["**SSTV (Slow-Scan Television)**", "Sending a still picture over a normal voice-width channel as audio tones, one scan line at a time. IcomRigControl both transmits and receives it (receive auto-detects the mode and paints the picture as it arrives)."],

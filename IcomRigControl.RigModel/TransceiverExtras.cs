@@ -167,12 +167,14 @@ public partial class Transceiver
         if (ApplyKeyerMemoryFrame(frame)) return true;
         if (ApplyBandEdgeFrame(frame)) return true;
         if (ApplyIc705ExtraFrame(frame)) return true;
+        if (ApplyOtherVfoFrame(frame)) return true;
         if (ApplyOddsFrame(frame)) return true;
         switch (frame.Command)
         {
             case CivCommands.ReadDuplexOffset when frame.Data.Length >= 3:
                 DuplexOffsetHz = BcdCodec.DecodeDuplexOffset(frame.Data);
                 DuplexOffsetChanged?.Invoke(this, DuplexOffsetHz);
+                MarkFmOffsetRead();
                 return true;
 
             case CivCommands.TuningStep when frame.Data.Length >= 1:

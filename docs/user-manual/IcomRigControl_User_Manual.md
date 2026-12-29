@@ -152,6 +152,7 @@ Here is every item, by menu, and the chapter that covers it. Two of them — **D
 | DECODE & KEYER | CW Decode | Live Morse decoding and Zero Beat |
 | DECODE & KEYER | RTTY Decode | Live teleprinter decode and keyboard transmit |
 | DECODE & KEYER | PSK31 Decode | PSK31/63/125/QPSK decode and transmit |
+| DECODE & KEYER | Olivia / Contestia | Two slow, very tough text modes, receive and transmit |
 | DECODE & KEYER | MT63 Transmit / Receive | The MT63 text mode, each direction |
 | DECODE & KEYER | Feld-Hell Transmit / Receive | The Feld-Hell picture-text mode, each direction |
 | DECODE & KEYER | SSTV Transmit / Receive | Slow-scan television (pictures), each direction |
@@ -3995,10 +3996,112 @@ If you want to keep what you saw, use your operating system's screenshot feature
 - **"The other station can't find my signal."** Feld-Hell is narrow — tell them the exact frequency. Unlike voice, there is no wide signal to stumble onto.
 - **"I want to keep what I received."** There is no Save (Feld-Hell is a picture you read). Use a screenshot — on Windows, **Windows key + Shift + S**.
 
-That completes Feld-Hell in both directions. Open the Transmit and Receive windows side by side on a Feld-Hell frequency to both send and read a contact.
+That completes Feld-Hell in both directions. Open the Transmit and Receive windows side by side on a Feld-Hell frequency to both send and read a contact. The next chapter covers Olivia and Contestia, two slow and very tough typing modes.
 
 
-# 29. SSTV Image Mode (Transmit and Receive)
+# 29. Olivia and Contestia (Receive and Transmit)
+
+*Two slow, very tough typing modes that keep copying when a signal is too weak to hear.*
+
+> **In a nutshell** — Open **Olivia / Contestia** from the **DECODE & KEYER** menu, put the radio in **USB** (Upper Sideband), pick the same **Mode** as the other station (**Olivia 8/500** if you don't know), and click **Start**. Text appears several seconds after it is sent. To answer, type in the box at the bottom, look at the time it will take, and click **Send**. **Stop Sending** ends it early.
+
+
+## What Olivia and Contestia Are
+
+**Olivia** is a keyboard-to-keyboard text mode for the **High Frequency (HF)** bands. It was created by Pawel Jalocha, SP9VRC. It sends one musical tone at a time, chosen from a set of 4 to 64 tones, so on the air it sounds like a slow, wandering tune.
+
+Every letter is spread over a whole block of tones, with a great deal of **Forward Error Correction (FEC)**, which is extra information that lets the far end rebuild what noise has damaged. That makes Olivia slow, but it can print clean text from a signal you can barely hear.
+
+**Contestia** is Olivia with blocks half as long. It is twice as fast and a little less rugged. It has a smaller alphabet: **everything prints in capitals**. Olivia keeps capitals, small letters and accented letters.
+
+
+## Choosing a Mode
+
+A mode name has two numbers: how many tones, and how wide the signal is in **hertz (Hz)**. "Olivia 8/500" is 8 tones in 500 Hz. **Both stations must use exactly the same one, or nothing prints.** The program does not detect it for you. More tones in the same width is slower and tougher. A wider signal with the same tones is faster.
+
+| Mode | Speed (words a minute) | Good for |
+| --- | --- | --- |
+| **Olivia 8/500** | About 29 | The place to start. It is also what the widely used fldigi program starts with. |
+| **Olivia 8/250** | About 15 | Crowded bands and weak signals. |
+| **Olivia 16/500** | About 20 | A weak or fading path. |
+| **Olivia 32/1000** | About 24 | Rough conditions, when there is room for a wide signal. |
+| **Contestia 8/500** | About 59 | A quicker chat when signals are fair. |
+| **Contestia 4/250** | About 39 | A quick chat in a narrow space. |
+
+The picker lists all 18 Olivia and 19 Contestia settings that fldigi offers, from 125 to 2000 Hz wide.
+
+
+## Opening the Window
+
+On the main window, open the **DECODE & KEYER** menu and click **Olivia / Contestia**. One window does both receiving and sending. The main window stays usable beside it.
+
+![The Olivia / Contestia window: the Start, Stop, Clear and Save… buttons, the Mode picker, the Center box and the Weak signals button across the top; the large scrolling text area; and the type box with Send, Stop Sending and Calibrate Drive… along the bottom.](images/4085-olivia_01.png)
+
+
+## Receiving
+
+1. Put the radio in **USB**.
+2. Pick the **Mode** the other station is using.
+3. Leave **Center** at **1500** and tune the radio until the middle of the signal sits at 1500 Hz in the audio. If you know the station's published frequency, that is where to start.
+4. Click **Start**. The line at the lower right says **Listening…**.
+5. When it reads a signal, that line changes to **Copying ✓** with the strength and how far off center the signal is, for example "30 Hz above center". Text then scrolls in the large area.
+6. Click **Save…** to keep the text, and **Stop** when you are done.
+
+You do not have to tune exactly. The program looks to both sides of the center by itself: 250 Hz each way for Olivia 8/500, 125 Hz each way for Olivia 32/1000. There is nothing to lock by hand, and it follows a signal that moves.
+
+Text comes out in small groups of letters, several seconds after they were sent, because the program checks a few blocks before it trusts them. If the other operator backspaces, the letter disappears from your screen too.
+
+> **The Weak signals button.** — Normally the window stays blank while no one is sending. Turn on **Weak signals** to reach a little further into the noise. The price is a stray letter now and then when there is no signal. You can turn it on and off while receiving.
+
+
+## Transmitting
+
+1. Set the radio to **USB**, check that the frequency is clear, and pick the **Mode**.
+2. Type your text in the box at the bottom. Under the box the program shows how long it will take, for example "About 45 seconds on the air".
+3. Click **Send**. The radio keys, sends a few start tones, your text, and the same tones at the end, and then goes back to receive.
+4. Your text is added to the large area with **>>** in front of it.
+
+> **The radio transmits for a long time.** — These modes are slow, and the transmitter is on the whole time. Turn the power down, as you would for other long digital transmissions, and keep messages short. **Stop Sending** ends the transmission early and leaves your text in the box. A message that would take more than 9 minutes is refused, because you must identify at least every 10 minutes: send it in parts, and put your call sign in each part.
+
+> **The safety switches always apply.** — **Send** obeys **TX Inhibit** (receive only) and the **Standing Wave Ratio (SWR)** guard. With TX Inhibit on, nothing is sent and the window says so.
+
+
+## The Controls
+
+| Control | What it does |
+| --- | --- |
+| **Start** / **Stop** | Starts and stops reading the radio's receive audio. |
+| **Clear** | Empties the text area. |
+| **Save…** | Writes the text to a file in Documents, in the `IcomRigControl/Decoded` folder, ready to open and print. |
+| **Mode** | The mode, number of tones and width. Must match the other station. Stop receiving to change it. The program remembers it. |
+| **Center** | The audio tone at the middle of the signal, 1000 to 2000 Hz. 1500 is usual. It is used for both receiving and sending. |
+| **Weak signals** | Shows text at the lowest usable signal, with a stray letter now and then on plain noise. |
+| **Send** | Transmits the text in the box. |
+| **Stop Sending** | Ends the transmission now and puts the radio back to receive. |
+| **Calibrate Drive…** | Sets the transmit audio level so the radio's **Automatic Level Control (ALC)** reads clean. It keys the radio, so use a dummy load. |
+
+
+## Honest Limits
+
+- **Not yet tried on the air.** The sender and receiver were checked against fldigi, in both directions and in all 37 settings, on a computer. A contact over the radio is still on the hardware test list.
+- **You must know the mode.** There is no automatic detection, and one signal is read at a time.
+- **No "type while you send".** Send transmits what is in the box as one message.
+- **It is not a logging window.** Log the contact in the QSO Logger as usual.
+
+
+## Troubleshooting
+
+- **"I hear the tones but nothing prints."** The mode is almost always different from the sender's. Click **Stop**, try another common one (8/250, 8/500, 16/500, 32/1000), click **Start** and wait at least 15 seconds. Check too that the radio is on **USB**.
+- **"It always says Listening…."** Make sure the signal sits near the Center tone, and that the other readers, such as PSK31, hear audio from the radio.
+- **"Odd letters appear with no signal."** Turn off **Weak signals**.
+- **"My small letters came out as capitals at the other end."** That is Contestia. Use Olivia if it matters.
+- **"Send says it is too long."** Send the text in parts, or pick a faster mode.
+- **"Others say my signal is wide."** The transmit audio is too strong. Use **Calibrate Drive…**.
+
+The next chapter covers SSTV, which sends still pictures.
+
+
+# 30. SSTV Image Mode (Transmit and Receive)
 
 *Sending still pictures over the air as sound, and receiving incoming pictures that build on the screen line by line.*
 
@@ -4124,7 +4227,7 @@ The **SSTV Receive** window listens to the radio's receive audio, detects the mo
 The next chapter covers WSPR — a tiny beacon mode that reports how far your signal is reaching.
 
 
-# 30. WSPR Transmit (Beacon Your Signal Worldwide)
+# 31. WSPR Transmit (Beacon Your Signal Worldwide)
 
 *Send a tiny beacon and let listening stations all over the world report back where your signal landed and how strong it was.*
 
@@ -4258,7 +4361,7 @@ WSPR reports go to a public website, not back into the app. To see who heard you
 WSPR rounds out the in-app digital modes with a mode built for the quietest signals of all — one you can leave running at a watt and watch reach the other side of the world.
 
 
-# 31. WSPR Receive (See Who You're Hearing)
+# 32. WSPR Receive (See Who You're Hearing)
 
 *Listen on a WSPR frequency and let the app decode the tiny beacons other stations are sending — their callsign, grid, power, and how strong they reached you.*
 
@@ -4384,7 +4487,7 @@ The spots in this window are what *your* station heard. To compare with the rest
 With receive added, IcomRigControl now does both halves of WSPR — beacon your own signal and watch the world's tiniest beacons arrive on your screen — the quietest conversation in all of radio, carried on a fraction of a watt.
 
 
-# 32. Saving & Printing Decoded Text
+# 33. Saving & Printing Decoded Text
 
 *Keeping a copy of the CW and RTTY you've decoded — and getting it onto paper.*
 
@@ -4506,7 +4609,7 @@ Because every Save makes a new, timestamped file, the Decoded folder gradually f
 That completes Part IV. The next part moves into chasing DX — the DX Cluster, spot alerts, propagation, grey-line timing, and push alerts.
 
 
-# 33. The DX Cluster
+# 34. The DX Cluster
 
 *A live feed of who's on the air where — with one-click tuning, 'new one!' highlighting, and spot posting.*
 
@@ -4630,7 +4733,7 @@ The spots table fills up over a session. **Clear** empties it to start fresh —
 The next chapter goes deeper into the 'new one!' detection — how IcomRigControl decides what's new, and the phone alerts it can send when one appears.
 
 
-# 34. Smart DX Spot Alerts & "New One!" Detection
+# 35. Smart DX Spot Alerts & "New One!" Detection
 
 *How IcomRigControl decides a spot is worth chasing — and tells you the moment one appears.*
 
@@ -4735,7 +4838,7 @@ One subtlety worth understanding: DXCC is counted per entity overall, but many o
 The next chapter covers the Propagation window — the solar and band-condition data that tells you which bands are likely open.
 
 
-# 35. Propagation & Band Conditions
+# 36. Propagation & Band Conditions
 
 *The solar numbers and band outlook that tell you which bands are likely open right now.*
 
@@ -4891,7 +4994,7 @@ Propagation data is most powerful alongside the other tools. Use it to **choose 
 The next chapter covers grey-line timing — using sunrise and sunset to catch the enhanced low-band DX window.
 
 
-# 36. Grey-Line DX Timing
+# 37. Grey-Line DX Timing
 
 *Catching the enhanced propagation window along the sunrise/sunset line.*
 
@@ -4990,7 +5093,7 @@ Click **Refresh** to recompute — for example after you set or change your loca
 The next chapter covers phone push alerts — getting a notification on your phone when something you care about happens, like a new one being spotted.
 
 
-# 37. Phone Push Alerts
+# 38. Phone Push Alerts
 
 *Getting a notification on your phone when a needed country is spotted — even when you're away from the radio.*
 
@@ -5096,7 +5199,7 @@ Because ntfy is just a topic, you can subscribe **more than one device** — you
 That completes the DX and propagation tools so far. The next chapter covers the NCDXF Beacon Monitor — following the international beacon network to see which bands are open.
 
 
-# 38. NCDXF Beacon Monitor (Propagation by Region)
+# 39. NCDXF Beacon Monitor (Propagation by Region)
 
 *Watch 18 worldwide beacon stations take turns on five bands, and let the program show you which parts of the world you can reach right now.*
 
@@ -5267,7 +5370,7 @@ The map window carries the same explanation in a panel at the bottom titled **Wh
 The next chapter covers Satellite Tracking and Doppler auto-tune — predicting amateur-satellite passes and following a bird through the sky.
 
 
-# 39. Satellite Tracking and Doppler Auto-Tune
+# 40. Satellite Tracking and Doppler Auto-Tune
 
 *Predict amateur-satellite passes over your location, see where a bird is in the sky, and let the program keep your receiver tuned through a pass by itself.*
 
@@ -5409,7 +5512,7 @@ The map's coastlines are drawn from public-domain world map data built into the 
 The next chapter opens the APRS, D-STAR & IC-705 section, starting with the HF APRS station — receiving and messaging APRS on the high-frequency bands.
 
 
-# 40. The HF APRS Station
+# 41. The HF APRS Station
 
 *Decoding HF APRS packets off the air, seeing who's beaconing, and exchanging short text messages — all from the radio's receive audio.*
 
@@ -5585,7 +5688,7 @@ Here is what APRS-Command gives you on 2 meters and 70 centimeters that IcomRigC
 The next chapter covers the APRS beacon — sending your own position out over HF, manually or automatically.
 
 
-# 41. The APRS Beacon
+# 42. The APRS Beacon
 
 *Sending your own position out over HF — once by hand, or automatically on a timer.*
 
@@ -5730,7 +5833,7 @@ If you just want to get on HF APRS cleanly the first time, here's a safe startin
 The next chapter covers D-STAR digital voice on the IC-705.
 
 
-# 42. D-STAR (DV) — IC-705 Only
+# 43. D-STAR (DV) — IC-705 Only
 
 *Setting your digital-voice call signs and message, switching to DV mode, and seeing who is calling you — on the IC-705.*
 
@@ -5853,7 +5956,7 @@ A dash (—) in a row means nothing has been received for that field yet. There 
 The next chapter covers GPS and D-PRS on the IC-705 — showing your own position, listing nearby stations' positions, and beaconing your location over D-STAR.
 
 
-# 43. GPS and D-PRS — IC-705 Only
+# 44. GPS and D-PRS — IC-705 Only
 
 *Reading your own GPS fix, seeing other stations' positions over D-STAR, and setting up a position beacon.*
 
@@ -6010,7 +6113,7 @@ The transmit section has four parts, top to bottom. **GPS source** tells the rad
 The next chapter covers the IC-705 battery and power monitor.
 
 
-# 44. IC-705 Battery and Power — IC-705 Only
+# 45. IC-705 Battery and Power — IC-705 Only
 
 *Seeing whether the radio is on external power or its battery pack, watching the live supply voltage, and getting a low-battery warning.*
 
@@ -6111,7 +6214,7 @@ So the window sticks to what the radio truly measures: the source and the voltag
 The next chapter opens the Remote & Networking section with the Rig Server — using this radio from WSJT-X, N1MM+, and other programs over the network.
 
 
-# 45. Rig Server (Use This Radio From WSJT-X, N1MM+, and Other Programs)
+# 46. Rig Server (Use This Radio From WSJT-X, N1MM+, and Other Programs)
 
 *Let other ham programs drive your radio over the network, through IcomRigControl, with nothing extra to install.*
 
@@ -6239,7 +6342,7 @@ Everything that normally protects your radio still works when another program is
 The next chapter covers the Companion Programs window, which can launch your other station programs and point WSJT-X at this rig server for you in one place.
 
 
-# 46. Companion Programs, Sharing One Radio & CAT Port Sharing
+# 47. Companion Programs, Sharing One Radio & CAT Port Sharing
 
 *Running IcomRigControl alongside WSJT-X, N1MM+, Ham Radio Deluxe, and your other station software — and the helpers that make them share one radio.*
 
@@ -6396,7 +6499,7 @@ One more honest point: because all the programs’ traffic and the radio’s rep
 The next chapter covers Winlink — sending and receiving email and forms over the radio, with IcomRigControl driving the Pat engine for you.
 
 
-# 47. Winlink (Radio Email and Forms)
+# 48. Winlink (Radio Email and Forms)
 
 *Send and receive email and ICS/Winlink forms over the radio, with IcomRigControl driving the Pat engine for you.*
 
@@ -6510,7 +6613,7 @@ Because the radio is driven through IcomRigControl's **Computer Aided Transceive
 The next chapter covers the Home Assistant (MQTT) feature — showing and controlling the radio from your smart-home setup.
 
 
-# 48. Home Assistant (Show and Control the Radio From Your Smart Home)
+# 49. Home Assistant (Show and Control the Radio From Your Smart Home)
 
 *Publish the radio's live status to Home Assistant over MQTT, and let Home Assistant change mode and key the transmitter — safely.*
 
@@ -6639,7 +6742,7 @@ This feature uses a fully managed MQTT library with no special system parts, so 
 The next chapter covers the Band DVR — recording and rewinding the radio so you can replay what you just heard.
 
 
-# 49. The Band DVR — Record & Rewind the Radio
+# 50. The Band DVR — Record & Rewind the Radio
 
 *"Who was that? — rewind." Instant replay, continuous recording, automatic per-QSO clips, and a waterfall rewind.*
 
@@ -6791,7 +6894,7 @@ The DVR captures the radio's receive audio through the same USB sound-card conne
 The next chapter covers remote audio — streaming the radio's live audio to and from another computer over the network.
 
 
-# 50. Remote Audio
+# 51. Remote Audio
 
 *Hearing the radio and talking through it over the network — full-duplex live audio between the radio's computer and yours.*
 
@@ -6907,7 +7010,7 @@ Network audio always has some delay (latency) — the time for sound to be captu
 The next chapter covers the phone/tablet web remote — operating the radio from any browser, with nothing to install on the phone.
 
 
-# 51. The Phone / Tablet Web Remote
+# 52. The Phone / Tablet Web Remote
 
 *Operate the radio from any phone or tablet browser — nothing to install, just open a web page.*
 
@@ -7020,7 +7123,7 @@ For an always-available web remote, run it from the headless server on the Raspb
 The next chapter covers operating over the network with the remote CI-V control link — the foundation the audio and web features build on.
 
 
-# 52. Operating Over the Network
+# 53. Operating Over the Network
 
 *Running a full IcomRigControl against a radio that lives on another computer — the remote CI-V control link.*
 
@@ -7185,7 +7288,7 @@ The radio only answers a remote program after you allow it and give it a user na
 While IcomRigControl is in Network mode, every audio-input list in the program offers one extra input, **Radio over the network (Network mode)**. It is the radio's receive audio, arriving over the same connection. You do not have to pick it: any feature that listens to the radio uses it automatically in Network mode, as long as you have not chosen a different input for that feature.
 
 1. To **listen on your computer's speakers**, open **RX Audio EQ / Notch** from the **DECODE & KEYER** menu. Leave the input at its default (or pick **Radio over the network (Network mode)**) and click **Start**. You hear the radio through your computer; the tone sliders and notch work as usual.
-2. To **decode**, open any decoder (CW, RTTY, PSK31, MT63, Feld Hell, SSTV, WSPR, HF APRS) and click its start button. It listens to the radio over the network.
+2. To **decode**, open any decoder (CW, RTTY, PSK31, Olivia / Contestia, MT63, Feld Hell, SSTV, WSPR, HF APRS) and click its start button. It listens to the radio over the network.
 3. The **Band DVR**, per-QSO audio clips, and **Listen** on the phone web remote work the same way.
 
 > **If you chose a USB audio input before.** — If you earlier picked the radio's USB audio device (for example *USB Audio CODEC*) as the input in the Remote Audio window, the features keep using that device, because a choice you made always wins. Set that input back to **Default**, or pick **Radio over the network (Network mode)**, to use the network audio instead.
@@ -7193,7 +7296,7 @@ While IcomRigControl is in Network mode, every audio-input list in the program o
 
 ### Step 5 — Send transmit audio over the network
 
-IcomRigControl's transmit features (RTTY, PSK31, MT63, Feld Hell, SSTV, WSPR, the HF APRS beacon, the voice keyer, and Talk on the phone web remote) send their sound to the radio over the same connection in Network mode. The output named **Radio over the network (Network mode)** appears in Settings' audio output list, and it is used automatically unless you chose a different output. Keying the radio works exactly as before, including Receive-Only.
+IcomRigControl's transmit features (RTTY, PSK31, Olivia / Contestia, MT63, Feld Hell, SSTV, WSPR, the HF APRS beacon, the voice keyer, and Talk on the phone web remote) send their sound to the radio over the same connection in Network mode. The output named **Radio over the network (Network mode)** appears in Settings' audio output list, and it is used automatically unless you chose a different output. Keying the radio works exactly as before, including Receive-Only.
 
 The radio decides where its transmit sound comes from with its **modulation input** (MOD Input) setting. For the network sound to reach the transmitter, set it to the network:
 
@@ -7227,7 +7330,7 @@ You do not have to choose one way forever. USB (Serial mode) keeps working exact
 The next chapter covers the station scheduler — having the radio carry out timed actions automatically, which pairs naturally with an unattended remote station.
 
 
-# 53. The Station Scheduler
+# 54. The Station Scheduler
 
 *Having the radio carry out timed actions automatically — for nets, skeds, and unattended operation.*
 
@@ -7347,7 +7450,7 @@ The scheduler shines on a station you're not sitting at. Combined with remote po
 The next chapter covers Set Radio Clock — setting your radio's date and time from the computer, the cure for a radio with a weak backup battery that forgets the clock.
 
 
-# 54. Set Radio Clock
+# 55. Set Radio Clock
 
 *Setting your radio's date and time from the computer — the cure for a radio that forgets the clock when a weak backup battery can no longer hold it.*
 
@@ -7473,7 +7576,7 @@ This works on all three supported radios — the **IC-7300**, the **IC-7300MK2**
 The next chapter covers the Radio Menu — your radio's own SET menu, mirrored on the computer screen so you can read and change any setting with a click.
 
 
-# 55. Radio Menu
+# 56. Radio Menu
 
 *Your radio's own SET menu, mirrored on the computer's big screen — read every setting live and change any of them with a click, instead of squinting at the radio's tiny display.*
 
@@ -7605,7 +7708,7 @@ The Radio Menu works on all three supported radios — the **IC-7300**, the **IC
 The next chapter covers TX Band Edges — the frequency ranges your radio will transmit in, and its own user band edges.
 
 
-# 56. TX Band Edges
+# 57. TX Band Edges
 
 *Seeing the frequency ranges your radio will transmit in, and changing its own user band edges from the computer.*
 
@@ -7657,7 +7760,7 @@ Reading and setting band edges only changes the radio's settings. Nothing in thi
 The next chapter covers Operating Profiles — one-click saved frequency-and-mode setups for the spots you visit most.
 
 
-# 57. Operating Profiles
+# 58. Operating Profiles
 
 *One-click saved setups that jump the radio to a favorite frequency and mode in an instant.*
 
@@ -7772,7 +7875,7 @@ Operating profiles are a deliberately simple tool, and it helps to know their ed
 The next chapter covers Macros & Scripts — saving a list of radio actions under a name and running the whole list with one click or a function key.
 
 
-# 58. Macros & Scripts (Make the Radio Do a List of Things for You)
+# 59. Macros & Scripts (Make the Radio Do a List of Things for You)
 
 *Save a list of radio actions under a name, then run the whole list with one click or a function key.*
 
@@ -8018,7 +8121,7 @@ When you click **Save** and a line is not right, the macro is not saved; instead
 The next chapter covers Alerts — rules that watch the radio's meters and warn you on-screen, by phone, or by voice the moment a value crosses a limit you set.
 
 
-# 59. Alerts (Meter Watch Rules)
+# 60. Alerts (Meter Watch Rules)
 
 *Rules that watch a radio meter and warn you — on screen, on your phone, or out loud — the moment a value crosses a limit you set.*
 
@@ -8152,7 +8255,7 @@ Near the bottom of the window is a box labeled **Alerts fired this session**. Ea
 The next chapter covers Backup and Restore — saving your settings and logs to a single file you can keep safe or move to another computer.
 
 
-# 60. Backup and Restore
+# 61. Backup and Restore
 
 *Save your settings, logs, reference files, decoded text, and recordings into one ZIP file, and bring them all back later.*
 
@@ -8266,7 +8369,7 @@ When Overwrite is off and the backup holds a file you already have, the status l
 The next chapter covers the Voice Keyer — recording spoken messages and sending them with one click — after which the reference chapters begin.
 
 
-# 61. The Voice Keyer
+# 62. The Voice Keyer
 
 *Record spoken messages once — your CQ call, a contest exchange, a quick 73 — and send any of them with a single click.*
 
@@ -8386,7 +8489,7 @@ Each message's recording is an ordinary **WAV** sound file saved on your own com
 The next chapter covers the FT8 Traffic monitor — a live view of what WSJT-X is hearing on the band.
 
 
-# 62. The FT8 Traffic Monitor
+# 63. The FT8 Traffic Monitor
 
 *See the live FT8 decodes from WSJT-X right inside IcomRigControl — who is calling CQ, their grid and country, the real frequency, and how strong they are.*
 
@@ -8498,7 +8601,7 @@ FT8 works differently from voice: in WSJT-X your radio's dial stays parked on a 
 The next chapter covers the Band Map — the DX spots laid out by frequency around your dial.
 
 
-# 63. The Band Map
+# 64. The Band Map
 
 *See the DX spots laid out by frequency around your dial — who is where on the band right now — and click any of them to jump straight there.*
 
@@ -8613,7 +8716,7 @@ A band map is only useful if it shows who is on the band **now**, so spots don't
 The next chapter covers ICS Forms — turning your contact log into the standard emergency-communications paperwork (ICS 309, ICS 214, and ICS 213).
 
 
-# 64. ICS Forms (Emergency-Communications Paperwork)
+# 65. ICS Forms (Emergency-Communications Paperwork)
 
 *Turn your contact log into the standard incident forms — the ICS 309 Communications Log and the ICS 214 Activity Log — and compose an ICS 213 General Message, then save each as a text file or spreadsheet to print or hand in.*
 
@@ -8760,7 +8863,7 @@ Two buttons on the right save whatever the Preview shows:
 The next chapter covers Net Control — running a directed net, taking check-ins, and turning the roster into these same ICS forms.
 
 
-# 65. Net Control
+# 66. Net Control
 
 *Run a directed net from one window — take check-ins, track who has priority traffic, call stations in turn, and hand the whole net over as a finished ICS form.*
 
@@ -9136,7 +9239,7 @@ If the program closes unexpectedly while several nets are running, click **NET L
 The next chapter covers the Radiogram window — composing and logging formal National Traffic System messages.
 
 
-# 66. Radiogram (NTS)
+# 67. Radiogram (NTS)
 
 *Write, count, and keep formal National Traffic System messages — the standard radiogram — with the word count figured for you and the preamble laid out to the ARRL standard.*
 
@@ -9275,7 +9378,7 @@ Click **Save…** on any logged message to write it to a plain-text file whereve
 The next chapter covers Go-Kit Banks — named, portable sets of channels you carry into the field.
 
 
-# 67. Go-Kit Banks
+# 68. Go-Kit Banks
 
 *Keep a named set of channels ready for each place you operate — the county net, SKYWARN, Field Day — jump to any of them with one click, share the whole set as a file, and move frequencies to and from an ICS 217A radio-resource worksheet.*
 
@@ -9422,7 +9525,7 @@ To remove a single channel, click **Delete** on its row. To remove a whole bank,
 The next chapter begins the reference section, starting with the complete Settings reference.
 
 
-# 68. Settings Reference
+# 69. Settings Reference
 
 *Every setting in the Settings window, what it does, and what to enter — in one place.*
 
@@ -9602,7 +9705,7 @@ Settings are kept in two files in a private settings folder — on Windows **%AP
 The next chapter is a consolidated Troubleshooting & FAQ covering the whole program.
 
 
-# 69. Troubleshooting & FAQ
+# 70. Troubleshooting & FAQ
 
 *The whole program's common problems and questions, gathered in one place.*
 
@@ -9706,7 +9809,7 @@ Find the area your problem falls under and scan its entries — each is a sympto
 The next chapter is a glossary of the ham-radio and program terms used throughout this manual.
 
 
-# 70. Glossary
+# 71. Glossary
 
 *Plain-language definitions of the ham-radio and program terms used in this manual.*
 
@@ -9822,7 +9925,7 @@ The entries are grouped by subject so related terms sit together. Each definitio
 The next chapter covers keyboard and navigation — how to get around the program by keyboard and mouse.
 
 
-# 71. Keyboard & Navigation Reference
+# 72. Keyboard & Navigation Reference
 
 *How to get around the program — honestly, what the keyboard does and doesn't do.*
 
@@ -9915,7 +10018,7 @@ Because the program uses standard UI controls, it inherits your operating system
 The next chapter is the Macro Command Card — the whole macro language on one page for quick reference.
 
 
-# 72. Macro Command Card (Quick Reference)
+# 73. Macro Command Card (Quick Reference)
 
 *The whole macro language on one page, for when you are writing a macro and just need a reminder.*
 
@@ -9969,7 +10072,7 @@ LOG Ready
 The next chapter covers where the program keeps its files, and how to back them up.
 
 
-# 73. Files, Folders & Backups
+# 74. Files, Folders & Backups
 
 *Where the program keeps everything, and how to keep it safe.*
 
@@ -10067,7 +10170,7 @@ The simplest complete backup is the **Backup and Restore** window (previous chap
 The final chapter lists the open-source components the program is built on, and the credits.
 
 
-# 74. Licenses & Credits
+# 75. Licenses & Credits
 
 *The open-source components the program is built on, the services it uses, and the acknowledgments.*
 
@@ -10141,6 +10244,7 @@ The program implements several open amateur-radio standards, with thanks to the 
 
 One protocol the program uses is NOT published by its maker: Icom's network remote protocol, the one RS-BA1 uses to reach a radio's own network port (the IC-7300MK2's Ethernet jack, the IC-705's Wi-Fi). Icom has never released a description of it. What IcomRigControl knows about it comes from two open-source projects that worked it out by careful study, and every detail was checked against both:
 
+- **fldigi** — the free digital-modes program by Dave Freese (W1HKJ) and contributors (github.com/w1hkj/fldigi). GPL-3.0-or-later. Its source was the reference for several digital modes, including Olivia and Contestia, whose modem was written by Pawel Jalocha (SP9VRC).
 - **wfview** — the open-source remote-control program for Icom radios, by Elliott Liggett (W6EL), Phil Taylor (M0VSE) and the wfview contributors (gitlab.com/eliggett/wfview). GPL-3.0, the same license as IcomRigControl. Its source was the main reference for the network connection.
 - **kappanhang** — an open-source IC-705 network client by Norbert Varga (HA2NON) and Akos Marton (ES1AKOS) (github.com/nonoo/kappanhang). MIT. It was the second, independent source, and its recorded radio traffic is used in IcomRigControl's own tests.
 

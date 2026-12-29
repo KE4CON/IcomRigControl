@@ -48,6 +48,20 @@ None yet.
 
 ## Sessions
 
+### 2026-12-29 — Olivia and Contestia, checked against fldigi
+
+Method: M2 (reference oracle). fldigi's `pj_mfsk.h` was built as a separate command-line program and used as the
+other station, on a computer, with made-up text. All 18 Olivia and 19 Contestia settings.
+
+- ☑ fldigi's signal is read by our receiver, and our signal by fldigi's, in all 37 settings (clean signal). Encoder
+  pinned by `Encoder_MakesTheSameTonesAsFldigi`.
+- ☑ In noise our receiver copied every case fldigi's receiver copied. (Same noise, one run for each setting and level.)
+- ☑ At fldigi's lowest squelch (3.0) plain noise printed 164 to 1,587 characters in 10 minutes. Default is now 3.5: 0 to 2
+  (`Receiver_StaysQuietOnSilenceAndNoise`); 3.0 stays available as Weak signals.
+- ☑ A stop pressed before the sound device had opened would have been lost and the whole message sent. AudioTransmitter now
+  keeps asking until the audio ends (`Stop_BeforeTheAudioStarts…`, `Stop_WhileThePlayerIsStillOpening…`).
+- ☐ Not covered: any radio, any real signal, fading paths, and sending through each platform's sound device.
+
 ### 2026-12-29 — Contacts into HRD Logbook (found while studying DM780)
 
 Source: the code on main; HRD Software's Logbook Validator page (utilities.hamradiodeluxe.com/HRD_Logbook_Validator.html,

@@ -86,7 +86,7 @@
     {"h1": "Where the Mode Windows Live"},
     {"p": "All of the digital-mode windows open from the menu bar across the top of the main window. The decode and keyer modes live together in one menu:"},
     {"bullets": [
-      "In the **DECODE & KEYER** menu: **CW Decode**, **Keyer**, **RTTY Decode**, **PSK31 Decode**, **MT63 Transmit**, **MT63 Receive**, **Feld-Hell Transmit**, **Feld-Hell Receive**, **SSTV Transmit**, **SSTV Receive**, **WSPR Transmit**, and **WSPR Receive**. (The CW Trainer windows and the Voice Keyer live here too.)",
+      "In the **DECODE & KEYER** menu: **CW Decode**, **Keyer**, **RTTY Decode**, **PSK31 Decode**, **Olivia / Contestia**, **MT63 Transmit**, **MT63 Receive**, **Feld-Hell Transmit**, **Feld-Hell Receive**, **SSTV Transmit**, **SSTV Receive**, **WSPR Transmit**, and **WSPR Receive**. (The CW Trainer windows and the Voice Keyer live here too.)",
       "In the **REMOTE** menu: **Rig Server** and **Companion Programs** — the FT8 path (covered in its own chapter)."
     ]},
     {"p": "Every mode window is **non-modal**, which means the main dashboard — the meters, the transmit indicator, the PTT controls, and the red TX-Inhibit banner — stays visible beside it. You can keep a mode window open and still watch your radio's status on the dashboard the whole time."},

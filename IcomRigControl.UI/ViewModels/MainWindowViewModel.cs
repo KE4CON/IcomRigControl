@@ -1081,6 +1081,18 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     }
 
     [RelayCommand]
+    private void OpenOlivia()
+    {
+        var oliviaViewModel = new OliviaViewModel(_settingsService, _transceiver, _audioPlayer);
+        var oliviaWindow = new Views.OliviaWindow
+        {
+            DataContext = oliviaViewModel
+        };
+        oliviaWindow.Closed += async (_, _) => await oliviaViewModel.DisposeAsync();
+        oliviaWindow.Show();
+    }
+
+    [RelayCommand]
     private void OpenVoiceKeyer()
     {
         var vm = new VoiceKeyerViewModel(_settingsService, _transceiver, _audioPlayer);

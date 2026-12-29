@@ -38,9 +38,10 @@ public sealed class AudioTransmitter
 
     /// Keys the radio, plays <paramref name="audio"/> (scaled by <see cref="Gain"/>), and
     /// releases PTT. Returns false if another transmission is already in flight (the
-    /// re-entrancy guard).
+    /// re-entrancy guard). Canceling <paramref name="stop"/> ends the audio early and unkeys; the
+    /// call then still returns true.
     public async Task<bool> TransmitAsync(float[] audio, int sampleRateHz,
-        string? audioDeviceName = null, int pttSettleMilliseconds = 300)
+        string? audioDeviceName = null, int pttSettleMilliseconds = 300, CancellationToken stop = default)
     {
         if (!await _gate.WaitAsync(0)) return false;
         try
@@ -49,7 +50,7 @@ public sealed class AudioTransmitter
             {
                 await _transceiver.SetPttAsync(true); // no-op if TransmitInhibited
                 await Task.Delay(pttSettleMilliseconds);
-                await _player.PlayAsync(ApplyGain(audio), sampleRateHz, audioDeviceName);
+                if (!stop.IsCancellationRequested) await PlayAsync(ApplyGain(audio), sampleRateHz, audioDeviceName, stop);
             }
             finally
             {
@@ -61,6 +62,22 @@ public sealed class AudioTransmitter
         {
             _gate.Release();
         }
+    }
+
+    private async Task PlayAsync(float[] audio, int sampleRateHz, string? deviceName, CancellationToken stop)
+    {
+        Task playing = _player.PlayAsync(audio, sampleRateHz, deviceName);
+        if (stop.CanBeCanceled)
+        {
+            await Task.WhenAny(playing, Task.Delay(Timeout.Infinite, stop));
+            // A player that is still opening its device ignores a stop, so ask until it has ended.
+            while (stop.IsCancellationRequested && !playing.IsCompleted)
+            {
+                _player.Stop();
+                await Task.WhenAny(playing, Task.Delay(100, CancellationToken.None));
+            }
+        }
+        await playing;
     }
 
     /// Returns <paramref name="audio"/> scaled by the current <see cref="Gain"/>. At gain 1.0

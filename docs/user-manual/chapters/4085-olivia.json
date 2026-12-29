@@ -1,0 +1,234 @@
+{
+  "order": 4085,
+  "title": "Olivia and Contestia (Receive and Transmit)",
+  "subtitle": "Two slow, very tough typing modes that keep copying when a signal is too weak to hear.",
+  "in_this_chapter": [
+    "What Olivia and Contestia are",
+    "Choosing a mode",
+    "Opening the window",
+    "Receiving",
+    "Transmitting",
+    "The controls",
+    "Honest limits",
+    "Troubleshooting"
+  ],
+  "blocks": [
+    {
+      "callout": {
+        "kind": "tip",
+        "label": "In a nutshell",
+        "text": "Open **Olivia / Contestia** from the **DECODE & KEYER** menu, put the radio in **USB** (Upper Sideband), pick the same **Mode** as the other station (**Olivia 8/500** if you don't know), and click **Start**. Text appears several seconds after it is sent. To answer, type in the box at the bottom, look at the time it will take, and click **Send**. **Stop Sending** ends it early."
+      }
+    },
+    {
+      "h1": "What Olivia and Contestia Are"
+    },
+    {
+      "p": "**Olivia** is a keyboard-to-keyboard text mode for the **High Frequency (HF)** bands. It was created by Pawel Jalocha, SP9VRC. It sends one musical tone at a time, chosen from a set of 4 to 64 tones, so on the air it sounds like a slow, wandering tune."
+    },
+    {
+      "p": "Every letter is spread over a whole block of tones, with a great deal of **Forward Error Correction (FEC)**, which is extra information that lets the far end rebuild what noise has damaged. That makes Olivia slow, but it can print clean text from a signal you can barely hear."
+    },
+    {
+      "p": "**Contestia** is Olivia with blocks half as long. It is twice as fast and a little less rugged. It has a smaller alphabet: **everything prints in capitals**. Olivia keeps capitals, small letters and accented letters."
+    },
+    {
+      "h1": "Choosing a Mode"
+    },
+    {
+      "p": "A mode name has two numbers: how many tones, and how wide the signal is in **hertz (Hz)**. \"Olivia 8/500\" is 8 tones in 500 Hz. **Both stations must use exactly the same one, or nothing prints.** The program does not detect it for you. More tones in the same width is slower and tougher. A wider signal with the same tones is faster."
+    },
+    {
+      "table": {
+        "headers": [
+          "Mode",
+          "Speed (words a minute)",
+          "Good for"
+        ],
+        "widths": [
+          1.7,
+          1.6,
+          3.2
+        ],
+        "rows": [
+          [
+            "**Olivia 8/500**",
+            "About 29",
+            "The place to start. It is also what the widely used fldigi program starts with."
+          ],
+          [
+            "**Olivia 8/250**",
+            "About 15",
+            "Crowded bands and weak signals."
+          ],
+          [
+            "**Olivia 16/500**",
+            "About 20",
+            "A weak or fading path."
+          ],
+          [
+            "**Olivia 32/1000**",
+            "About 24",
+            "Rough conditions, when there is room for a wide signal."
+          ],
+          [
+            "**Contestia 8/500**",
+            "About 59",
+            "A quicker chat when signals are fair."
+          ],
+          [
+            "**Contestia 4/250**",
+            "About 39",
+            "A quick chat in a narrow space."
+          ]
+        ]
+      }
+    },
+    {
+      "p": "The picker lists all 18 Olivia and 19 Contestia settings that fldigi offers, from 125 to 2000 Hz wide."
+    },
+    {
+      "h1": "Opening the Window"
+    },
+    {
+      "p": "On the main window, open the **DECODE & KEYER** menu and click **Olivia / Contestia**. One window does both receiving and sending. The main window stays usable beside it."
+    },
+    {
+      "image": {
+        "path": "images/4085-olivia_01.png",
+        "caption": "The Olivia / Contestia window: the Start, Stop, Clear and Save… buttons, the Mode picker, the Center box and the Weak signals button across the top; the large scrolling text area; and the type box with Send, Stop Sending and Calibrate Drive… along the bottom."
+      }
+    },
+    {
+      "h1": "Receiving"
+    },
+    {
+      "steps": [
+        "Put the radio in **USB**.",
+        "Pick the **Mode** the other station is using.",
+        "Leave **Center** at **1500** and tune the radio until the middle of the signal sits at 1500 Hz in the audio. If you know the station's published frequency, that is where to start.",
+        "Click **Start**. The line at the lower right says **Listening…**.",
+        "When it reads a signal, that line changes to **Copying ✓** with the strength and how far off center the signal is, for example \"30 Hz above center\". Text then scrolls in the large area.",
+        "Click **Save…** to keep the text, and **Stop** when you are done."
+      ]
+    },
+    {
+      "p": "You do not have to tune exactly. The program looks to both sides of the center by itself: 250 Hz each way for Olivia 8/500, 125 Hz each way for Olivia 32/1000. There is nothing to lock by hand, and it follows a signal that moves."
+    },
+    {
+      "p": "Text comes out in small groups of letters, several seconds after they were sent, because the program checks a few blocks before it trusts them. If the other operator backspaces, the letter disappears from your screen too."
+    },
+    {
+      "callout": {
+        "kind": "note",
+        "label": "The Weak signals button.",
+        "text": "Normally the window stays blank while no one is sending. Turn on **Weak signals** to reach a little further into the noise. The price is a stray letter now and then when there is no signal. You can turn it on and off while receiving."
+      }
+    },
+    {
+      "h1": "Transmitting"
+    },
+    {
+      "steps": [
+        "Set the radio to **USB**, check that the frequency is clear, and pick the **Mode**.",
+        "Type your text in the box at the bottom. Under the box the program shows how long it will take, for example \"About 45 seconds on the air\".",
+        "Click **Send**. The radio keys, sends a few start tones, your text, and the same tones at the end, and then goes back to receive.",
+        "Your text is added to the large area with **>>** in front of it."
+      ]
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "The radio transmits for a long time.",
+        "text": "These modes are slow, and the transmitter is on the whole time. Turn the power down, as you would for other long digital transmissions, and keep messages short. **Stop Sending** ends the transmission early and leaves your text in the box. A message that would take more than 9 minutes is refused, because you must identify at least every 10 minutes: send it in parts, and put your call sign in each part."
+      }
+    },
+    {
+      "callout": {
+        "kind": "important",
+        "label": "The safety switches always apply.",
+        "text": "**Send** obeys **TX Inhibit** (receive only) and the **Standing Wave Ratio (SWR)** guard. With TX Inhibit on, nothing is sent and the window says so."
+      }
+    },
+    {
+      "h1": "The Controls"
+    },
+    {
+      "table": {
+        "headers": [
+          "Control",
+          "What it does"
+        ],
+        "widths": [
+          1.7,
+          4.8
+        ],
+        "rows": [
+          [
+            "**Start** / **Stop**",
+            "Starts and stops reading the radio's receive audio."
+          ],
+          [
+            "**Clear**",
+            "Empties the text area."
+          ],
+          [
+            "**Save…**",
+            "Writes the text to a file in Documents, in the `IcomRigControl/Decoded` folder, ready to open and print."
+          ],
+          [
+            "**Mode**",
+            "The mode, number of tones and width. Must match the other station. Stop receiving to change it. The program remembers it."
+          ],
+          [
+            "**Center**",
+            "The audio tone at the middle of the signal, 1000 to 2000 Hz. 1500 is usual. It is used for both receiving and sending."
+          ],
+          [
+            "**Weak signals**",
+            "Shows text at the lowest usable signal, with a stray letter now and then on plain noise."
+          ],
+          [
+            "**Send**",
+            "Transmits the text in the box."
+          ],
+          [
+            "**Stop Sending**",
+            "Ends the transmission now and puts the radio back to receive."
+          ],
+          [
+            "**Calibrate Drive…**",
+            "Sets the transmit audio level so the radio's **Automatic Level Control (ALC)** reads clean. It keys the radio, so use a dummy load."
+          ]
+        ]
+      }
+    },
+    {
+      "h1": "Honest Limits"
+    },
+    {
+      "bullets": [
+        "**Not yet tried on the air.** The sender and receiver were checked against fldigi, in both directions and in all 37 settings, on a computer. A contact over the radio is still on the hardware test list.",
+        "**You must know the mode.** There is no automatic detection, and one signal is read at a time.",
+        "**No \"type while you send\".** Send transmits what is in the box as one message.",
+        "**It is not a logging window.** Log the contact in the QSO Logger as usual."
+      ]
+    },
+    {
+      "h1": "Troubleshooting"
+    },
+    {
+      "bullets": [
+        "**\"I hear the tones but nothing prints.\"** The mode is almost always different from the sender's. Click **Stop**, try another common one (8/250, 8/500, 16/500, 32/1000), click **Start** and wait at least 15 seconds. Check too that the radio is on **USB**.",
+        "**\"It always says Listening….\"** Make sure the signal sits near the Center tone, and that the other readers, such as PSK31, hear audio from the radio.",
+        "**\"Odd letters appear with no signal.\"** Turn off **Weak signals**.",
+        "**\"My small letters came out as capitals at the other end.\"** That is Contestia. Use Olivia if it matters.",
+        "**\"Send says it is too long.\"** Send the text in parts, or pick a faster mode.",
+        "**\"Others say my signal is wide.\"** The transmit audio is too strong. Use **Calibrate Drive…**."
+      ]
+    },
+    {
+      "p": "The next chapter covers SSTV, which sends still pictures."
+    }
+  ]
+}

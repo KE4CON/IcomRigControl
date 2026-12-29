@@ -38,6 +38,46 @@ public class AudioTransmitterTests
     }
 
     [Fact]
+    public async Task Stop_BeforeTheAudioStarts_PlaysNothing_AndUnkeys()
+    {
+        var rig = new Transceiver(new FakeCivTransport(), RadioModel.IC7300);
+        var player = new RecordingPlayer { Rig = rig };
+        using var stop = new CancellationTokenSource();
+        Task<bool> sending = new AudioTransmitter(rig, player).TransmitAsync(
+            new float[4410], 44100, null, pttSettleMilliseconds: 200, stop: stop.Token);
+        stop.Cancel();
+
+        Assert.True(await sending);
+        Assert.False(player.Played);
+        Assert.False(rig.PttActive);
+    }
+
+    [Fact]
+    public async Task Stop_WhileThePlayerIsStillOpening_KeepsAskingUntilItEnds()
+    {
+        var rig = new Transceiver(new FakeCivTransport(), RadioModel.IC7300);
+        var player = new SlowToStopPlayer();
+        using var stop = new CancellationTokenSource();
+        Task<bool> sending = new AudioTransmitter(rig, player).TransmitAsync(
+            new float[4410], 44100, null, pttSettleMilliseconds: 0, stop: stop.Token);
+        stop.Cancel();
+
+        Assert.True(await sending.WaitAsync(System.TimeSpan.FromSeconds(30)));
+        Assert.False(rig.PttActive);
+    }
+
+    /// Ignores the first two stops, as a player does before its sound device is open.
+    private sealed class SlowToStopPlayer : IAudioPlayer
+    {
+        private readonly TaskCompletionSource _ended = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        private int _stops;
+        public bool IsPlaying => !_ended.Task.IsCompleted;
+        public Task PlayAsync(float[] samples, int sampleRateHz, string? deviceName = null) => _ended.Task;
+        public void Stop() { if (++_stops == 3) _ended.TrySetResult(); }
+        public List<string> GetAvailableDevices() => new();
+    }
+
+    [Fact]
     public async Task Gain_ScalesTheAudioBeforePlaying()
     {
         var rig = new Transceiver(new FakeCivTransport(), RadioModel.IC7300);

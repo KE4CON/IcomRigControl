@@ -275,6 +275,12 @@ public class AppSettings
     // baud. true = QPSK31 (copies better in noise, but sideband-sensitive); false = BPSK.
     public bool PskQpsk { get; set; } = false;
 
+    // Olivia / Contestia: the setting by its on-air name ("Olivia 8/500"), the audio center (Hz), and
+    // whether to show text at the lowest usable signal, where noise prints a stray character now and then.
+    public string OliviaModeName { get; set; } = "Olivia 8/500";
+    public double OliviaCenterHz { get; set; } = 1500;
+    public bool OliviaWeakSignals { get; set; } = false;
+
     // MT63 transmit: bandwidth (500/1000/2000 Hz) and interleave (false = short/32,
     // true = long/64). Wider + longer interleave is more robust but slower / less selective.
     // 1000 Hz short is the common HF keyboard-chat setting.

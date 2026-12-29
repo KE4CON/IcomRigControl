@@ -48,6 +48,34 @@ None yet.
 
 ## Sessions
 
+### 2026-12-29 — PSK31 to PSK250 and QPSK31 to QPSK250, checked against fldigi
+
+Method: M2 (reference oracle). A separate command-line program was made from fldigi's own filters, Viterbi decoder, Varicode
+and receive and send steps (psk.cxx), and used as the other station, on a computer, with made-up text. Squelch off in fldigi's.
+Share of the text copied (8 runs each), symbol strength over noise 9 dB / 7 dB:
+
+| Mode | fldigi | Ours before | Ours now |
+| --- | --- | --- | --- |
+| PSK31 | 0.99 / 0.82 | 0.39 / 0.25 | 0.99 / 0.79 |
+| PSK63 | 0.99 / 0.83 | 0.75 / 0.44 | 1.00 / 0.90 |
+| PSK125 | 0.93 / 0.70 | 0.59 / 0.42 | 1.00 / 0.92 |
+| PSK250 | 1.00 / 0.88 | 0.94 / 0.64 | 1.00 / 0.90 |
+| QPSK31 | 0.86 / 0.63 | 0.13 / 0.09 | 1.00 / 0.97 |
+| QPSK63 | 0.89 / 0.55 | 0.10 / 0.07 | 1.00 / 0.93 |
+| QPSK125 | 0.83 / 0.48 | 0.14 / 0.08 | 1.00 / 0.98 |
+| QPSK250 | 0.97 / 0.71 | 0.19 / 0.11 | 1.00 / 1.00 |
+
+- ☑ The receiver copied weak signals much worse than fldigi's. Rebuilt. Test: `PskModesTests.CopiesThroughNoise`.
+- ☑ An odd number of idle zeros cost the first letter (the manual called this normal). Test: `EveryLetterCopies_TheFirstOneToo`.
+- ☑ There was no squelch, so noise printed as letters. Test: `PlainNoiseAndASteadyToneStayQuiet`. A few letters in ten minutes
+  of noise can still print, more in the fast modes.
+- ☑ fldigi lost the last letter of our QPSK messages: the ending was too short for its error correction. Now 72 zeros or more.
+  BPSK now ends with a steady tone, as fldigi's does. Test: `Bpsk_EndsWithASteadyTone`.
+- ☑ Our QPSK code table (from the ARRL page) equals fldigi's polynomials in all 32 entries. Test: `QpskCode_IsTheOneFldigiUses`.
+- ☑ Each program reads the other in all eight modes.
+- ☐ At 5 dB, where neither copies more than two thirds, PSK63 copied slightly less than fldigi's (0.50 against 0.62).
+- ☐ Not covered: any radio, any real signal, fading paths, and each platform's sound device.
+
 ### 2026-12-29 — Throb, checked against fldigi
 
 Method: M2 (reference oracle). fldigi's own Throb source was built as a separate command-line program and used as the other

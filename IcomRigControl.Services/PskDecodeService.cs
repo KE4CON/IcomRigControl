@@ -27,6 +27,9 @@ public class PskDecodeService
     /// nominal center — a live tuning aid.
     public event EventHandler<double>? CarrierOffsetMeasured;
 
+    /// False while there is nothing but noise, when the offset means nothing.
+    public bool HearsSignal { get; private set; }
+
     public PskDecodeService(IAudioCapture capture, PskProfile? profile = null, int sampleRateHz = 44100)
     {
         _capture = capture;
@@ -57,6 +60,7 @@ public class PskDecodeService
                 if (_decoder is null) return;
                 decoded = _decoder.Feed(audio);
                 offset = _decoder.CarrierOffsetHz;
+                HearsSignal = _decoder.HearsSignal;
             }
             if (decoded.Length > 0) TextDecoded?.Invoke(this, decoded);
             CarrierOffsetMeasured?.Invoke(this, offset);

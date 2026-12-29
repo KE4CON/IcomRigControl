@@ -171,7 +171,7 @@ The real radio is the final word.
 
 ## 10. Other digital modes (USB sound card, no external program)
 
-- [ ] **PSK31 decode + TX** — PSK31 Decode window copies BPSK31; tuning hint tracks offset; Send transmits. Try PSK63/125 + QPSK31 (Mode picker).
+- [ ] **PSK31 decode + TX** — PSK31 Decode window copies BPSK31; tuning hint tracks offset; Send transmits. Try PSK63/125/250 and QPSK31/63/125/250 (Mode picker) with another station or fldigi; on plain band noise the hint reads "No signal heard" and almost nothing prints.
 - [ ] **Olivia / Contestia RX** — with fldigi (or another station) sending Olivia 8/500 and then Contestia 8/500, the window says Copying and prints the text; try it 100 Hz off tune, and with Weak signals on and off. ✎
 - [ ] **MFSK RX and TX** — same window, with fldigi on the other end in MFSK16 and then MFSK32: text both ways, and receive with the signal 40 Hz off tune. ✎
 - [ ] **DominoEX and THOR RX and TX** — same window, with fldigi on the other end in DominoEX 11 and then THOR 16: text both ways, and receive with the signal 40 Hz off tune. Check that picking a kind of mode also picks its usual setting. ✎

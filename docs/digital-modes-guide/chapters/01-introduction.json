@@ -37,7 +37,7 @@
         ["**CW Decode**", "CW (Morse code)", "Yes", "Via the **Keyer** window", "CW"],
         ["**Keyer**", "CW keyer memories", "No", "Yes (Morse)", "CW"],
         ["**RTTY Decode**", "RTTY (radioteletype)", "Yes", "Yes (keyboard)", "RTTY"],
-        ["**PSK31 Decode**", "PSK31 / 63 / 125 / QPSK31", "Yes", "Yes (keyboard)", "PSK family"],
+        ["**PSK31 Decode**", "PSK31 to PSK250 / QPSK31 to QPSK250", "Yes", "Yes (keyboard)", "PSK family"],
         ["**Text Modes**", "Olivia, Contestia, MFSK, DominoEX, THOR and Throb", "Yes", "Yes (keyboard)", "MT63 (last section)"],
         ["**MT63 Transmit** / **MT63 Receive**", "MT63", "Yes", "Yes (keyboard)", "MT63"],
         ["**Feld-Hell Transmit** / **Feld-Hell Receive**", "Feld-Hell", "Yes (as a picture)", "Yes (keyboard)", "Feld-Hell"],

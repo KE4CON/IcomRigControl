@@ -472,7 +472,8 @@ Headline of every entry in the history, in its original order:
   User Manual ch.4085): CivEngine Olivia*.cs from fldigi's pj_mfsk.h, one window for receive and send. Do not lower the
   default squelch (OliviaReceiver.NormalSquelch 3.5). MFSK IMPLEMENTED 2026-12-29 (PR #223; 27 tests; same window through CivEngine
   `ITextMode` / `TextModes`: a new typed-text mode is added to `TextModes.All`, not given its own window). DominoEX + THOR IMPLEMENTED 2026-12-29 (PR #225; 29 tests; CivEngine Ifk*.cs; the window is now called
-  "Text Modes", internal names still Olivia). Throb IMPLEMENTED 2026-12-29 (PR #226; 16 tests; CivEngine Throb*.cs). Next: QPSK63/125, more Hell and SSTV
+  "Text Modes", internal names still Olivia). Throb IMPLEMENTED 2026-12-29 (PR #226; 16 tests; CivEngine Throb*.cs). PSK250 + QPSK63/125/250 and a new PSK receiver
+  IMPLEMENTED 2026-12-29 (PR #228; 31 tests; still its own PSK window, `PskProfile.All`). Next: more Hell and SSTV
   types, many signals at once; then the DM780 link. Starting HRD's five programs (Services `HrdPrograms`, buttons on the
   Companion Programs HRD card) IMPLEMENTED 2026-12-29 (PR #222; 5 tests): start only, no rotor control of our own.
 - CONSOLE LAYOUT (second main-window layout) — IMPLEMENTED 2026-12-20 (Jim asked for a station-console look
@@ -540,8 +541,8 @@ Each is stated in full in its BUILD_HISTORY.md entry; this list exists so none i
   the Winlink forms. CAT goes through the Rig Server so TX-Inhibit and the SWR guard stay in force. A VARA
   session releases the program's own audio features. Packaging never fails on the Pat download: it stages
   INSTALL-PAT.txt and exits 0; an asset that fails the SHA check is never staged.
-- **Do not revert these DSP fixes:** PSK QPSK's short centered boxcar matched filter (the full-symbol boxcar
-  smears ±90° to ±45°); MT63 streaming receive's oscillator referenced to stream-absolute time, not the
+- **Do not revert these DSP fixes:** PskDecoder's no-leak receive filter (a one-symbol average smears QPSK's
+  ±90° to ±45°); MT63 streaming receive's oscillator referenced to stream-absolute time, not the
   buffer index.
 - **CW trainers (LICW method):** the copy trainer never shows dits and dashes; the sending trainer never
   fudges a wrong letter into a pass.
@@ -572,7 +573,7 @@ Each is stated in full in its BUILD_HISTORY.md entry; this list exists so none i
 - IC-705 frequency area (2026-12-29): that the IC-705 answers 26 01 (other VFO's mode) and 1B 00 / 1B 01 (tones) and
   replies 10 or 00 to 0F in simplex; the repeater line against the radio's own screen; that A/B pressed on the radio is
   seen as the two frequencies exchanging.
-- PSK31: real off-air signals.
+- PSK31 to 250 and QPSK31 to 250: real off-air signals. Checked only on a computer, against fldigi's own PSK code.
 - HRD Logbook writes (2026-12-29): on a COPY of a real HRD 6.10 logbook, never the live one first: that HRD shows the added
   contact correctly, with HRD open and closed. Format from HRD's own Logbook Validator page; HrdLogWriter copies the log first.
 - Starting HRD's programs (2026-12-29): the five file names in Services `HrdPrograms` on a real HRD 6.10 install.

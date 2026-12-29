@@ -1,26 +1,29 @@
 namespace IcomRigControl.CivEngine;
 
 /// <summary>
-/// Audio center frequency, baud rate, and modulation order for a PSK modem. PSK31 is
-/// differential BPSK at exactly 31.25 baud (the "31" is the ~31.25 Hz symbol rate) on
-/// an audio sub-carrier, classically around 1000 Hz. The faster PSK63/PSK125 variants
-/// are the same scheme at 2x/4x the baud, and QPSK versions carry 2 bits per symbol
-/// (with convolutional coding) — so this is parameterized now even though the first
-/// pass ships and verifies BPSK31 only. See CLAUDE.md PSK31.
+/// Audio center frequency, symbol rate and kind of a PSK signal. BPSK sends one bit per symbol
+/// as "same phase" or "opposite phase". QPSK runs at the same rates and widths with four phase steps
+/// and error correction, so it copies better in noise but only on the right sideband. The names follow
+/// the rate: PSK31 is 31.25 symbols a second, and 63, 125 and 250 each double it.
 /// </summary>
 public record PskProfile(double CenterFrequencyHz, double BaudRate, bool Qpsk = false)
 {
-    /// Standard PSK31: differential BPSK, 31.25 baud, 1000 Hz audio sub-carrier.
-    public static readonly PskProfile Bpsk31 = new(CenterFrequencyHz: 1000, BaudRate: 31.25, Qpsk: false);
+    public static readonly PskProfile Bpsk31 = new(1000, 31.25);
+    public static readonly PskProfile Bpsk63 = new(1000, 62.5);
+    public static readonly PskProfile Bpsk125 = new(1000, 125.0);
+    public static readonly PskProfile Bpsk250 = new(1000, 250.0);
+    public static readonly PskProfile Qpsk31 = new(1000, 31.25, Qpsk: true);
+    public static readonly PskProfile Qpsk63 = new(1000, 62.5, Qpsk: true);
+    public static readonly PskProfile Qpsk125 = new(1000, 125.0, Qpsk: true);
+    public static readonly PskProfile Qpsk250 = new(1000, 250.0, Qpsk: true);
 
-    /// PSK63 — BPSK at double the baud (future; the engine is baud-parameterized).
-    public static readonly PskProfile Bpsk63 = new(CenterFrequencyHz: 1000, BaudRate: 62.5, Qpsk: false);
+    /// Every mode, in the order the PSK window lists them.
+    public static readonly PskProfile[] All =
+        { Bpsk31, Bpsk63, Bpsk125, Bpsk250, Qpsk31, Qpsk63, Qpsk125, Qpsk250 };
 
-    /// PSK125 — BPSK at 4x the baud (future).
-    public static readonly PskProfile Bpsk125 = new(CenterFrequencyHz: 1000, BaudRate: 125.0, Qpsk: false);
+    /// The name operators use: PSK31, QPSK125 and so on.
+    public string Name => (Qpsk ? "QPSK" : "PSK") + (int)Math.Round(BaudRate, MidpointRounding.AwayFromZero);
 
-    /// QPSK31 — same 31.25 baud and Varicode as PSK31, but convolutionally coded onto
-    /// four phases and Viterbi-decoded, so it copies better in noise (at the cost of being
-    /// sideband-sensitive — it cannot be read upside-down the way BPSK can).
-    public static readonly PskProfile Qpsk31 = new(CenterFrequencyHz: 1000, BaudRate: 31.25, Qpsk: true);
+    /// The mode with this name, or PSK31 when there is none.
+    public static PskProfile Find(string name) => Array.Find(All, p => p.Name == name) ?? Bpsk31;
 }

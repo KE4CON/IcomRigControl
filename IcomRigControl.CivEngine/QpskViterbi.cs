@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Numerics;
 
@@ -31,6 +32,7 @@ public sealed class QpskViterbi
     private double[] _next = new double[States];
     private readonly int[][] _fromHist;  // [ring][state] -> survivor predecessor state
     private readonly int[][] _bitHist;   // [ring][state] -> input bit on the survivor edge
+    private double _gain, _possible;     // averages behind Quality
     private long _t = -1;                // symbols processed so far (index of the latest)
 
     /// <param name="depth">Decode lag in symbols. 5x the constraint length (~25) is ample;
@@ -46,6 +48,9 @@ public sealed class QpskViterbi
         // Start from the known idle state 0 (a QPSK stream begins with idle zeros).
         for (int s = 0; s < States; s++) _metric[s] = s == 0 ? 0 : -1e9;
     }
+
+    /// How well the received phase steps fit the best path, averaged: near 1 for a clean signal.
+    public double Quality { get; private set; }
 
     /// Feeds one differential phase vector (need not be normalized). Returns the decoded
     /// bit (0/1) once the pipeline has filled, or null during the initial decode-lag.
@@ -77,6 +82,11 @@ public sealed class QpskViterbi
         double max = double.NegativeInfinity;
         for (int s = 0; s < States; s++) if (_metric[s] > max) max = _metric[s];
         for (int s = 0; s < States; s++) _metric[s] -= max;
+
+        // `max` is what the best path gained this symbol, out of a possible |diff|.
+        _gain += (max - _gain) / 48;
+        _possible += (diff.Magnitude - _possible) / 48;
+        Quality = _possible > 0 ? _gain / _possible * Math.Min(1, (_t + 1) / 16.0) : 0;
 
         if (_t < _depth) return null;
 

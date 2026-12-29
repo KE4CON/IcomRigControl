@@ -471,7 +471,8 @@ Headline of every entry in the history, in its original order:
   Never bundle or reverse-engineer DM780 (HRD's license). Olivia + Contestia IMPLEMENTED 2026-12-29 (PR #221; 27 tests;
   User Manual ch.4085): CivEngine Olivia*.cs from fldigi's pj_mfsk.h, one window for receive and send. Do not lower the
   default squelch (OliviaReceiver.NormalSquelch 3.5). Next: MFSK, THOR, DominoEX, Throb, QPSK63/125, more Hell and SSTV
-  types, many signals at once; then the DM780 link.
+  types, many signals at once; then the DM780 link. Starting HRD's five programs (Services `HrdPrograms`, buttons on the
+  Companion Programs HRD card) IMPLEMENTED 2026-12-29 (PR #222; 5 tests): start only, no rotor control of our own.
 - CONSOLE LAYOUT (second main-window layout) — IMPLEMENTED 2026-12-20 (Jim asked for a station-console look
   like a screenshot of another program, "similar but our own, never a copy"; he chose to keep Classic as the
   default and add Console as a choice). Settings > Appearance > Main window layout (AppSettings.MainLayout,
@@ -563,6 +564,7 @@ Each is stated in full in its BUILD_HISTORY.md entry; this list exists so none i
 - PSK31: real off-air signals.
 - HRD Logbook writes (2026-12-29): on a COPY of a real HRD 6.10 logbook, never the live one first: that HRD shows the added
   contact correctly, with HRD open and closed. Format from HRD's own Logbook Validator page; HrdLogWriter copies the log first.
+- Starting HRD's programs (2026-12-29): the five file names in Services `HrdPrograms` on a real HRD 6.10 install.
 - Olivia / Contestia (2026-12-29): a contact each way over the air; that Stop Sending unkeys within about a second on
   Windows, macOS and Linux. Checked only on a computer, against fldigi's own encoder and decoder.
 - Full-control pass group 1 (2026-12-21): every new control on each radio (TX width, AGC time, Radio TS, XFC,

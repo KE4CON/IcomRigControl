@@ -48,6 +48,15 @@ None yet.
 
 ## Sessions
 
+### 2026-12-29 — Starting Ham Radio Deluxe's programs
+
+Sources: HRD's features page (the five programs); HRD's own V6 support sheet for the Logbook fix on Windows 1709 (the folder and
+HRDLogbook.exe); installed-file lists of HRD 6.5 and 6.7 on advanceduninstaller.com (community) for the other file names.
+
+- ☑ Companion Programs looked for `HRD Software\HRDv6\Ham Radio Deluxe.exe`, which neither source knows. Now `HRD Software
+  LLC\Ham Radio Deluxe\HamRadioDeluxe.exe`. Test: `UsualPlaces_UseHrdsRealFolderAndFileName`.
+- ☐ On a real Windows computer with HRD 6.10: all five file names, and that each program starts (TESTING_CHECKLIST).
+
 ### 2026-12-29 — Olivia and Contestia, checked against fldigi
 
 Method: M2 (reference oracle). fldigi's `pj_mfsk.h` was built as a separate command-line program and used as the

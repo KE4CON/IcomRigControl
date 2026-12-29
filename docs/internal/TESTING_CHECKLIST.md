@@ -257,6 +257,7 @@ The real radio is the final word.
 - [ ] **Detect/launch** — Companion Programs detects + launches WSJT-X, N1MM, HRD, fldigi, Pat, APRS-Command, ActivationPlanner, GridTracker, JTAlert (Browse override on a miss).
 - [ ] **Point WSJT-X** — "Point WSJT-X at IcomRigControl" writes the CAT settings (backup made); WSJT-X controls the radio via the Rig Server.
 - [ ] **com0com CAT sharing (Windows)** — the helper generates the setupc + hub4com batch scripts for a serial-only program (HRD Rig Control/DM780). ✎
+- [ ] **Ham Radio Deluxe buttons** — on the Windows computer with HRD: the card finds HRD by itself, and Rig Control, Logbook, DM780, Satellite Tracking and Rotor Control each start; pressing one again says it is already running. (No rotor needed: only that the program opens.)
 - [ ] **WSJT-X decode companions** — GridTracker/JTAlert receive decodes (UDP multicast guidance).
 
 ## 18. Station tools

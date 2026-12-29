@@ -2735,7 +2735,7 @@ Ham Radio Deluxe and IcomRigControl overlap, but they are not trying to be the s
 | **Control other radios** | Hundreds of models from all the major makers. | Three Icom radios only: IC-7300, IC-7300MK2 (not yet tested on a real one) and IC-705. |
 | **Chase awards** | Tracks more than 200 awards across 16 programs. | Running totals for DXCC entities, US states and grid squares. |
 | **Work many digital modes** | Digital Master (DM-780) covers dozens of keyboard modes and variants, and its SuperSweeper shows up to 40 CW, RTTY and PSK signals at once. | A smaller set of built-in modes, and one signal at a time in each window. |
-| **Turn an antenna** | Works with the major rotator controllers, points at a DX station from the logbook, and follows satellites. | No rotator control. The Satellites window shows where to point, and you turn the antenna. |
+| **Turn an antenna** | Works with the major rotator controllers, points at a DX station from the logbook, and follows satellites. | No rotator control. The Satellites window shows where to point, and you turn the antenna. If you own HRD, **REMOTE → Companion Programs** has a button that starts its Rotor Control. |
 | **Get help from a company** | Paid support staff, support tickets, a forum and training videos. | A free program by one ham, with these manuals. |
 
 IcomRigControl has its own strengths: it is free, it runs on Windows, macOS, Linux and the Raspberry Pi, and it is built around these radios' own controls, menus and live spectrum scope. Many operators will be happiest using both: IcomRigControl at the radio, and Ham Radio Deluxe as the master logbook.
@@ -6387,6 +6387,7 @@ At the very top the window shows the exact **Rig address to enter** in any progr
 | **Program file** box | Where IcomRigControl thinks that program is installed. It fills in automatically if the program is in a normal place; its placeholder reads “auto-detected, or paste the full path.” If it is blank, paste the full path to the program’s file, for example `C:\Program Files\WSJT-X\bin\wsjtx.exe`. |
 | **Re-detect** button | Looks again for the program on disk. Click it after installing the program or after pasting a path. The status line then reads “Found.”, “Found — already running.”, or asks you to paste the path. |
 | **Launch** button | Starts that program. The status line reads “Launched.” on success. |
+| **Rig Control**, **Logbook**, **DM780**, **Satellite Tracking**, **Rotor Control** buttons | On the **Ham Radio Deluxe** card only, in place of Launch. Each one starts that Ham Radio Deluxe program. See “Starting Ham Radio Deluxe’s Programs” below. |
 | **Point WSJT-X at IcomRigControl** button | Appears on the **WSJT-X** card only. Writes WSJT-X’s settings so its radio becomes “Hamlib NET rigctl” at the rig address shown. See the next section. |
 | Note line | A short plain-language note on how (or whether) that program shares the radio with IcomRigControl. |
 | Status line | The plain-language result of your last action — a backup file name, “Launched.”, or what to fix. |
@@ -6439,6 +6440,23 @@ The WSJT-X card has an extra button, **Point WSJT-X at IcomRigControl**. It edit
 ## Launch-And-Guide: N1MM+ And HRD
 
 **N1MM Logger+** and **Ham Radio Deluxe** are “launch and guide”: the window starts them and the card shows the exact setting to enter, but it does **not** edit their configuration files. For N1MM+, that means choosing the Hamlib/rigctld option and typing the rig address yourself.
+
+
+### Starting Ham Radio Deluxe’s Programs
+
+Ham Radio Deluxe (HRD) is five separate programs. Its card has a button for each, so you can start the ones you want without leaving IcomRigControl:
+
+| Button | What it starts | Good to know |
+| --- | --- | --- |
+| **Rig Control** | HRD’s own radio control. | Needs its own connection to the radio. |
+| **Logbook** | HRD’s logbook, awards and DX cluster. | Needs no radio connection. |
+| **DM780** | Digital Master, HRD’s digital modes program. | Gets the radio from HRD Rig Control, so start that first. |
+| **Satellite Tracking** | Shows satellite passes and corrects the frequency as the satellite moves. | Tunes the radio through HRD Rig Control and points the antenna through Rotor Control. |
+| **Rotor Control** | Turns an antenna with a motorized rotor. | You need a rotor controller that HRD supports. |
+
+The buttons only start the programs. IcomRigControl does not change HRD’s settings, and it does not turn an antenna itself. If a program is already running, the card says so and does not start a second one.
+
+If the card says **Not found**, open your Ham Radio Deluxe folder in Windows, copy its path from the bar at the top, and paste it in the **Program file** box. The folder or any program in it will do. HRD normally installs in `C:\Program Files (x86)\HRD Software LLC\Ham Radio Deluxe`. HRD runs on Windows only, so the buttons cannot start it on a Mac, Linux or a Raspberry Pi.
 
 For HRD, remember that its own **Rig Control** cannot take its radio from IcomRigControl’s Rig Server, so **DM780** and the **Satellite** program need HRD’s own second control path. On an IC-7300MK2, use its two built-in control channels — one for IcomRigControl, one for HRD. On a single-port IC-7300 or IC-705, use the com0com helper below to mirror the one cable into two virtual ports. HRD **Logbook** needs no control cable and just works alongside.
 

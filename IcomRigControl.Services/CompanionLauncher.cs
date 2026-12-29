@@ -52,7 +52,7 @@ public static class CompanionLauncher
     {
         CompanionApp.Wsjtx => "wsjtx",
         CompanionApp.N1mm => "N1MM Logger",
-        CompanionApp.Hrd => "Ham Radio Deluxe",
+        CompanionApp.Hrd => HrdPrograms.RigControl.ProcessName,
         CompanionApp.AprsCommand => "Aprs.Desktop",
         CompanionApp.ActivationPlanner => "ActivationPlanner.UI",
         CompanionApp.Fldigi => "fldigi",
@@ -87,9 +87,9 @@ public static class CompanionLauncher
             },
             CompanionApp.Hrd => new[]
             {
-                @"%ProgramFiles(x86)%\HRD Software\HRDv6\Ham Radio Deluxe.exe",
-                @"%ProgramFiles%\HRD Software\HRDv6\Ham Radio Deluxe.exe",
-                @"%ProgramFiles(x86)%\HRD Software\Ham Radio Deluxe.exe",
+                @"%ProgramFiles(x86)%\HRD Software LLC\Ham Radio Deluxe\HamRadioDeluxe.exe",
+                @"%ProgramFiles%\HRD Software LLC\Ham Radio Deluxe\HamRadioDeluxe.exe",
+                @"%ProgramFiles(x86)%\Amateur Radio\Ham Radio Deluxe\HamRadioDeluxe.exe", // version 5
             },
             // KE4CON's own apps. The executable names are grounded in their real projects
             // (Aprs.Desktop / ActivationPlanner.UI, both net10.0). Install locations vary, so

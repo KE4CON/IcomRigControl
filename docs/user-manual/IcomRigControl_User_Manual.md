@@ -152,7 +152,7 @@ Here is every item, by menu, and the chapter that covers it. Two of them — **D
 | DECODE & KEYER | CW Decode | Live Morse decoding and Zero Beat |
 | DECODE & KEYER | RTTY Decode | Live teleprinter decode and keyboard transmit |
 | DECODE & KEYER | PSK31 Decode | PSK31/63/125/QPSK decode and transmit |
-| DECODE & KEYER | Olivia / Contestia | Two slow, very tough text modes, receive and transmit |
+| DECODE & KEYER | Olivia / Contestia / MFSK | Slow, tough text modes, receive and transmit |
 | DECODE & KEYER | MT63 Transmit / Receive | The MT63 text mode, each direction |
 | DECODE & KEYER | Feld-Hell Transmit / Receive | The Feld-Hell picture-text mode, each direction |
 | DECODE & KEYER | SSTV Transmit / Receive | Slow-scan television (pictures), each direction |
@@ -3996,14 +3996,14 @@ If you want to keep what you saw, use your operating system's screenshot feature
 - **"The other station can't find my signal."** Feld-Hell is narrow — tell them the exact frequency. Unlike voice, there is no wide signal to stumble onto.
 - **"I want to keep what I received."** There is no Save (Feld-Hell is a picture you read). Use a screenshot — on Windows, **Windows key + Shift + S**.
 
-That completes Feld-Hell in both directions. Open the Transmit and Receive windows side by side on a Feld-Hell frequency to both send and read a contact. The next chapter covers Olivia and Contestia, two slow and very tough typing modes.
+That completes Feld-Hell in both directions. Open the Transmit and Receive windows side by side on a Feld-Hell frequency to both send and read a contact. The next chapter covers Olivia, Contestia and MFSK, slow and tough typing modes.
 
 
-# 29. Olivia and Contestia (Receive and Transmit)
+# 29. Olivia, Contestia and MFSK (Receive and Transmit)
 
-*Two slow, very tough typing modes that keep copying when a signal is too weak to hear.*
+*Slow, tough typing modes that keep copying when a signal is weak, fading or noisy.*
 
-> **In a nutshell** — Open **Olivia / Contestia** from the **DECODE & KEYER** menu, put the radio in **USB** (Upper Sideband), pick the same **Mode** as the other station (**Olivia 8/500** if you don't know), and click **Start**. Text appears several seconds after it is sent. To answer, type in the box at the bottom, look at the time it will take, and click **Send**. **Stop Sending** ends it early.
+> **In a nutshell** — Open **Olivia / Contestia / MFSK** from the **DECODE & KEYER** menu, put the radio in **USB** (Upper Sideband), pick the same **Mode** as the other station (**Olivia 8/500** or **MFSK16** are the usual ones), and click **Start**. Text appears several seconds after it is sent. To answer, type in the box at the bottom, look at the time it will take, and click **Send**. **Stop Sending** ends it early.
 
 
 ## What Olivia and Contestia Are
@@ -4015,9 +4015,14 @@ Every letter is spread over a whole block of tones, with a great deal of **Forwa
 **Contestia** is Olivia with blocks half as long. It is twice as fast and a little less rugged. It has a smaller alphabet: **everything prints in capitals**. Olivia keeps capitals, small letters and accented letters.
 
 
+## What MFSK Is
+
+**MFSK** stands for **Multiple Frequency Shift Keying**. It also sends one tone at a time, from a set of 8, 16 or 32, and spreads each letter over many tones so that a crash of static does not wipe it out. It was developed by Murray Greenman, ZL1BPU, and Nino Porcino, IZ8BLY. It is faster than Olivia and copes well with the fading of long-distance contacts, but it needs a somewhat stronger signal. It keeps capitals, small letters and accented letters.
+
+
 ## Choosing a Mode
 
-A mode name has two numbers: how many tones, and how wide the signal is in **hertz (Hz)**. "Olivia 8/500" is 8 tones in 500 Hz. **Both stations must use exactly the same one, or nothing prints.** The program does not detect it for you. More tones in the same width is slower and tougher. A wider signal with the same tones is faster.
+An Olivia or Contestia name has two numbers: how many tones, and how wide the signal is in **hertz (Hz)**. "Olivia 8/500" is 8 tones in 500 Hz. **Both stations must use exactly the same one, or nothing prints.** The program does not detect it for you. More tones in the same width is slower and tougher. A wider signal with the same tones is faster. An MFSK name has one number: the higher it is, the faster and wider the signal, and the stronger it has to be.
 
 | Mode | Speed (words a minute) | Good for |
 | --- | --- | --- |
@@ -4027,15 +4032,18 @@ A mode name has two numbers: how many tones, and how wide the signal is in **her
 | **Olivia 32/1000** | About 24 | Rough conditions, when there is room for a wide signal. |
 | **Contestia 8/500** | About 59 | A quicker chat when signals are fair. |
 | **Contestia 4/250** | About 39 | A quick chat in a narrow space. |
+| **MFSK16** | About 60 | The usual MFSK choice. About 250 Hz wide, good for long-distance contacts. |
+| **MFSK8** | About 40 | MFSK for weaker signals, also about 250 Hz wide. |
+| **MFSK32** | About 120 | Faster, about 500 Hz wide, for good signals. |
 
-The picker lists all 18 Olivia and 19 Contestia settings that fldigi offers, from 125 to 2000 Hz wide.
+The picker lists all 18 Olivia and 19 Contestia settings that fldigi offers, from 125 to 2000 Hz wide, and nine MFSK settings: 4, 8, 11, 16, 22, 31, 32, 64 and 128. MFSK128 is about 2000 Hz wide.
 
 
 ## Opening the Window
 
-On the main window, open the **DECODE & KEYER** menu and click **Olivia / Contestia**. One window does both receiving and sending. The main window stays usable beside it.
+On the main window, open the **DECODE & KEYER** menu and click **Olivia / Contestia / MFSK**. One window does both receiving and sending. The main window stays usable beside it.
 
-![The Olivia / Contestia window: the Start, Stop, Clear and Save… buttons, the Mode picker, the Center box and the Weak signals button across the top; the large scrolling text area; and the type box with Send, Stop Sending and Calibrate Drive… along the bottom.](images/4085-olivia_01.png)
+![The Olivia / Contestia / MFSK window: the Start, Stop, Clear and Save… buttons, the Mode picker, the Center box and the Weak signals button across the top; the large scrolling text area; and the type box with Send, Stop Sending and Calibrate Drive… along the bottom.](images/4085-olivia_01.png)
 
 
 ## Receiving
@@ -4047,9 +4055,9 @@ On the main window, open the **DECODE & KEYER** menu and click **Olivia / Contes
 5. When it reads a signal, that line changes to **Copying ✓** with the strength and how far off center the signal is, for example "30 Hz above center". Text then scrolls in the large area.
 6. Click **Save…** to keep the text, and **Stop** when you are done.
 
-You do not have to tune exactly. The program looks to both sides of the center by itself: 250 Hz each way for Olivia 8/500, 125 Hz each way for Olivia 32/1000. There is nothing to lock by hand, and it follows a signal that moves.
+You do not have to tune exactly. The program looks to both sides of the center by itself: 250 Hz each way for Olivia 8/500, 125 Hz each way for Olivia 32/1000, and four tones each way for MFSK, which is about 60 Hz for MFSK16. There is nothing to lock by hand, and it follows a signal that moves.
 
-Text comes out in small groups of letters, several seconds after they were sent, because the program checks a few blocks before it trusts them. If the other operator backspaces, the letter disappears from your screen too.
+Text comes out in small groups of letters, several seconds after they were sent, because the program checks a few blocks before it trusts them. If the other operator backspaces, the letter disappears from your screen too. In MFSK a few stray letters can appear just before or after a message.
 
 > **The Weak signals button.** — Normally the window stays blank while no one is sending. Turn on **Weak signals** to reach a little further into the noise. The price is a stray letter now and then when there is no signal. You can turn it on and off while receiving.
 
@@ -4058,7 +4066,7 @@ Text comes out in small groups of letters, several seconds after they were sent,
 
 1. Set the radio to **USB**, check that the frequency is clear, and pick the **Mode**.
 2. Type your text in the box at the bottom. Under the box the program shows how long it will take, for example "About 45 seconds on the air".
-3. Click **Send**. The radio keys, sends a few start tones, your text, and the same tones at the end, and then goes back to receive.
+3. Click **Send**. The radio keys, sends a few start tones, your text, and a few closing tones, and then goes back to receive.
 4. Your text is added to the large area with **>>** in front of it.
 
 > **The radio transmits for a long time.** — These modes are slow, and the transmitter is on the whole time. Turn the power down, as you would for other long digital transmissions, and keep messages short. **Stop Sending** ends the transmission early and leaves your text in the box. A message that would take more than 9 minutes is refused, because you must identify at least every 10 minutes: send it in parts, and put your call sign in each part.
@@ -4073,7 +4081,7 @@ Text comes out in small groups of letters, several seconds after they were sent,
 | **Start** / **Stop** | Starts and stops reading the radio's receive audio. |
 | **Clear** | Empties the text area. |
 | **Save…** | Writes the text to a file in Documents, in the `IcomRigControl/Decoded` folder, ready to open and print. |
-| **Mode** | The mode, number of tones and width. Must match the other station. Stop receiving to change it. The program remembers it. |
+| **Mode** | The mode and its setting. Must match the other station. Stop receiving to change it. The program remembers it. |
 | **Center** | The audio tone at the middle of the signal, 1000 to 2000 Hz. 1500 is usual. It is used for both receiving and sending. |
 | **Weak signals** | Shows text at the lowest usable signal, with a stray letter now and then on plain noise. |
 | **Send** | Transmits the text in the box. |
@@ -4083,15 +4091,16 @@ Text comes out in small groups of letters, several seconds after they were sent,
 
 ## Honest Limits
 
-- **Not yet tried on the air.** The sender and receiver were checked against fldigi, in both directions and in all 37 settings, on a computer. A contact over the radio is still on the hardware test list.
+- **Not yet tried on the air.** The sender and receiver were checked against fldigi, in both directions and in every setting, on a computer. A contact over the radio is still on the hardware test list.
 - **You must know the mode.** There is no automatic detection, and one signal is read at a time.
+- **No pictures in MFSK.** Some programs can send small pictures inside an MFSK contact. This window shows only text; a picture prints as stray letters or nothing. Use **SSTV** for pictures.
 - **No "type while you send".** Send transmits what is in the box as one message.
 - **It is not a logging window.** Log the contact in the QSO Logger as usual.
 
 
 ## Troubleshooting
 
-- **"I hear the tones but nothing prints."** The mode is almost always different from the sender's. Click **Stop**, try another common one (8/250, 8/500, 16/500, 32/1000), click **Start** and wait at least 15 seconds. Check too that the radio is on **USB**.
+- **"I hear the tones but nothing prints."** The mode is almost always different from the sender's. Click **Stop**, try another common one (Olivia 8/250, 8/500, 16/500 or 32/1000, or MFSK16), click **Start** and wait at least 15 seconds. Check too that the radio is on **USB**.
 - **"It always says Listening…."** Make sure the signal sits near the Center tone, and that the other readers, such as PSK31, hear audio from the radio.
 - **"Odd letters appear with no signal."** Turn off **Weak signals**.
 - **"My small letters came out as capitals at the other end."** That is Contestia. Use Olivia if it matters.
@@ -7306,7 +7315,7 @@ The radio only answers a remote program after you allow it and give it a user na
 While IcomRigControl is in Network mode, every audio-input list in the program offers one extra input, **Radio over the network (Network mode)**. It is the radio's receive audio, arriving over the same connection. You do not have to pick it: any feature that listens to the radio uses it automatically in Network mode, as long as you have not chosen a different input for that feature.
 
 1. To **listen on your computer's speakers**, open **RX Audio EQ / Notch** from the **DECODE & KEYER** menu. Leave the input at its default (or pick **Radio over the network (Network mode)**) and click **Start**. You hear the radio through your computer; the tone sliders and notch work as usual.
-2. To **decode**, open any decoder (CW, RTTY, PSK31, Olivia / Contestia, MT63, Feld Hell, SSTV, WSPR, HF APRS) and click its start button. It listens to the radio over the network.
+2. To **decode**, open any decoder (CW, RTTY, PSK31, Olivia / Contestia / MFSK, MT63, Feld Hell, SSTV, WSPR, HF APRS) and click its start button. It listens to the radio over the network.
 3. The **Band DVR**, per-QSO audio clips, and **Listen** on the phone web remote work the same way.
 
 > **If you chose a USB audio input before.** — If you earlier picked the radio's USB audio device (for example *USB Audio CODEC*) as the input in the Remote Audio window, the features keep using that device, because a choice you made always wins. Set that input back to **Default**, or pick **Radio over the network (Network mode)**, to use the network audio instead.
@@ -7314,7 +7323,7 @@ While IcomRigControl is in Network mode, every audio-input list in the program o
 
 ### Step 5 — Send transmit audio over the network
 
-IcomRigControl's transmit features (RTTY, PSK31, Olivia / Contestia, MT63, Feld Hell, SSTV, WSPR, the HF APRS beacon, the voice keyer, and Talk on the phone web remote) send their sound to the radio over the same connection in Network mode. The output named **Radio over the network (Network mode)** appears in Settings' audio output list, and it is used automatically unless you chose a different output. Keying the radio works exactly as before, including Receive-Only.
+IcomRigControl's transmit features (RTTY, PSK31, Olivia / Contestia / MFSK, MT63, Feld Hell, SSTV, WSPR, the HF APRS beacon, the voice keyer, and Talk on the phone web remote) send their sound to the radio over the same connection in Network mode. The output named **Radio over the network (Network mode)** appears in Settings' audio output list, and it is used automatically unless you chose a different output. Keying the radio works exactly as before, including Receive-Only.
 
 The radio decides where its transmit sound comes from with its **modulation input** (MOD Input) setting. For the network sound to reach the transmitter, set it to the network:
 
@@ -10262,7 +10271,7 @@ The program implements several open amateur-radio standards, with thanks to the 
 
 One protocol the program uses is NOT published by its maker: Icom's network remote protocol, the one RS-BA1 uses to reach a radio's own network port (the IC-7300MK2's Ethernet jack, the IC-705's Wi-Fi). Icom has never released a description of it. What IcomRigControl knows about it comes from two open-source projects that worked it out by careful study, and every detail was checked against both:
 
-- **fldigi** — the free digital-modes program by Dave Freese (W1HKJ) and contributors (github.com/w1hkj/fldigi). GPL-3.0-or-later. Its source was the reference for several digital modes, including Olivia and Contestia, whose modem was written by Pawel Jalocha (SP9VRC).
+- **fldigi** — the free digital-modes program by Dave Freese (W1HKJ) and contributors (github.com/w1hkj/fldigi). GPL-3.0-or-later. Its source was the reference for several digital modes, including MFSK, and Olivia and Contestia, whose modem was written by Pawel Jalocha (SP9VRC).
 - **wfview** — the open-source remote-control program for Icom radios, by Elliott Liggett (W6EL), Phil Taylor (M0VSE) and the wfview contributors (gitlab.com/eliggett/wfview). GPL-3.0, the same license as IcomRigControl. Its source was the main reference for the network connection.
 - **kappanhang** — an open-source IC-705 network client by Norbert Varga (HA2NON) and Akos Marton (ES1AKOS) (github.com/nonoo/kappanhang). MIT. It was the second, independent source, and its recorded radio traffic is used in IcomRigControl's own tests.
 

@@ -9,7 +9,7 @@ namespace IcomRigControl.CivEngine;
 /// The combination whose signal, averaged over about four blocks, is strongest gives the text, so
 /// there is nothing to lock by hand. Text therefore comes out several blocks after it was sent.
 /// </summary>
-public sealed class OliviaReceiver
+public sealed class OliviaReceiver : ITextModeReceiver
 {
     private const int SlicesPerSymbol = 2;
     private const int TuningSteps = 8;          // each way
@@ -79,6 +79,12 @@ public sealed class OliviaReceiver
 
     /// The lowest signal to noise at which text is shown. May be changed while receiving.
     public double Squelch { get; set; } = NormalSquelch;
+
+    public bool WeakSignals
+    {
+        get => Squelch < NormalSquelch;
+        set => Squelch = value ? WeakSignalSquelch : NormalSquelch;
+    }
 
     /// Signal to noise of the best block, on the same scale as <see cref="Squelch"/>.
     public double SignalToNoise { get; private set; }

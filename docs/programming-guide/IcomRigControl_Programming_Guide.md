@@ -19,7 +19,7 @@
 
 ## What This Program Is
 
-IcomRigControl is a desktop application for amateur-radio operators that controls three Icom transceivers — the **IC-7300**, the **IC-7300MK2**, and the **IC-705** — over a serial control link, and layers a full operating ecosystem on top: a spectrum waterfall, a QSO (contact) log, a wide family of digital modes (CW, RTTY, the PSK family, Olivia and Contestia, MT63, Feld-Hell, SSTV, and WSPR), HF APRS, satellite tracking with Doppler correction, Winlink radio email, remote operation over a network, a browser-based phone/tablet client, a data-driven mirror of the radio's own SET menu, and bridges that let other ham software and home automation use the radio. It runs on Windows, macOS, Linux, and the Raspberry Pi from one code base.
+IcomRigControl is a desktop application for amateur-radio operators that controls three Icom transceivers — the **IC-7300**, the **IC-7300MK2**, and the **IC-705** — over a serial control link, and layers a full operating ecosystem on top: a spectrum waterfall, a QSO (contact) log, a wide family of digital modes (CW, RTTY, the PSK family, Olivia, Contestia, MFSK, MT63, Feld-Hell, SSTV, and WSPR), HF APRS, satellite tracking with Doppler correction, Winlink radio email, remote operation over a network, a browser-based phone/tablet client, a data-driven mirror of the radio's own SET menu, and bridges that let other ham software and home automation use the radio. It runs on Windows, macOS, Linux, and the Raspberry Pi from one code base.
 
 > **Jargon, in plain words** — **CI-V** (Computer Interface V) is Icom's decades-old serial control protocol — short binary messages that tell the radio to change frequency, read a meter, key the transmitter, and so on. **QSO** is ham shorthand for a two-way contact with another station. **Transceiver** means a radio that both transmits and receives; in this book, capital-T **Transceiver** also names the C# class that models one.
 
@@ -2237,6 +2237,15 @@ The receiver does not acquire and then decode. It decodes every block at every p
 `Squelch` decides when text is shown. fldigi's floor of 3.0 prints 164 to 1,587 stray characters in ten minutes of plain noise, depending on the setting. At 3.5 the same noise gave 0 to 2, with almost no loss of weak copy, so 3.5 is the default and the **Weak signals** button uses 3.0.
 
 `OliviaTests` pins the encoder to tone numbers printed by fldigi's own encoder, so our sender cannot drift together with our receiver. A message can run for minutes, so `AudioTransmitter.TransmitAsync` takes a cancellation token: it ends the audio, even if the sound device is still opening, and always unkeys.
+
+
+## MFSK, and How Modes Share One Window
+
+MFSK is an ordinary convolutional code (rate 1/2, seven bits long) and an interleaver over 8, 16 or 32 tones, with short codes for common letters. `MfskProfile` lists the settings, `MfskVaricode` the letters, `MfskCode` the interleaver and the Viterbi decoder; `MfskModulator` and `MfskReceiver` are the two ends. The numbers come from fldigi's `mfsk.cxx`, `viterbi.cxx`, `interleave.cxx` and `mfskvaricode.cxx`.
+
+MFSK has to be tuned to a fraction of a tone. fldigi leaves that to the operator and trims the rest. `MfskReceiver` instead decodes at 33 tuning steps a quarter tone apart, all at once, and prints from the one the error correction fits best. That fit is an average, so it lags; characters wait until it has caught up, which keeps the start of a message and drops most of the noise before it.
+
+`ITextMode` and `ITextModeReceiver` are what the window and `OliviaReceiveService` see: a name, a length in seconds, audio out, audio in. `TextModes.All` fills the picker. **To add another typed-text mode, write its profile, modulator and receiver and add it to that list.** The window and service keep their Olivia names because the saved settings do.
 
 
 ## Feld-Hell: A Picture, Not a Decoder

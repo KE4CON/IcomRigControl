@@ -6,18 +6,18 @@ namespace IcomRigControl.Services;
 public readonly record struct OliviaSignal(bool Copying, double SignalToNoise, double OffsetHz);
 
 /// <summary>
-/// Live Olivia / Contestia reader: feeds the radio's receive audio through an
-/// <see cref="OliviaReceiver"/> and raises the text. A bad chunk is caught and recorded, never thrown
+/// Live reader for Olivia, Contestia and MFSK: feeds the radio's receive audio through the mode's
+/// receiver and raises the text. A bad chunk is caught and recorded, never thrown
 /// to the capture thread. Receive only; it never touches the radio.
 /// </summary>
 public sealed class OliviaReceiveService
 {
     private readonly IAudioCapture _capture;
-    private readonly OliviaProfile _profile;
+    private readonly ITextMode _mode;
     private readonly int _sampleRate;
     private readonly object _lock = new();
 
-    private OliviaReceiver? _receiver;
+    private ITextModeReceiver? _receiver;
     private OliviaSignal _signal;
     private volatile bool _weakSignals;
 
@@ -30,10 +30,10 @@ public sealed class OliviaReceiveService
     /// Raised when the signal's strength, offset or copy state changes.
     public event EventHandler<OliviaSignal>? SignalChanged;
 
-    public OliviaReceiveService(IAudioCapture capture, OliviaProfile profile, int sampleRateHz = 44100)
+    public OliviaReceiveService(IAudioCapture capture, ITextMode mode, int sampleRateHz = 44100)
     {
         _capture = capture;
-        _profile = profile;
+        _mode = mode;
         _sampleRate = sampleRateHz;
     }
 
@@ -45,7 +45,7 @@ public sealed class OliviaReceiveService
         Stop();
         lock (_lock)
         {
-            _receiver = new OliviaReceiver(_profile, _sampleRate);
+            _receiver = _mode.CreateReceiver(_sampleRate);
             _signal = default;
         }
         _capture.SamplesCaptured += OnSamplesCaptured;
@@ -66,7 +66,7 @@ public sealed class OliviaReceiveService
             lock (_lock)
             {
                 if (_receiver is null) return;
-                _receiver.Squelch = _weakSignals ? OliviaReceiver.WeakSignalSquelch : OliviaReceiver.NormalSquelch;
+                _receiver.WeakSignals = _weakSignals;
                 text = _receiver.Feed(audio);
                 signal = new OliviaSignal(_receiver.IsCopying, _receiver.SignalToNoise, _receiver.OffsetHz);
                 changed = signal != _signal;

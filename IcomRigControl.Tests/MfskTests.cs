@@ -104,8 +104,8 @@ public class MfskTests
     [Fact]
     public void TextModes_FindEveryModeByItsName()
     {
-        Assert.Equal(62, TextModes.All.Count);
-        Assert.Equal(62, TextModes.All.Select(m => m.Name).Distinct().Count());
+        Assert.Equal(68, TextModes.All.Count);
+        Assert.Equal(68, TextModes.All.Select(m => m.Name).Distinct().Count());
         foreach (var mode in TextModes.All) Assert.Equal(mode, TextModes.Find(mode.Name));
         foreach (string family in TextModes.Families) Assert.Equal(family, TextModes.Find(TextModes.UsualIn(family)).Family);
         Assert.Equal(TextModes.Default, TextModes.Find("no such mode").Name);

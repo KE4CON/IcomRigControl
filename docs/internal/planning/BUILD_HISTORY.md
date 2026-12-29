@@ -1496,3 +1496,8 @@ status panel; "Compose form" opens Pat's web GUI in the built-in browser pane); 
   is our own: it weighs every pair of tones by likelihood instead of taking the strongest. Print levels measured on 10 minutes
   of noise. WINDOW: renamed Text Modes, with a kind picker (`TextModes.Families` / `UsualIn`). NOT BUILT: MultiPSK's DominoEX
   error correction, THOR 25x4 / 50 / 100 (a 15-bit code), THOR pictures, showing the secondary text, lower sideband.
+- Throb — IMPLEMENTED 2026-12-29 (fourth of the DM780 modes). GROUNDING: fldigi (GPL-3.0-or-later) throb.cxx / throb.h (tone
+  pairs, tone spacing, pulse shapes, idles). ENGINE: `ThrobCode` (tables by script), `ThrobProfile` (settings + sender),
+  `ThrobReceiver` (weighs every tone pair; one tone too high still reads as characters, so usual characters count for more;
+  the timing also uses loudness, since the idles are all alike). Levels measured on 10 minutes of noise. NOT BUILT: reversed
+  sideband.

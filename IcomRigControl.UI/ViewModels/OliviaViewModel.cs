@@ -13,7 +13,7 @@ using IcomRigControl.Services;
 namespace IcomRigControl.UI.ViewModels;
 
 /// <summary>
-/// Text Modes window (Olivia, Contestia, MFSK, DominoEX, THOR): reads the mode off the radio's receive audio and sends typed text through
+/// Text Modes window (Olivia, Contestia, MFSK, DominoEX, THOR, Throb): reads the mode off the radio's receive audio and sends typed text through
 /// the guarded <see cref="AudioTransmitter"/>. The modes are slow, so the window shows how long a
 /// message will keep the radio transmitting and can stop it part way.
 /// </summary>

@@ -2725,6 +2725,23 @@ The Installation Guide's 'Logging to Ham Radio Deluxe' chapter walks through fin
 - **No doubles** — if the same contact (callsign, band, mode and minute) is already in HRD, it is not added again.
 
 
+## Where Ham Radio Deluxe Does More
+
+Ham Radio Deluxe and IcomRigControl overlap, but they are not trying to be the same program. IcomRigControl goes deep on three Icom radios. Ham Radio Deluxe is a much broader station suite, and in several areas it is the stronger choice. If any of these matter to you, it is well worth having, and it runs alongside IcomRigControl on a Windows computer.
+
+| What you want to do | What Ham Radio Deluxe offers | What IcomRigControl offers |
+| --- | --- | --- |
+| **Control other radios** | Hundreds of models from all the major makers. | Three Icom radios only: IC-7300, IC-7300MK2 (not yet tested on a real one) and IC-705. |
+| **Chase awards** | Tracks more than 200 awards across 16 programs. | Running totals for DXCC entities, US states and grid squares. |
+| **Work many digital modes** | Digital Master (DM-780) covers dozens of keyboard modes and variants, and its SuperSweeper shows up to 40 CW, RTTY and PSK signals at once. | A smaller set of built-in modes, and one signal at a time in each window. |
+| **Turn an antenna** | Works with the major rotator controllers, points at a DX station from the logbook, and follows satellites. | No rotator control. The Satellites window shows where to point, and you turn the antenna. |
+| **Get help from a company** | Paid support staff, support tickets, a forum and training videos. | A free program by one ham, with these manuals. |
+
+IcomRigControl has its own strengths: it is free, it runs on Windows, macOS, Linux and the Raspberry Pi, and it is built around these radios' own controls, menus and live spectrum scope. Many operators will be happiest using both: IcomRigControl at the radio, and Ham Radio Deluxe as the master logbook.
+
+> **Trying Ham Radio Deluxe.** — Ham Radio Deluxe is a paid Windows program with a free 30-day trial. According to its makers, a purchase does not expire: the yearly renewal is optional and covers new features and direct support. See **hamradiodeluxe.com** for current details. IcomRigControl is not affiliated with HRD Software, and earns nothing if you buy it. This comparison was made from HRD's own website in December 2026, so check there for what has changed since.
+
+
 ## N1MM and WSJT-X — the Two UDP Links
 
 N1MM and WSJT-X exchange data with IcomRigControl over the network using UDP (a simple one-way messaging method). There are two independent links, in opposite directions:
@@ -6280,7 +6297,7 @@ As of this build the window covers ten programs. Each card’s note tells you th
 | --- | --- |
 | **WSJT-X** | Pointed at IcomRigControl automatically by the button on its card (over the Rig Server). One setting you do by hand once: in WSJT-X, **Settings → Radio**, set **PTT Method** to **CAT**. |
 | **N1MM Logger+** | Launch-and-guide. In N1MM+: **Config → Configure Ports… → Hardware** tab, add a radio, choose the Hamlib/rigctld option, and enter the rig address shown. |
-| **Ham Radio Deluxe** | Its **Logbook** works alongside with no setup (it reads/writes through the bridge, no control cable). Its own **Rig Control**, **DM780**, and **Satellite** cannot take their radio from the Rig Server, so give HRD a second CI-V path — the IC-7300MK2’s two ports, or com0com + a splitter. |
+| **Ham Radio Deluxe** | Its **Logbook** works alongside with no setup (it reads/writes through the bridge, no control cable). Its own **Rig Control**, **DM780**, and **Satellite** cannot take their radio from the Rig Server, so give HRD a second CI-V path — the IC-7300MK2’s two ports, or com0com + a splitter. For what HRD does better than IcomRigControl, see the chapter on HRD, N1MM and WSJT-X. |
 | **APRS-Command** | Your VHF/UHF APRS program (IcomRigControl stays HF). To share one radio, turn on **Receive-Only** (TX-Inhibit) here so APRS-Command owns transmit, and give each program its own CI-V path with com0com + a splitter. |
 | **ActivationPlanner** | A planning tool — it does not control the radio at all, so it simply runs alongside with nothing to set up. |
 | **fldigi** | Drives the radio over its own CAT (RigCAT / Hamlib / flrig), not a network rigctld, so it cannot use the Rig Server. Give fldigi its own CI-V path (com0com + a splitter), or let IcomRigControl keep CAT and use fldigi for audio only. |

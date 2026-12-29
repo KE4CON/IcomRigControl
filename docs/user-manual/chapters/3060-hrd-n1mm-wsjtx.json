@@ -8,6 +8,7 @@
     "Ham Radio Deluxe — the logbook bridge",
     "Turning the HRD bridge on",
     "What the HRD bridge gives you",
+    "Where Ham Radio Deluxe does more",
     "N1MM and WSJT-X — the two UDP links",
     "Turning the N1MM/WSJT-X links on",
     "They share data, they don't control the radio",
@@ -86,6 +87,11 @@
         "**No doubles** — if the same contact (callsign, band, mode and minute) is already in HRD, it is not added again."
       ]
     },
+    {"h1": "Where Ham Radio Deluxe Does More"},
+    {"p": "Ham Radio Deluxe and IcomRigControl overlap, but they are not trying to be the same program. IcomRigControl goes deep on three Icom radios. Ham Radio Deluxe is a much broader station suite, and in several areas it is the stronger choice. If any of these matter to you, it is well worth having, and it runs alongside IcomRigControl on a Windows computer."},
+    {"table": {"headers": ["What you want to do", "What Ham Radio Deluxe offers", "What IcomRigControl offers"], "widths": [1.4, 2.7, 2.4], "rows": [["**Control other radios**", "Hundreds of models from all the major makers.", "Three Icom radios only: IC-7300, IC-7300MK2 (not yet tested on a real one) and IC-705."], ["**Chase awards**", "Tracks more than 200 awards across 16 programs.", "Running totals for DXCC entities, US states and grid squares."], ["**Work many digital modes**", "Digital Master (DM-780) covers dozens of keyboard modes and variants, and its SuperSweeper shows up to 40 CW, RTTY and PSK signals at once.", "A smaller set of built-in modes, and one signal at a time in each window."], ["**Turn an antenna**", "Works with the major rotator controllers, points at a DX station from the logbook, and follows satellites.", "No rotator control. The Satellites window shows where to point, and you turn the antenna."], ["**Get help from a company**", "Paid support staff, support tickets, a forum and training videos.", "A free program by one ham, with these manuals."]]}},
+    {"p": "IcomRigControl has its own strengths: it is free, it runs on Windows, macOS, Linux and the Raspberry Pi, and it is built around these radios' own controls, menus and live spectrum scope. Many operators will be happiest using both: IcomRigControl at the radio, and Ham Radio Deluxe as the master logbook."},
+    {"callout": {"kind": "note", "label": "Trying Ham Radio Deluxe.", "text": "Ham Radio Deluxe is a paid Windows program with a free 30-day trial. According to its makers, a purchase does not expire: the yearly renewal is optional and covers new features and direct support. See **hamradiodeluxe.com** for current details. IcomRigControl is not affiliated with HRD Software, and earns nothing if you buy it. This comparison was made from HRD's own website in December 2026, so check there for what has changed since."}},
     {
       "h1": "N1MM and WSJT-X — the Two UDP Links"
     },

@@ -9,6 +9,7 @@ in, so it can always be traced back in the git history.
 ## 2026-12-29
 
 - **HRD Logbook: contacts you log now really go into HRD (PR #220).** The manual said the HRD bridge adds each new contact to Ham Radio Deluxe's logbook, but that step was never connected, so it only ever read HRD's log. It is connected now. The unused writing code also had the wrong date, time and frequency formats for HRD 6.9 and later; it now follows HRD Software's own Logbook Validator page, and adds signal reports, name, grid, state and notes. To protect your HRD log, the program copies it to Documents/IcomRigControl/HrdBackups before the first contact after each start (five copies kept), skips a contact that is already there, and writes nothing to a logbook it does not recognize or one from an HRD older than 6.9. The **Integrations** line says what happened to each contact. Contacts logged before this version are not sent: export them as ADIF from the QSO Logger and import that file in HRD. Tested with made-up logs only, not yet with a real HRD.
+- **User Manual: where Ham Radio Deluxe does more (PR #220).** Jim asked for a fair word about what Ham Radio Deluxe does better than this program. The HRD, N1MM and WSJT-X chapter now compares the two: HRD's hundreds of radios, 200-plus awards, dozens of digital modes with up to 40 signals at once, rotator control and paid support, beside what this program offers. Taken from HRD's own website.
 
 ## 2026-12-24
 

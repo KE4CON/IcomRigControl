@@ -25,6 +25,7 @@
 | digital-modes-guide | `images/03-keyer-window.png` | CwKeyer.png | 03-cw.json |
 | digital-modes-guide | `images/04-rtty-decode-window.png` | RttyDecode.png | 04-rtty.json |
 | digital-modes-guide | `images/05-psk-decode-window.png` | PskDecode.png | 05-psk.json |
+| digital-modes-guide | `images/05-many-psk-signals-window.png` | PskBand.png | 05-psk.json |
 | digital-modes-guide | `images/06-mt63-transmit-window.png` | Mt63Transmit.png | 06-mt63.json |
 | digital-modes-guide | `images/06-mt63-receive-window.png` | Mt63Receive.png | 06-mt63.json |
 | digital-modes-guide | `images/06-olivia-window.png` | Olivia.png | 06-mt63.json |
@@ -76,6 +77,7 @@
 | user-manual | `images/4040-cw-send-trainer_01.png` | CwSendTrainer.png | 4040-cw-send-trainer.json |
 | user-manual | `images/4050-rtty-decode_01.png` | RttyDecode.png | 4050-rtty-decode.json |
 | user-manual | `images/4060-psk31_01.png` | PskDecode.png | 4060-psk31.json |
+| user-manual | `images/4060-many-psk-signals_01.png` | PskBand.png | 4060-psk31.json |
 | user-manual | `images/4070-mt63_01.png` | Mt63Transmit.png | 4070-mt63.json |
 | user-manual | `images/4070-mt63_02.png` | Mt63Receive.png | 4070-mt63.json |
 | user-manual | `images/4080-feldhell_01.png` | FeldHellTransmit.png | 4080-feldhell.json |

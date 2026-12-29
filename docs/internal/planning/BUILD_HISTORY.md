@@ -1506,7 +1506,7 @@ status panel; "Compose form" opens Pat's web GUI in the built-in browser pane); 
   with no leak from 3 neighbors each side; timing from the averaged loudness cycle; AFC on the averaged data-free phase step,
   released when there is no signal; squelch with separate open and close levels from 10 minutes of noise). It replaces the
   one-symbol and short boxcar filters of the 2026-12-04 entries. `PskProfile.All` / `Find` / `Name` feed the window. NOT BUILT:
-  PSK500 / 1000, the PSK-R modes, multi-carrier PSK, reversed-sideband QPSK, reading many signals at once.
+  PSK500 / 1000, the PSK-R modes, multi-carrier PSK, reversed-sideband QPSK.
 - Slow Hell, Hell X5 / X9, FSK Hell 245 / 105, Hell 80 — IMPLEMENTED 2026-12-29. GROUNDING: fldigi feld.cxx. ENGINE:
   `HellSetting` (table of kinds) on `FeldHellProfile`; `HellShiftReader` for the two-tone kinds (Hann filter two pixels long,
   loudness-weighted phase speed per pixel). WINDOWS: Kind picker in both, Stop Sending, a page of five lines for the two fast
@@ -1525,3 +1525,9 @@ status panel; "Compose form" opens Pat's web GUI in the built-in browser pane); 
   header, get radios, vfo-count, frequencies). Mode set to the mode already in use sends nothing, so filter and data mode stay.
   DESIGN CHOICES, not published facts: reply "Error" for a refusal, id "IcomRigControl", vfo-count 2, our own button, dropdown
   and slider names (WSJT-X looks for TX, Split, Mode and Data / D1). NOT BUILT: VFO A/B buttons, tuner, other computers.
+- Many PSK signals at once — IMPLEMENTED 2026-12-29 (last of the DM780 pieces Jim approved). ENGINE: `PskBandFinder` (spectrum
+  through PskDecoder's own filter, 8 looks per symbol; a tone counts when its phase steps are PSK-like, not when it is loud; the
+  swing test rejects steady carriers) + `PskBand` (one PskDecoder per signal, 5 s replay, letters held 48 symbols, up to 40
+  signals, lines kept 3 minutes). `PskBandService`, `PskBandWindow`. The method and thresholds are OUR OWN, measured on made-up
+  signals; no outside source. FIX in PskDecoder: overlapping step weights, so strong signals 500 / 1000 Hz away do not fold in.
+  NOT BUILT: PSK125 and faster, QPSK, CW or RTTY in the list, and answering from the list itself.

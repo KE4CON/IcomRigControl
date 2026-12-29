@@ -1069,7 +1069,18 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     }
 
     [RelayCommand]
-    private void OpenPskDecode()
+    private void OpenPskBand()
+    {
+        var vm = new PskBandViewModel(_settingsService, (hz, speed) => ShowPskDecode().Listen(hz, speed));
+        var window = new Views.PskBandWindow { DataContext = vm };
+        window.Closed += async (_, _) => await vm.DisposeAsync();
+        window.Show();
+    }
+
+    [RelayCommand]
+    private void OpenPskDecode() => ShowPskDecode();
+
+    private PskDecodeViewModel ShowPskDecode()
     {
         var pskViewModel = new PskDecodeViewModel(_settingsService, _transceiver, _audioPlayer);
         var pskWindow = new Views.PskDecodeWindow
@@ -1078,6 +1089,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
         };
         pskWindow.Closed += async (_, _) => await pskViewModel.DisposeAsync();
         pskWindow.Show();
+        return pskViewModel;
     }
 
     [RelayCommand]

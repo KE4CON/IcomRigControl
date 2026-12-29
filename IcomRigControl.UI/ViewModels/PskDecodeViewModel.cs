@@ -60,6 +60,14 @@ public partial class PskDecodeViewModel : ViewModelBase, IAsyncDisposable
 
     private PskProfile BuildProfile() => PskProfile.Find(SelectedSpeed) with { CenterFrequencyHz = CenterHz };
 
+    /// Starts reading at this tone and speed (a signal picked in the Many PSK Signals window).
+    public void Listen(double centerHz, string speed)
+    {
+        CenterHz = centerHz;
+        SelectedSpeed = speed;
+        StartReceive();
+    }
+
     [RelayCommand]
     private void StartReceive()
     {

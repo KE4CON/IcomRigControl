@@ -130,7 +130,7 @@
     {"p": "The knobs and the main dial are drawn raised, lit from the top left with a soft shadow under them, so they read as real knobs in both light and dark views. A knob whose switch is off is drawn faded."},
     {"p": "Over a knob the mouse pointer stays the ordinary small arrow, so it does not cover the knob while you turn it or roll the wheel, and you can watch the colored arc and the value under the knob as they change."},
     {"p": "The knobs send to the radio as you turn them, and they also follow the radio: if you turn a knob on the radio itself, the one on the screen moves to match."},
-    {"p": "If the window is not tall enough for every section, a scroll bar appears at the right of the sections: scroll down to reach the rest, make the window taller, or close the sections with **Knobs & switches** to give the waterfall the room."},
+    {"p": "If the window is not tall enough for every section, a scroll bar appears at the right of the sections: scroll down to reach the rest, make the window taller, or close the sections with **Knobs & switches** to give the waterfall the room. On a laptop screen the sections stop at a set height so the waterfall keeps most of the window. On a tall desktop monitor, half of the extra height goes to the sections, a quarter to **More controls** and the rest to the waterfall, so there is much less scrolling."},
 
     {"h1": "More Controls"},
     {"p": "Click **More controls** at the right end of the mode row to open the rest of the radio's controls in place of the knob strip. Click it again (or click **Knobs & switches**) to close it."},

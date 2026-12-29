@@ -2,6 +2,7 @@ using System;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Threading;
+using IcomRigControl.Services;
 using IcomRigControl.UI.ViewModels;
 
 namespace IcomRigControl.UI.Views;
@@ -22,6 +23,15 @@ public partial class ConsolePanelView : UserControl
         Scope.MarkerPlaced += OnScopeMarkerPlaced;
         Scope.FrequencyClicked += OnScopeFrequencyClicked;
         DataContextChanged += (_, _) => Rewire();
+        ConsoleRoot.SizeChanged += (_, e) => ApplyControlHeights(e.NewSize.Height);
+    }
+
+    /// <summary>On a tall screen the control areas share the extra height with the waterfall (ConsoleLayoutHeights).</summary>
+    private void ApplyControlHeights(double panelHeight)
+    {
+        var (knobs, more) = ConsoleLayoutHeights.For(panelHeight);
+        KnobSectionsScroll.MaxHeight = knobs;
+        MoreControlsScroll.MaxHeight = more;
     }
 
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)

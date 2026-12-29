@@ -51,7 +51,7 @@ public static class TextModes
 
     public static IReadOnlyList<ITextMode> All { get; } =
         [.. OliviaProfile.OliviaModes, .. OliviaProfile.ContestiaModes, .. MfskProfile.Modes,
-         .. IfkProfile.DominoModes, .. IfkProfile.ThorModes];
+         .. IfkProfile.DominoModes, .. IfkProfile.ThorModes, .. ThrobProfile.Modes];
 
     public static IReadOnlyList<string> Families { get; } = All.Select(m => m.Family).Distinct().ToList();
 
@@ -62,11 +62,12 @@ public static class TextModes
         "MFSK" => "MFSK16",
         "DominoEX" => "DominoEX 11",
         "THOR" => "THOR 16",
+        "Throb" => "Throb2",
         _ => Default,
     };
 
     /// The mode with this name at this center, or <see cref="Default"/> if there is none.
     public static ITextMode Find(string? name, double centerHz = 1500) =>
         MfskProfile.Modes.Any(m => m.Name == name) ? MfskProfile.Find(name, centerHz)
-        : IfkProfile.Find(name, centerHz) ?? (ITextMode)OliviaProfile.Find(name, centerHz);
+        : IfkProfile.Find(name, centerHz) ?? (ITextMode?)ThrobProfile.Find(name, centerHz) ?? (ITextMode)OliviaProfile.Find(name, centerHz);
 }

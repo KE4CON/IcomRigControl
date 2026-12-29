@@ -48,6 +48,21 @@ None yet.
 
 ## Sessions
 
+### 2026-12-29 — Throb, checked against fldigi
+
+Method: M2 (reference oracle). fldigi's own Throb source was built as a separate command-line program and used as the other
+station, on a computer, with made-up text. All six settings.
+
+- ☑ Our tones are the same as fldigi's, and each program reads the other. Test: `ThrobTests.Sender_MakesTheSameTonesAsFldigi`.
+- ☑ In noise (3 levels, 6 runs each, on center) our receiver copied more of the message than fldigi's at the two levels where
+  most of it can be read (`Receiver_CopiesThroughNoiseAndOffTune`).
+- ☐ At the third level, where fldigi reads under 60 % and the rest is wrong letters, ours shows less than fldigi with its
+  squelch off, because it stays quiet instead. Accepted: Weak signals reaches further.
+- ☑ On 10 minutes of plain noise it prints nothing in any setting (`Receiver_StaysQuietOnSilenceAndNoise`).
+- ☑ fldigi sends '-' in plain Throb but shows it as '='. Ours sends the same tones and shows '-'.
+- ☐ A few stray letters can print just before or after a message (stated in the User Manual).
+- ☐ Not covered: any radio, any real signal, fading paths, and each platform's sound device.
+
 ### 2026-12-29 — DominoEX and THOR, checked against fldigi
 
 Method: M2 (reference oracle). fldigi's own DominoEX and THOR functions were built as a separate command-line program and used

@@ -11,10 +11,15 @@ internal sealed class ToneBank
     private readonly double[] _re, _im, _cos, _sin, _cosEnd, _sinEnd, _last;
     private int _next;
 
-    public int Count => _re.Length;
+    private readonly int _neighbor;
+    private readonly double _edges;
 
-    public ToneBank(double lowestHz, double stepHz, int count, int sampleRate, int symbolLength)
+    /// With <paramref name="edges"/> above 0 the ends of the symbol count for less, by a raised cosine that
+    /// needs the tone one symbol rate (<paramref name="neighbor"/> steps) to each side.
+    public ToneBank(double lowestHz, double stepHz, int count, int sampleRate, int symbolLength, int neighbor = 0, double edges = 0)
     {
+        _neighbor = neighbor;
+        _edges = edges / 2;
         _re = new double[count];
         _im = new double[count];
         _cos = new double[count];
@@ -45,7 +50,16 @@ internal sealed class ToneBank
 
     public void ReadMagnitudes(double[] magnitudes)
     {
-        for (int i = 0; i < _re.Length; i++) magnitudes[i] = Math.Sqrt(_re[i] * _re[i] + _im[i] * _im[i]);
+        for (int i = _neighbor; i < _re.Length - _neighbor; i++)
+        {
+            double re = _re[i], im = _im[i];
+            if (_edges > 0)
+            {
+                re -= _edges * (_re[i - _neighbor] + _re[i + _neighbor]);
+                im -= _edges * (_im[i - _neighbor] + _im[i + _neighbor]);
+            }
+            magnitudes[i] = Math.Sqrt(re * re + im * im);
+        }
     }
 }
 
@@ -83,6 +97,9 @@ internal abstract class Reading(int offset)
     /// Which tuning step this is.
     public int Offset => offset;
     public double Score { get; protected set; }
+
+    /// What readings are compared by.
+    public virtual double Rank => Score;
     public Queue<(long Slot, byte Character, double Fit, double Score)> Characters { get; } = new();
 }
 
@@ -94,7 +111,7 @@ internal readonly record struct FitLevels(double Noise, double Normal, double We
 /// Prints from the reading that fits best. Characters wait until the fit, an average, has caught up with
 /// them, so the start of a message is not lost and noise before it is not printed.
 /// </summary>
-internal sealed class BestReading(Reading[] readings, Reading start, FitLevels levels, long holdSlots, long bitSlots)
+internal sealed class BestReading(Reading[] readings, Reading start, FitLevels levels, long holdSlots, long bitSlots, double? switchAt = null)
 {
     private long _printedUpTo, _skipUpTo;
     private bool _afterReturn, _atLineStart = true;
@@ -113,8 +130,8 @@ internal sealed class BestReading(Reading[] readings, Reading start, FitLevels l
 
     public void Print(long slot, StringBuilder text)
     {
-        Reading top = readings.MaxBy(r => r.Score)!;
-        if (top.Score > Best.Score + (levels.Normal - levels.Noise) / 2)
+        Reading top = readings.MaxBy(r => r.Rank)!;
+        if (top.Rank > Best.Rank + (switchAt ?? (levels.Normal - levels.Noise) / 2))
         {
             Best = top;
             _skipUpTo = _printedUpTo + 2 * bitSlots; // what the other reading already printed

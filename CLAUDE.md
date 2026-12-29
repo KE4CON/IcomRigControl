@@ -471,7 +471,8 @@ Headline of every entry in the history, in its original order:
   Never bundle or reverse-engineer DM780 (HRD's license). Olivia + Contestia IMPLEMENTED 2026-12-29 (PR #221; 27 tests;
   User Manual ch.4085): CivEngine Olivia*.cs from fldigi's pj_mfsk.h, one window for receive and send. Do not lower the
   default squelch (OliviaReceiver.NormalSquelch 3.5). MFSK IMPLEMENTED 2026-12-29 (PR #223; 27 tests; same window through CivEngine
-  `ITextMode` / `TextModes`: a new typed-text mode is added to `TextModes.All`, not given its own window). Next: THOR, DominoEX, Throb, QPSK63/125, more Hell and SSTV
+  `ITextMode` / `TextModes`: a new typed-text mode is added to `TextModes.All`, not given its own window). DominoEX + THOR IMPLEMENTED 2026-12-29 (PR #225; 29 tests; CivEngine Ifk*.cs; the window is now called
+  "Text Modes", internal names still Olivia). Next: Throb, QPSK63/125, more Hell and SSTV
   types, many signals at once; then the DM780 link. Starting HRD's five programs (Services `HrdPrograms`, buttons on the
   Companion Programs HRD card) IMPLEMENTED 2026-12-29 (PR #222; 5 tests): start only, no rotor control of our own.
 - CONSOLE LAYOUT (second main-window layout) — IMPLEMENTED 2026-12-20 (Jim asked for a station-console look
@@ -575,7 +576,7 @@ Each is stated in full in its BUILD_HISTORY.md entry; this list exists so none i
 - HRD Logbook writes (2026-12-29): on a COPY of a real HRD 6.10 logbook, never the live one first: that HRD shows the added
   contact correctly, with HRD open and closed. Format from HRD's own Logbook Validator page; HrdLogWriter copies the log first.
 - Starting HRD's programs (2026-12-29): the five file names in Services `HrdPrograms` on a real HRD 6.10 install.
-- Olivia / Contestia / MFSK (2026-12-29): a contact each way over the air; that Stop Sending unkeys within about a second on
+- Olivia / Contestia / MFSK / DominoEX / THOR (2026-12-29): a contact each way over the air; that Stop Sending unkeys within about a second on
   Windows, macOS and Linux. Checked only on a computer, against fldigi's own encoder and decoder.
 - Full-control pass group 1 (2026-12-21): every new control on each radio (TX width, AGC time, Radio TS, XFC,
   BUSY/TONE/OVF, 705 duplex offset, split offsets, MK2 APF/IP+/TX inhibit/RX ANT). IC-7300: whether it answers

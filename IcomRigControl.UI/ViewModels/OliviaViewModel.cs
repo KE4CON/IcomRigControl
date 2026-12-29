@@ -13,7 +13,7 @@ using IcomRigControl.Services;
 namespace IcomRigControl.UI.ViewModels;
 
 /// <summary>
-/// Olivia / Contestia / MFSK window: reads the mode off the radio's receive audio and sends typed text through
+/// Text Modes window (Olivia, Contestia, MFSK, DominoEX, THOR): reads the mode off the radio's receive audio and sends typed text through
 /// the guarded <see cref="AudioTransmitter"/>. The modes are slow, so the window shows how long a
 /// message will keep the radio transmitting and can stop it part way.
 /// </summary>
@@ -34,6 +34,8 @@ public partial class OliviaViewModel : ViewModelBase, IAsyncDisposable
     [ObservableProperty] private string _decodedText = "";
     [ObservableProperty] private string _sendText = "";
     [ObservableProperty] private string _sendTime = "";
+    [ObservableProperty] private string _selectedFamily;
+    [ObservableProperty] private IReadOnlyList<string> _modes;
     [ObservableProperty] private string _selectedMode;
     [ObservableProperty] private double _centerHz;
     [ObservableProperty] private bool _weakSignals;
@@ -41,8 +43,7 @@ public partial class OliviaViewModel : ViewModelBase, IAsyncDisposable
     [ObservableProperty] private string _status =
         "Set the radio to USB, pick the same mode as the other station, put the signal on the Center tone, then Start.";
 
-    public IReadOnlyList<string> Modes { get; } =
-        TextModes.All.Select(m => m.Name).ToList();
+    public IReadOnlyList<string> Families { get; } = TextModes.Families;
 
     public OliviaViewModel(SettingsService settingsService, Transceiver transceiver, IAudioPlayer audioPlayer)
     {
@@ -52,12 +53,23 @@ public partial class OliviaViewModel : ViewModelBase, IAsyncDisposable
         _transmitter = new AudioTransmitter(transceiver, audioPlayer);
         var settings = settingsService.Load();
         var mode = TextModes.Find(settings.OliviaModeName, settings.OliviaCenterHz);
+        _selectedFamily = mode.Family;
+        _modes = NamesIn(mode.Family);
         _selectedMode = mode.Name;
         _centerHz = mode.CenterHz;
         _weakSignals = settings.OliviaWeakSignals;
     }
 
     private ITextMode Mode => TextModes.Find(SelectedMode, CenterHz);
+
+    private static IReadOnlyList<string> NamesIn(string family) =>
+        TextModes.All.Where(m => m.Family == family).Select(m => m.Name).ToList();
+
+    partial void OnSelectedFamilyChanged(string value)
+    {
+        Modes = NamesIn(value);
+        SelectedMode = TextModes.UsualIn(value);
+    }
 
     partial void OnSendTextChanged(string value) => UpdateSendTime();
     partial void OnSelectedModeChanged(string value) => UpdateSendTime();

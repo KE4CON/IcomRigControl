@@ -12,6 +12,7 @@
     "The MT63 stream-absolute-phase bug",
     "Olivia and Contestia: decode everywhere, keep the best",
     "MFSK, and how modes share one window",
+    "DominoEX and THOR",
     "Feld-Hell: a picture, not a decoder",
     "SSTV VIS auto-detect",
     "WSPR and why Viterbi is impossible"
@@ -188,6 +189,9 @@
     {"p": "MFSK is an ordinary convolutional code (rate 1/2, seven bits long) and an interleaver over 8, 16 or 32 tones, with short codes for common letters. `MfskProfile` lists the settings, `MfskVaricode` the letters, `MfskCode` the interleaver and the Viterbi decoder; `MfskModulator` and `MfskReceiver` are the two ends. The numbers come from fldigi's `mfsk.cxx`, `viterbi.cxx`, `interleave.cxx` and `mfskvaricode.cxx`."},
     {"p": "MFSK has to be tuned to a fraction of a tone. fldigi leaves that to the operator and trims the rest. `MfskReceiver` instead decodes at 33 tuning steps a quarter tone apart, all at once, and prints from the one the error correction fits best. That fit is an average, so it lags; characters wait until it has caught up, which keeps the start of a message and drops most of the noise before it."},
     {"p": "`ITextMode` and `ITextModeReceiver` are what the window and `OliviaReceiveService` see: a name, a length in seconds, audio out, audio in. `TextModes.All` fills the picker. **To add another typed-text mode, write its profile, modulator and receiver and add it to that list.** The window and service keep their Olivia names because the saved settings do."},
+    {"h1": "DominoEX and THOR"},
+    {"p": "Both use incremental frequency keying: each tone is the one before plus 2, plus a value from 0 to 15, wrapped around 18 tones. DominoEX sends letters as one to three such values (`DominoVaricode`). THOR sends MFSK's error-corrected bits, four at a time, with extra codes for a second line of text. `IfkProfile`, `IfkModulator` and `IfkReceiver` hold both. The numbers come from fldigi's `dominoex.cxx`, `dominovar.cxx` and `thor.cxx`."},
+    {"p": "fldigi takes the strongest tone of each symbol and subtracts. `IfkReceiver` instead works out how likely each tone was, given the noise on the others, and adds up every pair of tones that gives the same value. A tone nearly lost in noise still helps, which is where the better copy on weak signals comes from. `ToneReceiverParts` holds what it shares with MFSK: the running tone measurement, the symbol timing, and printing from the best-fitting tuning step."},
     {
       "h1": "Feld-Hell: A Picture, Not a Decoder"
     },

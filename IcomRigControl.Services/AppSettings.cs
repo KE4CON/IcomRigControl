@@ -275,7 +275,7 @@ public class AppSettings
     // baud. true = QPSK31 (copies better in noise, but sideband-sensitive); false = BPSK.
     public bool PskQpsk { get; set; } = false;
 
-    // Olivia / Contestia / MFSK: the setting by its on-air name ("Olivia 8/500"), the audio center (Hz), and
+    // Text Modes window (Olivia, MFSK, THOR...): the setting by its on-air name ("Olivia 8/500"), the audio center (Hz), and
     // whether to show text at the lowest usable signal, where noise prints a stray character now and then.
     public string OliviaModeName { get; set; } = "Olivia 8/500";
     public double OliviaCenterHz { get; set; } = 1500;

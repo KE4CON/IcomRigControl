@@ -173,6 +173,7 @@ The real radio is the final word.
 - [ ] **PSK31 decode + TX** — PSK31 Decode window copies BPSK31; tuning hint tracks offset; Send transmits. Try PSK63/125 + QPSK31 (Mode picker).
 - [ ] **Olivia / Contestia RX** — with fldigi (or another station) sending Olivia 8/500 and then Contestia 8/500, the window says Copying and prints the text; try it 100 Hz off tune, and with Weak signals on and off. ✎
 - [ ] **MFSK RX and TX** — same window, with fldigi on the other end in MFSK16 and then MFSK32: text both ways, and receive with the signal 40 Hz off tune. ✎
+- [ ] **DominoEX and THOR RX and TX** — same window, with fldigi on the other end in DominoEX 11 and then THOR 16: text both ways, and receive with the signal 40 Hz off tune. Check that picking a kind of mode also picks its usual setting. ✎
 - [ ] **Olivia / Contestia TX** — Send is read by fldigi on another radio; the time shown matches; Stop Sending unkeys the radio within about a second; TX Inhibit refuses. Use low power. ✎
 - [ ] **MT63 TX / RX** — MT63 Transmit sends; MT63 Receive locks + copies (bandwidth + interleave must match). ✎
 - [ ] **Feld-Hell TX / RX** — Transmit paints text; Receive shows the scrolling raster.

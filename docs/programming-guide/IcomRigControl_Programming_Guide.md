@@ -19,7 +19,7 @@
 
 ## What This Program Is
 
-IcomRigControl is a desktop application for amateur-radio operators that controls three Icom transceivers — the **IC-7300**, the **IC-7300MK2**, and the **IC-705** — over a serial control link, and layers a full operating ecosystem on top: a spectrum waterfall, a QSO (contact) log, a wide family of digital modes (CW, RTTY, the PSK family, Olivia, Contestia, MFSK, MT63, Feld-Hell, SSTV, and WSPR), HF APRS, satellite tracking with Doppler correction, Winlink radio email, remote operation over a network, a browser-based phone/tablet client, a data-driven mirror of the radio's own SET menu, and bridges that let other ham software and home automation use the radio. It runs on Windows, macOS, Linux, and the Raspberry Pi from one code base.
+IcomRigControl is a desktop application for amateur-radio operators that controls three Icom transceivers — the **IC-7300**, the **IC-7300MK2**, and the **IC-705** — over a serial control link, and layers a full operating ecosystem on top: a spectrum waterfall, a QSO (contact) log, a wide family of digital modes (CW, RTTY, the PSK family, Olivia, Contestia, MFSK, DominoEX, THOR, MT63, Feld-Hell, SSTV, and WSPR), HF APRS, satellite tracking with Doppler correction, Winlink radio email, remote operation over a network, a browser-based phone/tablet client, a data-driven mirror of the radio's own SET menu, and bridges that let other ham software and home automation use the radio. It runs on Windows, macOS, Linux, and the Raspberry Pi from one code base.
 
 > **Jargon, in plain words** — **CI-V** (Computer Interface V) is Icom's decades-old serial control protocol — short binary messages that tell the radio to change frequency, read a meter, key the transmitter, and so on. **QSO** is ham shorthand for a two-way contact with another station. **Transceiver** means a radio that both transmits and receives; in this book, capital-T **Transceiver** also names the C# class that models one.
 
@@ -2246,6 +2246,13 @@ MFSK is an ordinary convolutional code (rate 1/2, seven bits long) and an interl
 MFSK has to be tuned to a fraction of a tone. fldigi leaves that to the operator and trims the rest. `MfskReceiver` instead decodes at 33 tuning steps a quarter tone apart, all at once, and prints from the one the error correction fits best. That fit is an average, so it lags; characters wait until it has caught up, which keeps the start of a message and drops most of the noise before it.
 
 `ITextMode` and `ITextModeReceiver` are what the window and `OliviaReceiveService` see: a name, a length in seconds, audio out, audio in. `TextModes.All` fills the picker. **To add another typed-text mode, write its profile, modulator and receiver and add it to that list.** The window and service keep their Olivia names because the saved settings do.
+
+
+## DominoEX and THOR
+
+Both use incremental frequency keying: each tone is the one before plus 2, plus a value from 0 to 15, wrapped around 18 tones. DominoEX sends letters as one to three such values (`DominoVaricode`). THOR sends MFSK's error-corrected bits, four at a time, with extra codes for a second line of text. `IfkProfile`, `IfkModulator` and `IfkReceiver` hold both. The numbers come from fldigi's `dominoex.cxx`, `dominovar.cxx` and `thor.cxx`.
+
+fldigi takes the strongest tone of each symbol and subtracts. `IfkReceiver` instead works out how likely each tone was, given the noise on the others, and adds up every pair of tones that gives the same value. A tone nearly lost in noise still helps, which is where the better copy on weak signals comes from. `ToneReceiverParts` holds what it shares with MFSK: the running tone measurement, the symbol timing, and printing from the best-fitting tuning step.
 
 
 ## Feld-Hell: A Picture, Not a Decoder

@@ -1490,3 +1490,9 @@ status panel; "Compose form" opens Pat's web GUI in the built-in browser pane); 
   steps decoded at once, the best error-correction fit printed, characters held 40 bits until the fit is judged. Levels per
   tone count measured on 10 minutes of noise. `ITextMode` / `TextModes` let the Olivia window and service carry every
   typed-text mode. NOT BUILT: MFSK64L / 128L (very long interleave), MFSK pictures, lower sideband.
+- DominoEX + THOR — IMPLEMENTED 2026-12-29 (third of the DM780 modes). GROUNDING: fldigi (GPL-3.0-or-later) dominoex.cxx,
+  dominovar.cxx, thor.cxx, thorvaricode.cxx (mode tables, letter codes, start and end marks). ENGINE: `IfkProfile`,
+  `DominoVaricode`, `IfkModulator`, `IfkReceiver`; `ToneReceiverParts` holds what they share with `MfskReceiver`. The receiver
+  is our own: it weighs every pair of tones by likelihood instead of taking the strongest. Print levels measured on 10 minutes
+  of noise. WINDOW: renamed Text Modes, with a kind picker (`TextModes.Families` / `UsualIn`). NOT BUILT: MultiPSK's DominoEX
+  error correction, THOR 25x4 / 50 / 100 (a 15-bit code), THOR pictures, showing the secondary text, lower sideband.

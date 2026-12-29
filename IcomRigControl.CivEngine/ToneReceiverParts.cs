@@ -83,7 +83,7 @@ internal abstract class Reading(int offset)
     /// Which tuning step this is.
     public int Offset => offset;
     public double Score { get; protected set; }
-    public Queue<(long Slot, byte Character, double Fit)> Characters { get; } = new();
+    public Queue<(long Slot, byte Character, double Fit, double Score)> Characters { get; } = new();
 }
 
 /// What the fit reads on plain noise, and the lowest fit at which text is shown (quiet, and with the last
@@ -101,14 +101,15 @@ internal sealed class BestReading(Reading[] readings, Reading start, FitLevels l
 
     public Reading Best { get; private set; } = start;
     public bool WeakSignals { get; set; }
-    public bool IsCopying => Best.Score >= (WeakSignals ? levels.Weak : levels.Normal);
+    public bool IsCopying => Best.Score >= Squelch;
+    private double Squelch => WeakSignals ? levels.Weak : levels.Normal;
 
     /// 0 on plain noise, 10 for a perfect signal.
     public double Strength => 10 * Math.Max(0, Best.Score - levels.Noise) / (levels.Perfect - levels.Noise);
 
     /// Noise just before or after a strong signal fits far worse than the signal does; a weak signal and
     /// noise are too alike to tell apart this way, so there nothing is dropped.
-    private double LowestFit => levels.Noise + 0.25 * (Best.Score - levels.Noise) - 0.08;
+    private double LowestFit(double score) => levels.Noise + 0.25 * (score - levels.Noise) - 0.08;
 
     public void Print(long slot, StringBuilder text)
     {
@@ -123,7 +124,9 @@ internal sealed class BestReading(Reading[] readings, Reading start, FitLevels l
         while (Best.Characters.TryPeek(out var next) && next.Slot <= due)
         {
             Best.Characters.Dequeue();
-            if (!IsCopying || next.Fit < LowestFit || next.Slot <= _skipUpTo) continue;
+            // The fit now covers the start of a message, the fit back then its end.
+            double score = Math.Max(Best.Score, next.Score);
+            if (score < Squelch || next.Fit < LowestFit(score) || next.Slot <= _skipUpTo) continue;
             _printedUpTo = next.Slot;
             Append(next.Character, text);
         }
@@ -168,7 +171,7 @@ internal sealed class CodedReading(int offset) : Reading(offset)
             _bits = _bits << 1 | text;
             if ((_bits & 7) == 1) // 00 ends a character, 1 starts the next
             {
-                if (MfskVaricode.Decode(_bits >> 1) is { } c) Characters.Enqueue((slot, c, fitThen));
+                if (MfskVaricode.Decode(_bits >> 1) is { } c) Characters.Enqueue((slot, c, fitThen, Score));
                 _bits = 1;
             }
             else if (_bits > 1 << 20) _bits = 1 << 19; // idle: no character is this long

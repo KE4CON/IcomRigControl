@@ -12,7 +12,7 @@
     "How to use this guide"
   ],
   "blocks": [
-    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "IcomRigControl can send and (for most modes) read the popular ham-radio **digital modes** — CW (Morse code), RTTY, PSK31 and its faster relatives, Olivia, Contestia, MFSK, MT63, Feld-Hell, SSTV (sending pictures), and FT8 — using nothing but your radio and its USB cable. There is **no extra program to install and no external modem (TNC) to buy**: the app makes the transmit tones itself and decodes the receive tones itself, straight through the radio's built-in USB sound card. Each mode has its own window, opened from the **DECODE & KEYER** group on the main dashboard (FT8 is the one exception — it runs in WSJT-X through the Rig Server). This guide walks you through every one, step by step, with a real on-air example for each."}},
+    {"callout": {"kind": "tip", "label": "In a nutshell", "text": "IcomRigControl can send and (for most modes) read the popular ham-radio **digital modes** — CW (Morse code), RTTY, PSK31 and its faster relatives, Olivia, Contestia, MFSK, DominoEX, THOR, MT63, Feld-Hell, SSTV (sending pictures), and FT8 — using nothing but your radio and its USB cable. There is **no extra program to install and no external modem (TNC) to buy**: the app makes the transmit tones itself and decodes the receive tones itself, straight through the radio's built-in USB sound card. Each mode has its own window, opened from the **DECODE & KEYER** group on the main dashboard (FT8 is the one exception — it runs in WSJT-X through the Rig Server). This guide walks you through every one, step by step, with a real on-air example for each."}},
 
     {"h1": "What This Guide Is"},
     {"p": "This is the **Digital Modes Operating Guide** for IcomRigControl — a separate book from the main User Manual, devoted entirely to operating on the air in the digital modes. The User Manual covers the whole program (tuning, the waterfall, logging, remote control, and so on); this guide zooms in on one thing: getting you on the air, making contacts, in each of the digital modes the program supports. If you want to chat keyboard-to-keyboard across the country on a few watts, read Morse code off the screen, check into an emergency traffic net, or let WSJT-X run FT8 through your radio, this is the book."},
@@ -38,7 +38,7 @@
         ["**Keyer**", "CW keyer memories", "No", "Yes (Morse)", "CW"],
         ["**RTTY Decode**", "RTTY (radioteletype)", "Yes", "Yes (keyboard)", "RTTY"],
         ["**PSK31 Decode**", "PSK31 / 63 / 125 / QPSK31", "Yes", "Yes (keyboard)", "PSK family"],
-        ["**Olivia / Contestia / MFSK**", "Olivia, Contestia and MFSK", "Yes", "Yes (keyboard)", "MT63 (last section)"],
+        ["**Text Modes**", "Olivia, Contestia, MFSK, DominoEX and THOR", "Yes", "Yes (keyboard)", "MT63 (last section)"],
         ["**MT63 Transmit** / **MT63 Receive**", "MT63", "Yes", "Yes (keyboard)", "MT63"],
         ["**Feld-Hell Transmit** / **Feld-Hell Receive**", "Feld-Hell", "Yes (as a picture)", "Yes (keyboard)", "Feld-Hell"],
         ["**SSTV Transmit** / **SSTV Receive**", "SSTV (pictures)", "Yes (auto-detects mode)", "Yes (an image)", "SSTV"],
@@ -46,7 +46,7 @@
         ["**WSPR Transmit** / **WSPR Receive**", "WSPR (propagation beacon)", "Yes", "Yes (beacon)", "WSPR"]
       ]
     }},
-    {"p": "So: most modes both read and send — **CW, RTTY, PSK, Olivia / Contestia / MFSK, WSPR** have a decode window with a text display, and **MT63, Feld-Hell, and SSTV** have a separate Transmit window and a Receive window each (Feld-Hell receive shows a picture, SSTV receive paints the image and auto-detects the mode). Only **FT8** is special — it isn't done inside IcomRigControl at all, but in the well-known program WSJT-X, with IcomRigControl acting as the radio WSJT-X talks to. That last arrangement is what the Rig Server chapter explains."},
+    {"p": "So: most modes both read and send — **CW, RTTY, PSK, the Text Modes (Olivia, Contestia, MFSK, DominoEX, THOR) and WSPR** have a decode window with a text display, and **MT63, Feld-Hell, and SSTV** have a separate Transmit window and a Receive window each (Feld-Hell receive shows a picture, SSTV receive paints the image and auto-detects the mode). Only **FT8** is special — it isn't done inside IcomRigControl at all, but in the well-known program WSJT-X, with IcomRigControl acting as the radio WSJT-X talks to. That last arrangement is what the Rig Server chapter explains."},
     {"callout": {"kind": "note", "label": "Why FT8 is handled differently.", "text": "FT8 is a tightly-timed, automatically-sequenced mode that WSJT-X already does superbly and that nearly every operator in the world runs with WSJT-X. Rather than reinvent it, IcomRigControl lets WSJT-X use your radio *through* IcomRigControl (so your waterfall, meters, and logging keep running). You get the best FT8 software and IcomRigControl's safety and conveniences at the same time."}},
 
     {"h1": "How Each Mode Chapter Is Laid Out"},

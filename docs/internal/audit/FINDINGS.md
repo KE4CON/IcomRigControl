@@ -48,6 +48,18 @@ None yet.
 
 ## Sessions
 
+### 2026-12-29 — DominoEX and THOR, checked against fldigi
+
+Method: M2 (reference oracle). fldigi's own DominoEX and THOR functions were built as a separate command-line program and used
+as the other station, on a computer, with made-up text. All 16 settings. fldigi ran without its optional input filter.
+
+- ☑ Our tones are the same as fldigi's, and each program reads the other. Test: `IfkTests.Sender_MakesTheSameTonesAsFldigi`.
+- ☑ In noise (DominoEX 4, 8, 11, 16, 22 and THOR 8, 11, 16, 22; 3 levels, 6 runs each, on center) our receiver copied at least as
+  much of the message as fldigi's at every level, on average (`Receiver_CopiesThroughNoiseAndOffTune`).
+- ☑ On 10 minutes of plain noise it prints nothing in any setting (`Receiver_StaysQuietOnSilenceAndNoise`).
+- ☐ A few stray letters can print just before or after a message (stated in the User Manual).
+- ☐ Not covered: any radio, any real signal, fading paths, the settings listed as not built, and each platform's sound device.
+
 ### 2026-12-29 — MFSK, checked against fldigi
 
 Method: M2 (reference oracle). fldigi's own MFSK functions were built as a separate command-line program and used as the

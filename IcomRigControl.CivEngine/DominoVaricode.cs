@@ -52,8 +52,8 @@ internal static class DominoVaricode
     public static IEnumerable<int> Encode(byte c)
     {
         int code = Codes[c];
-        if (code > 0xFF) yield return code >> 8;
-        if (code > 0xF) yield return code >> 4 & 0xF;
+        if ((code & 0x88) == 0x88) yield return code >> 8;
+        if ((code & 0x8) != 0) yield return code >> 4 & 0xF;
         yield return code & 0xF;
     }
 

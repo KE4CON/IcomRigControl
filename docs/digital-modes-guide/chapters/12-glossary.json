@@ -23,6 +23,7 @@
         ["**PSK (Phase-Shift Keying)**", "Sending data by shifting the phase of a steady tone. PSK31 is the popular narrow chat version."],
         ["**PSK31 / PSK63 / PSK125**", "Phase-shift keying at about 31, 63, and 125 baud — the same mode at one, two, and four times the speed (and width)."],
         ["**QPSK (Quadrature PSK) / QPSK31**", "PSK31 with built-in error correction. Copies better in noise, but is sideband-sensitive — both stations must be on USB and QPSK31."],
+        ["**DominoEX / THOR**", "Text modes that send 18 tones, where the step from one tone to the next carries the text, so tuning is easy. THOR adds error correction and runs at half the speed. A higher number is faster."],
         ["**MFSK**", "Multiple Frequency Shift Keying: a text mode that sends one of 8, 16 or 32 tones at a time with error correction. The number in the name, such as MFSK16, goes up with speed and width."],
         ["**Olivia / Contestia**", "Slow, very rugged text modes that send one tone at a time with heavy error correction. Named by tones and width, such as 8/500. Contestia is twice as fast and prints only capitals."],
         ["**MT63**", "A rugged text mode spread across 63–64 tones with heavy error correction; keeps copying through noise and fading. Comes in 500/1000/2000 Hz widths."],

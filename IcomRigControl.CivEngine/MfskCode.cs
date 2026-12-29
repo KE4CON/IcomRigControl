@@ -51,6 +51,30 @@ internal static class MfskCode
         }
     }
 
+    /// Adds the error correction to text bits, spreads them out, and passes on each whole symbol.
+    public sealed class Encoder(int bitsPerSymbol, int depth, Action<int> send, int filled = 0)
+    {
+        private readonly Interleaver _interleaver = new(bitsPerSymbol, depth, receive: false);
+        private readonly float[] _symbol = new float[bitsPerSymbol];
+        private int _register;
+
+        public void Add(int bit)
+        {
+            _register = (_register << 1 | bit) & (1 << ConstraintLength) - 1;
+            int pair = Output(_register);
+            for (int i = 0; i < 2; i++)
+            {
+                _symbol[filled++] = pair >> i & 1;
+                if (filled < bitsPerSymbol) continue;
+                _interleaver.Process(_symbol);
+                int value = 0;
+                foreach (float b in _symbol) value = value << 1 | (int)b;
+                send(value);
+                filled = 0;
+            }
+        }
+    }
+
     /// Finds the most likely text bits from soft received bits (-1 to 1).
     public sealed class Viterbi
     {

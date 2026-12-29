@@ -293,8 +293,8 @@ public class AppSettings
     // Which kind of Hell both windows use: a name from HellSetting.All.
     public string HellKind { get; set; } = "Feld-Hell";
 
-    // SSTV transmit: which mode to send (the SstvModeId name — "MartinM1", "ScottieS1",
-    // "Robot36"). Martin M1 is the most common HF color mode, so it's the default.
+    // SSTV transmit: which mode to send (the SstvModeId name — "MartinM1", "Pd120",
+    // ...). Martin M1 is the most common HF color mode, so it's the default.
     public string SstvModeName { get; set; } = "MartinM1";
 
     // WSPR transmit (beacon): the fixed message is callsign + 4-char Maidenhead grid + power in

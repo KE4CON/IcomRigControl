@@ -126,12 +126,12 @@ public class SstvReceiveTests
         int scanStart = (int)Math.Round(SstvDemodulator.VisHeaderSeconds * fs);
 
         // Keep the header + enough audio for ~40 lines.
-        double perLine = SstvReceiver.ImageDurationSec(mode) / mode.Lines;
+        double perLine = mode.ImageSeconds / mode.Lines;
         int keep = scanStart + (int)Math.Round(40 * perLine * fs);
         var partial = new float[Math.Min(keep, full.Length)];
         Array.Copy(full, partial, partial.Length);
 
-        var (img, lines) = SstvReceiver.DecodeImage(partial, fs, SstvModeId.Robot36, scanStart, mode.Lines);
+        var (img, lines) = SstvReceiver.DecodeImage(partial, fs, SstvModeId.Robot36, scanStart);
         Assert.InRange(lines, 30, mode.Lines - 1); // decoded a partial frame, not all of it
         Assert.NotNull(img);
     }
@@ -169,7 +169,8 @@ public class SstvReceiveServiceTests
 
         var part1 = new short[lead + split];
         for (int i = 0; i < split; i++) part1[lead + i] = Pcm(body[i]);
-        var part2 = new short[body.Length - split];
+        // Half a second more after the end: a sound card keeps delivering when the sender stops.
+        var part2 = new short[body.Length - split + fs / 2];
         for (int i = split; i < body.Length; i++) part2[i - split] = Pcm(body[i]);
 
         var capture = new FakeCapture();

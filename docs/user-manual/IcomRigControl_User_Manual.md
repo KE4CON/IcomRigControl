@@ -4177,43 +4177,58 @@ The next chapter covers SSTV, which sends still pictures.
 
 *Sending still pictures over the air as sound, and receiving incoming pictures that build on the screen line by line.*
 
-> **In a nutshell** — SSTV sends a still picture over the radio as sound. To **send** one, open **SSTV Transmit**, set the radio to USB, pick a **Mode**, click **Choose Image…**, then click **Send Image** — the picture goes out over about half a minute to two minutes. To **receive**, open **SSTV Receive**, tune in a signal, and click **Start** — the program detects the mode by itself and paints the picture on screen as it arrives; click **Save Image…** to keep it. Both windows open from the **DECODE & KEYER** menu on the main dashboard.
+> **In a nutshell** — SSTV sends a still picture over the radio as sound. To **send** one, open **SSTV Transmit**, set the radio to USB, pick a **Mode**, click **Choose Image…**, then click **Send Image** — the picture takes from about half a minute to almost seven minutes, depending on the mode; the list shows how long. To **receive**, open **SSTV Receive**, tune in a signal, and click **Start** — the program detects the mode by itself and paints the picture on screen as it arrives; click **Save Image…** to keep it. Both windows open from the **DECODE & KEYER** menu on the main dashboard.
 
 
 ## What SSTV Is and How It Works
 
-**Slow-Scan Television (SSTV)** is a classic ham-radio way to send a *picture* over the radio as sound. It does not send video — it sends one still image, slowly, as a stream of audio tones, the way an old fax machine sends a page. "Slow-scan" means it takes tens of seconds to a couple of minutes to send one frame, unlike ordinary (fast-scan) television, which sends many frames every second.
+**Slow-Scan Television (SSTV)** is a classic ham-radio way to send a *picture* over the radio as sound. It does not send video — it sends one still image, slowly, as a stream of audio tones, the way an old fax machine sends a page. "Slow-scan" means it takes from half a minute to several minutes to send one frame, unlike ordinary (fast-scan) television, which sends many frames every second.
 
 SSTV turns the brightness of each dot in the picture into an audio pitch — a low tone for dark, a high tone for bright — and sweeps across the image one line at a time, top to bottom, exactly like the beam in an old television set, only far slower. IcomRigControl does both halves with no extra software and no external hardware: it can **send** a picture, and it can **receive** and display an incoming one. The same radio audio the CW, RTTY, and PSK readers use carries the SSTV tones too.
 
 A little vocabulary you will see in this chapter: a **Mode** is the exact recipe for turning a picture into tones — how many lines, how wide, how the colors are sent, and how fast. Both stations must use the **same mode** or the picture comes out scrambled. The **VIS code (Vertical Interval Signaling)** is a short burst of tones at the very start of every SSTV transmission that announces which mode is coming; receiving software reads it and switches itself to the right mode automatically. A **sync pulse** is a brief low tone (1200 Hz) at a fixed spot in every scan line that keeps each line lined up with the one above it, so the picture stays straight.
 
 
-## The Three Modes
+## The Picture Types (Modes)
 
-IcomRigControl sends and receives the three most common amateur SSTV modes. In the **Mode** drop-down each one shows its pixel size in parentheses, for example **Martin M1 (320×256)**.
+IcomRigControl sends and receives 18 SSTV modes. In the **Mode** drop-down each one shows its picture size in dots and how long it takes to send, for example **Martin M1 (320×256, 1 min 54 s)**. **If you are not sure, use Scottie S1 or Martin M1**: they are the ones you will meet most. A bigger or slower mode shows more detail, but keeps the radio transmitting longer.
 
 | Mode | Size (dots) | Time to send/receive | What it means |
 | --- | --- | --- | --- |
-| Martin M1 | 320 × 256 | about 1 min 54 s | The most common color mode on the HF (High Frequency) bands; excellent quality. A good default when you are calling. |
-| Scottie S1 | 320 × 256 | about 1 min 50 s | The other very common HF color mode; equally good quality. |
-| Robot 36 | 320 × 240 | about 36 s | Fast — handy when the band is busy or conditions are marginal; slightly lower color detail. |
+| Martin M1 | 320 × 256 | 1 min 54 s | A very common color mode on the HF (High Frequency) bands. A good default when you are calling. |
+| Martin M2 | 320 × 256 | 58 s | Martin M1 at twice the speed, with softer detail. |
+| Scottie S1 | 320 × 256 | 1 min 50 s | The other very common HF color mode; equally good quality. |
+| Scottie S2 | 320 × 256 | 1 min 11 s | A faster Scottie, with softer detail. |
+| Scottie DX | 320 × 256 | 4 min 29 s | Very slow, for weak signals: it gives the clearest small picture through noise. |
+| Robot 36 | 320 × 240 | 36 s | The fastest. Handy when the band is busy; softer color. |
+| Robot 72 | 320 × 240 | 1 min 12 s | Like Robot 36, but every line has its own color. |
+| PD50 | 320 × 256 | 50 s | A quick small picture. |
+| PD90 | 320 × 256 | 1 min 30 s | A small picture with more detail than PD50. |
+| PD120 | 640 × 496 | 2 min 6 s | A big picture in about the time of a small one. |
+| PD160 | 512 × 400 | 2 min 41 s | A middle size, with finer detail. |
+| PD180 | 640 × 496 | 3 min 7 s | A big picture, sharper than PD120. |
+| PD240 | 640 × 496 | 4 min 8 s | A big picture, sharper still. |
+| PD290 | 800 × 616 | 4 min 49 s | The biggest picture. |
+| Pasokon P3 | 640 × 496 | 3 min 23 s | A big picture with full color in every dot. |
+| Pasokon P5 | 640 × 496 | 5 min 5 s | The same, slower and sharper. |
+| Pasokon P7 | 640 × 496 | 6 min 46 s | The slowest and sharpest of all. |
+| Wraase SC2-180 | 320 × 256 | 3 min 2 s | A small picture of very high quality. |
 
-All three are built to the published SSTV mode specification (JL Barber, N7CXI, "Proposal for SSTV Mode Specifications," Dayton 2000), so the tones and timing match what every other SSTV program — such as the free MMSSTV on a computer, or the Robot36 app on a phone — expects.
+All of them are built to the published SSTV mode specification (JL Barber, N7CXI, "Proposal for SSTV Mode Specifications," Dayton 2000), so the tones and timing match what every other SSTV program — such as the free MMSSTV on a computer, or the Robot36 app on a phone — expects.
 
 
 ## Opening the Two Windows
 
-On the main dashboard, in the **DECODE & KEYER** menu, there are two SSTV buttons. **SSTV Transmit** opens the sending window; **SSTV Receive** opens the receiving window. Both open as non-modal windows, so the main dashboard — the meters, the waterfall, the transmit indicator, and the red TX-Inhibit banner if it is on — stays visible beside them. You can even leave both windows open at once.
+On the main dashboard, the **DECODE & KEYER** menu has two SSTV entries. **SSTV Transmit** opens the sending window; **SSTV Receive** opens the receiving window. Both open as non-modal windows, so the main dashboard — the meters, the waterfall, the transmit indicator, and the red TX-Inhibit banner if it is on — stays visible beside them. You can even leave both windows open at once.
 
-![The SSTV Transmit window: the Mode drop-down, the Choose Image… and Calibrate Drive… buttons, the large preview area showing the letterboxed picture, the Send Image button, and the green status line at the bottom.](images/4090-sstv_01.png)
+![The SSTV Transmit window: the Mode drop-down, the Choose Image… and Calibrate Drive… buttons, the large preview area showing the letterboxed picture, the Send Image and Stop Sending buttons, and the green status line at the bottom.](images/4090-sstv_01.png)
 
 ![The SSTV Receive window: the Start and Stop buttons, the green Mode readout, the blue progress readout, the large picture area filling in from the top, and the Save Image… button.](images/4090-sstv_02.png)
 
 
 ## Transmit: Choosing a Mode
 
-In the **SSTV Transmit** window, the **Mode** drop-down at the top left picks which SSTV mode to send — **Martin M1 (320×256)**, **Scottie S1 (320×256)**, or **Robot 36 (320×240)**. If you are answering someone, use the mode they are using. If you are calling, Martin M1 or Scottie S1 are the usual choices on HF, and Robot 36 is a good fast option. Your choice is saved as your default for next time.
+In the **SSTV Transmit** window, the **Mode** drop-down at the top left picks which SSTV mode to send. If you are answering someone, use the mode they are using. If you are calling, Martin M1 or Scottie S1 are the usual choices on HF, and Robot 36 is a good fast option. Your choice is saved as your default for next time.
 
 > **You rarely have to announce the mode.** — Because every SSTV transmission starts with the VIS code, the receiving program usually detects your mode by itself. You still both need to be set to the same mode — but you normally do not have to tell the other operator which one to pick, and they do not have to guess.
 
@@ -4224,7 +4239,7 @@ In the **SSTV Transmit** window, the **Mode** drop-down at the top left picks wh
 2. The picture appears in the large preview area, already fit to the mode's frame. This preview is **exactly** what will be transmitted — what you see is what the other station receives.
 3. If you change the **Mode** after picking an image, the preview re-fits to the new mode's size automatically.
 
-SSTV pictures are a fixed shape — 320 dots wide by 240 or 256 tall, which is roughly a 4:3 "squarish" rectangle. Most photos from a phone or camera are a different shape. Rather than stretch and distort your picture, IcomRigControl scales it to fit *inside* the frame without changing its proportions and fills the leftover space with black. This is called **letterboxing**, and it is exactly what dedicated SSTV programs do. If you want the picture to fill the whole frame with no black bars, crop it to a 4:3 shape in any photo editor before you load it.
+Every SSTV mode has a fixed picture shape. All of them are close to a 4:3 "squarish" rectangle, slightly wider than tall. Most photos from a phone or camera are a different shape. Rather than stretch and distort your picture, IcomRigControl scales it to fit *inside* the frame without changing its proportions and fills the leftover space with black. This is called **letterboxing**, and it is exactly what dedicated SSTV programs do. If you want the picture to fill the whole frame with no black bars, crop it to a 4:3 shape in any photo editor before you load it.
 
 > **Set a clean transmit level once.** — Next to **Choose Image…** is **Calibrate Drive…**, which opens the shared Auto-Drive / ALC (Automatic Level Control) helper. It keys the radio with a test tone to set the transmit audio level so the radio's ALC barely moves — do this **into a dummy load**. Over-driving smears the tones and makes the received picture noisy and streaky. This setting is shared with the other digital modes, so if you have already calibrated, you can skip it.
 
@@ -4235,9 +4250,10 @@ SSTV pictures are a fixed shape — 320 dots wide by 240 or 256 tall, which is r
 2. Tune to a clear spot and listen first. Common SSTV calling frequencies on 20 meters are 14.230 MHz and 14.233 MHz.
 3. Pick a **Mode** and click **Choose Image…** to load a picture. Check the preview looks right.
 4. Click **Send Image**. IcomRigControl keys the radio, sends the VIS code and then the picture line by line, and unkeys automatically. The green status line shows roughly how long it will take and tells you when it has finished.
-5. **Do not touch the dial or the mode while it is sending.** SSTV is sensitive to timing; changing frequency mid-picture tears the image at the receiving end. The **Send Image** button is disabled while a picture is going out.
+5. To end early, click **Stop Sending**. The radio goes back to receive within about a second, and the other station has the top part of your picture.
+6. **Do not touch the dial or the mode while it is sending.** SSTV is sensitive to timing; changing frequency mid-picture tears the image at the receiving end. The **Send Image** button is disabled while a picture is going out.
 
-> **Sending keys the radio for up to two minutes.** — A picture is a long transmission that ties up the frequency. Make sure the spot is clear, and identify your station per the rules before and after. Sending honors the **Receive-Only / TX-Inhibit** banner and the SWR (Standing Wave Ratio) protection guard — if TX-Inhibit is on, nothing is sent and the status line says so.
+> **Sending keys the radio for a long time.** — A picture keeps the radio at full transmit for up to almost seven minutes in the slowest mode, and it ties up the frequency. SSTV is a steady tone the whole time, which works the transmitter hard: **turn the power down** as your radio's manual advises for steady (100 % duty) modes, and check that the radio's own time-out timer, if you set one, is longer than the picture. Make sure the spot is clear, and identify your station per the rules before and after. Sending honors the **Receive-Only / TX-Inhibit** banner and the SWR (Standing Wave Ratio) protection guard — if TX-Inhibit is on, nothing is sent and the status line says so.
 
 
 ## Receive: The Controls
@@ -4248,7 +4264,7 @@ The **SSTV Receive** window listens to the radio's receive audio, detects the mo
 | --- | --- |
 | Start | Begins listening to the radio's receive audio. The program hunts for an SSTV VIS header and, once it hears one, locks to that mode and starts drawing. |
 | Stop | Stops listening. Any picture already on screen stays visible so you can still save it. |
-| Mode (green text) | Shows the mode detected from the signal — "—" until a picture starts, then "Martin M1," "Scottie S1," or "Robot 36." You do not set this; it is read from the signal's VIS header. |
+| Mode (green text) | Shows the mode detected from the signal — "—" until a picture starts, then its name, for example "Martin M1." You do not set this; it is read from the signal's VIS header. |
 | Progress (blue text) | How much of the current picture has arrived, as a line count and percentage, for example "128 / 256 lines (50%)." |
 | Picture area | The large panel where the received picture builds, scan line by scan line, from the top down as the audio comes in. |
 | Save Image… | Saves the picture currently on screen as a PNG file. Enabled once a picture has started arriving. |
@@ -4258,13 +4274,13 @@ The **SSTV Receive** window listens to the radio's receive audio, detects the mo
 ## Receive: Receiving a Picture Step by Step
 
 1. Put the radio in **USB** (Upper Sideband). On 20 meters, tune to the SSTV calling frequency **14.230 MHz** (14.233 MHz is also common). You should hear the warbling, fluttering tones of SSTV.
-2. Use the **waterfall** on the dashboard to center the signal — SSTV fills the audio passband, so aim for the signal sitting squarely in the filter, not off to one edge. Good tuning gives the cleanest picture.
+2. Use the **waterfall** on the dashboard to center the signal — SSTV fills the audio passband, so aim for the signal sitting squarely in the filter, not off to one edge. If you are off by up to about 100 Hz the program notices, and puts the colors right by itself.
 3. Click **Start**. The status line says it is listening. Nothing appears until a transmission actually begins — pictures start with the VIS header, so drawing only begins when a new one starts. If a picture is already halfway through, wait for the next one.
 4. When a transmission begins, the **Mode** shows what was detected and the picture starts filling from the top. The **Progress** readout climbs toward 100%.
 5. When the picture is complete, the status line says so. Click **Save Image…** to keep it. The window keeps listening for the next picture automatically.
 6. Click **Stop** when you are done.
 
-> **The mode is detected, not chosen.** — Unlike transmitting, you never pick a mode when receiving. The program reads the VIS header at the start of each transmission and sets itself to Martin M1, Scottie S1, or Robot 36 automatically. If the signal uses a mode this version does not support, the picture will not decode correctly.
+> **The mode is detected, not chosen.** — Unlike transmitting, you never pick a mode when receiving. The program reads the VIS header at the start of each transmission and sets itself to it. If the signal uses a mode that is not in the list, nothing is drawn.
 
 
 ## Where Saved Pictures Go
@@ -4276,18 +4292,18 @@ The **SSTV Receive** window listens to the radio's receive audio, detects the mo
 
 ## Honest Limitations
 
-- **Three modes only.** Martin M1, Scottie S1, and Robot 36 cover the great majority of HF SSTV activity. Other modes (Scottie S2, PD120, and so on) are neither sent nor received in this version.
+- **18 modes, not every mode ever made.** Rare and old ones, such as Wraase SC2-120, Martin M3 and M4, and the black-and-white Robot modes, are neither sent nor received.
 - **One signal at a time.** When receiving, the program locks to the first clear SSTV transmission it hears on the frequency you are tuned to. If several stations are close together, tune the one you want in cleanly.
-- **Slant is not auto-corrected yet.** The receiver re-aligns every line to its own sync pulse, so pictures stay straight under normal conditions. But if your sound card and the sending station's run at slightly different speeds, the picture can lean very slightly (a "slant"). Automatic slant correction is a planned future refinement.
-- **Noise shows as speckle.** Static, fading, and interference show up as speckles, streaks, or torn lines in the picture. This is inherent to any SSTV decoder receiving a weak signal — there is no fix other than a better signal.
+- **It must hear the start.** The mode is announced only once, at the beginning. A picture you tune in half way through is not drawn; wait for the next one.
+- **Noise costs detail.** On a noisy signal the program looks at longer pieces of sound for each dot. That removes most of the speckle, but makes the picture softer. Fading and interference can still leave streaks.
 - **Keep the transmit drive low.** As with every audio mode, over-driving smears the tones. Use **Calibrate Drive…** so the radio's ALC barely moves.
-- **Pending a live on-air check.** The tones and timing are built to the published SSTV specification and verified by sending and receiving the app's own test images (including with the mode hidden from the decoder), but exchanging pictures with a real SSTV program over the air is the final confirmation and is on the hardware-testing list.
+- **Pending a live on-air check.** The tones and timing are built to the published SSTV specification and checked on a computer: another SSTV program (slowrx) recognized and showed our pictures in all 18 modes, and our receiver was tested with noise, mistuning, and a sender whose sound card runs at a different speed. But exchanging pictures with a real SSTV program over the air is the final confirmation and is on the hardware-testing list.
 
 
 ## Troubleshooting
 
-- **"The received picture is scrambled or shows the wrong colors."** When sending, the other station is decoding in a different mode — tell them which mode you are sending, or let their software read the VIS code (do not send until they are ready). When receiving, the sender may be using a mode this version does not support.
-- **"The picture is slanted or torn diagonally."** Either the dial was moved during the transmission, or the two sound cards differ slightly in speed. Do not touch the dial while sending. This version does not auto-correct slant on receive; tune carefully and try again on a stronger signal.
+- **"The received picture is scrambled or shows the wrong colors."** When sending, the other station is decoding in a different mode — tell them which mode you are sending, or let their software read the VIS code (do not send until they are ready). When receiving, tune closer: more than about 100 Hz off, the colors are wrong or nothing is drawn.
+- **"The picture is slanted or torn diagonally."** On a picture you received, the sender or you moved the dial part way, or the sender's computer dropped some sound. A difference in speed between the two sound cards is corrected by itself. On a picture you sent, the other station's program may have slant correction to turn on. Do not touch the dial while sending.
 - **"The picture is grainy, streaky, or washed out."** On transmit the audio is over-driven — lower the output or use **Calibrate Drive…**. On receive the signal is weak, noisy, or has interference; a better signal is the only fix.
 - **"Nothing is transmitted and the status line mentions TX-Inhibit."** The red **Receive-Only / TX-Inhibit** banner is on. Turn it off on the main dashboard to allow transmitting.
 - **"My photo has black bars around it."** That is normal letterboxing. Crop the photo to a 4:3 shape first if you want it to fill the frame.

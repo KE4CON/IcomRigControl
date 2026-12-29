@@ -6,9 +6,11 @@ using System.Windows.Input;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using IcomRigControl.CivEngine;
 using IcomRigControl.Services;
 using IcomRigControl.UI.ViewModels;
 using IcomRigControl.UI.Views;
@@ -212,6 +214,12 @@ public static class ShotCapture
             case StationBookViewModel book:
                 book.SeedDemo();
                 break;
+            case SstvTransmitViewModel sstvSend:
+                sstvSend.SeedDemo(SstvTestCard(sstvSend.SelectedMode.Mode));
+                break;
+            case SstvReceiveViewModel sstvRead:
+                SeedSstvReceive(sstvRead);
+                break;
             case DStarViewModel dv:
                 dv.MyCall = "KE4CON";
                 dv.MyNote = "705";
@@ -249,6 +257,44 @@ public static class ShotCapture
                 });
                 break;
         }
+    }
+
+    // A picture of our own making to send: sky, hills, sun and a callsign.
+    private static SstvImage SstvTestCard(SstvMode mode)
+    {
+        const int w = 640, h = 496;
+        using var card = new RenderTargetBitmap(new PixelSize(w, h), new Vector(96, 96));
+        using (var ctx = card.CreateDrawingContext())
+        {
+            var sky = new LinearGradientBrush
+            {
+                StartPoint = new RelativePoint(0, 0, RelativeUnit.Relative),
+                EndPoint = new RelativePoint(0, 1, RelativeUnit.Relative),
+                GradientStops = { new GradientStop(Color.FromRgb(30, 90, 190), 0), new GradientStop(Color.FromRgb(250, 190, 120), 1) },
+            };
+            ctx.FillRectangle(sky, new Rect(0, 0, w, h));
+            ctx.DrawEllipse(new SolidColorBrush(Color.FromRgb(255, 235, 130)), null, new Point(480, 230), 55, 55);
+            ctx.DrawEllipse(new SolidColorBrush(Color.FromRgb(60, 130, 70)), null, new Point(150, 520), 380, 190);
+            ctx.DrawEllipse(new SolidColorBrush(Color.FromRgb(35, 95, 55)), null, new Point(540, 540), 330, 170);
+            void Write(string text, double size, double y) => ctx.DrawText(new FormattedText(text,
+                System.Globalization.CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
+                new Typeface(FontFamily.Default, FontStyle.Normal, FontWeight.Bold), size, Brushes.White), new Point(36, y));
+            Write("CQ SSTV", 76, 40);
+            Write("KE4CON", 76, 380);
+        }
+        return SstvImageLoader.Fit(card, mode);
+    }
+
+    // The real receiver at work: the test card sent as sound, with noise added, read part of the way.
+    private static void SeedSstvReceive(SstvReceiveViewModel vm)
+    {
+        const int rate = 44100;
+        var mode = SstvMode.ScottieS1;
+        float[] audio = SstvModulator.Modulate(SstvTestCard(mode), mode.Id, rate);
+        var rnd = new Random(20261229);
+        for (int i = 0; i < audio.Length; i++) audio[i] += (float)(0.5 * (rnd.NextDouble() + rnd.NextDouble() - 1));
+        var result = SstvReceiver.Decode(audio[..(int)(audio.Length * 0.8)], rate);
+        if (result.Image is { } image) vm.SeedDemo(new SstvProgress(result.Mode, image, result.LinesDecoded, mode.Lines));
     }
 
     private static async Task CaptureAsync(Window w, string path, System.Text.StringBuilder log)

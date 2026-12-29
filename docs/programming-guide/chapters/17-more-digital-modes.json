@@ -210,10 +210,10 @@
     },
     {"p": "`HellSetting` lists the seven kinds: speed, the distance between the two tones (0 for the on-and-off kinds) and whether the dots have soft edges, all from fldigi's `feld.cxx`. The two-tone kinds have their own reader, `HellShiftReader`, which turns the speed at which the phase moves in each pixel into ink. `FeldHellReceiver` hands its audio over when the kind has two tones, so the service and the window do not need to know."},
     {
-      "h1": "SSTV: VIS Auto-Detect and Per-Line Snapping"
+      "h1": "SSTV: One Table of Modes, and Reading Through Noise"
     },
     {
-      "p": "SSTV sends a still image as tones, and the receiver must first learn which mode it is. `SstvVisDecoder` finds the VIS (Vertical Interval Signaling) header the sender prepends — a sustained 1900 Hz leader, then a 7-bit code read at fixed offsets, even-parity checked — and returns both the mode and the sample where the first scan line starts, so the mode is auto-detected rather than told. Its timing and the 1500 Hz black / 2300 Hz white color mapping in `SstvColor` are grounded verbatim on N7CXI's Dayton 2000 spec, including the exact per-byte constant:"
+      "p": "SSTV sends a still image as tones. `SstvMode.All` is the one table of the 18 modes: each is a VIS code, a size, and the list of tones and scans that make up a line, taken from N7CXI's Dayton 2000 paper. The sender, the receiver and the picker all work from it, so a new mode is one entry. PD modes carry two picture rows in every scan (`RowsPerScan`), and Robot 36 shares its colors between two lines (`ChromaAlternates`); `SstvPainter` is the only class that has to care. `SstvVisDecoder` finds the VIS (Vertical Interval Signaling) header by sliding its whole pattern over the audio at every tuning error up to 100 Hz, and returns the mode, where the first line starts, and the tuning error. The color mapping in `SstvColor` is from the same paper, including the exact per-byte constant:"
     },
     {
       "code": [
@@ -222,7 +222,7 @@
       ]
     },
     {
-      "p": "`SstvReceiver` then decodes with per-line sync snapping: each scan line is re-aligned to its own 1200 Hz sync pulse, whose position is read generically from that mode's own element timeline (`SstvMode.Line`) rather than hard-coded, so Martin and Robot line-leading sync and Scottie mid-line sync are all handled the same way. It decodes incrementally — returning how many lines the audio so far covered — so a live display can paint the image as it scrolls in. The honest limitation is stated in the file: within-line 'slant' from a sample-rate mismatch is not corrected yet, because per-line snapping re-zeros at each sync but a clock mismatch still shears a line."
+      "p": "`SstvPictureReader` then reads the picture from audio handed over in any size of piece, so the live window (`SstvReceiveService`) and a test on a whole recording use the same code. It fits one straight line through the times of all the sync pulses, which gives both the start and the difference between the two sound cards' clocks; that is what keeps a picture from slanting. The purity of the same pulses tells it how noisy the signal is. On a strong signal it measures the tone over just one dot (`PlainHz`); on a noisy one `SstvToneTrack` picks the strongest tone in a longer window, which costs sharpness and removes speckle. The window lengths in `WindowSec` were chosen by measuring which came closest to the original picture. `SstvBaseband` filters the audio before any of this: measuring the frequency of unfiltered audio was why the first receiver lost pictures in moderate noise. `SstvDemodulator` is the old known-timing reader, kept as a second, independent check of the sender in the tests."
     },
     {
       "h1": "WSPR: Why Viterbi Is Impossible"

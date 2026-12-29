@@ -11,10 +11,10 @@ public readonly record struct SstvProgress(SstvModeId Mode, SstvImage Image, int
 /// <summary>
 /// Live SSTV receiver: runs an IAudioCapture on the radio's RX audio, buffers it, and
 /// periodically looks for a VIS header (<see cref="SstvVisDecoder"/>). Before a header is found
-/// it keeps only a few seconds of audio; once it locks onto one it freezes the buffer front,
-/// re-decodes the growing audio each tick with <see cref="SstvReceiver"/>, and raises
-/// <see cref="ImageProgress"/> as more lines scroll in — then <see cref="ImageComplete"/> when the
-/// whole frame has arrived, after which it trims the finished image and hunts for the next VIS.
+/// it keeps only a few seconds of audio; once it has one it hands all further audio to a
+/// <see cref="SstvPictureReader"/>, and raises <see cref="ImageProgress"/> as more lines scroll in
+/// — then <see cref="ImageComplete"/> when the whole frame has arrived, after which it hunts for
+/// the next VIS.
 /// Resilient: decode errors are recorded, never thrown to the capture thread. Receive-only — it
 /// never touches the Transceiver. See CLAUDE.md SSTV.
 /// </summary>
@@ -27,11 +27,9 @@ public class SstvReceiveService
     private readonly List<float> _buffer = new();
     private readonly object _bufferLock = new();
 
-    private bool _locked;
-    private SstvModeId _mode;
-    private int _scanStartSample;     // index into the (frozen) buffer where the image's scan starts
+    private SstvPictureReader? _reader;   // the picture being received; null while waiting for a VIS
     private int _lastProgressLines;
-    private int _imageDurSamples;
+    private long _arrived;               // samples captured since Start
 
     private CancellationTokenSource? _cts;
     private Task? _processTask;
@@ -61,7 +59,7 @@ public class SstvReceiveService
         lock (_bufferLock)
         {
             _buffer.Clear();
-            _locked = false;
+            _reader = null;
             _lastProgressLines = 0;
         }
         _capture.SamplesCaptured += OnSamplesCaptured;
@@ -77,10 +75,11 @@ public class SstvReceiveService
         {
             _buffer.EnsureCapacity(_buffer.Count + samples.Length);
             foreach (short s in samples) _buffer.Add(s / 32768f);
+            _arrived += samples.Length;
 
-            // Before a VIS is locked, keep only a short pre-roll (the VIS burst is ~1 s). Once
-            // locked we stop trimming so the growing image audio stays anchored at _scanStartSample.
-            if (!_locked)
+            // While waiting for a VIS (it lasts ~1 s), keep only a short pre-roll. While a picture
+            // is being received every tick empties the buffer, so nothing may be dropped here.
+            if (_reader is null)
             {
                 int cap = _sampleRate * 6;
                 if (_buffer.Count > cap) _buffer.RemoveRange(0, _buffer.Count - cap);
@@ -97,7 +96,7 @@ public class SstvReceiveService
 
             try
             {
-                if (!LockedTick()) AcquireTick();
+                if (_reader is { } reader) ReadTick(reader); else AcquireTick();
             }
             catch (Exception ex)
             {
@@ -106,72 +105,62 @@ public class SstvReceiveService
         }
     }
 
-    // Not yet locked: look for a VIS header in the current pre-roll and, if found, lock onto it.
+    // Look for a VIS header in the current pre-roll and, if there is one, start its picture.
     private void AcquireTick()
     {
         float[] work;
+        long arrivedBefore;
         lock (_bufferLock)
         {
-            if (_locked || _buffer.Count < _sampleRate) return; // need ~1 s
+            if (_buffer.Count < _sampleRate) return; // need ~1 s
             work = _buffer.ToArray();
+            arrivedBefore = _arrived;
         }
 
         var vis = SstvVisDecoder.Detect(work, _sampleRate);
         if (!vis.Found) return;
 
-        // Anchor the scan start relative to the buffer END, so front-trimming between the snapshot
-        // and here can't invalidate it, then freeze the front by setting _locked.
-        int tailFromEnd = work.Length - vis.ScanStartSample;
-        var mode = SstvMode.Get(vis.Mode);
+        int from = Math.Clamp(vis.ScanStartSample - (int)(SstvReceiver.LeadInSec * _sampleRate), 0, work.Length);
+        var reader = new SstvPictureReader(SstvMode.Get(vis.Mode), _sampleRate,
+            (vis.ScanStartSample - from) / (double)_sampleRate, vis.OffsetHz);
+        reader.Add(work.AsSpan(from));
         lock (_bufferLock)
         {
-            _scanStartSample = _buffer.Count - tailFromEnd;
-            if (_scanStartSample < 0) _scanStartSample = 0;
-            _mode = vis.Mode;
-            _imageDurSamples = (int)Math.Round(SstvReceiver.ImageDurationSec(mode) * _sampleRate);
+            // What arrived since the snapshot stays for the next tick.
+            int unread = (int)Math.Min(_buffer.Count, _arrived - arrivedBefore);
+            _buffer.RemoveRange(0, _buffer.Count - unread);
             _lastProgressLines = 0;
-            _locked = true;
+            _reader = reader;
         }
         VisDetected?.Invoke(this, vis.Mode);
     }
 
-    // Locked: re-decode the growing audio and report progress / completion. Returns false if not
-    // locked (so the caller runs an acquire tick instead).
-    private bool LockedTick()
+    // Hand the newly arrived audio to the picture and report progress / completion.
+    private void ReadTick(SstvPictureReader reader)
     {
         float[] work;
-        int scanStart;
-        SstvModeId modeId;
         lock (_bufferLock)
         {
-            if (!_locked) return false;
             work = _buffer.ToArray();
-            scanStart = _scanStartSample;
-            modeId = _mode;
+            _buffer.Clear();
         }
+        reader.Add(work);
 
-        var mode = SstvMode.Get(modeId);
-        var (img, lines) = SstvReceiver.DecodeImage(work, _sampleRate, modeId, scanStart, mode.Lines);
+        int lines = reader.RowsReady, total = reader.Mode.Lines;
+        if (lines <= _lastProgressLines) return;
+        _lastProgressLines = lines;
+        var progress = new SstvProgress(reader.Mode.Id, reader.Draw(), lines, total);
+        ImageProgress?.Invoke(this, progress);
+        if (lines < total) return;
 
-        if (lines > _lastProgressLines)
+        ImageComplete?.Invoke(this, progress);
+        lock (_bufferLock)
         {
-            _lastProgressLines = lines;
-            ImageProgress?.Invoke(this, new SstvProgress(modeId, img, lines, mode.Lines));
+            // The last piece may already hold the start of the next picture's header.
+            _buffer.InsertRange(0, work);
+            _lastProgressLines = 0;
+            _reader = null;
         }
-
-        if (lines >= mode.Lines)
-        {
-            ImageComplete?.Invoke(this, new SstvProgress(modeId, img, lines, mode.Lines));
-            lock (_bufferLock)
-            {
-                int end = scanStart + _imageDurSamples;
-                if (end > 0 && end < _buffer.Count) _buffer.RemoveRange(0, end);
-                else _buffer.Clear();
-                _locked = false;
-                _lastProgressLines = 0;
-            }
-        }
-        return true;
     }
 
     public void Stop()
@@ -183,6 +172,6 @@ public class SstvReceiveService
         _cts = null;
         _processTask = null;
         IsReceiving = false;
-        lock (_bufferLock) { _buffer.Clear(); _locked = false; _lastProgressLines = 0; }
+        lock (_bufferLock) { _buffer.Clear(); _reader = null; _lastProgressLines = 0; }
     }
 }

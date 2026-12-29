@@ -21,70 +21,27 @@ public static class SstvDemodulator
     {
         if (samples is null) throw new ArgumentNullException(nameof(samples));
         SstvMode mode = SstvMode.Get(modeId);
-        var img = new SstvImage(mode.Width, mode.Lines);
-
-        // Per-line Y and chroma buffers for Robot 36 reconstruction.
-        double[]? yRow = mode.IsColorYRyBy ? new double[mode.Width] : null;
-        var ryEven = new double[mode.Width];
-        var byOdd = new double[mode.Width];
-        var yPrev = new double[mode.Width];
-        var ryPrev = new double[mode.Width];
-        bool haveRy = false;
+        var painter = new SstvPainter(mode);
+        var row = new double[mode.Width];
 
         double cursorSec = VisHeaderSeconds;
-        for (int line = 0; line < mode.Lines; line++)
+        for (int scan = 0; scan < mode.Scans; scan++)
         {
-            // Temporary per-channel capture for this line.
-            double[] cR = new double[mode.Width], cG = new double[mode.Width], cB = new double[mode.Width];
-            foreach (var el in mode.Line(line))
+            foreach (var el in mode.Line(scan))
             {
-                if (!el.IsScan) { cursorSec += el.Ms / 1000.0; continue; }
-                double pixSec = (el.Ms / 1000.0) / mode.Width;
-                for (int x = 0; x < mode.Width; x++)
+                double elementSec = el.Ms / 1000.0;
+                if (el.IsScan)
                 {
-                    double startSec = cursorSec + x * pixSec;
-                    double freq = EstimateFreq(samples, startSec, pixSec, sampleRate);
-                    double val = SstvColor.ByteForFreq(freq);
-                    switch (el.Channel)
-                    {
-                        case SstvChannel.Red: cR[x] = val; break;
-                        case SstvChannel.Green: cG[x] = val; break;
-                        case SstvChannel.Blue: cB[x] = val; break;
-                        case SstvChannel.Y: yRow![x] = val; break;
-                        case SstvChannel.Ry: ryEven[x] = val; break;
-                        case SstvChannel.By: byOdd[x] = val; break;
-                    }
+                    double pixSec = elementSec / mode.Width;
+                    for (int x = 0; x < mode.Width; x++)
+                        row[x] = SstvColor.ByteForFreq(EstimateFreq(samples, cursorSec + x * pixSec, pixSec, sampleRate));
+                    painter.SetScan(el.Channel, row);
                 }
-                cursorSec += el.Ms / 1000.0;
+                cursorSec += elementSec;
             }
-
-            if (!mode.IsColorYRyBy)
-            {
-                for (int x = 0; x < mode.Width; x++)
-                    img.SetPixel(x, line, (int)Math.Round(cR[x]), (int)Math.Round(cG[x]), (int)Math.Round(cB[x]));
-            }
-            else if ((line & 1) == 0)
-            {
-                // Even line: we now have Y(even) + R-Y; B-Y arrives on the next (odd) line.
-                // Hold them and fill both lines when the odd line completes.
-                Array.Copy(yRow!, yPrev, mode.Width);
-                Array.Copy(ryEven, ryPrev, mode.Width);
-                haveRy = true;
-            }
-            else if (haveRy)
-            {
-                // Odd line: pair Y(odd)+B-Y with the stored even Y+R-Y. Both lines of the pair
-                // share R-Y (even) and B-Y (odd), the standard Robot 36 reconstruction.
-                for (int x = 0; x < mode.Width; x++)
-                {
-                    var (r0, g0, b0) = SstvColor.YRyByToRgb(yPrev[x], ryPrev[x], byOdd[x]);
-                    img.SetPixel(x, line - 1, r0, g0, b0);
-                    var (r1, g1, b1) = SstvColor.YRyByToRgb(yRow![x], ryPrev[x], byOdd[x]);
-                    img.SetPixel(x, line, r1, g1, b1);
-                }
-            }
+            painter.FinishScan(scan);
         }
-        return img;
+        return painter.Image;
     }
 
     /// <summary>

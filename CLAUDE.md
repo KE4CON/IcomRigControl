@@ -474,8 +474,9 @@ Headline of every entry in the history, in its original order:
   `ITextMode` / `TextModes`: a new typed-text mode is added to `TextModes.All`, not given its own window). DominoEX + THOR IMPLEMENTED 2026-12-29 (PR #225; 29 tests; CivEngine Ifk*.cs; the window is now called
   "Text Modes", internal names still Olivia). Throb IMPLEMENTED 2026-12-29 (PR #226; 16 tests; CivEngine Throb*.cs). PSK250 + QPSK63/125/250 and a new PSK receiver
   IMPLEMENTED 2026-12-29 (PR #228; 31 tests; still its own PSK window, `PskProfile.All`). Slow Hell, Hell X5 / X9, FSK Hell 245 / 105 and
-  Hell 80 IMPLEMENTED 2026-12-29 (PR #229; 18 tests; `HellSetting.All`). Next: more SSTV
-  types, many signals at once; then the DM780 link. Starting HRD's five programs (Services `HrdPrograms`, buttons on the
+  Hell 80 IMPLEMENTED 2026-12-29 (PR #229; 18 tests; `HellSetting.All`). 18 SSTV modes (were 3) and a new
+  SSTV receiver IMPLEMENTED 2026-12-29 (PR #230; 47 tests; `SstvMode.All`). Next:
+  many signals at once; then the DM780 link. Starting HRD's five programs (Services `HrdPrograms`, buttons on the
   Companion Programs HRD card) IMPLEMENTED 2026-12-29 (PR #222; 5 tests): start only, no rotor control of our own.
 - CONSOLE LAYOUT (second main-window layout) — IMPLEMENTED 2026-12-20 (Jim asked for a station-console look
   like a screenshot of another program, "similar but our own, never a copy"; he chose to keep Classic as the
@@ -574,6 +575,8 @@ Each is stated in full in its BUILD_HISTORY.md entry; this list exists so none i
 - IC-705 frequency area (2026-12-29): that the IC-705 answers 26 01 (other VFO's mode) and 1B 00 / 1B 01 (tones) and
   replies 10 or 00 to 0F in simplex; the repeater line against the radio's own screen; that A/B pressed on the radio is
   seen as the two frequencies exchanging.
+- SSTV, all 18 modes (2026-12-29): real off-air pictures both ways, and the receiver's load on a Raspberry Pi. Checked only on a
+  computer; slowrx read our pictures, but no other program's pictures were fed to our receiver.
 - The six other Hell kinds (2026-12-29): real off-air signals. Checked only on a computer, against fldigi's own Hell code.
 - PSK31 to 250 and QPSK31 to 250: real off-air signals. Checked only on a computer, against fldigi's own PSK code.
 - HRD Logbook writes (2026-12-29): on a COPY of a real HRD 6.10 logbook, never the live one first: that HRD shows the added

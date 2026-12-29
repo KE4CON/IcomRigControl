@@ -3,11 +3,11 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="using:IcomRigControl.UI.ViewModels"
-        mc:Ignorable="d" d:DesignWidth="560" d:DesignHeight="560"
+        mc:Ignorable="d" d:DesignWidth="720" d:DesignHeight="600"
         x:Class="IcomRigControl.UI.Views.SstvTransmitWindow"
         x:DataType="vm:SstvTransmitViewModel"
         Title="SSTV Transmit"
-        Width="560" Height="560"
+        Width="720" Height="600"
         Background="{DynamicResource ThemeBg}">
 
     <Grid RowDefinitions="Auto,*,Auto,Auto" Margin="16">
@@ -15,8 +15,8 @@
         <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8" Margin="0,0,0,10">
             <TextBlock Text="Mode" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center"/>
             <ComboBox ItemsSource="{Binding Modes}" SelectedItem="{Binding SelectedMode}"
-                      Width="190" IsEnabled="{Binding !IsSending}"
-                      ToolTip.Tip="Which SSTV mode to send. Both stations must use the SAME mode. Martin M1 and Scottie S1 are the common HF color modes; Robot 36 is faster but lower resolution.">
+                      Width="290" IsEnabled="{Binding !IsSending}"
+                      ToolTip.Tip="Which SSTV mode to send. Both stations must use the SAME mode. Scottie S1 and Martin M1 are the common HF color modes. PD120 and the others with bigger pictures show more detail but take longer.">
                 <ComboBox.ItemTemplate>
                     <DataTemplate x:DataType="vm:SstvModeOption">
                         <TextBlock Text="{Binding DisplayName}"/>
@@ -55,6 +55,10 @@
                     </Style>
                 </Button.Styles>
             </Button>
+            <Button Content="Stop Sending" Command="{Binding StopSendingCommand}"
+                    IsEnabled="{Binding IsSending}"
+                    Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="14,6"
+                    ToolTip.Tip="Stops part way and lets the radio go back to receive."/>
         </StackPanel>
 
         <TextBlock Grid.Row="3" Text="{Binding Status}" Foreground="{DynamicResource ThemeSuccess}" FontSize="12"

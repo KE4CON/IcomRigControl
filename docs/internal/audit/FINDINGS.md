@@ -48,6 +48,31 @@ None yet.
 
 ## Sessions
 
+### 2026-12-29 — SSTV: 18 picture types and a new receiver, checked against slowrx
+
+Method: M2 (reference oracle). slowrx (GPL) was built as a separate command-line program and given our transmissions as sound,
+with made-up pictures, on a computer. Every timing is from the Dayton paper itself, compared with slowrx's own table and
+with the published source of pySSTV; the length of all 18 pictures matches the paper's printed times to 0.1 s.
+
+- ☑ slowrx recognized all 18 types from their headers and drew all of them. Test (our side): `SstvModesTests`.
+- ☑ FOUND: the old receiver (Martin M1, Scottie S1, Robot 36) found no picture at all at 8 dB of signal over noise, because it
+  measured frequency on unfiltered audio. FIXED: a new header search and picture reader. Closeness to the original picture (dB,
+  higher is better), noise in a 250 to 2850 Hz channel:
+
+  | Mode | 25 dB: old / new / slowrx | 8 dB: old / new / slowrx | 1 dB: old / new / slowrx |
+  | --- | --- | --- | --- |
+  | Martin M1 | 20.9 / 31.9 / 28.1 | none / 27.1 / 21.5 | none / 22.6 / 19.0 |
+  | Robot 36 | 18.9 / 22.3 / 20.8 | none / 21.0 / 16.2 | none / 18.2 / 15.3 |
+  | Scottie DX | - / 38.7 / 28.2 | - / 31.1 / 24.6 | - / 26.2 / 23.8 |
+  | PD120 | - / 26.8 / 21.3 | - / 24.0 / 13.8 | - / 20.9 / 15.8 |
+
+  The number also counts a picture shifted by a dot or two, which costs slowrx some of its score; the eye would forgive that.
+- ☑ Slant from a sender's clock 0.1 % off, and colors wrong from mistuning, are both corrected. Tests:
+  `SenderWithADifferentClock_DoesNotMakeThePictureSlant`, `MistunedSignal_StillHasTheRightColors`.
+- ☑ The last line of a live picture is now read when all of it has arrived; before, up to 2 % of it could be missing.
+- ☐ Not done: a second sender. Pictures made by another program were not fed to our receiver, only our own.
+- ☐ Not covered: any radio, any real signal, fading paths, each platform's sound device, the load on a Raspberry Pi.
+
 ### 2026-12-29 — Seven kinds of Hell, checked against fldigi
 
 Method: M2 (reference oracle). fldigi's own Hell source was built as a separate command-line program and used as the other

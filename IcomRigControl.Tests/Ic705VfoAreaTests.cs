@@ -213,4 +213,16 @@ public class Ic705VfoAreaTests
                                   "OtherVfoBandLabel", "OtherVfoModeLabel", "OtherVfoRememberedLine", "ShowIc705VfoDetails" })
             Assert.Contains("{Binding " + b, xaml);
     }
+
+    // Jim, 2026-12-29: "could you make the waterfall just a tad bit taller". The scope row keeps at
+    // least 230 px and the knob sections scroll inside 270 px instead of pushing it down to 170.
+    [Fact]
+    public void ConsoleWaterfall_KeepsItsTallerShare()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "IcomRigControl.slnx"))) dir = dir.Parent;
+        string xaml = File.ReadAllText(Path.Combine(dir!.FullName, "IcomRigControl.UI", "Views", "ConsolePanelView.axaml"));
+        Assert.Contains("<RowDefinition Height=\"*\" MinHeight=\"230\"/>", xaml);
+        Assert.Contains("<ScrollViewer Grid.Row=\"4\" Margin=\"0,8,0,0\" MaxHeight=\"270\"", xaml);
+    }
 }

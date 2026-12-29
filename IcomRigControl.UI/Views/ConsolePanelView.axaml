@@ -235,7 +235,7 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*" MinHeight="170"/>
+            <RowDefinition Height="*" MinHeight="230"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
@@ -653,7 +653,7 @@
              Each section keeps its controls next to the picture or meter that shows what they do.
              Which control goes in which section is decided in one table, Services ControlSections;
              the controls are the same view-models the Classic drawer shows. -->
-        <ScrollViewer Grid.Row="4" Margin="0,8,0,0" MaxHeight="330" IsVisible="{Binding ConsoleControlsExpanded}"
+        <ScrollViewer Grid.Row="4" Margin="0,8,0,0" MaxHeight="270" IsVisible="{Binding ConsoleControlsExpanded}"
                       VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
             <WrapPanel Orientation="Horizontal">
 

@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -25,12 +26,16 @@ public partial class FeldHellTransmitViewModel : ViewModelBase
     private readonly IAudioPlayer _audioPlayer;
     private readonly AudioTransmitter _transmitter;
 
+    private CancellationTokenSource? _sending;
+
+    public HellSetting[] Kinds => HellSetting.All;
+    [ObservableProperty] private HellSetting _selectedKind;
     [ObservableProperty] private string _sendText = "";
     [ObservableProperty] private string _sentLog = "";
     [ObservableProperty] private double _centerHz = 1500;
     [ObservableProperty] private bool _isSending;
     [ObservableProperty] private string _status =
-        "Set the radio to USB. Feld-Hell paints text as a dot picture, so there are no speeds to match — just send. Keep your drive low (ALC barely moving); Feld-Hell is unforgiving of over-driving.";
+        "Set the radio to USB and pick the Kind the other station uses; Feld-Hell is the usual one. Keep your drive low (ALC barely moving); Hell is unforgiving of over-driving.";
 
     public FeldHellTransmitViewModel(SettingsService settingsService, Transceiver transceiver, IAudioPlayer audioPlayer)
     {
@@ -38,7 +43,9 @@ public partial class FeldHellTransmitViewModel : ViewModelBase
         _transceiver = transceiver;
         _audioPlayer = audioPlayer;
         _transmitter = new AudioTransmitter(transceiver, audioPlayer);
-        _centerHz = settingsService.Load().FeldHellCenterHz;
+        var settings = settingsService.Load();
+        _centerHz = settings.FeldHellCenterHz;
+        _selectedKind = HellSetting.Find(settings.HellKind);
     }
 
     /// Open the shared auto-drive / ALC calibration window.
@@ -60,17 +67,21 @@ public partial class FeldHellTransmitViewModel : ViewModelBase
         {
             var settings = _settingsService.Load();
             settings.FeldHellCenterHz = CenterHz;
+            settings.HellKind = SelectedKind.Name;
             _settingsService.Save(settings);
 
             string? device = AudioDevices.RadioAudioDevice(settings, settings.AudioOutputDeviceName);
             _transmitter.Gain = settings.TxDriveGain; // apply the auto-drive/ALC calibration
 
-            var mod = new FeldHellModulator(new FeldHellProfile(CenterHz));
+            var mod = new FeldHellModulator(new FeldHellProfile(CenterHz, SelectedKind));
             float[] audio = mod.Modulate(text, 44100);
             IsSending = true;
-            Status = "Transmitting Feld-Hell…";
-            bool sent = await _transmitter.TransmitAsync(audio, 44100, device);
-            if (sent)
+            Status = $"Transmitting {SelectedKind}, about {Math.Ceiling(audio.Length / 44100.0):0} seconds…";
+            using var sending = new CancellationTokenSource();
+            _sending = sending;
+            bool sent = await _transmitter.TransmitAsync(audio, 44100, device, stop: sending.Token);
+            if (sending.IsCancellationRequested) Status = "Stopped part way. Your text is still in the box.";
+            else if (sent)
             {
                 string combined = SentLog + ">> " + text + "\n";
                 if (combined.Length > MaxTextLength) combined = combined[^MaxTextLength..];
@@ -89,9 +100,14 @@ public partial class FeldHellTransmitViewModel : ViewModelBase
         }
         finally
         {
+            _sending = null;
             IsSending = false;
         }
     }
+
+    /// Ends a transmission early and unkeys the radio. Slow Hell can take minutes, so this matters.
+    [RelayCommand]
+    private void StopSending() => _sending?.Cancel();
 
     [RelayCommand]
     private void Clear() => SentLog = "";

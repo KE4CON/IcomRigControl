@@ -208,6 +208,7 @@
     {
       "p": "What is interop-critical is therefore only the timing and geometry, not the glyph shapes. `FeldHellProfile` grounds those on fldigi: 17.5 columns per second, 14 rows per column, so 245 pixels per second (the Feld-Hell '245 baud'), with ~4 ms raised-cosine pixel edges. The font in `FeldHellFont` is fldigi's Feld7x7-14.cxx table transcribed verbatim and 'mechanically diffed against source,' but the comment is careful that the shapes are a sender's choice, not a wire constant: the receiver draws whatever pixels arrive. The AGC is a decaying peak over a slow floor, so a long run of 'on' or 'off' pixels cannot permanently re-bias the threshold."
     },
+    {"p": "`HellSetting` lists the seven kinds: speed, the distance between the two tones (0 for the on-and-off kinds) and whether the dots have soft edges, all from fldigi's `feld.cxx`. The two-tone kinds have their own reader, `HellShiftReader`, which turns the speed at which the phase moves in each pixel into ink. `FeldHellReceiver` hands its audio over when the kind has two tones, so the service and the window do not need to know."},
     {
       "h1": "SSTV: VIS Auto-Detect and Per-Line Snapping"
     },

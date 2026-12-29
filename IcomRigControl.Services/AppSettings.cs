@@ -290,6 +290,8 @@ public class AppSettings
     // Feld-Hell transmit: the audio tone (Hz) the on-off-keyed carrier sits on. 1500 Hz is
     // fldigi's default Feld-Hell pitch; both stations just need to be roughly on the same tone.
     public double FeldHellCenterHz { get; set; } = 1500;
+    // Which kind of Hell both windows use: a name from HellSetting.All.
+    public string HellKind { get; set; } = "Feld-Hell";
 
     // SSTV transmit: which mode to send (the SstvModeId name — "MartinM1", "ScottieS1",
     // "Robot36"). Martin M1 is the most common HF color mode, so it's the default.

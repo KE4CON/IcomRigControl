@@ -178,7 +178,7 @@ The real radio is the final word.
 - [ ] **Throb RX and TX** — same window, with fldigi on the other end in Throb2 and then ThrobX2: text both ways, and receive with the signal 10 Hz off tune. ✎
 - [ ] **Olivia / Contestia TX** — Send is read by fldigi on another radio; the time shown matches; Stop Sending unkeys the radio within about a second; TX Inhibit refuses. Use low power. ✎
 - [ ] **MT63 TX / RX** — MT63 Transmit sends; MT63 Receive locks + copies (bandwidth + interleave must match). ✎
-- [ ] **Feld-Hell TX / RX** — Transmit paints text; Receive shows the scrolling raster.
+- [ ] **Feld-Hell TX / RX** — Transmit paints text; Receive shows the scrolling raster. Try each Kind both ways with another station or fldigi; Stop Sending unkeys within about a second (try it on Slow Hell); Hell X5 / X9 fill a page of five lines.
 - [ ] **SSTV TX / RX** — send a picture (Martin/Scottie/Robot); SSTV Receive auto-detects the mode and paints the image; Save… writes a PNG. ✎
 - [ ] **WSPR TX** — WSPR Transmit beacons on the even-minute boundary with your call/grid/power. ✎
 - [ ] **WSPR RX** — WSPR Receive decodes spots on the even-minute window; rows show call/grid/power/SNR; Map opens the grid. Cross-check against wsprnet.org. ✎

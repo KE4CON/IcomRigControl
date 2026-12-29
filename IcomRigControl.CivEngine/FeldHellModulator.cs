@@ -70,6 +70,8 @@ public sealed class FeldHellModulator
     /// Renders a 0/1 pixel stream to OOK audio at the given sample rate.
     public float[] ModulatePixels(int[] pixels, int sampleRate, double amplitude = 0.6)
     {
+        if (_profile.Setting.ShiftHz > 0) return ShiftedPixels(pixels, sampleRate, amplitude);
+
         double spp = _profile.SamplesPerPixel(sampleRate);
         int rampLen = Math.Min((int)Math.Round(FeldHellProfile.EdgeRiseSec * sampleRate),
                                (int)Math.Round(spp));
@@ -104,11 +106,13 @@ public sealed class FeldHellModulator
 
             for (int s = start; s < end; s++)
             {
-                int li = s - start;
-                double amp = shape switch
+                int li = s - start, fall = li - Math.Max(0, end - start - rampLen);
+                double amp = !_profile.Setting.SoftEdges ? cur : shape switch
                 {
                     1 => li < rampLen ? onShape[li] : 1.0,
-                    2 => li < rampLen ? offShape[li] : 0.0,
+                    // Falls at the end of the dot. fldigi falls at its start, which is the same thing
+                    // at Feld-Hell's speed but cuts most of the dot away in Slow Hell.
+                    2 => fall < 0 ? 1.0 : offShape[fall],
                     _ => cur,
                 };
                 audio[s] = (float)(amp * Math.Sin(phase));
@@ -119,6 +123,21 @@ public sealed class FeldHellModulator
 
         // Scale to the requested peak (envelope already <= 1).
         for (int s = 0; s < total; s++) audio[s] = (float)(audio[s] * amplitude);
+        return audio;
+    }
+
+    /// The two-tone kinds: a steady signal, the lower tone for a dot and the upper one for a gap, with
+    /// the phase running on through each change.
+    private float[] ShiftedPixels(int[] pixels, int sampleRate, double amplitude)
+    {
+        double spp = _profile.SamplesPerPixel(sampleRate), half = _profile.Setting.ShiftHz / 2, phase = 0;
+        var audio = new float[(int)Math.Round(pixels.Length * spp)];
+        for (int s = 0; s < audio.Length; s++)
+        {
+            int pixel = pixels[Math.Min((int)(s / spp), pixels.Length - 1)];
+            audio[s] = (float)(amplitude * Math.Sin(phase));
+            phase = (phase + 2 * Math.PI * (_profile.CenterHz + (pixel == 1 ? -half : half)) / sampleRate) % (2 * Math.PI);
+        }
         return audio;
     }
 

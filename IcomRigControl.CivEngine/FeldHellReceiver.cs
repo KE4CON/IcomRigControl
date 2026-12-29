@@ -27,6 +27,7 @@ public sealed class FeldHellReceiver
     private readonly double _w, _cw, _sw;
 
     private readonly List<float> _buf = new();
+    private readonly HellShiftReader? _shift; // for the two-tone kinds
     private double _pixelPos;   // stream-absolute sample index of the next pixel slot's start
     private long _absBase;      // total samples trimmed off the front of _buf (stream-absolute origin)
 
@@ -44,6 +45,7 @@ public sealed class FeldHellReceiver
         _profile = profile;
         _sampleRate = sampleRate;
         _spp = profile.SamplesPerPixel(sampleRate);
+        if (profile.Setting.ShiftHz > 0) _shift = new HellShiftReader(profile, sampleRate);
         _w = 2.0 * Math.PI * profile.CenterHz / sampleRate;
         _cw = Math.Cos(_w);
         _sw = Math.Sin(_w);
@@ -58,7 +60,7 @@ public sealed class FeldHellReceiver
     public double CenterHz => _profile.CenterHz;
 
     /// True once a tone clearly above the noise floor has been seen (useful as a "signal present" hint).
-    public bool SignalPresent => _agcPrimed && _agcPeak > 4.0 * Math.Max(_agcFloor, 1e-6);
+    public bool SignalPresent => _shift is not null ? _shift.SignalPresent : _agcPrimed && _agcPeak > 4.0 * Math.Max(_agcFloor, 1e-6);
 
     /// <summary>
     /// Appends captured audio and returns the AGC-normalized intensities (0..1, one per 1/245 s
@@ -68,6 +70,7 @@ public sealed class FeldHellReceiver
     /// </summary>
     public IReadOnlyList<double> Feed(float[] audio)
     {
+        if (_shift is not null) return _shift.Feed(audio);
         var outPixels = new List<double>();
         if (audio.Length > 0) _buf.AddRange(audio);
 

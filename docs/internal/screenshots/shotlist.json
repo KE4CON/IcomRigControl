@@ -77,7 +77,7 @@
    "guide": "digital-modes-guide",
    "file": "images/07-feldhell-transmit-window.png",
    "used_by": "07-feldhell.json",
-   "shows": "The Feld-Hell Transmit window: the single Tone (Hz) box, the sent-text log, and the type-to-transmit box with Send.",
+   "shows": "The Feld-Hell Transmit window: the Kind picker, the Tone (Hz) box, the sent-text log, and the type-to-transmit box with Send and Stop Sending.",
    "kind": "AUTO",
    "source": "FeldHellTransmit.png"
   },
@@ -85,7 +85,7 @@
    "guide": "digital-modes-guide",
    "file": "images/07-feldhell-receive-window.png",
    "used_by": "07-feldhell.json",
-   "shows": "The Feld-Hell Receive window: the Start / Stop / Clear buttons, the Center (Hz) box, the 'Signal present' hint, and the light strip where the dot-raster text scrolls by.",
+   "shows": "The Feld-Hell Receive window: the Start / Stop / Clear buttons, the Kind picker, the Center (Hz) box, the 'Signal present' hint, and the light strip where the dot-raster text scrolls by.",
    "kind": "AUTO",
    "source": "FeldHellReceive.png"
   },
@@ -525,7 +525,7 @@
    "guide": "user-manual",
    "file": "images/4080-feldhell_01.png",
    "used_by": "4080-feldhell.json",
-   "shows": "The Feld-Hell Transmit window: the Tone (Hz) box, the Clear and Calibrate Drive buttons, the echoed sent-text panel, the type box with the Send button, and the green status line.",
+   "shows": "The Feld-Hell Transmit window: the Kind picker, the Tone (Hz) box, the Clear and Calibrate Drive buttons, the echoed sent-text panel, the type box with the Send and Stop Sending buttons, and the green status line.",
    "kind": "AUTO",
    "source": "FeldHellTransmit.png"
   },
@@ -533,7 +533,7 @@
    "guide": "user-manual",
    "file": "images/4080-feldhell_02.png",
    "used_by": "4080-feldhell.json",
-   "shows": "The Feld-Hell Receive window: the Start, Stop, and Clear buttons, the Center (Hz) box, the green \"Signal present / No signal\" hint, and the light strip where the dot-raster text scrolls.",
+   "shows": "The Feld-Hell Receive window: the Start, Stop, and Clear buttons, the Kind picker, the Center (Hz) box, the green \"Signal present / No signal\" hint, and the light strip where the dot-raster text scrolls.",
    "kind": "AUTO",
    "source": "FeldHellReceive.png"
   },

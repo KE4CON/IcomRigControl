@@ -48,6 +48,19 @@ None yet.
 
 ## Sessions
 
+### 2026-12-29 — Seven kinds of Hell, checked against fldigi
+
+Method: M2 (reference oracle). fldigi's own Hell source was built as a separate command-line program and used as the other
+station, on a computer, with made-up text; the received pictures were compared by eye.
+
+- ☑ Each program paints readable letters from the other in all seven kinds, with and without noise. In noise our picture was at
+  least as clear as fldigi's in every kind, and much clearer in the three two-tone kinds.
+- ☑ Speeds, tone distances and which tone is a dot are fldigi's. Test: `HellKindsTests`.
+- ☑ fldigi cuts most of the last dot of each stroke away in Slow Hell, because its 4 ms fall starts with the dot. Ours falls at
+  the end, so the letters are full height on both programs.
+- ☐ The green Signal present hint in the four on-and-off kinds can also light on plain noise (as it did before).
+- ☐ Not covered: any radio, any real signal, fading paths, each platform's sound device, reversed sideband.
+
 ### 2026-12-29 — PSK31 to PSK250 and QPSK31 to QPSK250, checked against fldigi
 
 Method: M2 (reference oracle). A separate command-line program was made from fldigi's own filters, Viterbi decoder, Varicode

@@ -1507,3 +1507,7 @@ status panel; "Compose form" opens Pat's web GUI in the built-in browser pane); 
   released when there is no signal; squelch with separate open and close levels from 10 minutes of noise). It replaces the
   one-symbol and short boxcar filters of the 2026-12-04 entries. `PskProfile.All` / `Find` / `Name` feed the window. NOT BUILT:
   PSK500 / 1000, the PSK-R modes, multi-carrier PSK, reversed-sideband QPSK, reading many signals at once.
+- Slow Hell, Hell X5 / X9, FSK Hell 245 / 105, Hell 80 — IMPLEMENTED 2026-12-29. GROUNDING: fldigi feld.cxx. ENGINE:
+  `HellSetting` (table of kinds) on `FeldHellProfile`; `HellShiftReader` for the two-tone kinds (Hann filter two pixels long,
+  loudness-weighted phase speed per pixel). WINDOWS: Kind picker in both, Stop Sending, a page of five lines for the two fast
+  kinds. AppSettings.HellKind. NOT BUILT: other fonts, wider letters, a reversed-sideband switch.

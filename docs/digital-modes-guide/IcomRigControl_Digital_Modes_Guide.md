@@ -52,7 +52,7 @@ Each digital mode has its own window, and all of them (except FT8) open from the
 | **PSK31 Decode** | PSK31 to PSK250 / QPSK31 to QPSK250 | Yes | Yes (keyboard) | PSK family |
 | **Text Modes** | Olivia, Contestia, MFSK, DominoEX, THOR and Throb | Yes | Yes (keyboard) | MT63 (last section) |
 | **MT63 Transmit** / **MT63 Receive** | MT63 | Yes | Yes (keyboard) | MT63 |
-| **Feld-Hell Transmit** / **Feld-Hell Receive** | Feld-Hell | Yes (as a picture) | Yes (keyboard) | Feld-Hell |
+| **Feld-Hell Transmit** / **Feld-Hell Receive** | Feld-Hell and six relatives | Yes (as a picture) | Yes (keyboard) | Feld-Hell |
 | **SSTV Transmit** / **SSTV Receive** | SSTV (pictures) | Yes (auto-detects mode) | Yes (an image) | SSTV |
 | **Rig Server** (REMOTE menu) | FT8 / FT4 / other data modes | In WSJT-X | In WSJT-X | FT8 via the rig server |
 | **WSPR Transmit** / **WSPR Receive** | WSPR (propagation beacon) | Yes | Yes (beacon) | WSPR |
@@ -781,16 +781,33 @@ The whole thing runs at a steady **245 dots per second**, which works out to abo
 
 Feld-Hell occupies a different niche from every other mode in this guide, and it helps to know when it shines. Because a human eye reads the painted letters rather than a machine decoding exact symbols, Feld-Hell degrades *gracefully*: as the signal weakens, the dots get fainter and the letters a little ragged, but they stay readable long after a 'cleverer' mode would have collapsed into gibberish. There's no decoder to fool, so there's no sudden cliff where copy drops to zero — it just fades, like old handwriting.
 
-That gives Feld-Hell three real strengths. First, it's **forgiving of tuning and settings** — nothing to match, no shift or speed or interleave, just roughly the right frequency and pitch. Second, it's **narrow and polite**, about as wide as a CW signal, so it fits into a tight spot without bothering the neighbors. Third, it's **fun and historic** — a living link to the 1920s that still works beautifully on the modern bands. The trade-off is speed: at about 2.5 characters per second it's slow, so it's a mode for a relaxed, savored contact rather than for passing volumes of traffic. If you want a charming, rugged, low-key QSO, Feld-Hell is a lovely choice.
+That gives Feld-Hell three real strengths. First, it's **forgiving of tuning and settings** — pick the kind, which is nearly always plain Feld-Hell, and get roughly the right frequency and pitch. Second, it's **narrow and polite**, about as wide as a CW signal, so it fits into a tight spot without bothering the neighbors. Third, it's **fun and historic** — a living link to the 1920s that still works beautifully on the modern bands. The trade-off is speed: at about 2.5 characters per second it's slow, so it's a mode for a relaxed, savored contact rather than for passing volumes of traffic. If you want a charming, rugged, low-key QSO, Feld-Hell is a lovely choice.
 
 > **A mode with a following.** — Feld-Hell has a small, enthusiastic community (there's even a long-running Feld-Hell club). Activity clusters around a few known frequencies and the occasional on-air gathering, so the best way to make a Feld-Hell contact is to show up on one of those frequencies — see the operating example below — rather than to expect random callers across the band.
 
 
+## The Seven Kinds of Hell
+
+Both windows have a **Kind** picker. The other six paint the same letters at another speed or in another way.
+
+| Kind | Letters a second | How a dot is sent | When to use it |
+| --- | --- | --- | --- |
+| Feld-Hell | 2.5 | One tone, on and off | The usual one. Use this when unsure. |
+| Slow Hell | 0.3 | One tone, on and off | Eight times slower and very narrow, for very weak signals. A short call takes a minute or more. |
+| Hell X5 | 12.5 | One tone, on and off | Five times faster and wider. Strong signals only. |
+| Hell X9 | 22.5 | One tone, on and off | Nine times faster, over 2 kHz wide. Strong signals only. |
+| FSK Hell 245 | 2.5 | Two tones, 122.5 Hz apart | Steady signal, so it holds up better in noise and fading than Feld-Hell. |
+| FSK Hell 105 | 2.5 | Two tones, 55 Hz apart | The same with a narrower signal. |
+| Hell 80 | 5 | Two tones, 300 Hz apart | Twice as fast as Feld-Hell. |
+
+> **Both stations must use the same kind.** — Both stations must use the same **Kind**; with a different one the strip shows only grey or slanted marks. In the two-tone kinds a dot is the lower tone and a gap is the upper one, so the radio must be on **USB**; on LSB the letters come out white on black.
+
+
 ## Opening the Feld-Hell Transmit Window
 
-In the menu bar, open the **DECODE & KEYER** menu and choose **Feld-Hell Transmit**. A non-modal window titled **Feld-Hell Transmit** opens, so the main dashboard — meters, the transmit indicator, the PTT controls, and the red TX-Inhibit banner if it's on — stays visible beside it. The window is simple: a **Tone** box (in **Hz**), a **Clear** button, a sent-text log, a **'Type to transmit (Feld-Hell)'** box with a **Send** button, and a status line. There's no decode area, because this window only transmits.
+In the menu bar, open the **DECODE & KEYER** menu and choose **Feld-Hell Transmit**. A non-modal window titled **Feld-Hell Transmit** opens, so the main dashboard — meters, the transmit indicator, the PTT controls, and the red TX-Inhibit banner if it's on — stays visible beside it. The window is simple: a **Kind** picker, a **Tone** box (in **Hz**), a **Clear** button, a sent-text log, a **'Type to transmit (Feld-Hell)'** box with **Send** and **Stop Sending** buttons, and a status line. There's no decode area, because this window only transmits.
 
-![The Feld-Hell Transmit window: the single Tone (Hz) box, the sent-text log, and the type-to-transmit box with Send.](images/07-feldhell-transmit-window.png)
+![The Feld-Hell Transmit window: the Kind picker, the Tone (Hz) box, the sent-text log, and the type-to-transmit box with Send and Stop Sending.](images/07-feldhell-transmit-window.png)
 
 
 ## Transmitting
@@ -798,24 +815,26 @@ In the menu bar, open the **DECODE & KEYER** menu and choose **Feld-Hell Transmi
 1. Put the radio in **USB** (Upper Sideband). Feld-Hell is operated on USB on every band. Tune so your signal lands in a clear spot — it's narrow, so it fits where CW does.
 2. Check the **Tone** box. This is the audio pitch, in Hz, the dots are keyed on. The default **1500 Hz** is the usual Feld-Hell tone. The value is saved as your default.
 3. Type your text in the box at the bottom of the window.
-4. Click **Send**. IcomRigControl keys the radio, paints your text as Feld-Hell tones, and unkeys automatically. The status line reads 'Transmitting Feld-Hell…' and the sent text is echoed into the log prefixed with '>>' so you have a record of what went out.
+4. Click **Send**. IcomRigControl keys the radio, paints your text as Feld-Hell tones, and unkeys automatically. The status line shows the kind and about how many seconds it will take, and the sent text is echoed into the log prefixed with '>>' so you have a record of what went out.
 
 
 ## The Tone Setting and Why Tuning Is Forgiving
 
-The **Tone** box sets the audio pitch (default 1500 Hz) that your dots are keyed on. Here's the nice part: because a *human* reads the painted picture rather than a machine decoding exact tones, the other station only needs to be **roughly** on the same pitch — there's no precise tuning to get wrong, and there are no speeds or shifts to match the way RTTY, PSK, and MT63 demand. You just set a sensible tone (1500 is fine), tell your contact roughly where you are, and send. This forgiving nature is part of what makes Feld-Hell so pleasant and robust.
+The **Tone** box sets the audio pitch (default 1500 Hz) that your dots are keyed on. Here's the nice part: because a *human* reads the painted picture rather than a machine decoding exact tones, the other station only needs to be **roughly** on the same pitch — there's no precise tuning to get wrong, and as long as you both use the same Kind there is nothing else to match. You just set a sensible tone (1500 is fine), tell your contact roughly where you are, and send. This forgiving nature is part of what makes Feld-Hell so pleasant and robust.
 
-> **Nothing to match — that's the appeal.** — Unlike MT63 (bandwidth + interleave) or RTTY (shift + baud) or PSK (mode), Feld-Hell has **nothing** the two stations must agree on except roughly which frequency and pitch. There's no setting mismatch that can make it 'not decode,' because there's no decoder — only a picture and a pair of eyes.
+> **Little to match — that's the appeal.** — Unlike MT63 (bandwidth + interleave) or RTTY (shift + baud) or PSK (mode), in Hell the two stations agree only on the **Kind**, and roughly on the frequency and pitch. There's no decoder to get wrong — only a picture and a pair of eyes.
 
 
 ## The Feld-Hell Controls Reference
 
 | Control | What it means |
 | --- | --- |
+| **Kind** | Which of the seven kinds of Hell to send. Remembered. |
 | **Tone (Hz)** | The audio pitch the dots are keyed on. Default 1500 Hz. Locked while sending. Saved as your default. |
 | **Clear** | Empties the sent-text log. |
 | **Type to transmit** box | Where you type the text to paint and send. |
 | **Send** | Keys the radio, paints your text as Feld-Hell tones, and unkeys. Echoes the text with '>>'. Obeys Receive-Only and the SWR guard. |
+| **Stop Sending** | Stops part way and returns the radio to receive. Your text stays in the box. |
 | **Status line** | Plain-language state — 'Transmitting Feld-Hell…' while sending, or why transmit was refused. |
 
 
@@ -826,7 +845,7 @@ Feld-Hell has a small, friendly following, and operators gather around known 'wa
 1. Set the radio to **USB**, tune to a clear spot near **14.063 MHz**, and confirm your drive is low (ALC barely moving) and **Receive-Only** is off.
 2. Open **Feld-Hell Transmit** and leave the **Tone** at **1500 Hz**.
 3. In the type box, enter your call: `CQ CQ CQ DE KE4CON KE4CON KE4CON FELD HELL K` and click **Send**.
-4. The status reads 'Transmitting Feld-Hell…' and the log shows `>> CQ CQ CQ DE KE4CON KE4CON KE4CON FELD HELL K`. The radio keys and chirps out your dots; at any station watching this frequency, your call paints across their screen as neat dotted letters.
+4. The status reads 'Transmitting Feld-Hell, about N seconds…' and the log shows `>> CQ CQ CQ DE KE4CON KE4CON KE4CON FELD HELL K`. The radio keys and chirps out your dots; at any station watching this frequency, your call paints across their screen as neat dotted letters.
 5. A station answering would paint their call back to you: you'd see `KE4CON DE K9HELL …` paint across your own **Feld-Hell Receive** window. You'd then exchange names, a signal report ('your print is solid' / 'print is faint but readable'), and QTH — all typed and Sent the same way.
 6. To sign off you'd type `K9HELL DE KE4CON TNX FB QSO 73 SK` and click **Send**. Click **Clear** to tidy the log afterward.
 
@@ -837,7 +856,7 @@ Feld-Hell has a small, friendly following, and operators gather around known 'wa
 
 - **Receive is a picture you read by eye.** Feld-Hell Receive paints the incoming dots onto a scrolling strip — there is no decoded-text box and no Save, because Feld-Hell is a picture, not data. It shows one signal at a time (tune the one you want onto the Center pitch).
 - **Send is whole-buffer.** Clicking Send transmits the text you've typed as one over; it is not yet a live 'type while transmitting' terminal.
-- **It's slow.** About 2.5 characters per second — deliberately. Keep overs short and to the point; Feld-Hell is for savoring a contact, not for rapid traffic.
+- **It's slow.** Feld-Hell sends about 2.5 characters per second — deliberately. Keep overs short and to the point; Feld-Hell is for savoring a contact, not for rapid traffic.
 - **Keep the drive low.** Feld-Hell's clean, narrow signal depends on low, undistorted drive; over-driving it smears the dots and makes the text hard to read at the far end.
 
 
@@ -867,14 +886,15 @@ Remember that Feld-Hell is a **picture** mode: the program doesn't turn the sign
 | **Start** | Begins listening to the radio's receive audio and painting the strip. |
 | **Stop** | Stops listening. Whatever is already on the strip stays visible. |
 | **Clear** | Wipes the strip clean so you can start a fresh line. |
+| **Kind** | Which of the seven kinds of Hell to read. It must match the sender. Locked while receiving, and remembered. |
 | **Center (Hz)** | The audio pitch the Feld-Hell tone sits on — 300 to 3000 Hz, 1500 Hz by default. Tune the radio so the signal lands here. Saved as your default, and locked while receiving. |
 | **Signal present / No signal** | A hint that a clear tone is being heard. It is not a 'lock' — Feld-Hell has nothing to lock onto — just a sign that something is coming in. |
-| The strip (light panel) | The scrolling dot-picture of the incoming text. Newest dots arrive on the right and scroll left, like a ticker tape. Read the letters off it by eye. |
+| The strip (light panel) | The scrolling dot-picture of the incoming text. Newest dots arrive on the right and scroll left, like a ticker tape. Hell X5 and Hell X9 fill a line in two to four seconds, too fast to read as it scrolls. For those two the strip becomes a page of five lines that fills from the top like writing, and moves up a line when it is full. Read the letters by eye. |
 | **Status line** | Plain-language state — listening, stopped, or any problem starting up. |
 
 > **You read it by eye — and there's no Save.** — Feld-Hell deliberately has no decoded-text box and no **Save** on receive, because the program never turns the picture into letters — that's your job, and it's the whole point of a 'fuzzy' mode: your brain reads letters even when noise has smudged some dots. If you want to keep what you saw, use your operating system's screenshot feature (on Windows, **Windows key + Shift + S**). One signal at a time: the strip paints whatever tone sits on the Center frequency, so if several signals are close, tune the one you want onto Center.
 
-![The Feld-Hell Receive window: the Start / Stop / Clear buttons, the Center (Hz) box, the 'Signal present' hint, and the light strip where the dot-raster text scrolls by.](images/07-feldhell-receive-window.png)
+![The Feld-Hell Receive window: the Start / Stop / Clear buttons, the Kind picker, the Center (Hz) box, the 'Signal present' hint, and the light strip where the dot-raster text scrolls by.](images/07-feldhell-receive-window.png)
 
 Next comes the one mode in this guide that sends a picture instead of text: SSTV.
 
@@ -1473,7 +1493,7 @@ If a problem isn't here, check the specific mode's chapter — each ends with it
 | **MFSK** | Multiple Frequency Shift Keying: a text mode that sends one of 8, 16 or 32 tones at a time with error correction. The number in the name, such as MFSK16, goes up with speed and width. |
 | **Olivia / Contestia** | Slow, very rugged text modes that send one tone at a time with heavy error correction. Named by tones and width, such as 8/500. Contestia is twice as fast and prints only capitals. |
 | **MT63** | A rugged text mode spread across 63–64 tones with heavy error correction; keeps copying through noise and fading. Comes in 500/1000/2000 Hz widths. |
-| **Feld-Hell / Hellschreiber** | A 1920s mode that paints letters as dot pictures (7×7 grid) rather than sending data; read by the human eye off the screen. |
+| **Feld-Hell / Hellschreiber** | A 1920s mode that paints letters as dot pictures (7×7 grid) rather than sending data; read by the human eye off the screen. Its relatives are Slow Hell, Hell X5 and X9, FSK Hell 245 and 105, and Hell 80. |
 | **SSTV (Slow-Scan Television)** | Sending a still picture over a normal voice-width channel as audio tones, one scan line at a time. IcomRigControl both transmits and receives it (receive auto-detects the mode and paints the picture as it arrives). |
 | **Martin M1 / Scottie S1 / Robot 36** | The three SSTV modes IcomRigControl sends and receives. Martin M1 and Scottie S1 are the common full-color HF modes (~2 minutes a picture); Robot 36 is faster (~36 seconds) with softer color. Both stations must use the same one (on receive the mode is auto-detected from the signal). |
 | **Throb** | A very slow, very narrow text mode. Each character is one or two tones that swell and fade together. ThrobX is a later version with more punctuation. |

@@ -102,6 +102,14 @@ public partial class SstvReceiveViewModel : ViewModelBase, IAsyncDisposable
         Progress = $"{p.LinesDecoded} / {p.TotalLines} lines ({pct}%)";
     });
 
+    /// Shows a picture being received, for the guide pictures.
+    internal void SeedDemo(SstvProgress p)
+    {
+        IsReceiving = true;
+        OnVisDetected(this, p.Mode);
+        OnImageProgress(this, p);
+    }
+
     private void OnImageComplete(object? sender, SstvProgress p) => Dispatcher.UIThread.Post(() =>
     {
         ShowImage(p);

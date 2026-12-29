@@ -93,7 +93,7 @@
    "guide": "digital-modes-guide",
    "file": "images/08-sstv-transmit-window.png",
    "used_by": "08-sstv.json",
-   "shows": "The SSTV Transmit window: the Mode dropdown, Choose Image… and Calibrate Drive… buttons, the central image preview, the Send Image button, and the status line.",
+   "shows": "The SSTV Transmit window: the Mode dropdown, Choose Image… and Calibrate Drive… buttons, the central image preview, the Send Image and Stop Sending buttons, and the status line.",
    "kind": "AUTO",
    "source": "SstvTransmit.png"
   },
@@ -549,7 +549,7 @@
    "guide": "user-manual",
    "file": "images/4090-sstv_01.png",
    "used_by": "4090-sstv.json",
-   "shows": "The SSTV Transmit window: the Mode drop-down, the Choose Image… and Calibrate Drive… buttons, the large preview area showing the letterboxed picture, the Send Image button, and the green status line at the bottom.",
+   "shows": "The SSTV Transmit window: the Mode drop-down, the Choose Image… and Calibrate Drive… buttons, the large preview area showing the letterboxed picture, the Send Image and Stop Sending buttons, and the green status line at the bottom.",
    "kind": "AUTO",
    "source": "SstvTransmit.png"
   },

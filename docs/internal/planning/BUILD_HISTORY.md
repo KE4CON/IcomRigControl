@@ -1511,3 +1511,11 @@ status panel; "Compose form" opens Pat's web GUI in the built-in browser pane); 
   `HellSetting` (table of kinds) on `FeldHellProfile`; `HellShiftReader` for the two-tone kinds (Hann filter two pixels long,
   loudness-weighted phase speed per pixel). WINDOWS: Kind picker in both, Stop Sending, a page of five lines for the two fast
   kinds. AppSettings.HellKind. NOT BUILT: other fonts, wider letters, a reversed-sideband switch.
+- SSTV: 15 more modes and a new receiver — IMPLEMENTED 2026-12-29 (replaces the receive engine of "W1 (c) SSTV RECEIVE").
+  GROUNDING: the Dayton 2000 paper (N7CXI) for every timing; Pasokon's exact values from its RS-232 clock. ENGINE:
+  `SstvMode.All` (one table; `RowsPerScan` 2 for PD, `ChromaAlternates` for Robot 36), `SstvPainter` (scans to rows),
+  `SstvBaseband` (shift + filter), `SstvVisDecoder` (whole-pattern search, needs only the second leader, reports the tuning error),
+  `SstvPictureReader` (line fit through all sync pulses = start + clock difference; signal to noise from the pulses' purity picks
+  the window length), `SstvToneTrack` (spectrum peak in a longer window for noisy signals). SstvFreq removed. The window
+  lengths were chosen by measuring against the original picture at 0 to 30 dB. NOT BUILT: SC2-120 (sources disagree), Martin M3 /
+  M4, Scottie 3 / 4, black-and-white Robot, joining a picture part way, FSK ID after the picture.

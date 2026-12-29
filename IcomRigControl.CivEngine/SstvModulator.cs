@@ -27,14 +27,14 @@ public static class SstvModulator
         var spans = new List<(double Hz, double Sec)>(mode.Lines * (mode.Width + 8) + 16);
         AppendVisHeader(spans, mode.VisCode);
 
-        int lines = Math.Min(mode.Lines, image.Height);
-        for (int line = 0; line < lines; line++)
-            foreach (var el in mode.Line(line))
+        int scans = Math.Min(mode.Lines, image.Height) / mode.RowsPerScan;
+        for (int scan = 0; scan < scans; scan++)
+            foreach (var el in mode.Line(scan))
             {
                 if (!el.IsScan) { spans.Add((el.Hz, el.Ms / 1000.0)); continue; }
                 double pixSec = (el.Ms / 1000.0) / mode.Width;
                 for (int x = 0; x < mode.Width; x++)
-                    spans.Add((SstvColor.FreqForByte(ChannelByte(image, mode, el.Channel, x, line)), pixSec));
+                    spans.Add((SstvColor.FreqForByte(ChannelByte(image, mode, el.Channel, x, scan * mode.RowsPerScan)), pixSec));
             }
 
         return Render(spans, sampleRate, amplitude);
@@ -48,25 +48,28 @@ public static class SstvModulator
             case SstvChannel.Red: return img.GetPixel(x, line).R;
             case SstvChannel.Green: return img.GetPixel(x, line).G;
             case SstvChannel.Blue: return img.GetPixel(x, line).B;
-            case SstvChannel.Y:
-            {
-                var (r, g, b) = img.GetPixel(x, line);
-                return SstvColor.RgbToYRyBy(r, g, b).Y;
-            }
+            case SstvChannel.Y: return YRyByAt(img, x, line).Y;
+            case SstvChannel.Y2: return YRyByAt(img, x, line + 1).Y;
             case SstvChannel.Ry:
-            {
-                // Even line carries R-Y averaged over this line and the next (the even/odd pair).
-                var a = img.GetPixel(x, line); var c = img.GetPixel(x, line + 1);
-                return (SstvColor.RgbToYRyBy(a.R, a.G, a.B).Ry + SstvColor.RgbToYRyBy(c.R, c.G, c.B).Ry) / 2.0;
-            }
+                // PD: averaged over the two rows of this scan. Robot 36: the even line carries R-Y
+                // averaged over itself and the next. Robot 72: this line's own.
+                return mode.RowsPerScan == 2 || mode.ChromaAlternates
+                    ? (YRyByAt(img, x, line).Ry + YRyByAt(img, x, line + 1).Ry) / 2.0
+                    : YRyByAt(img, x, line).Ry;
             case SstvChannel.By:
-            {
-                // Odd line carries B-Y averaged over the previous line and this one.
-                var a = img.GetPixel(x, line - 1); var c = img.GetPixel(x, line);
-                return (SstvColor.RgbToYRyBy(a.R, a.G, a.B).By + SstvColor.RgbToYRyBy(c.R, c.G, c.B).By) / 2.0;
-            }
+                if (mode.RowsPerScan == 2) return (YRyByAt(img, x, line).By + YRyByAt(img, x, line + 1).By) / 2.0;
+                // Robot 36: the odd line carries B-Y averaged over the previous line and itself.
+                return mode.ChromaAlternates
+                    ? (YRyByAt(img, x, line - 1).By + YRyByAt(img, x, line).By) / 2.0
+                    : YRyByAt(img, x, line).By;
             default: return 0;
         }
+    }
+
+    private static (double Y, double Ry, double By) YRyByAt(SstvImage img, int x, int row)
+    {
+        var (r, g, b) = img.GetPixel(x, row);
+        return SstvColor.RgbToYRyBy(r, g, b);
     }
 
     /// <summary>

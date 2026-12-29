@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Media.Imaging;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -13,8 +14,8 @@ namespace IcomRigControl.UI.ViewModels;
 /// <summary>
 /// SSTV (Slow-Scan Television) transmit window. Picks an image file, fits it to the chosen SSTV
 /// mode's frame, and sends it as audio through <see cref="AudioTransmitter"/> (so TX-inhibit and
-/// the SWR guard still gate keying). Receiving SSTV off the air is a later phase, so there is no
-/// decode area — just a mode picker, image picker + preview, and Send. All timing/color is
+/// the SWR guard still gate keying). Receiving has its own window; this one is just a mode picker,
+/// image picker + preview, Send and Stop Sending. All timing/color is
 /// grounded on the Dayton SSTV spec (see <see cref="SstvMode"/>). See CLAUDE.md SSTV.
 /// </summary>
 public partial class SstvTransmitViewModel : ViewModelBase
@@ -25,13 +26,14 @@ public partial class SstvTransmitViewModel : ViewModelBase
     private readonly AudioTransmitter _transmitter;
 
     private string? _imagePath;
+    private CancellationTokenSource? _sending;
 
     [ObservableProperty] private SstvModeOption _selectedMode;
     [ObservableProperty] private Bitmap? _preview;
     [ObservableProperty] private bool _hasImage;
     [ObservableProperty] private bool _isSending;
     [ObservableProperty] private string _status =
-        "Set the radio to USB. Pick an SSTV mode, choose an image, then Send. The whole image takes up to ~2 minutes to send — do not touch the dial while it transmits.";
+        "Set the radio to USB. Pick an SSTV mode, choose an image, then Send. The list shows how long each mode takes — do not touch the dial while it transmits.";
 
     /// <summary>The transmittable SSTV modes, wrapping <see cref="SstvMode"/> for the picker.</summary>
     public SstvModeOption[] Modes { get; } =
@@ -71,7 +73,7 @@ public partial class SstvTransmitViewModel : ViewModelBase
             Preview = SstvImageLoader.ToPreviewBitmap(img);
             _imagePath = path;
             HasImage = true;
-            Status = $"Loaded {System.IO.Path.GetFileName(path)} — ready to send as {SelectedMode.DisplayName}.";
+            Status = $"Loaded {System.IO.Path.GetFileName(path)} — ready to send as {SelectedMode.Mode.DisplayName}.";
         }
         catch (Exception ex)
         {
@@ -80,6 +82,14 @@ public partial class SstvTransmitViewModel : ViewModelBase
             Preview = null;
             Status = $"Could not load image: {ex.Message}";
         }
+    }
+
+    /// Shows a picture without a file, for the guide pictures. Send still asks for a real one.
+    internal void SeedDemo(SstvImage picture)
+    {
+        Preview = SstvImageLoader.ToPreviewBitmap(picture);
+        HasImage = true;
+        Status = $"Loaded sunset.jpg — ready to send as {SelectedMode.Mode.DisplayName}.";
     }
 
     /// Open the shared auto-drive / ALC calibration window.
@@ -107,9 +117,12 @@ public partial class SstvTransmitViewModel : ViewModelBase
             float[] audio = SstvModulator.Modulate(img, SelectedMode.Mode.Id, 44100);
 
             IsSending = true;
-            Status = $"Transmitting {SelectedMode.DisplayName} (~{audio.Length / 44100.0:F0} s)… do not touch the dial.";
-            bool sent = await _transmitter.TransmitAsync(audio, 44100, device);
-            Status = sent ? "Image sent." : "Busy transmitting — try again in a moment.";
+            Status = $"Transmitting {SelectedMode.Mode.DisplayName} ({SstvModeOption.Length(audio.Length / 44100.0)})… do not touch the dial.";
+            using var sending = new CancellationTokenSource();
+            _sending = sending;
+            bool sent = await _transmitter.TransmitAsync(audio, 44100, device, stop: sending.Token);
+            Status = sending.IsCancellationRequested ? "Stopped part way. The other station gets the top of the picture."
+                : sent ? "Image sent." : "Busy transmitting — try again in a moment.";
         }
         catch (Exception ex)
         {
@@ -117,9 +130,14 @@ public partial class SstvTransmitViewModel : ViewModelBase
         }
         finally
         {
+            _sending = null;
             IsSending = false;
         }
     }
+
+    /// Ends a transmission early and unkeys the radio. The slowest mode takes almost 7 minutes.
+    [RelayCommand]
+    private void StopSending() => _sending?.Cancel();
 }
 
 /// <summary>Picker-friendly wrapper around an <see cref="SstvMode"/>.</summary>
@@ -127,6 +145,11 @@ public sealed class SstvModeOption
 {
     public SstvMode Mode { get; }
     public SstvModeOption(SstvMode mode) => Mode = mode;
-    public string DisplayName => $"{Mode.DisplayName} ({Mode.Width}×{Mode.Lines})";
+    public string DisplayName => $"{Mode.DisplayName} ({Mode.Width}×{Mode.Lines}, {Length(Mode.ImageSeconds)})";
+    public static string Length(double seconds)
+    {
+        int whole = (int)Math.Round(seconds);
+        return whole < 60 ? $"{whole} s" : $"{whole / 60} min {whole % 60} s";
+    }
     public override string ToString() => DisplayName;
 }

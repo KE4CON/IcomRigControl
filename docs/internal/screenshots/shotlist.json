@@ -69,7 +69,7 @@
    "guide": "digital-modes-guide",
    "file": "images/06-olivia-window.png",
    "used_by": "06-mt63.json",
-   "shows": "The Olivia / Contestia window: the Start, Stop, Clear and Save… buttons, the Mode picker, the Center box and the Weak signals button across the top; the large scrolling text area; and the type box with Send, Stop Sending and Calibrate Drive… along the bottom.",
+   "shows": "The Olivia / Contestia / MFSK window: the Start, Stop, Clear and Save… buttons, the Mode picker, the Center box and the Weak signals button across the top; the large scrolling text area; and the type box with Send, Stop Sending and Calibrate Drive… along the bottom.",
    "kind": "AUTO",
    "source": "Olivia.png"
   },
@@ -541,7 +541,7 @@
    "guide": "user-manual",
    "file": "images/4085-olivia_01.png",
    "used_by": "4085-olivia.json",
-   "shows": "The Olivia / Contestia window: the Start, Stop, Clear and Save… buttons, the Mode picker, the Center box and the Weak signals button across the top; the large scrolling text area; and the type box with Send, Stop Sending and Calibrate Drive… along the bottom.",
+   "shows": "The Olivia / Contestia / MFSK window: the Start, Stop, Clear and Save… buttons, the Mode picker, the Center box and the Weak signals button across the top; the large scrolling text area; and the type box with Send, Stop Sending and Calibrate Drive… along the bottom.",
    "kind": "AUTO",
    "source": "Olivia.png"
   },

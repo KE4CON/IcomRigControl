@@ -48,6 +48,18 @@ None yet.
 
 ## Sessions
 
+### 2026-12-29 — MFSK, checked against fldigi
+
+Method: M2 (reference oracle). fldigi's own MFSK functions were built as a separate command-line program and used as the
+other station, on a computer, with made-up text. All nine settings.
+
+- ☑ Our tones are the same as fldigi's, and each program reads the other. Test: `Sender_MakesTheSameTonesAsFldigi`.
+- ☑ In noise (5 runs for each setting and level, on center) our receiver copied the message at least as often as fldigi's at
+  every level tried. It also copies off center, up to four tones (`Receiver_CopiesThroughNoiseAndOffTune`).
+- ☑ On 10 minutes of plain noise it prints nothing in any setting (`Receiver_StaysQuietOnSilenceAndNoise`).
+- ☐ A few stray letters can print just before or after a message (stated in the User Manual).
+- ☐ Not covered: any radio, any real signal, fading paths, MFSK pictures, and each platform's sound device.
+
 ### 2026-12-29 — Starting Ham Radio Deluxe's programs
 
 Sources: HRD's features page (the five programs); HRD's own V6 support sheet for the Logbook fix on Windows 1709 (the folder and

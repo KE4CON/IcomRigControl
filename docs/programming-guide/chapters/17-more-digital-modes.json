@@ -11,6 +11,7 @@
     "Known-timing demod vs. blind-acquisition receiver",
     "The MT63 stream-absolute-phase bug",
     "Olivia and Contestia: decode everywhere, keep the best",
+    "MFSK, and how modes share one window",
     "Feld-Hell: a picture, not a decoder",
     "SSTV VIS auto-detect",
     "WSPR and why Viterbi is impossible"
@@ -183,6 +184,10 @@
     {"p": "The receiver does not acquire and then decode. It decodes every block at every possible starting point and at every tuning error up to eight half-tone steps each way, averages the signal of each over about four blocks, and prints the text of the strongest. So there is no lock to lose, but text comes out several blocks late. Its cost was measured at 0.4 to 1.4 percent of real time."},
     {"p": "`Squelch` decides when text is shown. fldigi's floor of 3.0 prints 164 to 1,587 stray characters in ten minutes of plain noise, depending on the setting. At 3.5 the same noise gave 0 to 2, with almost no loss of weak copy, so 3.5 is the default and the **Weak signals** button uses 3.0."},
     {"p": "`OliviaTests` pins the encoder to tone numbers printed by fldigi's own encoder, so our sender cannot drift together with our receiver. A message can run for minutes, so `AudioTransmitter.TransmitAsync` takes a cancellation token: it ends the audio, even if the sound device is still opening, and always unkeys."},
+    {"h1": "MFSK, and How Modes Share One Window"},
+    {"p": "MFSK is an ordinary convolutional code (rate 1/2, seven bits long) and an interleaver over 8, 16 or 32 tones, with short codes for common letters. `MfskProfile` lists the settings, `MfskVaricode` the letters, `MfskCode` the interleaver and the Viterbi decoder; `MfskModulator` and `MfskReceiver` are the two ends. The numbers come from fldigi's `mfsk.cxx`, `viterbi.cxx`, `interleave.cxx` and `mfskvaricode.cxx`."},
+    {"p": "MFSK has to be tuned to a fraction of a tone. fldigi leaves that to the operator and trims the rest. `MfskReceiver` instead decodes at 33 tuning steps a quarter tone apart, all at once, and prints from the one the error correction fits best. That fit is an average, so it lags; characters wait until it has caught up, which keeps the start of a message and drops most of the noise before it."},
+    {"p": "`ITextMode` and `ITextModeReceiver` are what the window and `OliviaReceiveService` see: a name, a length in seconds, audio out, audio in. `TextModes.All` fills the picker. **To add another typed-text mode, write its profile, modulator and receiver and add it to that list.** The window and service keep their Olivia names because the saved settings do."},
     {
       "h1": "Feld-Hell: A Picture, Not a Decoder"
     },

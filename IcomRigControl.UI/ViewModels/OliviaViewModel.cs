@@ -13,8 +13,8 @@ using IcomRigControl.Services;
 namespace IcomRigControl.UI.ViewModels;
 
 /// <summary>
-/// Olivia / Contestia window: reads the mode off the radio's receive audio and sends typed text through
-/// the guarded <see cref="AudioTransmitter"/>. Both modes are slow, so the window shows how long a
+/// Olivia / Contestia / MFSK window: reads the mode off the radio's receive audio and sends typed text through
+/// the guarded <see cref="AudioTransmitter"/>. The modes are slow, so the window shows how long a
 /// message will keep the radio transmitting and can stop it part way.
 /// </summary>
 public partial class OliviaViewModel : ViewModelBase, IAsyncDisposable
@@ -42,7 +42,7 @@ public partial class OliviaViewModel : ViewModelBase, IAsyncDisposable
         "Set the radio to USB, pick the same mode as the other station, put the signal on the Center tone, then Start.";
 
     public IReadOnlyList<string> Modes { get; } =
-        OliviaProfile.OliviaModes.Concat(OliviaProfile.ContestiaModes).Select(m => m.Name).ToList();
+        TextModes.All.Select(m => m.Name).ToList();
 
     public OliviaViewModel(SettingsService settingsService, Transceiver transceiver, IAudioPlayer audioPlayer)
     {
@@ -51,13 +51,13 @@ public partial class OliviaViewModel : ViewModelBase, IAsyncDisposable
         _audioPlayer = audioPlayer;
         _transmitter = new AudioTransmitter(transceiver, audioPlayer);
         var settings = settingsService.Load();
-        var profile = OliviaProfile.Find(settings.OliviaModeName, settings.OliviaCenterHz);
-        _selectedMode = profile.Name;
-        _centerHz = profile.CenterHz;
+        var mode = TextModes.Find(settings.OliviaModeName, settings.OliviaCenterHz);
+        _selectedMode = mode.Name;
+        _centerHz = mode.CenterHz;
         _weakSignals = settings.OliviaWeakSignals;
     }
 
-    private OliviaProfile Profile => OliviaProfile.Find(SelectedMode, CenterHz);
+    private ITextMode Mode => TextModes.Find(SelectedMode, CenterHz);
 
     partial void OnSendTextChanged(string value) => UpdateSendTime();
     partial void OnSelectedModeChanged(string value) => UpdateSendTime();
@@ -65,7 +65,7 @@ public partial class OliviaViewModel : ViewModelBase, IAsyncDisposable
     private void UpdateSendTime()
     {
         string text = SendText.Trim();
-        SendTime = text.Length == 0 ? "" : $"About {Duration(OliviaModulator.Seconds(text, Profile))} on the air";
+        SendTime = text.Length == 0 ? "" : $"About {Duration(Mode.Seconds(text))} on the air";
     }
 
     private static string Duration(double seconds) =>
@@ -95,13 +95,13 @@ public partial class OliviaViewModel : ViewModelBase, IAsyncDisposable
         try
         {
             var settings = SaveChoices();
-            _service = new OliviaReceiveService(AudioDevices.CreateCapture(), Profile) { WeakSignals = WeakSignals };
+            _service = new OliviaReceiveService(AudioDevices.CreateCapture(), Mode) { WeakSignals = WeakSignals };
             _service.TextDecoded += OnTextDecoded;
             _service.SignalChanged += OnSignalChanged;
             _service.Start(AudioDevices.RadioAudioDevice(settings, settings.RemoteAudioCaptureDevice));
             IsReceiving = true;
             SignalHint = "Listening…";
-            Status = $"Listening for {SelectedMode}. Text appears about {Duration(4 * Profile.BlockSeconds)} after it was sent.";
+            Status = $"Listening for {SelectedMode}. Text appears about {Duration(Mode.TextDelaySeconds)} after it was sent.";
         }
         catch (Exception ex)
         {
@@ -128,7 +128,7 @@ public partial class OliviaViewModel : ViewModelBase, IAsyncDisposable
         if (string.IsNullOrWhiteSpace(DecodedText)) { Status = "Nothing decoded yet to save."; return; }
         try
         {
-            string path = DecodeLog.Save(Profile.Contestia ? "Contestia" : "Olivia", DecodedText);
+            string path = DecodeLog.Save(Mode.Family, DecodedText);
             Status = $"Saved to {path} — open it to print.";
         }
         catch (Exception ex)
@@ -155,8 +155,8 @@ public partial class OliviaViewModel : ViewModelBase, IAsyncDisposable
             return;
         }
 
-        var profile = Profile;
-        double seconds = OliviaModulator.Seconds(text, profile);
+        var mode = Mode;
+        double seconds = mode.Seconds(text);
         if (seconds > LongestSendSeconds)
         {
             Status = $"Too long: this would transmit for {Duration(seconds)}. Send it in shorter parts.";
@@ -170,8 +170,8 @@ public partial class OliviaViewModel : ViewModelBase, IAsyncDisposable
         {
             var settings = SaveChoices();
             _transmitter.Gain = settings.TxDriveGain; // the auto-drive/ALC calibration
-            Status = $"Transmitting {profile.Name} for about {Duration(seconds)}…";
-            float[] audio = await Task.Run(() => OliviaModulator.Modulate(text, profile));
+            Status = $"Transmitting {mode.Name} for about {Duration(seconds)}…";
+            float[] audio = await Task.Run(() => mode.Modulate(text));
             bool sent = await _transmitter.TransmitAsync(audio, 44100,
                 AudioDevices.RadioAudioDevice(settings, settings.AudioOutputDeviceName), stop: sending.Token);
             if (sending.IsCancellationRequested) Status = "Stopped part way. Your text is still in the box.";

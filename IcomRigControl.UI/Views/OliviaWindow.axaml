@@ -6,7 +6,7 @@
         mc:Ignorable="d" d:DesignWidth="880" d:DesignHeight="560"
         x:Class="IcomRigControl.UI.Views.OliviaWindow"
         x:DataType="vm:OliviaViewModel"
-        Title="Olivia / Contestia"
+        Title="Olivia / Contestia / MFSK"
         Width="880" Height="560"
         Background="{DynamicResource ThemeBg}">
 
@@ -42,7 +42,7 @@
             <TextBlock Text="Mode" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center" Margin="10,0,0,0"/>
             <ComboBox ItemsSource="{Binding Modes}" SelectedItem="{Binding SelectedMode}"
                       Width="165" IsEnabled="{Binding !IsReceiving}"
-                      ToolTip.Tip="The number of tones and the width in Hz. Both stations must use exactly the same one. Olivia 8/500 is a common choice. Set before Start."/>
+                      ToolTip.Tip="Both stations must use exactly the same one. For Olivia and Contestia the numbers are the tones and the width in Hz; for MFSK the number is about the speed. Olivia 8/500 and MFSK16 are common choices. Set before Start."/>
 
             <TextBlock Text="Center" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center" Margin="10,0,0,0"/>
             <NumericUpDown Value="{Binding CenterHz}" Minimum="1000" Maximum="2000" Increment="50"

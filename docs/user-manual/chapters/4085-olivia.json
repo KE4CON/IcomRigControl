@@ -1,9 +1,10 @@
 {
   "order": 4085,
-  "title": "Olivia and Contestia (Receive and Transmit)",
-  "subtitle": "Two slow, very tough typing modes that keep copying when a signal is too weak to hear.",
+  "title": "Olivia, Contestia and MFSK (Receive and Transmit)",
+  "subtitle": "Slow, tough typing modes that keep copying when a signal is weak, fading or noisy.",
   "in_this_chapter": [
     "What Olivia and Contestia are",
+    "What MFSK is",
     "Choosing a mode",
     "Opening the window",
     "Receiving",
@@ -17,7 +18,7 @@
       "callout": {
         "kind": "tip",
         "label": "In a nutshell",
-        "text": "Open **Olivia / Contestia** from the **DECODE & KEYER** menu, put the radio in **USB** (Upper Sideband), pick the same **Mode** as the other station (**Olivia 8/500** if you don't know), and click **Start**. Text appears several seconds after it is sent. To answer, type in the box at the bottom, look at the time it will take, and click **Send**. **Stop Sending** ends it early."
+        "text": "Open **Olivia / Contestia / MFSK** from the **DECODE & KEYER** menu, put the radio in **USB** (Upper Sideband), pick the same **Mode** as the other station (**Olivia 8/500** or **MFSK16** are the usual ones), and click **Start**. Text appears several seconds after it is sent. To answer, type in the box at the bottom, look at the time it will take, and click **Send**. **Stop Sending** ends it early."
       }
     },
     {
@@ -33,10 +34,16 @@
       "p": "**Contestia** is Olivia with blocks half as long. It is twice as fast and a little less rugged. It has a smaller alphabet: **everything prints in capitals**. Olivia keeps capitals, small letters and accented letters."
     },
     {
+      "h1": "What MFSK Is"
+    },
+    {
+      "p": "**MFSK** stands for **Multiple Frequency Shift Keying**. It also sends one tone at a time, from a set of 8, 16 or 32, and spreads each letter over many tones so that a crash of static does not wipe it out. It was developed by Murray Greenman, ZL1BPU, and Nino Porcino, IZ8BLY. It is faster than Olivia and copes well with the fading of long-distance contacts, but it needs a somewhat stronger signal. It keeps capitals, small letters and accented letters."
+    },
+    {
       "h1": "Choosing a Mode"
     },
     {
-      "p": "A mode name has two numbers: how many tones, and how wide the signal is in **hertz (Hz)**. \"Olivia 8/500\" is 8 tones in 500 Hz. **Both stations must use exactly the same one, or nothing prints.** The program does not detect it for you. More tones in the same width is slower and tougher. A wider signal with the same tones is faster."
+      "p": "An Olivia or Contestia name has two numbers: how many tones, and how wide the signal is in **hertz (Hz)**. \"Olivia 8/500\" is 8 tones in 500 Hz. **Both stations must use exactly the same one, or nothing prints.** The program does not detect it for you. More tones in the same width is slower and tougher. A wider signal with the same tones is faster. An MFSK name has one number: the higher it is, the faster and wider the signal, and the stronger it has to be."
     },
     {
       "table": {
@@ -80,23 +87,38 @@
             "**Contestia 4/250**",
             "About 39",
             "A quick chat in a narrow space."
+          ],
+          [
+            "**MFSK16**",
+            "About 60",
+            "The usual MFSK choice. About 250 Hz wide, good for long-distance contacts."
+          ],
+          [
+            "**MFSK8**",
+            "About 40",
+            "MFSK for weaker signals, also about 250 Hz wide."
+          ],
+          [
+            "**MFSK32**",
+            "About 120",
+            "Faster, about 500 Hz wide, for good signals."
           ]
         ]
       }
     },
     {
-      "p": "The picker lists all 18 Olivia and 19 Contestia settings that fldigi offers, from 125 to 2000 Hz wide."
+      "p": "The picker lists all 18 Olivia and 19 Contestia settings that fldigi offers, from 125 to 2000 Hz wide, and nine MFSK settings: 4, 8, 11, 16, 22, 31, 32, 64 and 128. MFSK128 is about 2000 Hz wide."
     },
     {
       "h1": "Opening the Window"
     },
     {
-      "p": "On the main window, open the **DECODE & KEYER** menu and click **Olivia / Contestia**. One window does both receiving and sending. The main window stays usable beside it."
+      "p": "On the main window, open the **DECODE & KEYER** menu and click **Olivia / Contestia / MFSK**. One window does both receiving and sending. The main window stays usable beside it."
     },
     {
       "image": {
         "path": "images/4085-olivia_01.png",
-        "caption": "The Olivia / Contestia window: the Start, Stop, Clear and Save… buttons, the Mode picker, the Center box and the Weak signals button across the top; the large scrolling text area; and the type box with Send, Stop Sending and Calibrate Drive… along the bottom."
+        "caption": "The Olivia / Contestia / MFSK window: the Start, Stop, Clear and Save… buttons, the Mode picker, the Center box and the Weak signals button across the top; the large scrolling text area; and the type box with Send, Stop Sending and Calibrate Drive… along the bottom."
       }
     },
     {
@@ -113,10 +135,10 @@
       ]
     },
     {
-      "p": "You do not have to tune exactly. The program looks to both sides of the center by itself: 250 Hz each way for Olivia 8/500, 125 Hz each way for Olivia 32/1000. There is nothing to lock by hand, and it follows a signal that moves."
+      "p": "You do not have to tune exactly. The program looks to both sides of the center by itself: 250 Hz each way for Olivia 8/500, 125 Hz each way for Olivia 32/1000, and four tones each way for MFSK, which is about 60 Hz for MFSK16. There is nothing to lock by hand, and it follows a signal that moves."
     },
     {
-      "p": "Text comes out in small groups of letters, several seconds after they were sent, because the program checks a few blocks before it trusts them. If the other operator backspaces, the letter disappears from your screen too."
+      "p": "Text comes out in small groups of letters, several seconds after they were sent, because the program checks a few blocks before it trusts them. If the other operator backspaces, the letter disappears from your screen too. In MFSK a few stray letters can appear just before or after a message."
     },
     {
       "callout": {
@@ -132,7 +154,7 @@
       "steps": [
         "Set the radio to **USB**, check that the frequency is clear, and pick the **Mode**.",
         "Type your text in the box at the bottom. Under the box the program shows how long it will take, for example \"About 45 seconds on the air\".",
-        "Click **Send**. The radio keys, sends a few start tones, your text, and the same tones at the end, and then goes back to receive.",
+        "Click **Send**. The radio keys, sends a few start tones, your text, and a few closing tones, and then goes back to receive.",
         "Your text is added to the large area with **>>** in front of it."
       ]
     },
@@ -178,7 +200,7 @@
           ],
           [
             "**Mode**",
-            "The mode, number of tones and width. Must match the other station. Stop receiving to change it. The program remembers it."
+            "The mode and its setting. Must match the other station. Stop receiving to change it. The program remembers it."
           ],
           [
             "**Center**",
@@ -208,8 +230,9 @@
     },
     {
       "bullets": [
-        "**Not yet tried on the air.** The sender and receiver were checked against fldigi, in both directions and in all 37 settings, on a computer. A contact over the radio is still on the hardware test list.",
+        "**Not yet tried on the air.** The sender and receiver were checked against fldigi, in both directions and in every setting, on a computer. A contact over the radio is still on the hardware test list.",
         "**You must know the mode.** There is no automatic detection, and one signal is read at a time.",
+        "**No pictures in MFSK.** Some programs can send small pictures inside an MFSK contact. This window shows only text; a picture prints as stray letters or nothing. Use **SSTV** for pictures.",
         "**No \"type while you send\".** Send transmits what is in the box as one message.",
         "**It is not a logging window.** Log the contact in the QSO Logger as usual."
       ]
@@ -219,7 +242,7 @@
     },
     {
       "bullets": [
-        "**\"I hear the tones but nothing prints.\"** The mode is almost always different from the sender's. Click **Stop**, try another common one (8/250, 8/500, 16/500, 32/1000), click **Start** and wait at least 15 seconds. Check too that the radio is on **USB**.",
+        "**\"I hear the tones but nothing prints.\"** The mode is almost always different from the sender's. Click **Stop**, try another common one (Olivia 8/250, 8/500, 16/500 or 32/1000, or MFSK16), click **Start** and wait at least 15 seconds. Check too that the radio is on **USB**.",
         "**\"It always says Listening….\"** Make sure the signal sits near the Center tone, and that the other readers, such as PSK31, hear audio from the radio.",
         "**\"Odd letters appear with no signal.\"** Turn off **Weak signals**.",
         "**\"My small letters came out as capitals at the other end.\"** That is Contestia. Use Olivia if it matters.",

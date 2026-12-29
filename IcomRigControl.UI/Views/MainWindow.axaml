@@ -112,7 +112,7 @@
                     <MenuItem Header="CW Decode" Command="{Binding OpenCwDecodeCommand}"/>
                     <MenuItem Header="RTTY Decode" Command="{Binding OpenRttyDecodeCommand}"/>
                     <MenuItem Header="PSK31 Decode" Command="{Binding OpenPskDecodeCommand}"/>
-                    <MenuItem Header="Olivia / Contestia" Command="{Binding OpenOliviaCommand}"/>
+                    <MenuItem Header="Olivia / Contestia / MFSK" Command="{Binding OpenOliviaCommand}"/>
                     <MenuItem Header="MT63 Transmit" Command="{Binding OpenMt63TransmitCommand}"/>
                     <MenuItem Header="MT63 Receive" Command="{Binding OpenMt63ReceiveCommand}"/>
                     <MenuItem Header="Feld-Hell Transmit" Command="{Binding OpenFeldHellTransmitCommand}"/>

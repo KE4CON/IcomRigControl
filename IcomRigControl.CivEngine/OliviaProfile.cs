@@ -9,7 +9,7 @@ namespace IcomRigControl.CivEngine;
 /// Pawel Jalocha SP9VRC, the mode's author, and the mode lists and centers in olivia.cxx and
 /// contestia.cxx. The layout is defined at 8000 samples per second; everything here is in those terms.
 /// </summary>
-public sealed record OliviaProfile(bool Contestia, int Tones, int BandwidthHz, double CenterHz = 1500)
+public sealed record OliviaProfile(bool Contestia, int Tones, int BandwidthHz, double CenterHz = 1500) : ITextMode
 {
     /// The sample rate the modes are defined at.
     public const int BaseRate = 8000;
@@ -34,7 +34,9 @@ public sealed record OliviaProfile(bool Contestia, int Tones, int BandwidthHz, d
             .Select(m => new OliviaProfile(true, m.Item1, m.Item2)).ToList();
 
     /// The name used on the air, such as "Olivia 8/500".
-    public string Name => $"{(Contestia ? "Contestia" : "Olivia")} {Tones}/{BandwidthHz}";
+    public string Name => $"{Family} {Tones}/{BandwidthHz}";
+
+    public string Family => Contestia ? "Contestia" : "Olivia";
 
     /// The setting with this <see cref="Name"/>, or Olivia 8/500 (fldigi's default) if there is none.
     public static OliviaProfile Find(string? name, double centerHz = 1500) =>
@@ -71,6 +73,12 @@ public sealed record OliviaProfile(bool Contestia, int Tones, int BandwidthHz, d
 
     /// Seconds one block takes on the air.
     public double BlockSeconds => (double)SymbolsPerBlock * SymbolSpacing / BaseRate;
+
+    public double TextDelaySeconds => 4 * BlockSeconds;
+
+    public double Seconds(string text) => OliviaModulator.Seconds(text, this);
+    public float[] Modulate(string text, int sampleRate = 44100) => OliviaModulator.Modulate(text, this, sampleRate);
+    public ITextModeReceiver CreateReceiver(int sampleRate = 44100) => new OliviaReceiver(this, sampleRate);
 
     /// Throws when the setting is not one that can be sent or received.
     public void Validate()

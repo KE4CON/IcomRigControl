@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -17,6 +19,9 @@ public partial class CompanionProgramRow : ObservableObject
     public string DisplayName { get; }
     public bool CanAutoConfigure { get; }   // WSJT-X only
     public bool CanConfigurePat { get; }     // Pat only
+    public bool CanLaunch => !IsHrd;         // HRD has a button for each of its programs instead
+    public bool IsHrd => App == CompanionApp.Hrd;
+    public IReadOnlyList<HrdProgram> HrdModules => IsHrd ? HrdPrograms.All : Array.Empty<HrdProgram>();
     public string Instructions { get; }      // shown for launch-and-guide programs
 
     [ObservableProperty] private string _path = "";
@@ -71,7 +76,8 @@ public partial class CompanionLauncherViewModel : ViewModelBase
         { Path = s.N1mmPath });
 
         Programs.Add(new CompanionProgramRow(CompanionApp.Hrd,
-            "Ham Radio Deluxe's own Rig Control cannot take its radio from another program, so " +
+            "Each button starts one Ham Radio Deluxe program (HRD is a separate, paid Windows " +
+            "program). HRD's own Rig Control cannot take its radio from another program, so " +
             "to run HRD's DM780 or Satellite alongside IcomRigControl, give HRD a second control " +
             "path (the IC-7300MK2's two ports, or com0com + a splitter). HRD Logbook needs no " +
             "control cable and works alongside with no setup. See User Manual chapter 13.8.")
@@ -161,6 +167,12 @@ public partial class CompanionLauncherViewModel : ViewModelBase
     [RelayCommand]
     private void Detect(CompanionProgramRow row)
     {
+        if (row.IsHrd)
+        {
+            DetectHrd(row);
+            return;
+        }
+
         string? found = CompanionLauncher.FindExecutable(row.App, row.Path);
         if (found is not null)
         {
@@ -185,6 +197,38 @@ public partial class CompanionLauncherViewModel : ViewModelBase
         }
         row.Path = exe;
         row.Status = CompanionLauncher.Launch(exe) ? "Launched." : "Could not launch it.";
+    }
+
+    private static void DetectHrd(CompanionProgramRow row)
+    {
+        var found = HrdPrograms.All.Where(p => HrdPrograms.Find(p, row.Path) is not null).ToList();
+        if (found.Count == 0)
+        {
+            row.Status = OperatingSystem.IsWindows()
+                ? "Not found. Paste the full path to your Ham Radio Deluxe folder, then press a button."
+                : "Not found. Ham Radio Deluxe runs on Windows only.";
+            return;
+        }
+        row.Path = HrdPrograms.Find(found[0], row.Path)!;
+        row.Status = "Found: " + string.Join(", ", found.Select(p => p.Name)) + ".";
+    }
+
+    /// Starts one Ham Radio Deluxe program. It is only started: nothing here tunes or keys the radio.
+    [RelayCommand]
+    private void LaunchHrd(HrdProgram program)
+    {
+        var row = Programs.First(p => p.IsHrd);
+        SavePaths();
+        string? exe = HrdPrograms.Find(program, row.Path);
+        if (exe is null)
+            row.Status = $"Can't start {program.Name}: {program.ExeName} was not found. " +
+                         "Paste the full path to your Ham Radio Deluxe folder above.";
+        else if (HrdPrograms.IsRunning(program))
+            row.Status = $"{program.Name} is already running.";
+        else
+            row.Status = CompanionLauncher.Launch(exe)
+                ? $"Starting {program.Name}. {program.AfterStart}"
+                : $"Windows could not start {program.Name}.";
     }
 
     [RelayCommand]

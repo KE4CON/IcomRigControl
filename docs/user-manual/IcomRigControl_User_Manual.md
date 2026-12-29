@@ -522,6 +522,21 @@ The large panel at the top left shows where the radio is tuned.
 > **Why the numbers don't say A or B.** — The radio can be told to go to VFO A or VFO B, but it has no way to tell the program which one it is on. If you press **A/B** on the radio itself, the program cannot know. So rather than guess, the two numbers say what they are used for: the big one is the VFO you are on, and the small one is the other. Look at the radio's own screen if you need the letter.
 
 
+### On the IC-705: both VFOs, with repeater details
+
+The IC-705 covers 2 m and 70 cm as well as HF, so its two VFOs are often on different bands, for example a 2 m repeater on one and a 70 cm simplex frequency on the other. With **IC-705** chosen in Settings, the frequency display shows a little more:
+
+- **The label above the big number** says **VFO A** or **VFO B** once you have clicked **A** or **B** in the program (in the column beside the scope). Until then it says **VFO IN USE**. If you press **A/B** on the radio itself, the program sees the two frequencies change places and goes back to **VFO IN USE** rather than show a wrong letter. (With both VFOs on the same frequency it cannot see the change; look at the radio's own screen.)
+- **Chips under the big number**: the band (for example **2m**), the mode, and in FM **DUP−** or **DUP+** when the radio adds a repeater shift, and **TONE** or **TSQL** when a tone or tone squelch is on.
+- **The repeater line** (FM only), for example **Repeater: transmit 146.190.000 (offset −0.600 MHz) · tone 103.5 Hz · tone squelch off**. The first number is the frequency you really transmit on through the repeater.
+- **The other VFO** shows its own band and mode beside its frequency, for example **446.000.000 70cm FM**.
+- **The remembered line** under the other VFO, in small slanted letters, for example **Remembered from when it was in use: DUP− 5.000 MHz · tone 100.0 Hz**. The radio reports the other VFO's frequency and mode, but not its tone or repeater shift. So the program shows what it read the last time that frequency was the VFO in use. If it was not in use since the program started, there is no line: the program never guesses.
+
+To fill in the remembered line, click **A⇄B** twice (swap, then swap back): the program reads the tones and shift of each VFO while it is in use. The program never switches VFOs by itself to read them.
+
+The repeater line and the DUP and TONE chips appear a moment after you tune or swap, once the program has read them again for the new frequency, so they never show the previous VFO's settings by mistake. The IC-7300 and IC-7300MK2 have no repeater shift, so their display stays as described above.
+
+
 ## The Meters
 
 The middle panel has the signal meter and a second bar meter made of small blocks, like the bar meter on the radio's own screen.
@@ -653,6 +668,8 @@ The console uses your theme's colors, like every other window. For a dark statio
 - **"The needle doesn't move when I click PO or SWR."** That is expected while you receive: the needle reads the S-meter on the outer scale. Clicking a button changes the inner scale (its name at the left end changes, for example to **SWR**), and the needle reads that scale while you transmit. The line under the meter says which scale the needle is reading, and the bar under the buttons shows the chosen meter all the time.
 - **"The knob stops at the end."** That is the end of its range, like the stop on a real knob. Circle back the other way and it turns at once.
 - **"The small frequency doesn't change when I press A/B on the radio."** It catches up within a second or two; the program reads the other VFO a couple of times a second. If it shows dashes, the program has not heard it from the radio yet.
+- **"On the IC-705 the label says VFO IN USE, not VFO A or VFO B."** The radio cannot tell the program which VFO it is on. Click **A** or **B** in the program once and the letter appears. After you change VFO on the radio itself it says VFO IN USE again until you click A or B in the program.
+- **"The other VFO has no tone line on the IC-705."** The radio does not report tones for the other VFO. Click **A⇄B** twice (swap, then swap back): the program reads each VFO's tones while it is in use, and from then on remembers them.
 - **"The width under the filter picture changed by itself."** PBT 1 or PBT 2 was moved, on the screen or on the radio. Click **Center PBT** to bring the whole filter width back.
 - **"The meters and knobs show zero."** The program is not connected to a radio, or it is in Demo mode. Check the status next to the model badge, and see the Getting Connected chapter.
 - **"The band buttons don't show 2m and 70cm."** Those are IC-705 bands. Check that **Radio Model** in Settings is set to **IC-705**, then restart the program.

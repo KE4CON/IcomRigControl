@@ -292,6 +292,7 @@ public partial class Transceiver : IAsyncDisposable
         var frame = _builder.SetFrequency(hz);
         Hold(CivCommands.ReadFrequency);
         await _transport.WriteAsync(frame, ct);
+        if (hz != FrequencyHz) ForgetFmSettingsRead();
         FrequencyHz = hz;
         FrequencyChanged?.Invoke(this, hz);
     }
@@ -814,6 +815,8 @@ public partial class Transceiver : IAsyncDisposable
     public async Task SelectVfoAAsync(CancellationToken ct = default)
     {
         await _transport.WriteAsync(_builder.SelectVfoA(), ct);
+        ForgetFmSettingsRead();
+        NoteVfoChangedByProgram();
         SetSelectedVfo(SelectedVfo.A);
     }
 
@@ -821,6 +824,8 @@ public partial class Transceiver : IAsyncDisposable
     public async Task SelectVfoBAsync(CancellationToken ct = default)
     {
         await _transport.WriteAsync(_builder.SelectVfoB(), ct);
+        ForgetFmSettingsRead();
+        NoteVfoChangedByProgram();
         SetSelectedVfo(SelectedVfo.B);
     }
 
@@ -829,8 +834,12 @@ public partial class Transceiver : IAsyncDisposable
         _transport.WriteAsync(_builder.CopyVfoAToB(), ct);
 
     /// Exchange VFO A and VFO B (command 07 B0).
-    public Task SwapVfosAsync(CancellationToken ct = default) =>
-        _transport.WriteAsync(_builder.SwapVfo(), ct);
+    public async Task SwapVfosAsync(CancellationToken ct = default)
+    {
+        await _transport.WriteAsync(_builder.SwapVfo(), ct);
+        NoteVfoChangedByProgram();
+        ForgetFmSettingsRead();   // the VFO in use now holds the other one's settings
+    }
 
     // ── Antenna tuner (command 1C 01) ────────────────────────────────────────
 
@@ -909,13 +918,19 @@ public partial class Transceiver : IAsyncDisposable
 
     /// Set the repeater (TX) CTCSS tone frequency in Hz, e.g. 88.5 (command 1B 00).
     /// FM repeater work; pair with the Tone function toggle (16 42) to use it.
-    public Task SetRepeaterToneFrequencyAsync(double toneHz, CancellationToken ct = default) =>
-        _transport.WriteAsync(_builder.SetRepeaterToneFrequency(toneHz), ct);
+    public async Task SetRepeaterToneFrequencyAsync(double toneHz, CancellationToken ct = default)
+    {
+        await _transport.WriteAsync(_builder.SetRepeaterToneFrequency(toneHz), ct);
+        NoteToneSent(repeater: true, toneHz);
+    }
 
     /// Set the tone-squelch (RX) CTCSS frequency in Hz (command 1B 01). Pair with the
     /// TSQL function toggle (16 43) to use it.
-    public Task SetToneSquelchFrequencyAsync(double toneHz, CancellationToken ct = default) =>
-        _transport.WriteAsync(_builder.SetToneSquelchFrequency(toneHz), ct);
+    public async Task SetToneSquelchFrequencyAsync(double toneHz, CancellationToken ct = default)
+    {
+        await _transport.WriteAsync(_builder.SetToneSquelchFrequency(toneHz), ct);
+        NoteToneSent(repeater: false, toneHz);
+    }
 
     /// Set the DTCS (digital tone squelch) code and TX/RX polarity (command 1B 02). Pair
     /// with the DTCS function toggle (16 4B) to use it. Code is 3 octal digits (each 0..7).
@@ -1444,6 +1459,7 @@ public partial class Transceiver : IAsyncDisposable
                     // news; the radio's own report of a change (00) is always taken.
                     if (frame.Command == CivCommands.SetOutputFreq || !IsHeld(CivCommands.ReadFrequency))
                     {
+                        if (hz != FrequencyHz) ForgetFmSettingsRead();
                         FrequencyHz = hz;
                         FrequencyChanged?.Invoke(this, FrequencyHz);
                     }
@@ -1457,6 +1473,7 @@ public partial class Transceiver : IAsyncDisposable
                  when frame.Data.Length >= 6 && frame.Data[0] == CivCommands.VfoUnselected:
                 UnselectedVfoFrequencyHz = BcdCodec.DecodeFrequency(frame.Data.AsSpan(1, 5));
                 UnselectedVfoFrequencyChanged?.Invoke(this, UnselectedVfoFrequencyHz);
+                CheckVfoExchange();
                 break;
 
             case CivCommands.ReadMode:
@@ -1720,6 +1737,7 @@ public partial class Transceiver : IAsyncDisposable
                     if (IsHeld(CivCommands.SetReadFunction, sub)) break;
                     _functions[sub] = val;
                     FunctionChanged?.Invoke(this, (sub, val));
+                    MarkFmFunctionRead(sub);
                 }
                 break;
 

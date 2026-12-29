@@ -130,11 +130,14 @@ public partial class Transceiver
         if (IsHeld(CivCommands.SplitControl)) return true;
         byte v = frame.Data[0];
         bool split = v == CivCommands.SplitOn;
-        if (v is CivCommands.SplitOff or CivCommands.SplitOn && HasDuplex)
+        // 10 = simplex (IC-705 reference, command 0F): also no split. It used to be ignored, so a
+        // DUP- shown once never went back to simplex if the radio answered 10 rather than 00.
+        if ((v is CivCommands.SplitOff or CivCommands.SplitOn or CivCommands.DuplexSimplex) && HasDuplex)
             SetDuplex(DuplexReading.Simplex);
         else if (v == CivCommands.DuplexMinus) SetDuplex(DuplexReading.Minus);
         else if (v == CivCommands.DuplexPlus) SetDuplex(DuplexReading.Plus);
         else if (v != CivCommands.SplitOff && v != CivCommands.SplitOn) return true; // unknown code: ignore
+        if (HasDuplex) MarkFmDuplexRead();
 
         if (split != SplitOn)
         {
@@ -179,6 +182,15 @@ public partial class Transceiver
         {
             foreach (var s in new[] { CivCommands.FuncDigitalSquelch, CivCommands.FuncToneSquelchType })
                 list.Add((CivCommands.SetReadFunction, s, ct => ReadFunctionAsync(s, ct)));
+        }
+        if (HasOtherVfoDetails)
+        {
+            // The IC-705 frequency area: the other VFO's mode, and the tones of the VFO in use.
+            list.Add((CivCommands.UnselVfoMode, -1, ReadUnselectedVfoModeAsync));
+            list.Add((CivCommands.ToneFrequency, CivCommands.ToneRepeater,
+                      ct => _transport.WriteAsync(_builder.ReadRepeaterToneFrequency(), ct)));
+            list.Add((CivCommands.ToneFrequency, CivCommands.ToneSquelch,
+                      ct => _transport.WriteAsync(_builder.ReadToneSquelchFrequency(), ct)));
         }
         return list;
     }

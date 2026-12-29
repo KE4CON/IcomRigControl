@@ -494,6 +494,12 @@ Headline of every entry in the history, in its original order:
   ScaleName / Description, marks at the bars' own positions). The inner scale is NEVER faded (accent
   PickedBrush, large name) and NeedleCaption says which scale the needle reads: a faded inner scale looked as if
   the PO / SWR / ... buttons did nothing (Jim, 2026-12-24).
+  IC-705 FREQUENCY AREA (Jim approved the drawing 2026-12-24): band / mode / DUP / TONE chips and an FM repeater line
+  for the VFO in use; the other VFO's band and mode (26 01, RigModel TransceiverOtherVfo.cs); its tones / shift only
+  as REMEMBERED (Services VfoRecall, keyed by exact frequency) because only 25 / 26 have an unselected form. Shown
+  only when Transceiver.FmSettingsCurrent (all six FM settings read since the VFO in use last moved). "VFO A/B"
+  only from the program's own choice; an exchange of the two frequencies not caused by the program resets it to
+  Unknown. Never swap VFOs in the background to read the other one. HF radios: captions = the plain roles.
   SECTIONS (Jim, 2026-12-24, PR #215; a work in progress he will refine): the Console's knobs and switches are
   grouped by job, each section beside its own picture or meter (rule: when you turn a control you can see right
   there what it does). Services `ControlSections` is the ONE table of control label -> section (unlisted -> Radio;
@@ -562,6 +568,9 @@ Each is stated in full in its BUILD_HISTORY.md entry; this list exists so none i
   radios send 48 kHz 16-bit PCM (codec 0x04) when asked, its level, and how it holds up on Wi-Fi. Transmit audio
   (part 3b): that the radio accepts our 1364+556-byte packets at real-time pace with MOD Input = LAN/WLAN, the
   key-to-sound delay, and whether our 150 ms transmit buffer (wfview's; kappanhang asks for 300) is enough on Wi-Fi.
+- IC-705 frequency area (2026-12-29): that the IC-705 answers 26 01 (other VFO's mode) and 1B 00 / 1B 01 (tones) and
+  replies 10 or 00 to 0F in simplex; the repeater line against the radio's own screen; that A/B pressed on the radio is
+  seen as the two frequencies exchanging.
 - PSK31: real off-air signals.
 - HRD Logbook writes (2026-12-29): on a COPY of a real HRD 6.10 logbook, never the live one first: that HRD shows the added
   contact correctly, with HRD open and closed. Format from HRD's own Logbook Validator page; HrdLogWriter copies the log first.

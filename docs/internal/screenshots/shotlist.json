@@ -109,7 +109,7 @@
    "guide": "digital-modes-guide",
    "file": "images/09-rig-server-window.png",
    "used_by": "09-ft8-rig-server.json",
-   "shows": "The 'Rig Server (Hamlib / rigctl)' window: the Port box (4532), the 'Allow other computers on my network' toggle, Start/Stop, the connected-programs count, the address list to copy, and the status line.",
+   "shows": "The 'Rig Server (Hamlib / rigctl)' window: the Port box (4532), the 'Allow other computers on my network' toggle, Start/Stop, the connected-programs count, the address list to copy, the status line, and below them the Ham Radio Deluxe link.",
    "kind": "AUTO",
    "source": "RigServer.png"
   },
@@ -661,7 +661,7 @@
    "guide": "user-manual",
    "file": "images/7010-rig-server_01.png",
    "used_by": "7010-rig-server.json",
-   "shows": "The Rig Server (Hamlib / rigctl) window: the Port box (4532), the Allow other computers on my network toggle, the Start and Stop buttons with the Connected programs count, the address list panel, and the status line.",
+   "shows": "The Rig Server (Hamlib / rigctl) window: the Port box (4532), the Allow other computers on my network toggle, the Start and Stop buttons with the Connected programs count, the address list panel, the status line, and below them the Ham Radio Deluxe link.",
    "kind": "AUTO",
    "source": "RigServer.png"
   },

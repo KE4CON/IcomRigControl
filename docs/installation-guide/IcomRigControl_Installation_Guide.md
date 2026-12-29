@@ -1273,7 +1273,7 @@ IcomRigControl includes a **Rig Server** that speaks the standard **Hamlib NET r
 
 > **Let the Companion Programs window set it up for you.** — The **Companion Programs** window (REMOTE menu) can detect WSJT-X, N1MM+, HRD, fldigi, Pat, and others, launch them, and — for WSJT-X — point it at the Rig Server for you with its **'Point WSJT-X at IcomRigControl'** button. It's the fastest way to wire this up.
 
-> **When the Rig Server does NOT fit.** — A program that can use only a serial COM port and offers no network 'Hamlib NET rigctl' option can't connect to the Rig Server — notably **HRD's own rig control**, **HRD DM780**, and **fldigi's built-in CAT**. Those still need the serial-splitter method below. (HRD Logbook and fldigi can often log or decode alongside IcomRigControl without touching CAT at all; it's only their rig-control that needs a serial port.)
+> **When the Rig Server does NOT fit.** — A program that can use only a serial COM port and offers no network 'Hamlib NET rigctl' option can't connect to the Rig Server — notably **HRD's own rig control**, **HRD DM780**, and **fldigi's built-in CAT**. Those still need the serial-splitter method below. For DM780 there is also an experimental **HRD link** in the same window, not yet tried with DM780 (see the Rig Server chapter of the User Manual). (HRD Logbook and fldigi can often log or decode alongside IcomRigControl without touching CAT at all; it's only their rig-control that needs a serial port.)
 
 
 ## The Serial-Only Fallback — com0com + hub4com (Windows)

@@ -40,6 +40,7 @@ public partial class RigServerViewModel : ViewModelBase, IAsyncDisposable
         var s = settingsService.Load();
         _port = s.RigServerPort;
         _allowLan = s.RigServerAllowLan;
+        _hrdPort = s.HrdLinkPort;
     }
 
     [RelayCommand]
@@ -100,8 +101,83 @@ public partial class RigServerViewModel : ViewModelBase, IAsyncDisposable
         });
     }
 
+    // ── Ham Radio Deluxe link (for DM780) ────────────────────────────────
+
+    private const int MaxHrdRequestLines = 200;
+    private HrdRadioServer? _hrdServer;
+
+    [ObservableProperty] private bool _isHrdRunning;
+    [ObservableProperty] private int _hrdPort;
+    [ObservableProperty] private int _hrdClientCount;
+    [ObservableProperty] private string _hrdStatus = "Off. Not yet tried with DM780.";
+
+    /// Each different request a connected program has sent, and the answer it got.
+    public ObservableCollection<string> HrdRequests { get; } = new();
+
+    [RelayCommand]
+    private void StartHrd()
+    {
+        if (_hrdServer is not null) return;
+        var server = new HrdRadioServer(_transceiver, HrdPort);
+        try
+        {
+            server.Start();
+        }
+        catch (System.Net.Sockets.SocketException)
+        {
+            HrdStatus = $"Could not start: another program is using port {HrdPort}. Close HRD Rig Control and try again.";
+            return;
+        }
+        catch (ArgumentOutOfRangeException)
+        {
+            HrdStatus = "Could not start: the port must be a number from 1 to 65535.";
+            return;
+        }
+
+        var s = _settingsService.Load();
+        s.HrdLinkPort = HrdPort;
+        _settingsService.Save(s);
+
+        server.ClientsChanged += OnHrdClientsChanged;
+        server.RequestSeen += OnHrdRequestSeen;
+        _hrdServer = server;
+        HrdRequests.Clear();
+        HrdClientCount = 0;
+        IsHrdRunning = true;
+        HrdStatus = $"Running on this computer only. In DM780 use address 127.0.0.1 and port {HrdPort}.";
+    }
+
+    [RelayCommand]
+    private void StopHrd()
+    {
+        CloseHrdServer();
+        IsHrdRunning = false;
+        HrdClientCount = 0;
+        HrdStatus = "Stopped.";
+    }
+
+    private void CloseHrdServer()
+    {
+        if (_hrdServer is not { } server) return;
+        server.ClientsChanged -= OnHrdClientsChanged;
+        server.RequestSeen -= OnHrdRequestSeen;
+        server.Stop();
+        _hrdServer = null;
+    }
+
+    private void OnHrdClientsChanged(object? sender, EventArgs e) =>
+        Avalonia.Threading.Dispatcher.UIThread.Post(() => HrdClientCount = _hrdServer?.ClientCount ?? 0);
+
+    private void OnHrdRequestSeen(object? sender, HrdRequestSeen seen) =>
+        Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+        {
+            if (HrdRequests.Count >= MaxHrdRequestLines) return;
+            HrdRequests.Add($"{(seen.Understood ? "  " : "? ")}{seen.Request}  ->  {seen.Reply}");
+        });
+
     public async ValueTask DisposeAsync()
     {
+        CloseHrdServer();
         if (_server is not null)
         {
             _server.ClientsChanged -= OnClientsChanged;

@@ -13,6 +13,7 @@
     "A word about security",
     "Transmit safety still applies",
     "An honest word on split operation",
+    "The Ham Radio Deluxe link (for DM780)",
     "Troubleshooting"
   ],
   "blocks": [
@@ -39,9 +40,9 @@
       "h1": "Opening The Window"
     },
     {
-      "p": "On the main dashboard, find the **REMOTE** menu and click **Rig Server**. A window titled **Rig Server (Hamlib / rigctl)** opens. At the top is a one-line summary and a short explanation, then the **Port** box and the **Allow other computers on my network (not just this PC)** toggle. Below those are the **Start** and **Stop** buttons and a **Connected programs** count. A dark panel in the middle lists the exact address(es) to type into the other program, and a green status line runs along the bottom."
+      "p": "On the main dashboard, find the **REMOTE** menu and click **Rig Server**. A window titled **Rig Server (Hamlib / rigctl)** opens. At the top is a one-line summary and a short explanation, then the **Port** box and the **Allow other computers on my network (not just this PC)** toggle. Below those are the **Start** and **Stop** buttons and a **Connected programs** count. A dark panel in the middle lists the exact address(es) to type into the other program, and a green status line runs below it. The lower half of the window is the separate **Ham Radio Deluxe link**, covered near the end of this chapter."
     },
-    {"image": {"path": "images/7010-rig-server_01.png", "caption": "The Rig Server (Hamlib / rigctl) window: the Port box (4532), the Allow other computers on my network toggle, the Start and Stop buttons with the Connected programs count, the address list panel, and the status line."}},
+    {"image": {"path": "images/7010-rig-server_01.png", "caption": "The Rig Server (Hamlib / rigctl) window: the Port box (4532), the Allow other computers on my network toggle, the Start and Stop buttons with the Connected programs count, the address list panel, the status line, and below them the Ham Radio Deluxe link."}},
     {
       "h1": "The Controls, One By One"
     },
@@ -88,7 +89,7 @@
           ],
           [
             "Status line",
-            "Green text at the bottom.",
+            "Green text below the address list.",
             "Plain-language state: off, running, stopped, or an error. Read it if something will not connect."
           ]
         ],
@@ -226,11 +227,18 @@
         "text": "The Rig Server handles frequency, mode, and keying reliably. It does **not** drive the radio into true hardware split (separate transmit and receive frequencies). For WSJT-X this is fine: its **Split Operation** setting **None** or **Fake It** needs only ordinary frequency commands, which the Rig Server handles — so leave WSJT-X on **Fake It** rather than **Rig**. The wider protocol is built to the published Hamlib specification but has not yet been confirmed against every real WSJT-X / N1MM+ setup on live hardware, so if a program behaves oddly, note it and fall back to **Fake It** / **None** split."
       }
     },
+    {"h1": "The Ham Radio Deluxe Link (For DM780)"},
+    {"p": "The lower half of the window is for people who own **Ham Radio Deluxe (HRD)** and like its digital modes program, **DM780**. DM780 does not hold the radio itself. It asks HRD Rig Control for it. With the **HRD link** on, IcomRigControl answers those questions in HRD Rig Control’s place, so DM780 can use the radio while IcomRigControl keeps the waterfall, meters and logging going."},
+    {"callout": {"kind": "important", "label": "Experimental: not yet tried with DM780.", "text": "The link follows the list of requests HRD Software has published, and it has been checked on a computer against the start-up steps of another program that uses the same connection. It has not been tried with DM780 itself. If DM780 will not connect, nothing is harmed: stop the link and use HRD Rig Control as before."}},
+    {"steps": ["Close **HRD Rig Control** if it is running. The two answer on the same port, so only one can run at a time.", "In IcomRigControl, connect to your radio, then open **REMOTE → Rig Server**.", "In the **Ham Radio Deluxe link** box, leave the port at **7809** and click **Start HRD link**. The line below it says it is running.", "Start DM780. In DM780, open the **View** menu and choose **Radio**. In the Radio pane, click **Configure** and check that the address is **127.0.0.1** (or **localhost**) and the port is **7809**. Click **Connect to HRD**. These names come from HRD’s older DM780 guide, so yours may differ a little.", "Look at **Connected** in the IcomRigControl window. It changes to 1 when DM780 reaches it.", "Test with **Receive-Only (TX Inhibit)** on first: tune in DM780 and check that the radio follows. Then connect a dummy load, turn Receive-Only off, and try a short transmission."]},
+    {"p": "The box at the bottom lists each different thing the other program asked for and the answer it got. A line that starts with **?** is something IcomRigControl did not understand. If DM780 does not work properly, click **Copy list** and send the list with your report: it shows exactly what is missing."},
+    {"bullets": ["**What works through the link:** frequency, both VFOs, split, mode, the data setting (USB-D), the filter choice, transmit on and off, noise blanker, noise reduction, auto notch, AF gain, RF gain, RF power, microphone gain and the S-meter.", "**Sound is separate.** DM780 still uses the radio’s own USB sound device. Choose it in DM780’s sound card settings as you normally would.", "**This computer only.** The link has no password, so other computers cannot reach it.", "**Transmit safety holds.** Receive-Only and the SWR guard work as usual. If the other program closes or loses the connection while transmitting, IcomRigControl stops the transmission.", "**It never starts by itself.** Click **Start HRD link** each time. Closing the window stops it.", "**Other programs.** WSJT-X and JS8Call can also be set to the radio “Ham Radio Deluxe”, but **Hamlib NET rigctl** in the upper half is the better choice for them."]},
     {
       "h1": "Troubleshooting"
     },
     {
       "bullets": [
+        "**\"The HRD link will not start: another program is using port 7809.\"** HRD Rig Control is still running. Close it, then click **Start HRD link** again.",
         "**\"The other program's Test CAT fails or times out.\"** Confirm the Rig Server window shows it is running (green status line). Check the address and port match exactly — **127.0.0.1:4532** by default. If the other program is on a different computer, you must turn on **Allow other computers on my network** and use the network address shown, not 127.0.0.1.",
         "**\"Test PTT does nothing / the radio will not key.\"** Transmit is being blocked on purpose. Check whether **Receive-Only (TX Inhibit)** is on (the red banner) and turn it off if you want the other program to transmit. Also confirm the other program's **PTT Method** is set to **CAT**.",
         "**\"It says the port is already in use / the server will not start.\"** Another program is already using that port. Stop the other rigctld or program, or change the **Port** box to a free port (while the server is stopped), and use that same port in the other program.",

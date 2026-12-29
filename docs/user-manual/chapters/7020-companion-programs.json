@@ -232,7 +232,7 @@
         "rows": [
           ["**Rig Control**", "HRD’s own radio control.", "Needs its own connection to the radio."],
           ["**Logbook**", "HRD’s logbook, awards and DX cluster.", "Needs no radio connection."],
-          ["**DM780**", "Digital Master, HRD’s digital modes program.", "Gets the radio from HRD Rig Control, so start that first."],
+          ["**DM780**", "Digital Master, HRD’s digital modes program.", "Gets the radio from HRD Rig Control, so start that first. Or try IcomRigControl’s experimental **HRD link** instead (see the Rig Server chapter)."],
           ["**Satellite Tracking**", "Shows satellite passes and corrects the frequency as the satellite moves.", "Tunes the radio through HRD Rig Control and points the antenna through Rotor Control."],
           ["**Rotor Control**", "Turns an antenna with a motorized rotor.", "You need a rotor controller that HRD supports."]
         ]
@@ -245,7 +245,7 @@
       "p": "If the card says **Not found**, open your Ham Radio Deluxe folder in Windows, copy its path from the bar at the top, and paste it in the **Program file** box. The folder or any program in it will do. HRD normally installs in `C:\\Program Files (x86)\\HRD Software LLC\\Ham Radio Deluxe`. HRD runs on Windows only, so the buttons cannot start it on a Mac, Linux or a Raspberry Pi."
     },
     {
-      "p": "For HRD, remember that its own **Rig Control** cannot take its radio from IcomRigControl’s Rig Server, so **DM780** and the **Satellite** program need HRD’s own second control path. On an IC-7300MK2, use its two built-in control channels — one for IcomRigControl, one for HRD. On a single-port IC-7300 or IC-705, use the com0com helper below to mirror the one cable into two virtual ports. HRD **Logbook** needs no control cable and just works alongside."
+      "p": "For HRD, remember that its own **Rig Control** cannot take its radio from IcomRigControl’s Rig Server, so **DM780** and the **Satellite** program need HRD’s own second control path. On an IC-7300MK2, use its two built-in control channels — one for IcomRigControl, one for HRD. On a single-port IC-7300 or IC-705, use the com0com helper below to mirror the one cable into two virtual ports. HRD **Logbook** needs no control cable and just works alongside. For DM780 alone there is also the experimental **HRD link** in the Rig Server window, which needs no second path and no HRD Rig Control; it has not yet been tried with DM780."
     },
     {
       "h1": "The com0com / hub4com Helper"

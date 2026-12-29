@@ -54,7 +54,8 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     private static readonly System.Net.Http.HttpClient _httpClient = new() { Timeout = TimeSpan.FromSeconds(20) };
     private ICallsignLookupSource? _callsignLookupSource;
     private LotwBridge? _lotwBridge;
-    private HrdSqliteBridge? _hrdBridge;
+    private HrdLogWriter? _hrdLogWriter;
+    private string _integrationsSummary = "";
     private AprsBeaconService? _aprsBeaconService;
     private PeriodicBeaconScheduler? _beaconScheduler;
     private AppSettings _currentSettings = new();
@@ -469,10 +470,18 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
                 _lotwBridge = new LotwBridge(tqslRunner, new HttpClient());
             }
 
-            // HRD Logbook direct-write bridge (Phase 8e, Layer 3) — only if enabled
+            // Add each live QSO to HRD Logbook (Phase 8e, Layer 3) — only if enabled
+            _hrdLogWriter = null;
             if (settings.HrdBridgeEnabled && !string.IsNullOrWhiteSpace(settings.HrdDatabasePath))
             {
-                _hrdBridge = new HrdSqliteBridge(settings.HrdDatabasePath);
+                var hrdWriter = new HrdLogWriter(_qsoLogger, new HrdSqliteBridge(settings.HrdDatabasePath),
+                    System.IO.Path.Combine(AppPaths.DataFolder, "HrdBackups"));
+                hrdWriter.StatusChanged += text => Dispatcher.UIThread.Post(() =>
+                {
+                    if (ReferenceEquals(_hrdLogWriter, hrdWriter)) IntegrationsStatus = $"{_integrationsSummary}. {text}";
+                });
+                _hrdLogWriter = hrdWriter;
+                hrdWriter.Start();
             }
 
             // N1MM/WSJT-X/HRD UDP integration (Phase 8f)
@@ -568,12 +577,13 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
             if (settings.ClubLogEnabled && !string.IsNullOrWhiteSpace(settings.ClubLogEmail)) activeIntegrations.Add("Club Log");
             if (settings.QrzLogbookEnabled && !string.IsNullOrWhiteSpace(settings.QrzLogbookApiKey)) activeIntegrations.Add("QRZ logbook");
             if (settings.EqslEnabled && !string.IsNullOrWhiteSpace(settings.EqslUsername)) activeIntegrations.Add("eQSL.cc");
-            if (_hrdBridge != null) activeIntegrations.Add("HRD bridge");
+            if (_hrdLogWriter != null) activeIntegrations.Add("HRD bridge");
             if (_lotwBridge != null) activeIntegrations.Add("LoTW ready");
 
             IntegrationsStatus = activeIntegrations.Count > 0
                 ? $"Integrations: {string.Join(", ", activeIntegrations)}"
                 : "Integrations: none enabled (see Settings)";
+            _integrationsSummary = IntegrationsStatus;
         }
         catch (Exception ex)
         {
@@ -1071,6 +1081,18 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
     }
 
     [RelayCommand]
+    private void OpenOlivia()
+    {
+        var oliviaViewModel = new OliviaViewModel(_settingsService, _transceiver, _audioPlayer);
+        var oliviaWindow = new Views.OliviaWindow
+        {
+            DataContext = oliviaViewModel
+        };
+        oliviaWindow.Closed += async (_, _) => await oliviaViewModel.DisposeAsync();
+        oliviaWindow.Show();
+    }
+
+    [RelayCommand]
     private void OpenVoiceKeyer()
     {
         var vm = new VoiceKeyerViewModel(_settingsService, _transceiver, _audioPlayer);
@@ -1299,6 +1321,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
             _clubLogUploader?.Stop();
             _qrzUploader?.Stop();
             _eqslUploader?.Stop();
+            _hrdLogWriter?.Stop();
             ApplySettings(_settingsService.Load());
         };
         settingsWindow.Show();
@@ -1337,6 +1360,7 @@ public partial class MainWindowViewModel : ViewModelBase, IAsyncDisposable
         _clubLogUploader?.Stop();
         _qrzUploader?.Stop();
         _eqslUploader?.Stop();
+        _hrdLogWriter?.Stop();
         // Dispose the app-lifetime helpers that own timers / Transceiver event
         // subscriptions BEFORE the Transceiver, so their callbacks stop firing first.
         _scheduler?.Dispose();

@@ -34,7 +34,7 @@ public static class ShotCapture
     {
         "OpenQsoLogger", "OpenMemoryEditor", "OpenAwards", "OpenGridMap", "OpenAnalytics",
         "OpenCwKeyer", "OpenCwDecode", "OpenCwTrainer", "OpenCwSendTrainer", "OpenRttyDecode",
-        "OpenPskDecode", "OpenMt63Transmit", "OpenMt63Receive", "OpenFeldHellTransmit",
+        "OpenPskDecode", "OpenOlivia", "OpenMt63Transmit", "OpenMt63Receive", "OpenFeldHellTransmit",
         "OpenFeldHellReceive", "OpenSstvTransmit", "OpenSstvReceive", "OpenWsprTransmit",
         "OpenWsprReceive", "OpenVoiceKeyer", "OpenAutoDrive", "OpenAntennaTune", "OpenRxAudio",
         "OpenDxCluster", "OpenPropagation", "OpenGreyLine", "OpenNcdxfBeacons", "OpenSatellite",

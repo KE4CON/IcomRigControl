@@ -1476,3 +1476,11 @@ status panel; "Compose form" opens Pat's web GUI in the built-in browser pane); 
   `AntennaTuneViewModel`, `SwrChartControl` / `SwrBarControl` (log SWR scale 1-6), TOOLS & SETUP menu item and a
   📈 SWR button; one window at a time (it owns the fast poll). HONEST GATE: carrier modes on CI-V PTT unconfirmed
   on hardware (RTTY default; no-carrier check unkeys). 50 tests (SwrTuneTests.cs). User Manual ch.2022.
+- OLIVIA + CONTESTIA — IMPLEMENTED 2026-12-29. First of the digital modes DM780 has and we lacked (Jim, 2026-12-28).
+  GROUNDING: fldigi (GPL-3.0-or-later) `src/include/jalocha/pj_mfsk.h` by Pawel Jalocha SP9VRC, plus olivia.cxx and
+  contestia.cxx for the mode lists, centers and squelch scale. ENGINE (CivEngine): `OliviaProfile`, `OliviaCode` (Walsh block
+  code, scrambling, Gray code), `OliviaModulator`, `OliviaReceiver` (spectrum leveling, two slices a symbol, every block
+  start and ±8 half-tone steps at once), helpers `Fft` and `RateConverter`. SERVICES: `OliviaReceiveService`, `ReceivedText`
+  (backspaces), `AudioTransmitter` gained a stop token. UI: `OliviaWindow` / `OliviaViewModel`, time on the air shown, 9-minute
+  limit, Stop Sending. RTTYM was left out: fldigi has it commented out, so there is no second source to check against.
+  HONEST GATE: no radio yet.

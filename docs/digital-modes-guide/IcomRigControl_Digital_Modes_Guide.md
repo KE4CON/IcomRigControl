@@ -12,7 +12,7 @@
 
 *What this guide covers, who it's for, and the one idea that ties every mode together.*
 
-> **In a nutshell** — IcomRigControl can send and (for most modes) read the popular ham-radio **digital modes** — CW (Morse code), RTTY, PSK31 and its faster relatives, MT63, Feld-Hell, SSTV (sending pictures), and FT8 — using nothing but your radio and its USB cable. There is **no extra program to install and no external modem (TNC) to buy**: the app makes the transmit tones itself and decodes the receive tones itself, straight through the radio's built-in USB sound card. Each mode has its own window, opened from the **DECODE & KEYER** group on the main dashboard (FT8 is the one exception — it runs in WSJT-X through the Rig Server). This guide walks you through every one, step by step, with a real on-air example for each.
+> **In a nutshell** — IcomRigControl can send and (for most modes) read the popular ham-radio **digital modes** — CW (Morse code), RTTY, PSK31 and its faster relatives, Olivia and Contestia, MT63, Feld-Hell, SSTV (sending pictures), and FT8 — using nothing but your radio and its USB cable. There is **no extra program to install and no external modem (TNC) to buy**: the app makes the transmit tones itself and decodes the receive tones itself, straight through the radio's built-in USB sound card. Each mode has its own window, opened from the **DECODE & KEYER** group on the main dashboard (FT8 is the one exception — it runs in WSJT-X through the Rig Server). This guide walks you through every one, step by step, with a real on-air example for each.
 
 
 ## What This Guide Is
@@ -50,13 +50,14 @@ Each digital mode has its own window, and all of them (except FT8) open from the
 | **Keyer** | CW keyer memories | No | Yes (Morse) | CW |
 | **RTTY Decode** | RTTY (radioteletype) | Yes | Yes (keyboard) | RTTY |
 | **PSK31 Decode** | PSK31 / 63 / 125 / QPSK31 | Yes | Yes (keyboard) | PSK family |
+| **Olivia / Contestia** | Olivia and Contestia | Yes | Yes (keyboard) | MT63 (last section) |
 | **MT63 Transmit** / **MT63 Receive** | MT63 | Yes | Yes (keyboard) | MT63 |
 | **Feld-Hell Transmit** / **Feld-Hell Receive** | Feld-Hell | Yes (as a picture) | Yes (keyboard) | Feld-Hell |
 | **SSTV Transmit** / **SSTV Receive** | SSTV (pictures) | Yes (auto-detects mode) | Yes (an image) | SSTV |
 | **Rig Server** (REMOTE menu) | FT8 / FT4 / other data modes | In WSJT-X | In WSJT-X | FT8 via the rig server |
 | **WSPR Transmit** / **WSPR Receive** | WSPR (propagation beacon) | Yes | Yes (beacon) | WSPR |
 
-So: most modes both read and send — **CW, RTTY, PSK, WSPR** have a decode window with a text display, and **MT63, Feld-Hell, and SSTV** have a separate Transmit window and a Receive window each (Feld-Hell receive shows a picture, SSTV receive paints the image and auto-detects the mode). Only **FT8** is special — it isn't done inside IcomRigControl at all, but in the well-known program WSJT-X, with IcomRigControl acting as the radio WSJT-X talks to. That last arrangement is what the Rig Server chapter explains.
+So: most modes both read and send — **CW, RTTY, PSK, Olivia / Contestia, WSPR** have a decode window with a text display, and **MT63, Feld-Hell, and SSTV** have a separate Transmit window and a Receive window each (Feld-Hell receive shows a picture, SSTV receive paints the image and auto-detects the mode). Only **FT8** is special — it isn't done inside IcomRigControl at all, but in the well-known program WSJT-X, with IcomRigControl acting as the radio WSJT-X talks to. That last arrangement is what the Rig Server chapter explains.
 
 > **Why FT8 is handled differently.** — FT8 is a tightly-timed, automatically-sequenced mode that WSJT-X already does superbly and that nearly every operator in the world runs with WSJT-X. Rather than reinvent it, IcomRigControl lets WSJT-X use your radio *through* IcomRigControl (so your waterfall, meters, and logging keep running). You get the best FT8 software and IcomRigControl's safety and conveniences at the same time.
 
@@ -196,7 +197,7 @@ The **SWR (Standing Wave Ratio) guard** watches your antenna match while you tra
 
 All of the digital-mode windows open from the menu bar across the top of the main window. The decode and keyer modes live together in one menu:
 
-- In the **DECODE & KEYER** menu: **CW Decode**, **Keyer**, **RTTY Decode**, **PSK31 Decode**, **MT63 Transmit**, **MT63 Receive**, **Feld-Hell Transmit**, **Feld-Hell Receive**, **SSTV Transmit**, **SSTV Receive**, **WSPR Transmit**, and **WSPR Receive**. (The CW Trainer windows and the Voice Keyer live here too.)
+- In the **DECODE & KEYER** menu: **CW Decode**, **Keyer**, **RTTY Decode**, **PSK31 Decode**, **Olivia / Contestia**, **MT63 Transmit**, **MT63 Receive**, **Feld-Hell Transmit**, **Feld-Hell Receive**, **SSTV Transmit**, **SSTV Receive**, **WSPR Transmit**, and **WSPR Receive**. (The CW Trainer windows and the Voice Keyer live here too.)
 - In the **REMOTE** menu: **Rig Server** and **Companion Programs** — the FT8 path (covered in its own chapter).
 
 Every mode window is **non-modal**, which means the main dashboard — the meters, the transmit indicator, the PTT controls, and the red TX-Inhibit banner — stays visible beside it. You can keep a mode window open and still watch your radio's status on the dashboard the whole time.
@@ -733,6 +734,22 @@ The big difference from every other reader is that MT63 carries **no 'push to st
 > **It locks once, and both settings must match.** — Two things trip people up. First, **Bandwidth and Interleave must match the sender exactly** — there's no auto-detect, so a mismatch in either means garbage or nothing. Second, this first version **locks once and holds**: it doesn't continuously re-track a drifting signal. If conditions change a lot and it stops copying, click **Stop** then **Start** to re-lock. And tune reasonably close — it corrects only a few hertz on its own (about ±2.5 Hz at 1000 Hz, less at 500, more at 2000).
 
 ![The MT63 Receive window: the Start / Stop / Clear / Save… buttons and the Bandwidth and Interleave pickers, the scrolling decoded-text area, and the LOCKED indicator with its tuning hint.](images/06-mt63-receive-window.png)
+
+
+## Olivia and Contestia, Two Other Rugged Modes
+
+**Olivia** and **Contestia** do the same job as MT63, getting text through bad conditions, in a much narrower signal. They send one tone at a time, very slowly, with heavy error correction, and can print text from a signal you can barely hear. Contestia is twice as fast as Olivia, a little less tough, and prints only capitals.
+
+Open **Olivia / Contestia** in the **DECODE & KEYER** menu. One window receives and sends. The name gives the number of tones and the width: **8/500** means 8 tones in 500 Hz. Both stations must pick exactly the same one; **Olivia 8/500** is the place to start.
+
+![The Olivia / Contestia window: the Start, Stop, Clear and Save… buttons, the Mode picker, the Center box and the Weak signals button across the top; the large scrolling text area; and the type box with Send, Stop Sending and Calibrate Drive… along the bottom.](images/06-olivia-window.png)
+
+1. Put the radio in **USB** and pick the **Mode**. Leave **Center** at 1500.
+2. Click **Start** and tune the signal to the middle of the audio. When the line at the lower right says **Copying ✓**, text follows a few seconds later.
+3. To answer, type in the box, check the time shown under it, and click **Send**. Turn the power down first: the transmitter stays on for the whole message.
+4. Click **Stop Sending** if you need to end it early.
+
+> **Not yet tried on the air.** — Both modes were checked against the fldigi program on a computer, in both directions. A contact over the radio is still to come. The User Manual's chapter on Olivia and Contestia has every control and a troubleshooting list.
 
 Next: Feld-Hell — the mode that paints your text as a picture.
 
@@ -1414,8 +1431,8 @@ If a mode was decoding or transmitting fine and then quit:
 | Question | Answer |
 | --- | --- |
 | Do I need a TNC or a sound-card interface box? | No. IcomRigControl uses the radio's built-in USB sound card directly — no external modem or interface. One USB cable does everything. |
-| Do I need any other software? | No, except for **FT8/FT4**, which run in WSJT-X through the Rig Server. CW, RTTY, PSK, MT63, Feld-Hell, and SSTV are all built in. |
-| Which modes can I receive, and which only transmit? | **Receive + transmit:** CW, RTTY, PSK (31/63/125/QPSK31), MT63, Feld-Hell, SSTV, and WSPR — each has a receive window (Feld-Hell and SSTV receive show a picture). The only mode you can't do in-app is **FT8**, which runs in WSJT-X through the Rig Server. |
+| Do I need any other software? | No, except for **FT8/FT4**, which run in WSJT-X through the Rig Server. CW, RTTY, PSK, Olivia, Contestia, MT63, Feld-Hell, and SSTV are all built in. |
+| Which modes can I receive, and which only transmit? | **Receive + transmit:** CW, RTTY, PSK (31/63/125/QPSK31), Olivia, Contestia, MT63, Feld-Hell, SSTV, and WSPR — each has a receive window (Feld-Hell and SSTV receive show a picture). The only mode you can't do in-app is **FT8**, which runs in WSJT-X through the Rig Server. |
 | Can I send a picture? | Yes — **SSTV (Slow-Scan Television)** sends a still picture as audio. Open **SSTV Transmit**, pick a mode (Martin M1, Scottie S1, or Robot 36), choose an image, and click **Send Image**. Both stations must use the same mode. You can also **receive** pictures: open **SSTV Receive**, which detects the incoming mode automatically and paints the picture as it arrives. |
 | My SSTV picture arrived torn or in the wrong colors — why? | The far station was on a different SSTV mode, or their software didn't catch the mode-label header. Tell them exactly which mode you sent. If the picture is smeared or streaked, your transmit drive was too high — lower it until **ALC barely moves**. |
 | What sideband should I use? | **USB** for all data modes on every band. CW uses the radio's own CW mode. |
@@ -1445,6 +1462,7 @@ If a problem isn't here, check the specific mode's chapter — each ends with it
 | **PSK (Phase-Shift Keying)** | Sending data by shifting the phase of a steady tone. PSK31 is the popular narrow chat version. |
 | **PSK31 / PSK63 / PSK125** | Phase-shift keying at about 31, 63, and 125 baud — the same mode at one, two, and four times the speed (and width). |
 | **QPSK (Quadrature PSK) / QPSK31** | PSK31 with built-in error correction. Copies better in noise, but is sideband-sensitive — both stations must be on USB and QPSK31. |
+| **Olivia / Contestia** | Slow, very rugged text modes that send one tone at a time with heavy error correction. Named by tones and width, such as 8/500. Contestia is twice as fast and prints only capitals. |
 | **MT63** | A rugged text mode spread across 63–64 tones with heavy error correction; keeps copying through noise and fading. Comes in 500/1000/2000 Hz widths. |
 | **Feld-Hell / Hellschreiber** | A 1920s mode that paints letters as dot pictures (7×7 grid) rather than sending data; read by the human eye off the screen. |
 | **SSTV (Slow-Scan Television)** | Sending a still picture over a normal voice-width channel as audio tones, one scan line at a time. IcomRigControl both transmits and receives it (receive auto-detects the mode and paints the picture as it arrives). |

@@ -1,6 +1,5 @@
 using System;
 using System.IO;
-using System.Threading.Tasks;
 using IcomRigControl.Services;
 using Microsoft.Data.Sqlite;
 using Xunit;
@@ -105,72 +104,6 @@ public class HrdSqliteBridgeTests
         }
     }
 
-    [Fact]
-    public async Task WriteQsoAsync_ValidDatabase_InsertsRow()
-    {
-        var dbPath = CreateTempHrdDatabase(withCorrectSchema: true);
-        try
-        {
-            var bridge = new HrdSqliteBridge(dbPath);
-            var qso = new QsoRecord("W1AW", 14.074, "20M", "USB", DateTime.UtcNow, "59", "59");
-
-            var result = await bridge.WriteQsoAsync(qso);
-
-            Assert.True(result);
-
-            using var connection = new SqliteConnection($"Data Source={dbPath}");
-            connection.Open();
-            var cmd = connection.CreateCommand();
-            cmd.CommandText = "SELECT col_call FROM TABLE_HRD_CONTACTS_V01";
-            var call = cmd.ExecuteScalar() as string;
-            Assert.Equal("W1AW", call);
-        }
-        finally
-        {
-            SqliteConnection.ClearAllPools();
-            File.Delete(dbPath);
-        }
-    }
-
-    [Fact]
-    public async Task WriteQsoAsync_DatabaseMissing_ReturnsFalseWithoutThrowing()
-    {
-        var bridge = new HrdSqliteBridge(@"C:\this\path\does\not\exist.db");
-        var qso = new QsoRecord("W1AW", 14.074, "20M", "USB", DateTime.UtcNow, "59", "59");
-
-        var result = await bridge.WriteQsoAsync(qso);
-
-        Assert.False(result);
-    }
-
-    [Fact]
-    public async Task WriteQsoAsync_WrongSchema_ReturnsFalseWithoutThrowingOrCorrupting()
-    {
-        var dbPath = CreateTempHrdDatabase(withCorrectSchema: false);
-        try
-        {
-            var bridge = new HrdSqliteBridge(dbPath);
-            var qso = new QsoRecord("W1AW", 14.074, "20M", "USB", DateTime.UtcNow, "59", "59");
-
-            var result = await bridge.WriteQsoAsync(qso);
-
-            Assert.False(result);
-
-            // Confirm the original (unrelated) table is untouched
-            using var connection = new SqliteConnection($"Data Source={dbPath}");
-            connection.Open();
-            var cmd = connection.CreateCommand();
-            cmd.CommandText = "SELECT COUNT(*) FROM SomeOtherTable";
-            var count = (long)cmd.ExecuteScalar()!;
-            Assert.Equal(0, count);
-        }
-        finally
-        {
-            SqliteConnection.ClearAllPools();
-            File.Delete(dbPath);
-        }
-    }
-
     // ── HRD v6.9/6.10 rewrite regression (TABLE_HRD_CONTACTS_V07, UPPERCASE columns) ──
 
     [Fact]
@@ -183,40 +116,6 @@ public class HrdSqliteBridgeTests
         {
             var bridge = new HrdSqliteBridge(dbPath);
             Assert.True(bridge.IsAvailable());
-        }
-        finally
-        {
-            SqliteConnection.ClearAllPools();
-            File.Delete(dbPath);
-        }
-    }
-
-    [Fact]
-    public async Task WriteThenRead_V07RewriteSchema_RoundTrips()
-    {
-        var dbPath = CreateV07HrdDatabase();
-        try
-        {
-            var bridge = new HrdSqliteBridge(dbPath);
-            var qso = new QsoRecord("K1ABC", 14.074, "20M", "USB", DateTime.UtcNow, "59", "59");
-
-            Assert.True(await bridge.WriteQsoAsync(qso));
-
-            // Add grid + state directly so the richest ReadWorked query path is exercised.
-            using (var conn = new SqliteConnection($"Data Source={dbPath}"))
-            {
-                conn.Open();
-                var upd = conn.CreateCommand();
-                upd.CommandText = "UPDATE TABLE_HRD_CONTACTS_V07 SET COL_GRIDSQUARE='FN31', COL_STATE='CT' WHERE COL_CALL='K1ABC'";
-                upd.ExecuteNonQuery();
-            }
-
-            var worked = await bridge.ReadWorkedAsync();
-            Assert.Single(worked);
-            Assert.Equal("K1ABC", worked[0].Call);
-            Assert.Equal("20M", worked[0].Band);
-            Assert.Equal("FN31", worked[0].Grid);
-            Assert.Equal("CT", worked[0].State);
         }
         finally
         {

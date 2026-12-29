@@ -171,6 +171,8 @@ The real radio is the final word.
 ## 10. Other digital modes (USB sound card, no external program)
 
 - [ ] **PSK31 decode + TX** — PSK31 Decode window copies BPSK31; tuning hint tracks offset; Send transmits. Try PSK63/125 + QPSK31 (Mode picker).
+- [ ] **Olivia / Contestia RX** — with fldigi (or another station) sending Olivia 8/500 and then Contestia 8/500, the window says Copying and prints the text; try it 100 Hz off tune, and with Weak signals on and off. ✎
+- [ ] **Olivia / Contestia TX** — Send is read by fldigi on another radio; the time shown matches; Stop Sending unkeys the radio within about a second; TX Inhibit refuses. Use low power. ✎
 - [ ] **MT63 TX / RX** — MT63 Transmit sends; MT63 Receive locks + copies (bandwidth + interleave must match). ✎
 - [ ] **Feld-Hell TX / RX** — Transmit paints text; Receive shows the scrolling raster.
 - [ ] **SSTV TX / RX** — send a picture (Martin/Scottie/Robot); SSTV Receive auto-detects the mode and paints the image; Save… writes a PNG. ✎
@@ -198,6 +200,7 @@ The real radio is the final word.
 - [ ] **Per-QSO audio** — with Band DVR monitoring, a logged QSO gets a ♪ clip; Play works.
 - [ ] **Callsign lookup** — QRZ/HamQTH/Callook fills details (needs credentials where required).
 - [ ] **HRD bridge** — Awards/DX read worked entities from HRD's log (your v6.10 `.hrdsql`).
+- [ ] **Contacts into HRD** — work on a COPY of your HRD logbook first: put the copy's path in Settings and open the same copy in HRD. Log a contact: the Integrations line says **added to HRD**, and a copy appears in Documents/IcomRigControl/HrdBackups. In HRD, check callsign, date, time, frequency, band, mode, reports, name, grid. Try with HRD open and closed. ✎ *does HRD show it at once, or only after reopening the logbook?*
 - [ ] **Awards window** — DXCC / grid / WAS counts show from this app's log + HRD.
 - [ ] **Grid Map (VUCC)** — worked grids fill in on the map; unique-grid count vs. 100.
 - [ ] **Analytics** — totals + per-band/mode/year/hour charts render.

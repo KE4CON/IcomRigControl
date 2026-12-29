@@ -1,0 +1,112 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:IcomRigControl.UI.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="880" d:DesignHeight="560"
+        x:Class="IcomRigControl.UI.Views.OliviaWindow"
+        x:DataType="vm:OliviaViewModel"
+        Title="Olivia / Contestia"
+        Width="880" Height="560"
+        Background="{DynamicResource ThemeBg}">
+
+    <Grid RowDefinitions="Auto,*,Auto,Auto,Auto" Margin="16">
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8" Margin="0,0,0,10">
+            <Button Content="Start" Command="{Binding StartReceiveCommand}"
+                    IsEnabled="{Binding !IsReceiving}"
+                    Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="12,6">
+                <Button.Styles>
+                    <Style Selector="Button:pointerover /template/ ContentPresenter">
+                        <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                        <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
+                    </Style>
+                </Button.Styles>
+            </Button>
+            <Button Content="Stop" Command="{Binding StopReceiveCommand}"
+                    IsEnabled="{Binding IsReceiving}"
+                    Background="{DynamicResource ThemeDanger}" Foreground="{DynamicResource ThemeText}" Padding="12,6">
+                <Button.Styles>
+                    <Style Selector="Button:pointerover /template/ ContentPresenter">
+                        <Setter Property="Background" Value="{DynamicResource ThemeDanger}"/>
+                        <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnDanger}"/>
+                    </Style>
+                </Button.Styles>
+            </Button>
+            <Button Content="Clear" Command="{Binding ClearCommand}"
+                    Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="12,6"/>
+            <Button Content="Save…" Command="{Binding SaveCommand}"
+                    Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="12,6"
+                    ToolTip.Tip="Save the decoded text to a file you can open and print."/>
+
+            <TextBlock Text="Mode" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+            <ComboBox ItemsSource="{Binding Modes}" SelectedItem="{Binding SelectedMode}"
+                      Width="165" IsEnabled="{Binding !IsReceiving}"
+                      ToolTip.Tip="The number of tones and the width in Hz. Both stations must use exactly the same one. Olivia 8/500 is a common choice. Set before Start."/>
+
+            <TextBlock Text="Center" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+            <NumericUpDown Value="{Binding CenterHz}" Minimum="1000" Maximum="2000" Increment="50"
+                           FormatString="0" Width="120"
+                           IsEnabled="{Binding !IsReceiving}"
+                           ToolTip.Tip="The audio tone (Hz) at the middle of the signal. 1500 is usual."/>
+            <TextBlock Text="Hz" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center"/>
+
+            <ToggleButton IsChecked="{Binding WeakSignals, Mode=OneWay}" Content="Weak signals"
+                          Command="{Binding ToggleWeakSignalsCommand}"
+                          VerticalAlignment="Center" Margin="10,0,0,0"
+                          ToolTip.Tip="Reach a little further down into the noise. A stray character prints now and then while no one is sending.">
+                <ToggleButton.Styles>
+                    <Style Selector="ToggleButton">
+                        <Setter Property="Background" Value="{DynamicResource ThemeButton}"/>
+                        <Setter Property="Foreground" Value="{DynamicResource ThemeButtonText}"/>
+                        <Setter Property="Padding" Value="10,6"/>
+                    </Style>
+                    <Style Selector="ToggleButton:checked /template/ ContentPresenter">
+                        <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                        <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
+                    </Style>
+                    <Style Selector="ToggleButton:pointerover /template/ ContentPresenter">
+                        <Setter Property="Background" Value="{DynamicResource ThemeButton}"/>
+                    </Style>
+                    <Style Selector="ToggleButton:checked:pointerover /template/ ContentPresenter">
+                        <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                        <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
+                    </Style>
+                </ToggleButton.Styles>
+            </ToggleButton>
+        </StackPanel>
+
+        <Border Grid.Row="1" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="10">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <TextBlock Text="{Binding DecodedText}" Foreground="{DynamicResource ThemeText}"
+                           FontFamily="Courier New" FontSize="18" TextWrapping="Wrap"/>
+            </ScrollViewer>
+        </Border>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8" Margin="0,10,0,0">
+            <TextBox Text="{Binding SendText}" Width="470" PlaceholderText="Type to transmit"/>
+            <Button Content="Send" Command="{Binding SendCommand}"
+                    Background="{DynamicResource ThemeAccent}" Foreground="{DynamicResource ThemeText}" Padding="14,6" FontWeight="Bold">
+                <Button.Styles>
+                    <Style Selector="Button:pointerover /template/ ContentPresenter">
+                        <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                    </Style>
+                </Button.Styles>
+            </Button>
+            <Button Content="Stop Sending" Command="{Binding StopSendingCommand}" IsEnabled="{Binding IsSending}"
+                    Background="{DynamicResource ThemeDanger}" Foreground="{DynamicResource ThemeText}" Padding="12,6"
+                    ToolTip.Tip="End the transmission now and put the radio back to receive."/>
+            <Button Content="Calibrate Drive…" Command="{Binding OpenDriveCalibrationCommand}"
+                    Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="12,6"
+                    ToolTip.Tip="Auto-set the transmit audio drive so the radio's ALC reads clean. Keys the radio with a test tone — use a dummy load."/>
+        </StackPanel>
+
+        <Grid Grid.Row="3" ColumnDefinitions="*,Auto" Margin="0,8,0,0">
+            <TextBlock Text="{Binding SendTime}" Foreground="{DynamicResource ThemeSubtext}" FontSize="12"/>
+            <TextBlock Grid.Column="1" Text="{Binding SignalHint}" Foreground="{DynamicResource ThemeSuccess}" FontSize="12"/>
+        </Grid>
+
+        <TextBlock Grid.Row="4" Text="{Binding Status}" Foreground="{DynamicResource ThemeSuccess}" FontSize="12"
+                   TextWrapping="Wrap" Margin="0,10,0,0"/>
+    </Grid>
+</Window>

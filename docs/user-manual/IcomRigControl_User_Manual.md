@@ -2720,7 +2720,9 @@ The Installation Guide's 'Logging to Ham Radio Deluxe' chapter walks through fin
 
 - **Awards reflect your HRD history** — open the Awards window and your DXCC/grid/state totals include your HRD contacts (the status line shows the HRD count).
 - **'New one!' is smarter** — the DX cluster flags a spot as new against your whole HRD history, not just this session.
-- **New contacts flow into HRD** — a contact logged here is added to your HRD logbook as a bonus, so you don't double-enter.
+- **New contacts flow into HRD** — a contact logged here is added to your HRD logbook as a bonus, so you don't double-enter: callsign, date, time, frequency, band, mode, signal reports, name, grid, state and notes. The **Integrations** line in the main window then says, for example, **K1ABC added to HRD**. This needs HRD 6.9 or later; the logbook of an older HRD is only read.
+- **Your HRD log is copied first** — before the first contact it adds after each start, IcomRigControl copies your HRD logbook to **Documents\IcomRigControl\HrdBackups** and keeps the five newest copies. If the copy can't be made, nothing is written to HRD.
+- **No doubles** — if the same contact (callsign, band, mode and minute) is already in HRD, it is not added again.
 
 
 ## N1MM and WSJT-X — the Two UDP Links
@@ -2779,7 +2781,7 @@ This chapter is about what the integrations do once they're running. The step-by
 - **"Contacts logged in N1MM/WSJT-X don't appear in IcomRigControl."** The ports don't match. Confirm **N1MM Receive** is on, note the **Listen Port**, and point the other program's broadcast at that exact port (and the right address — `127.0.0.1` if same computer).
 - **"WSJT-X is sending on port 2237 but nothing arrives."** 2237 is WSJT-X's own protocol, which IcomRigControl doesn't read. Use WSJT-X's N1MM-style contact broadcast on its Reporting tab instead (Installation Guide).
 - **"Can N1MM/WSJT-X change my radio through IcomRigControl?"** No — the links are data-only (see the note above). To change bands from those programs, share the radio's CAT per the Installation Guide.
-- **"A contact didn't copy to HRD."** The write is best-effort and never blocks your own log. Confirm the HRD bridge is on and the database path is writable; your contact is safely in IcomRigControl's log regardless.
+- **"A contact didn't copy to HRD."** Look at the **Integrations** line in the main window: it says why, for example that HRD was busy with its logbook. Your contact is safely in IcomRigControl's own log. To put missed contacts into HRD, use **Export ADIF** in the QSO Logger and import that file in HRD. Contacts logged with a version from before 2026-12-29 were never added to HRD, even with the bridge on, so bring those over the same way.
 - **"I stopped using one of these programs."** Just turn its toggle off in Settings and Save. IcomRigControl keeps logging to its own file as always.
 
 That covers Ham Radio Deluxe, N1MM+, and WSJT-X. The next chapter is for anyone who does not run Ham Radio Deluxe — it shows the other logging programs that work with IcomRigControl, on every operating system, through two open standards.
@@ -9973,6 +9975,7 @@ IcomRigControl keeps everything it saves in two folders. Your **data** — logs,
 | Logs\ | Your QSO logs (ADIF files) and the CSV activity log. |
 | Recordings\ | Continuous Band DVR recordings (WAV). |
 | QsoAudio\ | Short per-QSO audio clips attached to logged contacts (WAV). |
+| HrdBackups\ | Copies of your Ham Radio Deluxe logbook, made before IcomRigControl adds contacts to it (the five newest). |
 | Decoded\ | Saved CW and RTTY decoded-text files (TXT). |
 
 Folders are created as needed — if you've never used the Band DVR, for example, you may not have a Recordings folder yet. That's normal.

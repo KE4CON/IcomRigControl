@@ -554,6 +554,8 @@ Each is stated in full in its BUILD_HISTORY.md entry; this list exists so none i
   (part 3b): that the radio accepts our 1364+556-byte packets at real-time pace with MOD Input = LAN/WLAN, the
   key-to-sound delay, and whether our 150 ms transmit buffer (wfview's; kappanhang asks for 300) is enough on Wi-Fi.
 - PSK31: real off-air signals.
+- HRD Logbook writes (2026-12-29): on a COPY of a real HRD 6.10 logbook, never the live one first: that HRD shows the added
+  contact correctly, with HRD open and closed. Format from HRD's own Logbook Validator page; HrdLogWriter copies the log first.
 - Full-control pass group 1 (2026-12-21): every new control on each radio (TX width, AGC time, Radio TS, XFC,
   BUSY/TONE/OVF, 705 duplex offset, split offsets, MK2 APF/IP+/TX inhibit/RX ANT). IC-7300: whether it answers
   15 05 / 15 07 (Hamlib says yes, community). Its FM split offset format was read on manual 11a p.19-10 (2026-12-24).

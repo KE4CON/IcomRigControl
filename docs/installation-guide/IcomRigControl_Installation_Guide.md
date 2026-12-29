@@ -909,7 +909,7 @@ That completes remote operation. The next chapters set up the logging-program in
 
 *Let IcomRigControl read your HRD Logbook (for awards and DX alerts) and add contacts to it.*
 
-> **In a nutshell** — Find your **Ham Radio Deluxe (HRD) Logbook** database file (a `.hrdsql` file on current HRD), then in IcomRigControl open **Settings → Ham Radio Deluxe**, paste that path into **HRD Logbook database path**, and turn the **HRD Bridge** toggle to **ON**. IcomRigControl will read your HRD log (to know which countries and bands you've worked) and add new contacts to it as a bonus. It works with current HRD (v6.10) and older versions alike.
+> **In a nutshell** — Find your **Ham Radio Deluxe (HRD) Logbook** database file (a `.hrdsql` file on current HRD), then in IcomRigControl open **Settings → Ham Radio Deluxe**, paste that path into **HRD Logbook database path**, and turn the **HRD Bridge** toggle to **ON**. IcomRigControl will read your HRD log (to know which countries and bands you've worked) and add new contacts to it as a bonus. Reading works with current HRD (v6.10) and older versions alike; adding contacts needs HRD 6.9 or later.
 
 
 ## What the HRD Bridge Does
@@ -934,7 +934,7 @@ IcomRigControl needs the full path to HRD Logbook's database **file**. On curren
 3. Note the **full path to the `.hrdsql` file** it is using. A typical location is under your Documents folder, for example `C:\Users\<you>\Documents\Ham Radio Deluxe\HRD Logbook\<YourCall>.hrdsql` (it may be inside OneDrive if your Documents are synced there).
 4. Copy that full path; you'll paste it into IcomRigControl next.
 
-> **Works with current and older HRD.** — HRD's v6.9/6.10 rewrite renamed things inside the database, but IcomRigControl finds the right contacts table automatically, so the bridge works with current HRD (v6.10) as well as older versions. You just point it at the `.hrdsql` file — nothing else to configure.
+> **Works with current and older HRD.** — HRD's v6.9/6.10 rewrite renamed things inside the database, but IcomRigControl finds the right contacts table automatically, so the bridge reads current HRD (v6.10) as well as older versions. Adding new contacts to HRD needs HRD 6.9 or later. You just point it at the `.hrdsql` file — nothing else to configure.
 
 > **If HRD uses a server database instead of a file.** — IcomRigControl's bridge reads a **local database file** (the `.hrdsql` SQLite file). If your HRD Logbook is instead configured to use a networked MySQL/MariaDB server, this file-path bridge does not apply — and you can simply skip HRD here and rely on IcomRigControl's own log plus ADIF export / Logbook of the World (next chapters).
 
@@ -955,14 +955,14 @@ IcomRigControl needs the full path to HRD Logbook's database **file**. On curren
 
 - Open the **Awards** window (the **LOGGING** menu → **Awards**): your DXCC-entity count, grid squares, and US states now reflect your HRD history plus this session's contacts.
 - In the **DX Cluster** window, spots for a country you haven't worked are flagged with a gold ★ and counted as 'new' — drawn from your HRD log.
-- New contacts you log in IcomRigControl are added into HRD's logbook as well.
+- New contacts you log in IcomRigControl are added into HRD's logbook as well, and the **Integrations** line in the main window says so (**K1ABC added to HRD**). Before the first one after each start, your HRD logbook is copied to **Documents\IcomRigControl\HrdBackups**.
 
 
 ## Troubleshooting
 
 - **"Awards and 'new one' flags look empty."** Confirm the **HRD Logbook database path** points to the real `.hrdsql` file (not its folder), that the **HRD Bridge** toggle is **ON**, and that you clicked **Save Settings**. If HRD is open and locking the file, try again with HRD closed.
 - **"It can't open the database."** Double-check the path is exact and the file exists. If your HRD uses a MySQL/MariaDB server instead of a local file, the file bridge doesn't apply (see the note above).
-- **"A contact didn't appear in HRD."** The write is best-effort; it never blocks your own log. Confirm the bridge is ON and the path is writable. Your contact is still safely in IcomRigControl's own log regardless.
+- **"A contact didn't appear in HRD."** The **Integrations** line in the main window says why, for example that HRD was busy with its logbook. Confirm the bridge is ON. Your contact is still safely in IcomRigControl's own log; to bring it over, use **Export ADIF** in the QSO Logger and import that file in HRD.
 - **"I switched logging programs."** Just turn **HRD Bridge: OFF** and Save. IcomRigControl keeps logging to its own file as always.
 
 The next chapter connects IcomRigControl to N1MM Logger+ and WSJT-X over the network.

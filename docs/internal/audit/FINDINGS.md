@@ -48,6 +48,18 @@ None yet.
 
 ## Sessions
 
+### 2026-12-29 — Contacts into HRD Logbook (found while studying DM780)
+
+Source: the code on main; HRD Software's Logbook Validator page (utilities.hamradiodeluxe.com/HRD_Logbook_Validator.html,
+its own code read); Cloudlog's install.sql (community) for COL_FREQ as a bigint.
+- ☑ HrdSqliteBridge's write had no caller outside the tests, though the guides said contacts go into HRD. Now HrdLogWriter.
+  Tests: HrdLogWriterTests.LoggingAContact_AddsItToHrd_AfterCopyingTheLog, MainWindow_StartsAndStopsTheHrdWriter.
+- ☑ That write used YYYYMMDD, HHMM and MHz; HRD 6.9+ keeps YYYY-MM-DD, HH:MM:SS and whole Hz. The old tests used a made-up
+  layout, so they passed. Test: HrdLogWriterTests.Contact_IsStoredInHrdsOwnFormat_WithEveryFilledInBox.
+- ☐ On a copy of a real HRD 6.10 logbook (TESTING_CHECKLIST): the layout check accepts it, HRD shows the contact correctly
+  (open and closed), and HRD's own derived fields (country, distance) being blank does no harm. The bands' upper or lower
+  case follows the newest contact in the log.
+
 ### 2026-12-24 — The program follows the radio (state sync)
 
 Source: the code on main (Jim asked whether changes on the radio show in the program and the other way round); IC-705

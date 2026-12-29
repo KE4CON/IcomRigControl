@@ -30,6 +30,7 @@
                 ["Logs\\", "Your QSO logs (ADIF files) and the CSV activity log."],
         ["Recordings\\", "Continuous Band DVR recordings (WAV)."],
         ["QsoAudio\\", "Short per-QSO audio clips attached to logged contacts (WAV)."],
+        ["HrdBackups\\", "Copies of your Ham Radio Deluxe logbook, made before IcomRigControl adds contacts to it (the five newest)."],
         ["Decoded\\", "Saved CW and RTTY decoded-text files (TXT)."]
       ]
     }},

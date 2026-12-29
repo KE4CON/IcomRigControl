@@ -1679,7 +1679,9 @@ catch
 }
 ```
 
-`Mode=ReadOnly` is a guarantee at the connection level that a read path cannot alter HRD's file. `IsAvailable` exists precisely so the app can decide whether to even offer the bridge, by checking that the file exists and has a recognizable contacts table — without writing anything. And every method catches broadly: a locked file (HRD has it open), a corrupt database, a permissions problem, or an unrecognized schema all resolve to a quiet 'not available' or an empty result. The write path returns false rather than throwing on any trouble, so even writing a QSO into HRD can fail harmlessly.
+`Mode=ReadOnly` is a guarantee at the connection level that a read path cannot alter HRD's file. `IsAvailable` exists precisely so the app can decide whether to even offer the bridge, by checking that the file exists and has a recognizable contacts table — without writing anything. And every method catches broadly: a locked file (HRD has it open), a corrupt database, a permissions problem, or an unrecognized schema all resolve to a quiet 'not available' or an empty result. The write path returns a result with the reason rather than throwing.
+
+Writing is `HrdLogWriter`'s job. It listens to `QsoLogger.QsoLogged` (so only contacts logged live here, after they are safe in the local log), works on a background thread one contact at a time, and copies HRD's logbook with SQLite's own backup before the first write of a run. `HrdSqliteBridge.WriteQso` then writes only to a table it recognizes: `TABLE_HRD_CONTACTS_V07` or newer, with an `INTEGER PRIMARY KEY`, whose newest contact is stored the way HRD's own Logbook Validator page describes (dates `YYYY-MM-DD`, times `HH:MM:SS`, frequency in whole Hz). Anything else is refused with a reason, shown on the main window's Integrations line.
 
 
 ## Why None of This Can Break Logging

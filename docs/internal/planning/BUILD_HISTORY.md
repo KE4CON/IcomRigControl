@@ -1519,3 +1519,9 @@ status panel; "Compose form" opens Pat's web GUI in the built-in browser pane); 
   the window length), `SstvToneTrack` (spectrum peak in a longer window for noisy signals). SstvFreq removed. The window
   lengths were chosen by measuring against the original picture at 0 to 30 dB. NOT BUILT: SC2-120 (sources disagree), Martin M3 /
   M4, Scottie 3 / 4, black-and-white Robot, joining a picture part way, FSK ID after the picture.
+- Ham Radio Deluxe link (for DM780) — IMPLEMENTED 2026-12-29, UNTESTED WITH DM780. `HrdProtocol` (text line and binary UTF-16
+  forms, found per request) + `HrdRadioServer` (TCP 7809, 127.0.0.1 only, off until started), in the lower half of the Rig
+  Server window. GROUNDING: HRD Software's forum post node/34951 (requests); JS8Call HRDTransceiver.cpp (community, ONE source:
+  header, get radios, vfo-count, frequencies). Mode set to the mode already in use sends nothing, so filter and data mode stay.
+  DESIGN CHOICES, not published facts: reply "Error" for a refusal, id "IcomRigControl", vfo-count 2, our own button, dropdown
+  and slider names (WSJT-X looks for TX, Split, Mode and Data / D1). NOT BUILT: VFO A/B buttons, tuner, other computers.

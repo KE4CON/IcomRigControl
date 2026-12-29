@@ -262,6 +262,7 @@ The real radio is the final word.
 - [ ] **Point WSJT-X** — "Point WSJT-X at IcomRigControl" writes the CAT settings (backup made); WSJT-X controls the radio via the Rig Server.
 - [ ] **com0com CAT sharing (Windows)** — the helper generates the setupc + hub4com batch scripts for a serial-only program (HRD Rig Control/DM780). ✎
 - [ ] **Ham Radio Deluxe buttons** — on the Windows computer with HRD: the card finds HRD by itself, and Rig Control, Logbook, DM780, Satellite Tracking and Rotor Control each start; pressing one again says it is already running. (No rotor needed: only that the program opens.)
+- [ ] **Ham Radio Deluxe link, with DM780** — on the Windows computer, HRD Rig Control closed, Receive-Only ON: Rig Server window → Start HRD link; connect DM780's Radio pane to 127.0.0.1 port 7809. Connected shows 1; the frequency and mode follow both ways. Then a dummy load, Receive-Only OFF: DM780 keys and unkeys; closing DM780 while it transmits unkeys the radio. Click **Copy list** and keep the list whatever happens. ✎
 - [ ] **WSJT-X decode companions** — GridTracker/JTAlert receive decodes (UDP multicast guidance).
 
 ## 18. Station tools

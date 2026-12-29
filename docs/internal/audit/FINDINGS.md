@@ -48,6 +48,22 @@ None yet.
 
 ## Sessions
 
+### 2026-12-29 — Ham Radio Deluxe link (for DM780): checked against published sources only
+
+Method: M2 (reference oracle), on paper and on a computer. Requests: HRD Software's forum post "HRD Radio Control API"
+(forums.hamradiodeluxe.com/node/34951), read through a page reader because the site did not answer directly. Message header
+and start-up order: JS8Call's HRDTransceiver.cpp (community, one source). DM780's own address and port settings: HRD's DM780
+V5 user guide, p.11.
+
+- ☑ The start-up steps of the published client, repeated over a real connection, all get usable answers. Test:
+  `HrdRadioServerTests.PublishedClientsStartUp_Works`.
+- ☑ Receive-Only refuses to key; losing the program, or stopping the link, while transmitting unkeys the radio. Tests:
+  `Transmit_IsRefusedInReceiveOnly`, `LosingTheProgramWhileTransmitting_UnkeysTheRadio`.
+- ☐ DM780 itself: which requests it sends, whether it accepts our name and version, and whether it uses the text or the binary
+  form. Needs the Windows computer with HRD.
+- ☐ The forum post describes the S-meter answer two ways. We follow its example, "S4,65,255".
+- Not covered: JS8Call and WSJT-X themselves were not run against the link, and no real radio was used.
+
 ### 2026-12-29 — SSTV: 18 picture types and a new receiver, checked against slowrx
 
 Method: M2 (reference oracle). slowrx (GPL) was built as a separate command-line program and given our transmissions as sound,

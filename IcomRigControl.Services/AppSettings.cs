@@ -170,6 +170,8 @@ public class AppSettings
     public bool RigServerEnabled { get; set; } = false;
     public int RigServerPort { get; set; } = 4532;
     public bool RigServerAllowLan { get; set; } = false;
+    // The Ham Radio Deluxe link (HrdRadioServer): this computer only, always started by hand.
+    public int HrdLinkPort { get; set; } = HrdProtocol.DefaultPort;
 
     // ── MQTT / Home Assistant bridge (Wave 6) ────────────────────────────
     // Publishes the radio's live state to an MQTT broker using Home Assistant's

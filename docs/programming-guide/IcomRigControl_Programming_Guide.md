@@ -2613,6 +2613,18 @@ Because rigctl has no authentication of its own, the server binds to `127.0.0.1`
 > **Why it matters** — Interoperability is where guessing hurts most, because the thing you are integrating with is the ground truth and you do not control it. A rig-control protocol, a config-file format, and a home-automation discovery schema are all contracts owned by someone else — read them from the owner's source or docs, and the integration works the first time on real software. Infer them from memory and you get the special failure of integration bugs: everything looks right on your side and nothing works on theirs.
 
 
+## The Ham Radio Deluxe Link: Standing In for HRD Rig Control
+
+`HrdRadioServer` answers on TCP 7809 in place of HRD Rig Control, so that DM780, which takes its radio from HRD, can use the `Transceiver`. `HrdProtocol` holds the message format apart from the sockets, as `RigctldProtocol` does. There are two forms: a plain text line, and a 16-byte little-endian header (size, two fixed marks, a checksum left at 0) followed by UTF-16 text. The server recognizes the form of each request and replies in the same one.
+
+The requests come from HRD Software’s own forum post “HRD Radio Control API”. The binary header, `get radios`, `get vfo-count` and the two-VFO requests come from one community source, the open-source JS8Call client (`HRDTransceiver.cpp`). HRD’s license forbids taking its programs apart, so nothing was learned that way. **What DM780 itself sends is not published, so the link is untested with DM780.** For that reason every different request is raised once through `RequestSeen` and shown in the window, with those not understood marked.
+
+- **Identity:** `get id` answers `IcomRigControl`, not HRD’s name. If DM780 insists on another answer, the request list will show where it stopped.
+- **Keying:** transmit goes through `SetPttAsync`, and a request while `TransmitInhibited` is set gets `Error`, never `OK`. A session that keyed the radio unkeys it when it ends, however it ends.
+- **Local only:** it binds to `127.0.0.1` with no network option, because the protocol has no password.
+- **Data mode:** read with `QueryModeStateAsync` (26 00) at most every five seconds, and written back with the radio’s own filter number.
+
+
 ## The Companion Launcher: Probe, Never Guess a Path
 
 `CompanionLauncher` detects and launches the programs that can use IcomRigControl as their radio — the `CompanionApp` set includes WSJT-X, N1MM+, HRD, fldigi, Pat, JS8Call, GridTracker, JTAlert, and the author's own APRS-Command and ActivationPlanner. Detection is deliberately humble, and its summary says why: it probes common install locations 'otherwise relies on a user-supplied path … so we never assert a guessed path as fact — we check the real filesystem, and the user corrects a miss.' The core is a pure function that takes the candidates and an existence check, so it is unit-testable with no real disk:

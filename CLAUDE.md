@@ -475,8 +475,9 @@ Headline of every entry in the history, in its original order:
   "Text Modes", internal names still Olivia). Throb IMPLEMENTED 2026-12-29 (PR #226; 16 tests; CivEngine Throb*.cs). PSK250 + QPSK63/125/250 and a new PSK receiver
   IMPLEMENTED 2026-12-29 (PR #228; 31 tests; still its own PSK window, `PskProfile.All`). Slow Hell, Hell X5 / X9, FSK Hell 245 / 105 and
   Hell 80 IMPLEMENTED 2026-12-29 (PR #229; 18 tests; `HellSetting.All`). 18 SSTV modes (were 3) and a new
-  SSTV receiver IMPLEMENTED 2026-12-29 (PR #230; 47 tests; `SstvMode.All`). Next:
-  many signals at once; then the DM780 link. Starting HRD's five programs (Services `HrdPrograms`, buttons on the
+  SSTV receiver IMPLEMENTED 2026-12-29 (PR #230; 47 tests; `SstvMode.All`). DM780 link
+  (Services `HrdProtocol` / `HrdRadioServer`, lower half of the Rig Server window) IMPLEMENTED 2026-12-29 (PR #231; 32 tests), NOT YET TRIED WITH
+  DM780. Next: many signals at once. Starting HRD's five programs (Services `HrdPrograms`, buttons on the
   Companion Programs HRD card) IMPLEMENTED 2026-12-29 (PR #222; 5 tests): start only, no rotor control of our own.
 - CONSOLE LAYOUT (second main-window layout) — IMPLEMENTED 2026-12-20 (Jim asked for a station-console look
   like a screenshot of another program, "similar but our own, never a copy"; he chose to keep Classic as the
@@ -581,6 +582,8 @@ Each is stated in full in its BUILD_HISTORY.md entry; this list exists so none i
 - PSK31 to 250 and QPSK31 to 250: real off-air signals. Checked only on a computer, against fldigi's own PSK code.
 - HRD Logbook writes (2026-12-29): on a COPY of a real HRD 6.10 logbook, never the live one first: that HRD shows the added
   contact correctly, with HRD open and closed. Format from HRD's own Logbook Validator page; HrdLogWriter copies the log first.
+- Ham Radio Deluxe link (2026-12-29): DM780 itself on the Windows computer. Unknown: which requests it sends, whether it accepts our id
+  and version, text or binary form. Ask Jim for the window's Copy list. Keep the link on 127.0.0.1 only: the protocol has no password.
 - Starting HRD's programs (2026-12-29): the five file names in Services `HrdPrograms` on a real HRD 6.10 install.
 - Olivia / Contestia / MFSK / DominoEX / THOR / Throb (2026-12-29): a contact each way over the air; that Stop Sending unkeys within about a second on
   Windows, macOS and Linux. Checked only on a computer, against fldigi's own encoder and decoder.

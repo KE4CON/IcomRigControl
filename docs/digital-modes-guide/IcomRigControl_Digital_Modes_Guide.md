@@ -1185,6 +1185,8 @@ Crucially, **all your transmit safety still applies**, because the other program
 
 > **See also: Winlink (radio email).** — Winlink — email and ICS/Winlink forms over the radio — is driven the same way: IcomRigControl runs the open-source **Pat** engine, and Pat takes the radio's frequency and keying through this same **Rig Server**, so Receive-Only and the SWR guard still apply. Operate it from the dashboard's **REMOTE → Winlink** window, or point Pat at IcomRigControl from the **Companion Programs** window. It's covered in full in the main User Manual chapter "Winlink (Radio Email and Forms)".
 
+> **If you own Ham Radio Deluxe.** — The lower half of the Rig Server window is the experimental **Ham Radio Deluxe link**. It lets HRD's digital modes program, **DM780**, take its radio from IcomRigControl instead of from HRD Rig Control. It has not yet been tried with DM780 itself. The steps are in the Rig Server chapter of the User Manual.
+
 
 ## Troubleshooting
 

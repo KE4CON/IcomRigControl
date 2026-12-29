@@ -3,14 +3,15 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="using:IcomRigControl.UI.ViewModels"
-        mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="520"
+        mc:Ignorable="d" d:DesignWidth="640" d:DesignHeight="770"
         x:Class="IcomRigControl.UI.Views.RigServerWindow"
         x:DataType="vm:RigServerViewModel"
         Title="Rig Server (Hamlib / rigctl)"
-        Width="600" Height="520"
+        Width="640" Height="770"
         Background="{DynamicResource ThemeBg}">
 
-    <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="16">
+    <ScrollViewer>
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto" Margin="16">
 
         <StackPanel Grid.Row="0" Spacing="8" Margin="0,0,0,10">
             <TextBlock Text="Let other ham programs use this radio over the network."
@@ -93,5 +94,65 @@
 
         <TextBlock Grid.Row="3" Text="{Binding Status}" Foreground="{DynamicResource ThemeSuccess}" FontSize="12"
                    TextWrapping="Wrap" Margin="0,10,0,0"/>
+
+        <Border Grid.Row="4" Background="{DynamicResource ThemePanel}" CornerRadius="6" Padding="12" Margin="0,14,0,0">
+            <StackPanel Spacing="8">
+                <TextBlock Text="Ham Radio Deluxe link (experimental): let DM780 use this radio."
+                           Foreground="{DynamicResource ThemeAccentText}" FontWeight="Bold" TextWrapping="Wrap"/>
+                <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource ThemeSubtext}"
+                           Text="DM780 normally gets its radio from HRD Rig Control. With this on, IcomRigControl answers in its place. Close HRD Rig Control first: only one of the two can run. Not yet tried with DM780; the list below shows what it asks for."/>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="Port:" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center"/>
+                    <TextBox Text="{Binding HrdPort}" Width="90" IsEnabled="{Binding !IsHrdRunning}"/>
+                    <Button Content="Start HRD link" Command="{Binding StartHrdCommand}" IsEnabled="{Binding !IsHrdRunning}"
+                            Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}" Padding="14,6">
+                        <Button.Styles>
+                            <Style Selector="Button:pointerover /template/ ContentPresenter">
+                                <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                                <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
+                            </Style>
+                        </Button.Styles>
+                    </Button>
+                    <Button Content="Stop HRD link" Command="{Binding StopHrdCommand}" IsEnabled="{Binding IsHrdRunning}"
+                            Background="{DynamicResource ThemeDanger}" Foreground="{DynamicResource ThemeText}" Padding="14,6">
+                        <Button.Styles>
+                            <Style Selector="Button:pointerover /template/ ContentPresenter">
+                                <Setter Property="Background" Value="{DynamicResource ThemeDanger}"/>
+                                <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnDanger}"/>
+                            </Style>
+                        </Button.Styles>
+                    </Button>
+                    <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource ThemeAccentText}"
+                               Text="{Binding HrdClientCount, StringFormat='Connected: {0}'}" IsVisible="{Binding IsHrdRunning}"/>
+                </StackPanel>
+                <TextBlock Text="{Binding HrdStatus}" Foreground="{DynamicResource ThemeSuccess}" FontSize="12" TextWrapping="Wrap"/>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="What the other program asked for (? = not understood):" VerticalAlignment="Center"
+                               Foreground="{DynamicResource ThemeSubtext}" FontSize="11"/>
+                    <Button x:Name="CopyRequestsButton" Content="Copy list" Click="OnCopyRequests" Padding="10,4"
+                            Background="{DynamicResource ThemeButton}" Foreground="{DynamicResource ThemeText}">
+                        <Button.Styles>
+                            <Style Selector="Button:pointerover /template/ ContentPresenter">
+                                <Setter Property="Background" Value="{DynamicResource ThemeAccent}"/>
+                                <Setter Property="TextBlock.Foreground" Value="{DynamicResource ThemeOnAccent}"/>
+                            </Style>
+                        </Button.Styles>
+                    </Button>
+                </StackPanel>
+                <Border BorderBrush="{DynamicResource ThemeSubtext}" BorderThickness="1" CornerRadius="4" Height="130" Padding="6">
+                    <ScrollViewer>
+                        <ItemsControl ItemsSource="{Binding HrdRequests}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding}" Foreground="{DynamicResource ThemeText}" FontFamily="Courier New"
+                                               FontSize="12" TextWrapping="Wrap"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Border>
+            </StackPanel>
+        </Border>
     </Grid>
+    </ScrollViewer>
 </Window>

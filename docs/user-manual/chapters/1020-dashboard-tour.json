@@ -50,6 +50,7 @@
         ["DECODE & KEYER", "CW Decode", "Live Morse decoding and Zero Beat"],
         ["DECODE & KEYER", "RTTY Decode", "Live teleprinter decode and keyboard transmit"],
         ["DECODE & KEYER", "PSK31 Decode", "PSK31 to PSK250 and QPSK decode and transmit"],
+        ["DECODE & KEYER", "Many PSK Signals", "Every PSK31 or PSK63 signal in the passband, one line each"],
         ["DECODE & KEYER", "Text Modes (Olivia, MFSK, THOR…)", "Olivia, Contestia, MFSK, DominoEX, THOR and Throb, receive and transmit"],
         ["DECODE & KEYER", "MT63 Transmit / Receive", "The MT63 text mode, each direction"],
         ["DECODE & KEYER", "Feld-Hell Transmit / Receive", "The Feld-Hell picture-text mode and six relatives, each direction"],

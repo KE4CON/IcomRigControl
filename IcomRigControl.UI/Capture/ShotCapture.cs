@@ -36,7 +36,7 @@ public static class ShotCapture
     {
         "OpenQsoLogger", "OpenMemoryEditor", "OpenAwards", "OpenGridMap", "OpenAnalytics",
         "OpenCwKeyer", "OpenCwDecode", "OpenCwTrainer", "OpenCwSendTrainer", "OpenRttyDecode",
-        "OpenPskDecode", "OpenOlivia", "OpenMt63Transmit", "OpenMt63Receive", "OpenFeldHellTransmit",
+        "OpenPskDecode", "OpenPskBand", "OpenOlivia", "OpenMt63Transmit", "OpenMt63Receive", "OpenFeldHellTransmit",
         "OpenFeldHellReceive", "OpenSstvTransmit", "OpenSstvReceive", "OpenWsprTransmit",
         "OpenWsprReceive", "OpenVoiceKeyer", "OpenAutoDrive", "OpenAntennaTune", "OpenRxAudio",
         "OpenDxCluster", "OpenPropagation", "OpenGreyLine", "OpenNcdxfBeacons", "OpenSatellite",
@@ -213,6 +213,9 @@ public static class ShotCapture
                 break;
             case StationBookViewModel book:
                 book.SeedDemo();
+                break;
+            case PskBandViewModel band:
+                band.SeedDemo();
                 break;
             case SstvTransmitViewModel sstvSend:
                 sstvSend.SeedDemo(SstvTestCard(sstvSend.SelectedMode.Mode));

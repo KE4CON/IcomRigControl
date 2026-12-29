@@ -109,4 +109,22 @@ public class PskModesTests
         var peaks = audio.TakeLast(Rate * 9 / 10).Chunk(80).Select(c => c.Max(Math.Abs));
         Assert.All(peaks, peak => Assert.InRange(peak, 0.5, 0.61));
     }
+
+    /// A strong carrier 500 or 1000 Hz away, give or take a little, used to fold in as a false signal.
+    [Theory]
+    [InlineData(484.4)]
+    [InlineData(515.6)]
+    [InlineData(984.4)]
+    [InlineData(1015.6)]
+    public void AStrongSignalFurtherAway_DoesNotFoldIn(double apartHz)
+    {
+        var random = new Random(1);
+        var audio = new float[10 * Rate];
+        for (int i = 0; i < audio.Length; i++)
+            audio[i] = (float)(0.3 * Math.Cos(2 * Math.PI * 900 * i / Rate) + 0.002 * (random.NextDouble() - 0.5));
+        var reader = new PskDecoder(PskProfile.Bpsk31 with { CenterFrequencyHz = 900 + apartHz }, Rate);
+        reader.Feed(audio);
+        Assert.InRange(reader.SignalQuality, 0, 0.35); // where plain noise stays
+        Assert.False(reader.HearsSignal);
+    }
 }

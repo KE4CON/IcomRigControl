@@ -2194,6 +2194,19 @@ QPSK31 runs at the same 31.25 baud and the same Varicode, but instead of a two-s
 The decoder also needed a DSP change the project flags as 'do NOT revert.' BPSK uses a full-symbol boxcar matched filter, but QPSK's plus/minus-90-degree steps make the pulse-shaped carrier glide across a symbol, so a full-symbol average smears every symbol to the halfway angle (measured, not assumed). QPSK instead samples a short centered boxcar at the pulse's stationary center. The automatic frequency control differs too: BPSK squares the differential to remove its two data phases, QPSK raises it to the fourth power to remove all four — which halves the pull-in range, so the operator must tune closer.
 
 
+## Reading Many PSK Signals at Once
+
+`PskBand` feeds the **Many PSK Signals** window through the `PskBandService`. It lowers the sample rate to 11,025 a second, asks `PskBandFinder` where the signals are, and gives each one its own `PskDecoder`, first replaying the last five seconds so the start of a message is not lost.
+
+`PskBandFinder` does not look for loud tones. It takes a spectrum through the same filter the decoder uses, and checks at each tone whether the phase moves from symbol to symbol the way PSK does. Noise fails that test however loud it is. A steady carrier fails a second test, because its phase never swings.
+
+- **Copies:** a strong signal can also be read a little to either side of its real tone. `IsCopy`, `DropCopies` and `DropDoubles` keep only the real one.
+- **Held letters:** a new line waits for six letters, and the newest letters are held for 48 symbols and dropped if the signal turns out to have ended.
+- **The fold-in fault:** `PskDecoder` first took plain averages for its 16 steps per symbol. That let a strong signal 500 or 1000 Hz away appear at the decoder's own tone. The steps now overlap with a smooth weighting (`_sumA`, `_sumB`, `_sumC`). Do not go back to plain averages; `AStrongSignalFurtherAway_DoesNotFoldIn` guards it.
+
+The thresholds were measured with made-up signals and noise. The measurements are in `docs/internal/audit/FINDINGS.md`.
+
+
 ## MT63: Spreading With the Walsh Transform
 
 MT63 is the rugged EMCOMM text mode: 64 differential-BPSK tones spread across the bandwidth, with each character smeared over all 64 carriers by an inverse Walsh-Hadamard transform and then time-interleaved over 32 or 64 symbols. The point is that a burst of interference or a few lost carriers only nicks each character instead of destroying it. The Walsh transform and its specific, non-obvious sign convention are copied verbatim from Jalocha's fldigi code, with a warning not to replace it with the symmetric textbook butterfly:

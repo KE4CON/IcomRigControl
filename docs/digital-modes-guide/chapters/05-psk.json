@@ -9,6 +9,7 @@
     "Opening the PSK31 Decode window",
     "Receiving — reading PSK",
     "The tuning hint and AFC",
+    "Many PSK Signals: the whole band at once",
     "Transmitting — Send",
     "The PSK controls reference",
     "Operating example — a PSK31 QSO on 14.070",
@@ -58,6 +59,14 @@
     {"p": "The green **tuning hint** next to the Center box is your friend. It reads **'On frequency ✓'** when you're lined up, or **'Signal is N Hz above/below center'** when you're a little off — so you always know which way to nudge. The decoder also has a built-in **AFC (Automatic Frequency Control)** that follows a signal near the Center tone, so once you're close it holds the lock for you: within about **7 Hz** for PSK31 and **3 Hz** for QPSK31, and farther for the faster modes. When there is only noise, the hint reads **'No signal heard'** and nothing prints."},
     {"callout": {"kind": "important", "label": "The AFC is not a substitute for tuning.", "text": "The AFC only pulls in about 7 Hz on PSK31 and about 3 Hz on QPSK31. Beyond that, retune the radio to bring the signal closer to Center — the mode is so narrow that a tiny dial move is all it takes. Use the waterfall display (in the main program) to *see* where signals are and land on the one you want."}},
 
+    {"h1": "Many PSK Signals: The Whole Band at Once"},
+    {"p": "The PSK31 Decode window follows one signal. **Many PSK Signals** shows every PSK signal the radio lets through, one line each, so you can see who is on, who is calling CQ (an open call to any station), and who is worth answering. It only listens. To answer, you open the station in the PSK31 Decode window."},
+    {"image": {"path": "images/05-many-psk-signals-window.png", "caption": "The Many PSK Signals window. Each line shows the tone, a green CQ mark if the station is calling CQ, the end of what it has sent, and when it was last heard. The chosen station's full text is below."}},
+    {"steps": ["Put the radio in **USB** (Upper Sideband) and choose its **widest filter** (usually FIL1). A narrow filter hides the other stations.", "Tune to the PSK31 part of the band, for example **14.070 MHz** on 20 meters.", "In the **DECODE & KEYER** menu, click **Many PSK Signals**.", "Leave **Mode** at **PSK31**, or pick **PSK63**. The list reads one speed at a time, and the Mode is locked while listening.", "Click **Start**. Lines appear as signals are found, usually a few seconds after a station begins. The status line at the bottom says how many are being heard.", "Click a line to see everything that station has sent in the box below the list.", "To follow or answer it, click **Open in PSK window**. The PSK31 Decode window opens on that tone and starts reading."]},
+    {"table": {"headers": ["Control", "What it does"], "widths": [1.7, 4.8], "rows": [["**Start** / **Stop**", "Begins and ends listening. Stop leaves the list on the screen."], ["**Clear**", "Empties the list. Stations still sending come back by themselves."], ["**Save…**", "Writes every station's text to a file in your **Documents\\IcomRigControl\\Decoded** folder."], ["**Mode**", "PSK31 or PSK63. Set it before Start."], ["**Only stations calling CQ**", "Shows only stations that have sent CQ in the last minute."], ["**Open in PSK window**", "Opens the chosen station in the PSK31 Decode window, where you can answer it."]]}},
+    {"p": "A station that stops sending is dimmed, and its line shows how long ago it was heard. The line goes away after three minutes. If the station comes back on the same tone before then, it keeps its line."},
+    {"callout": {"kind": "note", "label": "What the list can miss.", "text": "It lists up to 40 signals, between tones of 200 and 3000 Hz. A weak signal right beside a strong one may not get a line, and two PSK63 stations closer than about 60 Hz overlap, so only one may be read. Very weak signals that the PSK31 Decode window can still copy may be missing too. This window has been tested on a computer with made-up signals. It has **not yet been tried on the air**."}},
+
     {"h1": "Transmitting — Send"},
     {"steps": [
       "Make sure the radio is on **USB** and set to the frequency and audio level you want (keep the drive low — the Setup chapter).",
@@ -98,7 +107,7 @@
     {"h1": "Honest Limitations"},
     {"bullets": [
       "**Tune close.** The AFC pulls in only a few Hz on PSK31 and QPSK31; it is not a substitute for tuning. Use the waterfall to find signals.",
-      "**One signal at a time.** This reader decodes the single signal nearest the Center tone, not every PSK signal in the passband at once. That's exactly what a normal QSO needs; big contest programs that show many at once are a different tool.",
+      "**One signal at a time in this window.** The PSK31 Decode window reads the single signal nearest the Center tone. To see all of them, use **Many PSK Signals** (earlier in this chapter), which covers PSK31 and PSK63.",
       "**Clean signals copy best.** Like any software reader, it copies strong, clean PSK very well and degrades on very weak signals, heavy interference (QRM), or over-driven 'splattery' transmitters — the same conditions that make it hard for your ear.",
       "**Send is whole-buffer.** Clicking Send transmits the text you've typed as one over; it is not yet a live character-by-character 'type while transmitting' terminal (a planned refinement, as it was for RTTY)."
     ]},
@@ -106,6 +115,7 @@
     {"h1": "Troubleshooting"},
     {"bullets": [
       "**\"Nothing decodes, or only garbage.\"** Confirm the radio is on **USB**. Check the tuning hint — if it never says 'On frequency,' nudge the dial or change the **Center** value to match where the signal actually is. Make sure the radio's receive audio is reaching the computer (the Setup chapter).",
+      "**\"Many PSK Signals stays empty.\"** Check that the radio is on **USB** with its widest filter and tuned to the PSK part of the band, and that **Only stations calling CQ** is off. If the status line says it could not start, close other windows that use the radio's sound: some Linux computers let only one use it at a time.",
       "**\"The first few letters are missing.\"** The decoder waits until it is sure it hears a signal, about a second, before it prints. Starting mid-over, or a weak or off-tune signal, costs a few letters; real operators lead in with 'CQ' or their call, which absorbs it.",
       "**\"QPSK won't decode at all.\"** QPSK is sideband-sensitive: confirm **both** stations are on **USB** and both on the same QPSK mode. It can't be read with plain PSK31.",
       "**\"Transmit does nothing / status says inhibited.\"** The red **TX-Inhibit** banner is on, or the SWR guard tripped. Clear the inhibit once it's safe to transmit.",

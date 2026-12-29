@@ -8,7 +8,7 @@ namespace IcomRigControl.CivEngine;
 /// <summary>
 /// Streaming PSK decoder (BPSK and QPSK, 31.25 to 250 baud): turns audio into text.
 ///   1. An oscillator moves the audio tone down to zero frequency, and the result is averaged into
-///      16 steps per symbol.
+///      16 steps per symbol, smoothly enough that strong signals further away do not fold in.
 ///   2. A receive filter made for the transmitted pulse: of all filters that read one symbol without
 ///      any of its neighbors leaking in, it is the one that lets the least noise through. No neighbor
 ///      leaks in, so QPSK's 90-degree steps come out clean (a one-symbol average smears them to 45).
@@ -40,9 +40,8 @@ public sealed class PskDecoder
     private readonly double _center, _limit, _samplesPerStep, _samplesPerSymbol;
 
     private double _phase, _w;             // oscillator
-    private Complex _stepSum;
+    private Complex _sumA, _sumB, _sumC;   // the three steps being averaged at any moment
     private double _stepLeft;              // samples still to come in this step
-    private int _stepCount;
 
     private readonly Complex[] _line = new Complex[Filter.Length]; // newest at _at
     private int _at;
@@ -86,15 +85,19 @@ public sealed class PskDecoder
         var text = new StringBuilder();
         foreach (float s in samples)
         {
-            _stepSum += new Complex(s * Math.Cos(_phase), -s * Math.Sin(_phase));
-            _stepCount++;
+            // Each step is averaged over three step lengths with a rounded weight (a quadratic B-spline). A
+            // plain average lets a strong signal 500 Hz away (or 1000, 1500…) at PSK31 through as a false copy.
+            double left = Math.Clamp(_stepLeft / _samplesPerStep, 0, 1), done = 1 - left;
+            var value = new Complex(s * Math.Cos(_phase), -s * Math.Sin(_phase));
+            _sumA += value * (0.5 * left * left);
+            _sumB += value * (0.5 + left * done);
+            _sumC += value * (0.5 * done * done);
             _phase += _w;
             if (_phase > Math.PI) _phase -= 2 * Math.PI;
             if (--_stepLeft > 0) continue;
             _stepLeft += _samplesPerStep;
-            TakeStep(_stepSum / _stepCount, text);
-            _stepSum = Complex.Zero;
-            _stepCount = 0;
+            TakeStep(_sumA / _samplesPerStep, text);
+            (_sumA, _sumB, _sumC) = (_sumB, _sumC, Complex.Zero);
         }
         return text.ToString();
     }
@@ -172,11 +175,16 @@ public sealed class PskDecoder
     /// The receive filter: a mix of copies of the transmitted pulse, one symbol apart, chosen so that the
     /// result is 1 for the wanted symbol and 0 for each neighbor. Such a mix is the lowest-noise filter
     /// that does this.
-    private static double[] MakeFilter()
+    private static double[] MakeFilter() => MakeFilter(Steps);
+
+    /// The same filter at another number of steps per symbol. Its length is 8 symbols, plus one step.
+    internal static double[] MakeFilter(double stepsPerSymbol)
     {
-        const int count = 2 * Neighbors + 1, half = (Neighbors + 1) * Steps;
-        static double Pulse(int step) => Math.Abs(step) >= Steps ? 0 : 0.5 * (1 + Math.Cos(Math.PI * step / Steps));
-        double Overlap(int apart) => Enumerable.Range(-half, 2 * half + 1).Sum(t => Pulse(t) * Pulse(t - apart * Steps));
+        const int count = 2 * Neighbors + 1;
+        int half = (int)((Neighbors + 1) * stepsPerSymbol);
+        double Pulse(double step) =>
+            Math.Abs(step) >= stepsPerSymbol ? 0 : 0.5 * (1 + Math.Cos(Math.PI * step / stepsPerSymbol));
+        double Overlap(int apart) => Enumerable.Range(-half, 2 * half + 1).Sum(t => Pulse(t) * Pulse(t - apart * stepsPerSymbol));
 
         var rows = new double[count, count + 1];
         for (int r = 0; r < count; r++)
@@ -195,7 +203,7 @@ public sealed class PskDecoder
         var filter = new double[2 * half + 1];
         for (int t = -half; t <= half; t++)
             for (int k = 0; k < count; k++)
-                filter[t + half] += rows[k, count] / rows[k, k] * Pulse(t - (k - Neighbors) * Steps);
+                filter[t + half] += rows[k, count] / rows[k, k] * Pulse(t - (k - Neighbors) * stepsPerSymbol);
         return filter;
     }
 

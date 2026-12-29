@@ -48,6 +48,22 @@ None yet.
 
 ## Sessions
 
+### 2026-12-29 — Many PSK signals at once: measured with our own made-up signals
+
+Method: measurement on a computer. Nine made-up signals at once, 6 to 40 dB above the noise in a channel one baud wide, two of
+them only 55 Hz apart, from our own `PskModulator`; plus plain noise.
+
+- ☑ PSK31, 8 runs: all nine read in 6 runs and eight in 2 (missed: once the weaker of the close pair, once the 6 dB one). No
+  false lines.
+- ☑ PSK63: the weaker of the close pair is always missed (the two overlap), and one other was missed once. No false lines.
+- ☑ Plain noise, 15 minutes at each speed, on the final code: no false lines. `PskBandTests.PlainNoiseAndSteadyTones_ListNothing`
+  repeats a shorter run.
+- ☑ Fault found in `PskDecoder` (PR 228): a strong signal 500 or 1000 Hz away folded in and was read on the wrong tone. Test:
+  `PskModesTests.AStrongSignalFurtherAway_DoesNotFoldIn`.
+- PSK125 is not offered: beside very strong signals it gave some false lines.
+- Load: about 7 % of one core on the build computer. Not measured on a Raspberry Pi.
+- Not covered: real off-air signals; signals made by any other program.
+
 ### 2026-12-29 — Ham Radio Deluxe link (for DM780): checked against published sources only
 
 Method: M2 (reference oracle), on paper and on a computer. Requests: HRD Software's forum post "HRD Radio Control API"

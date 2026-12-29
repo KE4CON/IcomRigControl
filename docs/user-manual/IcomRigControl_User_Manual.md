@@ -152,6 +152,7 @@ Here is every item, by menu, and the chapter that covers it. Two of them — **D
 | DECODE & KEYER | CW Decode | Live Morse decoding and Zero Beat |
 | DECODE & KEYER | RTTY Decode | Live teleprinter decode and keyboard transmit |
 | DECODE & KEYER | PSK31 Decode | PSK31 to PSK250 and QPSK decode and transmit |
+| DECODE & KEYER | Many PSK Signals | Every PSK31 or PSK63 signal in the passband, one line each |
 | DECODE & KEYER | Text Modes (Olivia, MFSK, THOR…) | Olivia, Contestia, MFSK, DominoEX, THOR and Throb, receive and transmit |
 | DECODE & KEYER | MT63 Transmit / Receive | The MT63 text mode, each direction |
 | DECODE & KEYER | Feld-Hell Transmit / Receive | The Feld-Hell picture-text mode and six relatives, each direction |
@@ -2751,7 +2752,7 @@ Ham Radio Deluxe and IcomRigControl overlap, but they are not trying to be the s
 | --- | --- | --- |
 | **Control other radios** | Hundreds of models from all the major makers. | Three Icom radios only: IC-7300, IC-7300MK2 (not yet tested on a real one) and IC-705. |
 | **Chase awards** | Tracks more than 200 awards across 16 programs. | Running totals for DXCC entities, US states and grid squares. |
-| **Work many digital modes** | Digital Master (DM-780) covers dozens of keyboard modes and variants, and its SuperSweeper shows up to 40 CW, RTTY and PSK signals at once. | A smaller set of built-in modes, and one signal at a time in each window. |
+| **Work many digital modes** | Digital Master (DM-780) covers dozens of keyboard modes and variants, and its SuperSweeper shows up to 40 CW, RTTY and PSK signals at once. | A smaller set of built-in modes. **Many PSK Signals** lists every PSK31 or PSK63 signal at once, but there is no such list for CW or RTTY. |
 | **Turn an antenna** | Works with the major rotator controllers, points at a DX station from the logbook, and follows satellites. | No rotator control. The Satellites window shows where to point, and you turn the antenna. If you own HRD, **REMOTE → Companion Programs** has a button that starts its Rotor Control. |
 | **Get help from a company** | Paid support staff, support tickets, a forum and training videos. | A free program by one ham, with these manuals. |
 
@@ -3709,6 +3710,34 @@ Once you click **Start**, the green **tuning hint** tells you how close you are.
 > **The decoder fine-tracks for you.** — The decoder has a built-in **Automatic Frequency Control (AFC)** that follows a signal near the Center tone, so once you are close it holds the lock automatically. How near depends on the mode: within about 7 Hz for PSK31, 14 Hz for PSK63 and 20 Hz for the faster PSK modes; about 3 Hz for QPSK31, 6 Hz for QPSK63, 10 Hz for QPSK125 and 20 Hz for QPSK250. If the signal is farther off than that, retune the radio to bring it nearer Center.
 
 
+## Many PSK Signals: The Whole Band at Once
+
+The PSK31 Decode window follows one signal. **Many PSK Signals** shows every PSK signal the radio lets through, one line each, so you can see who is on, who is calling CQ (an open call to any station), and who is worth answering. It only listens. To answer, you open the station in the PSK31 Decode window.
+
+![The Many PSK Signals window. Each line shows the tone, a green CQ mark if the station is calling CQ, the end of what it has sent, and when it was last heard. The chosen station's full text is below.](images/4060-many-psk-signals_01.png)
+
+1. Put the radio in **USB** (Upper Sideband) and choose its **widest filter** (usually FIL1). A narrow filter hides the other stations.
+2. Tune to the PSK31 part of the band, for example **14.070 MHz** on 20 meters.
+3. In the **DECODE & KEYER** menu, click **Many PSK Signals**.
+4. Leave **Mode** at **PSK31**, or pick **PSK63**. The list reads one speed at a time, and the Mode is locked while listening.
+5. Click **Start**. Lines appear as signals are found, usually a few seconds after a station begins. The status line at the bottom says how many are being heard.
+6. Click a line to see everything that station has sent in the box below the list.
+7. To follow or answer it, click **Open in PSK window**. The PSK31 Decode window opens on that tone and starts reading.
+
+| Control | What it does |
+| --- | --- |
+| **Start** / **Stop** | Begins and ends listening. Stop leaves the list on the screen. |
+| **Clear** | Empties the list. Stations still sending come back by themselves. |
+| **Save…** | Writes every station's text to a file in your **Documents\IcomRigControl\Decoded** folder. |
+| **Mode** | PSK31 or PSK63. Set it before Start. |
+| **Only stations calling CQ** | Shows only stations that have sent CQ in the last minute. |
+| **Open in PSK window** | Opens the chosen station in the PSK31 Decode window, where you can answer it. |
+
+A station that stops sending is dimmed, and its line shows how long ago it was heard. The line goes away after three minutes. If the station comes back on the same tone before then, it keeps its line.
+
+> **What the list can miss.** — It lists up to 40 signals, between tones of 200 and 3000 Hz. A weak signal right beside a strong one may not get a line, and two PSK63 stations closer than about 60 Hz overlap, so only one may be read. Very weak signals that the PSK31 Decode window can still copy may be missing too. This window has been tested on a computer with made-up signals. It has **not yet been tried on the air**.
+
+
 ## Transmitting (Sending PSK31)
 
 1. Make sure the radio is on **USB** and set to the frequency and audio level you want (see Calibrating the Transmit Drive below).
@@ -3741,7 +3770,7 @@ This is the same approach the CW and RTTY readers use. There is no direct-to-pri
 PSK31 decode is a genuine help, but it is not magic. Knowing where it falls short keeps you from fighting it.
 
 - **Tune close — the AFC is not a substitute for tuning.** The AFC pulls in only a few Hz on PSK31 and QPSK31. Use the waterfall display to see where signals are and land near one before relying on the fine-tracking.
-- **One signal at a time.** This reader decodes the single signal nearest the Center tone, not every PSK31 signal in the passband at once. Big contest programs show many at once; this is a single-channel reader, which is what a normal contact needs.
+- **One signal at a time in this window.** The PSK31 Decode window reads the single signal nearest the Center tone. To see all of them, use **Many PSK Signals**, described earlier in this chapter. That list covers PSK31 and PSK63 only.
 - **Clean signals copy best.** Like any software reader, it copies strong, clean PSK31 very well and degrades on very weak signals, heavy interference (QRM), or over-driven 'splattery' transmitters — the same conditions that are hard for your ear.
 - **Send is whole-buffer.** Clicking Send transmits the text you have typed as one over; it is not yet a live, character-by-character 'type while transmitting' terminal. That is a planned refinement, as it was for RTTY.
 - **Confirmed on test signals, pending on-air confirmation.** The transmit audio and the decoder have been checked on a computer against the PSK code of fldigi, another well-known digital modes program: each reads the other in all eight modes. Full confirmation against another station's real over-the-air PSK31 is part of the live hardware testing still to come.
@@ -3752,6 +3781,7 @@ PSK31 decode is a genuine help, but it is not magic. Knowing where it falls shor
 - **"Nothing decodes, or only garbage."** Confirm the radio is on **USB**. Watch the tuning hint — if it never says 'On frequency,' nudge the dial or change the **Center** value to match where the signal actually is. Make sure the radio's receive audio is reaching the computer (the same USB audio device the waterfall and other decoders use).
 - **"The first few letters are missing."** The decoder waits until it is sure it hears a signal before it prints, which takes about a second. If you started in the middle of someone's transmission, or the signal is weak or off tune, that costs a few letters. Real operators lead in with 'CQ' or their callsign, which absorbs it.
 - **"A stray letter prints now and then."** Noise can look like a signal for a moment, most often just as one ends. It is harmless.
+- **"Many PSK Signals stays empty."** Check that the radio is on **USB** with its widest filter and tuned to the PSK part of the band, and that **Only stations calling CQ** is off. If the status line says it could not start, close other windows that use the radio's sound: some Linux computers let only one use it at a time.
 - **"I can't change the Mode or Center."** They are locked while receiving. Click **Stop** first, change the setting, then click **Start** again.
 - **"Transmit does nothing / the status says busy or inhibited."** The red **TX-Inhibit** banner is on, or the SWR guard has tripped. Clear the inhibit once it is safe to transmit. Nothing can key the radio while the banner shows.
 - **"Other stations report my signal is wide or distorted."** Your transmit audio drive is too high and is over-driving the radio. Use **Calibrate Drive…**, or reduce the computer's output level and the radio's audio-input gain by hand until the ALC is barely moving.

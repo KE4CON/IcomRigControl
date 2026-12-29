@@ -477,7 +477,8 @@ Headline of every entry in the history, in its original order:
   Hell 80 IMPLEMENTED 2026-12-29 (PR #229; 18 tests; `HellSetting.All`). 18 SSTV modes (were 3) and a new
   SSTV receiver IMPLEMENTED 2026-12-29 (PR #230; 47 tests; `SstvMode.All`). DM780 link
   (Services `HrdProtocol` / `HrdRadioServer`, lower half of the Rig Server window) IMPLEMENTED 2026-12-29 (PR #231; 32 tests), NOT YET TRIED WITH
-  DM780. Next: many signals at once. Starting HRD's five programs (Services `HrdPrograms`, buttons on the
+  DM780. Many PSK Signals window (PSK31 / PSK63, receive only; CivEngine `PskBandFinder` / `PskBand`) IMPLEMENTED 2026-12-29 (PR #232;
+  21 tests). No list for CW or RTTY. Starting HRD's five programs (Services `HrdPrograms`, buttons on the
   Companion Programs HRD card) IMPLEMENTED 2026-12-29 (PR #222; 5 tests): start only, no rotor control of our own.
 - CONSOLE LAYOUT (second main-window layout) — IMPLEMENTED 2026-12-20 (Jim asked for a station-console look
   like a screenshot of another program, "similar but our own, never a copy"; he chose to keep Classic as the
@@ -545,7 +546,7 @@ Each is stated in full in its BUILD_HISTORY.md entry; this list exists so none i
   session releases the program's own audio features. Packaging never fails on the Pat download: it stages
   INSTALL-PAT.txt and exits 0; an asset that fails the SHA check is never staged.
 - **Do not revert these DSP fixes:** PskDecoder's no-leak receive filter (a one-symbol average smears QPSK's
-  ±90° to ±45°); MT63 streaming receive's oscillator referenced to stream-absolute time, not the
+  ±90° to ±45°) and its overlapping step weights (plain averages fold in strong signals 500 / 1000 Hz away); MT63 streaming receive's oscillator referenced to stream-absolute time, not the
   buffer index.
 - **CW trainers (LICW method):** the copy trainer never shows dits and dashes; the sending trainer never
   fudges a wrong letter into a pass.
@@ -580,6 +581,7 @@ Each is stated in full in its BUILD_HISTORY.md entry; this list exists so none i
   computer; slowrx read our pictures, but no other program's pictures were fed to our receiver.
 - The six other Hell kinds (2026-12-29): real off-air signals. Checked only on a computer, against fldigi's own Hell code.
 - PSK31 to 250 and QPSK31 to 250: real off-air signals. Checked only on a computer, against fldigi's own PSK code.
+- Many PSK Signals (2026-12-29): a busy band on a real radio, and its load on a Raspberry Pi. Checked only with our own made-up signals.
 - HRD Logbook writes (2026-12-29): on a COPY of a real HRD 6.10 logbook, never the live one first: that HRD shows the added
   contact correctly, with HRD open and closed. Format from HRD's own Logbook Validator page; HrdLogWriter copies the log first.
 - Ham Radio Deluxe link (2026-12-29): DM780 itself on the Windows computer. Unknown: which requests it sends, whether it accepts our id

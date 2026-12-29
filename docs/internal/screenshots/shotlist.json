@@ -51,6 +51,14 @@
   },
   {
    "guide": "digital-modes-guide",
+   "file": "images/05-many-psk-signals-window.png",
+   "used_by": "05-psk.json",
+   "shows": "The Many PSK Signals window: Start, Stop, Clear and Save, the Mode picker and the Only stations calling CQ button; the list with one line per signal (tone, CQ mark, the end of its text, when it was last heard); and below it everything the chosen signal has sent, with the Open in PSK window button.",
+   "kind": "AUTO",
+   "source": "PskBand.png"
+  },
+  {
+   "guide": "digital-modes-guide",
    "file": "images/06-mt63-transmit-window.png",
    "used_by": "06-mt63.json",
    "shows": "The MT63 Transmit window: the Bandwidth and Interleave pickers, the sent-text log, and the type-to-transmit box with Send.",
@@ -504,6 +512,14 @@
    "shows": "The PSK31 Decode window: the top row with Start, Stop, Clear and Save buttons, the Mode picker and Center (Hz) box with the green tuning hint; the large black scrolling decoded-text area; and the bottom row with the type-to-transmit box, the Send button, and the Calibrate Drive button.",
    "kind": "AUTO",
    "source": "PskDecode.png"
+  },
+  {
+   "guide": "user-manual",
+   "file": "images/4060-many-psk-signals_01.png",
+   "used_by": "4060-psk31.json",
+   "shows": "The Many PSK Signals window: Start, Stop, Clear and Save, the Mode picker and the Only stations calling CQ button; the list with one line per signal (tone, CQ mark, the end of its text, when it was last heard); and below it everything the chosen signal has sent, with the Open in PSK window button.",
+   "kind": "AUTO",
+   "source": "PskBand.png"
   },
   {
    "guide": "user-manual",

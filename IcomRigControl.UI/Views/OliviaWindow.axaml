@@ -3,11 +3,11 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="using:IcomRigControl.UI.ViewModels"
-        mc:Ignorable="d" d:DesignWidth="880" d:DesignHeight="560"
+        mc:Ignorable="d" d:DesignWidth="1040" d:DesignHeight="560"
         x:Class="IcomRigControl.UI.Views.OliviaWindow"
         x:DataType="vm:OliviaViewModel"
-        Title="Olivia / Contestia / MFSK"
-        Width="880" Height="560"
+        Title="Text Modes"
+        Width="1040" Height="560"
         Background="{DynamicResource ThemeBg}">
 
     <Grid RowDefinitions="Auto,*,Auto,Auto,Auto" Margin="16">
@@ -40,9 +40,12 @@
                     ToolTip.Tip="Save the decoded text to a file you can open and print."/>
 
             <TextBlock Text="Mode" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+            <ComboBox ItemsSource="{Binding Families}" SelectedItem="{Binding SelectedFamily}"
+                      Width="125" IsEnabled="{Binding !IsReceiving}"
+                      ToolTip.Tip="The kind of mode the other station is using. Choosing one also picks its most usual setting."/>
             <ComboBox ItemsSource="{Binding Modes}" SelectedItem="{Binding SelectedMode}"
                       Width="165" IsEnabled="{Binding !IsReceiving}"
-                      ToolTip.Tip="Both stations must use exactly the same one. For Olivia and Contestia the numbers are the tones and the width in Hz; for MFSK the number is about the speed. Olivia 8/500 and MFSK16 are common choices. Set before Start."/>
+                      ToolTip.Tip="Both stations must use exactly the same one. For Olivia and Contestia the numbers are the tones and the width in Hz; for the others, a higher number is faster. Set before Start."/>
 
             <TextBlock Text="Center" Foreground="{DynamicResource ThemeSubtext}" VerticalAlignment="Center" Margin="10,0,0,0"/>
             <NumericUpDown Value="{Binding CenterHz}" Minimum="1000" Maximum="2000" Increment="50"
@@ -84,7 +87,7 @@
         </Border>
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8" Margin="0,10,0,0">
-            <TextBox Text="{Binding SendText}" Width="470" PlaceholderText="Type to transmit"/>
+            <TextBox Text="{Binding SendText}" Width="630" PlaceholderText="Type to transmit"/>
             <Button Content="Send" Command="{Binding SendCommand}"
                     Background="{DynamicResource ThemeAccent}" Foreground="{DynamicResource ThemeText}" Padding="14,6" FontWeight="Bold">
                 <Button.Styles>

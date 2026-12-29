@@ -50,9 +50,23 @@ public static class TextModes
     public const string Default = "Olivia 8/500"; // also where fldigi starts
 
     public static IReadOnlyList<ITextMode> All { get; } =
-        [.. OliviaProfile.OliviaModes, .. OliviaProfile.ContestiaModes, .. MfskProfile.Modes];
+        [.. OliviaProfile.OliviaModes, .. OliviaProfile.ContestiaModes, .. MfskProfile.Modes,
+         .. IfkProfile.DominoModes, .. IfkProfile.ThorModes];
+
+    public static IReadOnlyList<string> Families { get; } = All.Select(m => m.Family).Distinct().ToList();
+
+    /// The setting to start with in a family.
+    public static string UsualIn(string family) => family switch
+    {
+        "Contestia" => "Contestia 8/500",
+        "MFSK" => "MFSK16",
+        "DominoEX" => "DominoEX 11",
+        "THOR" => "THOR 16",
+        _ => Default,
+    };
 
     /// The mode with this name at this center, or <see cref="Default"/> if there is none.
     public static ITextMode Find(string? name, double centerHz = 1500) =>
-        MfskProfile.Modes.Any(m => m.Name == name) ? MfskProfile.Find(name, centerHz) : OliviaProfile.Find(name, centerHz);
+        MfskProfile.Modes.Any(m => m.Name == name) ? MfskProfile.Find(name, centerHz)
+        : IfkProfile.Find(name, centerHz) ?? (ITextMode)OliviaProfile.Find(name, centerHz);
 }
